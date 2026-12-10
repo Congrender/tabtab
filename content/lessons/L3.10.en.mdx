@@ -1,0 +1,105 @@
+---
+id: L3.10
+module: M3
+lang: en
+title: "Normals and smooth/flat shading"
+blenderVersion: "5.3"
+level: Basic
+duration: 9 min
+prerequisites: [L3.9, L1.6]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + N", action: "Recalculate normals outside" }
+  - { keys: "Shift + Ctrl + N", action: "Recalculate normals inside" }
+  - { keys: "Alt + N", action: "Normals menu (Edit Mode)" }
+manualRefs:
+  - modeling/meshes/editing/mesh/normals.html
+  - modeling/meshes/editing/face/shading.html
+  - scene_layout/object/editing/shading.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand **normals** (which way a face points) and how Blender shades with them; fix flipped faces; make objects look smooth or faceted as you like.
+
+## Watch
+
+<BeforeAfter
+  before="images/scene-layout_object_editing_shading_example-flat.png"
+  after="images/scene-layout_object_editing_shading_example-smooth.png"
+  caption="The same mesh: Shade Flat (left) shows every face, Shade Smooth (right) looks smooth. The outline is still faceted." />
+
+## Understand
+
+### What a normal is
+
+Every face has a **front** and a **back**. The **normal** is a perpendicular arrow pointing out of the front. Blender uses normals to compute lighting. If normals are **flipped inward**, faces shade strangely and Bevel, Solidify and 3D printing go wrong.
+
+**How to see them:**
+- **Overlays ‣ Face Orientation** (L1.6): back faces are **red**. Red on the outside of an object means flipped normals.
+- In Edit Mode: **Overlays ‣ Mesh Edit Mode ‣ Normals** draws lines showing the normal directions.
+
+**How to fix** (Edit Mode, faces selected):
+
+| Key / Menu | Effect |
+| --- | --- |
+| <Kbd>Shift</Kbd> + <Kbd>N</Kbd> | **Recalculate Outside**: makes all faces point outward. Used most |
+| <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>N</Kbd> | **Recalculate Inside**: inward (e.g. the inside of a room) |
+| **Mesh ‣ Normals ‣ Flip** | Flips exactly the selected faces |
+| <Kbd>Alt</Kbd> + <Kbd>N</Kbd> | Opens the full Normals menu |
+
+### Shade Smooth and Shade Flat
+
+This is only **how shading is computed**; the mesh shape does not change.
+
+| Command | Result | Good for |
+| --- | --- | --- |
+| **Shade Flat** | Each face one even tone, edges visible | Machines, crystals, low-poly |
+| **Shade Smooth** | Shading blends between faces | Round, organic objects |
+| **Shade Auto Smooth** | Smooth on gentle areas, sharp on corners steeper than **Angle** | Most hard-surface objects with rounded edges |
+
+In Object Mode: **Object ‣ Shade Smooth / Shade Auto Smooth / Shade Flat** (or right-click). In Edit Mode: **Face ‣ Shade Smooth / Shade Flat** for selected faces.
+
+<Callout type="note" title="Shade Auto Smooth adds a modifier">
+It adds a **Smooth by Angle** modifier (pinned last in the stack). Adjust **Angle** there. Shade Smooth or Shade Flat removes it again.
+</Callout>
+
+<Callout type="tip" title="Smooth with sharp edges">
+After Shade Smooth, select the edges that should stay crisp in Edit Mode and use **Edge ‣ Mark Sharp**. The shading breaks exactly there.
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube, add a **UV Sphere**. Right-click ‣ **Shade Smooth**: smooth sphere. Right-click ‣ **Shade Flat**: faces visible again.
+2. Add a **Cylinder** next to it (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd>). **Shade Smooth**: the caps have ugly smeared shading at the rim. Switch to **Object ‣ Shade Auto Smooth**: smooth body, crisp rim.
+3. Select the Cylinder, <Kbd>Tab</Kbd>, press <Kbd>3</Kbd>, select the top cap face. **Mesh ‣ Normals ‣ Flip**.
+4. Enable **Overlays ‣ Face Orientation**: the top cap is red. Press <Kbd>A</Kbd>, then <Kbd>Shift</Kbd> + <Kbd>N</Kbd>: no more red.
+5. Turn Face Orientation off.
+
+**Self-check:** no red faces remain; the Cylinder body is smooth and the cap rim is crisp.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+N">Which shortcut makes all normals point outside?</Question>
+  <Question kind="choice" answer="b">
+    Does Shade Smooth change the face count or mesh shape?
+    <Option id="a">Yes, it adds faces to round things off</Option>
+    <Option id="b">No, it only changes shading</Option>
+    <Option id="c">Yes, it merges flat faces</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    A mug needs a smooth body but a crisp rim. Quickest way?
+    <Option id="a">Shade Flat</Option>
+    <Option id="b">Shade Smooth</Option>
+    <Option id="c">Shade Auto Smooth and adjust Angle</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Editing Normals](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html): custom split normals.
+- [Shade Smooth & Flat](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html)
+- [Object Shading](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/shading.html): Shade Auto Smooth.
+- Next lesson: **L3.11** Symmetry in Edit Mode.

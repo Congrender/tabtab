@@ -1,0 +1,95 @@
+---
+id: L3.9
+module: M3
+lang: en
+title: "Making faces: fill, grid fill, bridge"
+blenderVersion: "5.3"
+level: Basic
+duration: 6 min
+prerequisites: [L3.8]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "F", action: "New edge/face from selected vertices or edges" }
+  - { keys: "Alt + F", action: "Fill an edge loop with triangles" }
+manualRefs:
+  - modeling/meshes/editing/vertex/make_face_edge.html
+  - modeling/meshes/editing/face/fill.html
+  - modeling/meshes/editing/face/grid_fill.html
+  - modeling/meshes/editing/edge/bridge_edge_loops.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Fill holes and connect parts of a mesh with new faces, picking the right tool for clean quads.
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_bridge-edge-loops_simple-before.png"
+  after="images/modeling_meshes_editing_edge_bridge-edge-loops_simple-after.png"
+  caption="Bridge Edge Loops: two edge loops joined by a tube of faces." />
+
+## Understand
+
+| Tool | Key / Menu | Creates |
+| --- | --- | --- |
+| **New Edge/Face from Vertices** | <Kbd>F</Kbd> | 2 vertices: an edge. 3–4: a face. More: **one n-gon** |
+| **Fill** | <Kbd>Alt</Kbd> + <Kbd>F</Kbd> | Fills a closed edge loop with **triangles**; supports holes |
+| **Grid Fill** | **Face ‣ Grid Fill** | Fills a roughly rectangular loop with a **quad grid** |
+| **Bridge Edge Loops** | **Edge ‣ Bridge Edge Loops** | Joins two or more edge loops with strips of faces |
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_vertex_make-face-edge_edge-simple-before.png"
+  after="images/modeling_meshes_editing_vertex_make-face-edge_edge-simple-after.png"
+  caption="F with two opposite edges: a face joining them." />
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_face_grid-fill_before.png"
+  after="images/modeling_meshes_editing_face_grid-fill_after.png"
+  caption="Grid Fill: the edge loop is filled with an even quad grid." />
+
+**Grid Fill** works best when each pair of opposite sides has the same vertex count. Adjust **Span** (columns) and **Offset** (rotates the grid) in Adjust Last Operation. The error "Loops are not connected by wire/boundary edges" means the edge chains are not joined into a closed loop.
+
+**Bridge Edge Loops** options: **Number of Cuts** (loops in between), **Interpolation** (Linear, Blend Path, Blend Surface for curves), **Twist**, **Merge** (merge instead of bridging).
+
+<Callout type="tip" title="Which tool?">
+A round or rectangular hole that must subdivide nicely: **Grid Fill**. A flat face that never deforms: <Kbd>F</Kbd> (n-gon) is fine. Joining a sleeve to a body or two tubes: **Bridge**. Triangle Fill is mostly for when topology does not matter.
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Cylinder**, and in Adjust Last Operation set **Cap Fill Type** = **Nothing**: an open tube.
+2. <Kbd>Tab</Kbd>, press <Kbd>2</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the top rim to select the whole loop.
+3. Press <Kbd>F</Kbd>: one 32-sided n-gon. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+4. Press <Kbd>Alt</Kbd> + <Kbd>F</Kbd>: filled with triangles. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+5. **Face ‣ Grid Fill**: filled with quads. Try changing **Span**.
+6. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the bottom rim. <Kbd>Shift</Kbd> + <Kbd>D</Kbd>, then <Kbd>Z</Kbd> <Kbd>-2</Kbd> <Kbd>Enter</Kbd>: a separate edge loop below.
+7. <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the tube's bottom rim to add it. **Edge ‣ Bridge Edge Loops**, set **Number of Cuts** = 3: the tube is longer.
+
+**Self-check:** the tube has a quad-grid top, an open bottom, and twice the length.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="F">Which key makes a face from the selected vertices?</Question>
+  <Question kind="choice" answer="c">
+    You need to cap a round opening with quads so it subdivides smoothly later. Which tool?
+    <Option id="a">Alt + F (Fill)</Option>
+    <Option id="b">F (n-gon)</Option>
+    <Option id="c">Grid Fill</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    You have two edge loops at either end and want to join them into a tube. Which command?
+    <Option id="a">Merge</Option>
+    <Option id="b">Bridge Edge Loops</Option>
+    <Option id="c">Knife</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [New Edge/Face from Vertices](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/vertex/make_face_edge.html): all use cases.
+- [Grid Fill](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/grid_fill.html)
+- [Bridge Edge Loops](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/bridge_edge_loops.html): interpolation comparison pictures.
+- Next lesson: **L3.10** Normals and smooth/flat shading.

@@ -1,0 +1,94 @@
+---
+id: L3.4
+module: M3
+lang: vi
+title: "Inset Faces"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 6 phút
+prerequisites: [L3.3]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "I", action: "Inset Faces (bấm I lần nữa: inset từng mặt riêng)" }
+  - { keys: "Ctrl (giữ)", action: "Khi đang inset: chỉnh độ sâu" }
+  - { keys: "O", action: "Khi đang inset: chuyển sang Outset (viền mọc ra ngoài)" }
+manualRefs:
+  - modeling/meshes/editing/face/inset_faces.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo một viền mặt mới bên trong mặt đang chọn, bước chuẩn bị trước khi Extrude để làm khung cửa, nút bấm, lòng cốc.
+
+## Xem
+
+<Figure src="images/modeling_meshes_editing_face_inset-faces_before.png" caption="Các mặt được chọn." />
+<BeforeAfter
+  before="images/modeling_meshes_editing_face_inset-faces_after.png"
+  after="images/modeling_meshes_editing_face_inset-faces_after-2.png"
+  caption="Trước: inset chỉ dùng độ dày (Thickness). Sau: inset thêm lần nữa với độ sâu (Depth)." />
+
+## Hiểu
+
+**Inset** (<Kbd>I</Kbd>, hoặc **Face ‣ Inset Faces**, hoặc công cụ trên Toolbar) tạo **một vòng mặt viền** quanh vùng chọn. Rê chuột để chỉnh độ dày của viền: viền càng dày thì vùng giữa càng nhỏ.
+
+**Trong lúc inset:**
+
+| Phím | Tác dụng |
+| --- | --- |
+| Rê chuột | Độ dày viền (**Thickness**) |
+| Giữ <Kbd>Ctrl</Kbd> | Độ sâu (**Depth**): nâng hoặc hạ vùng giữa |
+| <Kbd>I</Kbd> | **Individual**: inset từng mặt riêng thay vì cả mảng |
+| <Kbd>O</Kbd> | **Outset**: viền mọc ra ngoài thay vì vào trong |
+| <Kbd>B</Kbd> | **Boundary**: tạo viền ở cả cạnh biên hở |
+| <Kbd>LMB</Kbd> / <Kbd>Enter</Kbd> | Xác nhận. <Kbd>RMB</Kbd> / <Kbd>Esc</Kbd> để hủy |
+
+Sau khi inset, bảng **Adjust Last Operation** cho chỉnh số chính xác và các tùy chọn: **Offset Even** (giữ viền đều, bật sẵn), **Edge Rail**, **Select Outer** (chọn viền thay vì phần giữa).
+
+<Callout type="tip" title="Combo kinh điển: Inset rồi Extrude">
+<Kbd>I</Kbd> tạo viền, rồi <Kbd>E</Kbd> kéo phần giữa vào trong (số âm) hoặc ra ngoài. Đây là cách làm ô cửa sổ, ngăn kéo, lòng cốc, nút bấm.
+</Callout>
+
+<Callout type="note" title="Nhiều mảng cùng lúc">
+Có thể inset nhiều vùng chọn rời nhau trong một lần. Mỗi mảng nối liền được coi là một khối, trừ khi bạn bật Individual.
+</Callout>
+
+## Làm thử
+
+**Hộp rỗng:**
+
+1. File mới, chọn Cube, <Kbd>Tab</Kbd>, bấm <Kbd>3</Kbd> (Face), <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Bấm vào **mặt trên** của Cube. Bấm <Kbd>I</Kbd> và rê chuột vào trong cho tới khi viền khoảng 0.1 m, bấm <Kbd>LMB</Kbd>.
+3. Bấm <Kbd>E</Kbd> rồi gõ <Kbd>-1.8</Kbd> <Kbd>Enter</Kbd>: phần giữa lún xuống, thành một cái hộp có thành dày.
+
+**Cửa sổ:**
+
+4. <Kbd>Tab</Kbd> ra, thêm **Mesh ‣ Grid** cách xa (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>5</Kbd>), xoay đứng lên bằng <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd>.
+5. <Kbd>Tab</Kbd>, Face mode, chọn vài mặt rời nhau bằng <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>.
+6. Bấm <Kbd>I</Kbd>, rồi bấm <Kbd>I</Kbd> lần nữa (Individual), rê chuột, <Kbd>LMB</Kbd>. Bấm <Kbd>E</Kbd> <Kbd>-0.05</Kbd> <Kbd>Enter</Kbd>: mỗi mặt thành một ô cửa lõm.
+
+**Tự kiểm tra:** hộp ở bước 3 có lòng rỗng và thành đều; mỗi ô cửa có khung riêng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="I">Phím nào chạy Inset Faces?</Question>
+  <Question kind="choice" answer="b">
+    Đang inset ba mặt rời nhau, bạn muốn mỗi mặt có khung riêng. Bấm phím gì?
+    <Option id="a">B</Option>
+    <Option id="b">I lần nữa</Option>
+    <Option id="c">O</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Thứ tự nào làm ra lòng cốc có thành dày?
+    <Option id="a">Chọn mặt trên ‣ Inset ‣ Extrude xuống</Option>
+    <Option id="b">Chọn mặt trên ‣ Extrude xuống ‣ Inset</Option>
+    <Option id="c">Chọn mặt dưới ‣ Inset</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html): hình minh họa Offset Even, Edge Rail.
+- Bài tiếp theo: **L3.5** Loop Cut và Edge Slide.

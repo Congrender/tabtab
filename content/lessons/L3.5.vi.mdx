@@ -1,0 +1,98 @@
+---
+id: L3.5
+module: M3
+lang: vi
+title: "Loop Cut và Edge Slide"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 8 phút
+prerequisites: [L3.2]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + R", action: "Loop Cut and Slide: cắt thêm vòng cạnh" }
+  - { keys: "Wheel", action: "Khi đang chọn vị trí cắt: đổi số đường cắt" }
+  - { keys: "G G", action: "Edge Slide: trượt cạnh trên bề mặt" }
+  - { keys: "Shift + Ctrl + R", action: "Offset Edge Slide: tạo hai cạnh kẹp hai bên" }
+manualRefs:
+  - modeling/meshes/editing/edge/loopcut_slide.html
+  - modeling/meshes/tools/loop.html
+  - modeling/meshes/editing/edge/edge_slide.html
+  - modeling/meshes/editing/edge/offset_edge_slide.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Thêm vòng cạnh mới vào đúng chỗ để có thêm chi tiết, và trượt cạnh trên bề mặt mà không làm méo hình.
+
+## Xem
+
+<Figure src="images/modeling_meshes_tools_loop_preview.png" caption="Bước 1: rê chuột lên một cạnh, đường xem trước cho thấy vòng sẽ được cắt." />
+<Figure src="images/modeling_meshes_tools_loop_placement.png" caption="Bước 2: rê chuột để trượt vòng cạnh mới giữa hai vòng cũ." />
+
+## Hiểu
+
+### Loop Cut and Slide (<Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>)
+
+Chia một **hàng mặt** thành hai hoặc nhiều hàng song song bằng vòng cạnh mới. Làm theo hai bước:
+
+1. **Chọn hàng mặt:** rê chuột lên một cạnh **vuông góc** với hướng muốn cắt. Một đường xem trước hiện ra. Lăn chuột (hoặc gõ số, <Kbd>Page Up</Kbd>/<Kbd>Page Down</Kbd>) để tăng số đường cắt. Bấm <Kbd>LMB</Kbd> để sang bước 2.
+2. **Trượt:** rê chuột để dời vòng cạnh, bấm <Kbd>LMB</Kbd> để chốt. Bấm <Kbd>RMB</Kbd> để giữ vòng ở **chính giữa**.
+
+<Figure src="images/modeling_meshes_editing_edge_loopcut-slide_multicut.png" caption="Lăn chuột để cắt nhiều vòng cách đều." />
+
+Vòng cắt dừng lại ở **pole** (chỗ có tam giác hoặc n-gon) nơi hàng mặt kết thúc. Đây là lý do lưới toàn tứ giác dễ sửa hơn.
+
+Cũng có công cụ **Loop Cut** trên Toolbar, chỉ cần bấm <Kbd>LMB</Kbd> lên cạnh; số đường cắt chỉnh ở Tool Settings.
+
+### Edge Slide (<Kbd>G</Kbd> <Kbd>G</Kbd>)
+
+Chọn cạnh (thường là một edge loop với <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd>), bấm <Kbd>G</Kbd> **hai lần**: cạnh trượt **dọc theo bề mặt** sang hai bên, hình dáng không bị phồng hay lõm. Bấm <Kbd>E</Kbd> khi đang trượt để bật **Even** (giữ khoảng cách tuyệt đối thay vì tỉ lệ).
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_edge-slide_before.png"
+  after="images/modeling_meshes_editing_edge_edge-slide_after.png"
+  caption="Trước: các cạnh được chọn. Sau: cạnh đã trượt sang vị trí mới." />
+
+### Offset Edge Slide (<Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>)
+
+Tạo **hai cạnh mới kẹp hai bên** các cạnh đang chọn. Tiện để thêm cạnh đỡ cho góc sắc.
+
+<Callout type="tip" title="Loop cut để giữ góc sắc">
+Khi dùng Subdivision Surface (module sau), góc cạnh sẽ bị bo tròn. Thêm loop cut **sát** cạnh cần giữ sắc: vòng càng gần, góc càng sắc.
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube, <Kbd>Tab</Kbd>, bấm <Kbd>2</Kbd> (Edge).
+2. Bấm <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>, rê chuột lên một **cạnh đứng**: đường xem trước chạy ngang quanh Cube. Bấm <Kbd>LMB</Kbd> rồi <Kbd>RMB</Kbd>: vòng nằm chính giữa.
+3. <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> lần nữa, rê lên một **cạnh ngang**, lăn chuột lên để có **3** đường cắt, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>.
+4. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> lên vòng cạnh ngang ở bước 2 để chọn nó. Bấm <Kbd>G</Kbd> <Kbd>G</Kbd>, rê chuột lên trên rồi <Kbd>LMB</Kbd>: vòng trượt lên mà Cube không đổi dáng.
+5. So sánh: chọn lại vòng đó và bấm <Kbd>G</Kbd> <Kbd>Z</Kbd> một lần rồi rê: thành Cube bị phồng ra. Bấm <Kbd>RMB</Kbd> để hủy.
+
+**Tự kiểm tra:** Statistics hiện 28 mặt (từ 6 mặt gốc, sau hai lần cắt).
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+R">Tổ hợp nào chạy Loop Cut and Slide?</Question>
+  <Question kind="choice" answer="c">
+    Đang chọn vị trí cắt, làm sao để cắt 4 vòng cách đều?
+    <Option id="a">Bấm Ctrl + R bốn lần</Option>
+    <Option id="b">Giữ Shift</Option>
+    <Option id="c">Lăn chuột hoặc gõ số 4</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Bạn muốn dời một vòng cạnh lên cao mà thành vật không bị phồng. Dùng gì?
+    <Option id="a">G rồi Z</Option>
+    <Option id="b">G hai lần (Edge Slide)</Option>
+    <Option id="c">S rồi Z</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Loop Cut and Slide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/loopcut_slide.html): Smoothness, Falloff.
+- [Edge Slide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/edge_slide.html)
+- [Offset Edge Slide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/offset_edge_slide.html)
+- Bài tiếp theo: **L3.6** Bevel cạnh và đỉnh.

@@ -1,0 +1,112 @@
+---
+id: L3.7
+module: M3
+lang: vi
+title: "Knife, Bisect, Knife Project"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 7 phút
+prerequisites: [L3.2]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "K", action: "Knife: vẽ đường cắt tự do" }
+  - { keys: "Shift + K", action: "Knife chỉ cắt phần đang chọn" }
+  - { keys: "Space / Enter", action: "Áp dụng đường cắt Knife" }
+  - { keys: "C", action: "Khi dùng Knife: cắt xuyên cả mặt sau" }
+  - { keys: "Shift (giữ)", action: "Khi dùng Knife: hít vào trung điểm cạnh" }
+manualRefs:
+  - modeling/meshes/editing/mesh/knife_topology_tool.html
+  - modeling/meshes/editing/mesh/bisect.html
+  - modeling/meshes/editing/mesh/knife_project.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tự tay vẽ đường cắt lên lưới (Knife), bổ đôi lưới bằng một mặt phẳng (Bisect) và in hình một vật khác lên lưới (Knife Project).
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_meshes_tools_knife_line-active.png"
+  after="images/modeling_meshes_tools_knife_line-after.png"
+  caption="Trước: đang vẽ đường cắt (vàng) với các điểm mới (xanh). Sau: bấm Enter, đường cắt thành cạnh thật." />
+
+## Hiểu
+
+### Knife (<Kbd>K</Kbd>)
+
+Con trỏ đổi thành dao mổ. <Kbd>LMB</Kbd> để đặt từng điểm cắt (trên đỉnh, cạnh, mặt hay cả bên ngoài lưới). Đường vàng là cạnh sẽ được tạo. Xong bấm <Kbd>Space</Kbd> hoặc <Kbd>Enter</Kbd>; <Kbd>Esc</Kbd> để hủy.
+
+| Trong lúc cắt | Tác dụng |
+| --- | --- |
+| Kéo <Kbd>LMB</Kbd> | Cắt liên tục theo chuột |
+| Bấm đúp <Kbd>LMB</Kbd> | Khép vòng về điểm đầu |
+| <Kbd>RMB</Kbd> | Kết thúc đường hiện tại, bắt đầu đường mới |
+| Giữ <Kbd>Shift</Kbd> | Hít vào **trung điểm** cạnh |
+| Giữ <Kbd>Ctrl</Kbd> | Tạm bỏ hít |
+| <Kbd>C</Kbd> | **Cut Through**: cắt xuyên cả các mặt bị che |
+| <Kbd>X</Kbd> / <Kbd>Y</Kbd> / <Kbd>Z</Kbd> | Khóa đường cắt theo trục |
+| <Kbd>A</Kbd> | Khóa góc cắt theo bước góc |
+| <Kbd>S</Kbd> | Hiện số đo khoảng cách, góc |
+| <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> | Bỏ đoạn cắt vừa vẽ |
+
+<Kbd>Shift</Kbd> + <Kbd>K</Kbd> chỉ cắt các mặt đang được chọn.
+
+### Bisect (Mesh ‣ Bisect)
+
+Cắt phần đang chọn bằng **một mặt phẳng vô hạn**. Xoay góc nhìn sao cho mặt phẳng cắt hiện thành một đường (ví dụ nhìn Front để cắt ngang), rồi kéo <Kbd>LMB</Kbd> vẽ đường cắt. Giữ <Kbd>Ctrl</Kbd> để xoay theo bước 15°.
+
+Trong bảng Adjust Last Operation:
+- **Clear Inner / Clear Outer**: xóa một nửa (mũi tên vàng chỉ phía "Outer").
+- **Fill**: lấp mặt chỗ vừa cắt.
+- **Plane Point / Plane Normal**: chỉnh mặt phẳng bằng số.
+
+<Figure src="images/modeling_meshes_editing_mesh_bisect_example.png" caption="Bisect hay dùng để cắt bỏ một nửa trước khi làm đối xứng." />
+
+### Knife Project (Mesh ‣ Knife Project)
+
+Dùng một vật khác làm "khuôn cắt bánh": đường viền của nó được **chiếu theo hướng nhìn** lên lưới và tạo cạnh mới. Khuôn phải là Curve, Text hoặc mesh phẳng (không kín).
+
+1. Chọn vật nhận đường cắt, vào Edit Mode.
+2. <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> lên vật khuôn (trong Viewport hoặc Outliner).
+3. Nhìn thẳng sao cho khuôn nằm trước vật, chạy **Mesh ‣ Knife Project**.
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_knife-project_text-before.jpg"
+  after="images/modeling_meshes_editing_mesh_knife-project_text-after.jpg"
+  caption="Chiếu chữ (Text) lên một mặt cong: đường viền chữ thành cạnh trên lưới." />
+
+## Làm thử
+
+1. File mới, chọn Cube, <Kbd>Tab</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>. Bấm <Kbd>Numpad1</Kbd> (Front).
+2. Bấm <Kbd>K</Kbd>. Giữ <Kbd>Shift</Kbd> và bấm vào trung điểm cạnh trái của mặt trước, rồi trung điểm cạnh phải. Bấm <Kbd>Enter</Kbd>: mặt trước có một cạnh ngang mới.
+3. Bấm <Kbd>K</Kbd>, bấm <Kbd>C</Kbd> (Cut Through), vẽ một đường chéo qua Cube, <Kbd>Enter</Kbd>. Xoay góc nhìn: mặt sau cũng bị cắt.
+4. <Kbd>A</Kbd> chọn hết. **Mesh ‣ Bisect**, kéo <Kbd>LMB</Kbd> một đường thẳng đứng qua giữa Cube. Trong Adjust Last Operation bật **Clear Outer**: còn nửa Cube. Bật thêm **Fill**: chỗ cắt được lấp kín.
+
+**Tự kiểm tra:** sau bước 4 bạn có nửa khối hộp kín, không lỗ.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="K">Phím nào bật Knife?</Question>
+  <Question kind="choice" answer="c">
+    Đang vẽ đường cắt Knife, làm sao để hoàn tất?
+    <Option id="a">Bấm RMB</Option>
+    <Option id="b">Bấm Esc</Option>
+    <Option id="c">Bấm Space hoặc Enter</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bạn muốn khắc logo chữ lên thân chai. Công cụ nào phù hợp?
+    <Option id="a">Knife Project với một đối tượng Text</Option>
+    <Option id="b">Bisect</Option>
+    <Option id="c">Loop Cut</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Knife Topology Tool](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/knife_topology_tool.html)
+- [Bisect](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/bisect.html)
+- [Knife Project](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/knife_project.html)
+- Bài tiếp theo: **L3.8** Merge, Delete/Dissolve, Clean Up.

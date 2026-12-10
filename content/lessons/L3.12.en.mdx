@@ -1,0 +1,110 @@
+---
+id: L3.12
+module: M3
+lang: en
+title: "5.3 edge-loop tools (formerly LoopTools)"
+blenderVersion: "5.3"
+level: Basic
+duration: 8 min
+prerequisites: [L3.2, L3.8]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Alt + LMB", action: "Select an edge loop to work on" }
+manualRefs:
+  - modeling/meshes/editing/mesh/transform/index.html
+  - modeling/meshes/editing/mesh/transform/to_circle.html
+  - modeling/meshes/editing/mesh/transform/relax_edge_loops.html
+  - modeling/meshes/editing/mesh/transform/flatten.html
+  - modeling/meshes/editing/mesh/transform/space_edge_loops_evenly.html
+  - modeling/meshes/editing/mesh/transform/curve_edge_loops_between_selected.html
+  - modeling/meshes/editing/mesh/transform/fit_edge_loops_to_annotation.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the new **Mesh ‣ Transform** commands in Blender 5.3 to make loops circular, flatten them, space them evenly and smooth them, jobs that used to need LoopTools.
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_to_circle_example1a.png"
+  after="images/modeling_meshes_editing_mesh_to_circle_example1b.png"
+  caption="To Circle: a wobbly vertex loop (before) becomes a perfect circle (after)." />
+
+## Understand
+
+Before 5.3 these operations lived in the **LoopTools** add-on. Blender 5.3 brings them into core, under **Edit Mode ‣ Mesh ‣ Transform**:
+
+| 5.3 command | LoopTools equivalent | What it does |
+| --- | --- | --- |
+| **To Circle** | Circle | Shapes the selected vertices into a **circle** |
+| **Flatten** | Flatten | Presses vertices onto **one plane** |
+| **Space Edge Loops Evenly** | Space | **Evens out** vertex spacing along a loop, keeping its shape |
+| **Relax Edge Loops** | Relax | **Smooths** a bumpy edge loop |
+| **Curve Edge Loops Between Selected** | Curve | Bends unselected vertices along a **curve** through the selected ones |
+| **Fit Edge Loops To Annotation** | Gstretch | Bends loops to follow **Annotate strokes** |
+
+**Common settings** (in Adjust Last Operation):
+
+- **Factor**: strength, 0 leaves things unchanged, 1 applies fully.
+- **To Circle ‣ Method**: **Best Fit** (closest-fitting circle) or **Interior Fit** (stays inside, never pushes vertices outward). Also **Radius**, **Space Evenly**, **Flatten**.
+- **Flatten ‣ Method**: **Best Fit**, **Normal** (face direction), **View** (perpendicular to the view).
+- **Lock X/Y/Z**: stop vertices moving along that axis.
+- **Interpolation**: **Cubic** (smooth) or **Linear** (keeps straight segments).
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_transform_flatten_example-1.png"
+  after="images/modeling_meshes_editing_mesh_transform_flatten_example-2.png"
+  caption="Flatten with Best Fit: bumpy vertices are pressed flat." />
+
+<Callout type="note" title="On 5.2 LTS?">
+These commands **do not exist** in 5.2. Install **LoopTools** via **Edit ‣ Preferences ‣ Get Extensions**, then find it in the right-click menu ‣ **LoopTools** (Circle, Flatten, Space, Relax, Curve, Gstretch). Usage is similar.
+</Callout>
+
+<Callout type="tip" title="A round hole in a flat surface">
+The classic use: select a block of square faces, get its outline with **Select ‣ Select Loops ‣ Boundary of Selection**, run **To Circle**, then delete the inside. You get a round hole with clean quad topology.
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube, add **Mesh ‣ Grid**. <Kbd>Tab</Kbd>, <Kbd>Numpad7</Kbd>, press <Kbd>3</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Box-select (<Kbd>B</Kbd>) a **4 × 4** block of faces in the middle.
+3. **Select ‣ Select Loops ‣ Boundary of Selection**: only the square outline stays selected (Blender switches to Edge mode).
+4. **Mesh ‣ Transform ‣ To Circle**: the square outline becomes round.
+5. Reselect the 4 inner faces (Face mode, <Kbd>B</Kbd>), <Kbd>X</Kbd> ‣ **Faces**: a round hole.
+6. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the hole's rim. Nudge a few vertices with <Kbd>G</Kbd>, then run **Mesh ‣ Transform ‣ Relax Edge Loops** and raise **Iterations**: the loop is smooth again.
+7. Select a patch of faces on a **UV Sphere** and run **Mesh ‣ Transform ‣ Flatten**: that patch becomes flat.
+
+**Self-check:** the Grid has a round hole and the faces around it are still quads.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Where is To Circle in Blender 5.3?
+    <Option id="a">You must install the LoopTools add-on</Option>
+    <Option id="b">Edit Mode ‣ Mesh ‣ Transform ‣ To Circle</Option>
+    <Option id="c">Object Mode ‣ Object ‣ Transform</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Vertices along a loop are bunched up in places. Which command spaces them evenly while keeping the shape?
+    <Option id="a">Space Edge Loops Evenly</Option>
+    <Option id="b">Flatten</Option>
+    <Option id="c">Merge By Distance</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    You are on Blender 5.2 LTS and need To Circle. What do you do?
+    <Option id="a">There is no way</Option>
+    <Option id="b">Use Bevel</Option>
+    <Option id="c">Install LoopTools from Get Extensions and use Circle</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Transformation menu](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/index.html)
+- [To Circle](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/to_circle.html)
+- [Curve Edge Loops Between Selected](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/curve_edge_loops_between_selected.html)
+- [Fit Edge Loops To Annotation](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/fit_edge_loops_to_annotation.html)
+- Next lesson: **L3.13** Separate, split, subdivide.

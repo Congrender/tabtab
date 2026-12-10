@@ -1,0 +1,90 @@
+---
+id: L3.11
+module: M3
+lang: en
+title: "Symmetry in Edit Mode"
+blenderVersion: "5.3"
+level: Basic
+duration: 6 min
+prerequisites: [L3.7, L2.5]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + M", action: "Interactive Mirror across an axis" }
+manualRefs:
+  - modeling/meshes/editing/mesh/mirror.html
+  - modeling/meshes/editing/mesh/symmetrize.html
+  - modeling/meshes/editing/mesh/snap_symmetry.html
+  - modeling/meshes/tools/tool_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Build symmetrical things (faces, cars, chairs) while only modeling one half.
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_symmetrize_example-1.png"
+  after="images/modeling_meshes_editing_mesh_symmetrize_example-2.png"
+  caption="Symmetrize: one half is deleted and replaced by a mirror copy of the other." />
+
+## Understand
+
+Blender has four ways to keep symmetry in Edit Mode:
+
+| Tool | What it does | When to use it |
+| --- | --- | --- |
+| **Mirror** (<Kbd>Ctrl</Kbd> + <Kbd>M</Kbd>) | **Flips** the selection across an axis around the pivot point. Like scaling by -1 | Flipping a detail to the other side |
+| **Symmetrize** (Mesh ‣ Symmetrize) | Cuts at the origin, deletes one half, copies the other half over and welds the middle | One half looks good and you want it on the other side |
+| **Snap to Symmetry** (Mesh ‣ Snap to Symmetry) | Moves each vertex pair to perfectly symmetrical positions | A "nearly symmetrical" mesh that drifted a little |
+| **Mesh Symmetry** (the butterfly X Y Z buttons in the header) | Edit one side and the matching vertices on the other side **follow** | While tweaking individual vertices |
+
+**Using Mirror:** set the pivot point (L2.5), press <Kbd>Ctrl</Kbd> + <Kbd>M</Kbd>, then <Kbd>X</Kbd>, <Kbd>Y</Kbd> or <Kbd>Z</Kbd> for the axis, <Kbd>LMB</Kbd> to confirm.
+
+**Using Symmetrize:** select all (<Kbd>A</Kbd>), **Mesh ‣ Symmetrize**, pick the **Direction** in Adjust Last Operation. For example **-X to +X** deletes the +X side and replaces it with a mirror of the -X side. The symmetry plane passes through the object's **origin**, so the origin must be centered.
+
+<Callout type="warning" title="Mirror can flip normals">
+After Mirror, normals often end up flipped. Turn on Face Orientation to check and use <Kbd>Shift</Kbd> + <Kbd>N</Kbd> (L3.10) to fix them.
+</Callout>
+
+<Callout type="note" title="Mesh Symmetry needs an exactly symmetrical mesh">
+The symmetry buttons only find matching vertices when both sides line up exactly. If the mesh drifted, run **Snap to Symmetry** first. The most robust approach is the **Mirror modifier** (Modifiers module).
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube, add **Mesh ‣ Monkey**. <Kbd>Tab</Kbd>, press <Kbd>1</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Press <Kbd>Numpad1</Kbd>. Enable the **X** (butterfly) button at the top right of the header.
+3. Select a vertex on the left ear, press <Kbd>G</Kbd> and pull outward: the right ear follows. <Kbd>LMB</Kbd>.
+4. Turn the **X** button off. Pull a left-ear vertex again: this time only one side changes.
+5. <Kbd>A</Kbd>, **Mesh ‣ Symmetrize**. In Adjust Last Operation try **+X to -X** and **-X to +X**: each time one ear is replaced by the other.
+6. Add a small Cube to the left of the head in the same Edit Mode (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Cube, <Kbd>S</Kbd> <Kbd>0.2</Kbd>, <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>-1.5</Kbd>). Set the pivot to **3D Cursor** (at the origin) and press <Kbd>Ctrl</Kbd> + <Kbd>M</Kbd> <Kbd>X</Kbd> <Kbd>Enter</Kbd>: the Cube jumps to the right side. Set the pivot back to Median Point.
+
+**Self-check:** after step 5 both ears are perfectly symmetrical.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+M">Which shortcut runs Mirror in Edit Mode?</Question>
+  <Question kind="choice" answer="b">
+    The left half of a face looks good, the right half doesn't. Quickest way to copy the left half over?
+    <Option id="a">Ctrl + M</Option>
+    <Option id="b">Mesh ‣ Symmetrize</Option>
+    <Option id="c">Snap to Symmetry</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Where does Symmetrize cut the mesh?
+    <Option id="a">At the object's origin</Option>
+    <Option id="b">At the 3D Cursor</Option>
+    <Option id="c">At the active vertex</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Mirror](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/mirror.html)
+- [Symmetrize](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/symmetrize.html)
+- [Snap to Symmetry](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/snap_symmetry.html)
+- [Mesh Symmetry options](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/tool_settings.html): Topology Mirror.
+- Next lesson: **L3.12** 5.3 edge-loop tools.

@@ -1,0 +1,101 @@
+---
+id: L3.6
+module: M3
+lang: en
+title: "Beveling edges and vertices"
+blenderVersion: "5.3"
+level: Basic
+duration: 12 min
+prerequisites: [L3.5, L2.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + B", action: "Bevel Edges" }
+  - { keys: "Shift + Ctrl + B", action: "Bevel Vertices" }
+  - { keys: "Wheel", action: "While beveling: change Segments" }
+  - { keys: "C", action: "While beveling: toggle Clamp Overlap" }
+manualRefs:
+  - modeling/meshes/editing/edge/bevel.html
+  - modeling/meshes/editing/vertex/bevel_vertices.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Round off or chamfer edges and corners so objects look real. Nothing in real life is infinitely sharp.
+
+## Watch
+
+<Figure src="images/modeling_meshes_editing_edge_bevel_cubes.png" caption="A Cube without bevel (left) and with bevel (right): light catching the beveled edges makes it look real." />
+
+## Understand
+
+Select vertices, edges or faces, then:
+
+| Key | Command | Effect |
+| --- | --- | --- |
+| <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> | **Bevel Edges** | Bevel the selected edges (and corners where 3+ edges meet) |
+| <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> | **Bevel Vertices** | Only bevel the corners at the vertices; edges stay |
+
+Then **move the mouse** to widen, **scroll** to add segments, <Kbd>LMB</Kbd> or <Kbd>Enter</Kbd> to confirm.
+
+<Figure src="images/modeling_meshes_editing_edge_bevel_example-1.png" caption="Before beveling." />
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_bevel_example-2.png"
+  after="images/modeling_meshes_editing_edge_bevel_example-3.png"
+  caption="Before: wider bevel (1 segment, a flat chamfer). After: more segments, a rounded edge." />
+
+**Keys while beveling** (shown in the Status Bar): press a key to pick a setting, then move the mouse or type a number.
+
+| Key | Setting |
+| --- | --- |
+| <Kbd>A</Kbd> | **Width** of the bevel |
+| <Kbd>S</Kbd> | **Segments**: more is rounder |
+| <Kbd>P</Kbd> | **Profile Shape**: 0.5 is a circular arc; near 1 bulges out, near 0 curves in |
+| <Kbd>V</Kbd> | **Affect**: Vertices or Edges |
+| <Kbd>M</Kbd> | **Width Type**: Offset, Width, Depth, Percent, Absolute |
+| <Kbd>C</Kbd> | **Clamp Overlap**: stop bevels from overlapping |
+| <Kbd>H</Kbd> | **Harden Normals**: keeps large flat faces shading cleanly |
+
+Every setting can still be changed in the **Adjust Last Operation** panel after confirming.
+
+<Callout type="warning" title="Uneven bevel? Check the scale">
+If the object has different scale per axis (L2.10), Edit Mode bevel is still even, but the **Bevel modifier** will be skewed. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** first.
+</Callout>
+
+<Callout type="tip" title="Destructive or not">
+Ctrl B changes the mesh directly (only Undo brings it back). To keep it adjustable, use the **Bevel modifier** (covered in the Modifiers module).
+</Callout>
+
+## Try it
+
+1. New file, select the Cube, <Kbd>Tab</Kbd>, press <Kbd>2</Kbd> (Edge), <Kbd>A</Kbd> to select all.
+2. Press <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>, move the mouse a little, scroll up to **Segments** = 3, <Kbd>LMB</Kbd>.
+3. In Adjust Last Operation type **Width** = 0.1 m. Try **Shape** = 1 then 0 to see bulging and concave edges, then back to 0.5.
+4. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> back to a plain Cube. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, select **only the 4 vertical edges** (hold <Kbd>Shift</Kbd>).
+5. <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>, move out, scroll to Segments = 8, <Kbd>LMB</Kbd>: the Cube becomes a rounded block like a bar of soap.
+6. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>. Press <Kbd>1</Kbd>, select one corner vertex, <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> and move the mouse: only that corner is clipped.
+
+**Self-check:** in step 5, from the top (<Kbd>Numpad7</Kbd>) all four corners are equally round.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+B">Which shortcut runs Bevel Edges?</Question>
+  <Question kind="choice" answer="b">
+    The bevel looks flat and you want it rounder. What do you change?
+    <Option id="a">Increase Width</Option>
+    <Option id="b">Increase Segments (scroll)</Option>
+    <Option id="c">Enable Clamp Overlap</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    You only want to clip one sharp corner, not the edges leading to it. Which command?
+    <Option id="a">Shift + Ctrl + B (Bevel Vertices)</Option>
+    <Option id="b">Ctrl + B on all edges</Option>
+    <Option id="c">Inset</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Bevel](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/bevel.html): Miter, Intersection Type, Custom Profile.
+- Next lesson: **L3.7** Knife, bisect, knife project.

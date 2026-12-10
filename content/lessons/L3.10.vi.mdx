@@ -1,0 +1,105 @@
+---
+id: L3.10
+module: M3
+lang: vi
+title: "Normals và Shade Smooth/Flat"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 9 phút
+prerequisites: [L3.9, L1.6]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + N", action: "Recalculate Outside: lật normal hướng ra ngoài" }
+  - { keys: "Shift + Ctrl + N", action: "Recalculate Inside: lật normal hướng vào trong" }
+  - { keys: "Alt + N", action: "Menu Normals (Edit Mode)" }
+manualRefs:
+  - modeling/meshes/editing/mesh/normals.html
+  - modeling/meshes/editing/face/shading.html
+  - scene_layout/object/editing/shading.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **normal** (hướng mặt) và cách Blender dùng nó để tô bóng; sửa mặt bị lật; làm vật trông mượt hoặc góc cạnh tùy ý.
+
+## Xem
+
+<BeforeAfter
+  before="images/scene-layout_object_editing_shading_example-flat.png"
+  after="images/scene-layout_object_editing_shading_example-smooth.png"
+  caption="Cùng một lưới: Shade Flat (trái) thấy rõ từng mặt, Shade Smooth (phải) trông mượt. Viền ngoài vẫn gãy khúc." />
+
+## Hiểu
+
+### Normal là gì
+
+Mỗi mặt có một **mặt trước** và **mặt sau**. **Normal** là mũi tên vuông góc chỉ ra phía mặt trước. Blender dùng normal để tính ánh sáng chiếu lên mặt. Nếu normal bị **lật vào trong**, mặt sẽ tối lạ, Bevel, Solidify và in 3D cũng sai.
+
+**Cách xem:**
+- **Overlays ‣ Face Orientation** (bài L1.6): mặt sau tô **đỏ**. Thấy đỏ ở mặt ngoài vật là normal bị lật.
+- Trong Edit Mode: **Overlays ‣ Mesh Edit Mode ‣ Normals** để vẽ các đoạn thẳng chỉ hướng normal.
+
+**Cách sửa** (Edit Mode, chọn mặt):
+
+| Phím / Menu | Tác dụng |
+| --- | --- |
+| <Kbd>Shift</Kbd> + <Kbd>N</Kbd> | **Recalculate Outside**: tự lật cho mọi mặt hướng ra ngoài. Dùng nhiều nhất |
+| <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>N</Kbd> | **Recalculate Inside**: hướng vào trong (ví dụ mặt trong căn phòng) |
+| **Mesh ‣ Normals ‣ Flip** | Lật đúng những mặt đang chọn |
+| <Kbd>Alt</Kbd> + <Kbd>N</Kbd> | Mở menu Normals đầy đủ |
+
+### Shade Smooth và Shade Flat
+
+Đây chỉ là **cách tô bóng**, không thay đổi hình dạng lưới.
+
+| Lệnh | Kết quả | Hợp với |
+| --- | --- | --- |
+| **Shade Flat** | Mỗi mặt một màu đều, cạnh thấy rõ | Máy móc, pha lê, low-poly |
+| **Shade Smooth** | Bóng chuyển mượt giữa các mặt | Vật tròn, hữu cơ |
+| **Shade Auto Smooth** | Mượt ở vùng phẳng dịu, giữ sắc ở góc gắt hơn **Angle** | Hầu hết vật cứng có bo cạnh |
+
+Ở Object Mode: **Object ‣ Shade Smooth / Shade Auto Smooth / Shade Flat** (hoặc chuột phải). Ở Edit Mode: **Face ‣ Shade Smooth / Shade Flat** cho từng mặt chọn.
+
+<Callout type="note" title="Shade Auto Smooth thêm một modifier">
+Lệnh này thêm modifier **Smooth by Angle** (luôn đứng cuối danh sách modifier). Chỉnh **Angle** trong modifier đó. Shade Smooth hoặc Shade Flat sẽ xóa modifier này đi.
+</Callout>
+
+<Callout type="tip" title="Smooth mà vẫn có cạnh sắc">
+Sau khi Shade Smooth, chọn cạnh muốn sắc trong Edit Mode và dùng **Edge ‣ Mark Sharp**. Bóng sẽ gãy đúng ở cạnh đó.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube, thêm **UV Sphere**. Chuột phải ‣ **Shade Smooth**: quả cầu mượt. Chuột phải ‣ **Shade Flat**: lại thấy từng mặt.
+2. Thêm một **Cylinder** bên cạnh (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd>). **Shade Smooth**: nắp tròn bị bóng lem xấu ở mép. Đổi sang **Object ‣ Shade Auto Smooth**: thân mượt, mép nắp sắc.
+3. Chọn Cylinder, <Kbd>Tab</Kbd>, bấm <Kbd>3</Kbd>, chọn mặt nắp trên. **Mesh ‣ Normals ‣ Flip**.
+4. Bật **Overlays ‣ Face Orientation**: nắp trên màu đỏ. Bấm <Kbd>A</Kbd> rồi <Kbd>Shift</Kbd> + <Kbd>N</Kbd>: hết đỏ.
+5. Tắt Face Orientation.
+
+**Tự kiểm tra:** không còn mặt đỏ nào; thân Cylinder mượt, mép nắp sắc.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+N">Phím tắt nào lật mọi normal hướng ra ngoài?</Question>
+  <Question kind="choice" answer="b">
+    Shade Smooth có làm thay đổi số mặt hay hình dạng lưới không?
+    <Option id="a">Có, nó thêm mặt để làm tròn</Option>
+    <Option id="b">Không, chỉ thay đổi cách tô bóng</Option>
+    <Option id="c">Có, nó gộp các mặt phẳng</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Một chiếc cốc cần thân mượt nhưng mép miệng sắc. Cách nhanh nhất?
+    <Option id="a">Shade Flat</Option>
+    <Option id="b">Shade Smooth</Option>
+    <Option id="c">Shade Auto Smooth và chỉnh Angle</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Editing Normals](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html): custom split normals.
+- [Shade Smooth & Flat](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/shading.html)
+- [Object Shading](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/shading.html): Shade Auto Smooth.
+- Bài tiếp theo: **L3.11** Đối xứng trong Edit Mode.

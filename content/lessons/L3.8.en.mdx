@@ -1,0 +1,115 @@
+---
+id: L3.8
+module: M3
+lang: en
+title: "Merge, delete/dissolve, clean up"
+blenderVersion: "5.3"
+level: Basic
+duration: 11 min
+prerequisites: [L3.5]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "M", action: "Merge menu (At Center, At Cursor, By Distance…)" }
+  - { keys: "X / Delete", action: "Delete menu in Edit Mode" }
+  - { keys: "Ctrl + X", action: "Dissolve the selection (by select mode)" }
+manualRefs:
+  - modeling/meshes/editing/mesh/merge.html
+  - modeling/meshes/editing/mesh/delete.html
+  - modeling/meshes/editing/mesh/cleanup.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Merge vertices, remove extra geometry without leaving holes, and clean up messy meshes in one click.
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_delete_edge-loop-before.png"
+  after="images/modeling_meshes_editing_mesh_delete_edge-loop-after.png"
+  caption="Deleting an edge loop with X ‣ Edge Loops: the loop is gone and the surface stays closed." />
+
+## Understand
+
+### Delete vs. dissolve: does it leave a hole?
+
+Press <Kbd>X</Kbd> (or <Kbd>Delete</Kbd>) in Edit Mode for the menu:
+
+| Command | Result |
+| --- | --- |
+| **Vertices / Edges / Faces** | **Deletes** the selection and every face using it: **leaves a hole** |
+| **Only Faces**, **Only Edges & Faces** | Deletes faces (and edges) but keeps the vertices |
+| **Dissolve Vertices / Edges / Faces** | **Dissolves**: removes the selection but joins the surrounding faces, **the surface stays closed** (often making n-gons) |
+| **Limited Dissolve** | Removes unneeded edges on flat areas, below an angle limit |
+| **Edge Loops** | Removes the selected edge loop and joins both sides |
+| **Collapse Edges & Faces** | Collapses each selected patch into one vertex |
+
+<Kbd>Ctrl</Kbd> + <Kbd>X</Kbd> is a quick dissolve for the current select mode.
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_delete_limited-dissolve-before.png"
+  after="images/modeling_meshes_editing_mesh_delete_limited-dissolve-after.png"
+  caption="Limited Dissolve: unneeded edges on flat areas are removed." />
+
+### Merge (<Kbd>M</Kbd>)
+
+Merges the selected vertices into **one vertex**:
+
+| Type | New vertex is placed at |
+| --- | --- |
+| **At Center** | The average of the vertex positions |
+| **At Cursor** | The 3D Cursor |
+| **At First / At Last** | The first / last selected vertex (Vertex mode only) |
+| **Collapse** | Each connected island becomes one vertex |
+| **By Distance** | Merges vertices closer than **Merge Distance**. Used to clean up duplicates |
+
+<Callout type="tip" title="Merge By Distance: the cure for messy meshes">
+Downloaded or imported meshes often have duplicate vertices on top of each other, causing odd marks with Shade Smooth or Bevel. Select all (<Kbd>A</Kbd>) and <Kbd>M</Kbd> ‣ **By Distance**. Blender reports how many vertices were removed in the Status Bar.
+</Callout>
+
+### Mesh ‣ Clean Up
+
+| Command | Cleans up |
+| --- | --- |
+| **Delete Loose** | Stray vertices and edges connected to nothing |
+| **Decimate Geometry** | Reduces the face count by a Ratio while keeping the shape |
+| **Degenerate Dissolve** | Edges that are too short, faces that are too small |
+| **Make Planar Faces** | Flattens warped faces |
+| **Fill Holes** | Fills small holes |
+
+## Try it
+
+1. New file, select the Cube, <Kbd>Tab</Kbd>. <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> a horizontal loop in the middle (<Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>).
+2. The new loop is selected. Press <Kbd>X</Kbd> ‣ **Edges**: the Cube gets a band-shaped hole. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+3. Press <Kbd>X</Kbd> ‣ **Dissolve Edges**: the loop is gone and the Cube is still closed. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+4. Press <Kbd>1</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, select the two corner vertices of one top edge. <Kbd>M</Kbd> ‣ **At Center**: two vertices become one and the Cube gets a sloped roof.
+5. <Kbd>A</Kbd> to select all, <Kbd>Shift</Kbd> + <Kbd>D</Kbd> then <Kbd>RMB</Kbd> right away: the copy sits exactly on top (duplicate vertices!).
+6. <Kbd>A</Kbd>, <Kbd>M</Kbd> ‣ **By Distance**. Read the "Removed … vertices" message in the Status Bar.
+
+**Self-check:** after step 6 Statistics shows the same vertex count as before step 5.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="M">Which key opens the Merge menu in Edit Mode?</Question>
+  <Question kind="choice" answer="b">
+    You want to remove an extra edge loop without making a hole. Which command?
+    <Option id="a">X ‣ Edges</Option>
+    <Option id="b">X ‣ Dissolve Edges (or Edge Loops)</Option>
+    <Option id="c">X ‣ Only Faces</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    An imported model shows odd marks with Shade Smooth; you suspect duplicate vertices. What do you do?
+    <Option id="a">Select all, M ‣ By Distance</Option>
+    <Option id="b">Ctrl + X</Option>
+    <Option id="c">Decimate Geometry</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Merge](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/merge.html)
+- [Deleting & Dissolving](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/delete.html): Face Split, Tear Boundaries.
+- [Clean Up](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html)
+- Next lesson: **L3.9** Making faces: fill, grid fill, bridge.

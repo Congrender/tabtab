@@ -1,0 +1,94 @@
+---
+id: L3.4
+module: M3
+lang: en
+title: "Inset faces"
+blenderVersion: "5.3"
+level: Basic
+duration: 6 min
+prerequisites: [L3.3]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "I", action: "Inset Faces (press I again: individual faces)" }
+  - { keys: "Ctrl (hold)", action: "While insetting: adjust depth" }
+  - { keys: "O", action: "While insetting: toggle Outset" }
+manualRefs:
+  - modeling/meshes/editing/face/inset_faces.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Create a border of new faces inside the selected faces, the usual step before an extrude for window frames, buttons or the inside of a mug.
+
+## Watch
+
+<Figure src="images/modeling_meshes_editing_face_inset-faces_before.png" caption="Faces selected." />
+<BeforeAfter
+  before="images/modeling_meshes_editing_face_inset-faces_after.png"
+  after="images/modeling_meshes_editing_face_inset-faces_after-2.png"
+  caption="Before: an inset using only Thickness. After: a second inset using Depth." />
+
+## Understand
+
+**Inset** (<Kbd>I</Kbd>, **Face ‣ Inset Faces**, or the Toolbar tool) creates **a ring of border faces** around the selection. Move the mouse to set the border thickness: the thicker the border, the smaller the middle.
+
+**While insetting:**
+
+| Key | Effect |
+| --- | --- |
+| Move the mouse | Border **Thickness** |
+| Hold <Kbd>Ctrl</Kbd> | **Depth**: raise or lower the middle |
+| <Kbd>I</Kbd> | **Individual**: inset each face separately instead of the whole patch |
+| <Kbd>O</Kbd> | **Outset**: the border grows outward instead of inward |
+| <Kbd>B</Kbd> | **Boundary**: also make borders at open edges |
+| <Kbd>LMB</Kbd> / <Kbd>Enter</Kbd> | Confirm. <Kbd>RMB</Kbd> / <Kbd>Esc</Kbd> cancels |
+
+Afterwards the **Adjust Last Operation** panel lets you type exact values and set options: **Offset Even** (keeps the border even, on by default), **Edge Rail**, **Select Outer** (select the border instead of the middle).
+
+<Callout type="tip" title="The classic combo: inset, then extrude">
+<Kbd>I</Kbd> for the border, then <Kbd>E</Kbd> to push the middle in (negative value) or out. That is how you make window openings, drawers, mug interiors and buttons.
+</Callout>
+
+<Callout type="note" title="Several patches at once">
+You can inset several separate selections in one go. Each connected patch is treated as one unit unless you enable Individual.
+</Callout>
+
+## Try it
+
+**A hollow box:**
+
+1. New file, select the Cube, <Kbd>Tab</Kbd>, press <Kbd>3</Kbd> (Face), <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Click the Cube's **top face**. Press <Kbd>I</Kbd> and move the mouse inward until the border is about 0.1 m, then <Kbd>LMB</Kbd>.
+3. Press <Kbd>E</Kbd> and type <Kbd>-1.8</Kbd> <Kbd>Enter</Kbd>: the middle sinks, giving a box with thick walls.
+
+**Windows:**
+
+4. <Kbd>Tab</Kbd> out, add **Mesh ‣ Grid** away from the box (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>5</Kbd>), stand it up with <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd>.
+5. <Kbd>Tab</Kbd>, Face mode, select a few separate faces with <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>.
+6. Press <Kbd>I</Kbd>, then <Kbd>I</Kbd> again (Individual), move the mouse, <Kbd>LMB</Kbd>. Press <Kbd>E</Kbd> <Kbd>-0.05</Kbd> <Kbd>Enter</Kbd>: each face becomes a recessed window.
+
+**Self-check:** the box from step 3 is hollow with even walls; each window has its own frame.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="I">Which key runs Inset Faces?</Question>
+  <Question kind="choice" answer="b">
+    While insetting three separate faces you want a frame on each. Which key?
+    <Option id="a">B</Option>
+    <Option id="b">I again</Option>
+    <Option id="c">O</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which order makes a mug interior with thick walls?
+    <Option id="a">Select top face ‣ Inset ‣ Extrude down</Option>
+    <Option id="b">Select top face ‣ Extrude down ‣ Inset</Option>
+    <Option id="c">Select bottom face ‣ Inset</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Inset Faces](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/inset_faces.html): pictures of Offset Even and Edge Rail.
+- Next lesson: **L3.5** Loop cut and edge slide.

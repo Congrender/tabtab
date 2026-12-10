@@ -1,0 +1,107 @@
+---
+id: L3.14
+module: M3
+lang: vi
+title: "Topology tốt; dự án: cái cốc và cái ghế"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 25 phút
+prerequisites: [L3.4, L3.5, L3.9, L3.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Alt + J", action: "Triangles to Quads: gộp tam giác thành tứ giác" }
+  - { keys: "I", action: "Inset" }
+  - { keys: "E", action: "Extrude" }
+  - { keys: "Ctrl + R", action: "Loop Cut" }
+manualRefs:
+  - modeling/meshes/structure.html
+  - modeling/meshes/editing/face/triangles_quads.html
+  - modeling/meshes/mesh_analysis.html
+  - modeling/meshes/retopology.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu thế nào là **topology tốt** (cách sắp xếp đỉnh, cạnh, mặt), rồi dùng các công cụ của Module 3 để dựng hai vật thật: một cái cốc và một cái ghế.
+
+## Xem
+
+<Figure src="images/modeling_meshes_structure_edge-face-loops.png" caption="Edge loop (1, 2) và face loop (3, 4). Loop 2 và 4 dừng lại ở pole." />
+
+## Hiểu
+
+**Topology** là cách các mặt nối với nhau. Hai lưới có thể cùng hình dạng nhưng topology khác nhau, và topology quyết định lưới có dễ sửa, bo mượt và biến dạng đẹp hay không.
+
+**Năm nguyên tắc cho người mới:**
+
+1. **Ưu tiên tứ giác (quad).** Quad cho phép Loop Cut, chọn loop, Subdivision chạy đúng. Tam giác luôn phẳng nhưng chặn loop.
+2. **N-gon chỉ ở chỗ phẳng, không biến dạng**, như đáy cốc hay mặt bàn. Trên bề mặt cong hoặc chỗ sẽ uốn, n-gon gây bóng lỗi.
+3. **Edge loop chạy theo dáng vật.** Ở nhân vật, loop chạy theo cơ và nếp gấp; ở đồ vật, loop chạy quanh các khúc cong.
+4. **Hiểu pole.** Đỉnh nối 3, 5 cạnh trở lên là **pole**; loop dừng lại ở đó. Pole không xấu, nhưng nên đặt ở chỗ phẳng, ít biến dạng.
+5. **Mật độ đều**, dày hơn ở chỗ cần chi tiết hoặc sẽ uốn cong nhiều.
+
+**Công cụ kiểm tra:**
+
+| Công cụ | Dùng để |
+| --- | --- |
+| **Overlays ‣ Statistics** | Đếm đỉnh, cạnh, mặt, tam giác |
+| **Select ‣ Select All by Trait ‣ Faces by Sides** | Tìm mọi mặt không phải tứ giác (đặt Number of Vertices = 4, Type = Not Equal To) |
+| **Select ‣ Select All by Trait ‣ Poles by Count** | Tìm pole |
+| **Face ‣ Triangles to Quads** (<Kbd>Alt</Kbd> + <Kbd>J</Kbd>) | Gộp các cặp tam giác thành tứ giác |
+| **Overlays ‣ Mesh Analysis** | Tô màu độ dày, mặt méo, giao nhau (hữu ích khi in 3D) |
+| **Properties ‣ Data ‣ Remesh** | Tạo lại lưới đồng đều (Voxel, Quad), dùng cho sculpt hoặc dọn lưới scan |
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_face_triangles-quads_before.png"
+  after="images/modeling_meshes_editing_face_triangles-quads_after.png"
+  caption="Triangles to Quads (Alt J): các cặp tam giác được gộp thành tứ giác." />
+
+## Làm thử
+
+### Dự án 1: cái cốc
+
+1. File mới, xóa Cube. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Cylinder**, trong Adjust Last Operation đặt **Vertices** = 16, **Radius** = 0.4 m, **Depth** = 1 m.
+2. <Kbd>Tab</Kbd>, bấm <Kbd>3</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>. Chọn **mặt trên**, <Kbd>I</Kbd> rồi gõ <Kbd>0.05</Kbd> <Kbd>Enter</Kbd>.
+3. <Kbd>E</Kbd> rồi gõ <Kbd>-0.9</Kbd> <Kbd>Enter</Kbd>: lòng cốc, đáy dày 0.1 m.
+4. Bấm <Kbd>2</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>, rê lên một **cạnh đứng** ở thành ngoài, lăn chuột để có **2** đường cắt, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>. Thành ngoài giờ có 3 hàng mặt.
+5. <Kbd>Numpad1</Kbd>. Bấm <Kbd>3</Kbd>, chọn một mặt ở **hàng trên** và một mặt ở **hàng dưới** thuộc cùng cột chính giữa (<Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>).
+6. <Kbd>E</Kbd> rồi gõ <Kbd>0.25</Kbd> <Kbd>Enter</Kbd>: hai mẩu nhô ra.
+7. Vẫn chọn hai mặt đầu mẩu, chạy **Edge ‣ Bridge Edge Loops**. Trong Adjust Last Operation đặt **Number of Cuts** = 4, **Interpolation** = **Blend Path**, tăng **Smoothness** tới khi quai cong đẹp.
+8. <Kbd>Tab</Kbd> ra, chuột phải ‣ **Shade Auto Smooth**.
+
+### Dự án 2: cái ghế đẩu tựa lưng
+
+9. File mới. Chọn Cube, ở Sidebar đặt **Dimensions** = `0.5`, `0.5`, `0.06` và **Location Z** = `0.45`. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+10. <Kbd>Tab</Kbd>, <Kbd>A</Kbd>, **Edge ‣ Subdivide**, **Number of Cuts** = 2: mỗi mặt chia thành lưới 3 × 3.
+11. Bấm <Kbd>3</Kbd>, xoay nhìn từ dưới (<Kbd>Ctrl</Kbd> + <Kbd>Numpad7</Kbd>), chọn **4 ô góc** của mặt đáy. <Kbd>E</Kbd> rồi gõ <Kbd>0.42</Kbd> <Kbd>Enter</Kbd>: bốn chân mọc xuống.
+12. Nhìn từ trên (<Kbd>Numpad7</Kbd>), chọn **3 ô hàng sau** của mặt ngồi. <Kbd>E</Kbd> rồi gõ <Kbd>0.5</Kbd> <Kbd>Enter</Kbd>: lưng tựa.
+13. Chọn hết (<Kbd>A</Kbd>), <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> với **Width** nhỏ (khoảng 0.01 m) và **Segments** = 2 để vát nhẹ mọi cạnh.
+
+**Tự kiểm tra:** ở ghế, chạy **Select All by Trait ‣ Faces by Sides** với Number of Vertices = 4, Type = Not Equal To: thân ghế gần như không có mặt nào được chọn ngoài các góc vát. Ở cốc, chỉ đáy là một n-gon phẳng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+J">Phím tắt nào gộp tam giác thành tứ giác?</Question>
+  <Question kind="choice" answer="b">
+    Vì sao Loop Cut không chạy hết vòng quanh vật mà dừng giữa chừng?
+    <Option id="a">Vì Scale chưa Apply</Option>
+    <Option id="b">Vì gặp tam giác, n-gon hoặc pole</Option>
+    <Option id="c">Vì đang ở Object Mode</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Chỗ nào chấp nhận được một n-gon?
+    <Option id="a">Khớp gối nhân vật</Option>
+    <Option id="b">Bề mặt cong của quả bóng</Option>
+    <Option id="c">Đáy phẳng của chiếc cốc</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Mesh Structure: Loops và Poles](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)
+- [Triangles to Quads](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/triangles_quads.html)
+- [Mesh Analysis](https://docs.blender.org/manual/en/latest/modeling/meshes/mesh_analysis.html)
+- [Remeshing](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html)
+- Bạn đã xong Module 3. Tiếp theo: **Module 4** Modifier.

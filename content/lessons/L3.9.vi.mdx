@@ -1,0 +1,95 @@
+---
+id: L3.9
+module: M3
+lang: vi
+title: "Tạo mặt: Fill, Grid Fill, Bridge Edge Loops"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 6 phút
+prerequisites: [L3.8]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "F", action: "Tạo cạnh/mặt từ đỉnh hoặc cạnh đang chọn" }
+  - { keys: "Alt + F", action: "Fill: lấp vòng cạnh bằng tam giác" }
+manualRefs:
+  - modeling/meshes/editing/vertex/make_face_edge.html
+  - modeling/meshes/editing/face/fill.html
+  - modeling/meshes/editing/face/grid_fill.html
+  - modeling/meshes/editing/edge/bridge_edge_loops.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Lấp lỗ và nối các phần lưới với nhau bằng mặt mới, chọn đúng công cụ để có tứ giác gọn gàng.
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_bridge-edge-loops_simple-before.png"
+  after="images/modeling_meshes_editing_edge_bridge-edge-loops_simple-after.png"
+  caption="Bridge Edge Loops: nối hai vòng cạnh bằng một ống mặt." />
+
+## Hiểu
+
+| Công cụ | Phím / Menu | Tạo ra |
+| --- | --- | --- |
+| **New Edge/Face from Vertices** | <Kbd>F</Kbd> | 2 đỉnh: một cạnh. 3–4 đỉnh: một mặt. Nhiều hơn: **một n-gon** |
+| **Fill** | <Kbd>Alt</Kbd> + <Kbd>F</Kbd> | Lấp vòng cạnh kín bằng **tam giác**; hỗ trợ cả lỗ bên trong |
+| **Grid Fill** | **Face ‣ Grid Fill** | Lấp vòng cạnh gần chữ nhật bằng **lưới tứ giác** |
+| **Bridge Edge Loops** | **Edge ‣ Bridge Edge Loops** | Nối hai hoặc nhiều vòng cạnh bằng dải mặt |
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_vertex_make-face-edge_edge-simple-before.png"
+  after="images/modeling_meshes_editing_vertex_make-face-edge_edge-simple-after.png"
+  caption="F với hai cạnh đối diện: tạo một mặt nối chúng." />
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_face_grid-fill_before.png"
+  after="images/modeling_meshes_editing_face_grid-fill_after.png"
+  caption="Grid Fill: vòng cạnh được lấp bằng lưới tứ giác đều." />
+
+**Grid Fill** cho kết quả đẹp nhất khi hai cặp cạnh đối diện có số đỉnh bằng nhau. Chỉnh **Span** (số cột) và **Offset** (xoay lưới) trong Adjust Last Operation. Nếu báo lỗi "Loops are not connected by wire/boundary edges", nghĩa là các chuỗi cạnh chưa nối kín.
+
+**Bridge Edge Loops** có các tùy chọn: **Number of Cuts** (thêm vòng ở giữa), **Interpolation** (Linear, Blend Path, Blend Surface để uốn cong), **Twist** (xoắn ống), **Merge** (gộp thay vì nối).
+
+<Callout type="tip" title="Chọn công cụ nào?">
+Lỗ tròn hay chữ nhật cần mặt đẹp để Subdivision: **Grid Fill**. Mặt phẳng không bao giờ biến dạng: <Kbd>F</Kbd> (n-gon) là đủ. Nối tay áo vào thân, hai ống với nhau: **Bridge**. Fill tam giác thường chỉ dùng khi không quan tâm topology.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Cylinder**, trong bảng Adjust Last Operation đặt **Cap Fill Type** = **Nothing**: ống hở hai đầu.
+2. <Kbd>Tab</Kbd>, bấm <Kbd>2</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> lên cạnh viền trên để chọn cả vòng.
+3. Bấm <Kbd>F</Kbd>: lấp bằng một n-gon 32 cạnh. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+4. Bấm <Kbd>Alt</Kbd> + <Kbd>F</Kbd>: lấp bằng tam giác. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+5. **Face ‣ Grid Fill**: lấp bằng tứ giác. Thử đổi **Span**.
+6. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> chọn vòng viền dưới. <Kbd>Shift</Kbd> + <Kbd>D</Kbd> rồi <Kbd>Z</Kbd> <Kbd>-2</Kbd> <Kbd>Enter</Kbd>: một vòng cạnh rời phía dưới.
+7. <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> lên viền dưới của ống để chọn thêm. **Edge ‣ Bridge Edge Loops**, đặt **Number of Cuts** = 3: ống dài ra.
+
+**Tự kiểm tra:** ống kín đỉnh bằng lưới tứ giác, đáy hở, thân dài gấp đôi.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="F">Phím nào tạo mặt từ các đỉnh đang chọn?</Question>
+  <Question kind="choice" answer="c">
+    Bạn cần lấp nắp tròn bằng tứ giác để sau này Subdivision cho mượt. Dùng gì?
+    <Option id="a">Alt + F (Fill)</Option>
+    <Option id="b">F (n-gon)</Option>
+    <Option id="c">Grid Fill</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Bạn có hai vòng cạnh ở hai đầu và muốn nối chúng thành một ống. Lệnh nào?
+    <Option id="a">Merge</Option>
+    <Option id="b">Bridge Edge Loops</Option>
+    <Option id="c">Knife</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [New Edge/Face from Vertices](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/vertex/make_face_edge.html): các trường hợp sử dụng.
+- [Grid Fill](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/grid_fill.html)
+- [Bridge Edge Loops](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/bridge_edge_loops.html): hình so sánh các kiểu Interpolation.
+- Bài tiếp theo: **L3.10** Normals và Shade Smooth/Flat.

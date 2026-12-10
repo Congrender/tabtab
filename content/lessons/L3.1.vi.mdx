@@ -1,0 +1,90 @@
+---
+id: L3.1
+module: M3
+lang: vi
+title: "Mesh và Edit Mode (Tab)"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 6 phút
+prerequisites: [L0.2, L2.11]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Tab", action: "Bật/tắt Edit Mode" }
+  - { keys: "Ctrl + Tab", action: "Pie menu chọn Mode" }
+  - { keys: "Ctrl + V", action: "Menu Vertex (Edit Mode)" }
+  - { keys: "Ctrl + E", action: "Menu Edge (Edit Mode)" }
+  - { keys: "Ctrl + F", action: "Menu Face (Edit Mode)" }
+manualRefs:
+  - modeling/meshes/introduction.html
+  - modeling/meshes/editing/introduction.html
+  - editors/3dview/modes.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chuyển giữa Object Mode và Edit Mode, hiểu mỗi mode dùng để làm gì và tìm được các lệnh sửa lưới.
+
+## Xem
+
+<Figure src="images/editors_3dview_modes_menu.png" caption="Bộ chọn Mode ở góc trái Header 3D Viewport." />
+
+## Hiểu
+
+Ở Module 2 bạn làm việc với **cả đối tượng** trong **Object Mode**. Giờ là lúc sửa **bên trong** lưới: từng vertex, edge, face (đã gặp ở bài L0.2). Việc đó diễn ra trong **Edit Mode**.
+
+| Mode | Dùng để |
+| --- | --- |
+| **Object Mode** | Thêm, xóa, sắp xếp, Join đối tượng; đặt vị trí, xoay, co giãn cả khối |
+| **Edit Mode** | Sửa hình: di chuyển đỉnh, kéo mặt, cắt thêm cạnh. Phần lớn việc dựng hình nằm ở đây |
+| **Sculpt Mode** | Nặn lưới bằng cọ như đất sét (học ở module sau) |
+
+**Chuyển mode:** bấm <Kbd>Tab</Kbd> để bật/tắt Edit Mode cho đối tượng đang chọn, hoặc <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> để mở pie menu mọi mode, hoặc dùng bộ chọn trên Header.
+
+<Figure src="images/modeling_meshes_structure_viewport.png" caption="Trong Edit Mode: đỉnh là chấm nhỏ, cạnh là đường nối, mặt được tô nhạt." />
+
+**Khi vào Edit Mode, mọi thứ thay đổi:**
+
+- Lưới hiện đỉnh và cạnh. Phần đang chọn có màu cam, phần không chọn màu đen.
+- Toolbar có thêm công cụ dựng hình (Extrude, Inset, Bevel, Loop Cut, Knife…).
+- Header có menu **Vertex**, **Edge**, **Face**, **UV**. Mở nhanh bằng <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>F</Kbd>.
+- <Kbd>G</Kbd>, <Kbd>R</Kbd>, <Kbd>S</Kbd>, khóa trục, gõ số, <Kbd>Ctrl</Kbd> và <Kbd>Shift</Kbd> khi kéo: **dùng y hệt** như ở Module 2, chỉ là tác động lên đỉnh, cạnh, mặt.
+
+<Callout type="note" title="Chỉ sửa được đối tượng đang Edit">
+Edit Mode chỉ cho sửa lưới của các đối tượng đã vào Edit Mode. Muốn sửa nhiều đối tượng cùng lúc: chọn hết rồi mới bấm <Kbd>Tab</Kbd> (Multi-Object Editing).
+</Callout>
+
+<Callout type="tip" title="Bật thống kê">
+Mở **Overlays** (nút hai vòng tròn trên Header) và bật **Statistics**. Góc trái Viewport sẽ hiện số đỉnh, cạnh, mặt đang chọn trên tổng số. Rất hữu ích từ giờ trở đi.
+</Callout>
+
+## Làm thử
+
+1. File mới. Chọn Cube, bấm <Kbd>Tab</Kbd>: Cube hiện 8 đỉnh, toàn bộ được chọn (màu cam).
+2. Bật **Overlays ‣ Statistics**. Đọc dòng Vertices: `8/8`.
+3. Bấm <Kbd>Alt</Kbd> + <Kbd>A</Kbd> bỏ chọn, rồi <Kbd>LMB</Kbd> vào một đỉnh ở góc trên. Gõ <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>1</Kbd> <Kbd>Enter</Kbd>: một góc bị kéo nhọn lên.
+4. Bấm <Kbd>Tab</Kbd> về Object Mode. Gõ <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>: cả khối méo di chuyển cùng nhau.
+5. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> để xem pie menu mode, bấm <Kbd>Esc</Kbd> để đóng.
+6. Vào lại Edit Mode, bấm <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> để xem menu Edge, rồi <Kbd>Esc</Kbd>.
+
+**Tự kiểm tra:** Cube có một góc nhọn; Origin vẫn ở chỗ cũ so với khối, vì bạn chỉ sửa lưới chứ không sửa đối tượng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Tab">Phím nào bật/tắt Edit Mode?</Question>
+  <Question kind="choice" answer="b">
+    Bạn muốn kéo dài chân ghế (thay đổi hình dạng lưới). Làm ở mode nào?
+    <Option id="a">Object Mode</Option>
+    <Option id="b">Edit Mode</Option>
+    <Option id="c">Mode nào cũng được</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+F">Trong Edit Mode, tổ hợp nào mở menu Face?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Object Modes](https://docs.blender.org/manual/en/latest/editors/3dview/modes.html): danh sách mọi mode.
+- [Mesh Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)
+- [Mesh Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/introduction.html)
+- Bài tiếp theo: **L3.2** Chế độ chọn Vertex/Edge/Face, chọn loop và linked.
