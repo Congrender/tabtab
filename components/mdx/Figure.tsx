@@ -1,5 +1,5 @@
 /** Manual images live in /public/images/manual. Lessons reference them as "images/<file>". */
-export const manualImg = (src: string) => (/^(https?:)?\//.test(src) ? src : `/images/manual/${src.replace(/^\.?\/?images\//, "")}`);
+export const manualImg = (src: string) => (/^(https?:)?\//.test(src) ? src : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/manual/${src.replace(/^\.?\/?images\//, "")}`);
 
 export default function Figure({ src, caption, alt }: { src: string; caption?: string; alt?: string }) {
   return (

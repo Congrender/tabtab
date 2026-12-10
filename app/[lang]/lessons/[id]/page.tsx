@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, Clock, ExternalLink } from "lucide-react";
 import { getLessons, MANUAL_BASE, modules, readLesson, type LessonFrontmatter } from "@/lib/content";
 import { LANGS, type Lang } from "@/lib/types";
 import { t, levelKey } from "@/lib/i18n";
-import Kbd, { Keys } from "@/components/Kbd";
+import Kbd, { ShortcutText } from "@/components/Kbd";
 import Figure from "@/components/mdx/Figure";
 import BeforeAfter from "@/components/mdx/BeforeAfter";
 import Callout from "@/components/mdx/Callout";
@@ -165,7 +165,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
               {fm.shortcuts.map((s) => (
                 <div key={s.keys}>
                   <dt>
-                    <Keys combo={s.keys.replace(/\s*\+\s*/g, "+").replace(/\s*\/\s*/g, "/")} />
+                    <ShortcutText text={s.keys} />
                   </dt>
                   <dd className="mt-1 text-sm leading-[22px] text-muted">{s.action}</dd>
                 </div>

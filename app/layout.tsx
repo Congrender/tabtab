@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: apply the saved theme (dark is the default) and the lang from the URL.
-const boot = `(function(){try{var t=localStorage.getItem('tabtab-theme');var d=document.documentElement;if(t==='light'){d.classList.remove('dark')}else{d.classList.add('dark')}var m=location.pathname.match(/^\\/(vi|en)(\\/|$)/);if(m)d.lang=m[1]}catch(e){}})();`;
+const boot = `(function(){try{var t=localStorage.getItem('tabtab-theme');var d=document.documentElement;if(t==='light'){d.classList.remove('dark')}else{d.classList.add('dark')}var m=location.pathname.match(/\\/(vi|en)(\\/|$)/);if(m)d.lang=m[1]}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
