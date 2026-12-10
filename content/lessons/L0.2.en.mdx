@@ -1,0 +1,94 @@
+---
+id: L0.2
+module: M0
+lang: en
+title: "3D basics: XYZ axes, vertices, edges, faces"
+blenderVersion: "5.3"
+level: Intro
+duration: 10 min
+prerequisites: [L0.1]
+tracks: [all]
+manualRefs:
+  - modeling/meshes/structure.html
+  - glossary/index.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Know Blender's X, Y and Z axes and the three building blocks of every model: vertices, edges and faces.
+
+## Watch
+
+<Figure src="images/modeling_meshes_structure_example.svg" caption="Mesh structure: vertices, edges and faces." />
+
+## Understand
+
+**Three axes.** Every position in a 3D scene is measured along three axes. Blender colours them the same way everywhere:
+
+| Axis | Colour | Direction in Blender |
+| --- | --- | --- |
+| **X** | Red | Left – right |
+| **Y** | Green | Front – back (depth) |
+| **Z** | Blue | Down – up. In Blender **Z is up** |
+
+Memory hook: **XYZ = RGB**. The point (0, 0, 0) is the **world origin**.
+
+**A mesh is built from three elements:**
+
+- **Vertex** (plural vertices): a single **point** in 3D space, drawn as a small dot in Edit Mode.
+- **Edge**: a **straight line** connecting two vertices. Edges are the "wires" you see in wireframe view and are usually invisible in renders.
+- **Face**: the **surface** filling the area between three or more vertices. Faces are what you see when you render. Where there is no face, the object is transparent.
+
+Faces come in three kinds:
+
+| Kind | Vertices | Note |
+| --- | --- | --- |
+| **Tri** | 3 | Always flat, easy to calculate |
+| **Quad** | 4 | Deforms well, preferred for animation and subdivision |
+| **N-gon** | 5 or more | Use with care |
+
+<Figure src="images/modeling_meshes_structure_cube-example.png" caption="A is a vertex. B is the object's origin: it looks similar but is bigger and cannot be selected." />
+
+<Callout type="warning" title="Origin is not a vertex">
+The small dot in the middle of an object is its **origin**, not a vertex. It is bigger and cannot be selected in Edit Mode.
+</Callout>
+
+A **normal** is the direction perpendicular to a face. Normals decide which side of a face points "out" and affect how light shades it. You will meet them again in L3.10.
+
+## Try it
+
+1. Open Blender with the default scene. Look at the floor grid: the red line is the X axis, the green line is the Y axis.
+2. Look at the top right of the 3D Viewport: the X, Y and Z circles are red, green and blue.
+3. Select the Cube and press <Kbd>Tab</Kbd> for Edit Mode: you see 8 vertices at the corners. Press <Kbd>Tab</Kbd> again to leave.
+
+**Self-check:** the default Cube has 8 vertices, 12 edges and 6 faces, all quads.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Which axis points up in Blender?
+    <Option id="a">X</Option>
+    <Option id="b">Y</Option>
+    <Option id="c">Z</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which element actually shows up in a render?
+    <Option id="a">Face</Option>
+    <Option id="b">Edge</Option>
+    <Option id="c">Vertex</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which face type is preferred for models that will be animated?
+    <Option id="a">Tri</Option>
+    <Option id="b">Quad</Option>
+    <Option id="c">N-gon</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Mesh Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)
+- [Glossary](https://docs.blender.org/manual/en/latest/glossary/index.html) for any unfamiliar term.
+- Next lesson: **L0.3** First-time setup and Preferences.

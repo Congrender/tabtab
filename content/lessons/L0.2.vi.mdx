@@ -1,0 +1,94 @@
+---
+id: L0.2
+module: M0
+lang: vi
+title: "Khái niệm 3D nền: trục XYZ, vertex, edge, face"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 10 phút
+prerequisites: [L0.1]
+tracks: [all]
+manualRefs:
+  - modeling/meshes/structure.html
+  - glossary/index.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết ba trục X, Y, Z trong Blender và ba "viên gạch" tạo nên mọi mô hình: vertex, edge, face.
+
+## Xem
+
+<Figure src="images/modeling_meshes_structure_example.svg" caption="Cấu trúc một mesh: điểm (vertex), cạnh (edge) và mặt (face)." />
+
+## Hiểu
+
+**Ba trục tọa độ.** Mọi vị trí trong cảnh 3D được đo theo ba trục. Blender tô màu chúng giống nhau ở mọi nơi trong giao diện:
+
+| Trục | Màu | Hướng trong Blender |
+| --- | --- | --- |
+| **X** | Đỏ | Trái – phải |
+| **Y** | Xanh lá | Trước – sau (chiều sâu) |
+| **Z** | Xanh dương | Dưới – trên. Blender coi **Z là hướng lên** |
+
+Mẹo nhớ: **XYZ = RGB** (đỏ, xanh lá, xanh dương). Điểm gốc tọa độ (0, 0, 0) gọi là **world origin**.
+
+**Mesh được làm từ ba thành phần:**
+
+- **Vertex** (số nhiều: vertices): một **điểm** trong không gian 3D. Trong Edit Mode, vertex hiện thành chấm nhỏ.
+- **Edge**: một **đoạn thẳng** nối hai vertex. Edge là các "sợi dây" bạn thấy ở chế độ wireframe, thường không hiện khi render.
+- **Face**: **mặt** lấp kín vùng giữa ba vertex trở lên. Face là thứ thật sự hiện ra khi render. Chỗ không có face sẽ trong suốt.
+
+Face có ba loại theo số cạnh:
+
+| Loại | Số đỉnh | Ghi chú |
+| --- | --- | --- |
+| **Tri** (tam giác) | 3 | Luôn phẳng, dễ tính toán |
+| **Quad** (tứ giác) | 4 | Biến dạng đẹp, được ưu tiên cho hoạt hình và Subdivision |
+| **N-gon** | 5 trở lên | Dùng có chọn lọc |
+
+<Figure src="images/modeling_meshes_structure_cube-example.png" caption="A là một vertex. B là origin của đối tượng: trông giống nhưng to hơn và không chọn được." />
+
+<Callout type="warning" title="Đừng nhầm origin với vertex">
+Chấm tròn nhỏ ở giữa đối tượng là **origin** (tâm của đối tượng), không phải vertex. Nó to hơn vertex và không chọn được trong Edit Mode.
+</Callout>
+
+**Normal** là hướng vuông góc với mặt. Normal quyết định mặt "quay ra ngoài" phía nào và ảnh hưởng tới cách ánh sáng chiếu lên mặt. Bạn sẽ gặp lại ở bài L3.10.
+
+## Làm thử
+
+1. Mở Blender với cảnh mặc định. Nhìn xuống sàn lưới: đường đỏ là trục X, đường xanh lá là trục Y.
+2. Nhìn góc trên bên phải 3D Viewport: các vòng tròn X, Y, Z có màu đỏ, xanh lá, xanh dương.
+3. Chọn Cube, bấm <Kbd>Tab</Kbd> để vào Edit Mode: bạn thấy 8 vertex ở 8 góc. Bấm <Kbd>Tab</Kbd> lần nữa để ra.
+
+**Tự kiểm tra:** Cube mặc định có 8 vertex, 12 edge, 6 face, tất cả là quad.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Trong Blender, trục nào hướng lên trên?
+    <Option id="a">X</Option>
+    <Option id="b">Y</Option>
+    <Option id="c">Z</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Thành phần nào thật sự hiện ra khi render?
+    <Option id="a">Face</Option>
+    <Option id="b">Edge</Option>
+    <Option id="c">Vertex</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Loại face nào được ưu tiên cho mô hình sẽ làm hoạt hình?
+    <Option id="a">Tri</Option>
+    <Option id="b">Quad</Option>
+    <Option id="c">N-gon</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Mesh Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)
+- [Glossary](https://docs.blender.org/manual/en/latest/glossary/index.html): tra nghĩa các thuật ngữ.
+- Bài tiếp theo: **L0.3** Thiết lập ban đầu và Preferences.
