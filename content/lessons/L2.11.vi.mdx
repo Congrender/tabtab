@@ -1,0 +1,121 @@
+---
+id: L2.11
+module: M2
+lang: vi
+title: "Collections và Parent; dự án: bàn làm việc"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 20 phút
+prerequisites: [L2.10]
+tracks: [all]
+shortcuts:
+  - { keys: "M", action: "Move to Collection" }
+  - { keys: "Shift + M", action: "Link to Collection (thuộc thêm collection khác)" }
+  - { keys: "Ctrl + G", action: "Tạo collection mới từ vùng chọn" }
+  - { keys: "Ctrl + P", action: "Đặt cha: chọn con trước, cha sau cùng" }
+  - { keys: "Alt + P", action: "Bỏ quan hệ cha con" }
+  - { keys: "H", action: "Ẩn đối tượng đang chọn" }
+  - { keys: "Shift + H", action: "Ẩn mọi thứ không được chọn" }
+  - { keys: "Alt + H", action: "Hiện lại mọi thứ đã ẩn" }
+manualRefs:
+  - scene_layout/collections/collections.html
+  - scene_layout/object/editing/parent.html
+  - scene_layout/object/editing/show_hide.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Sắp xếp cảnh bằng **Collection** (như thư mục), gắn các phần thành một khối bằng **Parent**, rồi dùng mọi thứ của Module 2 để dựng một chiếc bàn làm việc.
+
+## Xem
+
+<Figure src="images/scene-layout_collections_introduction_scene-organization.png" caption="Collection gom đối tượng thành nhóm, có thể lồng nhau như thư mục." />
+
+## Hiểu
+
+### Collection: để **sắp xếp**
+
+Collection giống thư mục trong Outliner. Nó **không** làm các đối tượng di chuyển cùng nhau, chỉ giúp gom nhóm, ẩn hiện, khóa chọn và bật tắt khi render cả nhóm. Một đối tượng có thể thuộc nhiều collection.
+
+| Phím | Lệnh |
+| --- | --- |
+| <Kbd>M</Kbd> | **Move to Collection**: chuyển sang collection khác hoặc tạo mới (**+ New Collection**) |
+| <Kbd>Shift</Kbd> + <Kbd>M</Kbd> | **Link to Collection**: thuộc thêm một collection, không rời chỗ cũ |
+| <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> | Tạo collection mới chứa vùng chọn |
+
+Trong Outliner, mỗi collection có ô tick (bỏ tick để loại khỏi View Layer), biểu tượng con mắt (ẩn trong Viewport) và qua bộ lọc có thể hiện thêm nút khóa chọn, nút camera (render).
+
+### Parent: để **di chuyển cùng nhau**
+
+Đối tượng **con** đi theo mọi Move, Rotate, Scale của **cha**, nhưng con vẫn tự di chuyển riêng được. Mỗi đối tượng chỉ có một cha.
+
+1. Chọn các đối tượng con trước.
+2. Chọn đối tượng cha **sau cùng** (active).
+3. Bấm <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Object**.
+
+<Figure src="images/scene-layout_object_editing_parent_object-mode-example-1.png" caption="Trong Outliner, con nằm thụt vào dưới cha. Đường nét đứt nối con với cha trong Viewport." />
+
+Bỏ cha: <Kbd>Alt</Kbd> + <Kbd>P</Kbd> ‣ **Clear Parent** (con nhảy về vị trí khi chưa có cha) hoặc **Clear and Keep Transformation** (con đứng yên).
+
+<Callout type="tip" title="Ẩn và hiện nhanh">
+<Kbd>H</Kbd> ẩn vùng chọn, <Kbd>Shift</Kbd> + <Kbd>H</Kbd> ẩn mọi thứ khác, <Kbd>Alt</Kbd> + <Kbd>H</Kbd> hiện lại tất cả. Tiện khi cảnh đông đồ.
+</Callout>
+
+## Làm thử
+
+**Dự án: bàn làm việc.** Bắt đầu file mới (**File ‣ New ‣ General**), bấm <Kbd>N</Kbd> mở Sidebar tab Item.
+
+**Mặt bàn**
+
+1. Chọn Cube có sẵn. Ở **Dimensions** gõ X = `1.4`, Y = `0.7`, Z = `0.04`. Ở **Location Z** gõ `0.75`.
+2. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** (bài L2.10). Đổi tên thành `MatBan`: bấm <Kbd>F2</Kbd>.
+
+**Chân bàn**
+
+3. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ Cube**. Dimensions = `0.05`, `0.05`, `0.73`. Location = `0.65`, `0.3`, `0.365`. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**. Đổi tên `Chan`.
+4. <Kbd>Alt</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>-1.3</Kbd> <Kbd>Enter</Kbd>: chân thứ hai.
+5. Chọn cả hai chân, <Kbd>Alt</Kbd> + <Kbd>D</Kbd> <Kbd>Y</Kbd> <Kbd>-0.6</Kbd> <Kbd>Enter</Kbd>: đủ bốn chân, dùng chung lưới.
+
+**Gắn cha**
+
+6. Chọn bốn chân, rồi <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> lên mặt bàn để nó thành active. <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Object**.
+7. Chọn riêng mặt bàn, <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>: cả bàn xoay theo. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để hoàn tác.
+
+**Đồ trên bàn**
+
+8. Bật snapping Face (bài L2.7). Thêm một **Cylinder** (đế đèn), co nhỏ bằng <Kbd>S</Kbd> <Kbd>0.08</Kbd>, rồi <Kbd>G</Kbd> giữ <Kbd>Ctrl</Kbd> đặt nó lên mặt bàn. Thêm một **Quad Sphere** nhỏ làm bóng đèn đặt phía trên.
+9. Thêm một **Cube** mỏng làm màn hình: Dimensions `0.6`, `0.03`, `0.35`, đặt trên mặt bàn.
+
+**Sắp xếp**
+
+10. Chọn mặt bàn và bốn chân, bấm <Kbd>M</Kbd> ‣ **+ New Collection**, đặt tên `Ban`. Chọn đèn và màn hình, <Kbd>M</Kbd> ‣ **+ New Collection** ‣ `DoTrenBan`.
+11. Trong Outliner, bấm con mắt của `DoTrenBan` để ẩn rồi hiện lại.
+12. **File ‣ Save As**, đặt tên `ban-lam-viec.blend`.
+
+**Tự kiểm tra:** Outliner có hai collection; bốn chân nằm thụt vào dưới `MatBan`; xoay mặt bàn thì cả bàn xoay.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+P">Phím tắt nào đặt quan hệ cha con?</Question>
+  <Question kind="choice" answer="c">
+    Khi đặt cha, phải chọn theo thứ tự nào?
+    <Option id="a">Cha trước, con sau</Option>
+    <Option id="b">Thứ tự nào cũng được</Option>
+    <Option id="c">Con trước, cha sau cùng (active)</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bạn muốn tắt nhanh mọi bóng đèn khi xem cảnh, nhưng không muốn đèn di chuyển theo nhau. Dùng gì?
+    <Option id="a">Gom chúng vào một Collection rồi ẩn collection</Option>
+    <Option id="b">Đặt mọi đèn làm con của một đèn</Option>
+    <Option id="c">Join tất cả đèn</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Collections](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html): menu Collection đầy đủ.
+- [Parenting Objects](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/parent.html): Keep Transform, Parent Inverse.
+- [Show/Hide](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/show_hide.html)
+- Bài tiếp theo: **L3.1** Mesh và Edit Mode (Tab).

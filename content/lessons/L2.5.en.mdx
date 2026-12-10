@@ -1,0 +1,91 @@
+---
+id: L2.5
+module: M2
+lang: en
+title: "Pivot point and origin"
+blenderVersion: "5.3"
+level: Basic
+duration: 7 min
+prerequisites: [L2.4]
+tracks: [all]
+shortcuts:
+  - { keys: ".", action: "Pivot Point pie menu" }
+manualRefs:
+  - editors/3dview/controls/pivot_point/index.html
+  - scene_layout/object/origin.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand the **origin** (an object's anchor point) and the **pivot point** (the center for rotating and scaling), so you rotate and scale around the point you want.
+
+## Watch
+
+<Figure src="images/editors_3dview_controls_pivot-point_index_demo.png" caption="Placing a wheel spoke: tricky with Median Point (left), easy with the 3D Cursor (right)." />
+
+## Understand
+
+The **origin** is the small dot shown when an object is selected. Its position is the object's **Location**. Its color tells the state: yellow is active, orange is selected, white is unselected.
+
+The origin does not have to be in the middle of the shape. When it is off, rotating and scaling are off too. Fix it with **Object ‣ Set Origin**:
+
+| Command | What it does |
+| --- | --- |
+| **Origin to Geometry** | Move the origin to the middle of the shape |
+| **Geometry to Origin** | Move the shape to the origin |
+| **Origin to 3D Cursor** | Move the origin to the 3D Cursor (e.g. to a door's hinge) |
+| **Origin to Center of Mass** | Move the origin to the shape's center of mass |
+
+To drag the origin by hand, enable **Options ‣ Affect Only ‣ Origins** at the top right of the Viewport, then use <Kbd>G</Kbd> as usual. Turn it off afterwards.
+
+The **pivot point** decides **around which point** <Kbd>R</Kbd> and <Kbd>S</Kbd> work. Change it with the Pivot button in the header or press <Kbd>.</Kbd> (period) for the pie menu:
+
+| Pivot | Center of the transform |
+| --- | --- |
+| **Median Point** (default) | Average position of the selected origins |
+| **Bounding Box Center** | Center of the box around the origins |
+| **Individual Origins** | Each object turns around **its own origin** |
+| **Active Element** | The active object's origin; it stays put, the others orbit |
+| **3D Cursor** | The 3D Cursor's location |
+
+<Figure src="images/editors_3dview_controls_pivot-point_individual-origins_objects-rotate.png" caption="Start, rotation around Individual Origins, rotation around the Median Point." />
+
+<Callout type="note" title="Pivot only affects rotate and scale">
+Move (<Kbd>G</Kbd>) ignores the pivot. In Object Mode the pivot only looks at origins, not shapes; in Edit Mode it uses the selected vertices.
+</Callout>
+
+## Try it
+
+1. Make a row of three Cubes: select the Cube, <Kbd>Shift</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>, then repeat once.
+2. Select all three (<Kbd>A</Kbd>). Type <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>45</Kbd> <Kbd>Enter</Kbd>: the whole row turns as one around its middle (Median Point).
+3. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to undo. Press <Kbd>.</Kbd> ‣ **Individual Origins** and rotate <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>45</Kbd> again: each Cube turns in place.
+4. Undo, pick **Active Element**, press <Kbd>S</Kbd> <Kbd>0.5</Kbd>: the active Cube stays put, the other two shrink and move toward it.
+5. Set the pivot back to **Median Point**.
+6. Select one Cube, <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> on one of its corners to place the 3D Cursor, then **Object ‣ Set Origin ‣ Origin to 3D Cursor**. Rotate it: it turns around the corner.
+
+**Self-check:** after step 3 the three Cubes are still in a row but each is turned 45°.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer=".">Which key opens the Pivot Point pie menu?</Question>
+  <Question kind="choice" answer="b">
+    You selected 10 pillars and want each one to rotate in place. Which pivot?
+    <Option id="a">Median Point</Option>
+    <Option id="b">Individual Origins</Option>
+    <Option id="c">Bounding Box Center</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    A door must swing around its hinge, not its center. What do you do?
+    <Option id="a">Put the 3D Cursor on the hinge, then Set Origin ‣ Origin to 3D Cursor</Option>
+    <Option id="b">Use Origin to Geometry</Option>
+    <Option id="c">Increase Scale X</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Transform Pivot Point](https://docs.blender.org/manual/en/latest/editors/3dview/controls/pivot_point/index.html): each type in Object and Edit Mode.
+- [Object Origin](https://docs.blender.org/manual/en/latest/scene_layout/object/origin.html)
+- Next lesson: **L2.6** The 3D Cursor.

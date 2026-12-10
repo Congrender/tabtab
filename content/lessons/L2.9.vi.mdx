@@ -1,0 +1,93 @@
+---
+id: L2.9
+module: M2
+lang: vi
+title: "Nhân bản: Duplicate và Duplicate Linked; Join, Delete"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 6 phút
+prerequisites: [L2.8]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + D", action: "Duplicate: bản sao độc lập" }
+  - { keys: "Alt + D", action: "Duplicate Linked: bản sao dùng chung lưới" }
+  - { keys: "Ctrl + J", action: "Join: gộp các đối tượng vào active" }
+  - { keys: "X / Delete", action: "Xóa đối tượng đang chọn" }
+manualRefs:
+  - scene_layout/object/editing/duplicate.html
+  - scene_layout/object/editing/duplicate_linked.html
+  - scene_layout/object/editing/join.html
+  - scene_layout/object/editing/delete.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Nhân bản đối tượng đúng kiểu (độc lập hay liên kết), gộp nhiều đối tượng thành một và xóa gọn gàng.
+
+## Xem
+
+<BeforeAfter
+  before="images/scene-layout_object_editing_duplicate_example.png"
+  after="images/scene-layout_object_editing_duplicate-linked_example.png"
+  beforeLabel="Shift D: sửa một cái, cái kia không đổi"
+  afterLabel="Alt D: sửa một cái, cái kia đổi theo"
+/>
+
+## Hiểu
+
+| Lệnh | Phím | Lưới (mesh) | Vật liệu |
+| --- | --- | --- | --- |
+| **Duplicate** | <Kbd>Shift</Kbd> + <Kbd>D</Kbd> | **Sao chép riêng**: sửa bản này không ảnh hưởng bản kia | Dùng chung |
+| **Duplicate Linked** | <Kbd>Alt</Kbd> + <Kbd>D</Kbd> | **Dùng chung**: sửa trong Edit Mode một cái, mọi bản đổi theo | Dùng chung |
+
+Cả hai lệnh tạo bản sao **tại chỗ** rồi đưa bạn vào chế độ di chuyển ngay: rê chuột hoặc gõ <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>. Bấm <Kbd>RMB</Kbd> nếu muốn bản sao nằm đúng vị trí cũ (bản sao vẫn được tạo).
+
+Với Duplicate Linked, **vị trí, góc xoay, Scale vẫn riêng** cho từng bản. Chỉ hình dạng bên trong là dùng chung. Rất hợp cho các vật lặp lại: chân bàn, cửa sổ, cây cột. Sửa một cái là sửa hết.
+
+<Callout type="tip" title="Tách bản liên kết">
+Muốn một bản liên kết trở thành độc lập: vào **Properties ‣ Object Data**, bấm vào con số (số người dùng chung) cạnh tên mesh. Hoặc dùng **Object ‣ Relations ‣ Make Single User**.
+</Callout>
+
+**Join** (<Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>) gộp mọi đối tượng đang chọn **vào đối tượng active**. Tất cả phải cùng loại (cùng là mesh, cùng là curve…). Vật liệu và UV được gộp; modifier, constraint và quan hệ cha con của các đối tượng khác bị bỏ.
+
+**Delete** (<Kbd>X</Kbd> hoặc <Kbd>Delete</Kbd>) xóa đối tượng khỏi cảnh hiện tại. **Delete Globally** (<Kbd>Shift</Kbd> + <Kbd>X</Kbd>) xóa khỏi mọi cảnh trong file.
+
+<Callout type="warning" title="Join có active làm gốc">
+Đối tượng active giữ tên, Origin và modifier của nó; những cái khác nhập vào. Hãy chọn đối tượng chính **sau cùng** trước khi bấm <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>.
+</Callout>
+
+## Làm thử
+
+1. Chọn Cube. <Kbd>Shift</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>: Cube.001 nằm bên phải.
+2. Chọn Cube gốc, <Kbd>Alt</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>-3</Kbd> <Kbd>Enter</Kbd>: Cube.002 nằm bên trái.
+3. Chọn Cube gốc, <Kbd>Tab</Kbd> vào Edit Mode, <Kbd>S</Kbd> <Kbd>Z</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>, rồi <Kbd>Tab</Kbd> ra. Cube.002 cao lên theo, Cube.001 không đổi.
+4. Chọn Cube.001, giữ <Kbd>Shift</Kbd> chọn Cube gốc (active). Bấm <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>: Outliner chỉ còn Cube và Cube.002.
+5. Chọn Cube.002, bấm <Kbd>X</Kbd> rồi xác nhận **Delete**.
+
+**Tự kiểm tra:** sau bước 3, hai khối cao bằng nhau và một khối thấp.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+D">Phím tắt nào tạo bản sao dùng chung lưới?</Question>
+  <Question kind="choice" answer="a">
+    Bạn làm bốn chân bàn và muốn sửa một chân là cả bốn đổi theo. Dùng lệnh nào?
+    <Option id="a">Duplicate Linked</Option>
+    <Option id="b">Duplicate</Option>
+    <Option id="c">Join</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Sau Join, đối tượng nào giữ tên và Origin?
+    <Option id="a">Đối tượng được chọn đầu tiên</Option>
+    <Option id="b">Đối tượng active (chọn sau cùng)</Option>
+    <Option id="c">Đối tượng lớn nhất</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Duplicate](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/duplicate.html): chọn loại dữ liệu sao chép trong Preferences.
+- [Duplicate Linked](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/duplicate_linked.html)
+- [Join](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html)
+- Bài tiếp theo: **L2.10** Apply và Clear Transform.

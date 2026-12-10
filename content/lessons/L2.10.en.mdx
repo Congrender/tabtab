@@ -1,0 +1,95 @@
+---
+id: L2.10
+module: M2
+lang: en
+title: "Apply and clear transforms"
+blenderVersion: "5.3"
+level: Basic
+duration: 8 min
+prerequisites: [L2.9]
+tracks: [all]
+shortcuts:
+  - { keys: "Ctrl + A", action: "Apply menu (Location, Rotation, Scale…)" }
+  - { keys: "Alt + G", action: "Clear Location: back to (0, 0, 0)" }
+  - { keys: "Alt + R", action: "Clear Rotation: back to 0°" }
+  - { keys: "Alt + S", action: "Clear Scale: back to 1" }
+manualRefs:
+  - scene_layout/object/editing/apply.html
+  - scene_layout/object/editing/clear.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0."
+---
+
+## Goal
+
+Tell **Apply** (keep the shape, reset the numbers) from **Clear** (reset the numbers, the shape moves), and know when you must apply scale.
+
+## Watch
+
+<Callout type="note" title="One box, two ways to store it">
+A 4 m long box can be a 2 m mesh with **Scale X = 2**, or a 4 m mesh with **Scale X = 1**. They look identical. But Bevel, Array, physics and UVs see two different things.
+</Callout>
+
+## Understand
+
+Every object has two layers: the **transform** (Location, Rotation, Scale in the Sidebar) and the **mesh data** inside. Scaling with <Kbd>S</Kbd> in Object Mode only changes the transform.
+
+**Apply** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>) bakes the transform into the mesh: the object **stays where it is**, but the numbers are reset.
+
+| Apply | After applying |
+| --- | --- |
+| **Location** | Location is 0, the origin moves to the world origin |
+| **Rotation** | Rotation is 0° |
+| **Scale** | Scale is 1, the mesh is really resized |
+| **Rotation & Scale**, **All Transforms** | Several at once |
+| **Visual Transform** | Records the position you see from constraints |
+
+**Clear** resets the numbers **without touching the mesh**, so the object jumps:
+
+| Key | Command |
+| --- | --- |
+| <Kbd>Alt</Kbd> + <Kbd>G</Kbd> | Clear Location: back to (0, 0, 0) |
+| <Kbd>Alt</Kbd> + <Kbd>R</Kbd> | Clear Rotation: back to 0° |
+| <Kbd>Alt</Kbd> + <Kbd>S</Kbd> | Clear Scale: back to (1, 1, 1) |
+
+<Callout type="warning" title="Why Bevel looks uneven">
+With non-uniform scale (say X = 3, Y = 1, Z = 0.2), the **Bevel** and **Solidify** modifiers work on the original mesh and are then stretched, so the bevel width varies. **Fix: <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ Scale** before beveling. Good habit: apply scale after scaling in Object Mode, before adding modifiers, rigging or simulation.
+</Callout>
+
+<Callout type="note" title="Shared meshes">
+You cannot apply on a linked duplicate while its mesh is shared. Blender asks to make it a single user first.
+</Callout>
+
+## Try it
+
+1. Select the Cube, type <Kbd>S</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>, then <Kbd>S</Kbd> <Kbd>Z</Kbd> <Kbd>0.2</Kbd> <Kbd>Enter</Kbd>. You have a plank.
+2. Open **Properties ‣ Modifiers ‣ Add Modifier ‣ Generate ‣ Bevel**, set **Amount** = 0.1 m. Look closely: the short and long edges bevel differently.
+3. Press <Kbd>N</Kbd>: Scale reads (3, 1, 0.2).
+4. Press <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**. Scale becomes (1, 1, 1), Dimensions stay the same, and the bevel is even again.
+5. Type <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>, then <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>20</Kbd> <Kbd>Enter</Kbd>.
+6. Press <Kbd>Alt</Kbd> + <Kbd>R</Kbd>, then <Kbd>Alt</Kbd> + <Kbd>G</Kbd>: the plank returns to the origin, unrotated.
+
+**Self-check:** after step 4 the Sidebar shows Scale = 1, 1, 1 and Dimensions X ≈ 6 m.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+A">Which shortcut opens the Apply menu?</Question>
+  <Question kind="choice" answer="b">
+    The bevel on a plank is thick in some places and thin in others. Most common cause?
+    <Option id="a">Bevel Amount is too large</Option>
+    <Option id="b">Scale is not applied and differs per axis</Option>
+    <Option id="c">You are in orthographic view</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What is the difference between Apply Scale and Clear Scale?
+    <Option id="a">Apply keeps the shape and sets Scale to 1; Clear sets Scale to 1 so the size changes</Option>
+    <Option id="b">They are the same, only the shortcut differs</Option>
+    <Option id="c">Apply deletes the object; Clear does not</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Apply](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html): Visual Geometry to Mesh, Make Instances Real, converting to deltas.
+- [Clear](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/clear.html)
+- Next lesson: **L2.11** Collections and parenting; project: a desk scene.

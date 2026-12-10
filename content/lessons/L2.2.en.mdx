@@ -1,0 +1,113 @@
+---
+id: L2.2
+module: M2
+lang: en
+title: "Selecting objects"
+blenderVersion: "5.3"
+level: Basic
+duration: 13 min
+prerequisites: [L2.1]
+tracks: [all]
+shortcuts:
+  - { keys: "LMB", action: "Select one object" }
+  - { keys: "Shift + LMB", action: "Add to or remove from the selection" }
+  - { keys: "A", action: "Select all" }
+  - { keys: "Alt + A", action: "Deselect all" }
+  - { keys: "Ctrl + I", action: "Invert selection" }
+  - { keys: "B", action: "Box select" }
+  - { keys: "C", action: "Circle select" }
+  - { keys: "Ctrl + RMB (drag)", action: "Lasso select" }
+manualRefs:
+  - interface/selecting.html
+  - editors/3dview/selecting.html
+  - scene_layout/object/selecting.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Select exactly what you want, select several things at once, and know which one is the **active object**.
+
+## Watch
+
+<Figure src="images/scene-layout_object_selecting_color.png" caption="Light yellow outline: the active object. Orange outline: the other selected objects." />
+
+## Understand
+
+Almost every action in Blender (moving, deleting, assigning materials…) only affects **what is selected**. Selecting correctly is the first step of everything.
+
+**Selecting with the mouse:**
+
+| Action | Result |
+| --- | --- |
+| <Kbd>LMB</Kbd> on an object | Select it and deselect everything else |
+| <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> | Add to the selection. Click a selected object again to make it active; once more to deselect it |
+| <Kbd>LMB</Kbd> on empty space | Deselect all |
+| <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> | Show a list when several objects overlap, so you can pick the right one |
+
+The **active object** is the last one selected and has a **light yellow outline**. Other selected objects have a **dark orange outline**. There is only ever one active object. Many commands (Join, Parent, copying attributes) use it as the reference, and the Properties editor shows the active object's settings.
+
+**Quick selection keys** (mouse over the 3D Viewport):
+
+| Key | Command |
+| --- | --- |
+| <Kbd>A</Kbd> | Select all |
+| <Kbd>Alt</Kbd> + <Kbd>A</Kbd> | Deselect all |
+| <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd> | Invert selection |
+| <Kbd>B</Kbd> | Drag a rectangle to **add** to the selection (drag with <Kbd>MMB</Kbd> to remove) |
+| <Kbd>C</Kbd> | Circle select: paint over objects, scroll to resize, <Kbd>MMB</Kbd> to deselect, <Kbd>RMB</Kbd> or <Kbd>Esc</Kbd> to finish |
+| <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> drag | Draw a freeform lasso to select |
+
+<Figure src="images/interface_selecting_circle-select2.png" caption="Circle Select in Edit Mode: paint over the vertices you want." />
+
+**Selection tools in the Toolbar:** the first Toolbar button is the select tool. Press <Kbd>W</Kbd> to cycle through **Tweak** (click, or drag to move), **Select Box**, **Select Circle** and **Select Lasso**. The tool header has mode buttons: new, extend (Shift), subtract (Ctrl), invert, intersect.
+
+<Callout type="note" title="In Object Mode only origins count">
+Circle Select and Lasso only look at the object's **origin point**. You must sweep over the origin dot for the object to be selected.
+</Callout>
+
+<Callout type="tip" title="The Outliner is slightly different">
+In the Outliner you extend the selection with <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> (not Shift). The Outliner is handy for picking hidden or tiny objects.
+</Callout>
+
+The **Select** menu in the header has more useful commands: **Select All by Type** (e.g. every light), **Select Grouped** (same collection, same parent…), **Select Linked** (same data, same material), **Select Random**.
+
+## Try it
+
+Use the scene with several objects from L2.1 (or add a few shapes with <Kbd>Shift</Kbd> + <Kbd>A</Kbd>).
+
+1. <Kbd>LMB</Kbd> the Cube. Light yellow outline: it is active.
+2. Hold <Kbd>Shift</Kbd> and click the sphere. The sphere becomes yellow (active), the Cube turns orange.
+3. <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> the Cube again: it becomes active. Once more: it is deselected.
+4. Press <Kbd>A</Kbd> to select all, then <Kbd>Alt</Kbd> + <Kbd>A</Kbd> to deselect all.
+5. Press <Kbd>B</Kbd> and drag a box around two objects.
+6. Press <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>: the selection is inverted.
+7. Press <Kbd>C</Kbd>, scroll to enlarge the circle, paint over one object's origin, then <Kbd>RMB</Kbd> to finish.
+8. Open **Select ‣ Select All by Type ‣ Mesh**: only meshes are selected, not the light or camera.
+
+**Self-check:** after each step, the highlighted rows in the Outliner match the outlines in the Viewport.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+A">Which shortcut deselects everything?</Question>
+  <Question kind="choice" answer="b">
+    You have selected three objects. Which one is active?
+    <Option id="a">The first one selected, orange outline</Option>
+    <Option id="b">The last one selected, light yellow outline</Option>
+    <Option id="c">The one closest to the 3D Cursor</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Circle Select in Object Mode missed an object. Why?
+    <Option id="a">The circle did not sweep over its origin point</Option>
+    <Option id="b">Circle Select only works in Edit Mode</Option>
+    <Option id="c">You must hold Shift while using Circle Select</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Selecting (general interface)](https://docs.blender.org/manual/en/latest/interface/selecting.html)
+- [Selecting Objects (3D Viewport)](https://docs.blender.org/manual/en/latest/editors/3dview/selecting.html)
+- [Select menu](https://docs.blender.org/manual/en/latest/scene_layout/object/selecting.html): Select Grouped, Select Linked and more.
+- Next lesson: **L2.3** Move, rotate, scale (G/R/S) and axis locking.

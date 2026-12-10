@@ -1,0 +1,80 @@
+---
+id: L2.8
+module: M2
+lang: en
+title: "Transform orientations"
+blenderVersion: "5.3"
+level: Basic
+duration: 6 min
+prerequisites: [L2.7]
+tracks: [all]
+shortcuts:
+  - { keys: ",", action: "Transform Orientation pie menu" }
+  - { keys: "G, X, X", action: "Lock to the alternative X axis (Global ↔ Local)" }
+manualRefs:
+  - editors/3dview/controls/orientation.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand **whose** X axis "X" means: the world's, the object's own, or the view's. Then move a tilted object along the direction it faces.
+
+## Watch
+
+<Figure src="images/editors_3dview_controls_orientation_demo.png" caption="With Global (left) it is tricky to push the plane the way it faces; with Local (right) it is easy." />
+
+## Understand
+
+The **transform orientation** sets the direction of the X, Y, Z axes when you lock an axis (<Kbd>G</Kbd> <Kbd>X</Kbd>…) and the direction of the gizmo. Change it in the header or press <Kbd>,</Kbd> (comma) for the pie menu.
+
+<Figure src="images/editors_3dview_controls_orientation_menu.png" caption="The Transform Orientation selector in the header." />
+
+| Orientation | Axes follow |
+| --- | --- |
+| **Global** (default) | The world: same as the Navigation Gizmo and grid floor |
+| **Local** | The active object's rotation |
+| **Normal** | In Edit Mode: Z follows the average normal of the selection. In Object Mode same as Local |
+| **Gimbal** | Shows how Euler rotation works (used in animation) |
+| **View** | The screen: X left/right, Y up/down, Z toward/away from you |
+| **Cursor** | The 3D Cursor's rotation |
+| **Parent** | The parent object |
+
+**Double-tap the axis:** <Kbd>G</Kbd> <Kbd>X</Kbd> locks to the current orientation's X. Press <Kbd>X</Kbd> **again** for the alternative: Local if it was Global, Global otherwise. A third press removes the lock.
+
+<Callout type="tip" title="Custom orientations">
+Select an object (or a face in Edit Mode), open the Transform Orientation panel and click **+**. Blender creates a new orientation named after it, which you can reuse for other objects.
+</Callout>
+
+## Try it
+
+1. Select the Cube and tilt it: <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>30</Kbd> <Kbd>Enter</Kbd>.
+2. Type <Kbd>G</Kbd> <Kbd>X</Kbd>: the red lock line follows the world X axis, not the Cube's edge. Press <Kbd>X</Kbd> again: the line turns with the Cube (Local). <Kbd>RMB</Kbd> to cancel.
+3. Press <Kbd>,</Kbd> and pick **Local**. Activate the **Move** tool in the Toolbar: the gizmo arrows now tilt with the Cube.
+4. Pick **View** and orbit with <Kbd>MMB</Kbd>: the gizmo always faces the screen.
+5. Set it back to **Global**.
+
+**Self-check:** in step 2 the second <Kbd>X</Kbd> press turns the lock line 30° from the first.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer=",">Which key opens the Transform Orientation pie menu?</Question>
+  <Question kind="choice" answer="b">
+    The Cube is turned 30°. You want to push it along its own edge. Which orientation?
+    <Option id="a">Global</Option>
+    <Option id="b">Local</Option>
+    <Option id="c">View</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    In Global, you type G, then Z, then Z. What happens?
+    <Option id="a">The axis lock is removed</Option>
+    <Option id="b">It locks to the view's Z axis</Option>
+    <Option id="c">It locks to the object's local Z axis</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Transform Orientation](https://docs.blender.org/manual/en/latest/editors/3dview/controls/orientation.html): comparison pictures and custom orientations.
+- Next lesson: **L2.9** Duplicating, linking, joining, deleting.

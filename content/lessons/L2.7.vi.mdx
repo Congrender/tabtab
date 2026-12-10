@@ -1,0 +1,118 @@
+---
+id: L2.7
+module: M2
+lang: vi
+title: "Snapping và Proportional Editing"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 8 phút
+prerequisites: [L2.6]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + Tab", action: "Bật/tắt Snapping" }
+  - { keys: "Ctrl (giữ)", action: "Đảo trạng thái Snapping tạm thời khi đang biến đổi" }
+  - { keys: "Shift + Ctrl + Tab", action: "Chọn Snap Target" }
+  - { keys: "O", action: "Bật/tắt Proportional Editing" }
+  - { keys: "Shift + O", action: "Pie menu kiểu Falloff" }
+  - { keys: "Wheel", action: "Đổi bán kính ảnh hưởng khi đang biến đổi" }
+manualRefs:
+  - editors/3dview/controls/snapping.html
+  - editors/3dview/controls/proportional_editing.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Cho đối tượng "hít" vào lưới, đỉnh hoặc bề mặt khác (Snapping), và kéo một vùng lưới mềm mại như vải (Proportional Editing).
+
+## Xem
+
+<Figure src="images/editors_3dview_controls_snapping_element-menu.png" caption="Menu Snapping trên Header: Snap Base, Snap Target và các tùy chọn." />
+
+## Hiểu
+
+### Snapping
+
+Bật bằng biểu tượng nam châm trên Header hoặc <Kbd>Shift</Kbd> + <Kbd>Tab</Kbd>. Muốn bật tạm khi đang kéo thì **giữ <Kbd>Ctrl</Kbd>**.
+
+Hai câu hỏi cần trả lời:
+
+**Snap Target: hít vào đâu?**
+
+| Target | Hít vào |
+| --- | --- |
+| **Increment** | Bước nhảy bằng ô lưới, tính từ vị trí ban đầu |
+| **Grid** | Đúng điểm lưới hiển thị |
+| **Vertex** / **Edge** / **Face** | Đỉnh, cạnh, mặt gần chuột nhất |
+| **Edge Center** | Trung điểm cạnh |
+| **Volume** | Giữa lòng khối dưới chuột (hay dùng khi đặt xương) |
+
+**Snap Base: điểm nào của vùng chọn sẽ hít?**
+
+| Base | Điểm |
+| --- | --- |
+| **Closest** | Góc hộp bao (Object Mode) hoặc đỉnh (Edit Mode) gần đích nhất |
+| **Center** | Pivot Point |
+| **Median** | Trung bình các Origin hoặc đỉnh |
+| **Active** | Origin của đối tượng active |
+
+Tùy chọn **Align Rotation to Target** xoay vùng chọn để trục Z của nó vuông góc với bề mặt đích, rất tiện khi đặt đồ vật lên tường hoặc mặt cong. Phần **Affect** cho phép snapping cả khi xoay và co giãn, không chỉ khi di chuyển.
+
+<Callout type="tip" title="Đổi Snap Base ngay khi đang kéo">
+Đang kéo bằng <Kbd>G</Kbd>, bấm <Kbd>B</Kbd> để chọn lại điểm gốc cần hít.
+</Callout>
+
+### Proportional Editing
+
+Bật bằng <Kbd>O</Kbd>. Khi biến đổi, những phần **không được chọn nằm gần đó cũng bị kéo theo**, càng xa càng ít. Hay dùng trong Edit Mode để uốn bề mặt mềm mại, không bị gồ ghề.
+
+<Figure src="images/editors_3dview_controls_proportional-editing_influence.png" caption="Vòng tròn ảnh hưởng: các đỉnh trong vòng bị kéo theo." />
+
+- **Lăn chuột** (hoặc <Kbd>Page Up</Kbd>/<Kbd>Page Down</Kbd>) khi đang kéo để đổi bán kính.
+- <Kbd>Shift</Kbd> + <Kbd>O</Kbd> đổi kiểu **Falloff**: Smooth, Sphere, Root, Sharp, Linear, Constant, Random…
+- **Connected Only** (<Kbd>Alt</Kbd> + <Kbd>O</Kbd>): chỉ lan theo cạnh nối nhau. Kéo một ngón tay mà không kéo ngón bên cạnh.
+
+<Callout type="warning" title="Nhớ tắt khi xong">
+Proportional Editing vẫn bật cho các lần kéo sau. Nếu thấy cả vùng lớn bị kéo theo bất ngờ, kiểm tra biểu tượng trên Header và bấm <Kbd>O</Kbd>.
+</Callout>
+
+## Làm thử
+
+**Snapping:**
+
+1. Thêm một Cube mới và dời nó sang bên: <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>4</Kbd> <Kbd>Enter</Kbd>.
+2. Mở menu nam châm, chọn Snap Target **Face**, Snap Base **Closest**, bật **Align Rotation to Target**.
+3. Bấm <Kbd>G</Kbd> rồi giữ <Kbd>Ctrl</Kbd>, rê chuột lên các mặt của Cube đầu tiên: Cube mới bám sát mặt đó.
+4. Đổi Snap Target về **Increment** khi xong.
+
+**Proportional Editing:**
+
+5. Thêm **Mesh ‣ Grid**, bấm <Kbd>Tab</Kbd> vào Edit Mode, bấm <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, rồi <Kbd>LMB</Kbd> vào một đỉnh ở giữa.
+6. Bấm <Kbd>O</Kbd>, rồi <Kbd>G</Kbd> <Kbd>Z</Kbd> và rê chuột lên: một ngọn đồi mọc lên. Lăn chuột để đồi rộng hoặc hẹp hơn, bấm <Kbd>LMB</Kbd> để xác nhận.
+7. Bấm <Kbd>O</Kbd> tắt, <Kbd>Tab</Kbd> về Object Mode.
+
+**Tự kiểm tra:** Grid có một quả đồi trơn, không phải một gai nhọn.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="O">Phím nào bật/tắt Proportional Editing?</Question>
+  <Question kind="choice" answer="b">
+    Bạn muốn đặt một bức tranh áp sát vào tường và quay đúng hướng tường. Thiết lập nào?
+    <Option id="a">Snap Target Increment</Option>
+    <Option id="b">Snap Target Face, bật Align Rotation to Target</Option>
+    <Option id="c">Snap Target Grid, Snap Base Center</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Đang kéo với Proportional Editing, làm sao đổi vùng ảnh hưởng?
+    <Option id="a">Lăn chuột</Option>
+    <Option id="b">Giữ Shift</Option>
+    <Option id="c">Bấm Tab</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Snapping](https://docs.blender.org/manual/en/latest/editors/3dview/controls/snapping.html): đầy đủ tùy chọn Target Selection.
+- [Proportional Editing](https://docs.blender.org/manual/en/latest/editors/3dview/controls/proportional_editing.html): hình minh họa từng kiểu Falloff.
+- Bài tiếp theo: **L2.8** Transform Orientation.

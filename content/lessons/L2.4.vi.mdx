@@ -1,0 +1,105 @@
+---
+id: L2.4
+module: M2
+lang: vi
+title: "Biến đổi chính xác: precision, Sidebar Item"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 7 phút
+prerequisites: [L2.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift (giữ)", action: "Biến đổi chậm 10 lần để chỉnh tinh" }
+  - { keys: "Ctrl (giữ)", action: "Bật/tắt snapping trong lúc biến đổi" }
+  - { keys: "N", action: "Mở/đóng Sidebar (tab Item có bảng Transform)" }
+  - { keys: "Ctrl + Wheel", action: "Tăng/giảm giá trị ô số theo bước" }
+  - { keys: "-", action: "Đổi dấu giá trị ô số đang rê chuột" }
+manualRefs:
+  - scene_layout/object/editing/transform/control/precision.html
+  - scene_layout/object/properties/transforms.html
+  - interface/controls/buttons/fields.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Đặt đối tượng đúng vị trí, góc xoay và kích thước bằng con số, không phải "ước chừng bằng mắt".
+
+## Xem
+
+<Figure src="images/scene-layout_object_properties_transforms_panel.png" caption="Bảng Transform: Location, Rotation, Scale, Dimensions và ổ khóa bên cạnh." />
+
+## Hiểu
+
+Có hai cách làm chính xác: **giữ phím bổ trợ** trong lúc kéo, hoặc **gõ số** vào bảng Transform.
+
+**1. Phím bổ trợ khi đang <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> (hoặc khi kéo Gizmo):**
+
+| Giữ | Tác dụng |
+| --- | --- |
+| <Kbd>Shift</Kbd> | Chuyển động **chậm 10 lần**, để chỉnh tinh |
+| <Kbd>Ctrl</Kbd> | Bật/tắt **snapping**. Với kiểu Increment, đối tượng nhảy theo từng nấc |
+| <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> | Nấc nhỏ: Move 0.1, Rotate 1°, Scale 0.01 (khi dùng Increment Snap) |
+
+Thả phím ra là quay về chuyển động thường. Giá trị đang thay đổi hiện trên Header của 3D Viewport.
+
+**2. Bảng Transform** nằm ở **Sidebar ‣ tab Item** (bấm <Kbd>N</Kbd>) và ở **Properties ‣ Object ‣ Transform**:
+
+| Ô | Ý nghĩa |
+| --- | --- |
+| **Location** | Vị trí của Origin |
+| **Rotation** | Góc xoay quanh Origin (mặc định kiểu XYZ Euler) |
+| **Scale** | Hệ số co giãn theo trục cục bộ. Đối tượng mới có Scale = 1 |
+| **Dimensions** | Kích thước thật của hộp bao (chỉ có ở Sidebar). Gõ 2 m vào đây, Blender tự tính Scale |
+
+**Mẹo với ô số:**
+
+- Bấm vào ô rồi gõ số, <Kbd>Enter</Kbd> để xác nhận, <Kbd>Esc</Kbd> để hủy, <Kbd>Tab</Kbd> sang ô kế tiếp.
+- Gõ được **biểu thức**: `3*2`, `10/5+4`, `sqrt(2)`, `pi`.
+- Gõ được **đơn vị**: `25cm`, `1.5m`, `2ft`.
+- Nhấn giữ <Kbd>LMB</Kbd> ở ô X rồi **kéo dọc xuống** qua Y, Z để sửa cả ba ô cùng lúc.
+- Rê chuột lên ô và bấm <Kbd>-</Kbd> để đổi dấu; <Kbd>Ctrl</Kbd> + <Kbd>Wheel</Kbd> để tăng giảm theo bước.
+
+<Callout type="tip" title="Ổ khóa">
+Bấm biểu tượng ổ khóa cạnh một ô để **khóa** giá trị đó khi kéo bằng chuột hoặc Gizmo. Bạn vẫn sửa được bằng cách gõ số. Tiện khi muốn đối tượng chỉ trượt trên sàn: khóa Location Z.
+</Callout>
+
+<Callout type="note" title="Scale và Dimensions khác nhau">
+Scale là **hệ số**, Dimensions là **kích thước thật**. Cube mặc định cạnh 2 m với Scale 1. Đặt Scale X = 2 thì Dimensions X thành 4 m.
+</Callout>
+
+## Làm thử
+
+1. Bấm <Kbd>N</Kbd> mở Sidebar, chọn tab **Item**.
+2. Chọn Cube. Gõ <Kbd>G</Kbd> <Kbd>X</Kbd> rồi giữ <Kbd>Ctrl</Kbd> và rê chuột: Cube nhảy theo nấc. Bấm <Kbd>RMB</Kbd> để hủy.
+3. Gõ <Kbd>R</Kbd> <Kbd>Z</Kbd> rồi giữ <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd>: góc xoay đổi từng 1°. Dừng ở 15° rồi bấm <Kbd>LMB</Kbd>.
+4. Trong Sidebar, bấm vào **Location Z**, gõ `1` rồi <Kbd>Enter</Kbd>: Cube nhấc lên đúng 1 m, đáy chạm sàn.
+5. Ở **Dimensions X**, gõ `50cm` rồi <Kbd>Enter</Kbd>. Xem Scale X tự đổi thành 0.25.
+6. Kéo dọc từ **Scale X** xuống **Scale Z** rồi gõ `1`: Cube trở lại cỡ ban đầu.
+
+**Tự kiểm tra:** Location Z = 1 m, Rotation Z = 15°, Scale = 1, 1, 1.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="N">Phím nào mở Sidebar để thấy bảng Transform?</Question>
+  <Question kind="choice" answer="a">
+    Đang kéo đối tượng bằng G, bạn muốn nó di chuyển chậm lại để chỉnh tinh. Giữ phím nào?
+    <Option id="a">Shift</Option>
+    <Option id="b">Ctrl</Option>
+    <Option id="c">Alt</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bạn muốn chiếc bàn dài đúng 1.2 m. Cách nhanh nhất?
+    <Option id="a">Kéo S và ước chừng bằng mắt</Option>
+    <Option id="b">Đặt Scale X = 1.2</Option>
+    <Option id="c">Gõ 1.2m vào Dimensions X trong Sidebar</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Precision](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/control/precision.html)
+- [Transform Properties](https://docs.blender.org/manual/en/latest/scene_layout/object/properties/transforms.html): Delta Transforms, kiểu xoay Quaternion.
+- [Number Fields](https://docs.blender.org/manual/en/latest/interface/controls/buttons/fields.html): biểu thức và đơn vị.
+- Bài tiếp theo: **L2.5** Pivot Point và Origin.

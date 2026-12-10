@@ -1,0 +1,105 @@
+---
+id: L2.4
+module: M2
+lang: en
+title: "Precise transforms"
+blenderVersion: "5.3"
+level: Basic
+duration: 7 min
+prerequisites: [L2.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift (hold)", action: "Transform at 1/10 speed for fine control" }
+  - { keys: "Ctrl (hold)", action: "Toggle snapping during a transform" }
+  - { keys: "N", action: "Toggle the Sidebar (Item tab holds the Transform panel)" }
+  - { keys: "Ctrl + Wheel", action: "Step a number field up or down" }
+  - { keys: "-", action: "Negate the number field under the mouse" }
+manualRefs:
+  - scene_layout/object/editing/transform/control/precision.html
+  - scene_layout/object/properties/transforms.html
+  - interface/controls/buttons/fields.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Place objects at an exact position, angle and size using numbers instead of eyeballing.
+
+## Watch
+
+<Figure src="images/scene-layout_object_properties_transforms_panel.png" caption="The Transform panel: Location, Rotation, Scale, Dimensions and the padlocks beside them." />
+
+## Understand
+
+There are two ways to be precise: **hold a modifier key** while dragging, or **type numbers** into the Transform panel.
+
+**1. Modifier keys during <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> (or while dragging a gizmo):**
+
+| Hold | Effect |
+| --- | --- |
+| <Kbd>Shift</Kbd> | Move at **1/10 speed** for fine adjustments |
+| <Kbd>Ctrl</Kbd> | Toggle **snapping**. With Increment snapping the object jumps in steps |
+| <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> | Fine steps: Move 0.1, Rotate 1°, Scale 0.01 (with Increment Snap) |
+
+Release the key to go back to normal motion. The current value is shown in the 3D Viewport header.
+
+**2. The Transform panel** lives in **Sidebar ‣ Item tab** (press <Kbd>N</Kbd>) and in **Properties ‣ Object ‣ Transform**:
+
+| Field | Meaning |
+| --- | --- |
+| **Location** | Position of the origin |
+| **Rotation** | Rotation around the origin (XYZ Euler by default) |
+| **Scale** | Scale factor along the local axes. New objects have Scale = 1 |
+| **Dimensions** | Real size of the bounding box (Sidebar only). Type 2 m here and Blender works out the scale |
+
+**Number field tips:**
+
+- Click a field and type a number, <Kbd>Enter</Kbd> to confirm, <Kbd>Esc</Kbd> to cancel, <Kbd>Tab</Kbd> for the next field.
+- You can type **expressions**: `3*2`, `10/5+4`, `sqrt(2)`, `pi`.
+- You can type **units**: `25cm`, `1.5m`, `2ft`.
+- Press <Kbd>LMB</Kbd> on X and **drag down** over Y and Z to edit all three at once.
+- Hover a field and press <Kbd>-</Kbd> to negate it; <Kbd>Ctrl</Kbd> + <Kbd>Wheel</Kbd> steps the value.
+
+<Callout type="tip" title="Padlocks">
+Click the padlock next to a field to **lock** that value against mouse and gizmo transforms. You can still type a new value. Handy to keep an object sliding on the floor: lock Location Z.
+</Callout>
+
+<Callout type="note" title="Scale is not Dimensions">
+Scale is a **factor**, Dimensions is the **real size**. The default Cube is 2 m wide at Scale 1. Set Scale X = 2 and Dimensions X becomes 4 m.
+</Callout>
+
+## Try it
+
+1. Press <Kbd>N</Kbd> to open the Sidebar and pick the **Item** tab.
+2. Select the Cube. Type <Kbd>G</Kbd> <Kbd>X</Kbd>, then hold <Kbd>Ctrl</Kbd> and move the mouse: it jumps in steps. <Kbd>RMB</Kbd> to cancel.
+3. Type <Kbd>R</Kbd> <Kbd>Z</Kbd> and hold <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd>: the angle changes 1° at a time. Stop at 15° and click <Kbd>LMB</Kbd>.
+4. In the Sidebar click **Location Z**, type `1`, <Kbd>Enter</Kbd>: the Cube rises exactly 1 m so its base sits on the floor.
+5. In **Dimensions X** type `50cm`, <Kbd>Enter</Kbd>. Scale X changes to 0.25 by itself.
+6. Drag down from **Scale X** to **Scale Z** and type `1`: the Cube is back to its original size.
+
+**Self-check:** Location Z = 1 m, Rotation Z = 15°, Scale = 1, 1, 1.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="N">Which key opens the Sidebar with the Transform panel?</Question>
+  <Question kind="choice" answer="a">
+    While moving with G you want slower, finer motion. Which key do you hold?
+    <Option id="a">Shift</Option>
+    <Option id="b">Ctrl</Option>
+    <Option id="c">Alt</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    You want a table exactly 1.2 m long. Quickest way?
+    <Option id="a">Scale with S and eyeball it</Option>
+    <Option id="b">Set Scale X = 1.2</Option>
+    <Option id="c">Type 1.2m into Dimensions X in the Sidebar</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Precision](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/control/precision.html)
+- [Transform Properties](https://docs.blender.org/manual/en/latest/scene_layout/object/properties/transforms.html): Delta Transforms, quaternion rotation.
+- [Number Fields](https://docs.blender.org/manual/en/latest/interface/controls/buttons/fields.html): expressions and units.
+- Next lesson: **L2.5** Pivot point and origin.

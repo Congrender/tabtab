@@ -1,0 +1,91 @@
+---
+id: L2.5
+module: M2
+lang: vi
+title: "Pivot Point và Origin"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 7 phút
+prerequisites: [L2.4]
+tracks: [all]
+shortcuts:
+  - { keys: ".", action: "Mở pie menu chọn Pivot Point" }
+manualRefs:
+  - editors/3dview/controls/pivot_point/index.html
+  - scene_layout/object/origin.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **Origin** (điểm gốc của đối tượng) và **Pivot Point** (tâm xoay, tâm co giãn), để xoay và co giãn quanh đúng điểm mình muốn.
+
+## Xem
+
+<Figure src="images/editors_3dview_controls_pivot-point_index_demo.png" caption="Xoay nan bánh xe: với Median Point (trái) khó đặt đúng chỗ, với 3D Cursor (phải) thì dễ." />
+
+## Hiểu
+
+**Origin** là chấm nhỏ hiện khi đối tượng được chọn. Vị trí của nó chính là **Location** của đối tượng. Màu chấm cho biết trạng thái: vàng là active, cam là đang chọn, trắng là không chọn.
+
+Origin không nhất thiết nằm giữa hình. Khi Origin lệch, xoay và co giãn sẽ lệch theo. Sửa bằng **Object ‣ Set Origin**:
+
+| Lệnh | Làm gì |
+| --- | --- |
+| **Origin to Geometry** | Đưa Origin về giữa hình |
+| **Geometry to Origin** | Đưa hình về chỗ Origin |
+| **Origin to 3D Cursor** | Đưa Origin tới 3D Cursor (ví dụ đặt Origin ở bản lề cánh cửa) |
+| **Origin to Center of Mass** | Đưa Origin về trọng tâm của khối |
+
+Muốn kéo Origin bằng tay: bật **Options ‣ Affect Only ‣ Origins** ở góc trên bên phải Viewport, rồi dùng <Kbd>G</Kbd> như thường. Nhớ tắt sau khi xong.
+
+**Pivot Point** quyết định <Kbd>R</Kbd> và <Kbd>S</Kbd> xoay, co giãn **quanh điểm nào**. Đổi ở nút Pivot trên Header hoặc bấm <Kbd>.</Kbd> (dấu chấm) để mở pie menu:
+
+| Pivot | Tâm biến đổi |
+| --- | --- |
+| **Median Point** (mặc định) | Trung bình vị trí các Origin đang chọn |
+| **Bounding Box Center** | Tâm hộp bao quanh các Origin |
+| **Individual Origins** | Mỗi đối tượng quay quanh **Origin của chính nó** |
+| **Active Element** | Origin của đối tượng active; nó đứng yên, các cái khác quay quanh |
+| **3D Cursor** | Vị trí 3D Cursor |
+
+<Figure src="images/editors_3dview_controls_pivot-point_individual-origins_objects-rotate.png" caption="Ban đầu, xoay theo Individual Origins, xoay theo Median Point." />
+
+<Callout type="note" title="Pivot chỉ tác động Rotate và Scale">
+Move (<Kbd>G</Kbd>) không phụ thuộc Pivot. Trong Object Mode, Pivot chỉ xét Origin, không xét hình dạng; trong Edit Mode nó xét các đỉnh đang chọn.
+</Callout>
+
+## Làm thử
+
+1. Thêm ba Cube nằm thành hàng: chọn Cube, <Kbd>Shift</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>, lặp lại một lần nữa.
+2. Chọn cả ba (<Kbd>A</Kbd>). Gõ <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>45</Kbd> <Kbd>Enter</Kbd>: cả hàng xoay như một khối quanh điểm giữa (Median Point).
+3. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để hoàn tác. Bấm <Kbd>.</Kbd> ‣ **Individual Origins**, xoay lại <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>45</Kbd>: mỗi Cube xoay tại chỗ.
+4. Hoàn tác, chọn **Active Element**, bấm <Kbd>S</Kbd> <Kbd>0.5</Kbd>: Cube active đứng yên, hai cái kia co lại và kéo gần về phía nó.
+5. Đặt Pivot lại **Median Point**.
+6. Chọn một Cube, <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> lên một góc của nó để đặt 3D Cursor, rồi **Object ‣ Set Origin ‣ Origin to 3D Cursor**. Xoay thử: Cube xoay quanh góc.
+
+**Tự kiểm tra:** sau bước 3, ba Cube vẫn thẳng hàng nhưng mỗi cái xoay 45°.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer=".">Phím nào mở pie menu Pivot Point?</Question>
+  <Question kind="choice" answer="b">
+    Bạn chọn 10 cây cột và muốn mỗi cây xoay tại chỗ. Chọn Pivot nào?
+    <Option id="a">Median Point</Option>
+    <Option id="b">Individual Origins</Option>
+    <Option id="c">Bounding Box Center</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Cánh cửa phải xoay quanh bản lề chứ không quanh tâm. Cách đúng?
+    <Option id="a">Đặt 3D Cursor ở bản lề, rồi Set Origin ‣ Origin to 3D Cursor</Option>
+    <Option id="b">Dùng Origin to Geometry</Option>
+    <Option id="c">Tăng Scale theo trục X</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Transform Pivot Point](https://docs.blender.org/manual/en/latest/editors/3dview/controls/pivot_point/index.html): từng kiểu trong Object Mode và Edit Mode.
+- [Object Origin](https://docs.blender.org/manual/en/latest/scene_layout/object/origin.html)
+- Bài tiếp theo: **L2.6** 3D Cursor.
