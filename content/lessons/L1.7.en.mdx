@@ -1,0 +1,102 @@
+---
+id: L1.7
+module: M1
+lang: en
+title: "Outliner and Properties Editor"
+blenderVersion: "5.3"
+level: Intro
+duration: 12 min
+prerequisites: [L1.1]
+tracks: [all]
+shortcuts:
+  - { keys: "F2", action: "Rename the selected item" }
+  - { keys: "Ctrl + Wheel", action: "Switch Properties tabs" }
+manualRefs:
+  - editors/outliner/introduction.html
+  - editors/outliner/interface.html
+  - editors/outliner/usage.html
+  - editors/properties_editor.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the Outliner to find, select, hide and organize objects, and the Properties editor to view and change every setting of the scene and its objects.
+
+## Watch
+
+<Figure src="images/editors_outliner_introduction_interface.png" caption="The Outliner: everything in the file as a tree." />
+
+## Understand
+
+The **Outliner** (top right in the Layout workspace) lists the file's contents as a **tree**. Use it to:
+
+- Get an overview and select or deselect objects (click a name).
+- Hide, lock selection, or exclude from rendering.
+- Duplicate, delete, and organize collections and parent/child relations.
+
+Items with an arrow can be expanded. <Kbd>Shift</Kbd>-click the arrow to expand all children. Double-click a name or press <Kbd>F2</Kbd> to rename.
+
+**The icons on the right of each row** (Restriction Toggles):
+
+| Icon | Effect |
+| --- | --- |
+| Eye (**Hide in Viewport**) | Hide/show in the 3D Viewport |
+| Arrow (**Disable Selection**) | Can't be selected in the viewport, handy for reference images |
+| Camera (**Disable in Renders**) | Hidden in renders, viewport unchanged |
+| Collection checkbox (**Exclude**) | Removes the whole collection from the view layer: hidden in viewport, render and Outliner |
+
+Not every icon is shown by default; enable more in the Filter popover in the Outliner header.
+
+**Drag and drop in the Outliner:**
+
+- Drag an object onto a collection to **move** it there. Hold <Kbd>Ctrl</Kbd> while dropping to **link** it (it belongs to both).
+- Drop an object onto another object to make it a **child** of that object. Lesson L2.11 goes deeper.
+
+The **Properties editor** (below the Outliner) shows settings for the scene, objects, materials and more, grouped into **vertical tabs**:
+
+<Figure src="images/editors_properties-editor_interface.png" caption="The Properties editor with its column of tabs." />
+
+| Tab group | Examples |
+| --- | --- |
+| Tool | Active tool settings |
+| Scene | **Render**, **Output**, Scene, View Layer, World |
+| Collection | Active collection settings |
+| Object | **Object**, **Modifiers**, Particles, Physics, Constraints |
+| Data | **Object Data** (icon changes with the type: mesh, camera, light…), **Material**, Texture |
+
+The tabs follow the **active object**: select a camera and camera tabs appear, select a light and light tabs appear. Switch tabs quickly with <Kbd>Ctrl</Kbd> + <Kbd>Wheel</Kbd> over the tab column.
+
+## Try it
+
+1. In the Outliner click **Camera**, **Cube** and **Light** in turn: each gets selected in the viewport.
+2. Click the eye next to **Light**: it disappears from the viewport. Click again to show it.
+3. Double-click **Cube**, rename it to `Box` and press <Kbd>Enter</Kbd>.
+4. With **Box** selected, open the **Object** tab (orange square) in Properties and look at Location, Rotation and Scale.
+5. Select **Light** in the Outliner: Properties now shows a light data tab (bulb icon).
+
+**Self-check:** the Outliner shows `Box` instead of Cube.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="F2">Which key renames the selected item?</Question>
+  <Question kind="choice" answer="b">
+    You want a reference image visible but never accidentally selected. Which Outliner toggle?
+    <Option id="a">Eye (Hide in Viewport)</Option>
+    <Option id="b">Arrow (Disable Selection)</Option>
+    <Option id="c">Camera (Disable in Renders)</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Why do the Properties tabs change when you select the Camera instead of the Cube?
+    <Option id="a">Properties is broken</Option>
+    <Option id="b">Each workspace has its own tabs</Option>
+    <Option id="c">Tabs follow the type of the active object</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html), [Outliner Interface](https://docs.blender.org/manual/en/latest/editors/outliner/interface.html), [Usage](https://docs.blender.org/manual/en/latest/editors/outliner/usage.html)
+- [Properties Editor](https://docs.blender.org/manual/en/latest/editors/properties_editor.html)
+- Next lesson: **L1.8** Undo/redo, last-operator panel, search.

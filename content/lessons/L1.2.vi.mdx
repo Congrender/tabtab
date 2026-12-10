@@ -1,0 +1,110 @@
+---
+id: L1.2
+module: M1
+lang: vi
+title: "Workspaces, Topbar và Status Bar"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 10 phút
+prerequisites: [L1.1]
+tracks: [all]
+shortcuts:
+  - { keys: "Ctrl + PageUp", action: "Workspace bên trái" }
+  - { keys: "Ctrl + PageDown", action: "Workspace bên phải" }
+  - { keys: "Ctrl + S", action: "Lưu file" }
+  - { keys: "Shift + Ctrl + S", action: "Lưu thành file mới (Save As)" }
+  - { keys: "Ctrl + O", action: "Mở file" }
+manualRefs:
+  - interface/window_system/workspaces.html
+  - interface/window_system/topbar.html
+  - interface/window_system/status_bar.html
+  - interface/window_system/splash.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chuyển qua lại các Workspace dựng sẵn, lưu và mở file, và đọc được thông tin trên Status Bar.
+
+## Xem
+
+<Figure src="images/interface_window-system_workspaces_screen.png" caption="Các tab Workspace nằm trên Topbar." />
+
+## Hiểu
+
+**Workspace** là bố cục cửa sổ dựng sẵn cho một việc cụ thể. Mỗi Workspace là một bộ Area và Editor sắp xếp sẵn. Bạn chuyển bằng cách bấm tab trên Topbar, hoặc <Kbd>Ctrl</Kbd> + <Kbd>PageUp</Kbd> / <Kbd>PageDown</Kbd>.
+
+Mặc định Blender mở Workspace **Layout**: 3D Viewport (trên trái), Outliner (trên phải), Properties (dưới phải), Timeline (dưới trái). Các Workspace khác:
+
+| Workspace | Dùng để |
+| --- | --- |
+| **Modeling** | Sửa hình bằng công cụ dựng hình |
+| **Sculpting** | Điêu khắc lưới |
+| **UV Editing** | Trải UV để dán ảnh texture |
+| **Texture Paint** | Tô màu texture trong 3D Viewport |
+| **Shading** | Làm vật liệu |
+| **Animation** | Làm hoạt hình |
+| **Rendering** | Xem kết quả render |
+| **Compositing** | Hậu kỳ ảnh render |
+| **Geometry Nodes** | Dựng hình procedural bằng node |
+| **Scripting** | Viết script Python |
+
+Nhấp đúp tab để đổi tên, chuột phải tab để nhân bản, xóa, sắp lại. Nút **+** cuối hàng tab thêm Workspace mới từ mẫu.
+
+**Topbar** chứa các menu chính. Menu **File** có những lệnh bạn dùng hằng ngày:
+
+| Lệnh | Phím |
+| --- | --- |
+| New | <Kbd>Ctrl</Kbd> + <Kbd>N</Kbd> |
+| Open | <Kbd>Ctrl</Kbd> + <Kbd>O</Kbd> |
+| Save | <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> |
+| Save As | <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> |
+| Save Incremental | <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd> (lưu thêm một bản có số thứ tự) |
+
+File Blender có đuôi **.blend**.
+
+**Status Bar** dưới cùng có ba phần:
+
+- **Trái**: gợi ý chuột và phím của công cụ đang dùng. Rất có ích khi đang làm dở một thao tác.
+- **Giữa**: tiến độ việc đang chạy (như render) và thông báo (như "Saved…"). Bấm vào thông báo để xem đầy đủ.
+- **Phải**: thông tin cảnh. Chuột phải lên Status Bar để chọn hiện **Scene Statistics** (số đối tượng, vertex, face…).
+
+<Figure src="images/interface_window-system_status-bar_ui.png" caption="Status Bar: phím gợi ý, thông báo và thông tin." />
+
+<Callout type="tip" title="Màn hình chào (Splash Screen)">
+Splash hiện khi mở Blender: tạo file mới từ mẫu, mở file gần đây, Recover Last Session. Bấm ra ngoài hoặc <Kbd>Esc</Kbd> để đóng; mở lại qua biểu tượng Blender ở góc trái Topbar ‣ Splash Screen.
+</Callout>
+
+## Làm thử
+
+1. Bấm lần lượt các tab **Modeling**, **Shading**, **Animation**: để ý bố cục đổi theo việc.
+2. Bấm <Kbd>Ctrl</Kbd> + <Kbd>PageUp</Kbd> vài lần để quay về **Layout**.
+3. Chuột phải Status Bar, bật **Scene Statistics**. Đọc số vertex và face của cảnh mặc định.
+4. Bấm <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd>, đặt tên `tabtab-l12.blend` rồi lưu. Nhìn thông báo hiện ở Status Bar.
+
+**Tự kiểm tra:** Status Bar ghi 8 vertex và 6 face cho Cube mặc định.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+Ctrl+S">Tổ hợp nào lưu file thành tên mới (Save As)?</Question>
+  <Question kind="choice" answer="c">
+    Bạn muốn làm vật liệu. Workspace nào hợp nhất?
+    <Option id="a">Sculpting</Option>
+    <Option id="b">Animation</Option>
+    <Option id="c">Shading</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Đang làm dở một thao tác mà quên phím, bạn nhìn đâu để xem gợi ý?
+    <Option id="a">Phía trái Status Bar</Option>
+    <Option id="b">Splash Screen</Option>
+    <Option id="c">Menu Help</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Workspaces](https://docs.blender.org/manual/en/latest/interface/window_system/workspaces.html)
+- [Topbar](https://docs.blender.org/manual/en/latest/interface/window_system/topbar.html): toàn bộ menu File, Edit, Render, Window, Help.
+- [Status Bar](https://docs.blender.org/manual/en/latest/interface/window_system/status_bar.html), [Splash Screen](https://docs.blender.org/manual/en/latest/interface/window_system/splash.html)
+- Bài tiếp theo: **L1.3** Điều hướng 3D Viewport.

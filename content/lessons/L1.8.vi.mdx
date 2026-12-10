@@ -1,0 +1,90 @@
+---
+id: L1.8
+module: M1
+lang: vi
+title: "Undo/Redo, Adjust Last Operation, F3 Search, Keymap"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 10 phút
+prerequisites: [L1.5]
+tracks: [all]
+shortcuts:
+  - { keys: "Ctrl + Z", action: "Hoàn tác (Undo)" }
+  - { keys: "Shift + Ctrl + Z", action: "Làm lại (Redo)" }
+  - { keys: "F9", action: "Mở bảng Adjust Last Operation" }
+  - { keys: "Shift + R", action: "Lặp lại thao tác vừa làm" }
+  - { keys: "F3", action: "Menu Search" }
+manualRefs:
+  - interface/undo_redo.html
+  - interface/operators.html
+  - interface/keymap/blender_default.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Không sợ làm sai nữa: hoàn tác, quay về một bước bất kỳ, sửa lại thông số của thao tác vừa làm, và gọi mọi lệnh bằng tên.
+
+## Xem
+
+<Figure src="images/interface_undo-redo_redo-last-object-mode.png" caption="Bảng Adjust Last Operation sau khi xoay đối tượng: sửa lại góc xoay ngay trong bảng." />
+
+## Hiểu
+
+**Hoàn tác và làm lại:**
+
+| Lệnh | Phím | Ghi chú |
+| --- | --- | --- |
+| Undo | <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> | Lùi một bước |
+| Redo | <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> | Tiến lại bước vừa lùi |
+| Undo History | **Edit ‣ Undo History** | Danh sách các bước, bấm để nhảy tới bước bất kỳ |
+
+Bạn nhảy qua lại trong Undo History thoải mái, **cho tới khi làm một thay đổi mới**: lúc đó các bước "phía trước" bị cắt bỏ.
+
+**Adjust Last Operation.** Sau nhiều lệnh, góc dưới bên trái Viewport hiện một bảng nhỏ chứa thông số của lệnh vừa chạy. Bấm vào để mở và sửa, kết quả cập nhật ngay. Bấm <Kbd>F9</Kbd> để mở bảng này dạng pop-up tại con trỏ.
+
+Ví dụ: thêm một **Circle** rồi trong bảng này giảm **Vertices** xuống 3, bạn có ngay một tam giác đều.
+
+<Callout type="warning" title="Bảng biến mất khi bạn làm việc khác">
+Bảng chỉ giữ lệnh **cuối cùng**. Đã xoay, chọn hay di chuyển thứ khác thì không quay lại sửa lệnh trước được nữa; khi đó hãy Undo.
+</Callout>
+
+**Lặp lại:** <Kbd>Shift</Kbd> + <Kbd>R</Kbd> chạy lại thao tác vừa làm. Ví dụ nhân bản rồi dời một đối tượng, bấm <Kbd>Shift</Kbd> + <Kbd>R</Kbd> để nhân bản và dời thêm lần nữa.
+
+**Menu Search** (<Kbd>F3</Kbd>): gõ một phần tên lệnh, dùng mũi tên lên/xuống rồi <Kbd>Enter</Kbd>. Kết quả ghi cả đường dẫn menu, giúp bạn học vị trí lệnh.
+
+<Figure src="images/interface_controls_templates_operator-search_pop-up.png" caption="Ô tìm kiếm lệnh." />
+
+**Thao tác modal** (như Move, Rotate, Extrude) chờ bạn rê chuột: <Kbd>LMB</Kbd> hoặc <Kbd>Enter</Kbd> để xác nhận, <Kbd>RMB</Kbd> hoặc <Kbd>Esc</Kbd> để hủy.
+
+**Keymap.** Danh sách đầy đủ phím mặc định nằm ở trang "Default Keymap" của manual. Đổi phím trong **Preferences ‣ Keymap**: tìm lệnh theo tên hoặc theo phím đang gán.
+
+## Làm thử
+
+1. Chọn Cube, bấm <Kbd>R</Kbd> <Kbd>Z</Kbd>, rê chuột rồi click để xoay tùy ý.
+2. Mở bảng Adjust Last Operation ở góc dưới bên trái (hoặc bấm <Kbd>F9</Kbd>), gõ **Angle** = 45, <Kbd>Enter</Kbd>.
+3. Thêm Circle bằng <Kbd>F3</Kbd>, gõ `circle`, chọn **Add Circle**. Trong bảng Adjust Last Operation, đặt **Vertices** = 3.
+4. Mở **Edit ‣ Undo History**, bấm vào bước trước khi thêm Circle.
+5. Bấm <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để làm lại.
+
+**Tự kiểm tra:** sau bước 5, tam giác (Circle 3 điểm) hiện lại trong cảnh.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+Ctrl+Z">Tổ hợp nào làm lại (Redo) bước vừa Undo?</Question>
+  <Question kind="keys" answer="F9">Phím nào mở bảng sửa thông số của thao tác vừa làm?</Question>
+  <Question kind="choice" answer="a">
+    Bạn Undo 5 bước rồi dời một đối tượng. Còn Redo về 5 bước kia được không?
+    <Option id="a">Không, lịch sử phía sau đã bị cắt khi có thay đổi mới</Option>
+    <Option id="b">Có, bấm Redo 5 lần</Option>
+    <Option id="c">Có, qua Repeat History</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Undo & Redo](https://docs.blender.org/manual/en/latest/interface/undo_redo.html)
+- [Operators](https://docs.blender.org/manual/en/latest/interface/operators.html): Menu Search, thao tác modal.
+- [Default Keymap](https://docs.blender.org/manual/en/latest/interface/keymap/blender_default.html)
+- Bài tiếp theo: **L2.1** Startup scene và thêm đối tượng.

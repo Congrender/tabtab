@@ -1,0 +1,101 @@
+---
+id: L1.4
+module: M1
+lang: vi
+title: "Góc nhìn Numpad, Perspective/Orthographic, Local View"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 10 phút
+prerequisites: [L1.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Numpad 1 / 3 / 7", action: "Nhìn Front / Right / Top" }
+  - { keys: "Ctrl + Numpad 1 / 3 / 7", action: "Nhìn Back / Left / Bottom" }
+  - { keys: "Numpad 5", action: "Đổi Perspective ↔ Orthographic" }
+  - { keys: "Numpad 0", action: "Nhìn qua Camera" }
+  - { keys: "Numpad /", action: "Bật/tắt Local View" }
+  - { keys: "Ctrl + Alt + Q", action: "Quad View" }
+manualRefs:
+  - editors/3dview/navigate/viewpoint.html
+  - editors/3dview/navigate/projections.html
+  - editors/3dview/navigate/views.html
+  - editors/3dview/navigate/local_view.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Nhảy tức thì tới các góc nhìn chuẩn (trên, trước, phải…), hiểu khi nào dùng Orthographic, và cô lập một đối tượng để làm cho dễ.
+
+## Xem
+
+<BeforeAfter
+  before="images/editors_3dview_navigate_projections_view-perspective.png"
+  after="images/editors_3dview_navigate_projections_view-orthographic.png"
+  caption="Trước: Perspective, vật xa trông nhỏ hơn. Sau: Orthographic, kích thước không đổi theo khoảng cách." />
+
+## Hiểu
+
+**Góc nhìn chuẩn bằng Numpad.** Rê chuột vào 3D Viewport rồi bấm:
+
+| Phím | Góc nhìn | Thêm <Kbd>Ctrl</Kbd> |
+| --- | --- | --- |
+| <Kbd>Numpad 7</Kbd> | **Top** (từ trên xuống) | Bottom |
+| <Kbd>Numpad 1</Kbd> | **Front** (phía trước) | Back |
+| <Kbd>Numpad 3</Kbd> | **Right** (bên phải) | Left |
+| <Kbd>Numpad 0</Kbd> | Nhìn qua **Camera** đang hoạt động | |
+
+Mẹo nhớ: **7 – 1 – 3** là ba góc của Numpad: trên cùng bên trái là Top, dưới cùng là Front và Right. Bạn cũng có thể bấm vào các vòng X, Y, Z trên Navigation Gizmo.
+
+Giữ thêm <Kbd>Shift</Kbd> để căn theo **trục cục bộ** của đối tượng đang chọn, ví dụ nhìn thẳng vào một mặt dù nó nghiêng. Bấm lại phím không có Shift để về trục chung.
+
+**Perspective và Orthographic** (<Kbd>Numpad 5</Kbd>):
+
+- **Perspective**: giống mắt người, vật xa nhỏ hơn.
+- **Orthographic**: như nhìn từ vô cực, kích thước giữ nguyên. Rất tiện khi dựng hình và so tỉ lệ.
+
+Đổi kiểu nhìn trong Viewport **không ảnh hưởng tới ảnh render**. Muốn render Orthographic phải đổi loại ống kính của Camera.
+
+**Local View** (<Kbd>Numpad /</Kbd>): chỉ hiện các đối tượng đang chọn, ẩn hết phần còn lại. Bấm lại để trở về.
+
+<Callout type="warning" title="Đối tượng biến mất bí ẩn?">
+Người mới hay lỡ bấm <Kbd>Numpad /</Kbd>. Nếu nửa cảnh tự nhiên biến mất, hãy bấm <Kbd>Numpad /</Kbd> lần nữa.
+</Callout>
+
+**Quad View** (<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Q</Kbd>): chia Viewport làm bốn: Top, Front, Right (orthographic) và một góc nhìn tự do.
+
+<Figure src="images/editors_3dview_navigate_views_quad.png" caption="Quad View: ba góc nhìn kỹ thuật và một góc nhìn tự do." />
+
+<Callout type="note" title="Không có Numpad?">
+Bật **Emulate Numpad** ở bài L0.3: hàng số phía trên bàn phím sẽ thay Numpad. Hoặc dùng menu **View ‣ Viewpoint** và Navigation Gizmo.
+</Callout>
+
+## Làm thử
+
+1. Bấm <Kbd>Numpad 7</Kbd>: nhìn từ trên xuống. Bấm <Kbd>Numpad 1</Kbd>, rồi <Kbd>Numpad 3</Kbd>.
+2. Bấm <Kbd>Numpad 5</Kbd> vài lần, so sánh các cạnh của Cube.
+3. Bấm <Kbd>Numpad 0</Kbd> để nhìn qua Camera, bấm lại để quay về.
+4. Chọn Cube, bấm <Kbd>Numpad /</Kbd>: Camera và Light biến mất khỏi Viewport. Bấm lại để chúng hiện ra.
+5. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Q</Kbd> để xem Quad View, bấm lại để thoát.
+
+**Tự kiểm tra:** ở góc nhìn Top, góc trên bên trái Viewport ghi chữ "Top".
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Numpad7">Phím nào cho góc nhìn từ trên xuống (Top)?</Question>
+  <Question kind="keys" answer="Numpad5">Phím nào đổi giữa Perspective và Orthographic?</Question>
+  <Question kind="choice" answer="b">
+    Nửa cảnh của bạn tự nhiên biến mất, chỉ còn một đối tượng. Khả năng cao nhất là gì?
+    <Option id="a">File bị hỏng</Option>
+    <Option id="b">Bạn đang ở Local View, bấm Numpad / để thoát</Option>
+    <Option id="c">Các đối tượng bị xóa</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Viewpoint](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/viewpoint.html)
+- [Perspective/Orthographic](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/projections.html)
+- [Local View](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/local_view.html), [Quad View](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/views.html)
+- Bài tiếp theo: **L1.5** Toolbar, Sidebar và Tool System.

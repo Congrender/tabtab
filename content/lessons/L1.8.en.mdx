@@ -1,0 +1,90 @@
+---
+id: L1.8
+module: M1
+lang: en
+title: "Undo/redo, last-operator panel, search, keymaps"
+blenderVersion: "5.3"
+level: Intro
+duration: 10 min
+prerequisites: [L1.5]
+tracks: [all]
+shortcuts:
+  - { keys: "Ctrl + Z", action: "Undo" }
+  - { keys: "Shift + Ctrl + Z", action: "Redo" }
+  - { keys: "F9", action: "Adjust Last Operation pop-up" }
+  - { keys: "Shift + R", action: "Repeat last" }
+  - { keys: "F3", action: "Menu Search" }
+manualRefs:
+  - interface/undo_redo.html
+  - interface/operators.html
+  - interface/keymap/blender_default.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Stop fearing mistakes: undo, jump back to any step, tweak the settings of what you just did, and call any command by name.
+
+## Watch
+
+<Figure src="images/interface_undo-redo_redo-last-object-mode.png" caption="The Adjust Last Operation panel after a rotation: change the angle right there." />
+
+## Understand
+
+**Undo and redo:**
+
+| Command | Shortcut | Note |
+| --- | --- | --- |
+| Undo | <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> | One step back |
+| Redo | <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> | Forward again |
+| Undo History | **Edit ‣ Undo History** | A list of steps; click to jump to any of them |
+
+You can hop around the Undo History freely **until you make a new change**; then everything "ahead" is cut off.
+
+**Adjust Last Operation.** After many commands a small panel appears at the bottom left of the viewport with the settings of the command you just ran. Open it and change values; the result updates live. <Kbd>F9</Kbd> opens the same panel as a pop-up at the cursor.
+
+Example: add a **Circle**, then lower **Vertices** to 3 in this panel and you get a perfect equilateral triangle.
+
+<Callout type="warning" title="The panel only remembers the last command">
+Once you rotate, select or move something else, you can no longer tweak the earlier command. Undo instead.
+</Callout>
+
+**Repeat:** <Kbd>Shift</Kbd> + <Kbd>R</Kbd> runs your last action again. Duplicate and move an object, then press <Kbd>Shift</Kbd> + <Kbd>R</Kbd> to duplicate and move again.
+
+**Menu Search** (<Kbd>F3</Kbd>): type part of a command name, use the arrow keys and <Kbd>Enter</Kbd>. Results show the menu path too, so you learn where commands live.
+
+<Figure src="images/interface_controls_templates_operator-search_pop-up.png" caption="The command search pop-up." />
+
+**Modal operations** (such as Move, Rotate, Extrude) wait for mouse input: <Kbd>LMB</Kbd> or <Kbd>Enter</Kbd> confirms, <Kbd>RMB</Kbd> or <Kbd>Esc</Kbd> cancels.
+
+**Keymaps.** The manual's "Default Keymap" page lists every default shortcut. Change shortcuts in **Preferences ‣ Keymap**, searching by name or by key.
+
+## Try it
+
+1. Select the Cube, press <Kbd>R</Kbd> <Kbd>Z</Kbd>, move the mouse and click to rotate.
+2. Open Adjust Last Operation at the bottom left (or press <Kbd>F9</Kbd>) and type **Angle** = 45, <Kbd>Enter</Kbd>.
+3. Add a circle with <Kbd>F3</Kbd>: type `circle` and pick **Add Circle**. In Adjust Last Operation set **Vertices** = 3.
+4. Open **Edit ‣ Undo History** and click the step before the circle was added.
+5. Press <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to redo.
+
+**Self-check:** after step 5 the triangle (three-vertex circle) is back.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+Ctrl+Z">Which shortcut redoes the step you just undid?</Question>
+  <Question kind="keys" answer="F9">Which key opens the panel for tweaking your last operation?</Question>
+  <Question kind="choice" answer="a">
+    You undo 5 steps and then move an object. Can you still redo those 5 steps?
+    <Option id="a">No, history ahead was cut off by the new change</Option>
+    <Option id="b">Yes, press Redo 5 times</Option>
+    <Option id="c">Yes, via Repeat History</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Undo & Redo](https://docs.blender.org/manual/en/latest/interface/undo_redo.html)
+- [Operators](https://docs.blender.org/manual/en/latest/interface/operators.html): Menu Search and modal operators.
+- [Default Keymap](https://docs.blender.org/manual/en/latest/interface/keymap/blender_default.html)
+- Next lesson: **L2.1** The startup scene and adding objects.
