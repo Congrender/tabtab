@@ -1,0 +1,115 @@
+---
+id: L3.8
+module: M3
+lang: vi
+title: "Merge, Delete/Dissolve, Clean Up"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 11 phút
+prerequisites: [L3.5]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "M", action: "Menu Merge (At Center, At Cursor, By Distance…)" }
+  - { keys: "X / Delete", action: "Menu Delete trong Edit Mode" }
+  - { keys: "Ctrl + X", action: "Dissolve phần đang chọn (theo chế độ chọn)" }
+manualRefs:
+  - modeling/meshes/editing/mesh/merge.html
+  - modeling/meshes/editing/mesh/delete.html
+  - modeling/meshes/editing/mesh/cleanup.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gộp đỉnh, xóa phần thừa mà không để lại lỗ thủng, và dọn lưới bẩn bằng một cú bấm.
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_delete_edge-loop-before.png"
+  after="images/modeling_meshes_editing_mesh_delete_edge-loop-after.png"
+  caption="Xóa một edge loop bằng X ‣ Edge Loops: vòng biến mất, bề mặt vẫn kín." />
+
+## Hiểu
+
+### Delete và Dissolve: khác nhau ở chỗ có để lại lỗ hay không
+
+Bấm <Kbd>X</Kbd> (hoặc <Kbd>Delete</Kbd>) trong Edit Mode để mở menu:
+
+| Lệnh | Kết quả |
+| --- | --- |
+| **Vertices / Edges / Faces** | **Xóa** phần chọn cùng mọi mặt dính vào nó: **để lại lỗ** |
+| **Only Faces**, **Only Edges & Faces** | Xóa mặt (và cạnh) nhưng giữ lại đỉnh |
+| **Dissolve Vertices / Edges / Faces** | **Hòa tan**: bỏ phần chọn nhưng nối các mặt xung quanh lại, **bề mặt vẫn kín** (thường tạo n-gon) |
+| **Limited Dissolve** | Tự bỏ các cạnh thừa trên mặt phẳng, dưới một góc giới hạn |
+| **Edge Loops** | Xóa vòng cạnh đang chọn và nối hai bên lại |
+| **Collapse Edges & Faces** | Gom mỗi mảng chọn thành một đỉnh |
+
+<Kbd>Ctrl</Kbd> + <Kbd>X</Kbd> là phím tắt Dissolve nhanh theo chế độ chọn hiện tại.
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_delete_limited-dissolve-before.png"
+  after="images/modeling_meshes_editing_mesh_delete_limited-dissolve-after.png"
+  caption="Limited Dissolve: các cạnh không cần thiết trên vùng phẳng bị loại bỏ." />
+
+### Merge (<Kbd>M</Kbd>)
+
+Gộp các đỉnh đang chọn thành **một đỉnh**:
+
+| Kiểu | Đỉnh mới nằm ở |
+| --- | --- |
+| **At Center** | Trung bình vị trí các đỉnh |
+| **At Cursor** | 3D Cursor |
+| **At First / At Last** | Đỉnh được chọn đầu tiên / sau cùng (chỉ ở Vertex mode) |
+| **Collapse** | Mỗi cụm nối liền gộp thành một đỉnh |
+| **By Distance** | Gộp các đỉnh gần nhau hơn **Merge Distance**. Dùng để dọn đỉnh trùng |
+
+<Callout type="tip" title="Merge By Distance: thuốc chữa lưới bẩn">
+Lưới tải về hoặc nhập từ phần mềm khác hay có đỉnh trùng chồng lên nhau, gây vết lạ khi Shade Smooth hoặc Bevel. Chọn hết (<Kbd>A</Kbd>) rồi <Kbd>M</Kbd> ‣ **By Distance**. Blender báo số đỉnh đã gộp ở Status Bar.
+</Callout>
+
+### Mesh ‣ Clean Up
+
+| Lệnh | Dọn gì |
+| --- | --- |
+| **Delete Loose** | Đỉnh, cạnh lơ lửng không nối với gì |
+| **Decimate Geometry** | Giảm số mặt theo tỉ lệ (Ratio) mà giữ dáng |
+| **Degenerate Dissolve** | Cạnh quá ngắn, mặt quá nhỏ |
+| **Make Planar Faces** | Làm phẳng các mặt bị cong vênh |
+| **Fill Holes** | Lấp lỗ nhỏ |
+
+## Làm thử
+
+1. File mới, chọn Cube, <Kbd>Tab</Kbd>. <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> cắt một vòng ngang ở giữa (<Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>).
+2. Vòng mới đang được chọn. Bấm <Kbd>X</Kbd> ‣ **Edges**: Cube bị thủng một dải. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+3. Bấm <Kbd>X</Kbd> ‣ **Dissolve Edges**: vòng biến mất, Cube vẫn kín. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+4. Bấm <Kbd>1</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, chọn hai đỉnh góc trên cùng một cạnh. <Kbd>M</Kbd> ‣ **At Center**: hai đỉnh thành một, Cube có một mái dốc.
+5. <Kbd>A</Kbd> chọn hết, <Kbd>Shift</Kbd> + <Kbd>D</Kbd> rồi <Kbd>RMB</Kbd> ngay: bản sao nằm đè đúng chỗ cũ (đỉnh trùng!).
+6. <Kbd>A</Kbd>, <Kbd>M</Kbd> ‣ **By Distance**. Đọc thông báo "Removed … vertices" ở Status Bar.
+
+**Tự kiểm tra:** Statistics sau bước 6 trở lại đúng số đỉnh trước bước 5.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="M">Phím nào mở menu Merge trong Edit Mode?</Question>
+  <Question kind="choice" answer="b">
+    Bạn muốn bỏ một vòng cạnh thừa mà không làm thủng lưới. Chọn lệnh nào?
+    <Option id="a">X ‣ Edges</Option>
+    <Option id="b">X ‣ Dissolve Edges (hoặc Edge Loops)</Option>
+    <Option id="c">X ‣ Only Faces</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Model nhập về có vết lạ khi Shade Smooth, nghi có đỉnh trùng. Làm gì?
+    <Option id="a">Chọn hết, M ‣ By Distance</Option>
+    <Option id="b">Ctrl + X</Option>
+    <Option id="c">Decimate Geometry</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Merge](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/merge.html)
+- [Deleting & Dissolving](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/delete.html): Face Split, Tear Boundaries.
+- [Clean Up](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html)
+- Bài tiếp theo: **L3.9** Tạo mặt: Fill, Grid Fill, Bridge Edge Loops.

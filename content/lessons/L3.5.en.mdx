@@ -1,0 +1,98 @@
+---
+id: L3.5
+module: M3
+lang: en
+title: "Loop cut and edge slide"
+blenderVersion: "5.3"
+level: Basic
+duration: 8 min
+prerequisites: [L3.2]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + R", action: "Loop Cut and Slide" }
+  - { keys: "Wheel", action: "While choosing the cut: change the number of cuts" }
+  - { keys: "G G", action: "Edge Slide along the surface" }
+  - { keys: "Shift + Ctrl + R", action: "Offset Edge Slide: two edges on either side" }
+manualRefs:
+  - modeling/meshes/editing/edge/loopcut_slide.html
+  - modeling/meshes/tools/loop.html
+  - modeling/meshes/editing/edge/edge_slide.html
+  - modeling/meshes/editing/edge/offset_edge_slide.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Add new edge loops exactly where you need detail, and slide edges along the surface without distorting the shape.
+
+## Watch
+
+<Figure src="images/modeling_meshes_tools_loop_preview.png" caption="Step 1: hover an edge; a preview line shows the loop to be cut." />
+<Figure src="images/modeling_meshes_tools_loop_placement.png" caption="Step 2: move the mouse to slide the new loop between its neighbors." />
+
+## Understand
+
+### Loop Cut and Slide (<Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>)
+
+Splits a **row of faces** into two or more parallel rows with new edge loops. Two steps:
+
+1. **Pick the face row:** hover an edge **perpendicular** to the cut direction. A preview line appears. Scroll (or type a number, or <Kbd>Page Up</Kbd>/<Kbd>Page Down</Kbd>) for more cuts. Click <Kbd>LMB</Kbd> to go to step 2.
+2. **Slide:** move the mouse to position the loop, <Kbd>LMB</Kbd> to confirm. Press <Kbd>RMB</Kbd> to leave it **centered**.
+
+<Figure src="images/modeling_meshes_editing_edge_loopcut-slide_multicut.png" caption="Scroll to make several evenly spaced cuts." />
+
+The cut stops at **poles** (triangles or n-gons) where the face row ends. That is one reason all-quad meshes are easier to edit.
+
+There is also a **Loop Cut** tool in the Toolbar: just <Kbd>LMB</Kbd> an edge; the number of cuts is in the Tool Settings.
+
+### Edge Slide (<Kbd>G</Kbd> <Kbd>G</Kbd>)
+
+Select edges (usually an edge loop with <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd>) and press <Kbd>G</Kbd> **twice**: the edges slide **along the surface**, so the shape does not bulge or dent. Press <Kbd>E</Kbd> while sliding for **Even** (absolute distance instead of a percentage).
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_edge-slide_before.png"
+  after="images/modeling_meshes_editing_edge_edge-slide_after.png"
+  caption="Before: selected edges. After: the edges slid to a new position." />
+
+### Offset Edge Slide (<Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>)
+
+Creates **two new edges on either side** of the selected edges. Handy for adding support edges near sharp corners.
+
+<Callout type="tip" title="Loop cuts keep corners sharp">
+Subdivision Surface (a later module) rounds corners. Add a loop cut **close** to an edge to keep it crisp: the closer the loop, the sharper the corner.
+</Callout>
+
+## Try it
+
+1. New file, select the Cube, <Kbd>Tab</Kbd>, press <Kbd>2</Kbd> (Edge).
+2. Press <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> and hover a **vertical edge**: the preview runs horizontally around the Cube. <Kbd>LMB</Kbd>, then <Kbd>RMB</Kbd>: the loop sits in the middle.
+3. <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> again, hover a **horizontal edge**, scroll up to **3** cuts, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>.
+4. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the horizontal loop from step 2 to select it. Press <Kbd>G</Kbd> <Kbd>G</Kbd>, move the mouse up, <Kbd>LMB</Kbd>: the loop slides up and the Cube keeps its shape.
+5. Compare: select that loop again and press <Kbd>G</Kbd> <Kbd>Z</Kbd> once and move: the Cube's sides bulge. <Kbd>RMB</Kbd> to cancel.
+
+**Self-check:** Statistics shows 28 faces (from the original 6, after two cuts).
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+R">Which shortcut runs Loop Cut and Slide?</Question>
+  <Question kind="choice" answer="c">
+    While picking the cut, how do you make 4 evenly spaced loops?
+    <Option id="a">Press Ctrl + R four times</Option>
+    <Option id="b">Hold Shift</Option>
+    <Option id="c">Scroll the wheel or type 4</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    You want to move an edge loop higher without the sides bulging. What do you use?
+    <Option id="a">G then Z</Option>
+    <Option id="b">G twice (Edge Slide)</Option>
+    <Option id="c">S then Z</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Loop Cut and Slide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/loopcut_slide.html): Smoothness, Falloff.
+- [Edge Slide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/edge_slide.html)
+- [Offset Edge Slide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/offset_edge_slide.html)
+- Next lesson: **L3.6** Beveling edges and vertices.

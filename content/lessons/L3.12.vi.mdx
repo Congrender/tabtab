@@ -1,0 +1,110 @@
+---
+id: L3.12
+module: M3
+lang: vi
+title: "Công cụ vòng cạnh mới của 5.3 (thay LoopTools)"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 8 phút
+prerequisites: [L3.2, L3.8]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Alt + LMB", action: "Chọn edge loop để làm việc" }
+manualRefs:
+  - modeling/meshes/editing/mesh/transform/index.html
+  - modeling/meshes/editing/mesh/transform/to_circle.html
+  - modeling/meshes/editing/mesh/transform/relax_edge_loops.html
+  - modeling/meshes/editing/mesh/transform/flatten.html
+  - modeling/meshes/editing/mesh/transform/space_edge_loops_evenly.html
+  - modeling/meshes/editing/mesh/transform/curve_edge_loops_between_selected.html
+  - modeling/meshes/editing/mesh/transform/fit_edge_loops_to_annotation.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng các lệnh mới trong **Mesh ‣ Transform** của Blender 5.3 để uốn vòng cạnh thành tròn, làm phẳng, giãn đều và làm mượt, những việc trước đây phải cài LoopTools.
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_to_circle_example1a.png"
+  after="images/modeling_meshes_editing_mesh_to_circle_example1b.png"
+  caption="To Circle: vòng đỉnh méo mó (trước) thành một đường tròn hoàn hảo (sau)." />
+
+## Hiểu
+
+Trước 5.3, các thao tác này nằm trong tiện ích **LoopTools** phải cài thêm. Blender 5.3 đưa chức năng đó vào lõi, ở **Edit Mode ‣ Mesh ‣ Transform**:
+
+| Lệnh 5.3 | Tương ứng LoopTools | Làm gì |
+| --- | --- | --- |
+| **To Circle** | Circle | Uốn đỉnh đang chọn thành **đường tròn** |
+| **Flatten** | Flatten | Ép đỉnh lên **một mặt phẳng** |
+| **Space Edge Loops Evenly** | Space | **Giãn đều** khoảng cách đỉnh dọc vòng, giữ dáng |
+| **Relax Edge Loops** | Relax | **Làm mượt** vòng cạnh lồi lõm |
+| **Curve Edge Loops Between Selected** | Curve | Uốn các đỉnh không chọn theo **đường cong** đi qua các đỉnh chọn |
+| **Fit Edge Loops To Annotation** | Gstretch | Uốn vòng cạnh theo **nét vẽ Annotate** |
+
+**Thông số hay dùng** (trong Adjust Last Operation):
+
+- **Factor**: độ mạnh, 0 là không đổi, 1 là áp dụng hoàn toàn.
+- **To Circle ‣ Method**: **Best Fit** (vòng tròn khớp nhất) hoặc **Interior Fit** (nằm gọn bên trong, không đẩy đỉnh ra xa). Có thêm **Radius**, **Space Evenly**, **Flatten**.
+- **Flatten ‣ Method**: **Best Fit**, **Normal** (theo hướng mặt), **View** (vuông góc góc nhìn).
+- **Lock X/Y/Z**: khóa không cho đỉnh di chuyển theo trục đó.
+- **Interpolation**: **Cubic** (mượt) hoặc **Linear** (giữ đoạn thẳng).
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_transform_flatten_example-1.png"
+  after="images/modeling_meshes_editing_mesh_transform_flatten_example-2.png"
+  caption="Flatten với Best Fit: các đỉnh lồi lõm được ép phẳng." />
+
+<Callout type="note" title="Đang dùng 5.2 LTS?">
+Các lệnh này **chưa có** trong 5.2. Cài **LoopTools** qua **Edit ‣ Preferences ‣ Get Extensions**, rồi tìm trong menu chuột phải ‣ **LoopTools** (Circle, Flatten, Space, Relax, Curve, Gstretch). Cách dùng tương tự.
+</Callout>
+
+<Callout type="tip" title="Lỗ tròn trên mặt phẳng">
+Đây là ứng dụng kinh điển: chọn một khối ô vuông, lấy viền bằng **Select ‣ Select Loops ‣ Boundary of Selection**, chạy **To Circle**, rồi xóa phần bên trong. Bạn có một lỗ tròn với topology tứ giác gọn gàng.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube, thêm **Mesh ‣ Grid**. <Kbd>Tab</Kbd>, <Kbd>Numpad7</Kbd>, bấm <Kbd>3</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Dùng <Kbd>B</Kbd> chọn một khối **4 × 4 ô** ở giữa.
+3. **Select ‣ Select Loops ‣ Boundary of Selection**: chỉ còn viền vuông được chọn (Blender tự chuyển sang Edge mode).
+4. **Mesh ‣ Transform ‣ To Circle**: viền vuông thành tròn.
+5. Chọn lại 4 ô bên trong (Face mode, <Kbd>B</Kbd>), <Kbd>X</Kbd> ‣ **Faces**: một lỗ tròn.
+6. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> chọn viền lỗ. Kéo lệch vài đỉnh bằng <Kbd>G</Kbd>, rồi chạy **Mesh ‣ Transform ‣ Relax Edge Loops** và tăng **Iterations**: vòng mượt trở lại.
+7. Chọn một vùng mặt trên một **UV Sphere**, chạy **Mesh ‣ Transform ‣ Flatten**: vùng đó thành mặt phẳng.
+
+**Tự kiểm tra:** lưới Grid có lỗ tròn, viền quanh lỗ vẫn là tứ giác.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Trong Blender 5.3, lệnh To Circle nằm ở đâu?
+    <Option id="a">Phải cài tiện ích LoopTools</Option>
+    <Option id="b">Edit Mode ‣ Mesh ‣ Transform ‣ To Circle</Option>
+    <Option id="c">Object Mode ‣ Object ‣ Transform</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Các đỉnh dọc một vòng cạnh dồn cục chỗ dày chỗ thưa. Lệnh nào giãn đều chúng mà giữ dáng?
+    <Option id="a">Space Edge Loops Evenly</Option>
+    <Option id="b">Flatten</Option>
+    <Option id="c">Merge By Distance</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bạn đang dùng Blender 5.2 LTS và cần To Circle. Làm gì?
+    <Option id="a">Không có cách nào</Option>
+    <Option id="b">Dùng Bevel</Option>
+    <Option id="c">Cài LoopTools qua Get Extensions, dùng lệnh Circle</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Transformation menu](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/index.html)
+- [To Circle](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/to_circle.html)
+- [Curve Edge Loops Between Selected](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/curve_edge_loops_between_selected.html)
+- [Fit Edge Loops To Annotation](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/transform/fit_edge_loops_to_annotation.html)
+- Bài tiếp theo: **L3.13** Separate, Split, Subdivide.

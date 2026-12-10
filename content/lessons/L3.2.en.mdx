@@ -1,0 +1,118 @@
+---
+id: L3.2
+module: M3
+lang: en
+title: "Selection modes, loops, linked"
+blenderVersion: "5.3"
+level: Basic
+duration: 17 min
+prerequisites: [L3.1]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "1 / 2 / 3", action: "Vertex / Edge / Face select mode" }
+  - { keys: "Alt + LMB", action: "Select edge loop (face loop in Face mode)" }
+  - { keys: "Ctrl + Alt + LMB", action: "Select edge ring" }
+  - { keys: "Ctrl + LMB", action: "Select shortest path to the clicked element" }
+  - { keys: "L", action: "Select connected geometry under the mouse" }
+  - { keys: "Ctrl + L", action: "Select everything connected to the selection" }
+  - { keys: "Ctrl + Numpad +", action: "Select More" }
+  - { keys: "Ctrl + Numpad -", action: "Select Less" }
+  - { keys: "Alt + Z", action: "Toggle X-Ray to select through" }
+manualRefs:
+  - modeling/meshes/selecting/introduction.html
+  - modeling/meshes/selecting/loops.html
+  - modeling/meshes/selecting/linked.html
+  - modeling/meshes/selecting/more_less.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Quickly select exactly the part of the mesh you need: single points, whole edge loops, connected pieces, even hidden parts.
+
+## Watch
+
+<Figure src="images/modeling_meshes_selecting_introduction_mode-buttons.png" caption="The three select mode buttons in the header: Vertex, Edge, Face." />
+
+## Understand
+
+### Three selection modes
+
+Press the number keys on the top row (not the numpad):
+
+| Key | Mode | Display |
+| --- | --- | --- |
+| <Kbd>1</Kbd> | **Vertex** | Dots: black (unselected), orange (selected), white (active) |
+| <Kbd>2</Kbd> | **Edge** | Edges: black, yellow when selected, white for active |
+| <Kbd>3</Kbd> | **Face** | Selected faces shaded orange, the active face has a white border |
+
+Hold <Kbd>Shift</Kbd> when clicking a mode button to enable several modes at once. All selection methods from L2.2 still work: <Kbd>LMB</Kbd>, <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>, <Kbd>A</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, <Kbd>B</Kbd>, <Kbd>C</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>.
+
+### Loops and rings
+
+<Figure src="images/modeling_meshes_selecting_loops_edge-loops.png" caption="Edge loop: a chain of edges connected in a topologically straight line." />
+
+- **Edge loop** (<Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> on an edge): selects the whole chain of edges running straight around the mesh. In Face mode the same action selects a **row of faces** (face loop).
+- **Edge ring** (<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd>): selects the **parallel** edges across a row of faces.
+- Add <Kbd>Shift</Kbd> to add to the existing selection.
+
+<Figure src="images/modeling_meshes_selecting_loops_edge-ring.png" caption="Edge ring: parallel edges. The clicked edge is green." />
+
+<Callout type="note" title="Emulating a 3-button mouse?">
+With **Emulate 3 Button Mouse** enabled, <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> orbits the view. Double-click an edge with <Kbd>LMB</Kbd> to select a loop instead.
+</Callout>
+
+### Linked, shortest path, more/less
+
+| Action | Result |
+| --- | --- |
+| Hover a part and press <Kbd>L</Kbd> | Select the whole connected piece (<Kbd>Shift</Kbd> + <Kbd>L</Kbd> to deselect) |
+| <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> | Select everything connected to the current selection |
+| Select a start, then <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> an end | Select the **shortest path** between them |
+| <Kbd>Ctrl</Kbd> + <Kbd>Numpad +</Kbd> / <Kbd>Numpad -</Kbd> | Grow / shrink the selection by one ring |
+
+### Selecting hidden parts: X-Ray
+
+By default you can only select what you see. Turn on **X-Ray** (<Kbd>Alt</Kbd> + <Kbd>Z</Kbd>) to make the mesh see-through; then <Kbd>B</Kbd> selects through to the back. In X-Ray, select a face by clicking its **center dot**.
+
+<Callout type="tip" title="Select ‣ Select All by Trait">
+Handy for finding problems: **Non Manifold** (open edges, holes), **Loose Geometry** (stray vertices and edges), **Interior Faces** (extra faces inside), **Faces by Sides** (e.g. every face with more than 4 sides).
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube (<Kbd>X</Kbd>), add **Mesh ‣ UV Sphere**. Press <Kbd>Tab</Kbd>, then <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Press <Kbd>2</Kbd> (Edge). <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> a horizontal edge: a whole "latitude" ring is selected.
+3. <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> another horizontal edge: a second loop is added.
+4. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, then <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> a horizontal edge: parallel horizontal edges stacked in a vertical strip from pole to pole are selected (a ring), quite different from the loop in step 2.
+5. Press <Kbd>3</Kbd> (Face), <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, click one face, then <Kbd>Ctrl</Kbd> + <Kbd>Numpad +</Kbd> three times: the selection spreads like an oil stain.
+6. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, press <Kbd>Alt</Kbd> + <Kbd>Z</Kbd> (X-Ray), and box-select (<Kbd>B</Kbd>) the top half of the sphere. Orbit: the back is selected too. Turn X-Ray off.
+7. Leave Edit Mode, add a Cube beside the sphere, select both, <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>, <Kbd>Tab</Kbd>. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, hover the Cube and press <Kbd>L</Kbd>: only the Cube part is selected.
+
+**Self-check:** in step 7, Statistics shows 8 selected vertices.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="2">Which key switches to Edge select mode?</Question>
+  <Question kind="choice" answer="a">
+    You want the whole edge loop around a character's waist. What do you do?
+    <Option id="a">Alt + LMB on one edge of that loop</Option>
+    <Option id="b">Ctrl + L</Option>
+    <Option id="c">Click every edge one by one</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    A mesh has two separate overlapping pieces. Fastest way to select just one?
+    <Option id="a">Press A</Option>
+    <Option id="b">Ctrl + Numpad +</Option>
+    <Option id="c">Hover that piece and press L</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Selection Modes](https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/introduction.html)
+- [Select Loops](https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/loops.html): Boundary Loop, Loop Inner-Region.
+- [Select Linked](https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/linked.html): Delimit by Seam, Material.
+- [Select All by Trait](https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html)
+- Next lesson: **L3.3** Extrude.

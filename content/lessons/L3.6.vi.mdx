@@ -1,0 +1,101 @@
+---
+id: L3.6
+module: M3
+lang: vi
+title: "Bevel cạnh và đỉnh"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 12 phút
+prerequisites: [L3.5, L2.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + B", action: "Bevel Edges: vát cạnh" }
+  - { keys: "Shift + Ctrl + B", action: "Bevel Vertices: vát góc (đỉnh)" }
+  - { keys: "Wheel", action: "Khi đang bevel: đổi số Segments" }
+  - { keys: "C", action: "Khi đang bevel: bật/tắt Clamp Overlap" }
+manualRefs:
+  - modeling/meshes/editing/edge/bevel.html
+  - modeling/meshes/editing/vertex/bevel_vertices.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Bo tròn hoặc vát cạnh, góc để vật trông thật hơn. Ngoài đời không có cạnh nào sắc tuyệt đối.
+
+## Xem
+
+<Figure src="images/modeling_meshes_editing_edge_bevel_cubes.png" caption="Cube không bevel (trái) và có bevel (phải): ánh sáng bắt vào cạnh vát làm vật trông thật hơn." />
+
+## Hiểu
+
+Chọn đỉnh, cạnh hoặc mặt rồi:
+
+| Phím | Lệnh | Tác động |
+| --- | --- | --- |
+| <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> | **Bevel Edges** | Vát các cạnh đã chọn (và góc nơi 3 cạnh trở lên gặp nhau) |
+| <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> | **Bevel Vertices** | Chỉ vát góc tại đỉnh, cạnh giữ nguyên |
+
+Sau đó **rê chuột** để tăng độ rộng, **lăn chuột** để tăng số đoạn (Segments), <Kbd>LMB</Kbd> hoặc <Kbd>Enter</Kbd> để xác nhận.
+
+<Figure src="images/modeling_meshes_editing_edge_bevel_example-1.png" caption="Trước khi bevel." />
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_bevel_example-2.png"
+  after="images/modeling_meshes_editing_edge_bevel_example-3.png"
+  caption="Trước: tăng độ rộng (1 segment, cạnh vát phẳng). Sau: tăng Segments, cạnh bo tròn." />
+
+**Phím tắt trong lúc bevel** (hiện trên Status Bar): bấm phím để chọn thông số, rồi rê chuột hoặc gõ số.
+
+| Phím | Thông số |
+| --- | --- |
+| <Kbd>A</Kbd> | **Width**: độ rộng vát |
+| <Kbd>S</Kbd> | **Segments**: số đoạn, càng nhiều càng tròn |
+| <Kbd>P</Kbd> | **Profile Shape**: 0.5 là cung tròn; gần 1 thì phồng ra, gần 0 thì lõm vào |
+| <Kbd>V</Kbd> | **Affect**: Vertices hay Edges |
+| <Kbd>M</Kbd> | **Width Type**: Offset, Width, Depth, Percent, Absolute |
+| <Kbd>C</Kbd> | **Clamp Overlap**: không cho vát chồng lên nhau |
+| <Kbd>H</Kbd> | **Harden Normals**: giữ bóng đổ phẳng đẹp trên mặt lớn |
+
+Mọi thông số vẫn sửa được ở bảng **Adjust Last Operation** sau khi xác nhận.
+
+<Callout type="warning" title="Bevel không đều? Kiểm tra Scale">
+Nếu đối tượng có Scale khác nhau giữa các trục (bài L2.10), bevel trong Edit Mode vẫn đều, nhưng **modifier Bevel** sẽ lệch. Hãy <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** trước.
+</Callout>
+
+<Callout type="tip" title="Bevel phá hủy hay không phá hủy">
+Ctrl B sửa thẳng vào lưới (không quay lại được ngoài Undo). Muốn chỉnh sau này, dùng **modifier Bevel** (sẽ học ở module Modifier).
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube, <Kbd>Tab</Kbd>, bấm <Kbd>2</Kbd> (Edge), <Kbd>A</Kbd> chọn hết.
+2. Bấm <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>, rê chuột ra một chút, lăn chuột lên tới **Segments** = 3, <Kbd>LMB</Kbd>.
+3. Mở bảng Adjust Last Operation, gõ **Width** = 0.1 m. Thử **Shape** = 1 rồi 0 để thấy cạnh phồng và lõm, đặt lại 0.5.
+4. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> về Cube nguyên. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, chọn **chỉ 4 cạnh đứng** (giữ <Kbd>Shift</Kbd>).
+5. <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>, rê ra, lăn chuột Segments = 8, <Kbd>LMB</Kbd>: Cube thành khối vuông bo góc như hộp xà phòng.
+6. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>. Bấm <Kbd>1</Kbd>, chọn một đỉnh góc, <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> và rê chuột: chỉ góc đó bị cắt vát.
+
+**Tự kiểm tra:** ở bước 5, nhìn từ trên (<Kbd>Numpad7</Kbd>) bốn góc tròn đều nhau.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+B">Tổ hợp nào chạy Bevel Edges?</Question>
+  <Question kind="choice" answer="b">
+    Cạnh vát trông phẳng, bạn muốn nó tròn hơn. Đổi gì?
+    <Option id="a">Tăng Width</Option>
+    <Option id="b">Tăng Segments (lăn chuột)</Option>
+    <Option id="c">Bật Clamp Overlap</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bạn chỉ muốn cắt vát một góc nhọn, không vát các cạnh dẫn tới góc đó. Dùng lệnh nào?
+    <Option id="a">Shift + Ctrl + B (Bevel Vertices)</Option>
+    <Option id="b">Ctrl + B với tất cả cạnh</Option>
+    <Option id="c">Inset</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Bevel](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/bevel.html): Miter, Intersection Type, Custom Profile.
+- Bài tiếp theo: **L3.7** Knife, Bisect, Knife Project.

@@ -1,0 +1,90 @@
+---
+id: L3.11
+module: M3
+lang: vi
+title: "Đối xứng trong Edit Mode: Mirror, Symmetrize"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 6 phút
+prerequisites: [L3.7, L2.5]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + M", action: "Interactive Mirror: lật vùng chọn qua một trục" }
+manualRefs:
+  - modeling/meshes/editing/mesh/mirror.html
+  - modeling/meshes/editing/mesh/symmetrize.html
+  - modeling/meshes/editing/mesh/snap_symmetry.html
+  - modeling/meshes/tools/tool_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Làm vật đối xứng (mặt người, xe hơi, ghế) mà chỉ cần dựng một nửa.
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_symmetrize_example-1.png"
+  after="images/modeling_meshes_editing_mesh_symmetrize_example-2.png"
+  caption="Symmetrize: một nửa bị xóa và thay bằng bản soi gương của nửa kia." />
+
+## Hiểu
+
+Blender có bốn cách giữ đối xứng trong Edit Mode:
+
+| Công cụ | Làm gì | Khi nào dùng |
+| --- | --- | --- |
+| **Mirror** (<Kbd>Ctrl</Kbd> + <Kbd>M</Kbd>) | **Lật** vùng chọn qua một trục, quanh Pivot Point. Giống Scale -1 | Lật một chi tiết sang phía bên kia |
+| **Symmetrize** (Mesh ‣ Symmetrize) | Cắt tại Origin, xóa một nửa, chép nửa kia sang và hàn đường giữa | Khi một nửa đã đẹp, muốn chép sang nửa kia |
+| **Snap to Symmetry** (Mesh ‣ Snap to Symmetry) | Đẩy từng cặp đỉnh về vị trí đối xứng hoàn hảo | Lưới "gần đối xứng" bị lệch chút ít |
+| **Mesh Symmetry** (nút X Y Z hình cánh bướm trên Header) | Sửa một bên, đỉnh tương ứng bên kia **tự di chuyển theo** | Khi đang chỉnh từng đỉnh |
+
+**Dùng Mirror:** đặt Pivot Point đúng chỗ (bài L2.5), bấm <Kbd>Ctrl</Kbd> + <Kbd>M</Kbd>, rồi bấm <Kbd>X</Kbd>, <Kbd>Y</Kbd> hoặc <Kbd>Z</Kbd> chọn trục, <Kbd>LMB</Kbd> để xác nhận.
+
+**Dùng Symmetrize:** chọn hết (<Kbd>A</Kbd>), **Mesh ‣ Symmetrize**, chọn **Direction** trong Adjust Last Operation. Ví dụ **-X to +X**: xóa bên +X, thay bằng bản soi gương của bên -X. Mặt phẳng đối xứng đi qua **Origin** của đối tượng, nên Origin phải nằm đúng giữa.
+
+<Callout type="warning" title="Mirror có thể lật normal">
+Sau Mirror, normal hay bị lật ngược. Bật Face Orientation để kiểm tra và dùng <Kbd>Shift</Kbd> + <Kbd>N</Kbd> (bài L3.10) để sửa.
+</Callout>
+
+<Callout type="note" title="Mesh Symmetry cần lưới đối xứng chính xác">
+Nút đối xứng chỉ tìm được đỉnh tương ứng khi hai bên khớp vị trí tuyệt đối. Nếu lưới hơi lệch, chạy **Snap to Symmetry** trước. Cách bền vững nhất là **Mirror Modifier** (module Modifier).
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube, thêm **Mesh ‣ Monkey**. <Kbd>Tab</Kbd>, bấm <Kbd>1</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Bấm <Kbd>Numpad1</Kbd>. Bật nút **X** (cánh bướm) ở góc trên phải Header.
+3. Chọn một đỉnh trên tai trái, <Kbd>G</Kbd> và kéo ra ngoài: tai phải cũng kéo theo. <Kbd>LMB</Kbd>.
+4. Tắt nút **X**. Kéo một đỉnh tai trái lần nữa: lần này chỉ một bên thay đổi.
+5. <Kbd>A</Kbd>, **Mesh ‣ Symmetrize**. Trong Adjust Last Operation thử **+X to -X** và **-X to +X**: mỗi lần một bên tai bị thay bằng bên kia.
+6. Thêm một Cube nhỏ bên trái đầu khỉ trong cùng Edit Mode (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Cube, <Kbd>S</Kbd> <Kbd>0.2</Kbd>, <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>-1.5</Kbd>). Đặt Pivot là **3D Cursor** (đang ở gốc), bấm <Kbd>Ctrl</Kbd> + <Kbd>M</Kbd> <Kbd>X</Kbd> <Kbd>Enter</Kbd>: Cube nhảy sang bên phải. Đặt Pivot lại Median Point.
+
+**Tự kiểm tra:** sau bước 5 hai tai đối xứng hoàn hảo.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+M">Tổ hợp nào chạy Mirror trong Edit Mode?</Question>
+  <Question kind="choice" answer="b">
+    Nửa trái khuôn mặt đã đẹp, nửa phải còn xấu. Lệnh nhanh nhất để chép nửa trái sang?
+    <Option id="a">Ctrl + M</Option>
+    <Option id="b">Mesh ‣ Symmetrize</Option>
+    <Option id="c">Snap to Symmetry</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Symmetrize cắt lưới tại đâu?
+    <Option id="a">Tại Origin của đối tượng</Option>
+    <Option id="b">Tại 3D Cursor</Option>
+    <Option id="c">Tại đỉnh active</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Mirror](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/mirror.html)
+- [Symmetrize](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/symmetrize.html)
+- [Snap to Symmetry](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/snap_symmetry.html)
+- [Mesh Symmetry options](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/tool_settings.html): Topology Mirror.
+- Bài tiếp theo: **L3.12** Công cụ vòng cạnh mới của 5.3.

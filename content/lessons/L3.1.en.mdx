@@ -1,0 +1,90 @@
+---
+id: L3.1
+module: M3
+lang: en
+title: "Meshes and Edit Mode"
+blenderVersion: "5.3"
+level: Basic
+duration: 6 min
+prerequisites: [L0.2, L2.11]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Tab", action: "Toggle Edit Mode" }
+  - { keys: "Ctrl + Tab", action: "Mode pie menu" }
+  - { keys: "Ctrl + V", action: "Vertex menu (Edit Mode)" }
+  - { keys: "Ctrl + E", action: "Edge menu (Edit Mode)" }
+  - { keys: "Ctrl + F", action: "Face menu (Edit Mode)" }
+manualRefs:
+  - modeling/meshes/introduction.html
+  - modeling/meshes/editing/introduction.html
+  - editors/3dview/modes.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Switch between Object Mode and Edit Mode, know what each mode is for, and find the mesh editing commands.
+
+## Watch
+
+<Figure src="images/editors_3dview_modes_menu.png" caption="The Mode selector at the left of the 3D Viewport header." />
+
+## Understand
+
+In Module 2 you worked with **whole objects** in **Object Mode**. Now it is time to edit **inside** the mesh: individual vertices, edges and faces (met in L0.2). That happens in **Edit Mode**.
+
+| Mode | Used for |
+| --- | --- |
+| **Object Mode** | Adding, deleting, organizing and joining objects; placing, rotating, scaling them whole |
+| **Edit Mode** | Changing the shape: moving vertices, pulling faces, cutting new edges. Most modeling happens here |
+| **Sculpt Mode** | Shaping the mesh with brushes like clay (a later module) |
+
+**Switching modes:** press <Kbd>Tab</Kbd> to toggle Edit Mode for the selected object, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> for a pie of all modes, or use the header selector.
+
+<Figure src="images/modeling_meshes_structure_viewport.png" caption="In Edit Mode: vertices are small dots, edges are lines, faces are lightly shaded." />
+
+**In Edit Mode everything changes:**
+
+- The mesh shows vertices and edges. Selected parts are orange, unselected parts black.
+- The Toolbar gains modeling tools (Extrude, Inset, Bevel, Loop Cut, Knife…).
+- The header gains **Vertex**, **Edge**, **Face** and **UV** menus. Open them fast with <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>F</Kbd>.
+- <Kbd>G</Kbd>, <Kbd>R</Kbd>, <Kbd>S</Kbd>, axis locks, typed numbers, <Kbd>Ctrl</Kbd> and <Kbd>Shift</Kbd> while dragging all **work exactly** as in Module 2, just on vertices, edges and faces.
+
+<Callout type="note" title="Only objects in Edit Mode can be edited">
+Edit Mode only changes the meshes of objects that entered it. To edit several objects at once, select them all before pressing <Kbd>Tab</Kbd> (Multi-Object Editing).
+</Callout>
+
+<Callout type="tip" title="Turn on statistics">
+Open **Overlays** (the two-circles button in the header) and enable **Statistics**. The top left of the Viewport then shows selected / total vertices, edges and faces. Very useful from now on.
+</Callout>
+
+## Try it
+
+1. New file. Select the Cube and press <Kbd>Tab</Kbd>: it shows 8 vertices, all selected (orange).
+2. Enable **Overlays ‣ Statistics**. Read the Vertices line: `8/8`.
+3. Press <Kbd>Alt</Kbd> + <Kbd>A</Kbd> to deselect, then <Kbd>LMB</Kbd> a top corner vertex. Type <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>1</Kbd> <Kbd>Enter</Kbd>: one corner is pulled into a spike.
+4. Press <Kbd>Tab</Kbd> back to Object Mode. Type <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>: the whole distorted block moves together.
+5. Press <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> to see the mode pie, <Kbd>Esc</Kbd> to close it.
+6. Back in Edit Mode, press <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> to see the Edge menu, then <Kbd>Esc</Kbd>.
+
+**Self-check:** the Cube has one spiked corner; its origin has not moved relative to the block, because you edited the mesh, not the object.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Tab">Which key toggles Edit Mode?</Question>
+  <Question kind="choice" answer="b">
+    You want to lengthen a chair leg (change the mesh shape). Which mode?
+    <Option id="a">Object Mode</Option>
+    <Option id="b">Edit Mode</Option>
+    <Option id="c">Either mode</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+F">In Edit Mode, which shortcut opens the Face menu?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Object Modes](https://docs.blender.org/manual/en/latest/editors/3dview/modes.html): every mode listed.
+- [Mesh Structure](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)
+- [Mesh Editing](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/introduction.html)
+- Next lesson: **L3.2** Selection modes, loops, linked.

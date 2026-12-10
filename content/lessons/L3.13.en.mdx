@@ -1,0 +1,107 @@
+---
+id: L3.13
+module: M3
+lang: en
+title: "Separate, split, subdivide"
+blenderVersion: "5.3"
+level: Basic
+duration: 7 min
+prerequisites: [L3.8, L2.9]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "P", action: "Separate the selection into a new object" }
+  - { keys: "Y", action: "Split the selection off (same object)" }
+  - { keys: "Alt + M", action: "Split menu" }
+  - { keys: "V", action: "Rip Vertices" }
+  - { keys: "Shift + D", action: "Duplicate the selection in Edit Mode" }
+manualRefs:
+  - modeling/meshes/editing/mesh/separate.html
+  - modeling/meshes/editing/mesh/split.html
+  - modeling/meshes/editing/edge/subdivide.html
+  - modeling/meshes/editing/mesh/duplicate.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Move part of a mesh into its own object or cut it loose in place, and subdivide faces for more detail.
+
+## Watch
+
+<Figure src="images/modeling_meshes_editing_mesh_separate_example.png" caption="Separate: Suzanne split into several objects." />
+
+## Understand
+
+### Separating and splitting
+
+| Command | Key | Result |
+| --- | --- | --- |
+| **Separate ‣ Selection** | <Kbd>P</Kbd> | The selection becomes a **new object** (the opposite of Join, L2.9) |
+| **Separate ‣ By Material** | <Kbd>P</Kbd> | One object per material |
+| **Separate ‣ By Loose Parts** | <Kbd>P</Kbd> | One object per disconnected piece |
+| **Split ‣ Selection** | <Kbd>Y</Kbd> | Cuts the selected faces loose from their surroundings, **in the same object** |
+| **Split ‣ Faces by Edges** | <Kbd>Alt</Kbd> + <Kbd>M</Kbd> | Cuts along the selected edges so they can be pulled apart |
+| **Rip Vertices** | <Kbd>V</Kbd> | Rips the mesh open at the selected vertices; move the mouse to open a hole |
+| **Duplicate** | <Kbd>Shift</Kbd> + <Kbd>D</Kbd> | Copies the selection (loose, same object). <Kbd>RMB</Kbd> leaves it in place |
+
+<Figure src="images/modeling_meshes_editing_mesh_split_selection.png" caption="Split (Y): the inner faces are cut loose and can move on their own." />
+
+<Callout type="tip" title="Separate or split?">
+If the part needs its **own origin, materials or modifiers** (a wheel, a door), Separate (<Kbd>P</Kbd>). If you only want to detach a surface and move it a bit while keeping one object, Split (<Kbd>Y</Kbd>).
+</Callout>
+
+### Subdivide (Edge ‣ Subdivide)
+
+Divides the selected edges and faces into smaller ones. Select all 4 edges of a quad and it becomes 4 quads.
+
+| Option | Meaning |
+| --- | --- |
+| **Number of Cuts** | Cuts per edge |
+| **Smoothness** | Pushes the new vertices out to round the shape |
+| **Create N-Gons** | When only some edges of a face are selected: make n-gons or split into triangles |
+| **Quad Corner Type** | How a quad is split when two neighboring edges are selected |
+| **Fractal** | Random displacement (rough terrain) |
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_subdivide_smooth-none.png"
+  after="images/modeling_meshes_editing_edge_subdivide_smooth-after.png"
+  caption="Subdivide with Smoothness = 0 (before) and above 0 (after): the block gets rounded." />
+
+<Callout type="note" title="Subdivide is not Subdivision Surface">
+Subdivide splits the **real** mesh immediately. **Subdivision Surface** is a non-destructive smoothing modifier, covered in the Modifiers module.
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube, add **Mesh ‣ Monkey**. <Kbd>Tab</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Hover one eye and press <Kbd>L</Kbd> (the eye is a separate piece). Press <Kbd>P</Kbd> ‣ **Selection**. <Kbd>Tab</Kbd> out: the Outliner now has **Suzanne.001**.
+3. Select Suzanne again, <Kbd>Tab</Kbd>, <Kbd>P</Kbd> ‣ **By Loose Parts**: the other eye becomes its own object too.
+4. Select the head, <Kbd>Tab</Kbd>, press <Kbd>3</Kbd>, select a few forehead faces. <Kbd>Y</Kbd>, then <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>0.3</Kbd> <Kbd>Enter</Kbd>: the forehead patch pops out but stays part of the head object.
+5. New file, select the Cube, <Kbd>Tab</Kbd>, <Kbd>A</Kbd>. **Edge ‣ Subdivide**, set **Number of Cuts** = 3 and **Smoothness** = 1: the Cube puffs up into a near-sphere.
+
+**Self-check:** after step 3 the Outliner shows three Suzanne objects.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="P">Which key opens the Separate menu in Edit Mode?</Question>
+  <Question kind="choice" answer="a">
+    You want a wheel to be its own object that spins around its own origin. What do you use?
+    <Option id="a">Separate (P)</Option>
+    <Option id="b">Split (Y)</Option>
+    <Option id="c">Subdivide</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    How does Subdivide differ from Subdivision Surface?
+    <Option id="a">They are the same</Option>
+    <Option id="b">Subdivide splits the real mesh at once; Subdivision Surface is a non-destructive modifier</Option>
+    <Option id="c">Subdivide only works on triangles</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Separate](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/separate.html)
+- [Split](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/split.html)
+- [Subdivide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/subdivide.html): pictures of every edge-selection case.
+- Next lesson: **L3.14** Good topology; project: a mug and a chair.

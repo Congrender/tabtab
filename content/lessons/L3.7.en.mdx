@@ -1,0 +1,112 @@
+---
+id: L3.7
+module: M3
+lang: en
+title: "Knife, bisect, knife project"
+blenderVersion: "5.3"
+level: Basic
+duration: 7 min
+prerequisites: [L3.2]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "K", action: "Knife: draw cuts freely" }
+  - { keys: "Shift + K", action: "Knife on selected faces only" }
+  - { keys: "Space / Enter", action: "Apply the knife cut" }
+  - { keys: "C", action: "While using Knife: cut through hidden faces" }
+  - { keys: "Shift (hold)", action: "While using Knife: snap to edge midpoints" }
+manualRefs:
+  - modeling/meshes/editing/mesh/knife_topology_tool.html
+  - modeling/meshes/editing/mesh/bisect.html
+  - modeling/meshes/editing/mesh/knife_project.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Draw your own cuts on a mesh (Knife), split a mesh with a plane (Bisect), and imprint another object's outline (Knife Project).
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_meshes_tools_knife_line-active.png"
+  after="images/modeling_meshes_tools_knife_line-after.png"
+  caption="Before: drawing a cut (yellow) with new points (aqua). After: Enter turns the cut into real edges." />
+
+## Understand
+
+### Knife (<Kbd>K</Kbd>)
+
+The cursor becomes a scalpel. <Kbd>LMB</Kbd> places each cut point (on a vertex, edge, face, or even outside the mesh). The yellow line shows the edges to be created. Press <Kbd>Space</Kbd> or <Kbd>Enter</Kbd> to apply; <Kbd>Esc</Kbd> cancels.
+
+| While cutting | Effect |
+| --- | --- |
+| Drag <Kbd>LMB</Kbd> | Cut continuously along the mouse path |
+| Double-click <Kbd>LMB</Kbd> | Close the loop back to the first point |
+| <Kbd>RMB</Kbd> | Finish the current path and start a new one |
+| Hold <Kbd>Shift</Kbd> | Snap to edge **midpoints** |
+| Hold <Kbd>Ctrl</Kbd> | Ignore snapping |
+| <Kbd>C</Kbd> | **Cut Through**: also cut hidden faces |
+| <Kbd>X</Kbd> / <Kbd>Y</Kbd> / <Kbd>Z</Kbd> | Lock the cut to an axis |
+| <Kbd>A</Kbd> | Angle snapping |
+| <Kbd>S</Kbd> | Show distance and angle measurements |
+| <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> | Undo the last cut segment |
+
+<Kbd>Shift</Kbd> + <Kbd>K</Kbd> only cuts the selected faces.
+
+### Bisect (Mesh ‣ Bisect)
+
+Cuts the selection with **an infinite plane**. Orbit so the cutting plane appears as a line (e.g. Front view for a horizontal cut), then drag with <Kbd>LMB</Kbd> to draw the cut line. Hold <Kbd>Ctrl</Kbd> to snap rotation in 15° steps.
+
+In the Adjust Last Operation panel:
+- **Clear Inner / Clear Outer**: delete one half (the yellow arrow points to the "outer" side).
+- **Fill**: cap the cut with new faces.
+- **Plane Point / Plane Normal**: set the plane numerically.
+
+<Figure src="images/modeling_meshes_editing_mesh_bisect_example.png" caption="Bisect is often used to remove one half before working symmetrically." />
+
+### Knife Project (Mesh ‣ Knife Project)
+
+Uses another object as a "cookie cutter": its outline is **projected along the view direction** onto the mesh as new edges. The cutter must be a Curve, Text or a flat (open) mesh.
+
+1. Select the object to receive the cut and enter Edit Mode.
+2. <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> the cutter object (in the Viewport or Outliner).
+3. Look straight on so the cutter sits in front, then run **Mesh ‣ Knife Project**.
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_mesh_knife-project_text-before.jpg"
+  after="images/modeling_meshes_editing_mesh_knife-project_text-after.jpg"
+  caption="Projecting a Text object onto a curved surface: the letter outlines become mesh edges." />
+
+## Try it
+
+1. New file, select the Cube, <Kbd>Tab</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>. Press <Kbd>Numpad1</Kbd> (Front).
+2. Press <Kbd>K</Kbd>. Hold <Kbd>Shift</Kbd> and click the midpoint of the front face's left edge, then the right edge's midpoint. Press <Kbd>Enter</Kbd>: the front face has a new horizontal edge.
+3. Press <Kbd>K</Kbd>, then <Kbd>C</Kbd> (Cut Through), draw a diagonal across the Cube, <Kbd>Enter</Kbd>. Orbit: the back is cut too.
+4. <Kbd>A</Kbd> to select all. **Mesh ‣ Bisect**, drag a vertical line through the middle of the Cube. In Adjust Last Operation enable **Clear Outer**: half the Cube remains. Enable **Fill** as well: the cut is capped.
+
+**Self-check:** after step 4 you have a closed half box with no hole.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="K">Which key starts the Knife?</Question>
+  <Question kind="choice" answer="c">
+    While drawing a knife cut, how do you finish?
+    <Option id="a">Press RMB</Option>
+    <Option id="b">Press Esc</Option>
+    <Option id="c">Press Space or Enter</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    You want to engrave a text logo onto a bottle. Which tool fits?
+    <Option id="a">Knife Project with a Text object</Option>
+    <Option id="b">Bisect</Option>
+    <Option id="c">Loop Cut</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Knife Topology Tool](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/knife_topology_tool.html)
+- [Bisect](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/bisect.html)
+- [Knife Project](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/knife_project.html)
+- Next lesson: **L3.8** Merge, delete/dissolve, clean up.

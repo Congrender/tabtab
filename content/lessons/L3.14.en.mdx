@@ -1,0 +1,107 @@
+---
+id: L3.14
+module: M3
+lang: en
+title: "Good topology; project: a mug and a chair"
+blenderVersion: "5.3"
+level: Basic
+duration: 25 min
+prerequisites: [L3.4, L3.5, L3.9, L3.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Alt + J", action: "Triangles to Quads" }
+  - { keys: "I", action: "Inset" }
+  - { keys: "E", action: "Extrude" }
+  - { keys: "Ctrl + R", action: "Loop Cut" }
+manualRefs:
+  - modeling/meshes/structure.html
+  - modeling/meshes/editing/face/triangles_quads.html
+  - modeling/meshes/mesh_analysis.html
+  - modeling/meshes/retopology.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what **good topology** (how vertices, edges and faces are arranged) means, then use the Module 3 tools to build two real objects: a mug and a chair.
+
+## Watch
+
+<Figure src="images/modeling_meshes_structure_edge-face-loops.png" caption="Edge loops (1, 2) and face loops (3, 4). Loops 2 and 4 stop at poles." />
+
+## Understand
+
+**Topology** is how faces connect. Two meshes can have the same shape but different topology, and topology decides whether a mesh is easy to edit, subdivides smoothly and deforms well.
+
+**Five rules for beginners:**
+
+1. **Prefer quads.** Quads make Loop Cut, loop selection and Subdivision behave. Triangles are always flat but block loops.
+2. **N-gons only on flat areas that never deform**, like the bottom of a mug or a tabletop. On curved or bending surfaces they cause shading artifacts.
+3. **Edge loops follow the form.** On characters, loops follow muscles and folds; on objects, they wrap around curves.
+4. **Know your poles.** A vertex with 3, 5 or more edges is a **pole**; loops stop there. Poles are fine, but place them on flat, low-deformation areas.
+5. **Even density**, denser where you need detail or heavy bending.
+
+**Checking tools:**
+
+| Tool | Used for |
+| --- | --- |
+| **Overlays ‣ Statistics** | Counting vertices, edges, faces, triangles |
+| **Select ‣ Select All by Trait ‣ Faces by Sides** | Finding every non-quad (Number of Vertices = 4, Type = Not Equal To) |
+| **Select ‣ Select All by Trait ‣ Poles by Count** | Finding poles |
+| **Face ‣ Triangles to Quads** (<Kbd>Alt</Kbd> + <Kbd>J</Kbd>) | Merging triangle pairs into quads |
+| **Overlays ‣ Mesh Analysis** | Coloring thickness, distortion, intersections (useful for 3D printing) |
+| **Properties ‣ Data ‣ Remesh** | Rebuilding an even mesh (Voxel, Quad) for sculpting or cleaning scans |
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_face_triangles-quads_before.png"
+  after="images/modeling_meshes_editing_face_triangles-quads_after.png"
+  caption="Triangles to Quads (Alt J): triangle pairs merged into quads." />
+
+## Try it
+
+### Project 1: a mug
+
+1. New file, delete the Cube. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Cylinder**, and in Adjust Last Operation set **Vertices** = 16, **Radius** = 0.4 m, **Depth** = 1 m.
+2. <Kbd>Tab</Kbd>, press <Kbd>3</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>. Select the **top face**, press <Kbd>I</Kbd> and type <Kbd>0.05</Kbd> <Kbd>Enter</Kbd>.
+3. <Kbd>E</Kbd> and type <Kbd>-0.9</Kbd> <Kbd>Enter</Kbd>: the inside of the mug, with a 0.1 m thick base.
+4. Press <Kbd>2</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>, hover a **vertical edge** on the outer wall, scroll to **2** cuts, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>. The outer wall now has 3 rows of faces.
+5. <Kbd>Numpad1</Kbd>. Press <Kbd>3</Kbd> and select one face in the **top row** and one in the **bottom row** of the same middle column (<Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>).
+6. <Kbd>E</Kbd> and type <Kbd>0.25</Kbd> <Kbd>Enter</Kbd>: two stubs stick out.
+7. With the two stub end faces still selected, run **Edge ‣ Bridge Edge Loops**. In Adjust Last Operation set **Number of Cuts** = 4, **Interpolation** = **Blend Path**, and raise **Smoothness** until the handle curves nicely.
+8. <Kbd>Tab</Kbd> out, right-click ‣ **Shade Auto Smooth**.
+
+### Project 2: a stool with a backrest
+
+9. New file. Select the Cube and in the Sidebar set **Dimensions** = `0.5`, `0.5`, `0.06` and **Location Z** = `0.45`. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+10. <Kbd>Tab</Kbd>, <Kbd>A</Kbd>, **Edge ‣ Subdivide**, **Number of Cuts** = 2: every face becomes a 3 × 3 grid.
+11. Press <Kbd>3</Kbd>, view from below (<Kbd>Ctrl</Kbd> + <Kbd>Numpad7</Kbd>), select the **4 corner squares** of the bottom. <Kbd>E</Kbd> and type <Kbd>0.42</Kbd> <Kbd>Enter</Kbd>: four legs grow down.
+12. View from the top (<Kbd>Numpad7</Kbd>), select the **3 back-row squares** of the seat. <Kbd>E</Kbd> and type <Kbd>0.5</Kbd> <Kbd>Enter</Kbd>: the backrest.
+13. Select all (<Kbd>A</Kbd>), <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> with a small **Width** (about 0.01 m) and **Segments** = 2 to soften every edge.
+
+**Self-check:** on the stool, run **Select All by Trait ‣ Faces by Sides** with Number of Vertices = 4, Type = Not Equal To: almost nothing on the body is selected apart from the bevel corners. On the mug, only the base is a flat n-gon.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+J">Which shortcut merges triangles into quads?</Question>
+  <Question kind="choice" answer="b">
+    Why does a loop cut stop partway instead of going all the way around?
+    <Option id="a">Scale is not applied</Option>
+    <Option id="b">It hit a triangle, n-gon or pole</Option>
+    <Option id="c">You are in Object Mode</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Where is an n-gon acceptable?
+    <Option id="a">A character's knee joint</Option>
+    <Option id="b">The curved surface of a ball</Option>
+    <Option id="c">The flat base of a mug</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Mesh Structure: loops and poles](https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html)
+- [Triangles to Quads](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/triangles_quads.html)
+- [Mesh Analysis](https://docs.blender.org/manual/en/latest/modeling/meshes/mesh_analysis.html)
+- [Remeshing](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html)
+- You have finished Module 3. Next: **Module 4** Modifiers.

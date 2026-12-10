@@ -1,0 +1,107 @@
+---
+id: L3.13
+module: M3
+lang: vi
+title: "Separate, Split, Subdivide"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 7 phút
+prerequisites: [L3.8, L2.9]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "P", action: "Separate: tách phần chọn thành đối tượng mới" }
+  - { keys: "Y", action: "Split: cắt rời phần chọn khỏi lưới (vẫn cùng đối tượng)" }
+  - { keys: "Alt + M", action: "Menu Split" }
+  - { keys: "V", action: "Rip Vertices: xé lưới tại đỉnh" }
+  - { keys: "Shift + D", action: "Nhân bản phần chọn trong Edit Mode" }
+manualRefs:
+  - modeling/meshes/editing/mesh/separate.html
+  - modeling/meshes/editing/mesh/split.html
+  - modeling/meshes/editing/edge/subdivide.html
+  - modeling/meshes/editing/mesh/duplicate.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tách một phần lưới ra đối tượng riêng hoặc cắt rời tại chỗ, và chia nhỏ mặt để có thêm chi tiết.
+
+## Xem
+
+<Figure src="images/modeling_meshes_editing_mesh_separate_example.png" caption="Separate: Suzanne được tách thành nhiều đối tượng riêng." />
+
+## Hiểu
+
+### Tách và cắt rời
+
+| Lệnh | Phím | Kết quả |
+| --- | --- | --- |
+| **Separate ‣ Selection** | <Kbd>P</Kbd> | Phần chọn thành **đối tượng mới** (ngược với Join, bài L2.9) |
+| **Separate ‣ By Material** | <Kbd>P</Kbd> | Mỗi vật liệu thành một đối tượng |
+| **Separate ‣ By Loose Parts** | <Kbd>P</Kbd> | Mỗi mảnh rời thành một đối tượng |
+| **Split ‣ Selection** | <Kbd>Y</Kbd> | Cắt rời mặt đang chọn khỏi phần xung quanh, **vẫn trong cùng đối tượng** |
+| **Split ‣ Faces by Edges** | <Kbd>Alt</Kbd> + <Kbd>M</Kbd> | Cắt dọc các cạnh chọn để kéo ra thành khe hở |
+| **Rip Vertices** | <Kbd>V</Kbd> | Xé lưới tại đỉnh chọn, kéo chuột để mở lỗ |
+| **Duplicate** | <Kbd>Shift</Kbd> + <Kbd>D</Kbd> | Nhân bản phần chọn (rời, cùng đối tượng). <Kbd>RMB</Kbd> để để nguyên tại chỗ |
+
+<Figure src="images/modeling_meshes_editing_mesh_split_selection.png" caption="Split (Y): các mặt bên trong được cắt rời và có thể di chuyển riêng." />
+
+<Callout type="tip" title="Separate hay Split?">
+Muốn phần đó có **Origin, vật liệu, modifier riêng** (bánh xe, cánh cửa) thì Separate (<Kbd>P</Kbd>). Chỉ muốn tách rời bề mặt để dời đi một chút, vẫn chung một đối tượng, thì Split (<Kbd>Y</Kbd>).
+</Callout>
+
+### Subdivide (Edge ‣ Subdivide)
+
+Chia các cạnh và mặt đang chọn thành nhỏ hơn. Chọn cả 4 cạnh của một tứ giác thì mặt đó chia thành 4 tứ giác.
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Number of Cuts** | Số đường chia trên mỗi cạnh |
+| **Smoothness** | Đẩy các đỉnh mới ra để bo tròn dáng |
+| **Create N-Gons** | Khi chỉ chọn một phần cạnh của mặt: tạo n-gon hay chia thành tam giác |
+| **Quad Corner Type** | Cách chia khi chọn hai cạnh kề nhau của tứ giác |
+| **Fractal** | Dịch đỉnh ngẫu nhiên (tạo địa hình gồ ghề) |
+
+<BeforeAfter
+  before="images/modeling_meshes_editing_edge_subdivide_smooth-none.png"
+  after="images/modeling_meshes_editing_edge_subdivide_smooth-after.png"
+  caption="Subdivide với Smoothness = 0 (trước) và lớn hơn 0 (sau): khối được bo tròn." />
+
+<Callout type="note" title="Subdivide khác Subdivision Surface">
+Subdivide chia lưới **thật**, ngay lập tức. **Subdivision Surface** là modifier làm mượt không phá hủy, học ở module Modifier.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube, thêm **Mesh ‣ Monkey**. <Kbd>Tab</Kbd>, <Kbd>Alt</Kbd> + <Kbd>A</Kbd>.
+2. Rê chuột lên một con mắt, bấm <Kbd>L</Kbd> (mắt là mảnh rời). Bấm <Kbd>P</Kbd> ‣ **Selection**. <Kbd>Tab</Kbd> ra: Outliner có thêm **Suzanne.001**.
+3. Chọn lại Suzanne, <Kbd>Tab</Kbd>, <Kbd>P</Kbd> ‣ **By Loose Parts**: mắt còn lại cũng thành đối tượng riêng.
+4. Chọn đầu khỉ, <Kbd>Tab</Kbd>, bấm <Kbd>3</Kbd>, chọn vài mặt trên trán. <Kbd>Y</Kbd> rồi <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>0.3</Kbd> <Kbd>Enter</Kbd>: mảng trán bật ra mà vẫn thuộc đối tượng đầu khỉ.
+5. File mới, chọn Cube, <Kbd>Tab</Kbd>, <Kbd>A</Kbd>. **Edge ‣ Subdivide**, đặt **Number of Cuts** = 3 và **Smoothness** = 1: Cube phồng thành gần tròn.
+
+**Tự kiểm tra:** sau bước 3, Outliner có ba đối tượng Suzanne.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="P">Phím nào mở menu Separate trong Edit Mode?</Question>
+  <Question kind="choice" answer="a">
+    Bạn muốn bánh xe là một đối tượng riêng để xoay quanh Origin của nó. Dùng gì?
+    <Option id="a">Separate (P)</Option>
+    <Option id="b">Split (Y)</Option>
+    <Option id="c">Subdivide</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Subdivide khác Subdivision Surface thế nào?
+    <Option id="a">Giống nhau</Option>
+    <Option id="b">Subdivide chia lưới thật ngay; Subdivision Surface là modifier không phá hủy</Option>
+    <Option id="c">Subdivide chỉ dùng cho tam giác</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Separate](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/separate.html)
+- [Split](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/split.html)
+- [Subdivide](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/subdivide.html): hình minh họa từng trường hợp chọn cạnh.
+- Bài tiếp theo: **L3.14** Topology tốt; dự án: cái cốc và cái ghế.
