@@ -1,0 +1,98 @@
+---
+id: L2.1
+module: M2
+lang: vi
+title: "Startup scene và thêm đối tượng (Shift A)"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 10 phút
+prerequisites: [L1.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + A", action: "Mở menu Add để thêm đối tượng" }
+  - { keys: "F9", action: "Sửa thông số đối tượng vừa thêm" }
+manualRefs:
+  - editors/3dview/startup_scene.html
+  - scene_layout/object/types.html
+  - modeling/meshes/primitives.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Nhận ra mọi thứ trong cảnh mặc định và thêm được các hình khối cơ bản đúng kích thước, đúng chỗ.
+
+## Xem
+
+<Figure src="images/editors_3dview_startup-scene_labels.png" caption="Cảnh khởi động: Cube, Light, Camera, 3D Cursor và sàn lưới." />
+
+## Hiểu
+
+**Cảnh khởi động** có năm thứ:
+
+| Thành phần | Nhận ra thế nào |
+| --- | --- |
+| **Cube** | Khối xám ở giữa. Viền cam nghĩa là đang được chọn; chấm cam ở giữa là **Origin** |
+| **Light** | Các vòng tròn đồng tâm màu đen: nguồn sáng |
+| **Camera** | Hình chóp có tam giác phía trên: góc nhìn khi render |
+| **3D Cursor** | Dấu thập với vòng tròn sọc đỏ trắng: **nơi đối tượng mới xuất hiện** |
+| **Sàn lưới** | Đánh dấu độ cao 0. Đường đỏ là trục X, xanh lá là trục Y, gặp nhau ở gốc tọa độ |
+
+**Thêm đối tượng:** rê chuột vào 3D Viewport, bấm <Kbd>Shift</Kbd> + <Kbd>A</Kbd> (hoặc menu **Add** trên Header). Các loại chính:
+
+| Loại | Là gì |
+| --- | --- |
+| **Mesh** | Lưới đỉnh, cạnh, mặt. Loại hay dùng nhất để dựng hình |
+| **Curve**, **Surface** | Đường cong và mặt cong điều khiển bằng điểm |
+| **Text** | Chữ |
+| **Empty** | Điểm mốc không hiển thị khi render, dùng làm tay cầm |
+| **Light**, **Camera** | Đèn và máy quay |
+| **Grease Pencil** | Nét vẽ 2D trong không gian 3D |
+
+<Figure src="images/modeling_meshes_primitives_all.png" caption="Các hình Mesh dựng sẵn." />
+
+**Mesh dựng sẵn (primitive):** Plane, Cube, Circle, **Quad Sphere**, UV Sphere, Ico Sphere, Cylinder, Cone, Torus, Grid, Monkey.
+
+<Callout type="note" title="Mới trong 5.3: Quad Sphere">
+Quad Sphere được tạo bằng cách chia nhỏ một khối lập phương rồi "thổi" thành cầu, nên **toàn bộ là mặt tứ giác** và phân bố đều. Rất hợp cho điêu khắc và Subdivision. Bản 5.2 LTS chưa có; dùng UV Sphere hoặc Ico Sphere thay thế.
+</Callout>
+
+**Đối tượng mới xuất hiện tại 3D Cursor.** Ngay sau khi thêm, bảng **Adjust Last Operation** góc dưới bên trái cho bạn chỉnh kích thước, số đoạn (Segments, Vertices…), vị trí, góc xoay. Bấm <Kbd>F9</Kbd> nếu bảng đã gập.
+
+<Callout type="tip" title="Chỉnh ngay, đừng chờ">
+Bảng chỉ còn tới khi bạn làm thao tác khác. Muốn hình trụ có 12 cạnh thay vì 32? Sửa **Vertices** ngay sau khi thêm.
+</Callout>
+
+## Làm thử
+
+1. Rê chuột vào Viewport, bấm <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ UV Sphere**. Quả cầu xuất hiện chồng lên Cube vì cả hai nằm ở 3D Cursor.
+2. Mở bảng Adjust Last Operation, đặt **Radius** = 0.5 và **Location X** = 3.
+3. Thêm **Mesh ‣ Cylinder**, trong bảng đặt **Vertices** = 12, **Location X** = -3.
+4. Thêm **Mesh ‣ Monkey** (Suzanne, linh vật của Blender), đặt **Location Y** = 3.
+
+**Tự kiểm tra:** bốn đối tượng đứng tách nhau trên sàn lưới; Outliner liệt kê Sphere, Cylinder, Suzanne.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+A">Tổ hợp nào mở menu thêm đối tượng?</Question>
+  <Question kind="choice" answer="b">
+    Đối tượng mới được đặt ở đâu?
+    <Option id="a">Luôn ở gốc tọa độ</Option>
+    <Option id="b">Tại vị trí 3D Cursor</Option>
+    <Option id="c">Tại vị trí con trỏ chuột</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bạn cần một quả cầu toàn mặt tứ giác để điêu khắc. Chọn primitive nào?
+    <Option id="a">UV Sphere</Option>
+    <Option id="b">Ico Sphere</Option>
+    <Option id="c">Quad Sphere</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Startup Scene](https://docs.blender.org/manual/en/latest/editors/3dview/startup_scene.html)
+- [Object Types](https://docs.blender.org/manual/en/latest/scene_layout/object/types.html)
+- [Mesh Primitives](https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html): thông số từng hình.
+- Bài tiếp theo: **L2.2** Chọn đối tượng.

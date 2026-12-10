@@ -1,0 +1,93 @@
+---
+id: L2.9
+module: M2
+lang: en
+title: "Duplicating, linking, joining, deleting"
+blenderVersion: "5.3"
+level: Basic
+duration: 6 min
+prerequisites: [L2.8]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + D", action: "Duplicate: independent copy" }
+  - { keys: "Alt + D", action: "Duplicate Linked: copy sharing the mesh" }
+  - { keys: "Ctrl + J", action: "Join selected objects into the active one" }
+  - { keys: "X / Delete", action: "Delete selected objects" }
+manualRefs:
+  - scene_layout/object/editing/duplicate.html
+  - scene_layout/object/editing/duplicate_linked.html
+  - scene_layout/object/editing/join.html
+  - scene_layout/object/editing/delete.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Duplicate objects the right way (independent or linked), merge several objects into one, and delete cleanly.
+
+## Watch
+
+<BeforeAfter
+  before="images/scene-layout_object_editing_duplicate_example.png"
+  after="images/scene-layout_object_editing_duplicate-linked_example.png"
+  beforeLabel="Shift D: edit one, the other stays"
+  afterLabel="Alt D: edit one, the other follows"
+/>
+
+## Understand
+
+| Command | Key | Mesh | Material |
+| --- | --- | --- | --- |
+| **Duplicate** | <Kbd>Shift</Kbd> + <Kbd>D</Kbd> | **Copied**: editing one does not affect the other | Shared |
+| **Duplicate Linked** | <Kbd>Alt</Kbd> + <Kbd>D</Kbd> | **Shared**: edit one in Edit Mode and all copies change | Shared |
+
+Both create the copy **in place** and put you straight into move mode: move the mouse or type <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>. Press <Kbd>RMB</Kbd> to leave the copy exactly on top of the original (the copy is still created).
+
+With Duplicate Linked, **location, rotation and scale stay separate** for each copy. Only the shape inside is shared. Perfect for repeated parts: table legs, windows, pillars. Fix one and you fix them all.
+
+<Callout type="tip" title="Unlinking a copy">
+To make a linked copy independent, go to **Properties ‣ Object Data** and click the user count number next to the mesh name. Or use **Object ‣ Relations ‣ Make Single User**.
+</Callout>
+
+**Join** (<Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>) merges all selected objects **into the active object**. They must all be the same type (all meshes, all curves…). Materials and UVs are merged; modifiers, constraints and parent links of the other objects are dropped.
+
+**Delete** (<Kbd>X</Kbd> or <Kbd>Delete</Kbd>) removes objects from the current scene. **Delete Globally** (<Kbd>Shift</Kbd> + <Kbd>X</Kbd>) removes them from every scene in the file.
+
+<Callout type="warning" title="Join keeps the active object">
+The active object keeps its name, origin and modifiers; the others are merged into it. Select your main object **last** before pressing <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>.
+</Callout>
+
+## Try it
+
+1. Select the Cube. <Kbd>Shift</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>: Cube.001 sits on the right.
+2. Select the original Cube, <Kbd>Alt</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>-3</Kbd> <Kbd>Enter</Kbd>: Cube.002 sits on the left.
+3. Select the original Cube, <Kbd>Tab</Kbd> into Edit Mode, <Kbd>S</Kbd> <Kbd>Z</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>, then <Kbd>Tab</Kbd> out. Cube.002 grows too; Cube.001 does not.
+4. Select Cube.001, <Kbd>Shift</Kbd>-click the original Cube (active). Press <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>: the Outliner now lists only Cube and Cube.002.
+5. Select Cube.002, press <Kbd>X</Kbd> and confirm **Delete**.
+
+**Self-check:** after step 3 two blocks are tall and one is short.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+D">Which shortcut makes a copy that shares the mesh?</Question>
+  <Question kind="choice" answer="a">
+    You model four table legs and want an edit on one to update all four. Which command?
+    <Option id="a">Duplicate Linked</Option>
+    <Option id="b">Duplicate</Option>
+    <Option id="c">Join</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    After Join, which object keeps its name and origin?
+    <Option id="a">The first one selected</Option>
+    <Option id="b">The active one (selected last)</Option>
+    <Option id="c">The biggest one</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Duplicate](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/duplicate.html): choose what is copied in Preferences.
+- [Duplicate Linked](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/duplicate_linked.html)
+- [Join](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/join.html)
+- Next lesson: **L2.10** Apply and clear transforms.

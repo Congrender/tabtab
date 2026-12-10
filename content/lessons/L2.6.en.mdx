@@ -1,0 +1,92 @@
+---
+id: L2.6
+module: M2
+lang: en
+title: "The 3D Cursor"
+blenderVersion: "5.3"
+level: Basic
+duration: 7 min
+prerequisites: [L2.5]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + RMB", action: "Place the 3D Cursor" }
+  - { keys: "Shift + S", action: "Snap pie menu (Cursor to…, Selection to…)" }
+  - { keys: "Shift + C", action: "Cursor to world origin and frame the whole scene" }
+manualRefs:
+  - editors/3dview/3d_cursor.html
+  - scene_layout/object/editing/snap.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the 3D Cursor as a marker: put it in the right place, then add, move or rotate objects around it.
+
+## Watch
+
+<Figure src="images/editors_3dview_3d-cursor.png" caption="The 3D Cursor: a red and white striped ring with a crosshair." />
+
+## Understand
+
+The **3D Cursor** is a point in space with both a **location** and a **rotation**. It is not rendered; it is a reference tool:
+
+- **New objects appear at the 3D Cursor.**
+- It can be the **pivot point** (L2.5) and a **transform orientation** (L2.8).
+- It is a target for Snap commands.
+
+**Placing the 3D Cursor:**
+
+| Method | When to use it |
+| --- | --- |
+| <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> | Fastest, works with any tool. The cursor lands on the surface under the mouse |
+| **Cursor** tool in the Toolbar, <Kbd>LMB</Kbd> | Extra orientation options: View, Surface or Transform Orientation |
+| **Sidebar ‣ View ‣ 3D Cursor** | Type exact coordinates and rotation |
+| <Kbd>Shift</Kbd> + <Kbd>S</Kbd> | Snap the cursor to objects or the grid |
+| <Kbd>Shift</Kbd> + <Kbd>C</Kbd> | Cursor to world origin and frame the whole scene |
+
+<Figure src="images/editors_3dview_3d-cursor_two-view-positioning.png" caption="Placing the cursor precisely with two orthographic views." />
+
+<Callout type="tip" title="Precise placement on two axes">
+In Top view (<Kbd>Numpad7</Kbd>), <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> sets X and Y. Switch to Front (<Kbd>Numpad1</Kbd>) to adjust the height Z.
+</Callout>
+
+**The Snap pie** (<Kbd>Shift</Kbd> + <Kbd>S</Kbd>) has two groups:
+
+| Move the cursor | Move the selection |
+| --- | --- |
+| **Cursor to Selected**: to the selection's center | **Selection to Cursor**: to the cursor |
+| **Cursor to Active**: to the active object's origin | **Selection to Cursor (Offset)**: keeps spacing between objects |
+| **Cursor to World Origin** | **Selection to Active**: to the active object |
+| **Cursor to Grid**: nearest grid point | **Selection to Grid**: nearest grid point |
+
+A common recipe: **select A ‣ Cursor to Selected ‣ select B ‣ Selection to Cursor**. B ends up exactly where A is.
+
+## Try it
+
+1. Press <Kbd>Numpad7</Kbd> (top view). <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> on an empty spot of the floor.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ Cylinder**: it appears at the cursor.
+3. Select the Cube. <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Cursor to Selected**: the cursor jumps to the Cube's center.
+4. Select the cylinder. <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Selection to Cursor**: the cylinder now overlaps the Cube.
+5. Press <Kbd>N</Kbd> ‣ **View** tab, and under **3D Cursor** set Location X = 4.
+6. Press <Kbd>Shift</Kbd> + <Kbd>C</Kbd>: the cursor returns to the world origin and the whole scene fits the view.
+
+**Self-check:** after step 4 the cylinder's origin matches the Cube's origin.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+S">Which shortcut opens the Snap pie menu?</Question>
+  <Question kind="choice" answer="c">
+    You want a lamp exactly where the table is. Which order is right?
+    <Option id="a">Select lamp ‣ Cursor to Selected ‣ select table ‣ Selection to Cursor</Option>
+    <Option id="b">Select table ‣ Selection to Cursor</Option>
+    <Option id="c">Select table ‣ Cursor to Selected ‣ select lamp ‣ Selection to Cursor</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+C">Which shortcut moves the 3D Cursor to the world origin and frames the whole scene?</Question>
+</Quiz>
+
+## Go deeper
+
+- [3D Cursor](https://docs.blender.org/manual/en/latest/editors/3dview/3d_cursor.html)
+- [Snap menu](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/snap.html)
+- Next lesson: **L2.7** Snapping and proportional editing.

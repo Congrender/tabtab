@@ -1,0 +1,92 @@
+---
+id: L2.6
+module: M2
+lang: vi
+title: "3D Cursor"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 7 phút
+prerequisites: [L2.5]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + RMB", action: "Đặt 3D Cursor tại chỗ bấm" }
+  - { keys: "Shift + S", action: "Pie menu Snap (Cursor to…, Selection to…)" }
+  - { keys: "Shift + C", action: "Đưa 3D Cursor về gốc tọa độ và thu cả cảnh vào khung nhìn" }
+manualRefs:
+  - editors/3dview/3d_cursor.html
+  - scene_layout/object/editing/snap.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng 3D Cursor làm "điểm đánh dấu": đặt nó đúng chỗ, rồi thêm, di chuyển hoặc xoay đối tượng quanh nó.
+
+## Xem
+
+<Figure src="images/editors_3dview_3d-cursor.png" caption="3D Cursor: vòng tròn sọc đỏ trắng với dấu thập." />
+
+## Hiểu
+
+**3D Cursor** là một điểm trong không gian, có cả **vị trí** và **hướng xoay**. Nó không được render; nó là công cụ tham chiếu:
+
+- **Đối tượng mới xuất hiện tại 3D Cursor.**
+- Có thể làm **Pivot Point** (bài L2.5) và làm **Transform Orientation** (bài L2.8).
+- Là đích cho các lệnh Snap.
+
+**Đặt 3D Cursor:**
+
+| Cách | Khi nào dùng |
+| --- | --- |
+| <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> | Nhanh nhất, dùng được với mọi công cụ. Cursor bám lên bề mặt dưới chuột |
+| Công cụ **Cursor** trên Toolbar, bấm <Kbd>LMB</Kbd> | Có thêm tùy chọn hướng: theo View, theo bề mặt (Surface) hoặc theo Transform Orientation |
+| **Sidebar ‣ View ‣ 3D Cursor** | Gõ tọa độ và góc xoay chính xác |
+| <Kbd>Shift</Kbd> + <Kbd>S</Kbd> | Đưa Cursor tới đối tượng hoặc lưới |
+| <Kbd>Shift</Kbd> + <Kbd>C</Kbd> | Đưa Cursor về gốc tọa độ và thu cả cảnh vào khung nhìn |
+
+<Figure src="images/editors_3dview_3d-cursor_two-view-positioning.png" caption="Đặt Cursor chính xác bằng hai khung nhìn trực giao." />
+
+<Callout type="tip" title="Đặt chính xác trên hai trục">
+Ở góc nhìn Top (<Kbd>Numpad7</Kbd>), <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> quyết định X và Y. Chuyển sang Front (<Kbd>Numpad1</Kbd>) để chỉnh độ cao Z.
+</Callout>
+
+**Pie menu Snap** (<Kbd>Shift</Kbd> + <Kbd>S</Kbd>) có hai nhóm lệnh:
+
+| Đưa Cursor đi | Đưa vùng chọn đi |
+| --- | --- |
+| **Cursor to Selected**: tới tâm vùng chọn | **Selection to Cursor**: tới chỗ Cursor |
+| **Cursor to Active**: tới Origin của active | **Selection to Cursor (Offset)**: giữ nguyên khoảng cách giữa các đối tượng |
+| **Cursor to World Origin**: về gốc tọa độ | **Selection to Active**: tới đối tượng active |
+| **Cursor to Grid**: tới điểm lưới gần nhất | **Selection to Grid**: tới điểm lưới gần nhất |
+
+Công thức hay dùng: **chọn chỗ A ‣ Cursor to Selected ‣ chọn đối tượng B ‣ Selection to Cursor**. B sẽ nằm đúng chỗ A.
+
+## Làm thử
+
+1. Bấm <Kbd>Numpad7</Kbd> (nhìn từ trên). <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> ở một chỗ trống trên sàn.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ Cylinder**: hình trụ xuất hiện đúng chỗ Cursor.
+3. Chọn Cube. <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Cursor to Selected**: Cursor nhảy về tâm Cube.
+4. Chọn hình trụ. <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Selection to Cursor**: hình trụ nằm chồng vào Cube.
+5. Bấm <Kbd>N</Kbd> ‣ tab **View**, ở **3D Cursor** đặt Location X = 4.
+6. Bấm <Kbd>Shift</Kbd> + <Kbd>C</Kbd>: Cursor về gốc tọa độ, cả cảnh hiện vừa khung nhìn.
+
+**Tự kiểm tra:** sau bước 4, Origin của hình trụ trùng Origin của Cube.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+S">Phím tắt nào mở pie menu Snap?</Question>
+  <Question kind="choice" answer="c">
+    Bạn muốn đặt một chiếc đèn đúng vị trí của chiếc bàn. Thứ tự nào đúng?
+    <Option id="a">Chọn đèn ‣ Cursor to Selected ‣ chọn bàn ‣ Selection to Cursor</Option>
+    <Option id="b">Chọn bàn ‣ Selection to Cursor</Option>
+    <Option id="c">Chọn bàn ‣ Cursor to Selected ‣ chọn đèn ‣ Selection to Cursor</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+C">Phím tắt nào đưa 3D Cursor về gốc tọa độ và thu cả cảnh vào khung nhìn?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [3D Cursor](https://docs.blender.org/manual/en/latest/editors/3dview/3d_cursor.html)
+- [Snap menu](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/snap.html)
+- Bài tiếp theo: **L2.7** Snapping và Proportional Editing.

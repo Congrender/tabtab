@@ -1,0 +1,95 @@
+---
+id: L2.10
+module: M2
+lang: vi
+title: "Apply và Clear Transform (vì sao Bevel bị méo)"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 8 phút
+prerequisites: [L2.9]
+tracks: [all]
+shortcuts:
+  - { keys: "Ctrl + A", action: "Menu Apply (Location, Rotation, Scale…)" }
+  - { keys: "Alt + G", action: "Clear Location: về (0, 0, 0)" }
+  - { keys: "Alt + R", action: "Clear Rotation: về 0°" }
+  - { keys: "Alt + S", action: "Clear Scale: về 1" }
+manualRefs:
+  - scene_layout/object/editing/apply.html
+  - scene_layout/object/editing/clear.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0."
+---
+
+## Mục tiêu
+
+Phân biệt **Apply** (giữ nguyên hình, đặt lại con số) và **Clear** (đặt lại con số, hình thay đổi), và biết khi nào phải Apply Scale.
+
+## Xem
+
+<Callout type="note" title="Một khối, hai cách lưu">
+Một hộp dài 4 m có thể là: lưới dài 2 m với **Scale X = 2**, hoặc lưới dài 4 m với **Scale X = 1**. Nhìn giống hệt nhau. Nhưng Bevel, Array, vật lý và UV sẽ thấy hai thứ khác nhau.
+</Callout>
+
+## Hiểu
+
+Mỗi đối tượng có hai lớp: **Transform** (Location, Rotation, Scale ở Sidebar) và **dữ liệu lưới** bên trong. Co giãn bằng <Kbd>S</Kbd> trong Object Mode chỉ đổi lớp Transform.
+
+**Apply** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>) "nướng" Transform vào lưới: đối tượng **đứng yên tại chỗ**, nhưng con số được đặt lại.
+
+| Apply | Sau khi Apply |
+| --- | --- |
+| **Location** | Location về 0, Origin dời về gốc tọa độ thế giới |
+| **Rotation** | Rotation về 0° |
+| **Scale** | Scale về 1, lưới được co giãn thật |
+| **Rotation & Scale**, **All Transforms** | Áp nhiều thứ một lúc |
+| **Visual Transform** | Ghi lại vị trí đang thấy do constraint tạo ra |
+
+**Clear** đặt lại con số **mà không đụng vào lưới**, nên đối tượng nhảy đi:
+
+| Phím | Lệnh |
+| --- | --- |
+| <Kbd>Alt</Kbd> + <Kbd>G</Kbd> | Clear Location: đối tượng về (0, 0, 0) |
+| <Kbd>Alt</Kbd> + <Kbd>R</Kbd> | Clear Rotation: xoay về 0° |
+| <Kbd>Alt</Kbd> + <Kbd>S</Kbd> | Clear Scale: về cỡ (1, 1, 1) |
+
+<Callout type="warning" title="Vì sao Bevel bị méo">
+Nếu Scale không đều (ví dụ X = 3, Y = 1, Z = 0.2), modifier **Bevel** và **Solidify** tính độ dày trên lưới gốc rồi mới bị kéo giãn, nên vát cạnh dày mỏng không đều. **Cách sửa: <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ Scale** trước khi Bevel. Thói quen tốt: Apply Scale sau khi co giãn ở Object Mode, trước khi thêm modifier, rig hoặc mô phỏng.
+</Callout>
+
+<Callout type="note" title="Đối tượng dùng chung lưới">
+Không thể Apply trên bản Duplicate Linked khi lưới còn dùng chung. Blender sẽ hỏi để biến nó thành Single User trước.
+</Callout>
+
+## Làm thử
+
+1. Chọn Cube, gõ <Kbd>S</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>, rồi <Kbd>S</Kbd> <Kbd>Z</Kbd> <Kbd>0.2</Kbd> <Kbd>Enter</Kbd>. Bạn có một tấm ván.
+2. Mở **Properties ‣ Modifiers ‣ Add Modifier ‣ Generate ‣ Bevel**, đặt **Amount** = 0.1 m. Nhìn kỹ: cạnh ngắn và cạnh dài vát khác nhau.
+3. Bấm <Kbd>N</Kbd>: Scale đang là (3, 1, 0.2).
+4. Bấm <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**. Scale về (1, 1, 1), Dimensions giữ nguyên, vát cạnh đều lại.
+5. Gõ <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd> rồi <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>20</Kbd> <Kbd>Enter</Kbd>.
+6. Bấm <Kbd>Alt</Kbd> + <Kbd>R</Kbd> rồi <Kbd>Alt</Kbd> + <Kbd>G</Kbd>: tấm ván về lại gốc, hết xoay.
+
+**Tự kiểm tra:** sau bước 4, ở Sidebar Scale = 1, 1, 1 và Dimensions X ≈ 6 m.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+A">Phím tắt nào mở menu Apply?</Question>
+  <Question kind="choice" answer="b">
+    Vát cạnh (Bevel) trên một tấm ván dày mỏng không đều. Nguyên nhân thường gặp nhất?
+    <Option id="a">Bevel Amount quá lớn</Option>
+    <Option id="b">Scale chưa được Apply và không đều giữa các trục</Option>
+    <Option id="c">Đang ở góc nhìn Orthographic</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Khác nhau giữa Apply Scale và Clear Scale?
+    <Option id="a">Apply giữ nguyên hình và đặt Scale về 1; Clear đặt Scale về 1 nên hình đổi cỡ</Option>
+    <Option id="b">Giống nhau, chỉ khác phím tắt</Option>
+    <Option id="c">Apply xóa đối tượng; Clear thì không</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Apply](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/apply.html): Visual Geometry to Mesh, Make Instances Real, chuyển sang Delta.
+- [Clear](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/clear.html)
+- Bài tiếp theo: **L2.11** Collections và Parent; dự án: bàn làm việc.

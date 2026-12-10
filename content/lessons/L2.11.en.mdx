@@ -1,0 +1,121 @@
+---
+id: L2.11
+module: M2
+lang: en
+title: "Collections and parenting; project: a desk scene"
+blenderVersion: "5.3"
+level: Basic
+duration: 20 min
+prerequisites: [L2.10]
+tracks: [all]
+shortcuts:
+  - { keys: "M", action: "Move to Collection" }
+  - { keys: "Shift + M", action: "Link to Collection (add to another collection)" }
+  - { keys: "Ctrl + G", action: "New collection from selection" }
+  - { keys: "Ctrl + P", action: "Set parent: children first, parent last" }
+  - { keys: "Alt + P", action: "Clear parent" }
+  - { keys: "H", action: "Hide selected" }
+  - { keys: "Shift + H", action: "Hide unselected" }
+  - { keys: "Alt + H", action: "Reveal hidden" }
+manualRefs:
+  - scene_layout/collections/collections.html
+  - scene_layout/object/editing/parent.html
+  - scene_layout/object/editing/show_hide.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Organize a scene with **collections** (like folders), tie parts together with **parenting**, then use everything from Module 2 to build a desk.
+
+## Watch
+
+<Figure src="images/scene-layout_collections_introduction_scene-organization.png" caption="Collections group objects and can be nested like folders." />
+
+## Understand
+
+### Collections: for **organizing**
+
+A collection is like a folder in the Outliner. It does **not** make objects move together; it groups them so you can hide, lock selection or toggle rendering for the whole group. An object can belong to several collections.
+
+| Key | Command |
+| --- | --- |
+| <Kbd>M</Kbd> | **Move to Collection**: move to another collection or create one (**+ New Collection**) |
+| <Kbd>Shift</Kbd> + <Kbd>M</Kbd> | **Link to Collection**: also belong to another collection without leaving the current one |
+| <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> | Create a new collection with the selection |
+
+In the Outliner each collection has a checkbox (untick to exclude it from the View Layer), an eye icon (hide in the Viewport), and through the filter you can show selectability and render (camera) toggles.
+
+### Parenting: for **moving together**
+
+A **child** follows every move, rotation and scale of its **parent**, but can still move on its own. Each object has at most one parent.
+
+1. Select the children first.
+2. Select the parent **last** (active).
+3. Press <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Object**.
+
+<Figure src="images/scene-layout_object_editing_parent_object-mode-example-1.png" caption="In the Outliner the child is indented under the parent. A dashed line links them in the Viewport." />
+
+To unparent: <Kbd>Alt</Kbd> + <Kbd>P</Kbd> ‣ **Clear Parent** (the child jumps back to where it was without a parent) or **Clear and Keep Transformation** (the child stays put).
+
+<Callout type="tip" title="Quick hide and reveal">
+<Kbd>H</Kbd> hides the selection, <Kbd>Shift</Kbd> + <Kbd>H</Kbd> hides everything else, <Kbd>Alt</Kbd> + <Kbd>H</Kbd> reveals all. Handy in busy scenes.
+</Callout>
+
+## Try it
+
+**Project: a desk.** Start a new file (**File ‣ New ‣ General**) and press <Kbd>N</Kbd> for the Sidebar Item tab.
+
+**Tabletop**
+
+1. Select the default Cube. In **Dimensions** type X = `1.4`, Y = `0.7`, Z = `0.04`. In **Location Z** type `0.75`.
+2. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** (L2.10). Rename it `Tabletop` with <Kbd>F2</Kbd>.
+
+**Legs**
+
+3. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ Cube**. Dimensions = `0.05`, `0.05`, `0.73`. Location = `0.65`, `0.3`, `0.365`. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**. Rename it `Leg`.
+4. <Kbd>Alt</Kbd> + <Kbd>D</Kbd> <Kbd>X</Kbd> <Kbd>-1.3</Kbd> <Kbd>Enter</Kbd>: the second leg.
+5. Select both legs, <Kbd>Alt</Kbd> + <Kbd>D</Kbd> <Kbd>Y</Kbd> <Kbd>-0.6</Kbd> <Kbd>Enter</Kbd>: four legs sharing one mesh.
+
+**Parenting**
+
+6. Select the four legs, then <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> the tabletop so it is active. <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Object**.
+7. Select only the tabletop and type <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>: the whole desk turns. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to undo.
+
+**Things on the desk**
+
+8. Turn on Face snapping (L2.7). Add a **Cylinder** (lamp base), shrink it with <Kbd>S</Kbd> <Kbd>0.08</Kbd>, then <Kbd>G</Kbd> holding <Kbd>Ctrl</Kbd> to place it on the tabletop. Add a small **Quad Sphere** above it as the bulb.
+9. Add a thin **Cube** as a monitor: Dimensions `0.6`, `0.03`, `0.35`, placed on the tabletop.
+
+**Organizing**
+
+10. Select the tabletop and four legs, press <Kbd>M</Kbd> ‣ **+ New Collection**, name it `Desk`. Select the lamp and monitor, <Kbd>M</Kbd> ‣ **+ New Collection** ‣ `DeskItems`.
+11. In the Outliner click the eye of `DeskItems` to hide it, then show it again.
+12. **File ‣ Save As** and name it `desk.blend`.
+
+**Self-check:** the Outliner shows two collections; the four legs are indented under `Tabletop`; rotating the tabletop turns the whole desk.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+P">Which shortcut sets a parent?</Question>
+  <Question kind="choice" answer="c">
+    In what order do you select when parenting?
+    <Option id="a">Parent first, children after</Option>
+    <Option id="b">Any order</Option>
+    <Option id="c">Children first, parent last (active)</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    You want to quickly hide all the lamps, but they should not move together. What do you use?
+    <Option id="a">Put them in a collection and hide the collection</Option>
+    <Option id="b">Parent all lamps to one lamp</Option>
+    <Option id="c">Join all the lamps</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Collections](https://docs.blender.org/manual/en/latest/scene_layout/collections/collections.html): the full Collection menu.
+- [Parenting Objects](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/parent.html): Keep Transform, Parent Inverse.
+- [Show/Hide](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/show_hide.html)
+- Next lesson: **L3.1** Meshes and Edit Mode.

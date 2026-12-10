@@ -1,0 +1,80 @@
+---
+id: L2.8
+module: M2
+lang: vi
+title: "Transform Orientation"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 6 phút
+prerequisites: [L2.7]
+tracks: [all]
+shortcuts:
+  - { keys: ",", action: "Pie menu Transform Orientation" }
+  - { keys: "G, X, X", action: "Khóa trục X theo hướng thay thế (Global ↔ Local)" }
+manualRefs:
+  - editors/3dview/controls/orientation.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu "trục X" là trục X **của ai**: của thế giới, của chính đối tượng hay của góc nhìn. Từ đó di chuyển đối tượng nghiêng đúng hướng nó đang quay.
+
+## Xem
+
+<Figure src="images/editors_3dview_controls_orientation_demo.png" caption="Với Global (trái) khó đẩy tấm phẳng theo hướng nó đang quay mặt; với Local (phải) thì dễ." />
+
+## Hiểu
+
+**Transform Orientation** quyết định hướng của các trục X, Y, Z khi bạn khóa trục (<Kbd>G</Kbd> <Kbd>X</Kbd>…) và hướng của Gizmo. Đổi bằng nút trên Header hoặc bấm <Kbd>,</Kbd> (dấu phẩy) để mở pie menu.
+
+<Figure src="images/editors_3dview_controls_orientation_menu.png" caption="Bộ chọn Transform Orientation trên Header." />
+
+| Orientation | Trục theo |
+| --- | --- |
+| **Global** (mặc định) | Thế giới: giống Navigation Gizmo và sàn lưới |
+| **Local** | Hướng xoay của đối tượng active |
+| **Normal** | Trong Edit Mode: trục Z theo hướng pháp tuyến trung bình của phần đang chọn. Trong Object Mode giống Local |
+| **Gimbal** | Cho thấy cách kiểu xoay Euler hoạt động (dùng trong hoạt hình) |
+| **View** | Màn hình: X trái phải, Y lên xuống, Z hướng vào/ra màn hình |
+| **Cursor** | Hướng xoay của 3D Cursor |
+| **Parent** | Hướng của đối tượng cha |
+
+**Mẹo bấm trục hai lần:** <Kbd>G</Kbd> <Kbd>X</Kbd> khóa theo trục X của orientation đang chọn. Bấm <Kbd>X</Kbd> **lần nữa** để chuyển sang hướng thay thế: thành Local nếu đang Global, và thành Global nếu đang là kiểu khác. Bấm lần ba để bỏ khóa.
+
+<Callout type="tip" title="Orientation tự tạo">
+Chọn một đối tượng (hoặc một mặt trong Edit Mode), mở bảng Transform Orientation và bấm **+**. Blender tạo một orientation mới mang tên đối tượng đó, dùng lại được cho đối tượng khác.
+</Callout>
+
+## Làm thử
+
+1. Chọn Cube, xoay nghiêng: <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>30</Kbd> <Kbd>Enter</Kbd>.
+2. Gõ <Kbd>G</Kbd> <Kbd>X</Kbd>: đường khóa màu đỏ chạy theo trục X của thế giới, không theo cạnh Cube. Bấm <Kbd>X</Kbd> lần nữa: đường khóa xoay theo cạnh Cube (Local). <Kbd>RMB</Kbd> để hủy.
+3. Bấm <Kbd>,</Kbd> và chọn **Local**. Bật công cụ **Move** trên Toolbar: các mũi tên Gizmo giờ nghiêng theo Cube.
+4. Chọn **View**, xoay góc nhìn bằng <Kbd>MMB</Kbd>: Gizmo luôn quay theo màn hình.
+5. Đặt lại **Global**.
+
+**Tự kiểm tra:** ở bước 2, lần bấm <Kbd>X</Kbd> thứ hai làm đường khóa nghiêng 30° so với lần đầu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer=",">Phím nào mở pie menu Transform Orientation?</Question>
+  <Question kind="choice" answer="b">
+    Cube đã xoay 30°. Bạn muốn đẩy nó dọc theo cạnh của chính nó. Chọn orientation nào?
+    <Option id="a">Global</Option>
+    <Option id="b">Local</Option>
+    <Option id="c">View</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Đang ở Global, bạn gõ G rồi Z rồi Z. Chuyện gì xảy ra?
+    <Option id="a">Bỏ khóa trục</Option>
+    <Option id="b">Khóa theo trục Z của góc nhìn</Option>
+    <Option id="c">Khóa theo trục Z cục bộ (Local) của đối tượng</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Transform Orientation](https://docs.blender.org/manual/en/latest/editors/3dview/controls/orientation.html): hình so sánh từng kiểu, tạo orientation riêng.
+- Bài tiếp theo: **L2.9** Nhân bản: Duplicate và Duplicate Linked; Join, Delete.

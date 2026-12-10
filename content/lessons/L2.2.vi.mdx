@@ -1,0 +1,113 @@
+---
+id: L2.2
+module: M2
+lang: vi
+title: "Chọn đối tượng"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 13 phút
+prerequisites: [L2.1]
+tracks: [all]
+shortcuts:
+  - { keys: "LMB", action: "Chọn một đối tượng" }
+  - { keys: "Shift + LMB", action: "Thêm hoặc bớt khỏi vùng chọn" }
+  - { keys: "A", action: "Chọn tất cả" }
+  - { keys: "Alt + A", action: "Bỏ chọn tất cả" }
+  - { keys: "Ctrl + I", action: "Đảo vùng chọn" }
+  - { keys: "B", action: "Chọn bằng khung (Box Select)" }
+  - { keys: "C", action: "Chọn bằng vòng tròn (Circle Select)" }
+  - { keys: "Ctrl + RMB (kéo)", action: "Chọn bằng dây thòng lọng (Lasso)" }
+manualRefs:
+  - interface/selecting.html
+  - editors/3dview/selecting.html
+  - scene_layout/object/selecting.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chọn đúng đối tượng mình muốn, chọn nhiều cái cùng lúc và biết cái nào đang là **đối tượng hoạt động** (active).
+
+## Xem
+
+<Figure src="images/scene-layout_object_selecting_color.png" caption="Viền vàng sáng: đối tượng hoạt động. Viền cam: các đối tượng được chọn khác." />
+
+## Hiểu
+
+Hầu hết thao tác trong Blender (di chuyển, xóa, đổi vật liệu…) chỉ tác động lên **những gì đang được chọn**. Vì vậy chọn đúng là bước đầu tiên của mọi việc.
+
+**Chọn bằng chuột:**
+
+| Thao tác | Kết quả |
+| --- | --- |
+| <Kbd>LMB</Kbd> lên đối tượng | Chọn nó, bỏ chọn những cái khác |
+| <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> | Thêm vào vùng chọn. Bấm lại lên đối tượng đã chọn để biến nó thành active; bấm thêm lần nữa để bỏ chọn |
+| <Kbd>LMB</Kbd> vào chỗ trống | Bỏ chọn tất cả |
+| <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> | Hiện danh sách khi nhiều đối tượng chồng lên nhau, để bạn chọn đúng cái |
+
+**Đối tượng hoạt động (active)** là cái được chọn sau cùng, có **viền vàng sáng**. Các đối tượng khác được chọn có **viền cam đậm**. Luôn chỉ có một active. Nhiều lệnh (ví dụ Join, Parent, sao chép thuộc tính) lấy active làm "gốc", và bảng Properties hiển thị thông số của active.
+
+**Phím chọn nhanh** (rê chuột trong 3D Viewport):
+
+| Phím | Lệnh |
+| --- | --- |
+| <Kbd>A</Kbd> | Chọn tất cả |
+| <Kbd>Alt</Kbd> + <Kbd>A</Kbd> | Bỏ chọn tất cả |
+| <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd> | Đảo vùng chọn |
+| <Kbd>B</Kbd> | Kéo khung chữ nhật để **thêm** vào vùng chọn (kéo bằng <Kbd>MMB</Kbd> để bớt) |
+| <Kbd>C</Kbd> | Chọn bằng vòng tròn: tô lên đối tượng để chọn, cuộn chuột đổi cỡ, <Kbd>MMB</Kbd> để bỏ chọn, <Kbd>RMB</Kbd> hoặc <Kbd>Esc</Kbd> để thoát |
+| <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> kéo | Vẽ dây thòng lọng (Lasso) tự do để chọn |
+
+<Figure src="images/interface_selecting_circle-select2.png" caption="Circle Select trong Edit Mode: tô lên những đỉnh muốn chọn." />
+
+**Công cụ chọn trên Toolbar:** nút đầu tiên của Toolbar là công cụ chọn. Bấm <Kbd>W</Kbd> để xoay vòng giữa **Tweak** (bấm hoặc kéo để di chuyển), **Select Box**, **Select Circle** và **Select Lasso**. Trên Header của công cụ có các nút chế độ: tạo mới, mở rộng (Shift), trừ (Ctrl), đảo, giao.
+
+<Callout type="note" title="Trong Object Mode chỉ tính theo Origin">
+Circle Select và Lasso chỉ xét **điểm Origin** của đối tượng. Phải quét trúng chấm Origin thì đối tượng mới được chọn.
+</Callout>
+
+<Callout type="tip" title="Outliner thì khác một chút">
+Trong Outliner, thêm vào vùng chọn là <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> (không phải Shift). Outliner rất tiện để chọn đối tượng bị che hoặc quá nhỏ.
+</Callout>
+
+Menu **Select** trên Header còn nhiều lệnh hữu ích: **Select All by Type** (ví dụ chọn mọi đèn), **Select Grouped** (cùng collection, cùng cha…), **Select Linked** (cùng dữ liệu, cùng vật liệu), **Select Random**.
+
+## Làm thử
+
+Dùng cảnh có nhiều đối tượng từ bài L2.1 (hoặc thêm vài hình bằng <Kbd>Shift</Kbd> + <Kbd>A</Kbd>).
+
+1. Bấm <Kbd>LMB</Kbd> lên Cube. Viền vàng sáng: nó là active.
+2. Giữ <Kbd>Shift</Kbd> và bấm lên quả cầu. Quả cầu thành viền vàng (active), Cube chuyển sang viền cam.
+3. <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> lên Cube một lần nữa: Cube thành active. Thêm lần nữa: Cube bị bỏ chọn.
+4. Bấm <Kbd>A</Kbd> chọn hết, rồi <Kbd>Alt</Kbd> + <Kbd>A</Kbd> bỏ hết.
+5. Bấm <Kbd>B</Kbd> và kéo khung quanh hai đối tượng.
+6. Bấm <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>: vùng chọn bị đảo.
+7. Bấm <Kbd>C</Kbd>, cuộn chuột cho vòng tròn to ra, tô qua Origin của một đối tượng, rồi bấm <Kbd>RMB</Kbd> để thoát.
+8. Mở **Select ‣ Select All by Type ‣ Mesh**: chỉ các mesh được chọn, đèn và camera thì không.
+
+**Tự kiểm tra:** sau mỗi bước, các dòng được chọn trong Outliner sáng lên khớp với viền trong Viewport.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+A">Phím tắt nào bỏ chọn tất cả?</Question>
+  <Question kind="choice" answer="b">
+    Bạn đã chọn ba đối tượng. Cái nào là đối tượng hoạt động?
+    <Option id="a">Cái được chọn đầu tiên, viền cam</Option>
+    <Option id="b">Cái được chọn sau cùng, viền vàng sáng</Option>
+    <Option id="c">Cái gần 3D Cursor nhất</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Dùng Circle Select trong Object Mode nhưng một đối tượng không được chọn. Vì sao?
+    <Option id="a">Vòng tròn chưa quét trúng điểm Origin của nó</Option>
+    <Option id="b">Circle Select chỉ dùng được trong Edit Mode</Option>
+    <Option id="c">Phải giữ Shift khi dùng Circle Select</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Selecting (giao diện chung)](https://docs.blender.org/manual/en/latest/interface/selecting.html)
+- [Selecting Objects (3D Viewport)](https://docs.blender.org/manual/en/latest/editors/3dview/selecting.html)
+- [Select menu](https://docs.blender.org/manual/en/latest/scene_layout/object/selecting.html): Select Grouped, Select Linked và các lệnh khác.
+- Bài tiếp theo: **L2.3** Bộ ba G/R/S và khóa trục X/Y/Z.

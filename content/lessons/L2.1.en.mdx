@@ -1,0 +1,98 @@
+---
+id: L2.1
+module: M2
+lang: en
+title: "The startup scene and adding objects"
+blenderVersion: "5.3"
+level: Basic
+duration: 10 min
+prerequisites: [L1.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + A", action: "Open the Add menu" }
+  - { keys: "F9", action: "Tweak the object you just added" }
+manualRefs:
+  - editors/3dview/startup_scene.html
+  - scene_layout/object/types.html
+  - modeling/meshes/primitives.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Recognize everything in the default scene and add basic shapes at the right size and place.
+
+## Watch
+
+<Figure src="images/editors_3dview_startup-scene_labels.png" caption="The startup scene: Cube, Light, Camera, 3D Cursor and grid floor." />
+
+## Understand
+
+The **startup scene** contains five things:
+
+| Element | How to spot it |
+| --- | --- |
+| **Cube** | Grey box in the middle. An orange outline means it's selected; the orange dot is its **origin** |
+| **Light** | Concentric black circles: a light source |
+| **Camera** | A pyramid with a triangle on top: the point of view for rendering |
+| **3D Cursor** | A cross with a red-and-white circle: **where new objects appear** |
+| **Grid floor** | Marks zero height. The red line is X, the green line Y; they meet at the world origin |
+
+**Adding objects:** hover the 3D Viewport and press <Kbd>Shift</Kbd> + <Kbd>A</Kbd> (or use the **Add** menu in the header). Main kinds:
+
+| Kind | What it is |
+| --- | --- |
+| **Mesh** | Vertices, edges and faces. The main type for modeling |
+| **Curve**, **Surface** | Curves and curved patches driven by control points |
+| **Text** | Text |
+| **Empty** | A marker that doesn't render, used as a handle |
+| **Light**, **Camera** | Lights and cameras |
+| **Grease Pencil** | 2D strokes in 3D space |
+
+<Figure src="images/modeling_meshes_primitives_all.png" caption="Blender's mesh primitives." />
+
+**Mesh primitives:** Plane, Cube, Circle, **Quad Sphere**, UV Sphere, Ico Sphere, Cylinder, Cone, Torus, Grid, Monkey.
+
+<Callout type="note" title="New in 5.3: Quad Sphere">
+A Quad Sphere is a subdivided cube projected onto a sphere, so it is **all quads** with nearly uniform topology. Great for sculpting and subdivision modeling. 5.2 LTS doesn't have it; use a UV Sphere or Ico Sphere instead.
+</Callout>
+
+**New objects appear at the 3D Cursor.** Right after adding, the **Adjust Last Operation** panel at the bottom left lets you set size, segment counts (Segments, Vertices…), location and rotation. Press <Kbd>F9</Kbd> if it's collapsed.
+
+<Callout type="tip" title="Tweak it right away">
+The panel lasts only until your next action. Want a 12-sided cylinder instead of 32? Change **Vertices** immediately after adding it.
+</Callout>
+
+## Try it
+
+1. Hover the viewport and press <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ UV Sphere**. It overlaps the Cube because both sit at the 3D Cursor.
+2. In Adjust Last Operation set **Radius** = 0.5 and **Location X** = 3.
+3. Add **Mesh ‣ Cylinder** and set **Vertices** = 12, **Location X** = -3.
+4. Add **Mesh ‣ Monkey** (Suzanne, Blender's mascot) and set **Location Y** = 3.
+
+**Self-check:** four separate objects stand on the grid; the Outliner lists Sphere, Cylinder and Suzanne.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+A">Which shortcut opens the Add menu?</Question>
+  <Question kind="choice" answer="b">
+    Where are new objects placed?
+    <Option id="a">Always at the world origin</Option>
+    <Option id="b">At the 3D Cursor</Option>
+    <Option id="c">Under the mouse pointer</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    You need an all-quad sphere for sculpting. Which primitive?
+    <Option id="a">UV Sphere</Option>
+    <Option id="b">Ico Sphere</Option>
+    <Option id="c">Quad Sphere</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Startup Scene](https://docs.blender.org/manual/en/latest/editors/3dview/startup_scene.html)
+- [Object Types](https://docs.blender.org/manual/en/latest/scene_layout/object/types.html)
+- [Mesh Primitives](https://docs.blender.org/manual/en/latest/modeling/meshes/primitives.html): every primitive's options.
+- Next lesson: **L2.2** Selecting objects.

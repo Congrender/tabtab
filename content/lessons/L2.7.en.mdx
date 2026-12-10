@@ -1,0 +1,118 @@
+---
+id: L2.7
+module: M2
+lang: en
+title: "Snapping and proportional editing"
+blenderVersion: "5.3"
+level: Basic
+duration: 8 min
+prerequisites: [L2.6]
+tracks: [all]
+shortcuts:
+  - { keys: "Shift + Tab", action: "Toggle snapping" }
+  - { keys: "Ctrl (hold)", action: "Temporarily invert snapping while transforming" }
+  - { keys: "Shift + Ctrl + Tab", action: "Choose the snap target" }
+  - { keys: "O", action: "Toggle proportional editing" }
+  - { keys: "Shift + O", action: "Falloff pie menu" }
+  - { keys: "Wheel", action: "Change the influence radius while transforming" }
+manualRefs:
+  - editors/3dview/controls/snapping.html
+  - editors/3dview/controls/proportional_editing.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Make objects stick to the grid, vertices or other surfaces (snapping), and pull a patch of mesh smoothly like cloth (proportional editing).
+
+## Watch
+
+<Figure src="images/editors_3dview_controls_snapping_element-menu.png" caption="The Snapping menu in the header: Snap Base, Snap Target and options." />
+
+## Understand
+
+### Snapping
+
+Toggle it with the magnet icon in the header or <Kbd>Shift</Kbd> + <Kbd>Tab</Kbd>. To snap just for one drag, **hold <Kbd>Ctrl</Kbd>**.
+
+Two questions to answer:
+
+**Snap Target: what to snap to?**
+
+| Target | Snaps to |
+| --- | --- |
+| **Increment** | Steps of one grid cell, starting from the original position |
+| **Grid** | The visible grid points |
+| **Vertex** / **Edge** / **Face** | The vertex, edge or face nearest the mouse |
+| **Edge Center** | The middle of an edge |
+| **Volume** | The middle of the object under the mouse (handy for placing bones) |
+
+**Snap Base: which point of the selection snaps?**
+
+| Base | Point |
+| --- | --- |
+| **Closest** | The bounding box corner (Object Mode) or vertex (Edit Mode) closest to the target |
+| **Center** | The pivot point |
+| **Median** | The average of the origins or vertices |
+| **Active** | The active object's origin |
+
+**Align Rotation to Target** turns the selection so its Z axis follows the target surface normal, great for placing things on walls or curved surfaces. The **Affect** section lets snapping work while rotating and scaling too, not just moving.
+
+<Callout type="tip" title="Change the snap base mid-move">
+While moving with <Kbd>G</Kbd>, press <Kbd>B</Kbd> to pick the snap base point again.
+</Callout>
+
+### Proportional Editing
+
+Toggle with <Kbd>O</Kbd>. While transforming, **nearby unselected parts follow along**, less the farther away they are. Mostly used in Edit Mode to bend surfaces smoothly without lumps.
+
+<Figure src="images/editors_3dview_controls_proportional-editing_influence.png" caption="The influence circle: vertices inside it follow along." />
+
+- **Scroll the wheel** (or <Kbd>Page Up</Kbd>/<Kbd>Page Down</Kbd>) while dragging to change the radius.
+- <Kbd>Shift</Kbd> + <Kbd>O</Kbd> changes the **falloff**: Smooth, Sphere, Root, Sharp, Linear, Constant, Random…
+- **Connected Only** (<Kbd>Alt</Kbd> + <Kbd>O</Kbd>): only spreads along connected edges. Move one finger without moving the next.
+
+<Callout type="warning" title="Turn it off when done">
+Proportional editing stays on for later moves. If a big area moves unexpectedly, check the header icon and press <Kbd>O</Kbd>.
+</Callout>
+
+## Try it
+
+**Snapping:**
+
+1. Add a new Cube and move it aside: <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>4</Kbd> <Kbd>Enter</Kbd>.
+2. Open the magnet menu, pick Snap Target **Face**, Snap Base **Closest**, enable **Align Rotation to Target**.
+3. Press <Kbd>G</Kbd>, hold <Kbd>Ctrl</Kbd> and move the mouse over the faces of the first Cube: the new Cube sticks to them.
+4. Set the Snap Target back to **Increment** when done.
+
+**Proportional editing:**
+
+5. Add **Mesh ‣ Grid**, press <Kbd>Tab</Kbd> for Edit Mode, press <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, then <Kbd>LMB</Kbd> a vertex in the middle.
+6. Press <Kbd>O</Kbd>, then <Kbd>G</Kbd> <Kbd>Z</Kbd> and move the mouse up: a hill rises. Scroll to widen or narrow it, <Kbd>LMB</Kbd> to confirm.
+7. Press <Kbd>O</Kbd> to turn it off, <Kbd>Tab</Kbd> back to Object Mode.
+
+**Self-check:** the Grid has a smooth hill, not a sharp spike.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="O">Which key toggles proportional editing?</Question>
+  <Question kind="choice" answer="b">
+    You want a painting flush against a wall and facing the same way. Which setup?
+    <Option id="a">Snap Target Increment</Option>
+    <Option id="b">Snap Target Face with Align Rotation to Target</Option>
+    <Option id="c">Snap Target Grid, Snap Base Center</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    While dragging with proportional editing, how do you change the area of influence?
+    <Option id="a">Scroll the mouse wheel</Option>
+    <Option id="b">Hold Shift</Option>
+    <Option id="c">Press Tab</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Snapping](https://docs.blender.org/manual/en/latest/editors/3dview/controls/snapping.html): all Target Selection options.
+- [Proportional Editing](https://docs.blender.org/manual/en/latest/editors/3dview/controls/proportional_editing.html): pictures of each falloff.
+- Next lesson: **L2.8** Transform orientations.
