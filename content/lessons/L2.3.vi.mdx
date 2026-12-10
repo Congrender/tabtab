@@ -1,0 +1,112 @@
+---
+id: L2.3
+module: M2
+lang: vi
+title: "Bộ ba G/R/S và khóa trục X/Y/Z"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 10 phút
+prerequisites: [L1.3, L2.1, L2.2]
+tracks: [all]
+shortcuts:
+  - { keys: "G", action: "Move – di chuyển" }
+  - { keys: "R", action: "Rotate – xoay" }
+  - { keys: "S", action: "Scale – co giãn" }
+  - { keys: "X / Y / Z", action: "Khóa theo một trục (bấm khi đang biến đổi)" }
+  - { keys: "Shift + X / Y / Z", action: "Khóa theo mặt phẳng, loại trừ trục đó" }
+manualRefs:
+  - scene_layout/object/editing/transform/move.html
+  - scene_layout/object/editing/transform/rotate.html
+  - scene_layout/object/editing/transform/scale.html
+  - scene_layout/object/editing/transform/control/axis_locking.html
+  - scene_layout/object/editing/transform/control/numeric_input.html
+  - modeling/transform/modal_map.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Di chuyển, xoay, co giãn đối tượng chỉ bằng bàn phím, đúng trục và đúng con số bạn muốn.
+
+## Xem
+
+<GRSDemo />  {/* sandbox: Cube có mũi tên trục; người học bấm G, R, S, X, Y, Z thật để thấy hiệu ứng */}
+
+<Figure src="images/scene-layout_object_editing_transform_control_axis-locking_z-axis.png" caption="Khi khóa trục Z, trục đó sáng lên và đối tượng chỉ chạy dọc theo nó." />
+
+## Hiểu
+
+Ba phím quan trọng nhất của Blender, dễ nhớ theo tiếng Anh:
+
+| Phím | Tên trong Blender | Nhớ là |
+| --- | --- | --- |
+| <Kbd>G</Kbd> | **Move** | **G**rab – "túm" lấy rồi kéo đi |
+| <Kbd>R</Kbd> | **Rotate** | **R**otate – xoay |
+| <Kbd>S</Kbd> | **Scale** | **S**cale – phóng to, thu nhỏ |
+
+Cách dùng luôn giống nhau: **chọn đối tượng → bấm phím → rê chuột → click** <Kbd>LMB</Kbd> **để xác nhận** (hoặc <Kbd>RMB</Kbd> để hủy). Bạn không cần giữ phím: bấm một lần rồi thả tay.
+
+Trong lúc đang biến đổi, thanh tiêu đề 3D Viewport hiện số đo thay đổi theo X, Y, Z.
+
+<Figure src="images/scene-layout_object_editing_transform_move_display-values.png" caption="Giá trị dịch chuyển hiện trên thanh tiêu đề khi đang Move." />
+
+**Khóa trục: lý do G/R/S mạnh hơn kéo chuột.** Khi đang biến đổi, bấm thêm:
+
+- <Kbd>X</Kbd>, <Kbd>Y</Kbd> hoặc <Kbd>Z</Kbd>: chỉ biến đổi theo **một trục**.
+- <Kbd>Shift</Kbd> + <Kbd>X</Kbd>/<Kbd>Y</Kbd>/<Kbd>Z</Kbd>: biến đổi trên **mặt phẳng** của hai trục còn lại. Ví dụ <Kbd>G</Kbd> <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> là trượt trên mặt sàn, không bay lên cao. Khóa mặt phẳng chỉ có tác dụng với Move và Scale.
+- Bấm cùng phím trục lần hai: đổi giữa hệ trục hiện tại và hệ trục Global. Bấm lần ba: bỏ khóa.
+- Cách bằng chuột: đang biến đổi, nhấn <Kbd>MMB</Kbd> theo hướng muốn khóa.
+
+**Nhập số chính xác.** Sau khi bấm phím biến đổi (và trục nếu cần), gõ một con số rồi <Kbd>Enter</Kbd>:
+
+- <Kbd>S</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>: phóng to gấp đôi.
+- <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd>: nâng lên 3 đơn vị theo trục Z.
+- <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>: xoay 90° quanh trục X.
+
+Bấm <Kbd>R</Kbd> hai lần (<Kbd>R</Kbd> <Kbd>R</Kbd>) là **Trackball Rotation**: xoay tự do theo mọi hướng như lăn một quả bóng, kiểu xoay này không khóa trục được.
+
+<Callout type="note" title="Xoay quanh điểm nào?">
+Rotate và Scale lấy tâm là **Pivot Point** (mặc định là Median Point, tâm của vùng chọn). Bạn sẽ học cách đổi tâm này ở bài L2.5.
+</Callout>
+
+<Callout type="warning" title="Lỗi kinh điển">
+Co giãn đối tượng bằng <Kbd>S</Kbd> ở Object Mode chỉ thay đổi giá trị **Scale** của đối tượng, không đổi lưới thật. Nếu sau đó dùng Bevel mà cạnh bị méo, hãy **Apply Scale** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>). Chi tiết ở bài L2.10.
+</Callout>
+
+## Làm thử
+
+Dùng cảnh mặc định.
+
+1. Chọn Cube, bấm <Kbd>G</Kbd>, rê chuột thử, rồi bấm <Kbd>RMB</Kbd> để hủy. Cube quay về chỗ cũ.
+2. Bấm <Kbd>G</Kbd> <Kbd>X</Kbd>, rê chuột: Cube chỉ chạy theo trục đỏ. Click để xác nhận.
+3. Gõ <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>: Cube nhấc lên đúng 2 đơn vị.
+4. Gõ <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>45</Kbd> <Kbd>Enter</Kbd>: Cube xoay 45° quanh trục Z.
+5. Gõ <Kbd>S</Kbd> <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> <Kbd>0.5</Kbd> <Kbd>Enter</Kbd>: Cube bẹt lại theo chiều ngang, còn chiều cao giữ nguyên.
+6. Mở Sidebar (<Kbd>N</Kbd>), tab **Item**: kiểm tra Location Z = 2 m, Rotation Z = 45°, Scale X và Y = 0.5.
+
+**Tự kiểm tra:** các con số ở bước 6 đúng như trên.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="S 2 Enter">Gõ chuỗi phím nào để phóng to đối tượng gấp đôi?</Question>
+  <Question kind="choice" answer="c">
+    Bạn muốn kéo một cái ghế trượt trên sàn mà không bị nhấc lên. Dùng tổ hợp nào?
+    <Option id="a">G rồi Z</Option>
+    <Option id="b">G rồi X</Option>
+    <Option id="c">G rồi Shift + Z</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Đang Move dở mà muốn hủy, bạn làm gì?
+    <Option id="a">Bấm chuột phải</Option>
+    <Option id="b">Bấm chuột trái</Option>
+    <Option id="c">Bấm G lần nữa</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Axis Locking – Blender 5.3 Manual](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/control/axis_locking.html)
+- [Numeric Input](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/control/numeric_input.html)
+- [Transform Modal Map](https://docs.blender.org/manual/en/latest/modeling/transform/modal_map.html): snapping khi đang biến đổi (<Kbd>Ctrl</Kbd>), đặt Snap Base (<Kbd>B</Kbd>).
+- Bài tiếp theo: **L2.4** Biến đổi chính xác.

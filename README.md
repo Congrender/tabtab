@@ -1,2 +1,48 @@
-# tabtab
-TabTab – tự học Blender từ số 0 (VI/EN)
+# TabTab – Tự học Blender từ số 0
+
+Ứng dụng web song ngữ Việt/Anh giúp người mới tự học Blender 5.3, chuyển thể từ Blender Manual.
+Bản MVP gồm lộ trình 13 module (M0–M12), 37 bài cho M0–M3 (3 bài đã viết đầy đủ), onboarding cá nhân hóa,
+tiến độ lưu trên trình duyệt, tìm kiếm Ctrl/Cmd+K, Bản đồ Mode & Editor và trang Gỡ rối.
+
+## Chạy thử
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # xuất web tĩnh vào out/
+npx serve out      # xem bản build
+```
+
+Cần Node 20.9 trở lên.
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `app/[lang]/` | Các trang: trang chính, `path`, `lessons/[id]`, `modes`, `help` (lang = `vi` hoặc `en`) |
+| `components/` | Header, tìm kiếm, onboarding, dashboard, thẻ bài học; `mdx/` là các thành phần dùng trong bài |
+| `content/lessons.json` | 37 bài M0–M3: tiêu đề VI/EN, thời lượng, các trang manual nguồn |
+| `content/lessons/{id}.{vi,en}.mdx` | Nội dung bài viết đầy đủ |
+| `content/modules.json`, `tracks.json` | 13 module và 6 lộ trình |
+| `content/modes.json`, `troubleshooting.json` | Bản đồ Mode & Editor, lỗi thường gặp |
+| `lib/` | Kiểu dữ liệu, từ điển giao diện (`i18n.ts`), store tiến độ (Zustand), logic gợi ý bài |
+| `public/images/manual/` | Hình lấy từ Blender Manual |
+
+## Viết một bài mới
+
+Tạo `content/lessons/<id>.vi.mdx` và `<id>.en.mdx` theo mẫu L1.3, L2.3, L3.3:
+frontmatter (`title`, `prerequisites`, `shortcuts`, `manualRefs`, `credits`) và các mục
+Mục tiêu / Xem / Hiểu / Làm thử / Kiểm tra / Tra sâu. Thành phần có sẵn:
+`<Kbd>`, `<Figure>`, `<BeforeAfter>`, `<Callout type="tip|note|warning">`,
+`<Quiz><Question kind="keys|choice" answer="…"><Option id="a">…</Option></Question></Quiz>`,
+`<NavDemo />`, `<GRSDemo />` (chỗ cho sandbox 3D ở bản 1.0).
+Bài chưa có file MDX vẫn hiện, kèm liên kết tới các trang manual nguồn.
+
+## Giao diện
+
+Màu, chữ, khoảng cách lấy từ design system TabTab (`app/globals.css`). Mặc định giao diện tối,
+nút chuyển sáng/tối lưu lựa chọn trong trình duyệt.
+
+## Giấy phép
+
+Xem [LICENSE.md](LICENSE.md). Nội dung chuyển thể từ Blender 5.3 Manual theo CC BY-SA 4.0.

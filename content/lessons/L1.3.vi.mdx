@@ -1,0 +1,94 @@
+---
+id: L1.3
+module: M1
+lang: vi
+title: "Điều hướng 3D Viewport: xoay, lia, thu phóng"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 8 phút
+prerequisites: [L0.3, L1.1]
+tracks: [all]
+shortcuts:
+  - { keys: "MMB (kéo)", action: "Orbit – xoay góc nhìn" }
+  - { keys: "Shift + MMB (kéo)", action: "Pan – lia góc nhìn" }
+  - { keys: "Wheel / Ctrl + MMB", action: "Zoom – thu phóng" }
+  - { keys: "Home", action: "Frame All – nhìn thấy toàn bộ cảnh" }
+  - { keys: "Numpad .", action: "Frame Selected – nhìn vào đối tượng đang chọn" }
+manualRefs:
+  - editors/3dview/navigate/introduction.html
+  - editors/3dview/navigate/navigation.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Sau bài này bạn tự do "đi lại" quanh cảnh 3D: xoay, lia, thu phóng, và luôn tìm lại được đối tượng khi bị lạc.
+
+## Xem
+
+<Figure src="images/editors_3dview_navigate_introduction_gizmo.png" caption="Navigation Gizmo ở góc trên bên phải 3D Viewport (trái) và khi ở Camera View (phải)." />
+
+<NavDemo />  {/* sandbox Three.js: một khối Cube, người học thử kéo chuột giữa để xoay */}
+
+## Hiểu
+
+Hãy tưởng tượng bạn đang cầm máy quay đi vòng quanh một bức tượng. Bức tượng đứng yên, chỉ có **góc nhìn của bạn** thay đổi. Điều hướng trong Blender không làm dịch chuyển đối tượng nào cả.
+
+Có ba thao tác gốc, đều dùng **chuột giữa** (<Kbd>MMB</Kbd>, tức là nhấn bánh xe chuột):
+
+| Thao tác | Chuột | Bàn phím số (Numpad) | Ý nghĩa |
+| --- | --- | --- | --- |
+| **Orbit** (xoay quanh) | Kéo <Kbd>MMB</Kbd> | <Kbd>Numpad 8</Kbd> <Kbd>Numpad 2</Kbd> <Kbd>Numpad 4</Kbd> <Kbd>Numpad 6</Kbd> | Đi vòng quanh "điểm quan tâm" |
+| **Pan** (lia) | Kéo <Kbd>Shift</Kbd> + <Kbd>MMB</Kbd> | <Kbd>Ctrl</Kbd> + <Kbd>Numpad 8/2/4/6</Kbd> | Trượt khung nhìn lên, xuống, trái, phải |
+| **Zoom** (thu phóng) | Lăn <Kbd>Wheel</Kbd> hoặc kéo <Kbd>Ctrl</Kbd> + <Kbd>MMB</Kbd> | <Kbd>Numpad +</Kbd> <Kbd>Numpad −</Kbd> | Tiến lại gần hoặc lùi xa điểm quan tâm |
+
+Đang xoay, lia hay zoom dở mà muốn hủy, bấm <Kbd>RMB</Kbd> (chuột phải).
+
+**Khi bị lạc giữa không gian 3D** (manual nói thẳng rằng chuyện này "không hiếm"):
+
+- <Kbd>Home</Kbd> – **Frame All**: đưa toàn bộ cảnh vào khung nhìn.
+- <Kbd>Numpad .</Kbd> – **Frame Selected**: phóng tới đúng đối tượng đang chọn.
+
+**Mẹo xoay chính xác hơn:**
+
+- <Kbd>Alt</Kbd> + click <Kbd>MMB</Kbd> lên một điểm: biến điểm đó thành tâm xoay.
+- <Kbd>Numpad 9</Kbd>: lật sang phía đối diện (xoay 180° quanh trục Z).
+- <Kbd>Shift</Kbd> + <Kbd>B</Kbd> rồi kéo khung: phóng to đúng vùng vừa khoanh.
+
+**Navigation Gizmo** (góc trên bên phải) làm được hết những việc trên bằng chuột trái: kéo quả cầu trục để xoay, bấm chữ X/Y/Z để nhìn thẳng theo trục đó, và bốn nút bên dưới là Zoom, Pan, Camera View và chuyển Perspective/Orthographic.
+
+<Callout type="tip" title="Dùng laptop, không có chuột giữa hay bàn phím số?">
+Vào **Edit ‣ Preferences ‣ Input** và bật **Emulate 3 Button Mouse** (khi đó <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> thay cho chuột giữa) và **Emulate Numpad** (các phím số hàng trên thay cho bàn phím số). Xem lại bài L0.3.
+</Callout>
+
+## Làm thử
+
+Mở Blender 5.3, chọn **General** để có cảnh mặc định (Cube, Camera, Light).
+
+1. Kéo <Kbd>MMB</Kbd> để xoay một vòng quanh Cube.
+2. Giữ <Kbd>Shift</Kbd> và kéo <Kbd>MMB</Kbd> để đẩy Cube sang mép trái màn hình.
+3. Lăn <Kbd>Wheel</Kbd> để lùi thật xa, tới khi Cube chỉ còn là một chấm nhỏ.
+4. Bấm <Kbd>Home</Kbd>: cả Cube, Camera và Light hiện lại trong khung.
+5. Click chọn Camera, rồi bấm <Kbd>Numpad .</Kbd>: khung nhìn phóng thẳng tới Camera.
+6. Click chữ **Z** trên Navigation Gizmo để nhìn từ trên xuống, rồi click chữ **Z** lần nữa để nhìn từ dưới lên.
+
+**Tự kiểm tra:** bạn làm xong cả 6 bước mà không cần nhìn lại hướng dẫn, và tìm lại được Cube trong dưới 2 giây sau khi cố tình "đi lạc".
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Home">Bạn lỡ zoom quá xa và không thấy gì cả. Bấm phím nào để nhìn lại toàn bộ cảnh?</Question>
+  <Question kind="choice" answer="b">
+    Khi bạn kéo chuột giữa để xoay góc nhìn, điều gì xảy ra với Cube?
+    <Option id="a">Cube bị xoay theo</Option>
+    <Option id="b">Cube đứng yên, chỉ góc nhìn thay đổi</Option>
+    <Option id="c">Cube bị di chuyển về gốc tọa độ</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+MMB">Tổ hợp nào dùng để lia (pan) khung nhìn bằng chuột?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Navigation – Blender 5.3 Manual](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/navigation.html): Roll, Dolly View, Fly/Walk.
+- [Navigation Gizmo](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/introduction.html)
+- Bài tiếp theo: **L1.4** Góc nhìn Numpad, Perspective/Orthographic, Local View.

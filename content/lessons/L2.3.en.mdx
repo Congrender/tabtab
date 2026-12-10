@@ -1,0 +1,112 @@
+---
+id: L2.3
+module: M2
+lang: en
+title: "Move, Rotate, Scale (G/R/S) and axis locking"
+blenderVersion: "5.3"
+level: Basic
+duration: 10 min
+prerequisites: [L1.3, L2.1, L2.2]
+tracks: [all]
+shortcuts:
+  - { keys: "G", action: "Move" }
+  - { keys: "R", action: "Rotate" }
+  - { keys: "S", action: "Scale" }
+  - { keys: "X / Y / Z", action: "Lock to one axis (during a transform)" }
+  - { keys: "Shift + X / Y / Z", action: "Lock to a plane, excluding that axis" }
+manualRefs:
+  - scene_layout/object/editing/transform/move.html
+  - scene_layout/object/editing/transform/rotate.html
+  - scene_layout/object/editing/transform/scale.html
+  - scene_layout/object/editing/transform/control/axis_locking.html
+  - scene_layout/object/editing/transform/control/numeric_input.html
+  - modeling/transform/modal_map.html
+credits: "Adapted from the Blender 5.3 Manual by the Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Move, rotate and scale objects from the keyboard, along exactly the axis and by exactly the amount you want.
+
+## Watch
+
+<GRSDemo />
+
+<Figure src="images/scene-layout_object_editing_transform_control_axis-locking_z-axis.png" caption="With the Z axis locked, that axis is highlighted and the object only travels along it." />
+
+## Understand
+
+The three most important keys in Blender:
+
+| Key | Blender name | Remember it as |
+| --- | --- | --- |
+| <Kbd>G</Kbd> | **Move** | **G**rab it and drag |
+| <Kbd>R</Kbd> | **Rotate** | **R**otate |
+| <Kbd>S</Kbd> | **Scale** | **S**cale up or down |
+
+The pattern never changes: **select → press the key → move the mouse → click** <Kbd>LMB</Kbd> **to confirm** (or <Kbd>RMB</Kbd> to cancel). You don't hold the key; tap it once.
+
+While transforming, the 3D Viewport header shows how much changed along X, Y and Z.
+
+<Figure src="images/scene-layout_object_editing_transform_move_display-values.png" caption="Move values shown in the header." />
+
+**Axis locking: why G/R/S beats dragging.** During a transform, press:
+
+- <Kbd>X</Kbd>, <Kbd>Y</Kbd> or <Kbd>Z</Kbd> to work along **one axis**.
+- <Kbd>Shift</Kbd> + <Kbd>X</Kbd>/<Kbd>Y</Kbd>/<Kbd>Z</Kbd> to work on the **plane** of the other two axes. <Kbd>G</Kbd> <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> slides along the floor without lifting. Plane locking only affects Move and Scale.
+- The same axis key a second time switches between the current orientation and Global. A third time removes the lock.
+- With the mouse: during a transform, press <Kbd>MMB</Kbd> toward the direction you want.
+
+**Typing exact values.** After the transform key (and axis, if any), type a number and press <Kbd>Enter</Kbd>:
+
+- <Kbd>S</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd> doubles the size.
+- <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd> lifts 3 units along Z.
+- <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd> rotates 90° around X.
+
+Pressing <Kbd>R</Kbd> twice (<Kbd>R</Kbd> <Kbd>R</Kbd>) gives **Trackball Rotation**: free rotation like rolling a ball. It cannot be axis-locked.
+
+<Callout type="note" title="Rotating around what?">
+Rotate and Scale use the **Pivot Point** (Median Point by default, the center of the selection). Lesson L2.5 shows how to change it.
+</Callout>
+
+<Callout type="warning" title="Classic mistake">
+Scaling with <Kbd>S</Kbd> in Object Mode only changes the object's **Scale** value, not the actual mesh. If Bevel looks uneven later, **Apply Scale** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>). Details in lesson L2.10.
+</Callout>
+
+## Try it
+
+Use the default scene.
+
+1. Select the Cube, press <Kbd>G</Kbd>, move the mouse, then <Kbd>RMB</Kbd> to cancel. The Cube snaps back.
+2. Press <Kbd>G</Kbd> <Kbd>X</Kbd> and move: the Cube only follows the red axis. Click to confirm.
+3. Type <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>2</Kbd> <Kbd>Enter</Kbd>: the Cube rises exactly 2 units.
+4. Type <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>45</Kbd> <Kbd>Enter</Kbd>: the Cube turns 45° around Z.
+5. Type <Kbd>S</Kbd> <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> <Kbd>0.5</Kbd> <Kbd>Enter</Kbd>: the Cube shrinks in width and depth; the height stays.
+6. Open the Sidebar (<Kbd>N</Kbd>), **Item** tab: check Location Z = 2 m, Rotation Z = 45°, Scale X and Y = 0.5.
+
+**Self-check:** the values in step 6 match.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="S 2 Enter">Which key sequence doubles the object's size?</Question>
+  <Question kind="choice" answer="c">
+    You want to slide a chair along the floor without lifting it. Which combination?
+    <Option id="a">G then Z</Option>
+    <Option id="b">G then X</Option>
+    <Option id="c">G then Shift + Z</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How do you cancel a Move in progress?
+    <Option id="a">Right-click</Option>
+    <Option id="b">Left-click</Option>
+    <Option id="c">Press G again</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Axis Locking – Blender 5.3 Manual](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/control/axis_locking.html)
+- [Numeric Input](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/control/numeric_input.html)
+- [Transform Modal Map](https://docs.blender.org/manual/en/latest/modeling/transform/modal_map.html): snapping during a transform (<Kbd>Ctrl</Kbd>), setting the Snap Base (<Kbd>B</Kbd>).
+- Next lesson: **L2.4** Precise transforms.

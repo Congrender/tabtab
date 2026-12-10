@@ -1,0 +1,102 @@
+---
+id: L3.3
+module: M3
+lang: vi
+title: "Extrude: kéo khối từ mặt, cạnh, điểm"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 10 phút
+prerequisites: [L2.3, L3.1, L3.2]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Tab", action: "Bật/tắt Edit Mode" }
+  - { keys: "1 / 2 / 3", action: "Chế độ chọn Vertex / Edge / Face" }
+  - { keys: "E", action: "Extrude Region – kéo khối" }
+  - { keys: "Alt + E", action: "Menu Extrude (các kiểu extrude khác)" }
+manualRefs:
+  - modeling/meshes/tools/extrude_region.html
+  - modeling/meshes/editing/mesh/extrude.html
+  - modeling/meshes/editing/face/extrude_faces.html
+  - modeling/meshes/editing/face/extrude_individual_faces.html
+  - modeling/meshes/selecting/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng Extrude để "mọc" thêm hình khối từ một lưới có sẵn, công cụ mà manual gọi là "cực kỳ quan trọng để tạo hình mới".
+
+## Xem
+
+<Figure src="images/modeling_meshes_tools_extrude-region_vert.png" caption="Extrude một điểm (vertex): tạo ra một cạnh mới." />
+<Figure src="images/modeling_meshes_tools_extrude-region_edge.png" caption="Extrude một cạnh (edge): tạo ra một mặt mới." />
+<BeforeAfter
+  before="images/modeling_meshes_tools_extrude-region_face-before.png"
+  after="images/modeling_meshes_tools_extrude-region_face-after.png"
+  caption="Extrude một mặt (face): mặt được nhấc lên, các mặt bên tự sinh ra nối với lưới cũ." />
+
+## Hiểu
+
+Extrude **nhân bản phần đang chọn rồi nối nó với lưới gốc** bằng hình học mới:
+
+- Điểm → sinh ra **cạnh**.
+- Cạnh → sinh ra **mặt**.
+- Mặt → sinh ra **một khối**: hình chữ nhật thành hộp, hình tròn thành ống trụ.
+
+Các bước luôn là:
+
+1. Vào **Edit Mode** bằng <Kbd>Tab</Kbd>.
+2. Chọn chế độ chọn: <Kbd>1</Kbd> Vertex, <Kbd>2</Kbd> Edge, <Kbd>3</Kbd> Face.
+3. Chọn phần muốn kéo.
+4. Bấm <Kbd>E</Kbd>, rê chuột, click <Kbd>LMB</Kbd> để xác nhận.
+
+<Figure src="images/modeling_meshes_selecting_introduction_mode-buttons.png" caption="Ba nút chế độ chọn trên thanh tiêu đề 3D Viewport: Vertex, Edge, Face." />
+
+**Hướng kéo.** Mặt được kéo theo **pháp tuyến trung bình** (hướng "mặt ngoài") của các mặt đã chọn. Giống như ở bài G/R/S, bạn có thể bấm <Kbd>X</Kbd>, <Kbd>Y</Kbd>, <Kbd>Z</Kbd> để khóa trục và gõ số để kéo đúng khoảng cách.
+
+<Figure src="images/modeling_meshes_tools_extrude-region_face-after-zaxis.png" caption="Extrude rồi khóa trục Z." />
+
+**Extrude Region và Extrude Individual khác nhau thế nào?** Với <Kbd>E</Kbd> (Extrude Region), nhiều mặt liền nhau được kéo **như một khối**: chỉ đường viền ngoài sinh mặt mới. Muốn **mỗi mặt mọc riêng một khối** (như những chiếc nút bấm), mở <Kbd>Alt</Kbd> + <Kbd>E</Kbd> và chọn **Extrude Individual Faces**. Menu này còn có **Extrude Faces Along Normals**, **Extrude Manifold** và **Extrude Repeat**.
+
+<Callout type="warning" title="Lỗi kinh điển: hình học trùng chồng">
+Bấm <Kbd>E</Kbd> rồi hủy bằng <Kbd>RMB</Kbd> hoặc <Kbd>Esc</Kbd> **chỉ hủy phần di chuyển** (manual ghi rõ: các mặt mới "vẫn còn đó"), phần hình học mới vẫn được tạo ra và nằm chồng khít lên hình cũ. Mắt thường không thấy, nhưng về sau sẽ gây lỗi bóng đổ và lỗi Bevel. Cách xử lý: bấm <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> ngay, hoặc dùng **Mesh ‣ Clean Up ‣ Merge by Distance** (bài L3.8).
+</Callout>
+
+<Callout type="note" title="Extrude cả một khối kín">
+Nếu chọn hết 6 mặt của Cube rồi Extrude, Blender chỉ nhân bản khối đó ra, không nối với khối gốc, vì không có đường viền nào để sinh mặt bên.
+</Callout>
+
+## Làm thử: dựng một chiếc ghế đẩu đơn giản
+
+1. Cảnh mặc định, chọn Cube, <Kbd>Tab</Kbd> vào Edit Mode, bấm <Kbd>A</Kbd> chọn hết rồi gõ <Kbd>S</Kbd> <Kbd>Z</Kbd> <Kbd>0.15</Kbd> <Kbd>Enter</Kbd> để ép Cube thành mặt ghế. (Co giãn trong Edit Mode đổi lưới thật, nên không cần Apply Scale.)
+2. Bấm <Kbd>3</Kbd> để chọn theo mặt.
+3. Nhìn từ dưới lên (<Kbd>Ctrl</Kbd> + <Kbd>Numpad 7</Kbd>), click chọn mặt đáy.
+4. Gõ <Kbd>E</Kbd> <Kbd>Z</Kbd> <Kbd>-1</Kbd> <Kbd>Enter</Kbd> để kéo khối chân ghế xuống 1 đơn vị.
+5. Thử lỗi kinh điển: bấm <Kbd>E</Kbd> rồi <Kbd>RMB</Kbd>. Bật **Overlays ‣ Statistics** và thấy số mặt vẫn tăng thêm 4. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để gỡ.
+6. <Kbd>Tab</Kbd> về Object Mode, xoay quanh (<Kbd>MMB</Kbd>) để ngắm thành quả.
+
+**Tự kiểm tra:** chiếc ghế có mặt ghế mỏng và một khối chân liền mạch; ở Edit Mode không có mặt nào bị trùng (bật **Overlays ‣ Statistics** để đếm, số mặt phải tăng đúng 4 sau mỗi lần extrude một mặt).
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Extrude một cạnh sẽ tạo ra gì?
+    <Option id="a">Một điểm mới</Option>
+    <Option id="b">Một mặt mới</Option>
+    <Option id="c">Một khối kín</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+E">Phím tắt nào mở menu Extrude để chọn Extrude Individual Faces?</Question>
+  <Question kind="choice" answer="a">
+    Bạn bấm E rồi bấm chuột phải để hủy. Chuyện gì xảy ra?
+    <Option id="a">Hình học mới vẫn được tạo và nằm chồng lên hình cũ</Option>
+    <Option id="b">Không có gì thay đổi</Option>
+    <Option id="c">Mặt đã chọn bị xóa</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Extrude Region – Blender 5.3 Manual](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/extrude_region.html): giải thích chi tiết thuật toán chọn đường viền.
+- [Extrude menu](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/extrude.html)
+- Bài tiếp theo: **L3.4** Inset Faces.

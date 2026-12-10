@@ -1,0 +1,74 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import modulesJson from "@/content/modules.json";
+import lessonsJson from "@/content/lessons.json";
+import tracksJson from "@/content/tracks.json";
+import modesJson from "@/content/modes.json";
+import troubleJson from "@/content/troubleshooting.json";
+import type { Lang, LessonMeta, Module, SearchDoc, Track, Trouble } from "./types";
+import { t } from "./i18n";
+
+export const MANUAL_BASE = "https://docs.blender.org/manual/en/latest/";
+const LESSON_DIR = path.join(process.cwd(), "content", "lessons");
+
+export const modules = modulesJson as Module[];
+export const tracks = tracksJson as Track[];
+export const modes = modesJson;
+export const troubles = troubleJson as Trouble[];
+
+const lessonFile = (id: string, lang: Lang) => path.join(LESSON_DIR, `${id}.${lang}.mdx`);
+export const hasLessonContent = (id: string, lang: Lang) => fs.existsSync(lessonFile(id, lang));
+
+export function getLessons(lang: Lang): LessonMeta[] {
+  return (lessonsJson as LessonMeta[]).map((l) => ({ ...l, hasContent: hasLessonContent(l.id, lang) }));
+}
+
+export interface LessonFrontmatter {
+  title: string;
+  duration?: string;
+  prerequisites?: string[];
+  shortcuts?: { keys: string; action: string }[];
+  manualRefs?: string[];
+  credits?: string;
+}
+
+export function readLesson(id: string, lang: Lang): { fm: LessonFrontmatter; body: string } | null {
+  const f = lessonFile(id, lang);
+  if (!fs.existsSync(f)) return null;
+  const { data, content } = matter(fs.readFileSync(f, "utf8"));
+  return { fm: data as LessonFrontmatter, body: content };
+}
+
+export function searchDocs(lang: Lang): SearchDoc[] {
+  const other: Lang = lang === "vi" ? "en" : "vi";
+  const docs: SearchDoc[] = [];
+  for (const l of getLessons(lang)) {
+    const fm = readLesson(l.id, lang)?.fm;
+    const keys = fm?.shortcuts?.map((s) => `${s.keys} ${s.action}`).join(" · ") ?? "";
+    docs.push({
+      kind: "lesson",
+      id: l.id,
+      title: `${l.id} · ${l.title[lang]}`,
+      sub: [l.title[other], keys, l.sources.map((s) => s.title).join(", ")].filter(Boolean).join(" · "),
+      href: `/${lang}/lessons/${l.id}/`,
+    });
+  }
+  for (const m of modules)
+    docs.push({ kind: "module", id: m.id, title: `${m.id} · ${m.title[lang]}`, sub: `${m.blurb[lang]} · ${m.title[other]}`, href: `/${lang}/path/#${m.id}` });
+  for (const m of modes.modes)
+    docs.push({ kind: "mode", id: m.id, title: m.name, sub: `${m.what[lang]} ${m.keys.join(" ")}`, href: `/${lang}/modes/#${m.id}` });
+  for (const g of modes.editorGroups)
+    for (const e of g.editors)
+      docs.push({ kind: "mode", id: e.name, title: e.name, sub: e.what[lang], href: `/${lang}/modes/#editors` });
+  for (const h of troubles)
+    docs.push({ kind: "help", id: h.id, title: h.q[lang], sub: `${h.a[lang]} ${h.keys.join(" ")} · ${h.q[other]}`, href: `/${lang}/help/#${h.id}` });
+  return docs;
+}
+
+export const kindLabel = (lang: Lang) => ({
+  lesson: lang === "vi" ? "Bài" : "Lesson",
+  module: t(lang, "module"),
+  mode: lang === "vi" ? "Mode/Editor" : "Mode/Editor",
+  help: t(lang, "nav_help"),
+});
