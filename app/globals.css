@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: TabTab design system (tokens.json). Light values on :root, dark values on .dark (default). */
+:root {
+  --surface: #f5f5f7;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ececef;
+  --surface-hover: #ececef;
+  --line: #e2e8f0;
+  --line-strong: #7b8799;
+  --ink: #1e293b;
+  --ink-muted: #526077;
+  --accent: #a65400;
+  --on-accent: #ffffff;
+  --accent-soft: #fcebd9;
+  --accent-ink: #a65400;
+  --select: #3a62a0;
+  --link: #3a62a0;
+  --info-soft: #e3ecf8;
+  --success: #2e7d32;
+  --success-soft: #e3f2e4;
+  --warning: #8a6500;
+  --warning-soft: #fbf1d3;
+  --danger: #c62828;
+  --danger-soft: #fbe3e3;
+  --axis-x: #c62828;
+  --axis-y: #4e8a1e;
+  --axis-z: #2f5fbf;
+  --shadow-overlay: 0 12px 32px rgb(15 23 42 / 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #1d1d1d;
+  --surface-raised: #282828;
+  --surface-sunken: #161616;
+  --surface-hover: #333333;
+  --line: #3d3d3d;
+  --line-strong: #757575;
+  --ink: #e6e6e6;
+  --ink-muted: #a3a3a3;
+  --accent: #e87d0d;
+  --on-accent: #1d1d1d;
+  --accent-soft: #3a2a18;
+  --accent-ink: #f2a65a;
+  --select: #4772b3;
+  --link: #7fa3db;
+  --info-soft: #1f2a3a;
+  --success: #5fb35f;
+  --success-soft: #1e3320;
+  --warning: #e8b30d;
+  --warning-soft: #3a3010;
+  --danger: #f07a72;
+  --danger-soft: #3d2222;
+  --axis-x: #e8564f;
+  --axis-y: #8bc34a;
+  --axis-z: #5b8def;
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-sunken: var(--surface-sunken);
+  --color-hover: var(--surface-hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-select: var(--select);
+  --color-link: var(--link);
+  --color-info-soft: var(--info-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-axis-x: var(--axis-x);
+  --color-axis-y: var(--axis-y);
+  --color-axis-z: var(--axis-z);
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-overlay: var(--shadow-overlay);
+}
+
+html { background: var(--surface); color: var(--ink); }
+body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Lesson prose (MDX output) */
+.prose-tt { max-width: 72ch; }
+.prose-tt h2 { font-size: 22px; line-height: 30px; font-weight: 700; margin: 40px 0 12px; scroll-margin-top: 80px; }
+.prose-tt h3 { font-size: 18px; line-height: 26px; font-weight: 600; margin: 24px 0 8px; }
+.prose-tt p { margin: 12px 0; }
+.prose-tt ul, .prose-tt ol { margin: 12px 0; padding-left: 24px; }
+.prose-tt ul { list-style: disc; }
+.prose-tt ol { list-style: decimal; }
+.prose-tt li { margin: 6px 0; }
+.prose-tt a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.prose-tt strong { font-weight: 700; }
+.prose-tt table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; line-height: 22px; }
+.prose-tt th, .prose-tt td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.prose-tt th { background: var(--surface-sunken); font-weight: 600; }
+.prose-tt code { font-family: var(--font-mono); font-size: 14px; background: var(--surface-sunken); padding: 1px 6px; border-radius: 4px; }
+
+/* Keycap (design system Kbd) */
+.kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.75em; padding: 0 6px; height: 24px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 500;
+  color: var(--ink); background: var(--surface-raised);
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
+  white-space: nowrap; vertical-align: baseline;
+}
+.kbd-accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

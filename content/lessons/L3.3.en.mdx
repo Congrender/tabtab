@@ -1,0 +1,102 @@
+---
+id: L3.3
+module: M3
+lang: en
+title: "Extrude: growing geometry from faces, edges and vertices"
+blenderVersion: "5.3"
+level: Basic
+duration: 10 min
+prerequisites: [L2.3, L3.1, L3.2]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Tab", action: "Toggle Edit Mode" }
+  - { keys: "1 / 2 / 3", action: "Vertex / Edge / Face select mode" }
+  - { keys: "E", action: "Extrude Region" }
+  - { keys: "Alt + E", action: "Extrude menu (other extrude types)" }
+manualRefs:
+  - modeling/meshes/tools/extrude_region.html
+  - modeling/meshes/editing/mesh/extrude.html
+  - modeling/meshes/editing/face/extrude_faces.html
+  - modeling/meshes/editing/face/extrude_individual_faces.html
+  - modeling/meshes/selecting/introduction.html
+credits: "Adapted from the Blender 5.3 Manual by the Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use Extrude to grow new shapes out of an existing mesh, the tool the manual calls "of paramount importance for creating new geometry".
+
+## Watch
+
+<Figure src="images/modeling_meshes_tools_extrude-region_vert.png" caption="Extruding a vertex creates a new edge." />
+<Figure src="images/modeling_meshes_tools_extrude-region_edge.png" caption="Extruding an edge creates a new face." />
+<BeforeAfter
+  before="images/modeling_meshes_tools_extrude-region_face-before.png"
+  after="images/modeling_meshes_tools_extrude-region_face-after.png"
+  caption="Extruding a face lifts it and builds side faces connected to the original mesh." />
+
+## Understand
+
+Extrude **duplicates the selection and connects it to the original** with new geometry:
+
+- Vertex → a new **edge**.
+- Edge → a new **face**.
+- Face → a **solid**: rectangles become boxes, circles become cylinders.
+
+The steps are always:
+
+1. Enter **Edit Mode** with <Kbd>Tab</Kbd>.
+2. Pick a select mode: <Kbd>1</Kbd> Vertex, <Kbd>2</Kbd> Edge, <Kbd>3</Kbd> Face.
+3. Select what to extrude.
+4. Press <Kbd>E</Kbd>, move the mouse, click <Kbd>LMB</Kbd> to confirm.
+
+<Figure src="images/modeling_meshes_selecting_introduction_mode-buttons.png" caption="The three select mode buttons in the 3D Viewport header: Vertex, Edge, Face." />
+
+**Direction.** Faces extrude along the **averaged normal** of the selected faces. As in the G/R/S lesson, press <Kbd>X</Kbd>, <Kbd>Y</Kbd> or <Kbd>Z</Kbd> to lock an axis and type a number for an exact distance.
+
+<Figure src="images/modeling_meshes_tools_extrude-region_face-after-zaxis.png" caption="Extrude locked to the Z axis." />
+
+**Extrude Region vs. Extrude Individual.** With <Kbd>E</Kbd> (Extrude Region), adjacent faces move **as one block**: only the outer border gets new faces. To give **each face its own extrusion** (like a row of buttons), open <Kbd>Alt</Kbd> + <Kbd>E</Kbd> and choose **Extrude Individual Faces**. The same menu has **Extrude Faces Along Normals**, **Extrude Manifold** and **Extrude Repeat**.
+
+<Callout type="warning" title="Classic mistake: overlapping geometry">
+Pressing <Kbd>E</Kbd> and cancelling with <Kbd>RMB</Kbd> or <Kbd>Esc</Kbd> **only cancels the move**. The manual notes that "the newly created faces will still be there", sitting exactly on top of the old ones. You can't see them, but they cause shading and Bevel problems later. Fix it with <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> right away, or **Mesh ‣ Clean Up ‣ Merge by Distance** (lesson L3.8).
+</Callout>
+
+<Callout type="note" title="Extruding a closed volume">
+If you select all six faces of a Cube and extrude, Blender only duplicates the volume without linking it to the original, since there is no border to build side faces from.
+</Callout>
+
+## Try it: a simple stool
+
+1. In the default scene, select the Cube, <Kbd>Tab</Kbd> into Edit Mode, press <Kbd>A</Kbd> to select all, then type <Kbd>S</Kbd> <Kbd>Z</Kbd> <Kbd>0.15</Kbd> <Kbd>Enter</Kbd> to flatten it into a seat. (Scaling in Edit Mode changes the actual mesh, so no Apply Scale is needed.)
+2. Press <Kbd>3</Kbd> for face select.
+3. Look from below (<Kbd>Ctrl</Kbd> + <Kbd>Numpad 7</Kbd>) and click the bottom face.
+4. Type <Kbd>E</Kbd> <Kbd>Z</Kbd> <Kbd>-1</Kbd> <Kbd>Enter</Kbd> to pull the base down 1 unit.
+5. Try the classic mistake: press <Kbd>E</Kbd> then <Kbd>RMB</Kbd>. Turn on **Overlays ‣ Statistics** and see the face count still went up by 4. Press <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to undo it.
+6. <Kbd>Tab</Kbd> back to Object Mode and orbit (<Kbd>MMB</Kbd>) to admire the result.
+
+**Self-check:** the stool has a thin seat and one solid base, and no hidden duplicate faces (each single-face extrusion adds exactly 4 faces).
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What does extruding an edge create?
+    <Option id="a">A new vertex</Option>
+    <Option id="b">A new face</Option>
+    <Option id="c">A closed solid</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+E">Which shortcut opens the Extrude menu with Extrude Individual Faces?</Question>
+  <Question kind="choice" answer="a">
+    You press E and then right-click to cancel. What happens?
+    <Option id="a">New geometry is still created, overlapping the old</Option>
+    <Option id="b">Nothing changes</Option>
+    <Option id="c">The selected face is deleted</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Extrude Region – Blender 5.3 Manual](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/extrude_region.html): how the border loop is chosen.
+- [Extrude menu](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/extrude.html)
+- Next lesson: **L3.4** Inset Faces.
