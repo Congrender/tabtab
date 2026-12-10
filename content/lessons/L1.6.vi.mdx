@@ -1,0 +1,94 @@
+---
+id: L1.6
+module: M1
+lang: vi
+title: "Shading và Overlays của Viewport"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 12 phút
+prerequisites: [L1.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Z", action: "Pie menu chọn kiểu Shading" }
+  - { keys: "Shift + Z", action: "Đổi qua lại Wireframe" }
+  - { keys: "Alt + Z", action: "Bật/tắt X-Ray" }
+manualRefs:
+  - editors/3dview/display/shading.html
+  - editors/3dview/display/overlays.html
+  - editors/3dview/display/gizmo.html
+  - editors/3dview/display/visibility.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chọn đúng kiểu hiển thị cho từng việc (dựng hình, xem vật liệu, xem ánh sáng) và bật tắt các lớp phủ như lưới sàn, thống kê, X-Ray.
+
+## Xem
+
+<Figure src="images/editors_3dview_introduction_3d-view-header-object-mode.png" caption="Header của 3D Viewport. Các nút Overlays, Gizmos và Shading nằm ở bên phải." />
+
+## Hiểu
+
+**Bốn kiểu Viewport Shading** (bốn nút tròn ở góc phải Header, hoặc bấm <Kbd>Z</Kbd> để mở pie menu):
+
+| Kiểu | Hiển thị | Dùng khi |
+| --- | --- | --- |
+| **Wireframe** | Chỉ các cạnh | Nhìn xuyên, kiểm tra cấu trúc lưới |
+| **Solid** | Khối đặc, ánh sáng đơn giản (engine Workbench) | **Dựng hình, điêu khắc**: nhẹ và rõ |
+| **Material Preview** | Render bằng EEVEE với ảnh môi trường HDRI | Xem trước vật liệu, vẽ texture |
+| **Rendered** | Dùng chính Render Engine của cảnh | Chỉnh ánh sáng, xem gần như ảnh cuối |
+
+<Kbd>Shift</Kbd> + <Kbd>Z</Kbd> đổi qua lại giữa kiểu hiện tại và Wireframe. Mũi tên cạnh các nút mở thêm tùy chọn (màu, nền, bóng, Cavity…).
+
+**X-Ray** (<Kbd>Alt</Kbd> + <Kbd>Z</Kbd>) làm đối tượng trong suốt để **nhìn và chọn được cả phần bị che phía sau**. Rất hay dùng khi chọn điểm ở mặt sau trong Edit Mode.
+
+**Overlays** là các lớp vẽ chồng lên cảnh, không xuất hiện khi render. Nút **Show Overlays** bật/tắt tất cả; mũi tên cạnh nó mở bảng chi tiết:
+
+- **Floor, Grid, Axes**: sàn lưới và các trục X, Y, Z.
+- **Text Info**: tên góc nhìn ở góc trên bên trái, ví dụ "User Perspective".
+- **Statistics**: số đối tượng, vertex, face… Rất nên bật khi dựng hình.
+- **Wireframe**: vẽ cạnh lưới đè lên khối đặc.
+- **Face Orientation**: tô **đỏ mặt sau** của face. Thấy đỏ ở mặt ngoài mô hình thường là normal bị lật (bài L3.10).
+
+**Gizmos** là tay cầm tương tác trên màn hình: Navigation Gizmo góc trên phải, gizmo của tool đang dùng. Gizmo Move/Rotate/Scale luôn tô màu trục X đỏ, Y xanh lá, Z xanh dương; kéo một trục để biến đổi theo trục đó.
+
+**Selectability & Visibility** (biểu tượng con trỏ và con mắt trên Header): ẩn hoặc khóa chọn theo **loại đối tượng**, ví dụ ẩn hết Light chỉ bằng một cú bấm. Chỉ áp dụng cho Viewport hiện tại.
+
+<Callout type="note" title="Overlays không phải là render">
+Lưới sàn, đường viền chọn, thống kê… chỉ để bạn làm việc. Ảnh render không có chúng.
+</Callout>
+
+## Làm thử
+
+1. Rê chuột vào Viewport, bấm <Kbd>Z</Kbd> và chọn lần lượt Wireframe, Solid, Material Preview, Rendered.
+2. Về Solid, bấm <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> hai lần để thấy Wireframe bật rồi tắt.
+3. Bấm <Kbd>Alt</Kbd> + <Kbd>Z</Kbd>: Cube trong suốt. Bấm lại để tắt.
+4. Mở mũi tên cạnh nút Overlays, bật **Statistics**. Bật thử **Face Orientation**: Cube mặc định không có mặt nào màu đỏ, nghĩa là normal đúng hướng. Tắt Face Orientation đi.
+
+**Tự kiểm tra:** góc trên bên trái Viewport hiện số Objects, Vertices, Faces.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+Z">Tổ hợp nào bật X-Ray để nhìn và chọn được phần bị che?</Question>
+  <Question kind="choice" answer="a">
+    Bạn đang dựng hình và cần Viewport nhẹ, rõ khối. Chọn kiểu Shading nào?
+    <Option id="a">Solid</Option>
+    <Option id="b">Rendered</Option>
+    <Option id="c">Material Preview</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bật Face Orientation thấy một mặt ngoài màu đỏ. Điều đó thường nghĩa là gì?
+    <Option id="a">Mặt đó được chọn</Option>
+    <Option id="b">Mặt đó có vật liệu màu đỏ</Option>
+    <Option id="c">Normal của mặt đó bị lật</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Viewport Shading](https://docs.blender.org/manual/en/latest/editors/3dview/display/shading.html)
+- [Viewport Overlays](https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html)
+- [Viewport Gizmos](https://docs.blender.org/manual/en/latest/editors/3dview/display/gizmo.html), [Object Type Visibility](https://docs.blender.org/manual/en/latest/editors/3dview/display/visibility.html)
+- Bài tiếp theo: **L1.7** Outliner và Properties Editor.

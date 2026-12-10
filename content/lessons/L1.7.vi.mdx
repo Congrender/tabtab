@@ -1,0 +1,102 @@
+---
+id: L1.7
+module: M1
+lang: vi
+title: "Outliner và Properties Editor"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 12 phút
+prerequisites: [L1.1]
+tracks: [all]
+shortcuts:
+  - { keys: "F2", action: "Đổi tên mục đang chọn" }
+  - { keys: "Ctrl + Wheel", action: "Chuyển tab trong Properties" }
+manualRefs:
+  - editors/outliner/introduction.html
+  - editors/outliner/interface.html
+  - editors/outliner/usage.html
+  - editors/properties_editor.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng Outliner để tìm, chọn, ẩn và sắp xếp đối tượng; dùng Properties để xem và sửa mọi thiết lập của cảnh và đối tượng.
+
+## Xem
+
+<Figure src="images/editors_outliner_introduction_interface.png" caption="Outliner: mọi thứ trong file hiển thị dạng cây." />
+
+## Hiểu
+
+**Outliner** (góc trên bên phải trong Workspace Layout) liệt kê nội dung file dạng **cây**. Bạn dùng nó để:
+
+- Nhìn tổng quan cảnh, chọn và bỏ chọn đối tượng (bấm tên đối tượng).
+- Ẩn hiện, khóa chọn, loại khỏi render.
+- Nhân bản, xóa, sắp xếp Collection và quan hệ cha – con.
+
+Mục có mũi tên bên trái thì mở ra được. <Kbd>Shift</Kbd> + bấm mũi tên để mở toàn bộ nhánh con. Nhấp đúp vào tên hoặc bấm <Kbd>F2</Kbd> để đổi tên.
+
+**Các nút bên phải mỗi dòng** (Restriction Toggles):
+
+| Nút | Tác dụng |
+| --- | --- |
+| Con mắt (**Hide in Viewport**) | Ẩn/hiện trong 3D Viewport |
+| Mũi tên (**Disable Selection**) | Không cho chọn trong Viewport, tiện cho ảnh tham chiếu |
+| Máy ảnh (**Disable in Renders**) | Ẩn khỏi ảnh render, Viewport không đổi |
+| Ô tick của Collection (**Exclude**) | Loại cả Collection khỏi View Layer: ẩn ở Viewport, render và Outliner |
+
+Nút mắt và máy ảnh có thể chưa hiện hết; bật thêm trong bộ lọc (Filter) ở Header Outliner.
+
+**Kéo thả trong Outliner:**
+
+- Kéo đối tượng vào một Collection: **chuyển** sang đó. Giữ <Kbd>Ctrl</Kbd> khi thả: **liên kết** (đối tượng thuộc cả hai Collection).
+- Kéo đối tượng thả lên đối tượng khác: biến nó thành **con** (child) của đối tượng kia. Bài L2.11 nói kỹ.
+
+**Properties Editor** (dưới Outliner) hiển thị thiết lập của cảnh, đối tượng, vật liệu… theo **tab dọc** bên trái:
+
+<Figure src="images/editors_properties-editor_interface.png" caption="Properties Editor với cột tab dọc." />
+
+| Nhóm tab | Ví dụ |
+| --- | --- |
+| Tool | Thiết lập của tool đang dùng |
+| Cảnh | **Render**, **Output**, Scene, View Layer, World |
+| Collection | Thiết lập Collection đang hoạt động |
+| Đối tượng | **Object**, **Modifiers**, Particles, Physics, Constraints |
+| Dữ liệu | **Object Data** (biểu tượng đổi theo loại: mesh, camera, light…), **Material**, Texture |
+
+Danh sách tab đổi theo **đối tượng đang hoạt động**: chọn Camera sẽ thấy tab camera, chọn Light sẽ thấy tab đèn. Chuyển tab nhanh bằng <Kbd>Ctrl</Kbd> + <Kbd>Wheel</Kbd> khi chuột nằm trên cột tab.
+
+## Làm thử
+
+1. Trong Outliner, bấm lần lượt tên **Camera**, **Cube**, **Light**: đối tượng được chọn trong Viewport tương ứng.
+2. Bấm con mắt cạnh **Light**: đèn biến mất khỏi Viewport. Bấm lại để hiện.
+3. Nhấp đúp tên **Cube**, đổi thành `Hop`, bấm <Kbd>Enter</Kbd>.
+4. Chọn **Hop**, trong Properties mở tab **Object** (hình vuông cam). Xem Location, Rotation, Scale.
+5. Chọn **Light** trong Outliner: Properties có thêm tab dữ liệu đèn (biểu tượng bóng đèn).
+
+**Tự kiểm tra:** Outliner hiện tên `Hop` thay cho Cube.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="F2">Phím nào đổi tên mục đang chọn?</Question>
+  <Question kind="choice" answer="b">
+    Bạn có một ảnh tham chiếu, muốn thấy nó nhưng không bao giờ lỡ chọn. Dùng nút nào trong Outliner?
+    <Option id="a">Con mắt (Hide in Viewport)</Option>
+    <Option id="b">Mũi tên (Disable Selection)</Option>
+    <Option id="c">Máy ảnh (Disable in Renders)</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Vì sao danh sách tab trong Properties thay đổi khi bạn chọn Camera thay vì Cube?
+    <Option id="a">Properties bị lỗi</Option>
+    <Option id="b">Mỗi Workspace có bộ tab riêng</Option>
+    <Option id="c">Tab hiển thị theo loại đối tượng đang hoạt động</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html), [Outliner Interface](https://docs.blender.org/manual/en/latest/editors/outliner/interface.html), [Usage](https://docs.blender.org/manual/en/latest/editors/outliner/usage.html)
+- [Properties Editor](https://docs.blender.org/manual/en/latest/editors/properties_editor.html)
+- Bài tiếp theo: **L1.8** Undo/Redo, Adjust Last Operation, F3 Search.

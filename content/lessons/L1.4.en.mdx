@@ -1,0 +1,101 @@
+---
+id: L1.4
+module: M1
+lang: en
+title: "Numpad views, projections, local view"
+blenderVersion: "5.3"
+level: Intro
+duration: 10 min
+prerequisites: [L1.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Numpad 1 / 3 / 7", action: "Front / Right / Top view" }
+  - { keys: "Ctrl + Numpad 1 / 3 / 7", action: "Back / Left / Bottom view" }
+  - { keys: "Numpad 5", action: "Toggle perspective ↔ orthographic" }
+  - { keys: "Numpad 0", action: "Look through the camera" }
+  - { keys: "Numpad /", action: "Toggle Local View" }
+  - { keys: "Ctrl + Alt + Q", action: "Quad View" }
+manualRefs:
+  - editors/3dview/navigate/viewpoint.html
+  - editors/3dview/navigate/projections.html
+  - editors/3dview/navigate/views.html
+  - editors/3dview/navigate/local_view.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Jump instantly to standard views (top, front, right…), know when to use orthographic, and isolate an object to work on it.
+
+## Watch
+
+<BeforeAfter
+  before="images/editors_3dview_navigate_projections_view-perspective.png"
+  after="images/editors_3dview_navigate_projections_view-orthographic.png"
+  caption="Before: perspective, distant objects look smaller. After: orthographic, size does not change with distance." />
+
+## Understand
+
+**Standard views on the numpad.** Hover the 3D Viewport and press:
+
+| Key | View | With <Kbd>Ctrl</Kbd> |
+| --- | --- | --- |
+| <Kbd>Numpad 7</Kbd> | **Top** | Bottom |
+| <Kbd>Numpad 1</Kbd> | **Front** | Back |
+| <Kbd>Numpad 3</Kbd> | **Right** | Left |
+| <Kbd>Numpad 0</Kbd> | Through the active **camera** | |
+
+Memory hook: **7 – 1 – 3** are numpad corners: top-left is Top, the bottom row gives Front and Right. You can also click the X, Y, Z circles on the Navigation Gizmo.
+
+Hold <Kbd>Shift</Kbd> as well to align to the selected item's **local axis**, for example to look straight at a tilted face. Press the key again without Shift to return to the world axes.
+
+**Perspective vs orthographic** (<Kbd>Numpad 5</Kbd>):
+
+- **Perspective**: like our eyes, distant things look smaller.
+- **Orthographic**: as if seen from infinitely far away, sizes stay constant. Great for modeling and judging proportions.
+
+The viewport projection **does not affect the render**. For an orthographic render, change the camera's lens type.
+
+**Local View** (<Kbd>Numpad /</Kbd>) shows only the selected objects and hides the rest. Press again to go back.
+
+<Callout type="warning" title="Objects mysteriously vanished?">
+Beginners often hit <Kbd>Numpad /</Kbd> by accident. If half your scene disappears, press <Kbd>Numpad /</Kbd> again.
+</Callout>
+
+**Quad View** (<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Q</Kbd>) splits the viewport into Top, Front and Right (orthographic) plus one free view.
+
+<Figure src="images/editors_3dview_navigate_views_quad.png" caption="Quad View: three technical views and one free view." />
+
+<Callout type="note" title="No numpad?">
+Enable **Emulate Numpad** from lesson L0.3 to use the number row, or use **View ‣ Viewpoint** and the Navigation Gizmo.
+</Callout>
+
+## Try it
+
+1. Press <Kbd>Numpad 7</Kbd> for the top view, then <Kbd>Numpad 1</Kbd>, then <Kbd>Numpad 3</Kbd>.
+2. Press <Kbd>Numpad 5</Kbd> a few times and compare the Cube's edges.
+3. Press <Kbd>Numpad 0</Kbd> to look through the camera, and again to return.
+4. Select the Cube and press <Kbd>Numpad /</Kbd>: the Camera and Light vanish from the viewport. Press again to bring them back.
+5. Press <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Q</Kbd> for Quad View, and again to leave it.
+
+**Self-check:** in Top view the top-left corner of the viewport reads "Top".
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Numpad7">Which key gives the Top view?</Question>
+  <Question kind="keys" answer="Numpad5">Which key toggles perspective and orthographic?</Question>
+  <Question kind="choice" answer="b">
+    Half your scene suddenly vanished and one object is left. Most likely?
+    <Option id="a">The file is corrupted</Option>
+    <Option id="b">You're in Local View; press Numpad / to leave it</Option>
+    <Option id="c">The objects were deleted</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Viewpoint](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/viewpoint.html)
+- [Perspective/Orthographic](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/projections.html)
+- [Local View](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/local_view.html), [Quad View](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/views.html)
+- Next lesson: **L1.5** Toolbar, sidebar and the tool system.

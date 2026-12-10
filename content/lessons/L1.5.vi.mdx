@@ -1,0 +1,100 @@
+---
+id: L1.5
+module: M1
+lang: vi
+title: "Toolbar (T), Sidebar (N) và Tool System"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 10 phút
+prerequisites: [L1.1]
+tracks: [all]
+shortcuts:
+  - { keys: "T", action: "Bật/tắt Toolbar" }
+  - { keys: "N", action: "Bật/tắt Sidebar" }
+  - { keys: "Shift + Space", action: "Toolbar bật lên ngay tại con trỏ" }
+manualRefs:
+  - editors/3dview/sidebar.html
+  - interface/tool_system.html
+  - scene_layout/object/tools/toolbar.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết công cụ (tool) khác lệnh (operator) thế nào, chọn công cụ trên Toolbar và dùng Sidebar để xem, sửa số liệu.
+
+## Xem
+
+<Figure src="images/interface_tool-system_buttons-popup.png" caption="Nút có tam giác nhỏ ở góc là nhóm công cụ: giữ chuột trái để mở." />
+
+## Hiểu
+
+**Toolbar** nằm bên trái 3D Viewport, bật/tắt bằng <Kbd>T</Kbd>. Danh sách công cụ đổi theo **Mode**: Object Mode có công cụ chọn và biến đổi; Edit Mode có Extrude, Inset, Bevel…
+
+Công cụ ở Object Mode:
+
+| Nhóm | Công cụ |
+| --- | --- |
+| Chọn | **Tweak**, Select Box, Select Circle, Select Lasso |
+| Con trỏ 3D | **Cursor** |
+| Biến đổi | **Move**, **Rotate**, **Scale**, Scale Cage, **Transform** |
+| Ghi chú | Annotate (vẽ tay, đường thẳng, đa giác, tẩy) |
+| Đo | **Measure** |
+| Thêm hình | Add Cube, Cone, Cylinder, UV Sphere, Ico Sphere… (kéo chuột để vẽ kích thước) |
+
+Mẹo dùng Toolbar:
+
+- Nút có **tam giác nhỏ** ở góc dưới bên phải là **nhóm công cụ**: giữ <Kbd>LMB</Kbd> một lúc để mở.
+- Rê chuột lên nút một lúc để thấy tên, lâu hơn thì thấy tooltip đầy đủ.
+- Kéo rộng Toolbar để hiện hai cột, hoặc hiện cả tên công cụ.
+- <Kbd>Shift</Kbd> + <Kbd>Space</Kbd> bật Toolbar nhỏ ngay tại con trỏ.
+
+**Tool và operator khác nhau:**
+
+- **Tool** (công cụ) là chế độ đang cầm trên tay, chờ bạn dùng chuột. Mỗi Mode trong một Workspace chỉ có **một tool đang chọn**, và Blender nhớ nó khi bạn đổi Mode rồi quay lại.
+- **Operator** (lệnh) chạy ngay khi gọi, ví dụ bấm <Kbd>G</Kbd> là Move liền, không cần chọn tool Move trước.
+
+Đa số tool chỉ cần <Kbd>LMB</Kbd>. Phím phụ của tool hiện trên Status Bar khi bạn dùng.
+
+**Sidebar** bên phải 3D Viewport, bật/tắt bằng <Kbd>N</Kbd>. Các tab chính:
+
+| Tab | Nội dung |
+| --- | --- |
+| **Item** | Location, Rotation, Scale, Dimensions của đối tượng đang chọn. Gõ số trực tiếp được |
+| **Tool** | Thiết lập của tool đang chọn và của Workspace |
+| **View** | Thiết lập riêng của Viewport này, ví dụ góc ống kính, vị trí 3D Cursor |
+
+Add-on có thể thêm tab vào Sidebar.
+
+<Callout type="tip" title="Toolbar hay Sidebar biến mất?">
+Rê chuột vào 3D Viewport rồi bấm <Kbd>T</Kbd> hoặc <Kbd>N</Kbd>. Phím chỉ chạy khi con trỏ nằm trong Viewport.
+</Callout>
+
+## Làm thử
+
+1. Rê chuột vào 3D Viewport, bấm <Kbd>T</Kbd> hai lần để thấy Toolbar ẩn rồi hiện.
+2. Giữ <Kbd>LMB</Kbd> trên nút Select Box để mở nhóm, chọn **Select Circle**, rồi chọn lại **Select Box**.
+3. Bấm <Kbd>N</Kbd>, mở tab **Item**. Chọn Cube, sửa **Location Z** thành 1 rồi bấm <Kbd>Enter</Kbd>.
+4. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để trả Cube về chỗ cũ.
+
+**Tự kiểm tra:** ở bước 3, Cube nhấc lên đúng 1 m theo trục Z.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="N">Phím nào bật/tắt Sidebar?</Question>
+  <Question kind="keys" answer="T">Phím nào bật/tắt Toolbar?</Question>
+  <Question kind="choice" answer="b">
+    Nút trên Toolbar có tam giác nhỏ ở góc nghĩa là gì?
+    <Option id="a">Công cụ bị khóa</Option>
+    <Option id="b">Đó là một nhóm công cụ, giữ chuột trái để mở</Option>
+    <Option id="c">Công cụ mới trong 5.3</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Tool System](https://docs.blender.org/manual/en/latest/interface/tool_system.html)
+- [Sidebar](https://docs.blender.org/manual/en/latest/editors/3dview/sidebar.html)
+- [Object Mode Toolbar](https://docs.blender.org/manual/en/latest/scene_layout/object/tools/toolbar.html)
+- Bài tiếp theo: **L1.6** Shading và Overlays.

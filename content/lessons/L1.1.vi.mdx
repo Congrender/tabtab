@@ -1,0 +1,94 @@
+---
+id: L1.1
+module: M1
+lang: vi
+title: "Cửa sổ, Area và Region"
+blenderVersion: "5.3"
+level: Nhập môn
+duration: 12 phút
+prerequisites: [L0.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Ctrl + Space", action: "Phóng to / thu nhỏ Area dưới con trỏ" }
+  - { keys: "Ctrl + Wheel", action: "Chuyển tab dọc (vd. trong Properties)" }
+manualRefs:
+  - interface/window_system/introduction.html
+  - interface/window_system/areas.html
+  - interface/window_system/regions.html
+  - interface/window_system/tabs_panels.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gọi đúng tên các phần của giao diện Blender và tự chia, gộp, phóng to vùng làm việc.
+
+## Xem
+
+<Figure src="images/interface_window-system_introduction_default-screen.png" caption="Ba phần chính: Topbar (xanh dương), các Area (xanh lá) và Status Bar (đỏ)." />
+
+## Hiểu
+
+Cửa sổ Blender có **ba phần chính**:
+
+- **Topbar** trên cùng: menu chính (File, Edit, Render…) và các tab Workspace.
+- **Các Area** ở giữa: nơi làm việc chính. Mỗi Area chứa một **Editor**, ví dụ 3D Viewport, Outliner, Properties.
+- **Status Bar** dưới cùng: gợi ý phím tắt và thông tin thống kê.
+
+**Area là các ô chữ nhật** chia màn hình. Góc bo tròn cho biết ranh giới giữa các Area.
+
+| Muốn | Làm thế nào |
+| --- | --- |
+| Đổi kích thước | Rê chuột vào đường biên, khi con trỏ thành mũi tên hai đầu thì kéo <Kbd>LMB</Kbd> |
+| Chia đôi Area | Kéo từ **góc** Area: kéo ngang để chia dọc, kéo lên/xuống để chia ngang |
+| Gộp hai Area | Chuột phải lên đường biên ‣ **Join** theo hướng muốn gộp |
+| Phóng to một Area | <Kbd>Ctrl</Kbd> + <Kbd>Space</Kbd>, bấm lại để trở về |
+
+<Callout type="warning" title="Phím tắt phụ thuộc vị trí con trỏ">
+Nhiều phím tắt chỉ chạy trong Editor đang nằm dưới con trỏ chuột. Ví dụ <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd> (Join) không làm gì nếu chuột đang ở Outliner; phải rê chuột vào 3D Viewport rồi mới bấm. Phím chung như <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> (lưu) thì chạy ở mọi nơi.
+</Callout>
+
+**Mỗi Editor lại chia thành Region:**
+
+<Figure src="images/interface_window-system_regions_3d-view.png" caption="Các Region của 3D Viewport: Header (xanh lá), Main (vàng), Toolbar (xanh dương), Sidebar (đỏ), Adjust Last Operation (hồng)." />
+
+- **Main region**: vùng lớn nhất, luôn hiện.
+- **Header**: dải ngang chứa menu và nút hay dùng. Nội dung đổi theo Editor, đối tượng và Mode.
+- **Toolbar** (trái) và **Sidebar** (phải): bật/tắt bằng <Kbd>T</Kbd> và <Kbd>N</Kbd> (bài L1.5).
+- **Adjust Last Operation**: bảng chỉnh lại thao tác vừa làm (bài L1.8).
+
+Trong các Region có **Tab** và **Panel**. Bấm tiêu đề Panel để mở/gập. Tab dọc (như trong Properties) chuyển bằng <Kbd>Ctrl</Kbd> + <Kbd>Wheel</Kbd>.
+
+## Làm thử
+
+1. Rê chuột vào 3D Viewport, bấm <Kbd>Ctrl</Kbd> + <Kbd>Space</Kbd>: Viewport chiếm cả cửa sổ. Bấm lại để trở về.
+2. Kéo đường biên giữa 3D Viewport và Timeline lên trên một chút để Timeline cao hơn.
+3. Từ góc trên bên trái 3D Viewport, kéo sang phải: Viewport chia làm hai.
+4. Chuột phải lên đường biên vừa tạo ‣ **Join**, chọn hướng để gộp lại.
+
+**Tự kiểm tra:** giao diện trở lại với một 3D Viewport lớn.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+Space">Tổ hợp nào phóng to Area dưới con trỏ ra toàn cửa sổ?</Question>
+  <Question kind="choice" answer="b">
+    Bạn chọn hai đối tượng trong Outliner rồi bấm Ctrl + J nhưng không có gì xảy ra. Vì sao?
+    <Option id="a">Phím Ctrl + J đã bị xóa trong Blender 5.3</Option>
+    <Option id="b">Con trỏ đang nằm trên Outliner, phải rê vào 3D Viewport</Option>
+    <Option id="c">Phải bấm Ctrl + J hai lần</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Muốn chia một Area làm đôi, bạn kéo từ đâu?
+    <Option id="a">Từ góc của Area</Option>
+    <Option id="b">Từ giữa Header</Option>
+    <Option id="c">Từ Status Bar</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Window System](https://docs.blender.org/manual/en/latest/interface/window_system/introduction.html)
+- [Areas](https://docs.blender.org/manual/en/latest/interface/window_system/areas.html): swap, duplicate, tách ra cửa sổ mới.
+- [Regions](https://docs.blender.org/manual/en/latest/interface/window_system/regions.html), [Tabs & Panels](https://docs.blender.org/manual/en/latest/interface/window_system/tabs_panels.html)
+- Bài tiếp theo: **L1.2** Workspaces, Topbar và Status Bar.

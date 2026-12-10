@@ -1,0 +1,94 @@
+---
+id: L1.6
+module: M1
+lang: en
+title: "Viewport shading and overlays"
+blenderVersion: "5.3"
+level: Intro
+duration: 12 min
+prerequisites: [L1.3]
+tracks: [all]
+shortcuts:
+  - { keys: "Z", action: "Shading pie menu" }
+  - { keys: "Shift + Z", action: "Toggle Wireframe" }
+  - { keys: "Alt + Z", action: "Toggle X-Ray" }
+manualRefs:
+  - editors/3dview/display/shading.html
+  - editors/3dview/display/overlays.html
+  - editors/3dview/display/gizmo.html
+  - editors/3dview/display/visibility.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Pick the right display for each job (modeling, checking materials, lighting) and toggle overlays such as the floor grid, statistics and X-Ray.
+
+## Watch
+
+<Figure src="images/editors_3dview_introduction_3d-view-header-object-mode.png" caption="The 3D Viewport header. Overlays, Gizmos and Shading sit on the right." />
+
+## Understand
+
+**Four viewport shading modes** (the four round buttons on the right of the header, or press <Kbd>Z</Kbd> for a pie menu):
+
+| Mode | Shows | Use it for |
+| --- | --- | --- |
+| **Wireframe** | Edges only | Seeing through, checking mesh structure |
+| **Solid** | Solid shapes, simple lighting (Workbench engine) | **Modeling and sculpting**: light and clear |
+| **Material Preview** | EEVEE with an HDRI environment | Previewing materials, painting textures |
+| **Rendered** | The scene's own render engine | Lighting, seeing something close to the final image |
+
+<Kbd>Shift</Kbd> + <Kbd>Z</Kbd> toggles between the current mode and Wireframe. The arrow next to the buttons opens more options (colour, background, shadows, cavity…).
+
+**X-Ray** (<Kbd>Alt</Kbd> + <Kbd>Z</Kbd>) makes objects transparent so you can **see and select things hidden behind**. Handy for selecting back-side vertices in Edit Mode.
+
+**Overlays** are drawn on top of the scene and never appear in renders. **Show Overlays** toggles them all; the arrow next to it opens the details:
+
+- **Floor, Grid, Axes**: the ground grid and X, Y, Z lines.
+- **Text Info**: the view name at the top left, such as "User Perspective".
+- **Statistics**: object, vertex and face counts. Well worth turning on while modeling.
+- **Wireframe**: mesh edges drawn over solid shading.
+- **Face Orientation**: shows the **back side of faces in red**. Red on the outside of a model usually means a flipped normal (lesson L3.10).
+
+**Gizmos** are on-screen handles: the Navigation Gizmo at the top right and the active tool's gizmo. Move/Rotate/Scale gizmos always colour X red, Y green and Z blue; drag an axis to transform along it.
+
+**Selectability & Visibility** (the pointer-and-eye icon in the header) hides or locks selection by **object type**, for example hiding every light with one click. It only affects the current viewport.
+
+<Callout type="note" title="Overlays are not the render">
+The floor grid, selection outlines and statistics are just working aids. Rendered images don't include them.
+</Callout>
+
+## Try it
+
+1. Hover the viewport, press <Kbd>Z</Kbd> and pick Wireframe, Solid, Material Preview and Rendered in turn.
+2. Back in Solid, press <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> twice to toggle Wireframe on and off.
+3. Press <Kbd>Alt</Kbd> + <Kbd>Z</Kbd>: the Cube turns see-through. Press again to turn it off.
+4. Open the arrow next to Overlays and enable **Statistics**. Try **Face Orientation**: the default Cube shows no red faces, so its normals face outward. Turn it off again.
+
+**Self-check:** the top left of the viewport shows Objects, Vertices and Faces counts.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+Z">Which shortcut toggles X-Ray so you can see and select hidden parts?</Question>
+  <Question kind="choice" answer="a">
+    You're modeling and want a light, clear viewport. Which shading mode?
+    <Option id="a">Solid</Option>
+    <Option id="b">Rendered</Option>
+    <Option id="c">Material Preview</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    With Face Orientation on, an outside face is red. What does that usually mean?
+    <Option id="a">The face is selected</Option>
+    <Option id="b">The face has a red material</Option>
+    <Option id="c">The face's normal is flipped</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Viewport Shading](https://docs.blender.org/manual/en/latest/editors/3dview/display/shading.html)
+- [Viewport Overlays](https://docs.blender.org/manual/en/latest/editors/3dview/display/overlays.html)
+- [Viewport Gizmos](https://docs.blender.org/manual/en/latest/editors/3dview/display/gizmo.html), [Object Type Visibility](https://docs.blender.org/manual/en/latest/editors/3dview/display/visibility.html)
+- Next lesson: **L1.7** Outliner and Properties Editor.
