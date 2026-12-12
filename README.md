@@ -31,7 +31,7 @@ Cần Node 20.9 trở lên.
 ## Khung Hub (dùng chung với các app học phần mềm khác)
 
 Thanh bên trái có 6 mục cố định: **Tổng quan · Lộ trình · Kiến thức · Danh mục · Phím tắt · Tài liệu gốc**,
-cộng nhóm **Hỗ trợ** (Mới trong 5.3, Mode & Editor, Gỡ rối). Cấu hình ở `lib/hub.ts`; mục chưa làm hiện nhãn “Sắp có”.
+cộng nhóm **Hỗ trợ** (Mới trong 5.3, Thuật ngữ, Gỡ rối). Cấu hình ở `lib/hub.ts`; mục chưa làm hiện nhãn “Sắp có”.
 Nút **Thu gọn** ở cuối thanh bên chỉ giữ icon (lưu trong trình duyệt).
 
 Tra cứu chia 9 nhóm theo các chương của Blender Manual (`content/reference-groups.json`).
@@ -59,6 +59,15 @@ Mỗi loại là một tệp `content/catalog/<loại>.json` trích từ manual:
 python3 -I scripts/build-catalog.py <thư mục blender_manual_v530_en.html> public/data/manual-pages.json content/catalog
 python3 -I scripts/build-catalog-index.py   # -> public/data/catalog-index.json
 ```
+
+**Phím tắt** (`/shortcuts/`): `content/shortcuts.json`, mỗi phím có `src` là trang manual ghi phím đó (đã đối chiếu
+từng tổ hợp với các thẻ `<kbd>` trong manual 5.3). Trang có bàn phím ảo theo 7 ngữ cảnh và quiz bấm phím thật.
+
+**Thuật ngữ** (`/glossary/`): `content/glossary.json` trích từ trang Glossary của manual
+(`python3 -I scripts/build-glossary.py <thư mục manual> content/glossary.json`), giải thích tiếng Việt ở
+`content/glossary.vi.json`; bảng quy đổi Blender ↔ Houdini ↔ Cinema 4D ↔ Maya ở `content/software-terms.json`.
+
+**Mới trong 5.3** (`/whats-new/`): `content/whats-new.json`, mỗi mục dẫn tới trang manual mô tả tính năng.
 
 Chỉ mục tìm kiếm của app (`/data/search-<lang>.json`) và của danh mục được tải khi mở Ctrl K lần đầu,
 nên không nằm trong HTML của từng trang.

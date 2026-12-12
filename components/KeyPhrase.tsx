@@ -10,8 +10,8 @@ export default function KeyPhrase({ text }: { text: string }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-1">
       {tokens.map((tok, i) =>
-        tok === "+" ? (
-          <span key={i} className="text-xs text-muted">+</span>
+        tok === "+" || tok === "/" ? (
+          <span key={i} className="text-xs text-muted">{tok}</span>
         ) : tok === "," ? (
           <span key={i} className="mr-1 text-muted">,</span>
         ) : tok.startsWith("(") || WORDS.has(tok.toLowerCase()) ? (

@@ -38,7 +38,7 @@ export interface Trouble {
 }
 
 export interface SearchDoc {
-  kind: "lesson" | "module" | "mode" | "help" | "manual" | "topic" | "catalog";
+  kind: "lesson" | "module" | "mode" | "help" | "manual" | "topic" | "catalog" | "shortcut" | "term" | "news";
   id: string;
   title: string;
   /** secondary text, includes the other language for cross-language search */
@@ -67,4 +67,44 @@ export interface Topic {
   related?: string[];
   /** special embedded view rendered after the concepts */
   embed?: "modes";
+}
+
+export type ShortcutCtx = "general" | "viewport" | "object" | "edit" | "sculpt" | "anim" | "node";
+export interface Shortcut {
+  id: string;
+  /** "Shift + Ctrl + B"; several combos separated by " / " */
+  keys: string;
+  ctx: ShortcutCtx;
+  title: L10n;
+  desc?: L10n;
+  /** manual page that documents the key */
+  src: string;
+  /** "topic:<id>" or "catalog:<type>/<id>" */
+  link?: string;
+}
+
+export interface GlossaryTerm {
+  id: string;
+  term: string;
+  aliases: string[];
+  /** manual definition, verbatim (CC BY-SA 4.0) */
+  def: string;
+  vi?: string;
+}
+export interface SoftwareTerm {
+  concept: L10n;
+  blender: string;
+  houdini: string;
+  c4d: string;
+  maya: string;
+  link?: string;
+}
+
+export interface NewsItem {
+  area: string;
+  title: L10n;
+  desc: L10n;
+  /** manual page describing the feature */
+  doc: string;
+  link?: string;
 }

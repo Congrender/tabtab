@@ -1,3 +1,5 @@
+import shortcutsJson from "@/content/shortcuts.json";
+import newsJson from "@/content/whats-new.json";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -6,9 +8,10 @@ import lessonsJson from "@/content/lessons.json";
 import tracksJson from "@/content/tracks.json";
 import modesJson from "@/content/modes.json";
 import troubleJson from "@/content/troubleshooting.json";
-import type { Lang, LessonMeta, Module, SearchDoc, Track, Trouble } from "./types";
+import type { Lang, LessonMeta, Module, NewsItem, SearchDoc, Shortcut, Track, Trouble } from "./types";
 import { t } from "./i18n";
 import { getTopics } from "./topics";
+import { glossary, softwareTerms } from "./glossary";
 
 /** The Mode & Editor map now lives inside this Topics page. */
 export const MODES_TOPIC = "che-do-editor";
@@ -73,6 +76,16 @@ export function searchDocs(lang: Lang): SearchDoc[] {
       sub: [x.summary[lang], x.title[other], x.concepts.map((c) => c.t[lang]).join(", "), (x.keys ?? []).map((k) => k.keys).join(" ")].join(" · "),
       href: `/${lang}/topics/${x.id}/`,
     });
+  for (const s of shortcutsJson as Shortcut[])
+    docs.push({ kind: "shortcut", id: s.id, title: `${s.keys} · ${s.title[lang]}`, sub: [s.title[other], s.desc?.[lang]].filter(Boolean).join(" · "), href: `/${lang}/shortcuts/` });
+  for (const g of glossary)
+    docs.push({ kind: "term", id: g.id, title: [g.term, ...g.aliases].join(" · "), sub: (lang === "vi" ? g.vi : g.def) ?? g.def, href: `/${lang}/glossary/#t-${g.id}` });
+  softwareTerms.forEach((r, i) =>
+    docs.push({ kind: "term", id: `sw-${i}`, title: `${r.concept[lang]}: ${r.blender}`, sub: `Houdini ${r.houdini} · C4D ${r.c4d} · Maya ${r.maya}`, href: `/${lang}/glossary/#convert` })
+  );
+  (newsJson as NewsItem[]).forEach((n, i) =>
+    docs.push({ kind: "news", id: `n${i}`, title: n.title[lang], sub: `${n.desc[lang]} · ${n.title[other]}`, href: `/${lang}/whats-new/#n${i}` })
+  );
   for (const h of troubles)
     docs.push({ kind: "help", id: h.id, title: h.q[lang], sub: `${h.a[lang]} ${h.keys.join(" ")} · ${h.q[other]}`, href: `/${lang}/help/#${h.id}` });
   return docs;
@@ -86,4 +99,7 @@ export const kindLabel = (lang: Lang) => ({
   manual: "Manual",
   topic: t(lang, "topics_eyebrow"),
   catalog: t(lang, "cat_eyebrow"),
+  shortcut: t(lang, "sc_eyebrow"),
+  term: t(lang, "gl_eyebrow"),
+  news: "5.3",
 });
