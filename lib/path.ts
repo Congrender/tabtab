@@ -2,7 +2,7 @@ import type { LessonMeta, Track } from "./types";
 import type { Profile } from "./store";
 
 /** Lessons on the learner's track, in course order. */
-export function trackLessons(lessons: LessonMeta[], track: Track | undefined): LessonMeta[] {
+export function trackLessons<T extends { module: string }>(lessons: T[], track: Track | undefined): T[] {
   if (!track) return lessons;
   return lessons.filter((l) => track.modules.includes(l.module));
 }

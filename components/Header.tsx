@@ -2,22 +2,24 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
-import type { Lang, SearchDoc } from "@/lib/types";
+import type { Lang, SearchDoc, Track } from "@/lib/types";
 import { t } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
+import { useTheme } from "@/lib/theme";
 import SearchDialog, { openSearch } from "./SearchDialog";
-import Sidebar from "./Sidebar";
+import Sidebar, { type SidebarLesson } from "./Sidebar";
 
 interface Props {
   lang: Lang;
   kinds: Record<SearchDoc["kind"], string>;
-  lessonIds: string[];
+  lessons: SidebarLesson[];
+  tracks: Track[];
   children: React.ReactNode;
   footer: React.ReactNode;
 }
 
 /** Hub shell: left sidebar (collapsible to icons), top bar with search, language and theme. */
-export default function Header({ lang, kinds, lessonIds, children, footer }: Props) {
+export default function Header({ lang, kinds, lessons, tracks, children, footer }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useHydrated();
@@ -26,9 +28,8 @@ export default function Header({ lang, kinds, lessonIds, children, footer }: Pro
   const collapsed = hydrated && storedCollapsed;
   const [open, setOpen] = useState(false);
   const [drawer, setDrawer] = useState(false);
-  const [dark, setDark] = useState(true);
+  const { dark, toggle: toggleTheme } = useTheme();
 
-  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
   useEffect(() => setDrawer(false), [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -46,15 +47,6 @@ export default function Header({ lang, kinds, lessonIds, children, footer }: Pro
     };
   }, []);
 
-  const toggleTheme = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("tabtab-theme", next ? "dark" : "light");
-    } catch {}
-    setDark(next);
-  };
-
   const other: Lang = lang === "vi" ? "en" : "vi";
   const switchLang = () => {
     setLang(other);
@@ -65,13 +57,13 @@ export default function Header({ lang, kinds, lessonIds, children, footer }: Pro
     <div className={`min-h-dvh lg:grid ${collapsed ? "lg:grid-cols-[72px_minmax(0,1fr)]" : "lg:grid-cols-[264px_minmax(0,1fr)]"}`}>
       <div className="hidden border-r border-line bg-side lg:block">
         <aside className="sticky top-0 h-dvh">
-          <Sidebar lang={lang} lessonIds={lessonIds} collapsed={collapsed} />
+          <Sidebar lang={lang} lessons={lessons} tracks={tracks} collapsed={collapsed} />
         </aside>
       </div>
       {drawer && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fade-in h-full w-[280px] max-w-[85vw] border-r border-line bg-side">
-            <Sidebar lang={lang} lessonIds={lessonIds} collapsed={false} onNav={() => setDrawer(false)} />
+            <Sidebar lang={lang} lessons={lessons} tracks={tracks} collapsed={false} onNav={() => setDrawer(false)} />
           </div>
           <button className="flex-1 bg-black/60" aria-label={t(lang, "nav_close")} onClick={() => setDrawer(false)}>
             <X className="ml-auto mr-4 mt-4 text-white" aria-hidden />

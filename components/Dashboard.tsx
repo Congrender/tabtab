@@ -95,9 +95,9 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
           {profile ? (
             <>
               <span className="text-muted">{t(lang, "db_eta", { m: minutes, d: etaDays(mine, completed, minutes) })}</span>
-              <button type="button" onClick={resetProfile} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-3 text-muted hover:border-line-strong hover:text-ink">
+              <Link href={`/${lang}/settings/`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-3 text-muted hover:border-line-strong hover:text-ink">
                 <Settings2 size={14} aria-hidden /> {t(lang, "db_edit_profile")}
-              </button>
+              </Link>
             </>
           ) : (
             <button type="button" onClick={resetProfile} className="inline-flex min-h-8 items-center rounded-md border border-line px-3 py-1 text-left text-muted hover:border-line-strong hover:text-ink">
