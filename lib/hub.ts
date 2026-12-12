@@ -22,11 +22,12 @@ export const HUB_MAIN: HubItem[] = [
   { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: true },
   // Catalog: Houdini calls this "Node"; Blender's entities are modifiers, tools and nodes.
   { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: true },
-  { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: false },
+  { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: true },
   { id: "manual", path: "/manual/", icon: "Library", label: { vi: "Tài liệu gốc", en: "Manual" }, ready: true },
 ];
 
 export const HUB_SUPPORT: HubItem[] = [
-  { id: "whats-new", path: "/whats-new/", icon: "Sparkles", label: { vi: "Mới trong 5.3", en: "New in 5.3" }, ready: false },
+  { id: "whats-new", path: "/whats-new/", icon: "Sparkles", label: { vi: "Mới trong 5.3", en: "New in 5.3" }, ready: true },
+  { id: "glossary", path: "/glossary/", icon: "Languages", label: { vi: "Thuật ngữ", en: "Glossary" }, ready: true },
   { id: "help", path: "/help/", icon: "LifeBuoy", label: { vi: "Gỡ rối", en: "Fix it" }, ready: true },
 ];
