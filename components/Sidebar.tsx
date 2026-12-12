@@ -8,6 +8,7 @@ import { t } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
 import Icon from "./Icon";
 import ProgressBar from "./ProgressBar";
+import Logo from "./Logo";
 
 /** Hub sidebar: six fixed sections + Support. `collapsed` shows icons only (desktop). */
 export default function Sidebar({ lang, lessonIds, collapsed, onNav }: { lang: Lang; lessonIds: string[]; collapsed: boolean; onNav?: () => void }) {
@@ -23,7 +24,7 @@ export default function Sidebar({ lang, lessonIds, collapsed, onNav }: { lang: L
     const rest = pathname.replace(/^\/(vi|en)/, "") || "/";
     const active = n.path === "/" ? rest === "/" : rest.startsWith(n.path) || (n.match ?? []).some((m) => rest.startsWith(m));
     const label = n.label[lang];
-    const base = `flex min-h-10 items-center gap-3 rounded-md text-[15px] ${collapsed ? "justify-center px-0" : "px-3"}`;
+    const base = `flex min-h-11 items-center gap-3 rounded-md text-[15px] transition-colors ${collapsed ? "justify-center px-0" : "px-3"}`;
     if (!n.ready)
       return (
         <li key={n.id}>
@@ -45,9 +46,9 @@ export default function Sidebar({ lang, lessonIds, collapsed, onNav }: { lang: L
           onClick={onNav}
           aria-current={active ? "page" : undefined}
           title={collapsed ? label : undefined}
-          className={`${base} ${active ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:bg-hover hover:text-ink"}`}
+          className={`${base} ${active ? "bg-accent-soft font-semibold text-ink" : "text-ink/80 hover:bg-hover hover:text-ink"}`}
         >
-          <Icon name={n.icon} size={20} className={`shrink-0 ${active ? "text-accent-ink" : ""}`} />
+          <Icon name={n.icon} size={20} className={`shrink-0 ${active ? "text-accent-ink" : "text-muted"}`} />
           {collapsed ? <span className="sr-only">{label}</span> : <span className="truncate">{label}</span>}
         </Link>
       </li>
@@ -56,24 +57,24 @@ export default function Sidebar({ lang, lessonIds, collapsed, onNav }: { lang: L
 
   return (
     <div className="flex h-full flex-col">
-      <Link href={`/${lang}/`} onClick={onNav} className={`flex h-14 shrink-0 items-center gap-2 border-b border-line font-bold ${collapsed ? "justify-center" : "px-4"}`} aria-label="TabTab">
-        <span className="kbd kbd-accent !h-7 !text-[13px]">Tab</span>
+      <Link href={`/${lang}/`} onClick={onNav} className={`flex h-16 shrink-0 items-center gap-2.5 border-b border-line ${collapsed ? "justify-center" : "px-4"}`} aria-label="TabTab">
+        <Logo size={40} />
         {!collapsed && (
           <span className="leading-tight">
-            <span className="block text-lg">TabTab</span>
-            <span className="block text-[11px] font-medium text-muted">{t(lang, "tagline")}</span>
+            <span className="block text-[17px] font-extrabold tracking-tight">TabTab</span>
+            <span className="block text-[11px] font-medium leading-snug text-muted">{t(lang, "tagline")}</span>
           </span>
         )}
       </Link>
-      <nav aria-label="Main" className="flex-1 overflow-y-auto p-2">
+      <nav aria-label="Main" className={`thin flex-1 overflow-y-auto ${collapsed ? "p-2" : "p-3"}`}>
         <ul className="space-y-0.5">{HUB_MAIN.map(item)}</ul>
         <p className={`mb-1 mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted ${collapsed ? "sr-only" : "px-3"}`}>{t(lang, "nav_support")}</p>
         {collapsed && <hr className="mx-2 my-3 border-line" />}
         <ul className="space-y-0.5">{HUB_SUPPORT.map(item)}</ul>
       </nav>
-      <div className="space-y-2 border-t border-line p-2">
+      <div className={`space-y-2 border-t border-line ${collapsed ? "p-2" : "p-3"}`}>
         {!collapsed && (
-          <Link href={`/${lang}/path/`} onClick={onNav} className="block rounded-md border border-line bg-raised p-3 hover:border-line-strong">
+          <Link href={`/${lang}/path/`} onClick={onNav} className="block rounded-md border border-line bg-raised p-3 hover:border-accent">
             <span className="flex justify-between text-[12px] text-muted">
               <span>{t(lang, "progress")}</span>
               <span className="font-mono text-ink">{done}/{total}</span>

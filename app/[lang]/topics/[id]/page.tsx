@@ -55,7 +55,7 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[i
           <Link href={`/${lang}/topics/#${group.id}`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
             <ArrowLeft size={14} aria-hidden /> {t(lang, "topics_eyebrow")} · {group.title[lang]}
           </Link>
-          <h1 className="mt-2 text-[28px] font-bold leading-9 sm:text-[34px] sm:leading-[42px]">{x.title[lang]}</h1>
+          <h1 className="mt-2 text-[28px] font-extrabold leading-9 tracking-tight sm:text-[34px] sm:leading-[42px]">{x.title[lang]}</h1>
           <p className="mt-2 text-lg text-muted">{x.summary[lang]}</p>
         </header>
 

@@ -31,7 +31,7 @@ export default function ModesView({ lang, data, modules, lessonsWithPage, embedd
       {embedded ? (
         <h2 className="text-[22px] font-bold leading-[30px]">{t(lang, "modes_title")}</h2>
       ) : (
-        <h1 className="text-[28px] font-bold leading-9">{t(lang, "modes_title")}</h1>
+        <h1 className="text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "modes_title")}</h1>
       )}
       <p className="mt-2 max-w-2xl text-muted">{t(lang, "modes_sub")}</p>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">

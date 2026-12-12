@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 export default function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-4 py-6 text-sm leading-[22px] text-muted sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 py-6 text-sm leading-[22px] text-muted sm:px-6">
         <p>
           {t(lang, "credits")}{" "}
           <a className="text-link underline" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">

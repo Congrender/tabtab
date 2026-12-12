@@ -61,7 +61,7 @@ export default function Onboarding({ lang, tracks }: { lang: Lang; tracks: Track
 
   return (
     <section aria-labelledby="ob-title" className="mx-auto max-w-2xl py-6">
-      <h1 id="ob-title" className="text-[28px] font-bold leading-9">{t(lang, "ob_title")}</h1>
+      <h1 id="ob-title" className="text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "ob_title")}</h1>
       <p className="mt-2 text-muted">{t(lang, "ob_sub")}</p>
       <ol className="mt-6 flex gap-2" aria-label={`${step + 1}/${steps.length}`}>
         {steps.map((_, i) => (

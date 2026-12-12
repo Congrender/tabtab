@@ -31,7 +31,7 @@ export default async function CatalogTypePage({ params }: PageProps<"/[lang]/cat
       <Link href={`/${lang}/catalog/`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
         <ArrowLeft size={14} aria-hidden /> {t(lang, "cat_eyebrow")}
       </Link>
-      <h1 className="mt-2 flex items-center gap-3 text-[28px] font-bold leading-9">
+      <h1 className="mt-2 flex items-center gap-3 text-[28px] font-extrabold leading-9 tracking-tight">
         <Icon name={x.icon} size={26} className="text-accent-ink" />
         {x.title[lang]}
       </h1>

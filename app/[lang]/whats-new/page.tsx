@@ -27,7 +27,7 @@ export default async function WhatsNewPage({ params }: PageProps<"/[lang]/whats-
   return (
     <div>
       <p className="text-sm font-semibold text-accent-ink">{t(lang, "nw_eyebrow")}</p>
-      <h1 className="mt-1 text-[28px] font-bold leading-9">{t(lang, "nw_title")}</h1>
+      <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "nw_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "nw_sub", { n: items.length })}</p>
       <NewsView lang={lang} items={items} labels={labels} />
     </div>

@@ -4,21 +4,23 @@
 
 /* Design tokens: TabTab design system (tokens.json). Light values on :root, dark values on .dark (default). */
 :root {
-  --surface: #f5f5f7;
+  --surface: #f5f3ee;
   --surface-raised: #ffffff;
-  --surface-sunken: #ececef;
-  --surface-hover: #ececef;
-  --line: #e2e8f0;
-  --line-strong: #7b8799;
-  --ink: #1e293b;
-  --ink-muted: #526077;
-  --accent: #a65400;
+  --surface-sunken: #ece9e2;
+  --surface-hover: #efece6;
+  --surface-side: #faf9f6;
+  --line: #e3dfd6;
+  --line-strong: #8a8478;
+  --ink: #18181b;
+  --ink-muted: #5f5f68;
+  --accent: #b95c0b;
   --on-accent: #ffffff;
-  --accent-soft: #fcebd9;
-  --accent-ink: #a65400;
-  --select: #3a62a0;
-  --link: #3a62a0;
-  --info-soft: #e3ecf8;
+  --accent-soft: #fbeedd;
+  --accent-ink: #9a4a06;
+  --accent-glow: rgb(232 125 13 / 0.16);
+  --select: #3466a8;
+  --link: #3466a8;
+  --info-soft: #e5edf8;
   --success: #2e7d32;
   --success-soft: #e3f2e4;
   --warning: #8a6500;
@@ -28,35 +30,39 @@
   --axis-x: #c62828;
   --axis-y: #4e8a1e;
   --axis-z: #2f5fbf;
-  --shadow-overlay: 0 12px 32px rgb(15 23 42 / 0.18);
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 0.04);
+  --shadow-overlay: 0 12px 32px rgb(24 24 27 / 0.18);
   color-scheme: light;
 }
 
 .dark {
-  --surface: #1d1d1d;
-  --surface-raised: #282828;
-  --surface-sunken: #161616;
-  --surface-hover: #333333;
-  --line: #3d3d3d;
-  --line-strong: #757575;
-  --ink: #e6e6e6;
-  --ink-muted: #a3a3a3;
-  --accent: #e87d0d;
-  --on-accent: #1d1d1d;
-  --accent-soft: #3a2a18;
-  --accent-ink: #f2a65a;
-  --select: #4772b3;
+  --surface: #151517;
+  --surface-raised: #1d1d21;
+  --surface-sunken: #111113;
+  --surface-hover: #26262b;
+  --surface-side: #18181b;
+  --line: #2c2c33;
+  --line-strong: #76767f;
+  --ink: #ececf0;
+  --ink-muted: #a1a1ab;
+  --accent: #f5821f;
+  --on-accent: #161618;
+  --accent-soft: #2a1d12;
+  --accent-ink: #f5a35a;
+  --accent-glow: rgb(245 130 31 / 0.14);
+  --select: #4d7bc4;
   --link: #7fa3db;
-  --info-soft: #1f2a3a;
+  --info-soft: #18202d;
   --success: #5fb35f;
-  --success-soft: #1e3320;
+  --success-soft: #1a2e1c;
   --warning: #e8b30d;
-  --warning-soft: #3a3010;
+  --warning-soft: #33290e;
   --danger: #f07a72;
-  --danger-soft: #3d2222;
+  --danger-soft: #3a1f1f;
   --axis-x: #e8564f;
   --axis-y: #8bc34a;
   --axis-z: #5b8def;
+  --shadow-card: none;
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
@@ -66,6 +72,7 @@
   --color-raised: var(--surface-raised);
   --color-sunken: var(--surface-sunken);
   --color-hover: var(--surface-hover);
+  --color-side: var(--surface-side);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
@@ -74,6 +81,7 @@
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-glow: var(--accent-glow);
   --color-select: var(--select);
   --color-link: var(--link);
   --color-info-soft: var(--info-soft);
@@ -88,19 +96,31 @@
   --color-axis-z: var(--axis-z);
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --shadow-overlay: var(--shadow-overlay);
+  --shadow-card: var(--shadow-card);
 }
 
-html { background: var(--surface); color: var(--ink); }
+html { background: var(--surface); color: var(--ink); scroll-behavior: smooth; }
+body { overflow-x: clip; transition: background-color .2s, color .2s; }
+@layer base {
+  .bg-raised { box-shadow: var(--shadow-card); }
+  /* Grid children may shrink below their content, so truncated text never spills into the next column. */
+  .grid > * { min-width: 0; }
+}
+.fade-in { animation: fadein .25s ease-out; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.thin::-webkit-scrollbar { width: 8px; height: 8px; } .thin::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
 body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; -webkit-font-smoothing: antialiased; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
 }
 
 /* Lesson prose (MDX output) */
@@ -125,7 +145,7 @@ body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; -webki
   min-width: 1.75em; padding: 0 6px; height: 24px;
   font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 500;
   color: var(--ink); background: var(--surface-raised);
-  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
+  border: 1px solid var(--line-strong); border-bottom-width: 3px; border-radius: 6px;
   white-space: nowrap; vertical-align: baseline;
 }
 .kbd-accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

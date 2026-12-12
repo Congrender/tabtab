@@ -18,7 +18,7 @@ export default async function CatalogPage({ params }: PageProps<"/[lang]/catalog
   return (
     <div>
       <p className="text-sm font-semibold text-accent-ink">{t(lang, "cat_eyebrow")}</p>
-      <h1 className="mt-1 text-[28px] font-bold leading-9">{t(lang, "cat_title")}</h1>
+      <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "cat_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "cat_sub", { n: fmt(total) })}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {types.map((x) => {

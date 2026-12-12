@@ -28,7 +28,7 @@ export default async function ShortcutsPage({ params }: PageProps<"/[lang]/short
   return (
     <div>
       <p className="text-sm font-semibold text-accent-ink">{t(lang, "sc_eyebrow")}</p>
-      <h1 className="mt-1 text-[28px] font-bold leading-9">{t(lang, "sc_title")}</h1>
+      <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "sc_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "sc_sub", { n: list.length })}</p>
       <ShortcutsView lang={lang} list={list} labels={labels} />
     </div>
