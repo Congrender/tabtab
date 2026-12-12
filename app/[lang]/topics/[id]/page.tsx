@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, BookOpen, ExternalLink, Lightbulb, ListChecks } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpen, Boxes, ExternalLink, Lightbulb, ListChecks } from "lucide-react";
 import Icon from "@/components/Icon";
 import ModesView from "@/components/ModesView";
 import TrackVisit from "@/components/TrackVisit";
@@ -11,6 +11,8 @@ import { getLessons, modes, modules } from "@/lib/content";
 import { manualRows, refGroups } from "@/lib/manual";
 import { MANUAL_BASE } from "@/lib/manual-shared";
 import { getTopics, topicById } from "@/lib/topics";
+import { catalogByPage } from "@/lib/catalog";
+import { catalogTypes } from "@/lib/catalog-shared";
 import { LANGS, type Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
 
@@ -41,6 +43,8 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[i
   const lessons = getLessons(lang);
   const titles = Object.fromEntries(manualRows().map((r) => [r[0], r[1]]));
   const same = getTopics().filter((o) => o.group === x.group && o.id !== x.id);
+  const inCatalog = catalogByPage();
+  const types = catalogTypes.filter((c) => x.manualRefs.includes(c.index));
   const related = (x.related ?? []).map((r) => topicById(r)).filter((r) => r !== undefined);
 
   return (
@@ -115,14 +119,24 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[i
           <H2 icon={ExternalLink}>{t(lang, "topic_manual")}</H2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {x.manualRefs.map((p) => (
-              <li key={p}>
-                <a href={MANUAL_BASE + p} target="_blank" rel="noopener" className="flex items-center justify-between gap-2 rounded-md border border-line bg-raised px-3 py-2 text-sm hover:border-line-strong">
+              <li key={p} className="flex items-stretch gap-1">
+                <a href={MANUAL_BASE + p} target="_blank" rel="noopener" className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-line bg-raised px-3 py-2 text-sm hover:border-line-strong">
                   <span className="min-w-0">
                     <span className="block truncate">{titles[p] ?? p}</span>
                     <span className="block truncate font-mono text-[11px] text-muted">{p.replace(/\.html$/, "")}</span>
                   </span>
                   <ExternalLink size={14} aria-hidden className="shrink-0 text-muted" />
                 </a>
+                {inCatalog[p] && (
+                  <Link
+                    href={`/${lang}/catalog/${inCatalog[p].join("/")}/`}
+                    title={t(lang, "cat_in_catalog")}
+                    aria-label={`${titles[p] ?? p}: ${t(lang, "cat_in_catalog")}`}
+                    className="grid w-10 shrink-0 place-items-center rounded-md border border-line bg-raised text-accent-ink hover:border-line-strong"
+                  >
+                    <Boxes size={16} aria-hidden />
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -167,6 +181,22 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[i
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+        {types.length > 0 && (
+          <section className="rounded-lg border border-line bg-raised p-4">
+            <h2 className="flex items-center gap-2 text-[12px] font-semibold uppercase leading-[18px] tracking-wide text-muted">
+              <Boxes size={14} aria-hidden /> {t(lang, "cat_in_catalog")}
+            </h2>
+            <ul className="mt-3 space-y-1.5 text-sm">
+              {types.map((c) => (
+                <li key={c.id}>
+                  <Link href={`/${lang}/catalog/${c.id}/`} className="flex items-center gap-2 text-link hover:underline">
+                    <Icon name={c.icon} size={14} className="text-accent-ink" /> {c.title[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
         {(related.length > 0 || same.length > 0) && (

@@ -20,6 +20,7 @@ interface Props {
   tracks: Track[];
   groups: RefGroup[];
   stats: GroupStats[];
+  catalog: { id: string; icon: string; title: { vi: string; en: string }; count: number }[];
 }
 
 const H2 = ({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) => (
@@ -30,7 +31,7 @@ const H2 = ({ children, right }: { children: React.ReactNode; right?: React.Reac
 );
 
 /** Overview: one page that covers both learning (path, progress) and reference (manual groups, coverage, recent). */
-export default function Dashboard({ lang, lessons, modules, tracks, groups, stats }: Props) {
+export default function Dashboard({ lang, lessons, modules, tracks, groups, stats, catalog }: Props) {
   const hydrated = useHydrated();
   const { profile, skippedOnboarding, refFirst, completed, recent, resetProfile } = useStore();
 
@@ -156,6 +157,23 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
             </Link>
           );
         })}
+      </div>
+      <div className="mt-4 rounded-lg border border-line bg-raised p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link href={`/${lang}/catalog/`} className="flex items-center gap-2 font-semibold hover:text-accent-ink">
+            <Icon name="Boxes" size={18} className="text-accent-ink" />
+            {t(lang, "cat_title")}
+          </Link>
+          <span className="text-[12px] text-muted">{t(lang, "cat_entries", { n: nf(catalog.reduce((n, c) => n + c.count, 0)) })}</span>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {catalog.map((c) => (
+            <Link key={c.id} href={`/${lang}/catalog/${c.id}/`} className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line px-3 text-sm text-muted hover:border-line-strong hover:text-ink">
+              <Icon name={c.icon} size={14} className="text-accent-ink" />
+              {c.title[lang]} <span className="text-[12px] opacity-70">{nf(c.count)}</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -10,7 +10,6 @@ import Sidebar from "./Sidebar";
 
 interface Props {
   lang: Lang;
-  docs: SearchDoc[];
   kinds: Record<SearchDoc["kind"], string>;
   lessonIds: string[];
   children: React.ReactNode;
@@ -18,7 +17,7 @@ interface Props {
 }
 
 /** Hub shell: left sidebar (collapsible to icons), top bar with search, language and theme. */
-export default function Header({ lang, docs, kinds, lessonIds, children, footer }: Props) {
+export default function Header({ lang, kinds, lessonIds, children, footer }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useHydrated();
@@ -87,14 +86,14 @@ export default function Header({ lang, docs, kinds, lessonIds, children, footer 
             </button>
             <button
               onClick={() => setOpen(true)}
-              className="flex h-10 max-w-xl flex-1 items-center gap-2 rounded-md border border-line bg-raised px-3 text-sm text-muted hover:border-line-strong"
+              className="flex h-10 min-w-0 max-w-xl flex-1 items-center gap-2 rounded-md border border-line bg-raised px-3 text-sm text-muted hover:border-line-strong"
               aria-label={t(lang, "search")}
             >
               <Search size={16} aria-hidden />
               <span className="flex-1 truncate text-left">{t(lang, "search")}</span>
               <span className="hidden font-mono text-xs sm:inline">Ctrl K</span>
             </button>
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-auto flex shrink-0 items-center gap-1">
               <button onClick={switchLang} className="flex h-10 items-center gap-1 rounded-md px-2 text-sm font-semibold text-muted hover:bg-hover hover:text-ink" aria-label={t(lang, "lang_switch")}>
                 <Languages size={16} aria-hidden />
                 {other.toUpperCase()}
@@ -110,7 +109,7 @@ export default function Header({ lang, docs, kinds, lessonIds, children, footer 
         </main>
         {footer}
       </div>
-      {open && <SearchDialog lang={lang} docs={docs} kinds={kinds} onClose={() => setOpen(false)} />}
+      {open && <SearchDialog lang={lang} kinds={kinds} onClose={() => setOpen(false)} />}
     </div>
   );
 }

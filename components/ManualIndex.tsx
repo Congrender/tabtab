@@ -14,7 +14,7 @@ const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const STEP = 200;
 
 /** Manual index: every page of the Blender 5.3 Manual, in manual order, filtered by the 9 reference groups. */
-export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles, topicsByPage, topicTitles }: {
+export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles, topicsByPage, topicTitles, catalogByPage }: {
   lang: Lang;
   groups: RefGroup[];
   stats: GroupStats[];
@@ -22,6 +22,8 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles,
   lessonTitles: Record<string, string>;
   topicsByPage: Record<string, string[]>;
   topicTitles: Record<string, string>;
+  /** manual path -> "type/id" of its catalog entry */
+  catalogByPage: Record<string, string>;
 }) {
   const rows = useManual();
   const visit = useStore((s) => s.visit);
@@ -119,6 +121,7 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles,
             {list.slice(0, limit).map(({ r: [path, title, depth] }) => {
               const ls = byPage[path] ?? [];
               const tp = topicsByPage[path] ?? [];
+              const cat = catalogByPage[path];
               const indent = filtering ? 0 : Math.min(depth, 4) * 16;
               return (
                 <li key={path} style={{ marginLeft: indent }} className={`rounded-md border bg-raised ${depth === 0 && !filtering ? "border-line-strong" : "border-line"}`}>
@@ -135,8 +138,13 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles,
                     </a>
                     <ExternalLink size={14} className="mt-1.5 shrink-0 text-muted" aria-hidden />
                   </div>
-                  {(ls.length > 0 || tp.length > 0) && (
+                  {(ls.length > 0 || tp.length > 0 || cat) && (
                     <div className="flex flex-wrap gap-1.5 border-t border-line px-3 py-1.5">
+                      {cat && (
+                        <Link href={`/${lang}/catalog/${cat}/`} className="rounded-sm bg-sunken px-1.5 text-[12px] font-semibold leading-[20px] text-ink hover:underline">
+                          {t(lang, "cat_in_catalog")}
+                        </Link>
+                      )}
                       {tp.map((id) => (
                         <Link key={id} href={`/${lang}/topics/${id}/`} className="rounded-sm bg-info-soft px-1.5 text-[12px] font-semibold leading-[20px] text-link hover:underline">
                           {topicTitles[id]}

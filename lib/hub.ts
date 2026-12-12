@@ -21,7 +21,7 @@ export const HUB_MAIN: HubItem[] = [
   { id: "path", path: "/path/", icon: "Route", label: { vi: "Lộ trình", en: "Learning path" }, ready: true, match: ["/lessons/"] },
   { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: true },
   // Catalog: Houdini calls this "Node"; Blender's entities are modifiers, tools and nodes.
-  { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: false },
+  { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: true },
   { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: false },
   { id: "manual", path: "/manual/", icon: "Library", label: { vi: "Tài liệu gốc", en: "Manual" }, ready: true },
 ];

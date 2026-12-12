@@ -49,6 +49,20 @@ và `manualRefs` của mỗi chủ đề.
 Bài học hiện “Kiến thức liên quan”; chủ đề hiện “Học qua bài”; mục lục manual gắn nhãn chủ đề lên trang được tóm tắt.
 Bản đồ Mode & Editor nằm trong chủ đề `che-do-editor` (`/modes/` tự chuyển tới đó).
 
+**Danh mục** (`/catalog/`): 985 mục thuộc 7 loại (Modifier, Công cụ Mesh, Constraint, Node shader,
+Modifier Grease Pencil, Geometry Nodes, Node compositor; cấu hình ở `content/catalog-types.json`).
+Mỗi loại là một tệp `content/catalog/<loại>.json` trích từ manual: tên, nhóm con, chế độ, menu, phím tắt,
+đoạn mô tả đầu (nguyên văn tiếng Anh) và tên tùy chọn. Giải thích tiếng Việt một dòng nằm ở
+`content/catalog/vi/<loại>.json` (khóa = id mục). Sau khi sửa, chạy lại chỉ mục Ctrl K:
+
+```bash
+python3 -I scripts/build-catalog.py <thư mục blender_manual_v530_en.html> public/data/manual-pages.json content/catalog
+python3 -I scripts/build-catalog-index.py   # -> public/data/catalog-index.json
+```
+
+Chỉ mục tìm kiếm của app (`/data/search-<lang>.json`) và của danh mục được tải khi mở Ctrl K lần đầu,
+nên không nằm trong HTML của từng trang.
+
 ## Viết một bài mới
 
 Tạo `content/lessons/<id>.vi.mdx` và `<id>.en.mdx` theo mẫu L1.3, L2.3, L3.3:
