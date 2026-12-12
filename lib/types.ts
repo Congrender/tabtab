@@ -38,7 +38,7 @@ export interface Trouble {
 }
 
 export interface SearchDoc {
-  kind: "lesson" | "module" | "mode" | "help" | "manual";
+  kind: "lesson" | "module" | "mode" | "help" | "manual" | "topic";
   id: string;
   title: string;
   /** secondary text, includes the other language for cross-language search */
@@ -47,3 +47,24 @@ export interface SearchDoc {
 }
 
 export const isLang = (x: string): x is Lang => (LANGS as readonly string[]).includes(x);
+
+/** Topic page ("Kiến thức"): the bridge between lessons and reference. Same shape in every Hub app. */
+export interface Topic {
+  id: string;
+  /** reference group id (content/reference-groups.json) */
+  group: string;
+  title: L10n;
+  summary: L10n;
+  intro: Record<Lang, string[]>;
+  concepts: { t: L10n; d: L10n }[];
+  workflow: { t: L10n; d: L10n }[];
+  keys?: { keys: string; action: L10n }[];
+  pitfalls: { q: L10n; a: L10n }[];
+  /** lessons that teach this topic, in learning order */
+  lessons: string[];
+  /** manual pages this topic summarises (the shared link key) */
+  manualRefs: string[];
+  related?: string[];
+  /** special embedded view rendered after the concepts */
+  embed?: "modes";
+}

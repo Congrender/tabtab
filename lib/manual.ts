@@ -33,18 +33,37 @@ export interface GroupStats {
   /** pages that at least one lesson uses as a source */
   taught: number;
   lessons: number;
+  /** topics in this group */
+  topics: number;
+  /** pages summarised by a topic but not (yet) taught in a lesson */
+  explained: number;
   chapters: Record<string, number>;
 }
 
-export function groupStats(): GroupStats[] {
+/** true when a topic lists this exact page in its manualRefs (an index page does not count its children) */
+export function makeCoverTest(refs: string[]) {
+  const exact = new Set(refs);
+  return (p: string) => exact.has(p);
+}
+
+export function groupStats(topics: { group: string; manualRefs: string[] }[] = []): GroupStats[] {
   const rows = manualRows();
   const byPage = lessonsByPage();
+  const covered = makeCoverTest(topics.flatMap((x) => x.manualRefs));
   return refGroups.map((g) => {
     const chapterIds = new Set(g.chapters.map((c) => c.id));
     const mine = rows.filter((r) => chapterIds.has(chapterOf(r[0])));
     const lessons = new Set(mine.flatMap((r) => byPage[r[0]] ?? []));
     const chapters: Record<string, number> = {};
     for (const r of mine) chapters[chapterOf(r[0])] = (chapters[chapterOf(r[0])] ?? 0) + 1;
-    return { id: g.id, pages: mine.length, taught: mine.filter((r) => byPage[r[0]]).length, lessons: lessons.size, chapters };
+    return {
+      id: g.id,
+      pages: mine.length,
+      taught: mine.filter((r) => byPage[r[0]]).length,
+      lessons: lessons.size,
+      topics: topics.filter((x) => x.group === g.id).length,
+      explained: mine.filter((r) => !byPage[r[0]] && covered(r[0])).length,
+      chapters,
+    };
   });
 }

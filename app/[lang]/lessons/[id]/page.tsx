@@ -16,6 +16,7 @@ import Demo from "@/components/mdx/Demo";
 import { Quiz, Question, Option } from "@/components/mdx/Quiz";
 import LessonActions from "@/components/LessonActions";
 import TrackVisit from "@/components/TrackVisit";
+import { topicsOfLesson } from "@/lib/topics";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -147,6 +148,20 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       </div>
 
       <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+        {topicsOfLesson(id).length > 0 && (
+          <section className="rounded-lg border border-line bg-raised p-4">
+            <h2 className="text-[12px] font-semibold uppercase leading-[18px] tracking-wide text-muted">{t(lang, "lesson_topics")}</h2>
+            <ul className="mt-2 space-y-1.5 text-sm">
+              {topicsOfLesson(id).map((x) => (
+                <li key={x.id}>
+                  <Link href={`/${lang}/topics/${x.id}/`} className="text-link hover:underline">
+                    {x.title[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {toc.length > 0 && (
           <nav aria-label="On this page" className="hidden lg:block">
             <ul className="space-y-1 border-l border-line text-sm">
