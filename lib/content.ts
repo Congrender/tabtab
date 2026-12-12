@@ -9,7 +9,7 @@ import troubleJson from "@/content/troubleshooting.json";
 import type { Lang, LessonMeta, Module, SearchDoc, Track, Trouble } from "./types";
 import { t } from "./i18n";
 
-export const MANUAL_BASE = "https://docs.blender.org/manual/en/latest/";
+export { MANUAL_BASE } from "./manual-shared";
 const LESSON_DIR = path.join(process.cwd(), "content", "lessons");
 
 export const modules = modulesJson as Module[];
@@ -71,4 +71,5 @@ export const kindLabel = (lang: Lang) => ({
   module: t(lang, "module"),
   mode: lang === "vi" ? "Mode/Editor" : "Mode/Editor",
   help: t(lang, "nav_help"),
+  manual: "Manual",
 });

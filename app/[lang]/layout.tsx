@@ -21,11 +21,9 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         {t(lang, "skip_content")}
       </a>
       <LangSync lang={lang} />
-      <Header lang={lang} docs={searchDocs(lang)} kinds={kindLabel(lang)} totalLessons={lessonIds.length} lessonIds={lessonIds} />
-      <main id="main" className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 sm:px-6">
+      <Header lang={lang} docs={searchDocs(lang)} kinds={kindLabel(lang)} lessonIds={lessonIds} footer={<Footer lang={lang} />}>
         {children}
-      </main>
-      <Footer lang={lang} />
+      </Header>
     </>
   );
 }

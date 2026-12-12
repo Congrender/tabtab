@@ -28,6 +28,21 @@ Cần Node 20.9 trở lên.
 | `lib/` | Kiểu dữ liệu, từ điển giao diện (`i18n.ts`), store tiến độ (Zustand), logic gợi ý bài |
 | `public/images/manual/` | Hình lấy từ Blender Manual |
 
+## Khung Hub (dùng chung với các app học phần mềm khác)
+
+Thanh bên trái có 6 mục cố định: **Tổng quan · Lộ trình · Kiến thức · Danh mục · Phím tắt · Tài liệu gốc**,
+cộng nhóm **Hỗ trợ** (Mới trong 5.3, Mode & Editor, Gỡ rối). Cấu hình ở `lib/hub.ts`; mục chưa làm hiện nhãn “Sắp có”.
+Nút **Thu gọn** ở cuối thanh bên chỉ giữ icon (lưu trong trình duyệt).
+
+Tra cứu chia 9 nhóm theo các chương của Blender Manual (`content/reference-groups.json`).
+Mục lục manual (`public/data/manual-pages.json`, 2.419 trang, giữ thứ tự gốc) sinh từ bản HTML offline:
+
+```bash
+python3 -I scripts/build-manual-index.py <thư mục blender_manual_v530_en.html> public/data/manual-pages.json
+```
+
+Khóa nối học ↔ tra cứu là đường dẫn trang manual: `sources` của mỗi bài trong `content/lessons.json`.
+
 ## Viết một bài mới
 
 Tạo `content/lessons/<id>.vi.mdx` và `<id>.en.mdx` theo mẫu L1.3, L2.3, L3.3:
