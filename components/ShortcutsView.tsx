@@ -41,7 +41,7 @@ function Key({ k, on, has, onPick, wide }: { k: string; on: boolean; has: boolea
       aria-pressed={on}
       aria-label={k}
       className={`h-10 shrink-0 rounded-md border-b-[3px] px-1.5 font-mono text-[12px] transition-colors ${wide ?? "min-w-10"} ${
-        on ? "border-accent-ink bg-accent text-on-accent" : has ? "border-line-strong bg-raised text-ink hover:bg-hover" : "cursor-default border-line bg-sunken text-muted/50"
+        on ? "border-accent-ink bg-accent font-bold text-on-accent" : has ? "border-accent/70 bg-accent-soft font-semibold text-accent-ink ring-1 ring-inset ring-accent/40 hover:bg-accent hover:text-on-accent" : "cursor-default border-line bg-sunken text-muted/60"
       }`}
     >
       {short(k)}
@@ -180,6 +180,7 @@ export default function ShortcutsView({ lang, list, labels }: { lang: Lang; list
   const [ctx, setCtx] = useState<ShortcutCtx>("viewport");
   const [active, setActive] = useState<string | null>(null);
   const [q, setQ] = useState("");
+  const [tab, setTab] = useState<ShortcutCtx | "all">("viewport");
   const inCtx = list.filter((s) => s.ctx === ctx);
   const byKey = useMemo(() => {
     const m: Record<string, Shortcut[]> = {};
@@ -195,6 +196,8 @@ export default function ShortcutsView({ lang, list, labels }: { lang: Lang; list
   const shown = k ? list.filter((s) => fold(`${s.title.vi} ${s.title.en} ${s.keys} ${s.desc?.[lang] ?? ""}`).includes(k)) : list;
   const chip = (on: boolean) => `inline-flex h-8 items-center rounded-full border px-3 text-sm ${on ? "border-accent bg-accent-soft text-accent-ink" : "border-line text-muted hover:border-line-strong hover:text-ink"}`;
   const pick = (key: string) => setActive(key);
+  // While filtering, an empty tab falls back to "all" so matches in other groups are never hidden.
+  const tabEff = q.trim() && tab !== "all" && !shown.some((s) => s.ctx === tab) ? "all" : tab;
 
   return (
     <div className="mt-6 space-y-8">
@@ -209,6 +212,7 @@ export default function ShortcutsView({ lang, list, labels }: { lang: Lang; list
                 aria-pressed={ctx === c}
                 onClick={() => {
                   setCtx(c);
+                  setTab(c);
                   setActive(null);
                 }}
               >
@@ -273,48 +277,73 @@ export default function ShortcutsView({ lang, list, labels }: { lang: Lang; list
         </section>
       </div>
 
-      <div>
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={t(lang, "sc_filter")}
-          aria-label={t(lang, "sc_filter")}
-          className="h-10 w-full rounded-md border border-line bg-sunken px-3 text-sm outline-none focus:border-accent sm:max-w-sm"
-        />
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {CTXS.map((c) => {
-            const rows = shown.filter((s) => s.ctx === c);
-            if (!rows.length) return null;
-            return (
-              <section key={c} aria-labelledby={`sc-${c}`} className="rounded-lg border border-line bg-raised">
-                <h2 id={`sc-${c}`} className="border-b border-line px-4 py-3 font-semibold">
-                  {ctxLabel(lang, c)} <span className="text-sm font-normal text-muted">· {rows.length}</span>
-                </h2>
-                <ul className="divide-y divide-line">
-                  {rows.map((s) => (
-                    <li key={s.id} className="flex items-start gap-3 px-4 py-2.5">
-                      <span className="w-40 shrink-0 pt-0.5">
-                        <KeyPhrase text={s.keys} />
-                      </span>
-                      <span className="min-w-0 flex-1 text-sm">
-                        <span className="font-medium">{s.title[lang]}</span>
-                        {s.desc && <span className="block text-muted">{s.desc[lang]}</span>}
-                        {s.link && (
-                          <Link href={`/${lang}/${s.link.startsWith("topic:") ? "topics/" + s.link.slice(6) : "catalog/" + s.link.slice(8)}/`} className="block text-[12px] text-link hover:underline">
-                            {labels[s.link]} →
-                          </Link>
-                        )}
-                      </span>
-                      <Link href={readerHref(lang, s.src)} className="shrink-0 pt-1 text-muted hover:text-ink" aria-label={`${t(lang, "sc_source")}: ${s.src}`} title={s.src}>
-                        <BookOpenText size={14} aria-hidden />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
+      <section aria-labelledby="sc-list" className="rounded-lg border border-line bg-raised">
+        <h2 id="sc-list" className="sr-only">{t(lang, "sc_list")}</h2>
+        <div className="flex flex-col gap-3 border-b border-line p-3 xl:flex-row xl:items-start">
+          <div role="tablist" aria-label={t(lang, "sc_list")} className="thin -mb-1 flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+            {(["all", ...CTXS] as const).map((c) => {
+              const n = c === "all" ? shown.length : shown.filter((s) => s.ctx === c).length;
+              const on = tabEff === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  disabled={!n}
+                  onClick={() => {
+                    setTab(c);
+                    if (c !== "all") {
+                      setCtx(c);
+                      setActive(null);
+                    }
+                  }}
+                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm transition-colors disabled:opacity-40 ${on ? "bg-accent-soft font-semibold text-accent-ink" : "text-muted hover:bg-hover hover:text-ink"}`}
+                >
+                  {c === "all" ? t(lang, "sc_all") : ctxLabel(lang, c)}
+                  <span className={`rounded-sm px-1 font-mono text-[11px] ${on ? "bg-accent/15" : "bg-sunken"}`}>{n}</span>
+                </button>
+              );
+            })}
+          </div>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={t(lang, "sc_filter")}
+            aria-label={t(lang, "sc_filter")}
+            className="h-10 w-full rounded-md border border-line bg-sunken px-3 text-sm outline-none focus:border-accent sm:max-w-sm xl:ml-auto xl:max-w-xs xl:shrink-0"
+          />
         </div>
+        {(() => {
+          const rows = tabEff === "all" ? shown : shown.filter((s) => s.ctx === tabEff);
+          if (!rows.length) return <p className="p-6 text-center text-sm text-muted">{t(lang, "sc_none")}</p>;
+          return (
+            <ul className="grid lg:grid-cols-2">
+              {rows.map((s) => (
+                <li key={s.id} className="flex items-start gap-3 border-b border-line px-4 py-2.5 lg:odd:border-r">
+                  <span className="w-28 shrink-0 pt-0.5 sm:w-40">
+                    <KeyPhrase text={s.keys} />
+                  </span>
+                  <span className="min-w-0 flex-1 text-sm">
+                    <span className="font-medium">{s.title[lang]}</span>
+                    {tabEff === "all" && <span className="ml-1.5 rounded-sm bg-sunken px-1.5 text-[11px] text-muted">{ctxLabel(lang, s.ctx)}</span>}
+                    {s.desc && <span className="block text-muted">{s.desc[lang]}</span>}
+                    {s.link && (
+                      <Link href={`/${lang}/${s.link.startsWith("topic:") ? "topics/" + s.link.slice(6) : "catalog/" + s.link.slice(8)}/`} className="block text-[12px] text-link hover:underline">
+                        {labels[s.link]} →
+                      </Link>
+                    )}
+                  </span>
+                  <Link href={readerHref(lang, s.src)} className="shrink-0 pt-1 text-muted hover:text-ink" aria-label={`${t(lang, "sc_source")}: ${s.src}`} title={s.src}>
+                    <BookOpenText size={14} aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          );
+        })()}
+      </section>
+      <div>
         <p className="mt-4 text-sm text-muted">{t(lang, "sc_mac")}</p>
       </div>
     </div>
