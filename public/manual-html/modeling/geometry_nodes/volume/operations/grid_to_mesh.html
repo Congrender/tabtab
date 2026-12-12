@@ -1,0 +1,41 @@
+<section id="grid-to-mesh-node">
+<span id="bpy-types-geometrynodegridtomesh"></span><span id="index-0"></span><h1>Grid to Mesh Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid to Mesh node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridToMesh.webp" />
+</figure>
+<p>The <em>Grid to Mesh</em> node converts a voxel grid into a polygonal mesh by
+extracting an isosurface at a specified threshold value.
+This process is similar to the <em>Marching Cubes</em> algorithm used in many
+volumetric modeling systems.</p>
+<p>The resulting mesh represents the boundary where the grid’s values cross the
+given threshold—typically the surface of a signed distance field (SDF) or density grid.
+This makes it possible to convert procedural volumetric data into geometry for
+rendering, simulation, or further modeling operations.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input voxel grid to convert into a mesh.
+The grid must store float values such as those from a signed distance or density field.</p>
+</dd>
+<dt>Threshold</dt><dd><p>The value that defines the surface of the generated mesh.
+Voxels with values larger than this threshold are considered <em>inside</em> the
+mesh, while smaller values are considered <em>outside</em>.
+For SDF grids, a threshold of <code class="docutils literal notranslate"><span class="pre">0.0</span></code> typically corresponds to the surface.</p>
+</dd>
+<dt>Adaptivity</dt><dd><p>Controls the simplification of the generated mesh based on curvature.
+Higher values reduce polygon count by merging nearly flat areas, while
+smaller values preserve more detail.
+A value of <code class="docutils literal notranslate"><span class="pre">0.0</span></code> disables adaptivity and produces a uniform mesh density.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>The resulting mesh extracted from the grid’s isosurface.
+The mesh follows the region where the grid’s scalar values equal the
+specified <em>Threshold</em>, and can be used for further geometry processing or rendering.</p>
+</dd>
+</dl>
+</section>
+</section>

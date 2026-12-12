@@ -1,0 +1,92 @@
+<section id="rotation">
+<h1>Rotation</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Particle System ‣ Rotation</span></p>
+</dd>
+</dl>
+</div>
+<p>These parameters specify how the individual particles are rotated at the start of,
+and during, their lifetime. You can visualize their orientation by setting <em>Display As</em>
+to <em>Axis</em> in the <a class="reference internal" href="?p=physics/particles/emitter/display.html" data-mp="physics/particles/emitter/display.html"><span class="doc">Viewport Display</span></a> panel.</p>
+<dl>
+<dt>Orientation Axis</dt><dd><p>Aligns the X axis of new particles to:</p>
+<dl class="simple">
+<dt>None</dt><dd><p>The global X axis.</p>
+</dd>
+<dt>Normal</dt><dd><p>The emitter’s surface normal.</p>
+</dd>
+<dt>Normal-Tangent</dt><dd><p>The emitter’s surface normal, additionally aligning the particle’s Y axis to the positive V
+direction in the emitter’s active UV map. This makes it possible to deform the emitter
+while keeping particle rotation consistent.</p>
+</dd>
+<dt>Velocity / Hair</dt><dd><p>The particle’s initial velocity vector/hair growth direction.</p>
+</dd>
+<dt>Global X, Y, Z</dt><dd><p>One of the global axes.</p>
+</dd>
+<dt>Object X, Y, Z</dt><dd><p>One of the emitter’s local axes.</p>
+</dd>
+</dl>
+</dd>
+<dt>Randomize</dt><dd><p>How much to randomize the particle’s initial rotation (along all axes).</p>
+</dd>
+<dt>Phase</dt><dd><p>Initial rotation around the particle’s X axis, going from -1 (-180°) to 1 (180°).</p>
+</dd>
+<dt>Randomize Phase</dt><dd><p>Maximum random rotation to add to the <em>Phase</em>, going from 0 (0°) to 2 (360°).</p>
+</dd>
+<dt>Dynamic</dt><dd><p>Whether the particles’ rotation can change over time.</p>
+</dd>
+</dl>
+<section id="angular-velocity">
+<h2>Angular Velocity</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Particle System ‣ Rotation ‣ Angular Velocity</span></p>
+</dd>
+</dl>
+</div>
+<p>Lets you configure if and how particles should spin over time.
+<em>Dynamic</em> needs to be enabled for this to work.</p>
+<dl>
+<dt>Axis</dt><dd><p>The axis to spin around. If this is set to <em>Velocity</em>, <em>Horizontal</em>, or <em>Vertical</em>,
+particles will additionally spin to keep the same orientation relative to their
+direction of movement, even if <em>Amount</em> is zero.</p>
+<dl class="simple">
+<dt>None</dt><dd><p>Spinning is disabled.</p>
+</dd>
+<dt>Velocity</dt><dd><p>Spin around the particle’s velocity vector.</p>
+</dd>
+<dt>Horizontal</dt><dd><p>Spin around the axis that’s horizontal (lying in the global XY plane)
+and perpendicular to the particle’s velocity. Particles moving along the
+global Z axis won’t spin because no unique rotation axis exists in this case.</p>
+</dd>
+<dt>Vertical</dt><dd><p>Spin around the axis that’s perpendicular to both the particle’s velocity
+and the above <em>Horizontal</em> axis. Particles moving along the global Z axis
+won’t spin.</p>
+</dd>
+<dt>Global X, Y, Z</dt><dd><p>Spin around the chosen global axis.</p>
+</dd>
+<dt>Random</dt><dd><p>Spin around a random axis.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>If you use a <a class="reference internal" href="?p=physics/forces/force_fields/types/curve_guide.html" data-mp="physics/forces/force_fields/types/curve_guide.html"><span class="doc">Curve Guide</span></a> and want the
+particles to always point in the direction of the curve, you should set the
+<em>Orientation Axis</em> to <em>Velocity / Hair</em>, enable <em>Dynamic</em>, and set the
+<em>Angular Velocity Axis</em> to <em>Velocity</em>.</p>
+<p>(For a regular object, you’d normally use the <em>Follow Curve</em> option of a
+<a class="reference internal" href="?p=animation/constraints/relationship/follow_path.html" data-mp="animation/constraints/relationship/follow_path.html"><span class="doc">Follow Path Constraint</span></a> or the legacy
+<a class="reference internal" href="?p=modeling/curves/properties/path_animation.html#bpy-types-curve-use-path-follow" data-mp="modeling/curves/properties/path_animation.html"><span class="std std-ref">Follow</span></a> option of the curve itself,
+but these don’t work for particles.)</p>
+</div>
+</dd>
+<dt>Amount</dt><dd><p>How fast to spin around the <em>Axis</em>.</p>
+</dd>
+</dl>
+</section>
+</section>

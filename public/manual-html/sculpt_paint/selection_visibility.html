@@ -1,0 +1,179 @@
+<section id="selection-visibility">
+<h1>Selection &amp; Visibility</h1>
+<section id="selection-masking">
+<h2>Selection Masking</h2>
+<p>If you have a complex mesh, it is sometimes not easy to paint on the intended vertices.
+Suppose you only want to paint on a small area of the Mesh and keep the rest untouched.
+This is where “selection masking” comes into play. When this mode is enabled,
+a brush will only paint on the selected vertices or faces.
+The option is available from the header of the 3D Viewport
+(see icons surrounded by the yellow frame):</p>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_introduction_select.webp" />
+<figcaption>
+<p><span class="caption-text">You can choose between <em>Face Selection masking</em> (left button), <em>Vertex
+selection masking</em> (middle button), and <em>Bone selection</em> (right button). The
+latter is only available when the mesh has an Armature modifier.</span></p>
+</figcaption>
+</figure>
+<p>Selection masking has some advantages over the default paint mode:</p>
+<ul class="simple">
+<li><p>The original mesh edges are shown, even when modifiers are active.</p></li>
+<li><p>You can select and deselect faces instead without the need to switch to Edit Mode.</p></li>
+</ul>
+<section id="details-about-selecting">
+<span id="bpy-paint-vert-select-loop"></span><h3>Details About Selecting</h3>
+<p>The following standard selection operations are supported:</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> – Single faces</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> – Select more or remove them from the selection.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">A</kbd> – All faces, <kbd class="kbd docutils literal notranslate">A</kbd> <kbd class="kbd docutils literal notranslate">A</kbd> to deselect.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">B</kbd> – Box selection.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">C</kbd> – Circle select with brush.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd> – Invert selection.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">L</kbd> – Pick linked (under the mouse cursor).</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd> – Select linked.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadPlus</kbd> – Extend Selection</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadMinus</kbd> – Shrink Selection</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> – Vertex Loop Select</p></li>
+</ul>
+</section>
+<section id="vertex-selection-masking">
+<h3>Vertex Selection Masking</h3>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertex and Weight Paint Modes</p>
+</dd>
+<dt class="field-even">Header<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Vertex Selection</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">2</kbd></p>
+</dd>
+</dl>
+</div>
+<p>In this mode you can select one or more vertices and then paint only on the selection.
+All unselected vertices are protected from unintentional changes.</p>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_introduction_vertex-select.png" />
+<figcaption>
+<p><span class="caption-text">Vertex Selection masking.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="face-selection-masking">
+<span id="bpy-types-mesh-use-paint-mask"></span><h3>Face Selection Masking</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Texture, Vertex, and Weight Paint Modes</p>
+</dd>
+<dt class="field-even">Header<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Paint Mask</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">1</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Face Selection Masking</em> allows you to select faces and limit the paint
+tool to those faces, very similar to Vertex selection masking.</p>
+<figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_introduction_face-select.png" />
+<figcaption>
+<p><span class="caption-text">Face Selection masking.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="hide-unhide-faces">
+<span id="bpy-ops-paint-face-select-hide"></span><span id="bpy-ops-paint-face-vert-reveal"></span><h3>Hide/Unhide Faces</h3>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Texture, Vertex Paint, and Weight Paint Modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Reveal Hidden</span>,
+<span class="menuselection">Select ‣ Hide Selected</span>,
+<span class="menuselection">Select ‣ Hide Unselected</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd>, <kbd class="kbd docutils literal notranslate">H</kbd>, <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_introduction_face-select-hidden.png" />
+<figcaption>
+<p><span class="caption-text">Hidden faces.</span></p>
+</figcaption>
+</figure>
+<p>Faces can be temporarily hidden to limit painting to only the visible parts of the mesh.
+Hidden faces cannot be painted or selected until they are revealed again.
+This can be useful for isolating specific regions of a mesh while painting.</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">H</kbd> – Hide the currently selected faces.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd> – Hide all unselected faces, isolating the current selection.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd> – Reveal all hidden faces.</p></li>
+</ul>
+</section>
+<section id="hide-unhide-vertices">
+<h3>Hide/Unhide Vertices</h3>
+<p>You cannot specifically hide only selected faces in vertex mask selection mode.
+However, the selection is converted when switching selection modes.
+So a common trick is to:</p>
+<ol class="arabic simple">
+<li><p>Switch to Face selection mask mode to have the selection converted to faces.</p></li>
+<li><p>Refine your selection next or just hide the faces.</p></li>
+<li><p>Switch back to Vertex Selection mask mode.</p></li>
+</ol>
+<p>Hiding faces will make sure that vertices that belong to visible faces remain visible.</p>
+</section>
+<section id="the-clipping-region">
+<span id="clipping-region"></span><h3>The Clipping Region</h3>
+<p>To constrain the paint area further you can use the <em>Clipping Region</em>.
+Press <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> and <kbd class="kbd docutils literal notranslate">LMB</kbd>-drag a rectangular area.
+The selected area will be “cut out” as the area of interest.
+The rest of the 3D Viewport gets hidden.</p>
+<figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_introduction_border-select.png" />
+<figcaption>
+<p><span class="caption-text">The Clipping Region is used to select interesting parts for local painting.</span></p>
+</figcaption>
+</figure>
+<p>You make the entire mesh visible again by pressing <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> a second time.</p>
+<p>All paint tools that use the view respect this clipping, including box select, and of course brush strokes.</p>
+<p>There are two helpful reminders that a Clipping Region is used:</p>
+<ol class="arabic simple">
+<li><p>The clipping region is drawn as a gray box in the 3D Viewport</p></li>
+<li><p>The Text Info overlay will state that the perspective is “Clipped”</p></li>
+</ol>
+</section>
+</section>
+<section id="select-linked">
+<span id="bpy-ops-paint-vert-select-linked"></span><h2>Select Linked</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Linked ‣ Linked</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd>, <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Select geometry connected to already selected elements.
+This is often useful when a mesh has disconnected, overlapping parts,
+where isolating it any other way would be tedious.
+Pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd> will deselect linked any linked elements.</p>
+<p>With <kbd class="kbd docutils literal notranslate">L</kbd> you can also select connected geometry directly under the cursor.</p>
+</section>
+</section>

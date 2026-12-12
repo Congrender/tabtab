@@ -1,0 +1,1263 @@
+<section id="gltf-2-0">
+<h1>glTF 2.0</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Category<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Import-Export</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">File ‣ Import/Export ‣ glTF 2.0 (.glb/.gltf)</span></p>
+</dd>
+</dl>
+</div>
+<section id="enabling-add-on">
+<h2>Enabling Add-on</h2>
+<p>This add-on is enabled by default, in case it is not:</p>
+<ol class="arabic simple">
+<li><p>Open Blender and go to <a class="reference internal" href="?p=editors/preferences/addons.html" data-mp="editors/preferences/addons.html"><span class="doc">Add-ons</span></a> section of the <a class="reference internal" href="?p=editors/preferences/index.html" data-mp="editors/preferences/index.html"><span class="doc">Preferences</span></a>.</p></li>
+<li><p>Search “glTF 2.0” and check the <em>Enable Add-on</em> checkbox.</p></li>
+</ol>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>glTF™ (GL Transmission Format) is used for transmission and loading of 3D models
+in web and native applications. glTF reduces the size of 3D models and
+the runtime processing needed to unpack and render those models.
+This format is commonly used on the web, and has support in various 3D engines
+such as Unity3D, Unreal Engine 4, and Godot.</p>
+<p>This importer/exporter supports the following glTF 2.0 features:</p>
+<ul class="simple">
+<li><p>Meshes</p></li>
+<li><p>Gaussian Splatting (via <code class="docutils literal notranslate"><span class="pre">KHR_gaussian_splatting</span></code>, import only for now)</p></li>
+<li><p>Materials (Principled BSDF) and Shadeless (Unlit)</p></li>
+<li><p>Textures</p></li>
+<li><p>Cameras</p></li>
+<li><p>Punctual lights (point, spot, and directional)</p></li>
+<li><p>Extensions (listed below)</p></li>
+<li><p>Extras (custom properties)</p></li>
+<li><p>Animation (keyframe, shape key, and skinning)</p></li>
+</ul>
+</section>
+<section id="meshes">
+<h2>Meshes</h2>
+<p>glTF’s internal structure mimics the memory buffers commonly used by graphics chips
+when rendering in real-time, such that assets can be delivered to desktop, web, or mobile clients
+and be promptly displayed with minimal processing. As a result, quads and n-gons
+are automatically converted to triangles when exporting to glTF.
+Discontinuous UVs and flat-shaded edges may result in moderately higher vertex counts in glTF
+compared to Blender, as such vertices are separated for export.
+Likewise, curves and other non-mesh data are not preserved,
+and must be converted to meshes prior to export.</p>
+<section id="gpu-instances">
+<h3>GPU Instances</h3>
+<p>When the option is enabled in Exporter, instances are exported using the <code class="docutils literal notranslate"><span class="pre">EXT_mesh_gpu_instancing</span></code> extension.
+There are some limitations, at export:</p>
+<ul class="simple">
+<li><p>Instances must be meshes, and don’t have any children themselves</p></li>
+<li><p>Instances must all be children of the same object.</p></li>
+<li><p>This extension doesn’t manage material variation. That means that the generated file may include all instances with
+same materials.</p></li>
+<li><p>Instances detected are objects sharing the same mesh data.</p></li>
+</ul>
+<p>At import, instances are created by creating objects sharing the same mesh data.</p>
+</section>
+</section>
+<section id="materials">
+<h2>Materials</h2>
+<p>The core material system in glTF supports a metal/rough <abbr title="Physically Based Rendering">PBR</abbr> workflow
+with the following channels of information:</p>
+<ul class="simple">
+<li><p>Base Color</p></li>
+<li><p>Metallic</p></li>
+<li><p>Roughness</p></li>
+<li><p>Baked Ambient Occlusion</p></li>
+<li><p>Normal Map (tangent space, +Y up)</p></li>
+<li><p>Emissive</p></li>
+</ul>
+<p>Some additional material properties or types of materials can be expressed using glTF extensions.
+The complete list can be found in <a class="reference internal" href="#extensions">Extensions</a> part of this documentation.</p>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-channels.jpg" />
+<figcaption>
+<p><span class="caption-text">An example of the various image maps available in the glTF 2.0 core format. This is
+the <a class="reference external" href="https://github.com/KhronosGroup/glTF-Sample-Models/tree/main/2.0/WaterBottle" target="_blank" rel="noopener">water bottle sample model</a>
+shown alongside slices of its various image maps.</span></p>
+</figcaption>
+</figure>
+<section id="imported-materials">
+<h3>Imported Materials</h3>
+<p>The glTF material system is different from Blender’s own materials. When a glTF file is imported,
+the add-on will construct a set of Blender nodes to replicate each glTF material as closely as possible.</p>
+<p>The importer supports Metal/Rough PBR (core glTF), Spec/Gloss PBR (<code class="docutils literal notranslate"><span class="pre">KHR_materials_pbrSpecularGlossiness</span></code>)
+and some extension materials. The complete list can be found in <a class="reference internal" href="#extensions">Extensions</a> part of this documentation.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Examining the result of the material import process is a good way to see examples of
+the types of material nodes and settings that can be exported to glTF.</p>
+</div>
+</section>
+<section id="exported-materials">
+<h3>Exported Materials</h3>
+<p>The exporter supports Metal/Rough PBR (core glTF) and Shadeless (<code class="docutils literal notranslate"><span class="pre">KHR_materials_unlit</span></code>) materials.
+It will construct a glTF material based on the nodes it recognizes in the Blender material.
+The material export process handles the settings described below.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When image textures are used by materials, glTF requires that images be in PNG or JPEG format.
+The add-on will automatically convert images from other formats, increasing export time.</p>
+</div>
+<section id="base-color">
+<h4>Base Color</h4>
+<p>The glTF base color is determined by looking for a Base Color input on a Principled BSDF node.
+If the input is unconnected, the input’s default color (the color field next to the unconnected socket)
+is used as the Base Color for the glTF material.</p>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-base-color-solid-green.png" />
+<figcaption>
+<p><span class="caption-text">A solid base color can be specified directly on the node.</span></p>
+</figcaption>
+</figure>
+<p>If an Image Texture node is found to be connected to the Base Color input,
+that image will be used as the glTF base color.</p>
+<figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-base-color-image-hookup.png" />
+<figcaption>
+<p><span class="caption-text">An image is used as the glTF base color.</span></p>
+</figcaption>
+</figure>
+<p>If no texture is connected, the base color can be specified:</p>
+<ul class="simple">
+<li><p>From the Principled BSDF node’s <em>Base Color</em> input, which is the default.</p></li>
+<li><p>From a RGB node connected to the <em>Base Color</em> input.</p></li>
+<li><p>From an Ambient Occlusion node connected to the <em>Base Color</em> input. (The AO socket
+is not used in glTF, but the color output can be used as a base color.)</p></li>
+</ul>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-base-color.png" />
+</figure>
+</section>
+<section id="metallic-and-roughness">
+<h4>Metallic and Roughness</h4>
+<p>These values are read from the Principled BSDF node. If both of these inputs are unconnected,
+the node will display sliders to control their respective values between 0.0 and 1.0,
+and these values will be copied into the glTF.</p>
+<p>When using an image, glTF expects the metallic values to be encoded in the blue (<code class="docutils literal notranslate"><span class="pre">B</span></code>) channel,
+and roughness to be encoded in the green (<code class="docutils literal notranslate"><span class="pre">G</span></code>) channel of the same image.
+If images are connected to the Blender node in a manner that does not follow this convention,
+the add-on may attempt to adapt the image to the correct form during exporting (with an increased export time).</p>
+<p>In the Blender node tree, it is recommended to use a Separate RGB node
+to separate the channels from an Image Texture node, and
+connect the green (<code class="docutils literal notranslate"><span class="pre">G</span></code>) channel to Roughness, and blue (<code class="docutils literal notranslate"><span class="pre">B</span></code>) to Metallic.
+The glTF exporter will recognize this arrangement as matching the glTF standard, and
+that will allow it to simply copy the image texture into the glTF file during export.</p>
+<p>The Image Texture node for this should have its <em>Color Space</em> set to Non-Color.</p>
+<figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-metal-rough.png" />
+<figcaption>
+<p><span class="caption-text">A metallic/roughness image connected in a manner consistent with the glTF standard,
+allowing it to be used verbatim inside an exported glTF file.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="baked-ambient-occlusion">
+<h4>Baked Ambient Occlusion</h4>
+<p>glTF is capable of storing a baked ambient occlusion map.
+Currently there is no arrangement of nodes that causes Blender
+to use such a map in exactly the same way as intended in glTF.
+However, if the exporter finds a custom node group by the name of <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Material</span> <span class="pre">Output</span></code>, and
+finds an input named <code class="docutils literal notranslate"><span class="pre">Occlusion</span></code> on that node group,
+it will look for an Image Texture attached there to use as the occlusion map in glTF.
+The effect need not be shown in Blender, as Blender has other ways of showing ambient occlusion,
+but this method will allow the exporter to write an occlusion image to the glTF.
+This can be useful to real-time glTF viewers, particularly on platforms where there
+may not be spare power for computing such things at render time.</p>
+<figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-occlusion-only.png" />
+<figcaption>
+<p><span class="caption-text">A pre-baked ambient occlusion map, connected to a node that doesn’t render but will export to glTF.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you enable Shader Editor Add-ons in preferences, you will be able to add this custom node group from Menu:
+Add &gt; Output &gt; glTF Material Output</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_addon-preferences-shader.png" />
+</figure>
+</div>
+<p>glTF stores occlusion in the red (<code class="docutils literal notranslate"><span class="pre">R</span></code>) channel, allowing it to optionally share
+the same image with the roughness and metallic channels.</p>
+<figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-orm-hookup.png" />
+<figcaption>
+<p><span class="caption-text">This combination of nodes mimics the way glTF packs occlusion, roughness, and
+metallic values into a single image.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The Cycles render engine has a Bake panel that can be used to bake
+ambient occlusion maps. The resulting image can be saved and connected
+directly to the <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Material</span> <span class="pre">Output</span></code> node.</p>
+</div>
+</section>
+<section id="normal-map">
+<h4>Normal Map</h4>
+<p>To use a normal map in glTF, connect an Image Texture node’s color output
+to a Normal Map node’s color input, and then connect the Normal Map normal output to
+the Principled BSDF node’s normal input. The Image Texture node
+for this should have its <em>Color Space</em> property set to Non-Color.</p>
+<p>The Normal Map node must remain on its default property of Tangent Space as
+this is the only type of normal map currently supported by glTF.
+The strength of the normal map can be adjusted on this node.
+The exporter is not exporting these nodes directly, but will use them to locate
+the correct image and will copy the strength setting into the glTF.</p>
+<figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-normal.png" />
+<figcaption>
+<p><span class="caption-text">A normal map image connected such that the exporter will find it and copy it
+to the glTF file.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The Cycles render engine has a Bake panel that can be used to bake
+tangent-space normal maps from almost any other arrangement of normal vector nodes.
+Switch the Bake type to Normal. Keep the default space settings
+(space: Tangent, R: +X, G: +Y, B: +Z) when using this bake panel for glTF.
+The resulting baked image can be saved and plugged into to a new material using
+the Normal Map node as described above, allowing it to export correctly.</p>
+<p>See: <a class="reference internal" href="?p=render/cycles/baking.html" data-mp="render/cycles/baking.html"><span class="doc">Cycles Render Baking</span></a></p>
+</div>
+</section>
+<section id="emissive">
+<h4>Emissive</h4>
+<p>An Image Texture node can be connected to the Emission input on the Principled BSDF node
+to include an emissive map with the glTF material. Alternatively, the Image Texture node
+can be connected to an Emission shader node, and optionally combined with properties
+from a Principled BSDF node by way of an Add Shader node.</p>
+<p>If the emissive map is alone in the material, it is best to set the Base Color default
+to black, and the Roughness default to 1.0. This minimizes the influence of the other
+channels if they are not needed.</p>
+<figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-emissive.png" />
+<figcaption>
+<p><span class="caption-text">This arrangement is supported for backwards compatibility. It is simpler to use
+the Principled BSDF node directly.</span></p>
+</figcaption>
+</figure>
+<p>If any component of emissiveFactor is &gt; 1.0, <code class="docutils literal notranslate"><span class="pre">KHR_materials_emissive_strength</span></code> extension will be used.</p>
+</section>
+<section id="clearcoat">
+<h4>Clearcoat</h4>
+<p>When the <em>Clearcoat</em> input on the Principled BSDF node has a nonzero default value or
+Image Texture node connected, the <code class="docutils literal notranslate"><span class="pre">KHR_materials_clearcoat</span></code> glTF extension will be
+included in the export. This extension will also include a value or Image Texture
+from the <em>Clearcoat Roughness</em> input if available.</p>
+<p>If Image Textures are used, glTF requires that the clearcoat values be written to
+the red (<code class="docutils literal notranslate"><span class="pre">R</span></code>) channel, and <em>Clearcoat Roughness</em> to the green (<code class="docutils literal notranslate"><span class="pre">G</span></code>) channel.
+If monochrome images are connected, the exporter will remap them to these color channels.</p>
+<p>The <em>Clearcoat Normal</em> input accepts the same kinds of inputs as the base Normal input,
+specifically a tangent-space normal map with +Y up, and a user-defined strength.
+This input can reuse the same normal map that the base material is using,
+or can be assigned its own normal map, or can be left disconnected for a smooth coating.</p>
+<p>All Image Texture nodes used for clearcoat shading should have their <em>Color Space</em> set to Non-Color.</p>
+<figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-clearcoat.png" />
+<figcaption>
+<p><span class="caption-text">An example of a complex clearcoat application that will export correctly to glTF.
+A much simpler, smooth coating can be applied from just the Principled BSDF node alone.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="sheen">
+<h4>Sheen</h4>
+<p>If a Sheen Roughness Texture is used, glTF requires the values be written to the alpha (<code class="docutils literal notranslate"><span class="pre">A</span></code>) channel.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-sheen.png" />
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Sheen BSDF node is only available on Cycles render engine.
+You may have to temporary switch to Cycles to add this node, and get back to EEVEE.</p>
+</div>
+</section>
+<section id="specular">
+<h4>Specular</h4>
+<p>When the <em>Specular IOR Level</em> or <em>Specular Tint</em> input of Principled BSDF node have a non default value or
+Image Texture node connected, the <code class="docutils literal notranslate"><span class="pre">KHR_materials_specular</span></code> glTF extension will be
+included in the export.</p>
+</section>
+<section id="anisotropy">
+<h4>Anisotropy</h4>
+<p>Anisotropic textures and data need to be converted at export, and at import.</p>
+<p>At import, some nodes are created to manage this conversion</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material_anisotropy.png" />
+</figure>
+<p>At export, this exact same nodes are detected, and used to export data.</p>
+<p>At export, you can also plug some grayscale textures for <em>Anisotropic</em> and <em>Anisotropic Rotation</em> sockets.
+Then, exporter will convert these texture into a glTF compatible texture.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material_anisotropy-grayscale-texture.png" />
+</figure>
+<p>Note that the <em>tangent</em> socket must be linked to a <em>tangent</em> node, with UVMap.
+The chosen UVMap must be the UVMap of the Normal Map.</p>
+</section>
+<section id="transmission">
+<h4>Transmission</h4>
+<p>When the Transmission input on the Principled BSDF node has a nonzero default value or
+Image Texture node connected, the <code class="docutils literal notranslate"><span class="pre">KHR_materials_transmission</span></code> glTF extension will be
+included in the export. When a texture is used, glTF stores the values in the red (<code class="docutils literal notranslate"><span class="pre">R</span></code>) channel.
+The <em>Color Space</em> should be set to Non-Color.</p>
+<p>Transmission is different from alpha blending, because transmission allows full-strength specular reflections.
+In glTF, alpha blending is intended to represent physical materials that are partially missing from
+the specified geometry, such as medical gauze wrap. Transmission is intended to represent physical materials
+that are solid but allow non-specularly-reflected light to transmit through the material, like glass.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The material’s base roughness can be used to blur the transmission, like frosted glass.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Typically the alpha blend mode of a transmissive material should remain “Opaque”,
+the default setting, unless the material only partially covers the specified geometry.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In real-time engines where transmission is supported, various technical limitations in
+the engine may determine which parts of the scene are visible through the transmissive surface.
+In particular, transmissive materials may not be visible behind other transmissive materials.
+These limitations affect physically-based transmission, but not alpha-blended non-transmissive materials.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you want to enable refraction on your model, <code class="docutils literal notranslate"><span class="pre">KHR_materials_transmission</span></code> must also
+be used in addition with <code class="docutils literal notranslate"><span class="pre">KHR_materials_volume</span></code>. See the dedicated <em>Volume</em> part of
+the documentation.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Transmission is complex for real-time rendering engines to implement,
+and support for the <code class="docutils literal notranslate"><span class="pre">KHR_materials_transmission</span></code> glTF extension is not yet widespread.</p>
+</div>
+</section>
+<section id="ior">
+<h4>IOR</h4>
+<p>At import, there are two different situation:</p>
+<ul class="simple">
+<li><p>if <code class="docutils literal notranslate"><span class="pre">KHR_materials_ior</span></code> is not set, IOR value of Principled BSDF node is set to 1.5,
+that is the glTF default value of IOR.</p></li>
+<li><p>If set, the <code class="docutils literal notranslate"><span class="pre">KHR_materials_ior</span></code> is used to set the IOR value of Principled BSDF.</p></li>
+</ul>
+<p>At export, IOR is included in the export only if one of these extensions are also used:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_transmission</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_volume</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_specular</span></code></p></li>
+</ul>
+<p>IOR of 1.5 are not included in the export, because this is the default glTF IOR value.</p>
+</section>
+<section id="volume">
+<h4>Volume</h4>
+<p>Volume can be exported using a Volume Absorption node, linked to Volume socket of Output node.
+Data will be exported using the <code class="docutils literal notranslate"><span class="pre">KHR_materials_volume</span></code> extension.</p>
+<ul class="simple">
+<li><p>For volume to be exported, some <em>transmission</em> must be set on Principled BSDF node.</p></li>
+<li><p>Color of Volume Absorption node is used as glTF attenuation color. No texture is allowed for this property.</p></li>
+<li><p>Density of Volume Absorption node is used as inverse of glTF attenuation distance.</p></li>
+<li><p>Thickness can be plugged into the Thickness socket of custom group node <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Material</span> <span class="pre">Output</span></code>.</p></li>
+<li><p>If a texture is used for thickness, it must be plugged on (<code class="docutils literal notranslate"><span class="pre">G</span></code>) Green channel of the image.</p></li>
+</ul>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-volume.png" />
+</figure>
+</section>
+<section id="dispersion">
+<h4>Dispersion</h4>
+<p>Dispersion can be exported only if the material also uses the <code class="docutils literal notranslate"><span class="pre">KHR_materials_volume</span></code> extension.
+Data will be exported using the <code class="docutils literal notranslate"><span class="pre">KHR_materials_dispersion</span></code> extension.
+The dispersion socket of the custom group node <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Material</span> <span class="pre">Output</span></code> is used for this extension.</p>
+</section>
+<section id="iridescence">
+<h4>Iridescence</h4>
+<p>Iridescence can be exported using the <code class="docutils literal notranslate"><span class="pre">KHR_materials_iridescence</span></code> extension.
+Data will be exported using the following nodes:</p>
+<ul class="simple">
+<li><p>Iridescence Thickness Maximum can be plugged into the
+Thickness socket of custom group node <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Material</span> <span class="pre">Output</span></code>.
+If a texture is used, it must be plugged on (<code class="docutils literal notranslate"><span class="pre">R</span></code>) Red channel of the image.</p></li>
+<li><p>Iridescence IOR can be plugged into the Thin Film IOR socket of Principled BSDF node.</p></li>
+<li><p>Iridescence Factor can be plugged into the thickness socket of Principled BSDF node.</p></li>
+<li><p>Iridescence Maximum Thickness can be plugged into the Iridescence Thickness Maximum socket of custom
+group node <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Material</span> <span class="pre">Output</span></code></p></li>
+<li><p>Texture for Iridescence Factor can be plugged on (<code class="docutils literal notranslate"><span class="pre">R</span></code>) Red channel of an image plugged into this socket.
+You can use a Multiply node to multiply this texture with the Iridescence Factor value.</p></li>
+<li><p>Texture for Iridescence Thickness can be plugged on (<code class="docutils literal notranslate"><span class="pre">G</span></code>) Green channel of an image,
+used as a mix factor for thickness between Minimum and Maximum thickness.</p></li>
+</ul>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-iridescence.png" />
+</figure>
+</section>
+<section id="gltf-variants">
+<h4>glTF Variants</h4>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For a full Variants experience, you have to enable UI in Add-on preferences</p>
+<blockquote>
+<div><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_addon-preferences-variant.png" />
+</figure>
+</div></blockquote>
+</div>
+<p>There are two location to manage glTF Variants in Blender</p>
+<ul class="simple">
+<li><p>In 3D View, on <code class="docutils literal notranslate"><span class="pre">glTF</span> <span class="pre">Variants</span></code> tab</p></li>
+<li><p>For advanced settings, in Mesh Material Properties (see Advanced glTF Variant checks)</p></li>
+</ul>
+<p>The main concept to understand for using Variants,
+is that each material slot will be used as equivalent of a glTF primitive.</p>
+</section>
+<section id="gltf-variants-switching">
+<h4>glTF Variants switching</h4>
+<p>After importing a glTF file including <code class="docutils literal notranslate"><span class="pre">KHR_materials_variants</span></code> extension, all variants can be displayed.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material_variants-switch.png" />
+</figure>
+<p>You can switch Variant, by <em>selecting</em> the variant you want to display, then clicking on <em>Display Variant</em>.</p>
+<p>You can switch to default materials (when no Variant are used), by clicking on <em>Reset to default</em>.</p>
+</section>
+<section id="gltf-variants-creation">
+<h4>glTF Variants creation</h4>
+<p>You can add a new Variant by clicking <span class="bl-icons-add"></span> at right of the Variant list.
+Then you can change the name by double-clicking.</p>
+<p>After changing Materials in Material Slots, you can assign current materials to the active Variant using
+<em>Assign to Variant</em>.</p>
+<p>You can also set default materials using <em>Assign as Original</em>.
+These materials will be exported as default material in glTF.
+This are materials that will be displayed by any viewer that don’t manage <code class="docutils literal notranslate"><span class="pre">KHR_materials_variants</span></code> extension.</p>
+</section>
+<section id="advanced-gltf-variant-checks">
+<h4>Advanced glTF Variant checks</h4>
+<p>If you want to check primitive by primitive, what are Variants used, you can go to Mesh Material Properties.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material_variants-detail.png" />
+</figure>
+<p>The <em>glTF Material Variants</em> tab refers to the active material Slot and Material used by this slot.
+You can see every Variants that are using this material for the given Slot/Primitive.</p>
+<p>You can also assign material to Variants from this tab, but recommendation is to perform it from 3D View tab.</p>
+</section>
+<section id="double-sided-backface-culling">
+<h4>Double-Sided / Backface Culling</h4>
+<p>For materials where only the front faces will be visible, turn on <em>Backface Culling</em> (Camera) in
+the <em>Settings</em> panel of an EEVEE material. When using other engines (Cycles, Workbench)
+you can temporarily switch to EEVEE to configure this setting, then switch back.</p>
+<p>Leave this box unchecked for double-sided materials.</p>
+<figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-backface-culling.png" />
+<figcaption>
+<p><span class="caption-text">The inverse of this setting controls glTF’s <code class="docutils literal notranslate"><span class="pre">DoubleSided</span></code> flag.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="alpha-modes">
+<h4>Alpha Modes</h4>
+<p>glTF has three alpha modes, depending on whether the alpha value is always 1, always 0 or
+1, or can be between 0 and 1. The exporter determines the alpha mode automatically from
+the nodes connected to the Alpha socket.</p>
+<dl>
+<dt>Opaque</dt><dd><blockquote>
+<div><p>In <em>opaque mode</em>, the material alpha is always 1.</p>
+</div></blockquote>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-opaque.png" />
+</figure>
+</dd>
+<dt>Mask</dt><dd><p>In <em>mask mode</em>, the material alpha is always 0 or 1. This creates “cutout”
+transparency, where there is a hard edge between opaque and transparent regions, and
+can be used for things like leaves or cloth with holes. To enable this mode, use a Math
+node to round the alpha value to either 0 or 1.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-round-alpha.png" />
+</figure>
+<p>Rounding snaps alpha values that are 0.5 or greater up to 1, and ones below 0.5 down to
+0. It is also possible to use a cutoff value different than 0.5 by using Math nodes to
+do <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">(alpha</span> <span class="pre">&lt;</span> <span class="pre">cutoff)</span></code>.</p>
+<p>Mask mode is essentially the same as EEVEE’s “Alpha Clip” blend mode, but is done with
+shader nodes so it works in other render engines.</p>
+</dd>
+<dt>Blend</dt><dd><p>Materials that use neither of these will use <em>blend mode</em>. Blend mode allows partially
+transparent surfaces that tint the objects seen through them, like layers of colored
+film. However, partial transparency is complex to render, and glTF viewers may show
+visual artifacts in non-trivial scenes that use blend mode.</p>
+<p>To avoid artifacts, it may be a good idea to separate out parts of a model that can use
+opaque or mask mode, and use blend mode only on the parts where it is necessary, or to
+use only a <em>single</em> layer of transparent polygons in front of opaque objects.</p>
+</dd>
+</dl>
+</section>
+<section id="uv-mapping">
+<h4>UV Mapping</h4>
+<p>Control over UV map selection and transformations is available by connecting a UV Map node
+and a Mapping node to any Image Texture node.</p>
+<p>Settings from the Mapping node are exported using a glTF extension named <code class="docutils literal notranslate"><span class="pre">KHR_texture_transform</span></code>.
+There is a mapping type selector across the top. <em>Point</em> is the recommended type for export.
+<em>Texture</em> and <em>Vector</em> are also supported. The supported offsets are:</p>
+<ul class="simple">
+<li><p><em>Location</em> - X and Y</p></li>
+<li><p><em>Rotation</em> - Z only</p></li>
+<li><p><em>Scale</em> - X and Y</p></li>
+</ul>
+<p>For the <em>Texture</em> type, <em>Scale</em> X and Y must be equal (uniform scaling).</p>
+<figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-mapping.png" />
+<figcaption>
+<p><span class="caption-text">A deliberate choice of UV mapping.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>These nodes are optional. Not all glTF readers support multiple UV maps or texture transforms.</p>
+</div>
+</section>
+<section id="factors">
+<h4>Factors</h4>
+<p>Any Image Texture nodes may optionally be multiplied with a constant color or scalar.
+These will be written as factors in the glTF file, which are numbers that are multiplied
+with the specified image textures. These are not common.</p>
+<ul class="simple">
+<li><p>Use Math node (multiply) for scalar factors. Use second value as factor</p></li>
+<li><p>Use Mix node (color / multiply) for color factors. Set Factor to 1, and use Color2 (B) as factors</p></li>
+</ul>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-factors.png" />
+</figure>
+</section>
+<section id="example">
+<h4>Example</h4>
+<p>A single material may use all of the above at the same time, if desired. This figure shows
+a typical node structure when several of the above options are applied at once:</p>
+<figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-principled.png" />
+<figcaption>
+<p><span class="caption-text">A Principled BSDF material with an emissive texture.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="udim">
+<h4>UDIM</h4>
+<p>UDIM is a way to store multiple textures in a single image file.
+The UDIM system is supported by Blender, but is not supported by glTF.
+When exporting a model that uses UDIM, the add-on will automatically split the
+image into multiple images, one for each tile, and will update the material
+nodes to use the new images.
+All UDIM texture must use the same UV map to be exported.</p>
+</section>
+</section>
+<section id="exporting-a-shadeless-unlit-material">
+<h3>Exporting a Shadeless (Unlit) Material</h3>
+<p>To export an unlit material, mix in a camera ray, and avoid using the Principled BSDF node.</p>
+<figure class="align-default" id="id17">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_material-unlit.png" />
+<figcaption>
+<p><span class="caption-text">One of several similar node arrangements that will export
+<code class="docutils literal notranslate"><span class="pre">KHR_materials_unlit</span></code> and render shadeless in Blender.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="lights">
+<h2>Lights</h2>
+<p>The glTF format supports three types of punctual lights: point, spot, and directional (Sun in Blender).
+Blender’s Area light type and World lighting are not supported by glTF, and will be ignored during export.</p>
+<p>To enable light export, make sure to check the <em>Include Punctual Lights</em> option in the exporter.
+This will use the <code class="docutils literal notranslate"><span class="pre">KHR_lights_punctual</span></code> glTF extension.</p>
+<section id="light-color">
+<h3>Light Color</h3>
+<p>The color of a glTF light is determined by the product of:</p>
+<ul class="simple">
+<li><p>The color field on the light object, and</p></li>
+<li><p>The color output of an Emission shader node,
+if the light is using nodes and has an Emission shader connected to its output.</p></li>
+</ul>
+<p>If you are using EEVEE render engine, only the color field on the light object is used,
+and Emission shader node is ignored. (This reflects Viewport rendering)</p>
+</section>
+<section id="light-intensity">
+<h3>Light Intensity</h3>
+<p>For Sun lights, the intensity is determined by the strength field on the light object.
+For Point and Spot lights, the intensity can also be determined by the Strength socket of a Light Falloff Node.</p>
+<p>If you are using EEVEE render engine, the node setup will be ignored,
+and only the strength field on the light object is used.</p>
+</section>
+</section>
+<section id="extensions">
+<h2>Extensions</h2>
+<p>The core glTF 2.0 format can be extended with extra information, using glTF extensions.
+This allows the file format to hold details that were not considered universal at the time of first publication.
+Not all glTF readers support all extensions, but some are fairly common.</p>
+<p>Certain Blender features can only be exported to glTF via these extensions.
+The following <a class="reference external" href="https://github.com/KhronosGroup/glTF/tree/main/extensions" target="_blank" rel="noopener">glTF 2.0 extensions</a>
+are supported directly by this add-on:</p>
+<p class="rubric">Import</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_pbrSpecularGlossiness</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_clearcoat</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_transmission</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_unlit</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_emissive_strength</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_volume</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_sheen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_specular</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_anisotropy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_dispersion</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_ior</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_variants</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_lights_punctual</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_texture_transform</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_mesh_quantization</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXT_mesh_gpu_instancing</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXT_meshopt_compression</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_meshopt_compression</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_animation_pointer</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXT_texture_webp</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_texture_basisu</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_gaussian_splatting</span></code></p></li>
+</ul>
+<p class="rubric">Export</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_draco_mesh_compression</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_lights_punctual</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_clearcoat</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_transmission</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_unlit</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_emissive_strength</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_volume</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_sheen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_specular</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_anisotropy</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_dispersion</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_ior</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_materials_variants</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_texture_transform</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXT_mesh_gpu_instancing</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXT_meshopt_compression</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_meshopt_compression</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_animation_pointer</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXT_texture_webp</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KHR_texture_basisu</span></code></p></li>
+</ul>
+<section id="third-party-gltf-extensions">
+<h3>Third-party glTF Extensions</h3>
+<p>It is possible for Python developers to add Blender support for additional glTF extensions by writing their
+own third-party add-on, without modifying this glTF add-on. For more information, <a class="reference external" href="https://github.com/KhronosGroup/glTF-Blender-IO/tree/main/example-addons/" target="_blank" rel="noopener">see the example on GitHub</a> and if needed,
+<a class="reference external" href="https://github.com/KhronosGroup/glTF/blob/main/extensions/Prefixes.md" target="_blank" rel="noopener">register an extension prefix</a>.</p>
+</section>
+</section>
+<section id="custom-properties">
+<h2>Custom Properties</h2>
+<p>Custom properties are always imported, and will be exported from most objects
+if the <span class="menuselection">Include ‣ Custom Properties</span> option is selected before export.
+These are stored in the <code class="docutils literal notranslate"><span class="pre">extras</span></code> field on the corresponding object in the glTF file.</p>
+<p>Unlike glTF extensions, custom properties (extras) have no defined namespace,
+and may be used for any user-specific or application-specific purposes.</p>
+</section>
+<section id="animations">
+<h2>Animations</h2>
+<p>A glTF animation changes the transforms of objects or pose bones, or the values of shape keys.
+One animation can affect multiple objects, and there can be multiple animations in a glTF file.</p>
+<section id="import">
+<h3>Import</h3>
+<p>Imported models are set up so that the first animation in the file is playing automatically.
+Scrub the Timeline to see it play.</p>
+<p>When the file contains multiple animations, the rest will be organized using
+the <a class="reference internal" href="?p=editors/nla/tracks.html" data-mp="editors/nla/tracks.html"><span class="doc">Nonlinear Animation editor</span></a>. Each animation
+becomes an action stashed to an NLA track. The track name is the name of the glTF animation.
+To make the animation within that track visible, click Solo (star icon) next to the track you want to play.</p>
+<figure class="align-default" id="id18">
+<span id="fig-gltf-solo-track"></span><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_animation-solo-track.png" />
+<figcaption>
+<p><span class="caption-text">This is the <a class="reference external" href="https://github.com/KhronosGroup/glTF-Sample-Models/tree/main/2.0/Fox" target="_blank" rel="noopener">fox sample model</a>
+showing its “Run” animation.</span></p>
+</figcaption>
+</figure>
+<p>If an animation affects multiple objects, it will be broken up into multiple parts.
+The part of the animation that affects one object becomes an action stashed on that object.
+Use the track names to tell which actions are part of the same animation.
+To play the whole animation, you need to enable Solo (star icon) for all its tracks.</p>
+<p>Each animation will be imported as a single action, with multiple slots if the animation affects multiple objects.
+One slot will be created for TRS, one for shape keys, etc…</p>
+<p>You can find more information about action slots in <a class="reference internal" href="?p=animation/actions.html" data-mp="animation/actions.html"><span class="doc">Animation</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is currently no way to see the non-animated pose of a model that had animations.</p>
+</div>
+<p>You can also use the animation switcher that can be found in <a class="reference internal" href="?p=editors/dope_sheet/index.html" data-mp="editors/dope_sheet/index.html"><span class="doc">Dope Sheet editor</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You have to enable UI in Add-on preferences for seeing the animation switcher</p>
+<blockquote>
+<div><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_scene-gltf2_addon-preferences-animation.png" />
+</figure>
+</div></blockquote>
+</div>
+<p>You can switch all animation imported. It automatically enables Solo (star icon) for all needed tracks.
+It also reset non animated object to Rest transformation.</p>
+</section>
+<section id="export">
+<h3>Export</h3>
+<p>You can export animations using different ways. How glTF animations are made from actions / NLA is controlled by
+the <span class="menuselection">Animation ‣ Mode</span> export option.</p>
+<section id="actions-default">
+<h4>Actions (default)</h4>
+<p>An action will be exported if it is the active action on an object, or it is stashed to an NLA track
+(e.g. with the <em>Stash</em> or <em>Push Down</em> buttons in the <a class="reference internal" href="?p=editors/dope_sheet/modes/action.html" data-mp="editors/dope_sheet/modes/action.html"><span class="doc">Action Editor</span></a>).
+Actions which are <strong>not</strong> associated with an object in one of these ways are <strong>not exported</strong>.
+If you have multiple actions you want to export, make sure they are stashed!</p>
+<p>A glTF animation can have a name, which is the action name by default. You can override it
+by renaming its NLA track from <code class="docutils literal notranslate"><span class="pre">NLATrack</span></code>/<code class="docutils literal notranslate"><span class="pre">[Action</span> <span class="pre">Stash]</span></code> to the name you want to use.
+For example, the Fig. <a class="reference internal" href="#fig-gltf-solo-track"><span class="std std-ref">fox model</span></a> will export with three animations,
+“Survey”, “Walk”, and “Run”.
+If you rename two tracks on two different objects to the same name, they will become part
+of the same glTF animation and will play together.</p>
+<p>The importer organizes actions so they will be exported correctly with this mode.</p>
+<p>This mode is useful if you are exporting for game engine, with an animation library of a character.
+Each action must be on its own NLA track.</p>
+<p>Before Blender 4.4, tracks were merged regarding their name.
+With Blender 4.4, and the introduction of slotted actions, this default behavior has been changed.
+Now, tracks are merged by the action they are using, and not by their name.
+You can find more information about action slots in <a class="reference internal" href="?p=animation/actions.html" data-mp="animation/actions.html"><span class="doc">Animation</span></a>.</p>
+</section>
+<section id="active-actions-merged">
+<h4>Active Actions merged</h4>
+<p>In this mode, the NLA organization is not used, and only one animation is exported using
+the active actions on all objects.</p>
+</section>
+<section id="nla-tracks">
+<h4>NLA Tracks</h4>
+<p>In this mode, each NLA Track will be export as an independent glTF animation.
+This mode is useful if you are using Strip modifiers, or if you get multiple action on a same Track.</p>
+<p>If you rename two tracks on two different objects to the same name, they will become part
+of the same glTF animation and will play together.</p>
+</section>
+<section id="scene">
+<h4>Scene</h4>
+<p>Using <a class="reference internal" href="#scene">Scene</a> option, animations will be exported as you can see them in viewport.
+You can choose to export a single glTF animation, or each object separately.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remember only certain types of animation are supported:</p>
+<ul class="simple">
+<li><p>Object transform (location, rotation, scale)</p></li>
+<li><p>Pose bones</p></li>
+<li><p>Shape key values</p></li>
+</ul>
+<p>Animation of other properties, like physics, lights, or materials, will be ignored.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In order to sample shape key animations controlled by drivers using bone transformations,
+they must be on a mesh object that is a direct child of the bones’ armature.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only <a class="reference internal" href="#actions-default">Actions (default)</a> and <a class="reference internal" href="#active-actions-merged">Active Actions merged</a> mode can handle not sampled animations.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="animation-pointer">
+<h2>Animation Pointer</h2>
+<p>Animation Pointer is a way to export some properties of a material, or a light, or a camera, as an animation.
+This is an experimental feature.</p>
+<p>Custom Properties (extras in glTF) can be animated, but only for 1 composant data for now (float, int, bool).</p>
+</section>
+<section id="gaussian-splatting">
+<h2>Gaussian Splatting</h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">KHR_gaussian_splatting</span></code> extension allows importing Gaussian Splatting assets.
+Currently, this is supported for import only.</p>
+</section>
+<section id="file-format-variations">
+<h2>File Format Variations</h2>
+<p>The glTF specification identifies different ways the data can be stored.
+The importer handles all of these ways. The exporter will ask the user to
+select one of the following forms:</p>
+<section id="gltf-binary-glb">
+<h3>glTF Binary (<code class="docutils literal notranslate"><span class="pre">.glb</span></code>)</h3>
+<p>This produces a single <code class="docutils literal notranslate"><span class="pre">.glb</span></code> file with all mesh data, image textures, and
+related information packed into a single binary file.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Using a single file makes it easy to share or copy the model to other systems and services.</p>
+</div>
+</section>
+<section id="gltf-separate-gltf-bin-textures">
+<h3>glTF Separate (<code class="docutils literal notranslate"><span class="pre">.gltf</span></code> + <code class="docutils literal notranslate"><span class="pre">.bin</span></code> + textures)</h3>
+<p>This produces a JSON text-based <code class="docutils literal notranslate"><span class="pre">.gltf</span></code> file describing the overall structure,
+along with a <code class="docutils literal notranslate"><span class="pre">.bin</span></code> file containing mesh and vector data, and
+optionally a number of <code class="docutils literal notranslate"><span class="pre">.png</span></code> or <code class="docutils literal notranslate"><span class="pre">.jpg</span></code> files containing image textures
+referenced by the <code class="docutils literal notranslate"><span class="pre">.gltf</span></code> file.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Having an assortment of separate files makes it much easier for a user to
+go back and edit any JSON or images after the export has completed.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Be aware that sharing this format requires sharing all of these separate files
+together as a group.</p>
+</div>
+</section>
+<section id="gltf-embedded-gltf">
+<h3>glTF Embedded (<code class="docutils literal notranslate"><span class="pre">.gltf</span></code>)</h3>
+<p>This produces a JSON text-based <code class="docutils literal notranslate"><span class="pre">.gltf</span></code> file, with all mesh data and
+image data encoded (using Base64) within the file. This form is useful if
+the asset must be shared over a plain-text-only connection.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This is the least efficient of the available forms, and should only be used when required.
+Available only when you activated it in addon preferences.</p>
+</div>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<section id="id2">
+<h3>Import</h3>
+<dl class="simple">
+<dt>Merge Vertices</dt><dd><p>The glTF format requires discontinuous normals, UVs, and other vertex attributes to be stored as separate vertices,
+as required for rendering on typical graphics hardware.
+This option attempts to combine co-located vertices where possible.
+Currently cannot combine verts with different normals.</p>
+</dd>
+<dt>Shading</dt><dd><p>How normals are computed during import.</p>
+</dd>
+<dt>Lighting Mode</dt><dd><p>Optional backwards compatibility for non-standard render engines. Applies to lights.
+Standard: Physically-based glTF lighting units (cd, lx, nt).
+Unitless: Non-physical, unitless lighting. Useful when exposure controls are not available
+Raw (Deprecated): Blender lighting strengths with no conversion</p>
+</dd>
+</dl>
+<section id="texture">
+<h4>Texture</h4>
+<dl class="simple">
+<dt>Pack Images</dt><dd><p>Pack all images into the blend-file.</p>
+</dd>
+<dt>Import WebP textures</dt><dd><p>If a texture exists in WebP format, loads the WebP texture instead of the fallback png/jpg one.</p>
+</dd>
+<dt>Import KTX textures</dt><dd><p>If a texture exists in KTX format, loads the KTX texture instead of the fallback png/jpg one.</p>
+</dd>
+<dt>Import unused Materials &amp; Textures</dt><dd><p>Import all materials and textures, even if they are not used in the scene.</p>
+</dd>
+</dl>
+</section>
+<section id="bones-skin">
+<h4>Bones &amp; Skin</h4>
+<dl class="simple">
+<dt>Bone Direction</dt><dd><p>Changes the heuristic the importer uses to decide where to place bone tips.
+Note that the Fortune setting may cause inaccuracies in models that use non-uniform scaling.
+Otherwise this is purely aesthetic.
+The default value will not change axis, and is best for re-exporting from Blender.
+This default option will change display mode (adding shape and changing relationship line) to have a better view,
+even if original bones axis are not the most accurate (aesthetically speaking)</p>
+</dd>
+<dt>Guess Original Bind Pose</dt><dd><p>Determines the pose for bones (and consequently, skinned meshes) in Edit Mode.
+When on, attempts to guess the pose that was used to compute the inverse bind matrices.</p>
+</dd>
+<dt>Disable Bone Shape</dt><dd><p>Do not display bone shapes in the 3D View.</p>
+</dd>
+<dt>Bone Shape Scale</dt><dd><p>Scale of the bone shapes in the 3D View.</p>
+</dd>
+</dl>
+</section>
+<section id="pipeline">
+<h4>Pipeline</h4>
+<dl class="simple">
+<dt>Import Scenes as Collections</dt><dd><p>Import glTF scenes as collections. This is the default.
+For single scene import, all objects are created in active collection
+For multiple scenes import, each scene is imported as a collection. Non default scene are excluded from View Layer.
+If there are some orphan nodes (not in any scenes), an Orphan Collection is created (excluded from View Layer too).
+When off, the glTF scene is imported in the Blender active scene.
+Other glTF scenes are imported as new Blender Scenes.</p>
+</dd>
+<dt>Select Imported Objects</dt><dd><p>Select created objects after import.</p>
+</dd>
+<dt>Import Scene Extras</dt><dd><p>Import glTF extras as custom properties, at scene level.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="id3">
+<h3>Export</h3>
+<dl class="simple">
+<dt>Format</dt><dd><p>See: <a class="reference internal" href="#file-format-variations">File Format Variations</a>.</p>
+</dd>
+<dt>Keep Original</dt><dd><p>For glTF Separate file format only. Keep original textures files if possible.
+Warning: if you use more than one texture, where PBR standard requires only one,
+only one texture will be used. This can lead to unexpected results</p>
+</dd>
+<dt>Textures</dt><dd><p>For glTF Separate file format only. Folder to place texture files in. Relative to the gltf-file.</p>
+</dd>
+<dt>Copyright</dt><dd><p>Legal rights and conditions for the model.</p>
+</dd>
+<dt>Remember Export Settings</dt><dd><p>Store export settings in the blend-file,
+so they will be recalled next time the file is opened.</p>
+</dd>
+</dl>
+<section id="include">
+<h4>Include</h4>
+<dl class="simple">
+<dt>Selected Objects</dt><dd><p>Export selected objects only.</p>
+</dd>
+<dt>Visible Objects</dt><dd><p>Export visible objects only.</p>
+</dd>
+<dt>Renderable Objects</dt><dd><p>Export renderable objects only.</p>
+</dd>
+<dt>Active Collection</dt><dd><p>Export objects from active collection only.</p>
+</dd>
+<dt>Include Nested Collections</dt><dd><p>Only when Active Collection is On.
+When On, export recursively objects on nested active collections.</p>
+</dd>
+<dt>Active Scene</dt><dd><p>Export active scene only.</p>
+</dd>
+<dt>Custom Properties</dt><dd><p>Export custom properties as glTF extras.</p>
+</dd>
+<dt>Cameras</dt><dd><p>Export cameras.</p>
+</dd>
+<dt>Punctual Lights</dt><dd><p>Export directional, point, and spot lights. Uses the <code class="docutils literal notranslate"><span class="pre">KHR_lights_punctual</span></code> glTF extension.</p>
+</dd>
+</dl>
+</section>
+<section id="transform">
+<h4>Transform</h4>
+<dl class="simple">
+<dt>Y Up</dt><dd><p>Export using glTF convention, +Y up.</p>
+</dd>
+</dl>
+</section>
+<section id="data-scene-graph">
+<h4>Data - Scene Graph</h4>
+<dl class="simple">
+<dt>Geometry Nodes Instances</dt><dd><p>Export Geometry nodes instances. This feature is experimental.</p>
+</dd>
+<dt>GPU Instances</dt><dd><p>Export using <code class="docutils literal notranslate"><span class="pre">EXT_mesh_gpu_instancing</span></code> extensions.</p>
+</dd>
+<dt>Flatten Object Hierarchy</dt><dd><p>Useful in case of non-decomposable TRS matrix. Only skinned meshes will stay children of armature.</p>
+</dd>
+<dt>Full Collection Hierarchy</dt><dd><p>Export collections as empty, keeping full hierarchy. If an object is in multiple collections,
+it will be exported only once, in the first collection it is found.</p>
+</dd>
+</dl>
+</section>
+<section id="data-mesh">
+<h4>Data - Mesh</h4>
+<dl class="simple">
+<dt>Apply Modifiers</dt><dd><p>Export objects using the evaluated mesh, meaning the resulting mesh after all
+<a class="reference internal" href="?p=modeling/modifiers/index.html" data-mp="modeling/modifiers/index.html"><span class="doc">Modifiers</span></a> have been calculated.</p>
+</dd>
+<dt>UVs</dt><dd><p>Export UVs (texture coordinates) with meshes.</p>
+</dd>
+<dt>Normals</dt><dd><p>Export vertex normals with meshes.</p>
+</dd>
+<dt>Tangents</dt><dd><p>Export vertex tangents with meshes.</p>
+</dd>
+<dt>Attributes</dt><dd><p>Export Attributes with meshes, when the name starts with underscore.</p>
+</dd>
+<dt>Loose Edges</dt><dd><p>Export loose edges as lines, using the material from the first material slot.</p>
+</dd>
+<dt>Loose Points</dt><dd><p>Export loose points as glTF points, using the material from the first material slot.</p>
+</dd>
+<dt>Shared Accessor</dt><dd><p>For triangles, use shared accessor for indices. This is more efficient (smaller files when you have lots of
+materials).</p>
+</dd>
+</dl>
+</section>
+<section id="data-mesh-vertex-color">
+<h4>Data - Mesh - Vertex Color</h4>
+<dl class="simple">
+<dt>Use Vertex Color</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Material<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export vertex color when used in material node tree as Base Color multiplier.
+This is the default, and the most accurate regarding glTF specification.</p>
+</dd>
+<dt class="field-even">Active<span class="colon">:</span></dt>
+<dd class="field-even"><p>Export active vertex colors, even if not used in material node tree.
+A fully compliant glTF viewer should display this VC as Base Color multiplier.</p>
+</dd>
+<dt class="field-odd">Name<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export vertex color with the given name.
+A fully compliant glTF viewer should display this VC as Base Color multiplier.</p>
+</dd>
+<dt class="field-even">None<span class="colon">:</span></dt>
+<dd class="field-even"><p>Do not export vertex color.</p>
+</dd>
+</dl>
+</dd>
+<dt>Export all vertex colors</dt><dd><p>Export all vertex colors, additional VC will be COLOR_1, COLOR_2, etc.</p>
+</dd>
+<dt>Export active vertex color when no material</dt><dd><p>Export active vertex color when no material is assigned to the object.</p>
+</dd>
+</dl>
+</section>
+<section id="data-material">
+<h4>Data - Material</h4>
+<dl class="simple">
+<dt>Materials</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Export<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export full materials, including all textures and shaders from node tree.</p>
+</dd>
+<dt class="field-even">Placeholder<span class="colon">:</span></dt>
+<dd class="field-even"><p>Export only the material placeholder, without any texture or shader.
+Primitives are not merged, so material slot information is kept.</p>
+</dd>
+<dt class="field-odd">Viewport<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export only the viewport material (Base Color, Roughness, and Metalness).</p>
+</dd>
+<dt class="field-even">No Export<span class="colon">:</span></dt>
+<dd class="field-even"><p>Does not export materials. Primitives are merged, losing material slot information.</p>
+</dd>
+</dl>
+</dd>
+<dt>Images</dt><dd><p>Output format for images. PNG is lossless and generally preferred, but JPEG might be preferable for
+web applications due to the smaller file size.
+If WebP is chosen, all textures will be saved as WebP, without any png/jpg fallback.
+If None is chosen, materials are exported without textures.</p>
+</dd>
+<dt>Image Quality</dt><dd><p>When exporting jpeg or WebP files, the quality of the exported file.</p>
+</dd>
+<dt>Create Compressed Images</dt><dd><p>Creates WebP or KTX textures for every textures, in addition to the existing texture.
+For already WebP textures, nothing happens.</p>
+</dd>
+<dt>Compressed images Type</dt><dd><p>Choose the type of compressed images to create: WebP or KTX.</p>
+</dd>
+<dt>Compressed Images Fallback</dt><dd><p>For all WebP textures, create a png fallback texture.</p>
+</dd>
+<dt>Unused images</dt><dd><p>Export images that are not used in any material.</p>
+</dd>
+<dt>Unused textures</dt><dd><p>Export texture info (sampler, image, texcoord) that are not used in any material.</p>
+</dd>
+</dl>
+</section>
+<section id="data-shape-keys">
+<h4>Data - Shape Keys</h4>
+<p>Export shape keys (morph targets).</p>
+<dl class="simple">
+<dt>Shape Key Normals</dt><dd><p>Export vertex normals with shape keys (morph targets).</p>
+</dd>
+<dt>Shape Key Tangents</dt><dd><p>Export vertex tangents with shape keys (morph targets).</p>
+</dd>
+</dl>
+</section>
+<section id="data-shape-keys-optimize">
+<h4>Data - Shape Keys - Optimize</h4>
+<dl class="simple">
+<dt>Use Sparse Accessor if better</dt><dd><p>Sparse Accessor will be used if it saves space (if the exported file is smaller)</p>
+</dd>
+<dt>Omitting Sparse Accessor if data is empty</dt><dd><p>If data is empty, omit to export Sparse Accessor. Not all viewer managed it correctly, so this option is Off by
+default</p>
+</dd>
+</dl>
+</section>
+<section id="data-armature">
+<h4>Data - Armature</h4>
+<dl class="simple">
+<dt>Use Rest Position Armature</dt><dd><p>Export Armatures using rest position as joint rest pose. When Off, the current frame pose is used as rest pose.</p>
+</dd>
+<dt>Export Deformation Bones only</dt><dd><p>Export Deformation bones only, not other bones.
+Animation for deformation bones are baked.</p>
+</dd>
+<dt>Remove Armature Object</dt><dd><p>Remove Armature Objects if possible. If some armature(s) have multiple root bones, we can’t remove them.</p>
+</dd>
+<dt>Flatten Bone Hierarchy</dt><dd><p>Useful in case of non-decomposable TRS matrix.</p>
+</dd>
+</dl>
+</section>
+<section id="data-skinning">
+<h4>Data - Skinning</h4>
+<p>Export skinning data</p>
+<dl class="simple">
+<dt>Bone influences</dt><dd><p>How many joint vertex influences will be exported. Models may appear incorrectly in many viewers with value
+different to 4 or 8.</p>
+</dd>
+<dt>Include All Bone Influences</dt><dd><p>Export all joint vertex influences. Models may appear incorrectly in many viewers.</p>
+</dd>
+</dl>
+</section>
+<section id="data-lighting">
+<h4>Data - Lighting</h4>
+<dl class="simple">
+<dt>Lighting Mode</dt><dd><p>Optional backwards compatibility for non-standard render engines. Applies to lights.
+Standard: Physically-based glTF lighting units (cd, lx, nt).
+Unitless: Non-physical, unitless lighting. Useful when exposure controls are not available
+Raw (Deprecated): Blender lighting strengths with no conversion</p>
+</dd>
+</dl>
+</section>
+<section id="data-draco-compression">
+<h4>Data - Draco Compression</h4>
+<p>Compress meshes using Google Draco.</p>
+<dl class="simple">
+<dt>Compression Level</dt><dd><p>Higher compression results in slower encoding and decoding.</p>
+</dd>
+<dt>Quantization Position</dt><dd><p>Higher values result in better compression rates.</p>
+</dd>
+<dt>Normal</dt><dd><p>Higher values result in better compression rates.</p>
+</dd>
+<dt>Texture Coordinates</dt><dd><p>Higher values result in better compression rates.</p>
+</dd>
+<dt>Color</dt><dd><p>Higher values result in better compression rates.</p>
+</dd>
+<dt>Generic</dt><dd><p>Higher values result in better compression rates.</p>
+</dd>
+</dl>
+</section>
+<section id="data-meshopt-compression">
+<h4>Data - Meshopt Compression</h4>
+<p>Compress using Meshoptimizer.</p>
+<dl class="simple">
+<dt>Meshopt Extension</dt><dd><p>Choose between <code class="docutils literal notranslate"><span class="pre">EXT_meshopt_compression</span></code> and <code class="docutils literal notranslate"><span class="pre">KHR_meshopt_compression</span></code> extensions.</p>
+</dd>
+</dl>
+</section>
+<section id="animation">
+<h4>Animation</h4>
+<dl class="simple">
+<dt>Animation mode</dt><dd><p>Animation mode used for export (See <a class="reference internal" href="#animations">Animations</a>)</p>
+</dd>
+</dl>
+</section>
+<section id="animation-bake-merge">
+<h4>Animation - Bake &amp; Merge</h4>
+<dl class="simple">
+<dt>Bake All Objects Animations</dt><dd><p>Useful when some objects are constrained without being animated themselves.</p>
+</dd>
+<dt>Merge Animation</dt><dd><p>Merge animation mode. Can be by Action (using slot), by NLA Track Name, or no merge.
+When merging by NLA Track Name, all animation with the same NLA Track name will be merged.
+When merging by Action, all animations with the same action will be merged.
+When no merge, all animations will be exported as separate animations.</p>
+</dd>
+</dl>
+</section>
+<section id="animation-rest-ranges">
+<h4>Animation - Rest &amp; Ranges</h4>
+<dl class="simple">
+<dt>Use Current Frame as Object Rest Transformations</dt><dd><p>Export the scene in the current animation frame. When off, frame 0 is used as rest transformation for objects.</p>
+</dd>
+<dt>Limit to Playback Range</dt><dd><p>Clips animations to selected playback range.</p>
+</dd>
+<dt>Set all glTF Animation starting at 0</dt><dd><p>Set all glTF Animation starting at 0. Can be useful for looping animation</p>
+</dd>
+<dt>Negative Frames</dt><dd><p>When some frames are in negative range, slide or crop the animation.</p>
+</dd>
+</dl>
+</section>
+<section id="animation-armature">
+<h4>Animation - Armature</h4>
+<dl class="simple">
+<dt>Export all Armature Actions</dt><dd><p>Export all actions, bound to a single armature.
+Warning: Option does not support exports including multiple armatures.</p>
+</dd>
+<dt>Reset pose bones between actions</dt><dd><p>Reset pose bones between each action exported.
+This is needed when some bones are not keyed on some animations.</p>
+</dd>
+</dl>
+</section>
+<section id="animation-shape-keys">
+<h4>Animation - Shape Keys</h4>
+<dl class="simple">
+<dt>Shape Keys Animations</dt><dd><p>Export Shape Keys Animation. Need Shape Keys to be exported (See <a class="reference internal" href="#data-shape-keys">Data - Shape Keys</a>)</p>
+</dd>
+<dt>Reset Shape Keys between actions</dt><dd><p>Reset Shape Keys between each action exported.
+This is needed when some shape keys are not keyed on some animations.</p>
+</dd>
+</dl>
+</section>
+<section id="animation-sampling">
+<h4>Animation - Sampling</h4>
+<p>Apply sampling to all animations. Do not sample animation can lead to wrong animation export.</p>
+<dl class="simple">
+<dt>Sampling Rate</dt><dd><p>How often to evaluate animated values (in frames).</p>
+</dd>
+<dt>Sampling Interpolation Fallback</dt><dd><p>Interpolation chosen for properties that are not keyed (LINEAR or STEP/CONSTANT)</p>
+</dd>
+</dl>
+</section>
+<section id="id4">
+<h4>Animation - Pointer</h4>
+<p>This enables to export some of the materials, light &amp; camera property animations that are valid in glTF.</p>
+<dl class="simple">
+<dt>Animation Pointer (Experimental)</dt><dd><p>Export some of the materials, light &amp; camera property animations that are valid in glTF.
+This is an experimental feature, and not all properties are supported yet.</p>
+</dd>
+<dt>Convert TRS/Weights to Animation Pointer</dt><dd><p>Convert TRS &amp; Shape Keys to animation pointer</p>
+</dd>
+</dl>
+</section>
+<section id="animation-optimize">
+<h4>Animation - Optimize</h4>
+<dl class="simple">
+<dt>Optimize Animation Size</dt><dd><p>Reduce exported file size by removing duplicate keyframes when all identical.</p>
+</dd>
+<dt>Force keeping channel for armature / bones</dt><dd><p>if all keyframes are identical in a rig, force keeping the minimal animation.</p>
+</dd>
+<dt>Force keeping channel for objects</dt><dd><p>if all keyframes are identical for object transformations, force keeping the minimal animation.</p>
+</dd>
+<dt>Disable viewport for other objects</dt><dd><p>When exporting animations, disable viewport for other objects, for performance reasons, when possible.</p>
+</dd>
+</dl>
+</section>
+<section id="animation-filter">
+<h4>Animation - Filter</h4>
+<p>Restrict actions to be exported to the ones matching the filter.</p>
+</section>
+</section>
+</section>
+<section id="collection-exporters">
+<h2>Collection Exporters</h2>
+<p>This exporter can be used as a collection exporter.
+See <a class="reference internal" href="?p=scene_layout/collections/collections.html" data-mp="scene_layout/collections/collections.html"><span class="doc">Collections</span></a> for more information about collections and their exporters.</p>
+<p>Here are the options &amp; specificity for collection export:</p>
+<ul class="simple">
+<li><p>Include part of options are not available for collection exporter (like every other exporter).</p></li>
+<li><p>Custom Properties of the collection are exported as Scene glTF extras.</p></li>
+</ul>
+<p>The <em>Collection</em> panel contains options for choosing the exported scene origin.
+These options are only available for collection exporters, not in the file browser export dialog.</p>
+<dl class="simple">
+<dt>Collection Center</dt><dd><p>Determines which position becomes the origin of the exported scene.
+Exported root objects are translated relative to this position without changing their rotation or scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">World Origin<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the Blender world origin, preserving the objects’ world-space positions.</p>
+</dd>
+<dt class="field-even">Center of Mass<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the average world-space position of the exported root objects’ origins.
+This is not weighted by object mass or based on geometry bounds.</p>
+</dd>
+<dt class="field-odd">Object Position<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the world-space position of the object specified by <em>Center Object</em>.</p>
+</dd>
+<dt class="field-even">Instance Offset<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the collection’s <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-collection-instance-offset" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Instance Offset</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Center Object <span class="guilabel">Object Position</span></dt><dd><p>Object in the current scene whose position becomes the exported scene origin.
+Only the object’s position is used; its rotation and scale do not affect the origin.
+If no valid object is specified, the world origin is used.</p>
+</dd>
+</dl>
+</section>
+<section id="contributing">
+<h2>Contributing</h2>
+<p>This importer/exporter is developed through
+the <a class="reference external" href="https://github.com/KhronosGroup/glTF-Blender-IO" target="_blank" rel="noopener">glTF-Blender-IO repository</a>,
+where you can file bug reports, submit feature requests, or contribute code.</p>
+<p>Discussion and development of the glTF 2.0 format itself takes place on
+the Khronos Group <a class="reference external" href="https://github.com/KhronosGroup/glTF" target="_blank" rel="noopener">glTF GitHub repository</a>,
+and feedback there is welcome.</p>
+</section>
+</section>

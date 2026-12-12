@@ -1,0 +1,86 @@
+<span class="target" id="bpy-types-geometrynodemenuswitch"><span id="index-0"></span></span><section id="menu-switch-node">
+<h1>Menu Switch Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Menu Switch Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMenuSwitch.webp" />
+</figure>
+<p>The <em>Menu Switch</em> node outputs one of its inputs based on a selected menu item.
+Only the active input is evaluated, allowing efficient switching between multiple options.</p>
+<p>On top of not evaluating any inactive inputs, which is something all switch nodes do, the
+<em>Menu Switch</em> has the extra functionality that it hides any socket that is connected
+to an inactive input, even if they are indirectly coupled through an <em>Index Switch</em> or
+<em>Switch</em> node. This can be used to hide irrelevant settings from the node interface or
+modifier panel.</p>
+<p>The available menu entries are defined by the user. Menu items can be
+added and removed, as well as renamed and reordered in the editor side
+bar. Renaming a menu entry keeps existing links of the matching input
+socket.</p>
+<p>The menu can be used in node groups and the nodes modifier UI.
+Connecting the menu input with a <em>Group Input</em> node will expose the menu
+as a group input. A menu socket in a node group, reroute node, or other
+pass-through nodes needs to be connected to a <em>Menu Switch</em> node in
+order to work. An unconnected menu socket will show an empty menu by
+default.</p>
+<p>Connecting multiple <em>Menu Switch</em> nodes to the same output
+socket creates a conflict (even when the menu entries are the same).
+To avoid this a menu switch can be wrapped in a node group. Multiple
+node groups of the same type can be connected to the same menu, since
+they contain the same menu switch node.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMenuSwitch_conflict.png" />
+<figcaption>
+<p><span class="caption-text">Conflict caused by connecting different menus.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMenuSwitch_group_wrapper.png" />
+<figcaption>
+<p><span class="caption-text">Same node group can be connected without conflict.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/index_switch.html" data-mp="modeling/geometry_nodes/utilities/index_switch.html"><span class="doc">Index Switch Node</span></a>
+is similar but it exposes the choices as an integer index.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Menu</dt><dd><p>Determines which input socket is passed through to the output.</p>
+</dd>
+</dl>
+<p>One input is created for each menu entry. The input corresponding to the selected menu item
+is evaluated and passed through.</p>
+<p>Menu item labels can be renamed using <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on the socket name or in the node’s <em>Properties</em> panel.</p>
+<p>Additional input sockets can be added by:
+- Dragging a connection onto the empty socket at the bottom of the list.
+- Clicking the <span class="bl-icons-add"></span> icon in the node header.</p>
+<p>Unused inputs are not computed, improving performance in complex node networks.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Type</dt><dd><p>Determines the type of the data that is handled by the node.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Output</dt><dd><p>Outputs the value from the input corresponding to the selected menu item, unchanged.</p>
+</dd>
+</dl>
+<p>For each menu entry, an additional Boolean output is created.
+The output corresponding to the selected item is <em>true</em>, and all others are <em>false</em>.
+These Boolean outputs can be used to trigger different node branches, control visibility,
+or drive conditional operations elsewhere in the node tree.</p>
+</section>
+</section>

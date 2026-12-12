@@ -1,0 +1,87 @@
+<section id="introduction">
+<span id="index-1"></span><span id="index-0"></span><h1>Introduction</h1>
+<p><a class="reference internal" href="?p=glossary/index.html#term-Constraint" data-mp="glossary/index.html"><span class="xref std std-term">Constraints</span></a> (also known as joints) for rigid bodies connect two rigid bodies.
+The physics constraints are meant to be attached to an <a class="reference internal" href="?p=glossary/index.html#term-Empty" data-mp="glossary/index.html"><span class="xref std std-term">Empty</span></a> object.
+The constraint then has fields which can be pointed at the two physics-enabled objects
+which will be bound by the constraint.
+The empty object provides a location and axis for the constraint distinct from the two constrained objects.
+The location of the entity hosting the physics constraint marks a location and
+set of axes on each of the two constrained objects.
+These two anchor points are calculated at the beginning of the animation and their position and
+orientation remain fixed in the <em>local</em> coordinate system of the object for the duration of the animation.
+The objects can move far from the constraint object, but the constraint anchor moves with the object.
+If this feature seems limiting, consider using multiple objects with a non-physics <em>Child of</em> constraint and
+animate the relative location of the child.</p>
+<section id="connect">
+<h2>Connect</h2>
+<p>The quickest way to constrain two objects is to select both and
+click the <em>Connect</em> button in <span class="menuselection">Object ‣ Rigid Body</span>.
+This creates a new empty object (named “Constraint”) with a physics constraint
+already attached and pointing at the two selected objects.</p>
+</section>
+<section id="physics-menu">
+<h2>Physics Menu</h2>
+<p>Also you can create <em>Rigid Body Constraint</em> on one of the two constrained objects with
+<em>Rigid Body Constraint</em> button of the <em>Physics</em> tab in the Properties.
+This constraint is dependent on the object location and rotation on which it was created.
+This way, there are no empty object created for the constraint.
+The role of the empty object is put on this object.
+The constrained object can be then be set as a <em>Passive</em> type for better driving of the constraint.</p>
+<p>Additional parameters appear in the <em>Rigid Body Constraint</em> panel of the <em>Physics</em> tab in the Properties
+for the selected empty object or the one of the two constrained objects with the created constraint.</p>
+</section>
+<section id="common-options">
+<h2>Common Options</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Rigid Body Constraint</span></p>
+</dd>
+</dl>
+</div>
+<section id="settings">
+<h3>Settings</h3>
+<dl class="simple" id="bpy-types-rigidbodyconstraint-enabled">
+<dt>Enabled</dt><dd><p>Specifies whether the constraint is active during the simulation.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rigidbodyconstraint-disable-collisions">
+<dt>Disable Collisions</dt><dd><p>Allows constrained objects to pass through one another.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rigidbodyconstraint-use-breaking">
+<dt>Breakable</dt><dd><p>Allows constraint to break during simulation. Disabled for the <em>Motor</em> constraint.
+This can be used to simulate destruction.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rigidbodyconstraint-breaking-threshold">
+<dt>Threshold</dt><dd><p>Impulse strength that needs to be reached before the constraint breaks.</p>
+</dd>
+</dl>
+</section>
+<section id="limits">
+<span id="bpy-types-rigidbodyconstraint-limit"></span><span id="bpy-types-rigidbodyconstraint-use-limit"></span><h3>Limits</h3>
+<p>By using limits you can constrain objects even more by specifying a translation/rotation range on/around
+respectively one axis (see below for each one individually). To lock one axis, set both limits to 0.</p>
+</section>
+<section id="objects">
+<span id="bpy-types-rigidbodyconstraint-object2"></span><span id="bpy-types-rigidbodyconstraint-object1"></span><h3>Objects</h3>
+<dl class="simple">
+<dt>First</dt><dd><p>First object to be constrained.</p>
+</dd>
+<dt>Second</dt><dd><p>Second object to be constrained.</p>
+</dd>
+</dl>
+</section>
+<section id="override-iterations">
+<span id="bpy-types-rigidbodyconstraint-solver-iterations"></span><span id="bpy-types-rigidbodyconstraint-use-override-solver-iterations"></span><h3>Override Iterations</h3>
+<p>Allows making constraints stronger (more iterations) or weaker (less iterations)
+than specified in the rigid body world.</p>
+<dl class="simple">
+<dt>Iterations</dt><dd><p>Number of constraint solver iterations made per simulation step for this constraint.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

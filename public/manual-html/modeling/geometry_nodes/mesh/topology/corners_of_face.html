@@ -1,0 +1,58 @@
+<section id="corners-of-face-node">
+<span id="bpy-types-geometrynodecornersofface"></span><span id="index-0"></span><h1>Corners of Face Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Corners of Face node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryCornersOfFace.webp" />
+</figure>
+<p>Selects a corner of a face and outputs its index.</p>
+<p>This node is a bit special because it operates in two different domains.
+First, it evaluates a <em>Weight</em> for each corner in the geometry.
+Then, for each item in the context domain, it will:</p>
+<ul class="simple">
+<li><p>Pick a face from the geometry based on the <em>Face Index</em>.</p></li>
+<li><p>Find the corners of this face.</p></li>
+<li><p>Sort these corners by their associated weight.</p></li>
+<li><p>Pick a corner from the above sorted list based on the <em>Sort Index</em>,
+where 0 means the corner with the lowest weight,
+1 means the corner with the second-lowest weight and so on.</p></li>
+<li><p>Output the geometry-wide index of this corner.</p></li>
+</ul>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Face Index</dt><dd><p>The index of the face for which to find the corners.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If this input is not connected, it uses the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">index</span></a>
+of the context item, which means it’s important that the node is evaluated
+in the Face domain.</p>
+</div>
+</dd>
+<dt>Weights</dt><dd><p>The weights of the corners in the geometry. Unlike the other inputs which follow
+the context domain, this one is always evaluated in the Face Corner domain.</p>
+<p>The corners are sorted by their associated weight in ascending order.
+Corners with the same weight are sorted by their index.</p>
+</dd>
+<dt>Sort Index</dt><dd><p>The 0-based index of the corner to select from the face’s sorted corners.
+If this value is outside the range of valid indices, it wraps around.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Corner Index</dt><dd><p>The geometry-wide index of the selected corner. You can pass this to the
+<a class="reference internal" href="?p=modeling/geometry_nodes/utilities/field/evaluate_at_index.html" data-mp="modeling/geometry_nodes/utilities/field/evaluate_at_index.html"><span class="doc">Evaluate at Index Node</span></a> or the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/sample/sample_index.html" data-mp="modeling/geometry_nodes/geometry/sample/sample_index.html"><span class="doc">Sample Index Node</span></a> (with the domain set to Face Corner)
+to retrieve details about the corner.</p>
+</dd>
+<dt>Total</dt><dd><p>The number of corners in the face, which is also its number of edges.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The page for the <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/topology/edges_of_vertex.html" data-mp="modeling/geometry_nodes/mesh/topology/edges_of_vertex.html"><span class="doc">Edges of Vertex Node</span></a> has an example
+of how to work with the different domains.</p>
+</div>
+</section>
+</section>

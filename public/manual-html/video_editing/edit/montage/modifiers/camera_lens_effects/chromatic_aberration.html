@@ -1,0 +1,83 @@
+<section id="chromatic-aberration-modifier">
+<span id="index-0"></span><h1>Chromatic Aberration Modifier</h1>
+<p><em>Chromatic Aberration</em> simulates the dispersion of light caused by a camera lens,
+where different wavelengths (colors) of light are refracted by slightly different amounts.
+This effect produces subtle color fringing near edges or high-contrast transitions
+and can be used for both realistic lens simulation and stylistic distortion effects.</p>
+<p>It can also be combined with other post-processing effects such as
+<a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/vignette.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/vignette.html"><span class="doc">Vignette</span></a> or <a class="reference internal" href="?p=compositing/types/transform/lens_distortion.html" data-mp="compositing/types/transform/lens_distortion.html"><span class="doc">Lens Distortion</span></a>
+to create convincing camera imperfections.</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>Defines the method used to generate the chromatic aberration effect.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Offset<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Offsets individual color channels along the X or Y axis.
+A simple and fast way to create horizontal or vertical color fringing.</p>
+</dd>
+<dt class="field-even">Scale<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scales each color channel differently from the image center,
+creating a radial dispersion effect.</p>
+</dd>
+<dt class="field-odd">Directional Blur<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Blurs color channels along a specific direction to simulate motion-like chromatic smearing.</p>
+</dd>
+<dt class="field-even">Lens Dispersion<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simulates wavelength-dependent refraction through a lens,
+creating realistic radial rainbow edges near the image borders.</p>
+</dd>
+</dl>
+</dd>
+<dt>Axis <span class="guilabel">Offset</span></dt><dd><p>Determines the axis along which channel offsets occur.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Vertical<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies offsets vertically.</p>
+</dd>
+<dt class="field-even">Horizontal<span class="colon">:</span></dt>
+<dd class="field-even"><p>Applies offsets horizontally.</p>
+</dd>
+</dl>
+</dd>
+<dt>Factor</dt><dd><p>Controls the intensity of the aberration.
+Higher values increase the separation between color channels and make the effect more visible.</p>
+</dd>
+<dt>Center <span class="guilabel">Directional Blur</span></dt><dd><p>The pivot point around which directional transformations occur.
+Defined in normalized coordinates (0.0-1.0 across the image).</p>
+</dd>
+<dt>Samples <span class="guilabel">Directional Blur</span></dt><dd><p>Sets the number of samples used to compute the directional blur.
+More samples produce a smoother result but increase computation time.
+The number of samples is <em>2ⁿ</em>, growing exponentially with this input.</p>
+</dd>
+<dt>Fit <span class="guilabel">Lens Dispersion</span></dt><dd><p>Scales the resulting image to fit entirely within the frame,
+avoiding empty borders caused by radial dispersion.</p>
+</dd>
+</dl>
+<section id="mask-input">
+<h2>Mask Input</h2>
+<p>You can mask each modifier to limit the area of the image it affects. This can be done using
+either a <a class="reference internal" href="?p=movie_clip/masking/introduction.html" data-mp="movie_clip/masking/introduction.html"><span class="doc">Mask</span></a> or another strip.</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>Type of input data used for the mask.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Strip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the grayscale representation of another strip’s image.</p>
+</dd>
+<dt class="field-even">Mask<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use a Mask data-block.</p>
+</dd>
+</dl>
+</dd>
+<dt>Mask</dt><dd><p>The Strip or Mask data-block to use.</p>
+</dd>
+<dt>Mask Time <span class="guilabel">Mask Type Only</span></dt><dd><p>How the start frame of the mask is calculated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Relative<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mask animation is offset to the start of the strip.</p>
+</dd>
+<dt class="field-even">Absolute<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mask animation is in sync with the scene frame.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

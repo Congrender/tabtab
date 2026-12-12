@@ -1,0 +1,41 @@
+<section id="volumes">
+<h1>Volumes</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Volumes</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-types-cyclesrendersettings-volume-biased">
+<dt>Biased</dt><dd><p>Default volume rendering algorithm is based on null scattering, which is unbiased and has less artifacts,
+but could be noisier. Biased option uses ray marching, with controls for steps size and max steps.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following only exists for biased ray marching.</p>
+</div>
+<p>Volume <em>Step</em> size is the distance between volume shader samples.
+Cycles automatically estimates this distance based on voxel size in
+volume objects and smoke simulations.</p>
+<p>Render time can be reduced by increasing the step size, at the cost of
+potentially losing some volume detail. For procedural volume shaders
+that add detail, step size can be increased per object, material or world.</p>
+<dl class="simple" id="bpy-types-cyclesrendersettings-volume-step-rate">
+<dt>Step Rate Render <span class="guilabel">Biased</span></dt><dd><p>Global multiplier on the step size for all volumes in renders.
+Increase to reduce render time, at the cost of losing detail.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-volume-preview-step-rate">
+<dt>Viewport <span class="guilabel">Biased</span></dt><dd><p>Global multiplier on the step size for all volumes in the viewport.
+Increase for more responsive viewport rendering.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-volume-max-steps">
+<dt>Max Steps <span class="guilabel">Biased</span></dt><dd><p>Maximum number of steps through the volume before giving up,
+to protect from extremely long render times with big objects or small step sizes.</p>
+</dd>
+</dl>
+</section>

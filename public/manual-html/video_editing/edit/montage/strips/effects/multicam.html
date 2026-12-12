@@ -1,0 +1,59 @@
+<section id="multicam-selector-strip">
+<span id="bpy-types-multicamstrip"></span><h1>Multicam Selector Strip</h1>
+<p>The Multicam Selector strip is used for multi-camera editing.
+Multi-camera editing is when a scene is recorded using multiple cameras from different angles
+and then edited together afterwards.</p>
+<section id="workflow">
+<h2>Workflow</h2>
+<p>The process of multi camera editing can be rather easy in the Video Sequencer if properly setup.
+The following guide shows the basic steps to setup a basic multi camera editing workflow.</p>
+<ol class="arabic">
+<li><p>First you are going to want to add in each of your video strips.</p></li>
+<li><p>Next, you will want to sync all your cameras by either using
+<a class="reference internal" href="?p=video_editing/edit/montage/strips/sound.html" data-mp="video_editing/edit/montage/strips/sound.html"><span class="doc">Audio Waveforms</span></a> or by the movement of objects.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To make syncing strips easier you can group cameras, their audio,
+and their effects together using <a class="reference internal" href="?p=video_editing/edit/montage/meta.html" data-mp="video_editing/edit/montage/meta.html"><span class="doc">Meta Strips</span></a>.</p>
+</div>
+</li>
+<li><p>Split the editor into many <a class="reference internal" href="?p=editors/video_sequencer/preview/index.html" data-mp="editors/video_sequencer/preview/index.html"><span class="doc">Previews</span></a>, one for each input track.
+Then change the <a class="reference internal" href="?p=editors/video_sequencer/preview/sidebar.html#bpy-types-spacesequenceeditor-display-channel" data-mp="editors/video_sequencer/preview/sidebar.html"><span class="std std-ref">Display Channel</span></a>
+of each of the previews to the channel number of the input track.</p></li>
+<li><p>Add a Multicam Selector strip <em>above</em> all the video channel tracks.</p>
+<p>After completing these steps you should get something similar to the following image:</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strips_effects_multicam_example.png" />
+<figcaption>
+<p><span class="caption-text">Multi-camera editing setup.</span></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Now select the Multicam strip, if you take a look at the strip options (in the Sidebar),
+you will notice, that Multicam is a rather simple effect strip:
+It just takes a selected channel as its input. That is all.
+The magic comes with the convenient keyboard layout.</p></li>
+<li><p>When you select the Multicam strip, the keys <kbd class="kbd docutils literal notranslate">1</kbd> to <kbd class="kbd docutils literal notranslate">9</kbd> are mapped to the cut buttons.
+So, select the Multicam strip and start playback and press the keys
+for the correct input while watching the individual cameras.</p></li>
+<li><p>You will end up with a small Multicam Selector strip for every cut.</p></li>
+</ol>
+<p>In reality, it boils down to: watch a few seconds to see, what is coming,
+watch it again and do a rough cut using the number keys.
+Then fine-tune the placement by selecting the outer handles of two neighboring Multicam for A/B rolling.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To improve playback performance enable <a class="reference internal" href="?p=editors/video_sequencer/sequencer/sidebar/proxy.html" data-mp="editors/video_sequencer/sequencer/sidebar/proxy.html"><span class="doc">Proxies</span></a>.</p>
+</div>
+</section>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Source Channel</dt><dd><p>The channel which the Multicam Selector gets its input from.</p>
+</dd>
+<dt>Cut To</dt><dd><p>Cuts the Multicam strip at the current frame and
+changes the <em>Source Channel</em> automatically to the selected channels.</p>
+</dd>
+</dl>
+</section>
+</section>

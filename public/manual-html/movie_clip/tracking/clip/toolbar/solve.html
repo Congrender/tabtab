@@ -1,0 +1,126 @@
+<section id="solve">
+<h1>Solve</h1>
+<section id="plane-track">
+<h2>Plane Track</h2>
+<p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#bpy-ops-clip-create-plane-track" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">Create Plane Track</span></a>.</p>
+</section>
+<section id="id1">
+<h2>Solve</h2>
+<dl id="bpy-types-movietrackingsettings-use-tripod-solver">
+<dt>Tripod</dt><dd><p>Tripod Motion can be used for footage where the camera does not move and only rotates.
+Such footage can’t be tracked with a generic solver approach, and
+it is impossible to determine the actual feature points in space due to a lack of information.
+So this solver will solve only the relative camera rotation and then reproject the feature points into a sphere,
+with the same distance between feature and camera for all feature points.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is special type of camera solver and it behaves different from regular solver.
+It means using more tracks doesn’t imply more accurate solution.
+Having 5-10 tracks on frame is likely what shall be commonly used for this kind of solver.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingsettings-use-keyframe-selection">
+<dt>Keyframe</dt><dd><p>Automatically select keyframes for initial reconstruction.
+This option enables complex algorithms which tries to find a keyframe pair
+with minimal reconstruction error and best scene scale guess.</p>
+</dd>
+</dl>
+<span id="bpy-types-movietrackingobject-keyframe-a"></span><dl id="bpy-types-movietrackingobject-keyframe-b">
+<dt>Keyframe A/B</dt><dd><p>Start (A) and End (B) frame of the range used for reconstruction.</p>
+</dd>
+<dt>Refine</dt><dd><p>Specifies which parameters should be refined during solve.
+Such refining is useful when you are not sure about some camera intrinsics,
+and solver should try to find the best parameter for those intrinsics.
+But you still have to know approximate initial values –
+it will fail to find correct values if they were set completely incorrectly initially.</p>
+<dl class="simple" id="bpy-types-movietrackingsettings-refine-intrinsics-focal-length">
+<dt>Focal Length</dt><dd><p>Refine the camera’s <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/camera.html#bpy-types-movietrackingcamera-focal-length" data-mp="movie_clip/tracking/clip/sidebar/track/camera.html"><span class="std std-ref">Focal Length</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingsettings-refine-intrinsics-principal-point">
+<dt>Optical Center</dt><dd><p>Refine the camera’s <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/camera.html#bpy-types-movietrackingcamera-principal-point" data-mp="movie_clip/tracking/clip/sidebar/track/camera.html"><span class="std std-ref">Optical Center</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingsettings-refine-intrinsics-radial-distortion">
+<dt>Radial Distortion</dt><dd><p>Refine the camera’s <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/camera.html#bpy-types-movietrackingcamera-k" data-mp="movie_clip/tracking/clip/sidebar/track/camera.html"><span class="std std-ref">Radial Distortion Parameters</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingsettings-refine-intrinsics-tangential-distortion">
+<dt>Tangential Distortion</dt><dd><p>Refine the camera’s <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/camera.html#bpy-types-movietrackingcamera-brown-p" data-mp="movie_clip/tracking/clip/sidebar/track/camera.html"><span class="std std-ref">Tangential Distortion Parameters</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="editors-movie-clip-tracking-clip-solve-motion">
+<dt>Solve Camera/Object Motion</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#bpy-ops-clip-solve-camera" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">Solve Camera/Object Motion</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="cleanup">
+<h2>Cleanup</h2>
+<p>This panel contains operators and their settings which are needed to clean up bad tracks:
+tracks which are not tracked long enough or which failed to reconstruct accurately.</p>
+<dl class="simple">
+<dt>Frames</dt><dd><p>Tracks or tracked segments shorter than this number of frames will be removed.</p>
+</dd>
+<dt>Error</dt><dd><p>Tracks which have reprojection error higher than this value will be removed.</p>
+</dd>
+<dt>Type</dt><dd><p>Several actions can be performed for bad tracks:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Select<span class="colon">:</span></dt>
+<dd class="field-odd"><p>They can simply be selected.</p>
+</dd>
+<dt class="field-even">Delete Track<span class="colon">:</span></dt>
+<dd class="field-even"><p>The whole track can be deleted.</p>
+</dd>
+<dt class="field-odd">Delete Segments<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bad segments of tracked sequence can be removed.</p>
+</dd>
+</dl>
+</dd>
+<dt>Clean Tracks</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#bpy-ops-clip-clean-tracks" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">Clean Tracks</span></a>.</p>
+</dd>
+<dt>Filter Tracks</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#bpy-ops-clip-filter-tracks" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">Filter Tracks</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="geometry">
+<h2>Geometry</h2>
+<dl class="simple">
+<dt>3D Markers to Mesh</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-bundles-to-mesh" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">3D Markers to Mesh</span></a>.</p>
+</dd>
+<dt>Link Empty to Track</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-track-to-empty" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Link Empty to Track</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="orientation">
+<h2>Orientation</h2>
+<p>Scene orientation tools can be used for orienting object to bundles.</p>
+<dl class="simple">
+<dt>Floor</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-set-origin" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Set Origin</span></a>.</p>
+</dd>
+<dt>Wall</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-set-plane" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Set Floor</span></a>.</p>
+</dd>
+<dt>Set Origin</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-set-plane" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Set Floor</span></a>.</p>
+</dd>
+<dt>Set X, Y Axis</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-set-axis" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Set X/Y Axis</span></a>.</p>
+</dd>
+<dt>Set Scale</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-set-scale" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Set Scale</span></a>.</p>
+</dd>
+<dt>Apply Scale</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-apply-solution-scale" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Apply Solution Scale</span></a>.</p>
+</dd>
+<dt>Distance</dt><dd><p>Distance in active scene units which is used by Set/Apply scale.</p>
+</dd>
+</dl>
+</section>
+<section id="scene-setup">
+<h2>Scene Setup</h2>
+<dl class="simple">
+<dt>Set as Background</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/clip.html#bpy-ops-clip-set-viewport-background" data-mp="movie_clip/tracking/clip/editing/clip.html"><span class="std std-ref">Set as Background</span></a>.</p>
+</dd>
+<dt>Setup Tracking Scene</dt><dd><p>See <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/clip.html#bpy-ops-clip-setup-tracking-scene" data-mp="movie_clip/tracking/clip/editing/clip.html"><span class="std std-ref">Setup Tracking Scene</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>

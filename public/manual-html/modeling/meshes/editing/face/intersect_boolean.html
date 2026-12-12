@@ -1,0 +1,74 @@
+<section id="intersect-boolean">
+<span id="bpy-ops-mesh-intersect-boolean"></span><h1>Intersect (Boolean)</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Face ‣ Intersect (Boolean)</span></p>
+</dd>
+</dl>
+</div>
+<p>Performs Boolean operations between the selected and unselected geometry.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_intersect-boolean_example.png" />
+<figcaption>
+<p><span class="caption-text">Selecting a sphere and performing an Intersection, Union, and Difference
+with a cube.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Hide geometry by pressing <kbd class="kbd docutils literal notranslate">H</kbd> to exclude it from the operation,
+then <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd> afterwards to unhide it again.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/generate/booleans.html" data-mp="modeling/modifiers/generate/booleans.html"><span class="doc">Boolean Modifier</span></a> can perform these same operations
+non-destructively between different mesh objects.</p>
+</div>
+<p>The <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel offers the following options:</p>
+<dl>
+<dt>Boolean Operation</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Intersect<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only keep the volume that’s inside both the selected and the unselected geometry.</p>
+</dd>
+<dt class="field-even">Union<span class="colon">:</span></dt>
+<dd class="field-even"><p>Remove the interior faces between the selected and the unselected geometry.</p>
+</dd>
+<dt class="field-odd">Difference<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cut the selected geometry out of the unselected geometry, then remove the selected geometry.</p>
+</dd>
+</dl>
+</dd>
+<dt>Solver</dt><dd><p>Algorithm used to perform the Boolean operation.</p>
+<dl class="field-list">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a simple solver which offers good performance but lacks support for overlapping geometry.</p>
+<dl>
+<dt>Merge Threshold</dt><dd><p>Tolerance for close faces to be considered touching.
+It may be useful to increase this when some intersections aren’t detected that should be and
+when extra geometry is being created because edges aren’t detected as overlapping.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A threshold approaching the size of faces may cause very slow calculation.
+In general, keep this value small.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Exact<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a complex solver which offers the best results and has full
+support for overlapping geometry, but is much slower.</p>
+</dd>
+</dl>
+</dd>
+<dt>Swap</dt><dd><p>When using <em>Difference</em>, cut the unselected geometry out of the selected geometry instead
+of the other way around.</p>
+</dd>
+<dt>Self Intersection</dt><dd><p>Correctly handle self-intersection in the participating geometry, at the cost of performance.</p>
+</dd>
+</dl>
+</section>

@@ -1,0 +1,93 @@
+<section id="track">
+<h1>Track</h1>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/movie-clip_tracking_clip_sidebar_track_track_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/movie-clip_tracking_clip_sidebar_track_track_panel.png" style="width: 195px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Track panel.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-movietrackingtrack-name">
+<dt>Name</dt><dd><p>The track name can be changed with this field.
+Track names are used for linking tracking data to other areas, like a Follow Track constraint.</p>
+</dd>
+<dt><span class="bl-icons-hide_off"></span> Enable</dt><dd><p>This toggle controls if the marker is enabled.
+If a marker is disabled, its position is not used either by solver nor by constraints.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingtrack-lock">
+<dt><span class="bl-icons-unlocked"></span> / <span class="bl-icons-locked"></span> Lock</dt><dd><p>The toggle controls whether the track is locked. Locked tracks cannot be edited at all.
+This helps to prevent accidental changes to tracks which are “finished”
+(tracked accurate along the whole footage).</p>
+</dd>
+</dl>
+<section id="track-preview-widget">
+<h2>Track Preview Widget</h2>
+<p>The widget in this panel is called “Track Preview” and it displays the content of the pattern area.
+This helps to check how accurately the feature is being tracked
+(controlling that there is no sliding off original position)
+and also helps to move the track back to the correct position.
+The track can be moved directly using this widget by mouse dragging.</p>
+<p>If an anchor is used
+(the position in the image which is tracking is different from the position which is used for parenting),
+a preview widget will display the area around the anchor position.
+This configuration helps in masking some things when there is no good feature at position where
+the mask corner should be placed. Details of this technique will be written later.</p>
+<p>There is small area below the preview widget which can be used to enlarge the vertical size of
+preview widget (the area is highlighted with two horizontal lines).</p>
+</section>
+<section id="further-options">
+<h2>Further Options</h2>
+<span id="bpy-types-movietrackingtrack-use-green-channel"></span><span id="bpy-types-movietrackingtrack-use-red-channel"></span><dl class="simple" id="bpy-types-movietrackingtrack-use-blue-channel">
+<dt>R, G, B</dt><dd><p>Tracking happens in gray-scale space, so a high contrast between the feature and
+its background yields more accurate tracking.
+In such cases disabling some color channels can help.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingtrack-use-grayscale-preview">
+<dt>Grayscale Preview (B/W)</dt><dd><p>Display the preview image as gray-scale even if all channels are enabled.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingtrack-use-alpha-preview">
+<dt><span class="bl-icons-image_alpha"></span> Alpha</dt><dd><p>Applies mask defined by an annotation tool in the preview widget.</p>
+</dd>
+</dl>
+<dl id="bpy-types-movietrackingtrack-weight">
+<dt>Weight</dt><dd><p>When several tracks are used for 3D camera reconstruction, it is possible to assign
+a reduced weight to some tracks to control their influence on the solution result.
+This parameter can (and often need to) be animated.</p>
+<p>Altering the weights of problem tracking markers can correct or greatly reduce undesirable jumps
+as feature disappear or become difficult to track.</p>
+<p>Another use of Track Weights is when you want to reconstruct a scene from your camera solution.
+In that case you can first carefully track and solve your scene, and once you are done,
+lock all your markers with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd>, set the tracker weight in the Extra Settings of
+the tracker settings to zero and use the feature detection to quickly add lots of markers.
+Now track them and solve the scene again. Since their weight is zero
+they will not influence your solution at all, but you will have lots of good reference points in your scene.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingtrack-weight-stab">
+<dt>Stabilization Weight</dt><dd><p>While <em>Weight</em> parameter is used for 3D reconstruction,
+the <em>Stabilization Weight</em> is used to control 2D stabilization.</p>
+</dd>
+</dl>
+<span id="bpy-ops-clip-track-copy-color"></span><dl class="simple" id="bpy-types-movietrackingtrack-use-custom-color">
+<dt>Custom Color Presets</dt><dd><p>The preset for the <em>Custom Color</em>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingtrack-color">
+<dt>Custom Color</dt><dd><p>This setting overrides the default marker color used in the Clip editor and 3D Viewport,
+and it helps to distinguish different type of features
+(for example, features in the background vs. foreground and so on).
+Color also can be used for “grouping” tracks so a whole group of tracks can be selected by
+color using the Select Grouped operator.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To select good points for tracking, use points in the middle of the footage timeline
+and track backwards and forwards from there.
+This will provide a greater chance of the marker and point staying in the camera shot.</p>
+</div>
+</section>
+</section>

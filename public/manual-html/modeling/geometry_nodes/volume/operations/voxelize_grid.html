@@ -1,0 +1,42 @@
+<section id="voxelize-grid-node">
+<span id="bpy-types-geometrynodegridvoxelize"></span><span id="index-0"></span><h1>Voxelize Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="SDF Grid Voxelize node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridVoxelize.webp" />
+</figure>
+<p>The <em>Voxelize Grid</em> node converts all active tiles in a sparse voxel grid
+into fully populated voxel regions, removing sparseness.</p>
+<p>In voxel-based grids such as signed distance fields (SDF) or fog volumes,
+inactive areas are often stored as <em>tiles</em>—compact representations that save
+memory by not allocating individual voxel values. This node expands those tiles
+into explicit voxels, making every voxel within an active tile directly
+accessible and editable.</p>
+<p>This can be useful before performing operations that require dense voxel data,
+such as sampling, filtering, or arithmetic operations that depend on
+neighboring voxel values.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input grid to voxelize.
+Typically a sparse SDF or fog volume grid whose active tiles should be
+expanded into dense voxels.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, <em>Vector</em>).</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Grid</dt><dd><p>The resulting grid with all active tiles converted into individual voxels.</p>
+<p>For fog volumes, this means that interior sparse tiles are expanded into
+voxels with individually adjustable values. For SDF grids, this produces a
+fully dense voxel representation suitable for precise sampling and editing.</p>
+</dd>
+</dl>
+</section>
+</section>

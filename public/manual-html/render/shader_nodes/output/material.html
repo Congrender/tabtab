@@ -1,0 +1,61 @@
+<section id="material-output-node">
+<span id="bpy-types-shadernodeoutputmaterial"></span><h1>Material Output Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Material Output Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeOutputMaterial.webp" />
+</figure>
+<p>The <em>Material Output</em> node is used to output surface material information to a surface object.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Surface</dt><dd><p>Shading for the <a class="reference internal" href="?p=render/materials/components/surface.html" data-mp="render/materials/components/surface.html"><span class="doc">surface</span></a> of the object.</p>
+</dd>
+<dt>Volume</dt><dd><p>Shading for the <a class="reference internal" href="?p=render/materials/components/volume.html" data-mp="render/materials/components/volume.html"><span class="doc">volume</span></a> inside the object.</p>
+</dd>
+<dt>Displacement</dt><dd><p>Used to create bump mapping or actual subdivided <a class="reference internal" href="?p=render/materials/components/displacement.html" data-mp="render/materials/components/displacement.html"><span class="doc">displacement</span></a>.</p>
+</dd>
+<dt>Thickness <span class="guilabel">EEVEE</span></dt><dd><p>Used to approximate the inner geometry structure of the object without heavy computation.
+This is currently used for <a class="reference internal" href="?p=render/shader_nodes/shader/sss.html" data-mp="render/shader_nodes/shader/sss.html"><span class="doc">Subsurface Scattering</span></a>,
+<a class="reference internal" href="?p=render/shader_nodes/shader/translucent.html" data-mp="render/shader_nodes/shader/translucent.html"><span class="doc">Translucent BSDF</span></a>,
+<a class="reference internal" href="?p=render/shader_nodes/shader/refraction.html" data-mp="render/shader_nodes/shader/refraction.html"><span class="doc">Refraction BSDF</span></a>, and the nodes containing these effects.</p>
+<p>If no value is plugged into the output node,
+a default thickness based on the smallest dimension of the object is used.
+If a value is connected it will be used as object space thickness (i.e. scaled by object transform).
+A value of zero will disable the thickness approximation and treat the object as having only one interface.</p>
+<p>This output is only used by the EEVEE render engine.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The thickness is used to skip the inner part of the object.</p></li>
+<li><p>Refraction will not refract objects inside the thickness distance.</p></li>
+<li><p>Shadow casting object will not cast shadow within the thickness distance.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>For large or compound meshes (e.g. vegetation),
+the thickness should be set to the thickness of individual parts (e.g. leaves, grass blades).</p></li>
+<li><p>Thickness can be baked to textures or custom attributes for more accurate result.</p></li>
+</ul>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-thickness-mode" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Thickness Mode</span></a> – controls how the thickness value is used.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Target</dt><dd><p>Render engine the input shaders are used for.
+By default shaders are shared between Cycles and EEVEE,
+with multiple output nodes specialized shader setups can be created for each.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>This node has no outputs.</p>
+</section>
+</section>

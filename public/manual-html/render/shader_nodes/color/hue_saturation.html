@@ -1,0 +1,63 @@
+<span class="target" id="bpy-types-shadernodehuesaturation"></span><section id="hue-saturation-value-node">
+<h1>Hue/Saturation/Value Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Hue/Saturation/Value Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeHueSat.webp" />
+</figure>
+<p>The <em>Hue/Saturation/Value Node</em> applies a color transformation in the HSV <a class="reference internal" href="?p=glossary/index.html#term-Color-Model" data-mp="glossary/index.html"><span class="xref std std-term">Color Model</span></a>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image/Color</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Hue</dt><dd><p>The hue rotation offset, from 0 (-180°) to 1 (+180°). Note that
+0 and 1 have the same result.</p>
+</dd>
+<dt>Saturation</dt><dd><p>A value of 0 removes color from the image, making it black-and-white.
+A value greater than 1.0 increases saturation.</p>
+</dd>
+<dt>Value</dt><dd><p>The value shift. 0 makes the color black, 1 keeps it the same, and higher
+values make it brighter.</p>
+</dd>
+<dt>Factor</dt><dd><p>The amount of influence the node exerts on the image.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image/Color</dt><dd><p>Standard color output.</p>
+</dd>
+</dl>
+</section>
+<section id="hue-saturation-tips">
+<h2>Hue/Saturation Tips</h2>
+<p>Some things to keep in mind that might help you use this node better:</p>
+<dl class="simple">
+<dt>Hues are laid out on a circle</dt><dd><p>If you apply a Hue offset of 1 (+180°) to a blue image, you get the diametrically opposite
+color, which is yellow. If you apply a Hue offset of 1 to that yellow image, you get blue again.</p>
+</dd>
+<dt>Grayscale images have no hue</dt><dd><p>Trying to change the Hue or Saturation of a grayscale image has no effect. You can only brighten
+or darken it by adjusting the Value. To add color, use the Mix node instead.</p>
+</dd>
+<dt>Changing the effect over time</dt><dd><p>The different values can be animated using a <em>Time Curve</em> node or by setting keyframes.</p>
+</dd>
+</dl>
+</section>
+<section id="hsv-example">
+<h2>HSV Example</h2>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_hue-saturation_example.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_hue-saturation_example.jpg" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A basic example.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_input_mask_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_input_mask_example.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">An example of using the Factor input for masking.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

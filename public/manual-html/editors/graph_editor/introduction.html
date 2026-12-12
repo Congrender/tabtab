@@ -1,0 +1,421 @@
+<section id="introduction">
+<span id="index-0"></span><h1>Introduction</h1>
+<p>The Graph Editor lets you edit animation curves, which determine how properties change over time.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_example.png" />
+<figcaption>
+<p><span class="caption-text">The Graph Editor.</span></p>
+</figcaption>
+</figure>
+<section id="main-region">
+<h2>Main Region</h2>
+<p>The curve view allows you to view and edit <a class="reference internal" href="?p=editors/graph_editor/fcurves/introduction.html" data-mp="editors/graph_editor/fcurves/introduction.html"><span class="doc">F-Curves</span></a>.
+An F-Curve has several key parts:</p>
+<dl class="simple">
+<dt>Curve</dt><dd><p>The curve describes how the value of a property (Y axis) evolves over time (X axis).</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/keyframes/index.html" data-mp="animation/keyframes/index.html"><span class="doc">Keyframes</span></a></dt><dd><p>Keyframes are user-defined values on certain frames and are represented
+by little black discs that become orange when selected.
+The values on the other frames are calculated automatically by interpolating
+between these keyframes.</p>
+</dd>
+<dt><a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-handles" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">Handles</span></a></dt><dd><p>Each keyframe has two handles – points that can be dragged around to influence
+the shape of the curve around it.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_f-curve-example.png" />
+<figcaption>
+<p><span class="caption-text">A simple curve. The discs are keyframes, and the circles are their handles.</span></p>
+</figcaption>
+</figure>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>See <a class="reference internal" href="?p=editors/graph_editor/fcurves/introduction.html" data-mp="editors/graph_editor/fcurves/introduction.html"><span class="doc">F-Curves</span></a> for more info.</p>
+</div>
+<section id="navigation">
+<h3>Navigation</h3>
+<p>As with most editors, you can:</p>
+<dl class="simple">
+<dt>Pan</dt><dd><p>Pan the view by dragging with <kbd class="kbd docutils literal notranslate">MMB</kbd>.</p>
+</dd>
+<dt>Zoom</dt><dd><p>Zoom in and out with the mouse <kbd class="kbd docutils literal notranslate">Wheel</kbd>.</p>
+</dd>
+<dt>Scale View</dt><dd><p>Scale the view horizontally or vertically by dragging with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">MMB</kbd>.</p>
+</dd>
+</dl>
+<p>You can also use the scrollbars.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can focus the view on the curve of an animated property by right clicking it and choosing
+<span class="menuselection">View in Graph Editor</span>. If you want to set up a hotkey for this, you need to open
+the <a class="reference internal" href="?p=editors/preferences/keymap.html" data-mp="editors/preferences/keymap.html"><span class="doc">Keymap</span></a> preferences, open the <em>User Interface</em> category,
+click <em>Add New</em>, fill in the operator name <code class="docutils literal notranslate"><span class="pre">anim.view_curve_in_graph_editor</span></code>, and finally choose
+a shortcut. Normally this can be done more easily by right clicking the context menu item and
+choosing <em>Assign Shortcut</em>, but in this case, the shortcut would be added to the wrong category
+and not work.</p>
+</div>
+</section>
+<section id="playhead-2d-cursor">
+<span id="bpy-types-spacegrapheditor-cursor"></span><span id="graph-editor-2d-cursor"></span><h3>Playhead &amp; 2D Cursor</h3>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_2dcursor.png" />
+<figcaption>
+<p><span class="caption-text">Graph Editor 2D Cursor.</span></p>
+</figcaption>
+</figure>
+<p>The current frame is represented by a vertical blue line called the <em>Playhead</em>.
+Like other <a class="reference internal" href="?p=animation/animation_editors.html" data-mp="animation/animation_editors.html"><span class="doc">Animation Editors</span></a>,
+you can move it by clicking or dragging with <kbd class="kbd docutils literal notranslate">LMB</kbd> in the scrubbing area at the top.</p>
+<p>Combined with the horizontal blue line, the Playhead forms the <em>2D Cursor</em>
+which can be used as a <a class="reference internal" href="?p=editors/3dview/controls/pivot_point/index.html" data-mp="editors/3dview/controls/pivot_point/index.html"><span class="doc">pivot point</span></a>
+for rotating and scaling. You can disable the horizontal line using
+<span class="menuselection">View ‣ Show Cursor</span> or <span class="menuselection">Sidebar ‣ View ‣ Show Cursor</span>.</p>
+<p>The 2D Cursor can be moved by clicking or dragging with <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd>
+or by adjusting its coordinates in the <a class="reference internal" href="#graph-editor-view-properties"><span class="std std-ref">View tab</span></a> of the Sidebar.</p>
+</section>
+</section>
+<section id="header">
+<h2>Header</h2>
+<section id="view-menu">
+<span id="graph-view-menu"></span><h3>View Menu</h3>
+<dl class="simple">
+<dt>Sidebar <kbd class="kbd docutils literal notranslate">N</kbd></dt><dd><p>Shows or hides the <a class="reference internal" href="?p=interface/window_system/regions.html#ui-region-sidebar" data-mp="interface/window_system/regions.html"><span class="std std-ref">Sidebar Region</span></a>.</p>
+</dd>
+<dt>Adjust Last Operation</dt><dd><p>Displays a pop-up panel to alter properties of the last
+completed operation. See <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a>.</p>
+</dd>
+<dt>Channels</dt><dd><p>Shows or hides the <a class="reference internal" href="?p=editors/graph_editor/channels/introduction.html#editors-graph-editor-channels-region" data-mp="editors/graph_editor/channels/introduction.html"><span class="std std-ref">Channels Region</span></a>.</p>
+</dd>
+<dt>Playback Controls</dt><dd><p>Show or hide the <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-footer" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback Controls</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Frame Selected <kbd class="kbd docutils literal notranslate">NumpadPeriod</kbd></dt><dd><p>Pans and zooms the view to focus on the selected keyframes.</p>
+</dd>
+<dt>Frame All <kbd class="kbd docutils literal notranslate">Home</kbd></dt><dd><p>Pans and zooms the view to show all keyframes.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-graph-local-view">
+<dt>Local View <kbd class="kbd docutils literal notranslate">NumpadSlash</kbd>, <kbd class="kbd docutils literal notranslate">Slash</kbd></dt><dd><p>Isolates the selected F-Curves in the Graph Editor view.</p>
+<p>While Local View is enabled, only the isolated F-Curves are visible
+and editable in the Graph Editor.</p>
+<p>Use the operator again to restore the normal view and show all F-Curves.</p>
+</dd>
+<dt>Frame Scene/Preview Range</dt><dd><p>Reset the horizontal view to the current scene frame range,
+taking the preview range into account if it is active.</p>
+</dd>
+<dt>Go to Current Frame <kbd class="kbd docutils literal notranslate">Numpad0</kbd></dt><dd><p>Centers the area to the Playhead.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Realtime Updates</dt><dd><p>Whether to update other views (such as the 3D Viewport) while you’re moving keyframes around.
+If disabled, the other views only get updated once you finish the move.</p>
+</dd>
+</dl>
+<figure class="align-right" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_sliders.png" />
+<figcaption>
+<p><span class="caption-text">Sliders.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Show Sliders</dt><dd><p>Shows a value slider next to each channel. Adjusting such a slider automatically creates a keyframe.</p>
+</dd>
+<dt>Auto-Merge Keyframes</dt><dd><p>Automatically merge keyframes that end up on the same frame after transformation.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spacegrapheditor-use-auto-lock-translation-axis">
+<dt>Auto-Lock Key Axis</dt><dd><p>Automatically locks the movement of keyframes to the axis that best matches the direction
+of the mouse cursor.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Show Markers</dt><dd><p>Shows the marker region. When disabled, the <a class="reference internal" href="#marker-menu">Marker Menu</a> is also hidden
+and marker operators are not available in this editor.</p>
+</dd>
+<dt>Show Cursor</dt><dd><p>Toggles the visibility of the horizontal blue line (see <a class="reference internal" href="#playhead-2d-cursor">Playhead &amp; 2D Cursor</a>).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spacegrapheditor-show-seconds">
+<dt>Use Timecode <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">T</kbd></dt><dd><p>Show timing in seconds instead of frames.
+As an example, the timestamp <code class="docutils literal notranslate"><span class="pre">01:03+02</span></code> means “1 minute, 3 seconds, 2 frames.”</p>
+</dd>
+<dt>Sync Visible Range</dt><dd><p>Synchronizes the horizontal panning and scale of the editor
+with other time-based editors that also have this option enabled.
+That way, they always show the same section of time.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-types-spacegrapheditor-show-extrapolation">
+<dt>Show Extrapolation</dt><dd><p>Toggles the visibility of the <a class="reference internal" href="?p=editors/graph_editor/channels/editing.html#editors-graph-fcurves-settings-extrapolation" data-mp="editors/graph_editor/channels/editing.html"><span class="std std-ref">extrapolated</span></a>
+portion of curves.</p>
+</dd>
+<dt>Show Handles <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd></dt><dd><p>Toggles the display of keyframe handles.</p>
+</dd>
+<dt>Only Selected Keyframes Handles</dt><dd><p>Only shows the handles for the selected keyframes.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<span id="graph-preview-range"></span><dl id="bpy-ops-anim-previewrange-set">
+<dt>Set Preview Range <kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Lets you drag a box to define a time range for previewing. As long as this range is active,
+playback will be limited to it, letting you repeatedly view a segment of the animation without
+having to manually rewind each time.</p>
+<p>You can change the start or end frame using the corresponding button in the
+Timeline editor’s <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-playback" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback</span></a> popover.
+Alternatively, you can simply run <em>Set Preview Range</em> again.</p>
+</dd>
+<dt>Clear Preview Range <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Clears the preview range.</p>
+</dd>
+<dt>Set Preview Range to Selected <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Applies a preview range that encompasses the selected keyframes.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Toggle Dope Sheet</dt><dd><p>Changes the area’s editor to the <a class="reference internal" href="?p=editors/dope_sheet/introduction.html" data-mp="editors/dope_sheet/introduction.html"><span class="doc">Dope Sheet Editor</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Area</dt><dd><p>Area controls. See the <a class="reference internal" href="?p=interface/window_system/areas.html" data-mp="interface/window_system/areas.html"><span class="doc">user interface</span></a>
+documentation for more information.</p>
+</dd>
+</dl>
+</section>
+<section id="select-menu">
+<h3>Select Menu</h3>
+<dl class="simple" id="bpy-ops-graph-select-all">
+<dt>All <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Selects all keyframes and handles.</p>
+</dd>
+<dt>None <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Clears the selection.</p>
+</dd>
+<dt>Invert <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Inverts the selection.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-graph-select-box">
+<dt><a class="reference internal" href="?p=interface/selecting.html#bpy-ops-select-box" data-mp="interface/selecting.html"><span class="std std-ref">Box Select</span></a> <kbd class="kbd docutils literal notranslate">B</kbd></dt><dd><p>Lets you drag a box and selects the keyframes and handles inside it.</p>
+</dd>
+<dt>Box Select (Axis Range) <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd></dt><dd><p>Lets you drag a box and selects the keyframes and handles inside the corresponding time range,
+even if they’re above or below the box.</p>
+</dd>
+<dt>Box Select (Include Handles)</dt><dd><p>Selects keyframes and their handles inside the defined box.</p>
+</dd>
+<dt><a class="reference internal" href="?p=interface/selecting.html#bpy-ops-select-circle" data-mp="interface/selecting.html"><span class="std std-ref">Circle Select</span></a> <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Displays a circle around the cursor, which you can drag over keyframes and handles to select them.</p>
+</dd>
+<dt><a class="reference internal" href="?p=interface/selecting.html#bpy-ops-select-lasso" data-mp="interface/selecting.html"><span class="std std-ref">Lasso Select</span></a> <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd></dt><dd><p>Lets you draw a freehand shape and selects the keyframes and handles inside it.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-graph-select-column">
+<dt>Columns on Selected Keys <kbd class="kbd docutils literal notranslate">K</kbd></dt><dd><p>Selects keys that are on the same frame as a key that’s already selected.</p>
+</dd>
+<dt>Column on Current Frame <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">K</kbd></dt><dd><p>Selects all the keys that are on the current frame.</p>
+</dd>
+<dt>Columns on Selected Markers <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">K</kbd></dt><dd><p>Selects keys that are on the same frame as a selected <a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">marker</span></a>.</p>
+</dd>
+<dt>Between Selected Markers <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">K</kbd></dt><dd><p>Selects keys that lie between the leftmost and rightmost selected markers.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-graph-select-leftright">
+<dt>Before Current Frame <kbd class="kbd docutils literal notranslate">[</kbd></dt><dd><p>Select the keys that lie before (or on) the current frame.
+You can also click <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> anywhere to the left of the Playhead.</p>
+</dd>
+<dt>After Current Frame <kbd class="kbd docutils literal notranslate">]</kbd></dt><dd><p>Select the keys that lie after (or on) the current frame.
+You can also click <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> anywhere to the right of the Playhead.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-graph-select-key-handles">
+<dt>Select Handles</dt><dd><p>Selects the handles of the currently selected keyframes.</p>
+</dd>
+<dt>Select Keys</dt><dd><p>Selects the keyframes of the currently selected handles.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<span id="bpy-ops-graph-select-more"></span><dl class="simple" id="bpy-ops-graph-select-less">
+<dt>Select More <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadPlus</kbd></dt><dd><p>Expands the selection to include the neighbors (in time) of the currently selected keys.</p>
+</dd>
+<dt>Select Less <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadMinus</kbd></dt><dd><p>Deselects keyframes with fewer than two selected neighbors.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-graph-select-linked">
+<dt>Select Linked</dt><dd><p>Selects keys that are on the same curve as a key that’s already selected.</p>
+</dd>
+</dl>
+</section>
+<section id="marker-menu">
+<h3>Marker Menu</h3>
+<p><a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">Markers</span></a> are used to denote frames with key points or significant events
+within an animation. Like with most animation editors, they’re shown at the bottom.</p>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_markers.png" />
+<figcaption>
+<p><span class="caption-text">Markers in animation editor.</span></p>
+</figcaption>
+</figure>
+<p>For descriptions of the different marker tools, see <a class="reference internal" href="?p=animation/markers.html#animation-markers-editing" data-mp="animation/markers.html"><span class="std std-ref">Editing Markers</span></a>.</p>
+</section>
+<section id="channel-menu">
+<h3>Channel Menu</h3>
+<p>See <a class="reference internal" href="?p=editors/graph_editor/channels/editing.html" data-mp="editors/graph_editor/channels/editing.html"><span class="doc">Editing Channels</span></a>.</p>
+</section>
+<section id="key-menu">
+<h3>Key Menu</h3>
+<p>See <a class="reference internal" href="?p=editors/graph_editor/fcurves/editing.html" data-mp="editors/graph_editor/fcurves/editing.html"><span class="doc">Editing F-Curves</span></a>.</p>
+</section>
+<section id="normalize">
+<h3>Normalize</h3>
+<p>Scales the display of each curve so that they all (appear to) occupy the same value range,
+going from -1 to 1. This can make editing easier when you’re working with curves whose value
+ranges are far apart.</p>
+<p>When you enable this option, the view is zoomed accordingly and the area outside the normalized
+value range is darkened.</p>
+<p>If a preview range is defined, keyframes within the range are normalized,
+while the others are scaled proportionally.</p>
+<section id="auto-normalization">
+<h4>Auto Normalization</h4>
+<p>Automatically recalculate curve normalization on every curve edit.</p>
+</section>
+</section>
+<section id="view-controls">
+<h3>View Controls</h3>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_header-view.png" />
+<figcaption>
+<p><span class="caption-text">View controls.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Show Only Selected</dt><dd><p>Only show curves belonging to objects/bones/… that are selected.</p>
+</dd>
+<dt>Show Hidden</dt><dd><p>Show keyframes from objects/bones/… that are hidden.</p>
+</dd>
+<dt>Show Only Errors</dt><dd><p>Only show channels that have errors (for example, because they try to animate a property that doesn’t
+exist on the object).</p>
+</dd>
+<dt>Create Ghost Curves (framed F-Curve icon)</dt><dd><p>Creates a snapshot of the current curves and shows it in the background
+so that you can use it as a reference. Click the button again to clear the snapshot.</p>
+</dd>
+<dt>Filter (funnel icon)</dt><dd><dl>
+<dt>Search</dt><dd><p>Filters the channel list by a search term.</p>
+</dd>
+<dt>Filtering Collection</dt><dd><p>Select a collection to only show keyframes from objects in that collection.</p>
+</dd>
+<dt>Filter by Type</dt><dd><p>Filter curves by property type.</p>
+</dd>
+<dt>Sort Data-Blocks</dt><dd><p>Sorts data-blocks alphabetically to make them easier to find.</p>
+<p>If your playback speed suffers because of this
+(should only really be an issue when working with lots of objects),
+you can turn it off.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="transform-controls">
+<h3>Transform Controls</h3>
+<figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_header-edit.png" />
+<figcaption>
+<p><span class="caption-text">Transform controls.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Pivot Point</dt><dd><p>Pivot point for rotating and scaling.</p>
+<dl class="simple">
+<dt>Bounding Box Center</dt><dd><p>Center of the smallest possible box around the selected keyframes.</p>
+</dd>
+<dt>2D Cursor</dt><dd><p>The intersection between the Playhead and the horizontal Cursor line.</p>
+</dd>
+<dt>Individual Centers</dt><dd><p>Rotate/scale each handle around its keyframe.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-toolsettings-use-snap-anim">
+<dt>Snap</dt><dd><p>The icon toggles snapping on or off. The dropdown offers the following options:</p>
+<dl class="simple" id="bpy-types-toolsettings-snap-anim-element">
+<dt>Snap To</dt><dd><p>Type of element to snap to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to full frames.</p>
+</dd>
+<dt class="field-even">Second<span class="colon">:</span></dt>
+<dd class="field-even"><p>Snap to seconds.</p>
+</dd>
+<dt class="field-odd">Nearest Marker<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to the nearest <a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">Marker</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-toolsettings-use-snap-time-absolute">
+<dt>Absolute Time Snap</dt><dd><p>When disabled, keyframes will move in increments of <em>Snap To</em>.
+For example, if you selected <em>Second</em> and have a keyframe that’s currently on
+0:06+5, dragging it to the right will snap it to 0:07+5. Its time
+increases by a second, and its subsecond offset of 5 frames remains the same.</p>
+<p>When enabled, keyframes will snap to multiples of <em>Snap To</em>.
+Taking the above example, the keyframe would snap to 0:07+0,
+removing the subsecond offset.</p>
+</dd>
+</dl>
+</dd>
+<dt>Proportional Editing <kbd class="kbd docutils literal notranslate">O</kbd></dt><dd><p>See <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="playback-controls">
+<h2>Playback Controls</h2>
+<p>The Playback Controls region contains controls and options
+related to playback, keying, auto keyframing, and transport.</p>
+<p>These settings allow you to:</p>
+<ul class="simple">
+<li><p>Control how animations are previewed and synchronized with audio.</p></li>
+<li><p>Insert and manage keyframes through keying sets and auto keying.</p></li>
+<li><p>Navigate the timeline using playback and transport controls.</p></li>
+<li><p>Adjust frame ranges and preview specific segments of the animation.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For a detailed description of all properties and controls commonly found in the footer,
+see the <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-footer" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback Controls</span></a> documentation.</p>
+</div>
+</section>
+<section id="sidebar-region">
+<h2>Sidebar Region</h2>
+<section id="view-tab">
+<span id="graph-editor-view-properties"></span><span id="bpy-types-spacegrapheditor-show-cursor"></span><h3>View Tab</h3>
+<figure class="align-right" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_view-panel.png" />
+<figcaption>
+<p><span class="caption-text">View Tab.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Show Cursor</dt><dd><p>Toggles the visibility of the <a class="reference internal" href="#graph-editor-2d-cursor"><span class="std std-ref">2D Cursor</span></a>’s horizontal line.</p>
+</dd>
+<dt>Cursor X, Y</dt><dd><p>Shows, and lets you change, the X coordinate (current frame) and Y coordinate (value) of the 2D Cursor.</p>
+</dd>
+<dt>Cursor to Selection</dt><dd><p>Places the 2D Cursor at the average time and value of the selected keyframes.</p>
+</dd>
+<dt>Cursor Value to Selection</dt><dd><p>Places the 2D Cursor at the average value of the selected keyframes, leaving its time unchanged.</p>
+</dd>
+</dl>
+</section>
+<section id="f-curve-tab">
+<h3>F-Curve Tab</h3>
+<p>See <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html" data-mp="editors/graph_editor/fcurves/properties.html"><span class="doc">F-Curve Properties</span></a>.</p>
+</section>
+<section id="modifiers-tab">
+<h3>Modifiers Tab</h3>
+<p>See <a class="reference internal" href="?p=editors/graph_editor/fcurves/modifiers.html" data-mp="editors/graph_editor/fcurves/modifiers.html"><span class="doc">F-Curve Modifiers</span></a>.</p>
+</section>
+</section>
+</section>

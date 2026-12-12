@@ -1,0 +1,62 @@
+<section id="collider">
+<span id="index-0"></span><h1>Collider</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Collider node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeCollider.webp" />
+</figure>
+<p>Set up a mesh as an external collider for simulation nodes.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Geometry</dt><dd><p>The collider geometry.</p>
+</dd>
+<dt>Deforming</dt><dd><p>Should be enabled if the collider geometry is deforming over time.
+In this case each point of the collider is interpolated individually.</p>
+<p>If the geometry is not deforming then this option can be disabled for improved performance.
+This is also possible when the surface is transformed as an instance without changing local
+positions.</p>
+</dd>
+<dt>Boundary</dt><dd><p>Changes behavior such that colliding geometry is kept inside the collider instead of outside.</p>
+</dd>
+<dt>Edge Contacts</dt><dd><p>Enable contact detection between simulated geometry and collider mesh edges. This prevents
+intersection in case of thin geometry and/or colliders with sharp angles.</p>
+<p>Without edge contacts edges can pass through faces as long as the end points are outside the
+collider. On smooth colliders this effect may not be noticeable. In this case edge contacts can
+be disabled for improved performance.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Edge contacts are currently only supported for curve geometry (hair simulation).</p>
+</div>
+</dd>
+<dt>Margin</dt><dd><p>Additional collision offset from the surface to avoid penetration.</p>
+</dd>
+<dt>Friction</dt><dd><p>Coefficient for static and dynamic friction. Small friction coefficients model a slippery
+material while larger values create sticky behavior.</p>
+<p>The exact meaning of the coefficient can be understood as the tangent of the <em>friction angle</em>
+(<a class="reference external" href="https://en.wikipedia.org/wiki/Friction#Role_of_the_normal_force" target="_blank" rel="noopener">wikipedia</a>):
+When the angle of the contact force to the surface normal is small the contact is in
+<em>static friction</em> and sticks the surface. Once the contact force exceeds the friction angle it
+enters <em>dynamic friction</em> and slows down proportional to the tangential velocity.</p>
+</dd>
+<dt>Softness</dt><dd><p>Allow soft collision by correcting positions proportional to penetration depth.</p>
+</dd>
+<dt>Filter</dt><dd><p>Comma-separated list of filter tags this collider should apply to. Only simulated geometries with
+at least one matching tag will collide with it.</p>
+</dd>
+</dl>
+<section id="debug">
+<h3>Debug</h3>
+<dl class="simple">
+<dt>Error Threshold</dt><dd><p>Threshold for computing relative error contribution. The relative error of a contact is 1 or less
+when the contact penetration is less than this threshold after applying the solver.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The input geometry with additional collider information attached.</p>
+</dd>
+</dl>
+</section>
+</section>

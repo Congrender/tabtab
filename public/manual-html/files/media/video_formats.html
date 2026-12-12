@@ -1,0 +1,323 @@
+<section id="supported-video-audio-formats">
+<h1>Supported Video &amp; Audio Formats</h1>
+<p>Blender uses <a class="reference external" href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg</a> to handle video encoding and decoding.
+These formats are primarily used to compress rendered image sequences into playable movies.</p>
+<p>A video file is typically composed of:</p>
+<ul class="simple">
+<li><p>A <strong>container</strong> – wraps video, audio, and metadata into a single file.</p></li>
+<li><p>A <strong>video codec</strong> – compresses the video stream.</p></li>
+<li><p>An <strong>audio codec</strong> – compresses the audio stream (optional).</p></li>
+</ul>
+<section id="supported-video-containers">
+<span id="files-video-containers"></span><h2>Supported Video Containers</h2>
+<p>The container stores encoded streams but does not define how they are compressed.</p>
+<dl class="field-list">
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-4" target="_blank" rel="noopener">MPEG-4</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>While also referring to a family of codecs, MPEG-4 is a container format
+capable of storing video and audio streams encoded with various codecs.
+It is widely supported across modern software and hardware.</p>
+<p>File Extensions: <code class="docutils literal notranslate"><span class="pre">.mp4</span></code>, <code class="docutils literal notranslate"><span class="pre">.mpg</span></code>, <code class="docutils literal notranslate"><span class="pre">.mpeg</span></code></p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/Matroska" target="_blank" rel="noopener">Matroska</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A free open-standard container format capable of holding multiple
+video, audio, subtitle, and metadata tracks in a single file.</p>
+<p>File Extension: <code class="docutils literal notranslate"><span class="pre">.mkv</span></code></p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/WebM" target="_blank" rel="noopener">WebM</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A free open-standard container designed primarily for web streaming.
+This container supports VP9 or AV1 video and Vorbis or Opus audio codecs.</p>
+<p>File Extension: <code class="docutils literal notranslate"><span class="pre">.webm</span></code></p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="field-list">
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Audio_Video_Interleave" target="_blank" rel="noopener">AVI</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>One of the earliest and most widely used video container formats,
+derived from the Resource Interchange File Format (RIFF).</p>
+<p>File Extension: <code class="docutils literal notranslate"><span class="pre">.avi</span></code></p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/DV" target="_blank" rel="noopener">DV</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A digital video container used by many legacy camcorders.
+This container enforces the DV video codec and stores audio uncompressed.</p>
+<p>File Extension: <code class="docutils literal notranslate"><span class="pre">.dv</span></code></p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Flash_Video" target="_blank" rel="noopener">Flash</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A container format formerly used for internet video delivery
+through Adobe Flash Player. This container enforces specific codecs.</p>
+<p>File Extension: <code class="docutils literal notranslate"><span class="pre">.flv</span></code></p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-1" target="_blank" rel="noopener">MPEG-1</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A container format for lossy video and audio compression.
+It enforces the MPEG-1 codec family.</p>
+<p>File Extensions: <code class="docutils literal notranslate"><span class="pre">.mpg</span></code>, <code class="docutils literal notranslate"><span class="pre">.mpeg</span></code></p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-2" target="_blank" rel="noopener">MPEG-2</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A container used for DVD and broadcast video.
+It enforces MPEG-2 encoding for video and associated audio streams.</p>
+<p>File Extensions: <code class="docutils literal notranslate"><span class="pre">.dvd</span></code>, <code class="docutils literal notranslate"><span class="pre">.vob</span></code>, <code class="docutils literal notranslate"><span class="pre">.mpg</span></code>, <code class="docutils literal notranslate"><span class="pre">.mpeg</span></code></p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/Ogg" target="_blank" rel="noopener">Ogg</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A free open-standard container capable of holding multiple
+video, audio, subtitle, or metadata streams.</p>
+<p>File Extensions: <code class="docutils literal notranslate"><span class="pre">.ogg</span></code>, <code class="docutils literal notranslate"><span class="pre">.ogv</span></code></p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/.mov" target="_blank" rel="noopener">QuickTime</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A multi-track container format. It shares many codecs with MP4.
+While largely interchangeable in some workflows, MP4 is more widely supported.</p>
+<p>File Extension: <code class="docutils literal notranslate"><span class="pre">.mov</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="supported-video-codecs">
+<span id="files-video-codecs"></span><h2>Supported Video Codecs</h2>
+<p>Codecs compress video and audio data to reduce file size and enable continuous playback.</p>
+<p><em>Lossy</em> codecs reduce file size by discarding some data.
+They produce smaller files at the expense of image or audio quality.</p>
+<p><em>Lossless</em> codecs preserve all original data while still applying compression.
+They result in larger files but maintain full fidelity.</p>
+<p>Some codecs are optimized for distribution and streaming (e.g., H.264, AV1),
+while others are designed for editing and intermediate workflows (e.g., ProRes, DNxHD).</p>
+<p>Because codecs are required for both encoding and decoding,
+they must be available on both the system creating the file and the device playing it.</p>
+<p>Not all codecs are available in all containers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">No Video<span class="colon">:</span></dt>
+<dd class="field-odd"><p>For audio-only encoding.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/AV1" target="_blank" rel="noopener">AV1</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A free open-standard lossy video compression format designed as a successor to VP9.
+Offers high compression efficiency and supports HDR output.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Advanced_Video_Coding" target="_blank" rel="noopener">H.264</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A widely used lossy codec offering a strong compression-to-quality ratio.
+Common for streaming and general delivery.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/High_Efficiency_Video_Coding" target="_blank" rel="noopener">H.265 / HEVC</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>An improved successor to H.264 with better compression efficiency.
+Supports HDR output and higher bit depths.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/VP9" target="_blank" rel="noopener">WEBM / VP9</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A free open-standard lossy video codec widely used for internet streaming.
+Supports alpha channel transparency.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="field-list">
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Avid_DNxHD" target="_blank" rel="noopener">DNxHD</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>Intended as an intermediate editing format.
+Can operate in either lossy or lossless modes.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/DV" target="_blank" rel="noopener">DV</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="#files-video-containers"><span class="std std-ref">Containers</span></a>.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/FFV1" target="_blank" rel="noopener">FFmpeg video codec #1</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A lossless intra-frame video codec.
+Supports alpha channel transparency.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/Flash_Video" target="_blank" rel="noopener">Flash Video</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="#files-video-containers"><span class="std std-ref">Containers</span></a>.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Huffyuv" target="_blank" rel="noopener">HuffYUV</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A lossless codec designed to replace uncompressed YCbCr capture formats.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-1" target="_blank" rel="noopener">MPEG-1</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="#files-video-containers"><span class="std std-ref">Containers</span></a>.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-2" target="_blank" rel="noopener">MPEG-2</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>See <a class="reference internal" href="#files-video-containers"><span class="std std-ref">Containers</span></a>.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-4" target="_blank" rel="noopener">MPEG-4(DivX)</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A lossy codec extending MPEG standards with additional compression features.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Apple_ProRes" target="_blank" rel="noopener">ProRes</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A high-quality, visually lossless codec commonly used in professional post-production.</p>
+<p>Supports configurable <a class="reference internal" href="?p=render/output/properties/output.html#bpy-types-ffmpegsettings-ffmpeg-prores-profile" data-mp="render/output/properties/output.html"><span class="std std-ref">Profile</span></a>.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/Portable_Network_Graphics" target="_blank" rel="noopener">PNG</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>Stores each frame as an independent image in the stream.
+Lossless and supports alpha channel transparency.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/QuickTime_Animation" target="_blank" rel="noopener">QuickTime Animation</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>Legacy lossless QuickTime codec supporting alpha channel transparency.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/Theora" target="_blank" rel="noopener">Theora</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A free open-standard lossy codec designed for the Ogg container.</p>
+</dd>
+</dl>
+<section id="supported-features">
+<h3>Supported Features</h3>
+<div class="table-wrapper colwidths-given valign docutils container">
+<table class="valign docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 22.2%" />
+<col style="width: 22.2%" />
+<col style="width: 11.1%" />
+<col style="width: 11.1%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Codec</p></th>
+<th class="head"><p>Compression</p></th>
+<th class="head"><p>Color Depth</p></th>
+<th class="head"><p>Alpha</p></th>
+<th class="head"><p>HDR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AV1</p></td>
+<td><p>Lossy</p></td>
+<td><p>8, 10, 12bit</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>H.264</p></td>
+<td><p>Lossy</p></td>
+<td><p>8, 10bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>H.265 / HEVC</p></td>
+<td><p>Lossy</p></td>
+<td><p>8, 10, 12bit</p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+</tr>
+<tr class="row-odd"><td><p>WEBM / VP9</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>DNxHD</p></td>
+<td><p>Lossy / Lossless</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>DV</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>FFmpeg video codec #1</p></td>
+<td><p>Lossless</p></td>
+<td><p>8, 10, 12, 16bit</p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flash Video</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>HuffYUV</p></td>
+<td><p>Lossless</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>MPEG-1</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>MPEG-2</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>MPEG-4 (DivX)</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>ProRes</p></td>
+<td><p>Visually Lossless</p></td>
+<td><p>8, 10bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>PNG</p></td>
+<td><p>Lossless</p></td>
+<td><p>8bit</p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-even"><td><p>QuickTime Animation</p></td>
+<td><p>Lossless</p></td>
+<td><p>8bit</p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+</tr>
+<tr class="row-odd"><td><p>Theora</p></td>
+<td><p>Lossy</p></td>
+<td><p>8bit</p></td>
+<td><p>✗</p></td>
+<td><p>✗</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="ffmpeg-audio-codecs">
+<span id="files-audio-codecs"></span><h2>FFmpeg Audio Codecs</h2>
+<dl class="field-list simple">
+<dt class="field-odd">No Audio<span class="colon">:</span></dt>
+<dd class="field-odd"><p>For video-only encoding.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/Advanced_Audio_Coding" target="_blank" rel="noopener">AAC</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A standardized lossy audio codec providing better quality than MP3 at similar bit rates.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Dolby_Digital" target="_blank" rel="noopener">AC3</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dolby Digital audio compression format.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/FLAC" target="_blank" rel="noopener">FLAC</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A free lossless audio codec reducing file size while preserving full fidelity.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/MPEG-1_Audio_Layer_II" target="_blank" rel="noopener">MP2</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A lossy audio compression format.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/MP3" target="_blank" rel="noopener">MP3</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>A widely supported lossy audio compression format.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Opus_(audio_format)" target="_blank" rel="noopener">Opus</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A modern lossy codec designed for speech and general audio.
+Intended as a successor to Vorbis.</p>
+</dd>
+<dt class="field-even"><a class="reference external" href="https://en.wikipedia.org/wiki/PCM" target="_blank" rel="noopener">PCM</a><span class="colon">:</span></dt>
+<dd class="field-even"><p>Uncompressed digital audio format.</p>
+</dd>
+<dt class="field-odd"><a class="reference external" href="https://en.wikipedia.org/wiki/Vorbis" target="_blank" rel="noopener">Vorbis</a><span class="colon">:</span></dt>
+<dd class="field-odd"><p>A free open-standard lossy audio codec comparable to AAC or MP3.</p>
+</dd>
+</dl>
+</section>
+<section id="hdr-support">
+<h2>HDR Support</h2>
+<p>Videos can be rendered using wide-gamut and HDR color spaces.</p>
+<p>To export HDR video:</p>
+<ul class="simple">
+<li><p>Set Color Management Display to Rec.2100 PQ or HLG.</p></li>
+<li><p>Set Video Codec to H.265 / HEVC or AV1.</p></li>
+<li><p>Set Bit Depth to 10 or 12.</p></li>
+</ul>
+<p>HDR videos are written with 100 nits diffuse white
+to match common video player conventions.</p>
+<p>Compatibility varies between players and devices.
+10-bit PQ is generally the most compatible HDR configuration.</p>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="video-output-size">
+<h3>Video Output Size</h3>
+<p>Some codecs impose output size restrictions.
+For example, H.264 requires both width and height to be divisible by 2.</p>
+</section>
+</section>
+</section>

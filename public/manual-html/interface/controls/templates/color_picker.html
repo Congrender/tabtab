@@ -1,0 +1,146 @@
+<section id="color-picker">
+<span id="ui-color-picker"></span><h1>Color Picker</h1>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-picker_circle-hsv.png" />
+<figcaption>
+<p><span class="caption-text">Circle HSV color picker.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Color Picker</em> is a pop-up control that allows you to define and adjust color values.
+It appears when editing any color property in Blender, such as materials, lights, brushes, or interface themes.</p>
+<p>The color picker provides multiple color models and interaction modes to suit different workflows,
+and can display or edit colors in both <em>linear</em> and <em>perceptual</em> (display-referred) color spaces.</p>
+<section id="interface">
+<h2>Interface</h2>
+<dl>
+<dt>Color Picker</dt><dd><p>The large color field lets you pick two color components at once, depending on the selected picker type.
+The third component (such as value or saturation) is controlled with a slider next to the color field.</p>
+<p>The picker’s appearance and behavior depend on the type chosen in the Preferences; see <a class="reference internal" href="#types">Types</a> below.</p>
+</dd>
+<dt>Value/Lightness</dt><dd><p>The vertical slider with a gradient background defines the brightness or lightness of the selected color.
+You can scroll the <kbd class="kbd docutils literal notranslate">Wheel</kbd> for fine adjustments or click and drag the handle.</p>
+</dd>
+</dl>
+<p>Below the color picking widget are a few options, the first affects how the color component’s values are computed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays color component values in the scene’s <a class="reference internal" href="?p=render/color_management/color_spaces.html#bpy-types-blendfilecolorspace-working-space" data-mp="render/color_management/color_spaces.html"><span class="std std-ref">linear working</span></a>
+color space used internally for rendering and compositing.</p>
+</dd>
+<dt class="field-even">Perceptual<span class="colon">:</span></dt>
+<dd class="field-even"><p>Displays color component values in the color picking space (<em>sRGB</em> by default),
+which matches the visual appearance of the color widgets and is more intuitive for user selection.</p>
+</dd>
+</dl>
+<p>The next set of options change the <a class="reference internal" href="?p=glossary/index.html#term-Color-Model" data-mp="glossary/index.html"><span class="xref std std-term">Color Model</span></a> that is used.
+The available options depend on the <a class="reference internal" href="?p=editors/preferences/interface.html#bpy-types-preferencesview-color-picker-type" data-mp="editors/preferences/interface.html"><span class="std std-ref">Color Picker Type</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">RGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Defines a color by directly mixing <em>Red</em>, <em>Green</em>, and <em>Blue</em> components.</p>
+</dd>
+<dt class="field-even">HSV/HSL<span class="colon">:</span></dt>
+<dd class="field-even"><p>Defines a color by adjusting <em>Hue</em>, <em>Saturation</em>, and <em>Value</em> (or Lightness).
+Useful for adjusting color tone and intensity independently.</p>
+</dd>
+</dl>
+<dl>
+<dt>Component Values</dt><dd><p>The numeric fields below the picker show the component values (RGB or HSV/HSL).
+Blender expresses these in the range <strong>0.0 to 1.0</strong>.
+For color inputs that include an <a class="reference internal" href="?p=glossary/index.html#term-Alpha-Channel" data-mp="glossary/index.html"><span class="xref std std-term">Alpha Channel</span></a>, an additional slider and field are shown.</p>
+</dd>
+<dt>Hex</dt><dd><p>Displays or accepts the color’s hexadecimal (hex) representation.
+Hex shorthand notation can be used (for example, <code class="docutils literal notranslate"><span class="pre">FC0</span></code> for <code class="docutils literal notranslate"><span class="pre">FFCC00</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Hex values are automatically <a class="reference internal" href="?p=glossary/index.html#term-Gamma" data-mp="glossary/index.html"><span class="xref std std-term">Gamma</span></a>-corrected for the <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">sRGB Color Space</span></a>.
+For more information, see <a class="reference internal" href="?p=render/color_management/index.html" data-mp="render/color_management/index.html"><span class="doc">Color Management</span></a>.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-ops-ui-eyedropper-color">
+<dt><span class="bl-icons-eyedropper"></span> Eyedropper</dt><dd><p>Samples a color from anywhere inside the Blender window using the <a class="reference internal" href="?p=interface/controls/buttons/eyedropper.html#ui-eyedropper" data-mp="interface/controls/buttons/eyedropper.html"><span class="std std-ref">Eyedropper</span></a>.</p>
+<p>The sampled colors are read in <strong>linear color space</strong>, so they do not account for display transformations
+such as view or exposure adjustments.
+Sampling colors from overlays, reference images, or video preview regions may be inaccurate
+since those may be drawn after color management transforms.</p>
+</dd>
+</dl>
+</section>
+<section id="shortcuts">
+<h2>Shortcuts</h2>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> (drag): Snap hue to 30° intervals.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> (drag): Fine-tune color movement for precise adjustments.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Wheel</kbd>: Adjust value or lightness.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Backspace</kbd>: Reset the current value to its default.</p></li>
+</ul>
+</section>
+<section id="types">
+<h2>Types</h2>
+<p>The <em>Color Picker Type</em> determines how colors are visualized and selected.
+Different picker types offer alternative layouts for adjusting hue, saturation, and value components.
+The choice is a matter of personal preference and workflow.</p>
+<p>You can choose the default picker type in the Preferences under
+<a class="reference internal" href="?p=editors/preferences/interface.html#bpy-types-preferencesview-color-picker-type" data-mp="editors/preferences/interface.html"><span class="std std-ref">Interface Preferences</span></a>.</p>
+<div class="table-wrapper colwidths-given valign docutils container" id="id2">
+<table class="valign docutils align-default" id="id2">
+<caption><span class="caption-text">Color Picker Types</span></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-picker_circle-hsv.png" />
+<figcaption>
+<p><span class="caption-text">Circle HSV</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-picker_circle-hsl.png" />
+<figcaption>
+<p><span class="caption-text">Circle HSL</span></p>
+</figcaption>
+</figure>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-picker_square-sv-h.png" />
+<figcaption>
+<p><span class="caption-text">Square (SV + H)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-picker_square-hs-v.png" />
+<figcaption>
+<p><span class="caption-text">Square (HS + V)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-picker_square-hv-s.png" />
+<figcaption>
+<p><span class="caption-text">Square (HV + S)</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<ul class="simple">
+<li><p>Blender internally works in <em>linear color space</em>; conversions from sRGB or other spaces happen automatically.</p></li>
+<li><p>The color picker displays the color as it appears in the current view transform, but the stored value remains
+linear.</p></li>
+<li><p>For consistent results across renders and display devices, see
+<a class="reference internal" href="?p=render/color_management/index.html" data-mp="render/color_management/index.html"><span class="doc">Color Management</span></a>.</p></li>
+</ul>
+</section>
+</section>

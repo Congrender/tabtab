@@ -1,0 +1,98 @@
+<span class="target" id="bpy-types-functionnodecompare"><span id="index-0"></span></span><section id="compare-node">
+<h1>Compare Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Compare Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_FunctionNodeCompare.webp" />
+</figure>
+<p>The <em>Compare</em> node compares two values and outputs whether they satisfy a selected comparison operation.</p>
+<p>The node supports all generic data types, including data-blocks. For vector inputs, additional comparison
+modes are available that can perform more complex comparisons while reducing the number of required nodes
+and improving node tree readability.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>A, B</dt><dd><p>Standard value inputs of the selected type.</p>
+</dd>
+<dt>C</dt><dd><p>Compared against the dot product of two input vectors in when the <em>Mode</em> property is set to <em>Dot Product</em>.</p>
+</dd>
+<dt>Epsilon</dt><dd><p>This value is used as a threshold for still considering the two inputs as equal
+for the Equal and Not Equal operations.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Type</dt><dd><p>The data type to compare.</p>
+</dd>
+<dt>Mode</dt><dd><p>Method used to compare vector inputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Element-Wise<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Compare each axis of the input vectors separately, and output true only when the result is true
+for each axis.</p>
+</dd>
+<dt class="field-even">Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>Compare the length of the two input vectors.</p>
+</dd>
+<dt class="field-odd">Average<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Compare the average of the elements of the input vectors. This is the same as the implicit
+conversion used when setting the node’s data type to <em>Float</em>.</p>
+</dd>
+<dt class="field-even">Dot Product<span class="colon">:</span></dt>
+<dd class="field-even"><p>Compare the dot product of the two vectors with the separate <em>C</em> input, using the selected operation.
+The dot product outputs a single value that says how much the two vectors “agree”.</p>
+</dd>
+<dt class="field-odd">Direction<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Compare the angle between the two vectors with the separate <em>Angle</em> input, using the selected operation.
+The vectors are normalized, so their length does not matter.</p>
+</dd>
+</dl>
+</dd>
+<dt>Operation</dt><dd><p>The comparison operation to perform.
+Available operations depend on the selected data type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Less Than<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when the first input is smaller than second input.</p>
+</dd>
+<dt class="field-even">Less Than or Equal<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when the first input is smaller than the second input or equal.</p>
+</dd>
+<dt class="field-odd">Greater Than<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when the first input is greater than the second input.</p>
+</dd>
+<dt class="field-even">Greater Than or Equal<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when the first input is greater than the second input or equal.</p>
+</dd>
+<dt class="field-odd">Equal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when both the difference between the two inputs is smaller than the <em>Epsilon</em> input.</p>
+</dd>
+<dt class="field-even">Not Equal<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when both the difference between the two inputs is larger than the <em>Epsilon</em> input.</p>
+</dd>
+<dt class="field-odd">Brighter<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True when the first color input is brighter than the second.</p>
+</dd>
+<dt class="field-even">Darker<span class="colon">:</span></dt>
+<dd class="field-even"><p>True when the first color input is darker than the second.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Result</dt><dd><p>Standard Boolean output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_utilities_compare_direction.png" />
+</figure>
+<p>Here, the compare node is used with the <em>Direction</em> mode to compare the direction of the
+sphere’s <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/normal.html" data-mp="modeling/geometry_nodes/geometry/read/normal.html"><span class="doc">face normals</span></a> to the “direction”
+of the cube object’s location. Anywhere that the directions are less than 32.9 degrees apart,
+the faces will be selected, and deleted.</p>
+</section>
+</section>

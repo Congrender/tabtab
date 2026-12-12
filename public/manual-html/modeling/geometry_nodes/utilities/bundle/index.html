@@ -1,0 +1,99 @@
+<section id="node-bundles">
+<h1>Node Bundles</h1>
+<p>A <em>bundle</em> is a container that groups multiple values into one socket.
+This makes it possible to pass many values through
+a single link, similar to a <em>struct</em> in programming.</p>
+<p>Bundles reduce the number of exposed inputs and outputs in a node group,
+and can contain mixed data types such as geometry, fields, values, objects,
+or even nested bundles.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface-nodes-bundle-example.png" />
+<figcaption>
+<p><span class="caption-text">A cube and cylinder combined into a bundle, then separated again.</span></p>
+</figcaption>
+</figure>
+<section id="nodes">
+<h2>Nodes</h2>
+<p>The following nodes are provided for working with bundles:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/combine_bundle.html" data-mp="modeling/geometry_nodes/utilities/bundle/combine_bundle.html">Combine Bundle Node</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/join_bundle.html" data-mp="modeling/geometry_nodes/utilities/bundle/join_bundle.html">Join Bundle Node</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/separate_bundle.html" data-mp="modeling/geometry_nodes/utilities/bundle/separate_bundle.html">Separate Bundle Node</a></li>
+</ul>
+</div>
+<hr class="docutils" />
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/get_bundle_item.html" data-mp="modeling/geometry_nodes/utilities/bundle/get_bundle_item.html">Get Bundle Item Node</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/get_nested_bundle_paths.html" data-mp="modeling/geometry_nodes/utilities/bundle/get_nested_bundle_paths.html">Get Nested Bundle Paths Node</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/store_bundle_item.html" data-mp="modeling/geometry_nodes/utilities/bundle/store_bundle_item.html">Store Bundle Item Node</a></li>
+</ul>
+</div>
+<hr class="docutils" />
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/typed_bundle.html" data-mp="modeling/geometry_nodes/utilities/bundle/typed_bundle.html">Typed Bundle</a></li>
+</ul>
+</div>
+<p>Bundle nodes allow adding or removing an arbitrary number of sockets,
+with flexible type support.</p>
+<p>Bundles can be attached to geometry using the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/get_geometry_bundle.html" data-mp="modeling/geometry_nodes/geometry/read/get_geometry_bundle.html"><span class="doc">Get Geometry Bundle Node</span></a> and
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/write/set_geometry_bundle.html" data-mp="modeling/geometry_nodes/geometry/write/set_geometry_bundle.html"><span class="doc">Set Geometry Bundle Node</span></a>.
+These can be used to pass bundled data between modifiers and objects.</p>
+</section>
+<section id="typed-bundles">
+<h2>Typed Bundles</h2>
+<p>A typed bundle is a bundle that contains a special <em>Type</em> item identifying
+its purpose. The type is stored as a string and allows node groups to
+recognize bundles without relying on their internal structure.</p>
+<p>Using types makes bundles easier to exchange between node groups and
+different Geometry Nodes modifiers, since a node group can search for a
+specific type rather than assuming a particular bundle layout.</p>
+<p>Bundles can also contain other bundles, allowing complex data to be
+organized hierarchically.</p>
+<section id="creating-typed-bundles">
+<h3>Creating Typed Bundles</h3>
+<p>The <a class="reference internal" href="?p=interface/controls/nodes/types/utilities/bundles/typed_bundle.html#bpy-ops-node-add-typed-bundle" data-mp="interface/controls/nodes/types/utilities/bundles/typed_bundle.html"><span class="std std-ref">Add Typed Bundle</span></a> operator
+creates a typed bundle by constructing a bundle containing the required <em>Type</em> item.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The string item named <code class="docutils literal notranslate"><span class="pre">Type</span></code> is reserved for identifying typed bundles.
+It should not be used for any other purpose within a bundle.</p>
+</div>
+</section>
+<section id="searching-typed-bundles">
+<h3>Searching Typed Bundles</h3>
+<p>The <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/bundle/get_nested_bundle_paths.html" data-mp="modeling/geometry_nodes/utilities/bundle/get_nested_bundle_paths.html"><span class="doc">Get Nested Bundle Paths</span></a> node searches a
+bundle hierarchy for bundles with a matching type.</p>
+<p>This allows node groups to locate typed bundles even when they are nested
+inside other bundles.</p>
+<p>For example, a geometry may contain multiple bundles describing different
+components. A node group can search for all bundles of a particular type
+without requiring them to exist at a fixed location.</p>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>Bundles are useful in many workflows:</p>
+<ul class="simple">
+<li><p><strong>Simplified interfaces</strong> – group inputs into a single socket for clarity.</p></li>
+<li><p><strong>Physics simulations</strong> – package all entities and constraints for a solver.</p></li>
+<li><p><strong>Declarative systems</strong> – store complex structured data for evaluation later.</p></li>
+<li><p><strong>Texture sets</strong> – combine PBR maps (Base Color, Roughness, Normal) into one socket.</p></li>
+</ul>
+</section>
+<section id="socket-syncing">
+<h2>Socket Syncing</h2>
+<p>Bundles use socket names to match their inputs and outputs.
+If two bundle nodes are connected but have mismatched signatures,
+Blender can offer to sync them automatically.</p>
+<ul class="simple">
+<li><p>Sync happens automatically when a node is connected for the first time.</p></li>
+<li><p>Existing sockets are never updated automatically to avoid overwriting data.</p></li>
+<li><p>A <span class="bl-icons-file_refresh"></span> button (<em>Sync Sockets</em>) button appears in the node header when a mismatch is detected,
+allowing manual synchronization.</p></li>
+</ul>
+</section>
+</section>

@@ -1,0 +1,54 @@
+<section id="light-evaluation-node">
+<span id="bpy-types-shadernodelightevaluation"></span><h1>Light Evaluation Node</h1>
+<p><span class="guilabel">EEVEE Only</span></p>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Light Evaluation Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeLightEvaluation.webp" />
+</figure>
+<p>The <em>Light Evaluation</em> node computes shading reflection factors, direction, distance,
+and attenuation masks for the light source currently being evaluated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node must be used alongside <a class="reference internal" href="?p=render/shader_nodes/shader/light_accumulation.html#bpy-types-shadernodelightaccumulation" data-mp="render/shader_nodes/shader/light_accumulation.html"><span class="std std-ref">Light Accumulation</span></a>.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Position</dt><dd><p>Evaluation position. Defaults to the shading surface position.</p>
+</dd>
+<dt>Normal</dt><dd><p>Evaluation normal. Defaults to the geometry shading normal.</p>
+</dd>
+<dt>Roughness</dt><dd><p>Surface roughness value. Used to compute the <em>Factor</em> output when <em>Mode</em> is set to <em>Glossy</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Mode</dt><dd><p>Selects the shading model used to compute the <em>Factor</em> output (e.g. <em>Diffuse</em> or <em>Glossy</em>).</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Factor</dt><dd><p>Calculated shading reflection factor (diffuse or glossy depending on <em>Mode</em>), scaled by PI.</p>
+</dd>
+<dt>Mask</dt><dd><div class="line-block">
+<div class="line"><em>Point &amp; Area lights:</em> Smooth cutoff mask applied at the light boundary distance.</div>
+<div class="line"><em>Spot lights:</em> Cutoff mask combined with spot cone angular attenuation.</div>
+<div class="line"><em>Sun lights:</em> 1.0 (sun lights do not attenuate by distance or cone angle).</div>
+</div>
+</dd>
+<dt>Direction</dt><dd><div class="line-block">
+<div class="line"><em>Point, Spot &amp; Area lights:</em> Normalized unit vector pointing from the evaluation position toward the light position.</div>
+<div class="line"><em>Sun lights:</em> Reverse direction vector of the sun light rays (<code class="docutils literal notranslate"><span class="pre">Sun</span> <span class="pre">direction</span> <span class="pre">*</span> <span class="pre">-1.0</span></code>).</div>
+</div>
+</dd>
+<dt>Distance</dt><dd><div class="line-block">
+<div class="line"><em>Point, Spot &amp; Area lights:</em> Distance from the evaluation position to the light position.</div>
+<div class="line"><em>Sun lights:</em> 1.0.</div>
+</div>
+</dd>
+</dl>
+</section>
+</section>

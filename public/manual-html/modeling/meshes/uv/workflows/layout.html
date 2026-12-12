@@ -1,0 +1,89 @@
+<section id="layout-workflow">
+<h1>Layout Workflow</h1>
+<p>This page contains various unwrapping tips.</p>
+<section id="unwrapping-in-multiple-steps">
+<h2>Unwrapping in Multiple Steps</h2>
+<p>If you unwrap an entire mesh in one go, the resulting UV map may look rather messy.
+In the example below, the ear and facial features are squashed and the neck is stretched
+out way too far:</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_workflows_layout_combining-uv-maps-1.png" />
+<figcaption>
+<p><span class="caption-text">Bad unwrap, note ear and neck.</span></p>
+</figcaption>
+</figure>
+<p>While you could of course start fixing this UV map by hand, it’s probably a better
+idea to drop it and unwrap the mesh differently. We’ll divide it into pieces,
+unwrapping each one separately with the most suitable projection.</p>
+<p>We start by selecting just the head – excluding the eyes, ears, and neck –
+and unwrapping it using <a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-sphere-project" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Sphere Projection</span></a>:</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_workflows_layout_combining-uv-maps-2.png" />
+<figcaption>
+<p><span class="caption-text">Unwrapping just the head.</span></p>
+</figcaption>
+</figure>
+<p>Next, select the ear, align the 3D Viewport view to look straight at it,
+and unwrap it using <a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-project-from-view" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Project from View</span></a>.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_workflows_layout_combining-uv-maps-3.png" />
+<figcaption>
+<p><span class="caption-text">Unwrapping the ear.</span></p>
+</figcaption>
+</figure>
+<p>The UV Editor only shows the ear at this point, but don’t worry: the UV coordinates
+for the head are still there, just hidden. To make them visible again, either
+select the head in the 3D Viewport again or enable
+<a class="reference internal" href="?p=editors/uv/selecting.html#bpy-types-toolsettings-use-uv-select-sync" data-mp="editors/uv/selecting.html"><span class="std std-ref">Sync Selection</span></a> in the UV Editor.</p>
+<p>Next, you can unwrap the neck using <a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-cylinder-project" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Cylinder Projection</span></a>.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Instead of selecting and unwrapping each piece individually, you can also
+use <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/seams.html" data-mp="modeling/meshes/uv/unwrapping/seams.html"><span class="doc">Seams</span></a> to mark cutting lines
+around the ear and neck, then run a single <a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-unwrap" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Unwrap</span></a>
+to map all three parts in one go.</p>
+</div>
+<p>Once everything is unwrapped, you can select the whole mesh in the 3D Viewport to
+see the full UV map. Most likely, the different UV parts or “islands” will be
+overlapping; you can fix this in the following ways:</p>
+<ul class="simple">
+<li><p>For each island, select a vertex and press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd> to select all the vertices
+it’s connected (Linked) to. You can also hover over the vertex and press <kbd class="kbd docutils literal notranslate">L</kbd>,
+or simply set the <a class="reference internal" href="?p=editors/uv/selecting.html#bpy-ops-uv-select-mode" data-mp="editors/uv/selecting.html"><span class="std std-ref">Selection Mode</span></a> to <em>Island</em>.
+Once the island is selected, scale it down and move it to a place where it no
+longer overlaps the others.</p></li>
+<li><p>Alternatively, you can simply click <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-pack-islands" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">Pack Islands</span></a> in the menu
+to have Blender lay out the islands automatically.</p></li>
+</ul>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_workflows_layout_combining-uv-maps-4.png" />
+<figcaption>
+<p><span class="caption-text">UV maps arranged together and stitched.</span></p>
+</figcaption>
+</figure>
+<p>As a final step, you can align the islands to each other by moving and scaling,
+then connect them using <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-weld" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">Merge</span></a> – or better yet, <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-stitch" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">Stitch</span></a>.</p>
+</section>
+<section id="refining-the-layout">
+<h2>Refining the Layout</h2>
+<p>After using the unwrapping tools, you may want to manually tweak the UV map,
+for example scaling up an area so it receives more pixels of the texture
+and can thus be more detailed. You can also use <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-minimize-stretch" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">Minimize Stretch</span></a>
+if the UV map is too warped compared to the 3D mesh.</p>
+</section>
+<section id="multiple-uv-maps">
+<h2>Multiple UV Maps</h2>
+<p>A mesh can have more than one UV map, where each map can assign different UV coordinates
+to the same 3D vertex. This is useful if, say, you need one UV map for textures and another
+for storing <a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-lightmap-pack" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">prebaked lighting</span></a>.</p>
+<p>You can add and remove UV maps in the <a class="reference internal" href="?p=modeling/meshes/uv/uv_texture_spaces.html#uv-maps-panel" data-mp="modeling/meshes/uv/uv_texture_spaces.html"><span class="std std-ref">UV Maps panel</span></a>.</p>
+</section>
+<section id="transferring-uv-maps">
+<h2>Transferring UV Maps</h2>
+<p>You can copy a UV map from one mesh to another in several ways. If the meshes have
+the exact same topology and only differ in vertex positions, you can use
+<a class="reference internal" href="?p=scene_layout/object/editing/link_transfer/link_data.html#bpy-ops-object-join-uvs" data-mp="scene_layout/object/editing/link_transfer/link_data.html"><span class="std std-ref">Copy UV Maps</span></a>. If they have (approximately) the same surface
+but different topology, you can instead use
+<a class="reference internal" href="?p=scene_layout/object/editing/link_transfer/transfer_mesh_data.html" data-mp="scene_layout/object/editing/link_transfer/transfer_mesh_data.html"><span class="doc">Transfer Mesh Data</span></a>.</p>
+</section>
+</section>

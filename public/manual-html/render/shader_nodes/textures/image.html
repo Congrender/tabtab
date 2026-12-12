@@ -1,0 +1,177 @@
+<section id="image-texture-node">
+<span id="bpy-types-shadernodeteximage"></span><h1>Image Texture Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Image Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexImage.webp" />
+</figure>
+<p>Used for applying an image as a texture.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Vector</dt><dd><p>3D coordinate that’s projected onto the 2D image using the selected <em>Projection</em> method.
+The node then outputs the color and alpha at this projected point.</p>
+<p>This slot is usually connected to an output of the <a class="reference internal" href="?p=render/shader_nodes/input/texture_coordinate.html" data-mp="render/shader_nodes/input/texture_coordinate.html"><span class="doc">Texture Coordinate Node</span></a>.
+If left unconnected, the coordinate is taken from the object’s active UV map (with Z = 0).</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Image</dt><dd><p>Image data-block to use.</p>
+</dd>
+<dt>Interpolation</dt><dd><p>Method to scale images up or down for rendering.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Regular quality interpolation.</p>
+</dd>
+<dt class="field-even">Cubic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Smoother, better quality interpolation. Bump maps should use this for best results.</p>
+</dd>
+<dt class="field-odd">Closest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No interpolation (nearest neighbor). Useful for rendering pixel art.</p>
+</dd>
+<dt class="field-even">Smart<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Cycles Only</span>
+Only for Open Shading Language. Use cubic interpolation when scaling up and linear when scaling down,
+for better performance and sharpness.</p>
+</dd>
+</dl>
+</dd>
+<dt>Projection</dt><dd><p>How to project <em>Vector</em> onto the image for arriving at a color.</p>
+<dl class="field-list">
+<dt class="field-odd">Flat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Place the image in a unit square (stretching from (0, 0, 0) to (1, 1, 0))
+and project the <em>Vector</em> vertically onto it. This projection is typically used in combination
+with UV maps.</p>
+</dd>
+<dt class="field-even">Box<span class="colon">:</span></dt>
+<dd class="field-even"><p>Place the image on each side of a unit cube (stretching from (0, 0, 0) to (1, 1, 1))
+and project the <em>Vector</em> onto this cube, along the axis that’s closest to the mesh normal.
+This projection is commonly used in architectural models considering these have lots of
+box-shaped objects.</p>
+<dl class="simple">
+<dt>Blend</dt><dd><p>Rather than projecting onto just one side (which creates sharp transitions), project onto
+multiple sides and blend the results together. The higher the value, the more blending and
+the smoother the result.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Sphere<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Wrap the image around a sphere with origin (0.5, 0.5, 0.5), and project the <em>Vector</em> from
+this origin onto this sphere. This projection is, of course, perfect for spherical objects
+such as planets, and is also useful for organic objects.</p>
+</dd>
+<dt class="field-even">Tube<span class="colon">:</span></dt>
+<dd class="field-even"><p>Wrap the image around a cylinder with base (0.5, 0.5, 0) and height 1, and project the
+<em>Vector</em> horizontally from the central axis onto this cylinder. This projection is useful for
+a label on a bottle, for example. However, it’s not suited for the top or bottom side of objects.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Projections demonstrated using “Object” texture coordinates</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_image_projection-flat.png" />
+<figcaption>
+<p><span class="caption-text">Flat projection</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_image_projection-box.png" />
+<figcaption>
+<p><span class="caption-text">Box projection</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_image_projection-sphere.png" />
+<figcaption>
+<p><span class="caption-text">Sphere projection</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_image_projection-tube.png" />
+<figcaption>
+<p><span class="caption-text">Tube projection</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Extension</dt><dd><p>How the image is extrapolated if <em>Vector</em> lies outside the regular (0, 0, 0) to (1, 1, 1) bounds:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Repeat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Repeat the image horizontally and vertically (tiling).</p>
+</dd>
+<dt class="field-even">Extend<span class="colon">:</span></dt>
+<dd class="field-even"><p>Extend the image by repeating the pixels on its edges.</p>
+</dd>
+<dt class="field-odd">Clip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Clip to the original image size and set all the exterior pixels values to transparent black.</p>
+</dd>
+<dt class="field-even">Mirror<span class="colon">:</span></dt>
+<dd class="field-even"><p>Repeatedly flip the image horizontally and vertically.</p>
+</dd>
+</dl>
+</dd>
+<dt>Source</dt><dd><p>Type of image (Single Image, Movie…). See <a class="reference internal" href="?p=editors/image/image_settings.html" data-mp="editors/image/image_settings.html"><span class="doc">Image Settings</span></a>.</p>
+</dd>
+<dt>Frames</dt><dd><p>How many frames of the Movie-type image (video) to play. Past this point, the video will be paused
+(unless <em>Cyclic</em> is enabled).</p>
+<p>If you want to play the whole video, you can click
+<a class="reference internal" href="?p=editors/image/image_settings.html#bpy-ops-image-match-movie-length" data-mp="editors/image/image_settings.html"><span class="std std-ref">Match Movie Length</span></a> in the Image Editor’s Sidebar,
+then copy the <em>Frames</em> from there to the node.</p>
+</dd>
+<dt>Start Frame</dt><dd><p>Scene frame at which the video should start playing.</p>
+</dd>
+<dt>Offset</dt><dd><p>Number of frames to offset the video to an earlier point in time.
+(Put differently: how many frames at the start of the video to skip.)</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Blender plays video textures at the scene frame rate, not their original frame rate,
+meaning they’ll be faster or slower than intended if these frame rates don’t match up.
+You can put a <a class="reference internal" href="?p=animation/drivers/introduction.html" data-mp="animation/drivers/introduction.html"><span class="doc">Driver</span></a> on the Offset to work
+around this. Simply type the following into the field, replacing <em>StartFrame</em>,
+<em>VideoFrameRate</em> and <em>SceneFrameRate</em> by their respective numbers:</p>
+<p>#(frame - StartFrame) * (VideoFrameRate - SceneFrameRate) / SceneFrameRate</p>
+</div>
+</dd>
+<dt>Cyclic</dt><dd><p>Start over after the last frame to create a continuous loop.</p>
+</dd>
+<dt>Auto Refresh</dt><dd><p>Update the video texture in the 3D Viewport when moving through the timeline.</p>
+</dd>
+<dt>Color Space</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a> the image file was saved in.
+See <a class="reference internal" href="?p=editors/image/image_settings.html#bpy-types-colormanagedinputcolorspacesettings-name" data-mp="editors/image/image_settings.html"><span class="std std-ref">Image Settings</span></a> for details.</p>
+</dd>
+<dt>Alpha</dt><dd><p>How the image uses its <a class="reference internal" href="?p=glossary/index.html#term-Alpha-Channel" data-mp="glossary/index.html"><span class="xref std std-term">Alpha Channel</span></a>.
+See <a class="reference internal" href="?p=editors/image/image_settings.html#bpy-types-image-alpha-mode" data-mp="editors/image/image_settings.html"><span class="std std-ref">Image Settings</span></a> for details.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>RGB color from image. If the image has transparency, the color is premultiplied if the Alpha output is used,
+and non-premultiplied (straight) otherwise.</p>
+</dd>
+<dt>Alpha</dt><dd><p>Alpha channel from image.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_image_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Image texture from <a class="reference external" href="https://goodtextures.com/" target="_blank" rel="noopener">GoodTextures.com</a>.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

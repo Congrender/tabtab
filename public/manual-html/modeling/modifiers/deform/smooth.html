@@ -1,0 +1,80 @@
+<section id="smooth-modifier">
+<span id="bpy-types-smoothmodifier"></span><span id="index-0"></span><h1>Smooth Modifier</h1>
+<p>The <em>Smooth</em> modifier smooths a mesh by flattening the angles between adjacent faces in it,
+just like the <a class="reference internal" href="?p=modeling/meshes/editing/vertex/smooth_vertices.html#bpy-ops-mesh-vertices-smooth" data-mp="modeling/meshes/editing/vertex/smooth_vertices.html"><span class="std std-ref">Smooth tool</span></a> in Edit Mode.
+It smooths without subdividing the mesh, the number of vertices remains the same.</p>
+<p>This modifier is not limited to smoothing, though.
+Its control factor can be configured outside the (0.0 to 1.0) range
+(including negative values), which can result in interesting deformations.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Smooth modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Axis</dt><dd><p>Enable/disable the modifier in the X, Y and/or Z axes directions.</p>
+</dd>
+<dt>Factor</dt><dd><p>Controls the smoothing amount.
+Higher values will increase the effect.</p>
+<p>Values outside expected range (above 1.0 or below 0.0) will distort the mesh.</p>
+</dd>
+<dt>Repeat</dt><dd><p>The number of smoothing iterations,
+equivalent to executing the <em>Smooth</em> tool multiple times.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>If set, restrict the effect to only the vertices in that vertex group.
+This allows for selective, real-time smoothing, by painting vertex weights.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="algorithm">
+<h2>Algorithm</h2>
+<p>The calculation done by the <em>Smooth</em> modifier is a simple and logical one,
+and can be thought of as the geometric equivalent of blurring images.</p>
+<p>Each new vertex position is simply moved towards the average position of all its neighbor vertices
+(topologically speaking, i.e. the vertices directly connected to it by an edge).</p>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_mesh-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_mesh-before.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh before smoothing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_mesh-one-iteration.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_mesh-one-iteration.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh after one smoothing iteration.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_mesh-ten-iterations.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_smooth_mesh-ten-iterations.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh after ten smoothing iterations.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

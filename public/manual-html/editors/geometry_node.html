@@ -1,0 +1,145 @@
+<section id="geometry-node-editor">
+<span id="index-0"></span><h1>Geometry Node Editor</h1>
+<p>The Geometry Node editor is used to edit <a class="reference internal" href="?p=interface/controls/nodes/groups.html" data-mp="interface/controls/nodes/groups.html"><span class="doc">Node Groups</span></a>
+which are used by the <a class="reference internal" href="?p=modeling/modifiers/geometry_nodes.html" data-mp="modeling/modifiers/geometry_nodes.html"><span class="doc">Geometry Node Modifier</span></a>.
+Such a node group can define many operations to modify an object’s geometry.</p>
+<p>A list of all <a class="reference internal" href="?p=modeling/geometry_nodes/index.html" data-mp="modeling/geometry_nodes/index.html"><span class="doc">Geometry Nodes</span></a> is available in the modeling section.
+Also see the <a class="reference internal" href="?p=interface/controls/nodes/index.html" data-mp="interface/controls/nodes/index.html"><span class="doc">Nodes</span></a> page for information on working with
+nodes in general.</p>
+<section id="interface">
+<h2>Interface</h2>
+<section id="header">
+<h3>Header</h3>
+<dl class="simple" id="bpy-types-spacenodeeditor-node-tree-sub-type">
+<dt>Node Tree Sub-Type</dt><dd><p>Geometry Nodes can have multiple contexts depending on the intended function of the node group.
+Changing the context adjusts the user interface to best fit the needs of the selected context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Modifier<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Used to create node groups that will be used by the <a class="reference internal" href="?p=modeling/modifiers/geometry_nodes.html" data-mp="modeling/modifiers/geometry_nodes.html"><span class="doc">Geometry Nodes Modifier</span></a>.</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p>Used to create node groups that will be used to create <a class="reference internal" href="?p=modeling/geometry_nodes/tools.html" data-mp="modeling/geometry_nodes/tools.html"><span class="doc">Node-Based Tools</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>View</dt><dd><p>Standard view menu.</p>
+</dd>
+<dt>Select</dt><dd><p>Menu for <a class="reference internal" href="?p=interface/controls/nodes/selecting.html" data-mp="interface/controls/nodes/selecting.html"><span class="doc">Selecting Nodes</span></a>.</p>
+</dd>
+<dt>Add</dt><dd><p>Menu for adding new <a class="reference internal" href="?p=modeling/geometry_nodes/index.html" data-mp="modeling/geometry_nodes/index.html"><span class="doc">Geometry Nodes</span></a>.</p>
+</dd>
+<dt>Node</dt><dd><p>Menu for <a class="reference internal" href="?p=interface/controls/nodes/editing.html" data-mp="interface/controls/nodes/editing.html"><span class="doc">Editing Nodes</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Geometry Node Group</dt><dd><p><a class="reference internal" href="?p=interface/controls/templates/data_block.html" data-mp="interface/controls/templates/data_block.html"><span class="doc">Data-Block Menu</span></a> for creating and selecting node groups.</p>
+</dd>
+<dt><span class="bl-icons-unpinned"></span> / <span class="bl-icons-pinned"></span> Pinned</dt><dd><p>The pin button will keep the current node group selection fixed,
+instead of using the <a class="reference internal" href="?p=modeling/modifiers/introduction.html#modifier-stack-active" data-mp="modeling/modifiers/introduction.html"><span class="std std-ref">Active Modifier</span></a>.
+When a node group is pinned, it will remain visible in the Geometry Node editor
+even when another object or modifier is selected elsewhere.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Parent Node Tree</dt><dd><p>Jumps up a node group level. See <a class="reference internal" href="?p=interface/controls/nodes/groups.html#bpy-ops-node-tree-path-parent" data-mp="interface/controls/nodes/groups.html"><span class="std std-ref">Edit Group</span></a> for details.</p>
+</dd>
+<dt>Snapping</dt><dd><p>Snapping options. See <a class="reference internal" href="?p=interface/controls/nodes/arranging.html" data-mp="interface/controls/nodes/arranging.html"><span class="doc">Arranging Nodes</span></a> for details.</p>
+</dd>
+<dt>Overlays</dt><dd><p>See <a class="reference internal" href="?p=interface/controls/nodes/node_editors.html#bpy-types-spacenodeoverlay-show-overlays" data-mp="interface/controls/nodes/node_editors.html"><span class="std std-ref">Overlays</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="toolbar">
+<h3>Toolbar</h3>
+<dl class="simple">
+<dt>Select</dt><dd><p>See <a class="reference internal" href="?p=interface/controls/nodes/selecting.html" data-mp="interface/controls/nodes/selecting.html"><span class="doc">Selecting Nodes</span></a>.</p>
+</dd>
+<dt>Annotate</dt><dd><p>See <a class="reference internal" href="?p=interface/annotate_tool.html" data-mp="interface/annotate_tool.html"><span class="doc">Annotations</span></a>.</p>
+</dd>
+<dt>Links Cut</dt><dd><p>See <a class="reference internal" href="?p=interface/controls/nodes/editing.html#bpy-ops-node-links-cut" data-mp="interface/controls/nodes/editing.html"><span class="std std-ref">Cut Links</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="sidebar">
+<h3>Sidebar</h3>
+<section id="node">
+<h4>Node</h4>
+<p>This tab gives access to the active node’s properties.</p>
+</section>
+<section id="tool">
+<h4>Tool</h4>
+<p>This tab gives access to the active tool’s settings.</p>
+</section>
+<section id="view">
+<h4>View</h4>
+<p>This tab allows managing annotations.</p>
+</section>
+<section id="group">
+<h4>Group</h4>
+<p>This tab allows you to edit the current node group’s inputs and outputs.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>In the <a class="reference internal" href="?p=modeling/modifiers/geometry_nodes.html" data-mp="modeling/modifiers/geometry_nodes.html"><span class="doc">Geometry Node Modifier</span></a>,
+you can specify values for the root node group’s inputs, as well as select destination
+<a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">Attributes</span></a> for its outputs.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="tool-context">
+<span id="editors-geometry-nodes-tool-context"></span><h2>Tool Context</h2>
+<p>These popover menus are displayed in the header when the tool context is enabled.
+These properties determine where the tool is available in the user interface.</p>
+<p>See <a class="reference internal" href="?p=modeling/geometry_nodes/tools.html#modeling-geometry-nodes-tools-contexts" data-mp="modeling/geometry_nodes/tools.html"><span class="std std-ref">Supported Modes &amp; Object Types</span></a> for more information.</p>
+<section id="types">
+<h3>Types</h3>
+<p>The <a class="reference internal" href="?p=scene_layout/object/types.html" data-mp="scene_layout/object/types.html"><span class="doc">Object Types</span></a> the tool supports.</p>
+<dl class="simple" id="bpy-types-geometrynodetree-is-type-mesh">
+<dt>Mesh</dt><dd><p>The node tree supports <a class="reference internal" href="?p=modeling/meshes/index.html" data-mp="modeling/meshes/index.html"><span class="doc">Mesh Objects</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-geometrynodetree-is-type-curve">
+<dt>Hair Curves</dt><dd><p>The node tree supports <a class="reference internal" href="?p=modeling/curves/index.html" data-mp="modeling/curves/index.html"><span class="doc">Curve Objects</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-geometrynodetree-is-type-grease-pencil">
+<dt>Grease Pencil</dt><dd><p>The node tree supports <a class="reference internal" href="?p=grease_pencil/index.html" data-mp="grease_pencil/index.html"><span class="doc">Grease Pencil Objects</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-geometrynodetree-is-type-pointcloud">
+<dt>Point Cloud</dt><dd><p>The node tree supports <a class="reference internal" href="?p=modeling/point_cloud/index.html" data-mp="modeling/point_cloud/index.html"><span class="doc">Point Cloud Objects</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="modes">
+<h3>Modes</h3>
+<p>The <a class="reference internal" href="?p=editors/3dview/modes.html" data-mp="editors/3dview/modes.html"><span class="doc">Object Modes</span></a> the tool supports.</p>
+<dl class="simple" id="bpy-types-geometrynodetree-is-mode-object">
+<dt>Object Mode</dt><dd><p>The node group can be used in Object mode.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-geometrynodetree-is-mode-edit">
+<dt>Edit Mode</dt><dd><p>The node group can be used in edit mode.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-geometrynodetree-is-mode-sculpt">
+<dt>Sculpt Mode</dt><dd><p>The node group can be used in <a class="reference internal" href="?p=sculpt_paint/sculpting/index.html" data-mp="sculpt_paint/sculpting/index.html"><span class="doc">Sculpt Mode</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-geometrynodetree-is-mode-paint">
+<dt>Draw Mode <span class="guilabel">Grease Pencil</span></dt><dd><p>The node group can be used in Grease Pencil <a class="reference internal" href="?p=grease_pencil/modes/draw/index.html" data-mp="grease_pencil/modes/draw/index.html"><span class="doc">Draw Mode</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="options">
+<h3>Options</h3>
+<dl class="simple" id="bpy-types-geometrynodetree-use-wait-for-click">
+<dt>Wait for Click</dt><dd><p>Wait for a mouse click input (<kbd class="kbd docutils literal notranslate">LMB</kbd>) before running the operator from a menu.
+This is useful for the <a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/mouse_position.html" data-mp="modeling/geometry_nodes/input/scene/mouse_position.html"><span class="doc">Mouse Position Node</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

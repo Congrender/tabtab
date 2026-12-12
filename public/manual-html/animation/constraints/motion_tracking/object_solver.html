@@ -1,0 +1,67 @@
+<section id="object-solver-constraint">
+<span id="bpy-types-objectsolverconstraint"></span><span id="index-0"></span><h1>Object Solver Constraint</h1>
+<p>The <em>Object Solver</em> constraint makes a Blender object imitate the motion of a real-world object.</p>
+<section id="usage">
+<h2>Usage</h2>
+<p>Start by loading a video file into the <a class="reference internal" href="?p=editors/clip/introduction.html" data-mp="editors/clip/introduction.html"><span class="doc">Movie Clip Editor</span></a>,
+registering the physical object in the <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/objects.html" data-mp="movie_clip/tracking/clip/sidebar/track/objects.html"><span class="doc">Objects Panel</span></a>,
+and using <a class="reference internal" href="?p=movie_clip/tracking/introduction.html" data-mp="movie_clip/tracking/introduction.html"><span class="doc">motion tracking</span></a> to track at least
+eight <a class="reference internal" href="?p=movie_clip/tracking/clip/marker.html" data-mp="movie_clip/tracking/clip/marker.html"><span class="doc">markers</span></a> on that physical object.
+Then use <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#bpy-ops-clip-solve-camera" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">Solve Camera/Object Motion</span></a> to reconstruct the motion of the physical object,
+and finally add this constraint to a Blender object.</p>
+</section>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_motion-tracking_object-solver_panel.png" />
+<figcaption>
+<p><span class="caption-text">Object Solver constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Active Clip</dt><dd><p>Whether the physical object is in the scene’s <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-active-clip" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Active Clip</span></a>.
+If unchecked, a selector appears for choosing another clip.</p>
+</dd>
+<dt>Object</dt><dd><p>The physical object whose motion to imitate. See the <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/objects.html" data-mp="movie_clip/tracking/clip/sidebar/track/objects.html"><span class="doc">Objects Panel</span></a>
+in the Movie Clip Editor’s Sidebar for setting this up.</p>
+</dd>
+<dt>Camera</dt><dd><p>The Blender camera matching the physical camera that recorded the object.
+If left empty, the scene’s <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-camera" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">active camera</span></a> is used.</p>
+<p>If the physical camera was in motion, the Blender camera should have a
+<a class="reference internal" href="?p=animation/constraints/motion_tracking/camera_solver.html" data-mp="animation/constraints/motion_tracking/camera_solver.html"><span class="doc">Camera Solver Constraint</span></a>. This constraint is useful even if
+the physical camera was stationary, because it makes the tracking markers appear at their
+reconstructed world positions in the 3D Viewport (if the <a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-spaceview3d-show-reconstruction" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Motion Tracking</span></a>
+overlay is enabled).</p>
+</dd>
+<dt>Set Inverse</dt><dd><p>Tell the constraint that the current Location of the Blender object (that is, its position with the constraint
+<em>disabled</em>) is the correct position for the current frame. Once this information is saved, the object will
+also be in the correct position for the other frames.</p>
+<ul class="simple">
+<li><p>When initially adding the constraint:</p>
+<ul>
+<li><p>Bring the object into position for the current frame.</p></li>
+<li><p>Add the constraint.</p></li>
+<li><p>Click <em>Set Inverse</em>.</p></li>
+</ul>
+</li>
+<li><p>When tweaking the object’s position at a later point:</p>
+<ul>
+<li><p>Run <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-visual-transform-apply" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Apply Visual Transform</span></a>. (This may move the object
+to a different position.)</p></li>
+<li><p>Disable the constraint. (This will bring the object back to its previous position.)</p></li>
+<li><p>Tweak the object’s position as desired.</p></li>
+<li><p>Click <em>Set Inverse</em>.</p></li>
+<li><p>Enable the constraint.</p></li>
+</ul>
+</li>
+</ul>
+</dd>
+<dt>Clear Inverse</dt><dd><p>Resets the relative transformation that was stored by <em>Set Inverse</em>.</p>
+</dd>
+<dt>Constraint to F-Curve</dt><dd><p>Replaces the constraint by a set of equivalent keyframes.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects its owner.</p>
+</dd>
+</dl>
+</section>
+</section>

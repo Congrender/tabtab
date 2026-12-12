@@ -1,0 +1,81 @@
+<section id="curve-modifier">
+<span id="bpy-types-curvemodifier"></span><span id="index-0"></span><h1>Curve Modifier</h1>
+<p>The <em>Curve</em> modifier provides a simple but efficient method of deforming a mesh along a curve object.</p>
+<p>It works on a (global) dominant axis, X, Y, or Z.
+This means that when you move your mesh in the dominant direction (by default, the X axis),
+the mesh will traverse along the curve, as if it was a train following and deforming along rails.
+Moving the mesh perpendicularly to this axis, the object will move closer or further away from the curve.</p>
+<p>When you move the object beyond the curve’s ends, the object will continue
+to deform based on the direction vector at those ends.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This modifier works in global space, in other words, the actual position of the geometry
+relative to the curve is determinant to get a correct result.</p>
+<p>Typically, you’ll want your object’s origin to be at the center of your geometry (not offset far away from it,
+you can e.g. <a class="reference internal" href="?p=scene_layout/object/origin.html#bpy-ops-object-origin-set" data-mp="scene_layout/object/origin.html"><span class="std std-ref">Set Origin to Geometry</span></a>).</p>
+<p>And then you’ll want to start with your object’s origin at the same location as your curve object’s origin
+(you may use <a class="reference internal" href="?p=scene_layout/object/editing/snap.html#bpy-ops-view3d-snap" data-mp="scene_layout/object/editing/snap.html"><span class="std std-ref">snap tools</span></a> for that…).</p>
+</div>
+<p>If the curve is 3D, the <em>Tilt</em> value of its control points will be used to twist the deformed object.
+And the <em>Radius</em> property controls the size of the object as well.
+Those options are in the <em>Shape</em> panel, under <a class="reference internal" href="?p=modeling/curves/properties/shape.html#curve-shape-path-curve-deform" data-mp="modeling/curves/properties/shape.html"><span class="std std-ref">Path/Curve-Deform</span></a>.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<span id="fig-modifier-curve-panel"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Curve modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Curve Object</dt><dd><p>The name of the curve object that will affect the deformed object.</p>
+</dd>
+<dt>Deformation Axis</dt><dd><p>This is the axis that the curve deforms along.</p>
+<p>X/Y/Z/-X/-Y/-Z</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>If set, restrict the effect to only the vertices in that vertex group.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<span id="fig-modifier-curve-edit"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_example-edit-curve.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_example-edit-curve.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Edit curve.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_example-monkeyoncurve1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_example-monkeyoncurve1.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Monkey on a curve.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_example-monkeyoncurve2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_curve_example-monkeyoncurve2.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Monkey deformations.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

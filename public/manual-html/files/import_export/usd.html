@@ -1,0 +1,755 @@
+<section id="universal-scene-description">
+<h1>Universal Scene Description</h1>
+<section id="importing-usd-files">
+<h2>Importing USD Files</h2>
+<p><a class="reference external" href="https://openusd.org/release/index.html" target="_blank" rel="noopener">USD</a> files typically represent the scene as
+a hierarchy of primitives, or <a class="reference external" href="https://graphics.pixar.com/usd/release/glossary.html#USDGlossary-Prim" target="_blank" rel="noopener">prims</a>.
+Individual prims contain data to describe scene entities, such as geometry, lights, cameras and transform hierarchies.
+Blender’s USD importer converts USD prims to a hierarchy of Blender objects. Like the USD exporter,
+the importer does not yet handle certain USD composition concepts, such as layers and references.</p>
+<p>The following USD data types can be imported as Blender objects:</p>
+<ul class="simple">
+<li><p>Cameras</p></li>
+<li><p>Curves</p></li>
+<li><p>Lights</p></li>
+<li><p>Materials</p></li>
+<li><p>Meshes</p></li>
+<li><p>Point Clouds</p></li>
+<li><p>Primitive Shapes</p></li>
+<li><p>Volumes</p></li>
+</ul>
+<p>For more information on how the various data types are handled,
+see the following descriptions of the <a class="reference internal" href="#import-options">Import Options</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When importing a <a class="reference external" href="https://openusd.org/release/spec_usdz.html" target="_blank" rel="noopener">USDZ archive</a>, it is
+important to carefully consider the <a class="reference internal" href="#usd-import-textures"><span class="std std-ref">Import Textures</span></a> option to determine
+whether and how to copy texture files from the zip archive.</p>
+</div>
+<section id="xform-and-scope-primitives">
+<h3>Xform and Scope Primitives</h3>
+<p>USD provides an <code class="docutils literal notranslate"><span class="pre">Xform</span></code> prim type, containing transform data, which can be
+used to represent transform hierarchies and to organize the scene.
+Such <code class="docutils literal notranslate"><span class="pre">Xform</span></code> prims are imported as Blender empty objects.</p>
+<p>USD also supports <code class="docutils literal notranslate"><span class="pre">Scope</span></code> primitives, which are entities
+that do not contain transform data, but which serve to group other element of the scene.
+Blender doesn’t have an exact counterpart to the concept of a scope,
+so such primitives are imported as Blender empties located at the origin.
+This is an imperfect representation, because empty objects have a transform and <code class="docutils literal notranslate"><span class="pre">Scopes</span></code> do not,
+but this approach nonetheless helps preserve the structure of the scene hierarchy.</p>
+</section>
+<section id="pointinstancer-primitives">
+<h3>PointInstancer Primitives</h3>
+<p>USD provides a <code class="docutils literal notranslate"><span class="pre">UsdGeomPointInstancer</span></code> prim type,
+containing instances that are scattered on a primitive’s points.</p>
+<p>These are imported into Blender as Point Clouds using a
+<a class="reference internal" href="?p=modeling/modifiers/geometry_nodes.html" data-mp="modeling/modifiers/geometry_nodes.html"><span class="doc">Geometry Nodes Modifier</span></a>
+and the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="doc">Instance on Points Node</span></a>.</p>
+</section>
+<section id="animations">
+<h3>Animations</h3>
+<p>The importer supports two types of animation:</p>
+<ul class="simple">
+<li><p><strong>Animating transforms</strong>: If a USD primitive has time-varying transform data,
+a <a class="reference internal" href="?p=animation/constraints/transform/transform_cache.html" data-mp="animation/constraints/transform/transform_cache.html"><span class="doc">Transform Cache</span></a> constraint
+will be added to the imported Blender object.</p></li>
+<li><p><strong>Animating geometry</strong>: Animated mesh, curve, and point cloud geometry is supported by adding
+a <a class="reference internal" href="?p=modeling/modifiers/modify/mesh_sequence_cache.html" data-mp="modeling/modifiers/modify/mesh_sequence_cache.html"><span class="doc">Mesh Sequence Cache</span></a> modifier to the imported data.
+Geometry attribute (<a class="reference external" href="https://graphics.pixar.com/usd/release/glossary.html#USDGlossary-Primvar" target="_blank" rel="noopener">USD Primvar</a>)
+animation is supported for all data types which have corresponding Blender equivalents. This includes
+colors, UVs, velocities, and other generic attribute data.
+Note that USD file sequences (i.e. a unique file per frame) are not supported.</p></li>
+</ul>
+</section>
+<section id="materials">
+<h3>Materials</h3>
+<p>If a USD mesh or geometry subset has a bound material, the importer will assign to
+the Blender object a material with the same name as the USD material.
+If a Blender material with the same name already exists in the scene, the existing material may be used,
+depending on the <a class="reference internal" href="#usd-material-name-collision"><span class="std std-ref">Material Name Collision</span></a> option.
+Otherwise, a new material will be created.</p>
+<p>If the USD material has
+a <a class="reference external" href="https://graphics.pixar.com/usd/release/spec_usdpreviewsurface.html" target="_blank" rel="noopener">USD Preview Surface</a> shader source,
+the <a class="reference internal" href="?p=render/materials/settings.html#render-materials-settings-viewport-display" data-mp="render/materials/settings.html"><span class="std std-ref">Viewport Display</span></a> color, metallic, and roughness are set to
+the corresponding USD Preview Surface input values.</p>
+<p>There is also an <em>Import USD Preview</em> option to convert USD Preview Surface shaders
+to Blender <a class="reference internal" href="?p=render/shader_nodes/shader/principled.html" data-mp="render/shader_nodes/shader/principled.html"><span class="doc">Principled BSDF</span></a> shader nodes.
+This option can be lossy, as it does not yet handle converting all shader settings and types,
+but it can generate approximate visualizations of the materials.</p>
+</section>
+<section id="coordinate-system-orientation">
+<h3>Coordinate System Orientation</h3>
+<p>If the imported USD is Y up, a rotation will be automatically applied to
+root objects to convert to Blender’s Z up orientation.</p>
+</section>
+</section>
+<section id="import-options">
+<h2>Import Options</h2>
+<p>The following options are available when importing from USD:</p>
+<section id="general">
+<h3>General</h3>
+<dl class="simple">
+<dt>Path Mask</dt><dd><p>Import only the subset of the USD scene rooted at the given primitive.</p>
+</dd>
+<dt>Include</dt><dd><dl class="simple">
+<dt>Visible Primitives Only</dt><dd><p>Do not import invisible USD primitives. Only applies to primitives with a non-animated
+<a class="reference external" href="https://graphics.pixar.com/usd/release/glossary.html#USDGlossary-Visibility" target="_blank" rel="noopener">visibility</a> attribute.
+Primitives with animated visibility will always be imported.</p>
+</dd>
+<dt>Defined Primitives Only</dt><dd><p>When disabled this allows importing USD primitives
+which are not defined, such as those with an override specifier.</p>
+</dd>
+</dl>
+</dd>
+<dt>Set Frame Range</dt><dd><p>Update the scene’s start and end frame to match those of the USD stage.</p>
+</dd>
+<dt>Create Collection</dt><dd><p>Add all imported objects to a new collection.</p>
+</dd>
+<dt>Relative Path</dt><dd><p>Select the file relative to the blend-file.</p>
+</dd>
+<dt>Apply Unit Conversion Scale</dt><dd><p>Scale the scene objects by the USD Stage <code class="docutils literal notranslate"><span class="pre">metersPerUnit</span></code> value. This scaling is applied in addition to the value
+specified in the Scale option.</p>
+</dd>
+<dt>Scale</dt><dd><p>Value by which to scale the imported objects in relation to the world’s origin.</p>
+</dd>
+<dt>Light Intensity Scale</dt><dd><p>Scale for the intensity of imported lights.</p>
+</dd>
+<dt>Custom Properties</dt><dd><p>Behavior when importing USD attributes as <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">Custom Properties</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Does not import USD custom attributes.</p>
+</dd>
+<dt class="field-even">User<span class="colon">:</span></dt>
+<dd class="field-even"><p>Imports USD attributes in the <code class="docutils literal notranslate"><span class="pre">userProperties</span></code> namespace as custom properties.
+The namespace will be stripped from the property names.</p>
+</dd>
+<dt class="field-odd">All Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Imports all USD custom attributes as custom properties.
+Namespaces will be retained in the property names.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="object-types">
+<h3>Object Types</h3>
+<dl>
+<dt>Cameras</dt><dd><p>Import <code class="docutils literal notranslate"><span class="pre">UsdGeomCamera</span></code> primitives as <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera Objects</span></a>.</p>
+<p>Supported camera attributes include:</p>
+<ul class="simple">
+<li><p>Projection type (perspective and orthographic)</p></li>
+<li><p>Focal length.</p></li>
+<li><p>Depth of field distance.</p></li>
+<li><p>F-stop (aperture).</p></li>
+<li><p>Clipping start and end.</p></li>
+<li><p>Sensor shift (tilt) X and Y.</p></li>
+<li><p>Sensor size (aperture width and height).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Most properties support animation. However, aperture size import is limited due to differences
+between USD and Blender in how sensor dimensions are interpreted. When aperture sizes are animated,
+corresponding shift values are also animated to maintain consistency.</p>
+</div>
+</dd>
+<dt>Curves</dt><dd><p>Import <code class="docutils literal notranslate"><span class="pre">UsdGeomBasisCurves</span></code> primitives as <a class="reference internal" href="?p=modeling/curves_new/index.html" data-mp="modeling/curves_new/index.html"><span class="doc">Curves</span></a> and <code class="docutils literal notranslate"><span class="pre">UsdGeomNurbsCurves</span></code>
+as Blender meshes.</p>
+</dd>
+<dt>Lights</dt><dd><p>Import lights as <a class="reference internal" href="?p=render/lights/index.html" data-mp="render/lights/index.html"><span class="doc">Light Objects</span></a>. Does not currently include cylinder or geometry
+lights.</p>
+</dd>
+<dt>World Dome Light</dt><dd><p>Converts the first discovered <code class="docutils literal notranslate"><span class="pre">UsdLuxDomeLight</span></code> or <code class="docutils literal notranslate"><span class="pre">UsdLuxDomeLight_1</span></code> dome light into a
+<a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">world background shader</span></a>.</p>
+</dd>
+<dt>Materials</dt><dd><p>Import <a class="reference external" href="https://openusd.org/release/spec_usdpreviewsurface.html" target="_blank" rel="noopener">UsdPreviewSurface</a> materials.</p>
+</dd>
+<dt>Meshes</dt><dd><p>Import <code class="docutils literal notranslate"><span class="pre">UsdGeomMesh</span></code> primitives as <a class="reference internal" href="?p=modeling/meshes/index.html" data-mp="modeling/meshes/index.html"><span class="doc">Mesh Objects</span></a>.</p>
+</dd>
+<dt>Volumes</dt><dd><p>Import <code class="docutils literal notranslate"><span class="pre">UsdVolVolume</span></code> OpenVDB assets as <a class="reference internal" href="?p=modeling/volumes/index.html" data-mp="modeling/volumes/index.html"><span class="doc">Volume Objects</span></a>.</p>
+</dd>
+<dt>Point Clouds</dt><dd><p>Import <code class="docutils literal notranslate"><span class="pre">UsdGeomPoints</span></code> primitives as <a class="reference internal" href="?p=modeling/point_cloud/index.html" data-mp="modeling/point_cloud/index.html"><span class="doc">Point Cloud Objects</span></a>.</p>
+</dd>
+<dt>USD Shapes</dt><dd><p>Import USD primitive shapes as Blender meshes.
+<code class="docutils literal notranslate"><span class="pre">UsdGeomCapsule</span></code>, <code class="docutils literal notranslate"><span class="pre">UsdGeomCapsule_1</span></code>, <code class="docutils literal notranslate"><span class="pre">UsdGeomCone</span></code>, <code class="docutils literal notranslate"><span class="pre">UsdGeomCube</span></code>, <code class="docutils literal notranslate"><span class="pre">UsdGeomCylinder</span></code>,
+<code class="docutils literal notranslate"><span class="pre">UsdGeomCylinder_1</span></code>, <code class="docutils literal notranslate"><span class="pre">UsdGeomPlane</span></code>, and <code class="docutils literal notranslate"><span class="pre">UsdGeomSphere</span></code> are supported.</p>
+</dd>
+<dt><a class="reference external" href="https://graphics.pixar.com/usd/release/glossary.html#USDGlossary-Purpose" target="_blank" rel="noopener">Display Purpose</a></dt><dd><dl class="simple">
+<dt>Render</dt><dd><p>Include primitives with purpose <code class="docutils literal notranslate"><span class="pre">render</span></code>.</p>
+</dd>
+<dt>Proxy</dt><dd><p>Include primitives with purpose <code class="docutils literal notranslate"><span class="pre">proxy</span></code>.</p>
+</dd>
+<dt>Guide</dt><dd><p>Include primitives with purpose <code class="docutils literal notranslate"><span class="pre">guide</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Material Purpose</dt><dd><p>Attempt to import materials with the given purpose.
+If no material with this purpose is bound to the primitive, then the fallback behavior, if any, is noted below.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All Purpose<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Attempt to import <code class="docutils literal notranslate"><span class="pre">allPurpose</span></code> materials.</p>
+</dd>
+<dt class="field-even">Preview<span class="colon">:</span></dt>
+<dd class="field-even"><p>Attempt to import <code class="docutils literal notranslate"><span class="pre">preview</span></code> materials. Load <code class="docutils literal notranslate"><span class="pre">allPurpose</span></code> materials as a fallback.</p>
+</dd>
+<dt class="field-odd">Full<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Attempt to import <code class="docutils literal notranslate"><span class="pre">full</span></code> materials. Load <code class="docutils literal notranslate"><span class="pre">allPurpose</span></code> or <code class="docutils literal notranslate"><span class="pre">preview</span></code> materials, in that order, as a
+“fallback.”</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="geometry">
+<h3>Geometry</h3>
+<dl class="simple">
+<dt>UV Coordinates</dt><dd><p>Read mesh UV coordinates.</p>
+</dd>
+<dt>Color Attributes</dt><dd><p>Convert the USD mesh <code class="docutils literal notranslate"><span class="pre">displayColor</span></code> values to Blender’s Color Attributes.</p>
+</dd>
+<dt>Mesh Attributes</dt><dd><p>Read USD <code class="docutils literal notranslate"><span class="pre">Primvars</span></code> as mesh attributes.</p>
+</dd>
+<dt>Subdivision</dt><dd><p>Create Subdivision Surface modifiers based on the USD <code class="docutils literal notranslate"><span class="pre">SubdivisionScheme</span></code> attribute.</p>
+</dd>
+<dt>Validate Meshes</dt><dd><p>Check the imported mesh for corrupt data and fix it if necessary.
+When disabled, erroneous data may cause crashes displaying or editing the meshes.
+This option will make the importing slower but is recommended, as data errors are not always obvious.</p>
+</dd>
+<dt>Merge parent Xform</dt><dd><p>Allow USD primitives to merge with their Xform parent if they are the only child in the hierarchy.</p>
+</dd>
+</dl>
+</section>
+<section id="rigging">
+<h3>Rigging</h3>
+<dl class="simple">
+<dt>Shape Keys</dt><dd><p>Imports USD blend shapes as Blender’s <a class="reference internal" href="?p=animation/shape_keys/index.html" data-mp="animation/shape_keys/index.html"><span class="doc">Shape Keys</span></a>.</p>
+</dd>
+<dt>Armatures</dt><dd><p>Imports USD skeletons as Blender’s <a class="reference internal" href="?p=animation/armatures/index.html" data-mp="animation/armatures/index.html"><span class="doc">Armatures</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="id1">
+<h3>Materials</h3>
+<dl class="simple">
+<dt>Import All Materials</dt><dd><p>Also import materials that are not used by any geometry.
+Note, when this option is false, materials referenced by geometry will still be imported.</p>
+</dd>
+<dt>Import USD Preview</dt><dd><p>Convert USD Preview Surface shaders to Principled BSDF shader networks.</p>
+</dd>
+<dt>Set Material Blend</dt><dd><p>If the <em>Import USD Preview</em> option is enabled, the material blend method will automatically be set based on
+the <code class="docutils literal notranslate"><span class="pre">opacity</span></code> and <code class="docutils literal notranslate"><span class="pre">opacityThreshold</span></code> shader inputs, allowing for visualization of transparent objects.</p>
+</dd>
+</dl>
+<dl class="simple" id="usd-material-name-collision">
+<dt>Material Name Collision</dt><dd><p>Behavior when the name of an imported material conflicts with an existing material.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Make Unique<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Import each USD material as a unique Blender material.</p>
+</dd>
+<dt class="field-even">Reference Existing<span class="colon">:</span></dt>
+<dd class="field-even"><p>If a material with the same name already exists, reference that instead of importing.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="textures">
+<h3>Textures</h3>
+<p>When importing a USDZ package, the following options specify whether and how texture asset dependencies
+of the USD should be copied from the zip archive so they can be loaded into Blender.</p>
+<dl id="usd-import-textures">
+<dt>Import Textures</dt><dd><p>Behavior when importing textures from a USDZ archive.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Don’t import textures. Note that, with this option, material textures may fail to be resolved in Blender.</p>
+</dd>
+<dt class="field-even">Packed<span class="colon">:</span></dt>
+<dd class="field-even"><p>Import textures as packed data in the Blender file.</p>
+</dd>
+<dt class="field-odd">Copy<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Copy files to the directory specified in the <strong>Textures Directory</strong> option.</p>
+</dd>
+</dl>
+</dd>
+<dt>Textures Directory</dt><dd><p>Path to the directory where imported textures will be copied, when the <strong>Import Textures</strong> mode is <strong>Copy</strong>.</p>
+<p>Note that the default textures directory is the relative path <code class="docutils literal notranslate"><span class="pre">//textures</span></code>, which requires the
+Blender file to have been saved before importing, so the relative path can be resolved.</p>
+</dd>
+<dt>File Name Collision</dt><dd><p>Behavior when the name of an imported texture file conflicts with an existing file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Use Existing<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If a file with the same name already exists, use that instead of copying.</p>
+</dd>
+<dt class="field-even">Overwrite<span class="colon">:</span></dt>
+<dd class="field-even"><p>Overwrite existing files.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="particles-and-instancing">
+<h3>Particles and Instancing</h3>
+<dl class="simple">
+<dt>Scene Instancing</dt><dd><p>Import USD scene graph instances as collection instances, otherwise they are imported as copies.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="exporting-to-usd-files">
+<h2>Exporting to USD Files</h2>
+<p>Universal Scene Description (USD) files can contain complex layering, overriding, and references to other files.
+Blender’s USD Exporter takes a much simpler approach. When exporting, all visible, supported objects in
+the scene are exported, optionally limited by their selection state. Blender does not (yet) support exporting
+invisible objects, USD layers, variants, etc.</p>
+<p>The following objects can be exported to USD:</p>
+<ul class="simple">
+<li><p>Meshes (of different kinds, see below).</p></li>
+<li><p>Cameras (perspective cameras only at the moment, not orthogonal ones).</p></li>
+<li><p>Curves</p></li>
+<li><p>Text (exported as meshes).</p></li>
+<li><p>Lights</p></li>
+<li><p>Hair (exported as curves, and limited to parent strands).</p></li>
+<li><p>Point Clouds</p></li>
+<li><p>Metaballs (exported as animated meshes).</p></li>
+<li><p>Volumes</p></li>
+<li><p>Armatures</p></li>
+</ul>
+<p>When exporting an animation, the final, evaluated mesh is written to USD.
+This means that the following meshes can be exported:</p>
+<ul class="simple">
+<li><p>Static meshes.</p></li>
+<li><p>Deforming meshes; here the topology of the mesh does not change,
+but the locations of the vertices change over time. Examples are animated characters or
+bouncing (but not cracking) objects.</p></li>
+<li><p>Arbitrarily animated meshes; here the topology does change.
+An example is the result of a fluid simulation, where splashes of fluid can break off the main body.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To export the Blender scene as a <a class="reference external" href="https://openusd.org/release/spec_usdz.html" target="_blank" rel="noopener">USDZ archive</a>, set
+the file extension of the output file to <code class="docutils literal notranslate"><span class="pre">.usdz</span></code>.  The exported USDZ package will be a zip archive
+containing the USD and its texture file dependencies.</p>
+</div>
+<figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/files_import-export_usd_example.png" />
+<figcaption>
+<p><span class="caption-text">Shot from <a class="reference external" href="https://studio.blender.org/projects/spring/" target="_blank" rel="noopener">Spring</a> exported to USD and opened in USDView.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="export-options">
+<span id="bpy-ops-wm-usd-export"></span><h2>Export Options</h2>
+<p>The following options are available when exporting to USD:</p>
+<section id="id2">
+<h3>General</h3>
+<dl>
+<dt>Root Prim</dt><dd><p>If set, add a transform primitive with the given path to the stage as the parent of all exported data.</p>
+</dd>
+<dt>Include</dt><dd><dl class="simple">
+<dt>Selection Only</dt><dd><p>When checked, only selected objects are exported.
+Instanced objects, for example collections that are instanced in the scene,
+are considered ‘selected’ when their instancer is selected.</p>
+</dd>
+<dt>Animation</dt><dd><p>When checked, the entire scene frame range is exported.
+When unchecked, only the current scene frame is exported.</p>
+</dd>
+</dl>
+</dd>
+<dt>Incremental Save <span class="guilabel">Animation</span></dt><dd><p>Incrementally save after the specified number of frames to reduce peak memory usage.
+Incremental saves can result in longer export times and potential issues with some
+file synchronization services. Zero disables incremental save.</p>
+</dd>
+<dt>Blender Data</dt><dd><dl>
+<dt>Custom Properties</dt><dd><p>Exports <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">Custom Properties</span></a> as USD attributes.
+The <em>Namespace</em> property is used to determine the namespace that the attributes are written to.</p>
+</dd>
+<dt>Namespace</dt><dd><p>If set, add the given namespace as a prefix to exported custom property names.
+This only applies to property names that do not already have a prefix
+(e.g., it would apply to name <code class="docutils literal notranslate"><span class="pre">bar</span></code> but not <code class="docutils literal notranslate"><span class="pre">foo:bar</span></code>) and does not apply to Blender
+object and data names which are always exported in the <code class="docutils literal notranslate"><span class="pre">userProperties:blender</span></code> namespace.</p>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">userProperties</span></code> namespace is used.</p>
+</dd>
+<dt>Blender Names</dt><dd><p>Author USD custom attributes containing the original Blender object and object data names.</p>
+</dd>
+</dl>
+</dd>
+<dt>Allow Unicode</dt><dd><p>Preserves UTF-8 encoded characters when writing USD prim and property names
+(requires software utilizing USD 24.03 or greater when opening the resulting files).</p>
+</dd>
+<dt>File References</dt><dd><dl class="simple">
+<dt>Relative Paths</dt><dd><p>Use relative paths to reference external files (i.e. textures, volumes) in the exported USD file,
+otherwise use absolute paths.</p>
+</dd>
+</dl>
+</dd>
+<dt>Convert Orientation</dt><dd><p>Convert orientation axis to a different convention to match other applications.
+Blender uses Y Forward, Z Up (since the front view looks along the +Y direction).
+For example, it’s common for applications to use Y as the up axis, in that case -Z Forward, Y Up is needed.</p>
+<dl class="simple">
+<dt>Forward / Up Axis</dt><dd><p>By mapping these to different axes you can convert rotations between applications default up and forward axes.</p>
+</dd>
+</dl>
+</dd>
+<dt>Units</dt><dd><p>Set the USD Stage <code class="docutils literal notranslate"><span class="pre">metersPerUnit</span></code> metadata to the chosen measurement.</p>
+<dl class="simple">
+<dt>Meters Per Unit</dt><dd><p>Value to use for <code class="docutils literal notranslate"><span class="pre">metersPerUnit</span></code> if <cite>Custom</cite> Units are selected.</p>
+</dd>
+</dl>
+</dd>
+<dt>Xform Ops</dt><dd><p>The type of transform operators to use to transform prims.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Translate, Rotate, Scale<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export with translate, rotate, and scale <code class="docutils literal notranslate"><span class="pre">Xform</span></code> operators.</p>
+</dd>
+<dt class="field-even">Translate, Orient, Scale<span class="colon">:</span></dt>
+<dd class="field-even"><p>Export with translate, orient quaternion, and scale <code class="docutils literal notranslate"><span class="pre">Xform</span></code> operators.</p>
+</dd>
+<dt class="field-odd">Matrix<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export matrix operator.</p>
+</dd>
+</dl>
+</dd>
+<dt>Use Settings for</dt><dd><p>Determines whether to use <em>Viewport</em> or <em>Render</em> visibility of objects, modifier settings, and other
+properties providing similar options, during export.</p>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h3>Object Types</h3>
+<dl class="simple">
+<dt>Meshes</dt><dd><p>Exports <a class="reference internal" href="?p=modeling/meshes/index.html" data-mp="modeling/meshes/index.html"><span class="doc">Mesh Objects</span></a></p>
+</dd>
+<dt>Lights</dt><dd><p>Exports <a class="reference internal" href="?p=render/lights/index.html" data-mp="render/lights/index.html"><span class="doc">Light Objects</span></a>
+The <code class="docutils literal notranslate"><span class="pre">UsdLuxShapingAPI</span></code> is used to support spot lights.</p>
+</dd>
+<dt>World Dome Light</dt><dd><p>Convert the <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">world material</span></a> to a <code class="docutils literal notranslate"><span class="pre">UsdLuxDomeLight</span></code>.
+Currently works for simple materials, consisting of an environment texture connected to a background shader,
+with an optional vector multiply of the texture color.</p>
+</dd>
+<dt>Cameras</dt><dd><p>Exports <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera Objects</span></a>
+Only perspective cameras are exported.</p>
+</dd>
+<dt>Curves</dt><dd><p>Exports <a class="reference internal" href="?p=modeling/curves/index.html" data-mp="modeling/curves/index.html"><span class="doc">Curve Objects</span></a></p>
+</dd>
+<dt>Point Clouds</dt><dd><p>Exports <a class="reference internal" href="?p=modeling/point_cloud/index.html" data-mp="modeling/point_cloud/index.html"><span class="doc">Point Cloud Objects</span></a></p>
+</dd>
+<dt>Volumes</dt><dd><p>Exports <a class="reference internal" href="?p=modeling/volumes/index.html" data-mp="modeling/volumes/index.html"><span class="doc">Volume Objects</span></a></p>
+</dd>
+<dt>Hair</dt><dd><p>Exports parent hair strands are exported as a curve system.
+Hair strand colors are not exported.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The corresponding USD schema type used during Export is analogous to the type read during
+Import. See the Import section for details.</p>
+</div>
+</section>
+<section id="id4">
+<h3>Geometry</h3>
+<dl class="simple">
+<dt>UV Maps</dt><dd><p>When checked, includes UV coordinates for exported meshes.
+The name of the UV map in USD is the same as the name in Blender.</p>
+</dd>
+<dt>Rename UV Maps</dt><dd><p>Exports UV maps using the USD default name (<code class="docutils literal notranslate"><span class="pre">st</span></code>) as opposed to Blender’s default name (<code class="docutils literal notranslate"><span class="pre">UVMap</span></code>).</p>
+</dd>
+<dt>Normals</dt><dd><p>When checked, includes normals for exported meshes. This includes custom loop normals.</p>
+</dd>
+<dt>Merge parent Xform</dt><dd><p>Merge USD primitives with their Xform parent if possible. USD does not allow nested <code class="docutils literal notranslate"><span class="pre">UsdGeomGprims</span></code>,
+intermediary Xform prims will be defined to keep the USD file valid when encountering object
+hierarchies.</p>
+</dd>
+<dt>Triangulate</dt><dd><p>Triangulates the mesh before writing. For more detail on the specific option see
+the <a class="reference internal" href="?p=modeling/modifiers/generate/triangulate.html" data-mp="modeling/modifiers/generate/triangulate.html"><span class="doc">Triangulate modifier</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="id5">
+<h3>Rigging</h3>
+<dl>
+<dt>Shape Keys</dt><dd><p>Export shape keys as USD blend shapes.</p>
+<p>Absolute shape keys are not supported.</p>
+</dd>
+<dt>Armatures</dt><dd><p>Export <a class="reference internal" href="?p=animation/armatures/index.html" data-mp="animation/armatures/index.html"><span class="doc">Armatures</span></a> and meshes with
+<a class="reference internal" href="?p=modeling/modifiers/deform/armature.html" data-mp="modeling/modifiers/deform/armature.html"><span class="doc">Armature Modifiers</span></a> as USD skeletons and skinned meshes.</p>
+<p>Limitations:</p>
+<ul class="simple">
+<li><p>Modifiers in addition to Armature modifiers will not be applied.</p></li>
+<li><p>Bendy bones are not supported.</p></li>
+</ul>
+</dd>
+<dt>Only Deform Bones</dt><dd><p>Only export <a class="reference internal" href="?p=animation/armatures/bones/properties/deform.html#bpy-types-bone-use-deform" data-mp="animation/armatures/bones/properties/deform.html"><span class="std std-ref">deform bones</span></a> and their parents.</p>
+</dd>
+</dl>
+</section>
+<section id="id6">
+<h3>Materials</h3>
+<p>Exports material information of the object.
+By default the exporter approximates the <a class="reference internal" href="?p=render/shader_nodes/shader/principled.html" data-mp="render/shader_nodes/shader/principled.html"><span class="doc">Principled BSDF</span></a>
+node tree by converting it to USD’s Preview Surface format.</p>
+<p>When a mesh has multiple materials assigned, a geometry subset is created for each material.
+The first material (if any) is always applied to the mesh itself as well
+(regardless of the existence of geometry subsets),
+because the Hydra viewport does not support materials on subsets.
+See <a class="reference external" href="https://github.com/PixarAnimationStudios/USD/issues/542" target="_blank" rel="noopener">USD issue #542</a>
+for more information.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <em>USD Preview Surface Network</em> and <em>MaterialX Network</em> are disabled,
+the material is set to the viewport materials of meshes.</p>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">Displacement Support</p>
+<p><a class="reference internal" href="?p=render/materials/components/displacement.html" data-mp="render/materials/components/displacement.html"><span class="doc">Displacement</span></a> is support with some caveats:</p>
+<ul class="simple">
+<li><p>Only object space displacement is supported (no vector displacement).</p></li>
+<li><p><em>Midlevel</em> and <em>Scale</em> controls can only be constants.</p></li>
+<li><p>MaterialX is currently not supported,
+see the <a class="reference external" href="https://projects.blender.org/blender/blender/commit/b4c2feea38" target="_blank" rel="noopener">feature commit</a> for details.</p></li>
+</ul>
+</div>
+<dl>
+<dt>USD Preview Surface Network</dt><dd><p>Approximates a <a class="reference internal" href="?p=render/shader_nodes/shader/principled.html" data-mp="render/shader_nodes/shader/principled.html"><span class="doc">Principled BSDF</span></a>
+node tree by converting it to USD’s Preview Surface format.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To support <code class="docutils literal notranslate"><span class="pre">opacityThreshold</span></code>, sometimes known as “Alpha Clip”, the node tree
+must either use a Math node set to <code class="docutils literal notranslate"><span class="pre">Round</span></code>, if the desired threshold is 0.5, or
+by using a pair of Math nodes implementing <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">(value</span> <span class="pre">&lt;</span> <span class="pre">threshold)</span></code>. The result
+should be plugged into the Alpha socket on the Principled BSDF node.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Not all nodes are supported; currently only simple node trees containing Diffuse BSDF,
+Principled BSDF, Image Textures, UVMap, and Separate RGB nodes are supported.</p>
+</div>
+</dd>
+<dt>MaterialX Network</dt><dd><p>Generates material shading graphs using the <a class="reference external" href="http://materialx.org/" target="_blank" rel="noopener">MaterialX</a> standard.
+This standard is designed to support a high amount of interoperability among
+<abbr>DCCs &lt;Digital Content Creation&gt;</abbr>. In Blender, MaterialX supports most
+of the shader nodes and their functionality but has a few caveats (see below).</p>
+<div class="important admonition">
+<p class="admonition-title">Implementation Caveats</p>
+<p>When using the Principled BSDF, the resulting graph is very usable.
+However, when using some of the other BSDFs, some of the generated
+shading graphs are difficult for other DCC’s to understand.</p>
+</div>
+</dd>
+<dt>Export Textures</dt><dd><p>Method for exporting textures.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Keep<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use original location of textures.</p>
+</dd>
+<dt class="field-even">Preserve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Preserve file paths of textures from already imported USD files.
+Export remaining textures to a ‘textures’ folder next to the USD file.</p>
+</dd>
+<dt class="field-odd">New Path<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export textures to a ‘textures’ folder next to the USD file.</p>
+</dd>
+</dl>
+</dd>
+<dt>Overwrite Textures</dt><dd><p>Allow overwriting existing texture files when exporting textures.</p>
+</dd>
+<dt>USDZ Texture Downsampling</dt><dd><p>Choose a maximum size for all exported textures.</p>
+<dl class="field-list">
+<dt class="field-odd">Keep<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Keep all current texture sizes.</p>
+</dd>
+<dt class="field-even">256<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resize to a maximum of 256 pixels.</p>
+</dd>
+<dt class="field-odd">512<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Resize to a maximum of 512 pixels.</p>
+</dd>
+<dt class="field-even">1024<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resize to a maximum of 1024 pixels.</p>
+</dd>
+<dt class="field-odd">2048<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Resize to a maximum of 2048 pixels.</p>
+</dd>
+<dt class="field-even">4096<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resize to a maximum of 4096 pixels.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Specify a custom size.</p>
+<dl class="simple">
+<dt>USDZ Custom Downscale Size</dt><dd><p>The size in pixels of the <em>Custom</em> downsampling.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="accessibility">
+<h3>Accessibility</h3>
+<dl class="simple">
+<dt>Label</dt><dd><p>The accessibility label to use for the exported stage’s default prim.</p>
+</dd>
+<dt>Description</dt><dd><p>The accessibility description to use for the exported stage’s default prim.</p>
+</dd>
+</dl>
+<p>See <a class="reference internal" href="#usd-accessibility"><span class="std std-ref">USD UI Accessibility</span></a> for further details.</p>
+</section>
+<section id="experimental">
+<h3>Experimental</h3>
+<dl class="simple">
+<dt>Instancing</dt><dd><p>As this is an experimental option. When unchecked,
+duplicated objects are exported as real objects, so a particle system with
+100 particles that is displayed with 100 meshes will have 100 individual meshes
+in the exported file. When checked, duplicated objects are exported as
+a reference to the original object. If the original object is not part of the export,
+the first duplicate is exported as real object and used as reference.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="exporter-limitations">
+<h2>Exporter Limitations</h2>
+<dl>
+<dt>Single-sided and Double-sided Meshes</dt><dd><p>USD seems to support neither per-material nor per-face-group double-sidedness,
+so Blender uses the flag from the first material to mark the entire mesh as single/double-sided.
+If there is no material it defaults to double-sided.</p>
+</dd>
+<dt>Materials</dt><dd><p>When there are multiple materials, the mesh faces are stored as geometry subset
+and each material is assigned to the appropriate subset.
+If there is only one material this is skipped. Note that the geometry subsets are not time-sampled,
+so it may break when an animated mesh changes topology.</p>
+</dd>
+<dt>Hair</dt><dd><p>Only the parent strands are exported, and only with a constant color.
+No UV coordinates, and no information about the normals.</p>
+</dd>
+<dt>Camera</dt><dd><p>Only perspective cameras are exported.</p>
+</dd>
+<dt>Particles</dt><dd><p>Particles are only written when they are alive, which means that they are always visible.
+There is currently no code that deals with marking them as invisible outside their lifespan.</p>
+<p>Objects instanced by particle system are exported by suffixing the object name with
+the particle’s persistent ID, giving each particle transform a unique name.</p>
+</dd>
+<dt>Geometry Node Modifiers</dt><dd><p>When using Geometry Nodes, the node graph must output only the geometry components matching the
+original object type. For example, to correctly export a Mesh that uses a geometry nodes
+modifier, the output of the modifier must only contain Mesh data. Similarly, a Curves object
+must only output Curves data and so on. If the output contains any non-matching component types
+then an incorrect export will result. Using the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/operations/separate_components.html" data-mp="modeling/geometry_nodes/geometry/operations/separate_components.html"><span class="doc">Separate Components Node</span></a> is one way to ensure
+that only the components you want are exported.</p>
+</dd>
+<dt>Instancing/Referencing</dt><dd><p>Exporting instanced objects and collections is supported through an experimental option available during USD
+export.</p>
+<p>Point instances, created with Geometry Nodes, are partially supported and will be exported using the
+<code class="docutils literal notranslate"><span class="pre">UsdGeomPointInstancer</span></code> prim type. Simple instancing scenarios using either the
+<a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/object_info.html" data-mp="modeling/geometry_nodes/input/scene/object_info.html"><span class="doc">Object Info Node</span></a> or the
+<a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/collection_info.html" data-mp="modeling/geometry_nodes/input/scene/collection_info.html"><span class="doc">Collection Info Node</span></a> will work. More complex scenarios involving excluded
+collections, nested collections, or collections inside different Scenes may yield incorrect results. Consider
+using the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/realize_instances.html" data-mp="modeling/geometry_nodes/instances/realize_instances.html"><span class="doc">Realize Instances Node</span></a> for situations where incorrect instances
+are exported.</p>
+<p>Scene instances, created by directly instancing collections or objects, will be written to USD as references to the
+original. Supported object types include Mesh, Curves, and Point Clouds.</p>
+</dd>
+<dt>USDZ</dt><dd><p>Due to a current limitation in the USD library, UDIM textures cannot be include in the USDZ archive.
+This limitation will likely be addressed in a future version of USD.
+(See <a class="reference external" href="https://github.com/PixarAnimationStudios/OpenUSD/pull/2133" target="_blank" rel="noopener">USD pull request #2133</a>.)</p>
+</dd>
+</dl>
+</section>
+<section id="usd-primvar-data-types">
+<h2>USD Primvar data types</h2>
+<p>Blender supports a subset of the
+<a class="reference external" href="https://openusd.org/release/api/_usd__page__datatypes.html#Usd_Basic_Datatypes" target="_blank" rel="noopener">USD basic data types</a> for import
+and export.</p>
+<p>Only the types natively supported by Blender’s
+<a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">attribute system</span></a> will be processed.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.8%" />
+<col style="width: 18.8%" />
+<col style="width: 62.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Blender type</p></th>
+<th class="head"><p>USD type</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Boolean</p></td>
+<td><p>bool</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>8-Bit Integer</p></td>
+<td><p>uchar</p></td>
+<td><p>The USD unsigned 8-bit value will be cast to a signed value for import. The signed value will be cast to
+unsigned for export.</p></td>
+</tr>
+<tr class="row-even"><td><p>Integer</p></td>
+<td><p>int</p></td>
+<td><p>A 32-bit signed integer value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Float</p></td>
+<td><p>float</p></td>
+<td><p>A 32-bit, single-precision, floating point value.</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector</p></td>
+<td><p>float3</p></td>
+<td><p>3D vector with 32-bit floating-point values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2D Vector</p></td>
+<td><p>float2/texCoord2f</p></td>
+<td><p>2D vector with 32-bit floating-point values.</p></td>
+</tr>
+<tr class="row-even"><td><p>Color</p></td>
+<td><p>color4f</p></td>
+<td><p>RGBA color with 32-bit floating-point values. As a special case, when encountering a Primvar or attribute for
+USD’s <code class="docutils literal notranslate"><span class="pre">displayColor</span></code>, it will be read or written as <code class="docutils literal notranslate"><span class="pre">color3f</span></code> data with an Alpha component of 1.0.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Byte Color</p></td>
+<td><p>color4f</p></td>
+<td><p>USD does not provide a byte color equivalent. The byte values will be converted to float and exported as a
+color4f.</p></td>
+</tr>
+<tr class="row-even"><td><p>Quaternion</p></td>
+<td><p>quatf</p></td>
+<td><p>Floating point <a class="reference internal" href="?p=glossary/index.html#term-Quaternion" data-mp="glossary/index.html"><span class="xref std std-term">Quaternion</span></a> rotation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="important admonition">
+<p class="admonition-title">Implementation Caveats</p>
+<p>Blender does not support USD Primvars using 64-bit integer values (<code class="docutils literal notranslate"><span class="pre">int64</span></code>), those using unsigned types
+(<code class="docutils literal notranslate"><span class="pre">uint</span></code>), or those using 64-bit double-precison or 16-bit half-precision floating-point values. For example, this
+would include such types as <code class="docutils literal notranslate"><span class="pre">matrix4d</span></code> (4x4 matrix of doubles) and <code class="docutils literal notranslate"><span class="pre">quath</span></code> (half-precision quaternion).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The USD <code class="docutils literal notranslate"><span class="pre">float4</span></code> data type has no direct Blender equivalent and will not be treated as a Blender <code class="docutils literal notranslate"><span class="pre">Color</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Quaternion</span></code>.</p>
+</div>
+</section>
+<section id="usd-ui-accessibility">
+<span id="usd-accessibility"></span><h2>USD UI Accessibility</h2>
+<p>Blender supports authoring and loading the <a class="reference external" href="https://openusd.org/release/api/class_usd_u_i_accessibility_a_p_i.html#details" target="_blank" rel="noopener">UsdUIAccessibilityAPI schema</a>
+on all supported data-block types that allow <a class="reference internal" href="?p=files/custom_properties.html" data-mp="files/custom_properties.html"><span class="doc">Custom Properties</span></a>.
+This API describes accessibility information for a USD primitive that may be surfaced to a given runtime’s
+accessibility frameworks (if present).</p>
+<p>In addition to the accessibility export option described above that covers the root prim, per-object accessibility
+information can be set by following these steps:</p>
+<ul class="simple">
+<li><p>Add the following new String Properties to the object data-block:</p>
+<ul>
+<li><p>Required: <code class="docutils literal notranslate"><span class="pre">accessibility:&lt;namespace&gt;:label</span></code> and <code class="docutils literal notranslate"><span class="pre">accessibility:&lt;namespace&gt;:description</span></code></p></li>
+<li><p>Optional: <code class="docutils literal notranslate"><span class="pre">accessibility:&lt;namespace&gt;:priority</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;</span></code> may be any valid USD primvar identifier including <code class="docutils literal notranslate"><span class="pre">default</span></code>, which is the recommended namespace
+to use as a convention. The value of <code class="docutils literal notranslate"><span class="pre">priority</span></code> may be one of <code class="docutils literal notranslate"><span class="pre">low,</span> <span class="pre">standard,</span> <span class="pre">high</span></code>.</p>
+<p>It is highly encouraged to set the root prim’s accessibility fields for any long-lived USD document that might
+be served to a broad set of software and people. For example, when uploading to an asset marketplace etc.</p>
+<div class="important admonition">
+<p class="admonition-title">Implementation Caveats</p>
+<p>Blender does not support time-varying accessibility schemas since custom String properties are non-animatable.</p>
+</div>
+</section>
+</section>

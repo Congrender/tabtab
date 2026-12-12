@@ -1,13 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { Lang } from "@/lib/types";
 import type { GroupStats, RefGroup } from "@/lib/manual";
 import { t } from "@/lib/i18n";
 import { manualHref, useManual } from "@/lib/manual-data";
 import { chapterOf } from "@/lib/manual-shared";
-import { useStore } from "@/lib/store";
 import Icon from "./Icon";
 
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
@@ -26,7 +25,6 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles,
   catalogByPage: Record<string, string>;
 }) {
   const rows = useManual();
-  const visit = useStore((s) => s.visit);
   const [sel, setSel] = useState<string>("all"); // "all" | group id | chapter id
   const [q, setQ] = useState("");
   const [taughtOnly, setTaughtOnly] = useState(false);
@@ -126,17 +124,10 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles,
               return (
                 <li key={path} style={{ marginLeft: indent }} className={`rounded-md border bg-raised ${depth === 0 && !filtering ? "border-line-strong" : "border-line"}`}>
                   <div className="flex items-start gap-3 px-3 py-2">
-                    <a
-                      href={manualHref(path)}
-                      target="_blank"
-                      rel="noopener"
-                      onClick={() => visit({ kind: "manual", id: path, title, href: manualHref(path) })}
-                      className="min-w-0 flex-1 hover:text-accent-ink"
-                    >
+                    <Link href={manualHref(lang, path)} className="min-w-0 flex-1 hover:text-accent-ink">
                       <span className={`block break-words ${depth <= 1 && !filtering ? "font-semibold" : ""}`}>{title}</span>
                       <span className="block truncate font-mono text-[12px] text-muted">{path.replace(/\.html$/, "").replace(/\/index$/, "/")}</span>
-                    </a>
-                    <ExternalLink size={14} className="mt-1.5 shrink-0 text-muted" aria-hidden />
+                    </Link>
                   </div>
                   {(ls.length > 0 || tp.length > 0 || cat) && (
                     <div className="flex flex-wrap gap-1.5 border-t border-line px-3 py-1.5">

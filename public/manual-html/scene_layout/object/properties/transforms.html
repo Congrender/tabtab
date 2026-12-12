@@ -1,0 +1,146 @@
+<section id="transform">
+<h1>Transform</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Object Properties ‣ Transform</span></p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">3D Viewport ‣ Sidebar ‣ Transform</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/scene-layout_object_properties_transforms_panel.png" />
+<figcaption>
+<p><span class="caption-text">Transform Properties.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Transform</em> panel in the Sidebar region allows you to view and
+manually/numerically control the position, rotation, and other properties of an object, in <em>Object Mode</em>.
+Each object stores its position, orientation, and scale values.
+These may need to be manipulated numerically, reset, or applied.
+In <em>Edit Mode</em>. It mainly allows you to enter precise coordinates for a vertex,
+or median position for a group of vertices (including an edge/face). As each type of object has a different set of
+options in its <em>Transform</em> panel in <em>Edit Mode</em>,
+see their respective descriptions in the <a class="reference internal" href="?p=modeling/index.html" data-mp="modeling/index.html"><span class="doc">Modeling chapter</span></a>.</p>
+<p>Use this panel to either edit or display the object’s transform properties such as position,
+rotation and/or scaling. These fields change the object’s origin and then affect the aspect of
+all its <em>vertices</em> and faces.</p>
+<div class="lead docutils container">
+</div>
+<dl class="simple" id="bpy-types-object-location">
+<dt>Location</dt><dd><p>The object’s origin location in local coordinates.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-rotation">
+<dt>Rotation</dt><dd><p>The object’s local orientation, relative to the global axes and its own origin.</p>
+</dd>
+</dl>
+<dl id="bpy-types-object-rotation-mode">
+<dt>Rotation Mode</dt><dd><p>Method for calculating rotations, additional information can be found
+in the <a class="reference internal" href="?p=advanced/appendices/rotations.html" data-mp="advanced/appendices/rotations.html"><span class="doc">manual’s appendix</span></a>.</p>
+<p>Changing the rotation mode does not convert existing animation. To preserve
+animated motion when switching rotation modes, use the
+<a class="reference internal" href="?p=scene_layout/object/editing/animation.html#bpy-ops-anim-rotation-mode-convert" data-mp="scene_layout/object/editing/animation.html"><span class="std std-ref">Convert Rotation Mode</span></a> operator,
+available in the menu next to the rotation mode selector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Euler<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The gizmo handles are aligned to the <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> axis,
+allowing you to see the discrete XYZ axis underlying the Euler rotation,
+as well as possible <a class="reference internal" href="?p=glossary/index.html#term-Gimbal-Lock" data-mp="glossary/index.html"><span class="xref std std-term">Gimbal Lock</span></a>.</p>
+</dd>
+<dt class="field-even">Axis Angle<span class="colon">:</span></dt>
+<dd class="field-even"><p>The X, Y, and Z coordinates define a point relative to the object origin.
+This point and the origin define an axis around the W value defines the rotation.</p>
+</dd>
+<dt class="field-odd">Quaternion<span class="colon">:</span></dt>
+<dd class="field-odd"><p>X, Y, Z and W correspond to the <a class="reference internal" href="?p=glossary/index.html#term-Quaternion" data-mp="glossary/index.html"><span class="xref std std-term">Quaternion</span></a> components.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-scale">
+<dt>Scale</dt><dd><p>The object’s relative scale along the local axis
+(e.g. the <em>Scale X</em> value represents the scale along the local X axis).
+Each object (cube, sphere, etc.), when created, has a scale of one unit in each local direction.
+To make the object bigger or smaller, you scale it in the desired axis.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-dimensions">
+<dt>Dimensions</dt><dd><p>The size of the object’s bounding box
+(aligned with the local axes – think of a cardboard box just big enough to hold the object).</p>
+</dd>
+</dl>
+<dl id="bpy-types-object-lock">
+<dt>Transform Properties Locking</dt><dd><p>When the toggle is locked, the corresponding transformation value
+can not be changed in any interactive operation.
+But the value can still be changed using non-interactive operations,
+like editing the corresponding number field or using Python.</p>
+<p>For example, if you locked the <em>Location X</em> property
+then you cannot use the 3D gizmo to move the object along the global X axis.
+But you can still move it using the <em>Location X</em> number field.
+Consider the locking feature as a rigid constraint only changeable from the panel.</p>
+<p>To lock a property, click the padlock icon next to the button.
+The button is unlocked if the icon shows an open padlock,
+and it is locked if the icon appears as a closed padlock.</p>
+</dd>
+</dl>
+<section id="delta-transforms">
+<span id="bpy-types-object-delta"></span><h2>Delta Transforms</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Object Properties ‣ Transform ‣ Delta Transforms</span></p>
+</dd>
+</dl>
+</div>
+<p>Delta Transforms are simply transformations that are applied on top of the transforms described above.
+Delta Transforms are particularly useful in animations. For example,
+you can animate an object with the primary transforms then move them around with Delta Transforms.</p>
+</section>
+<section id="parent-inverse-transform">
+<h2>Parent Inverse Transform</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Object Properties ‣ Transform ‣ Parent Inverse</span></p>
+</dd>
+<dt class="field-odd">Context<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Available when the selected object is parented by another object.</p>
+</dd>
+</dl>
+</div>
+<p>The <em>Parent Inverse</em> transform defines how the child object’s local space
+is offset relative to its parent. It ensures that when parenting is created,
+the child keeps its current world position, even though it now inherits
+transforms from the parent.</p>
+<p>The matrix is displayed decomposed into <strong>Location</strong>, <strong>Rotation</strong>, and <strong>Scale</strong> values.
+These represent the offset needed to maintain the child’s position relative to its parent.
+The values are read-only and shown for inspection only.</p>
+<p>The <em>Rotation Mode</em> determines how the rotation component is displayed,
+and can be switched between systems such as <em>XYZ Euler</em>, <em>Axis Angle</em>, or <em>Quaternion</em>.
+This behaves identically to the <a class="reference internal" href="#bpy-types-object-rotation-mode"><span class="std std-ref">Rotation Mode</span></a> selector used in the main transform panel.</p>
+<section id="clear-parent-inverse-transform">
+<h3>Clear Parent Inverse Transform</h3>
+<p>Clears the <em>Parent Inverse</em> matrix from the selected objects. With an empty matrix,
+the location, rotation, and scale properties of the children are interpreted
+directly in the coordinate space of the parent.</p>
+<p>This effectively makes the child’s transforms relative to the parent’s origin,
+potentially moving the object in world space.</p>
+<p>See <a class="reference internal" href="?p=scene_layout/object/editing/parent.html#bpy-ops-object-parent-clear" data-mp="scene_layout/object/editing/parent.html"><span class="std std-ref">Clear Parent</span></a> for additional methods to clear or manage parent-child relationships.</p>
+</section>
+</section>
+</section>

@@ -1,0 +1,61 @@
+<section id="transform-cache-constraint">
+<span id="bpy-types-transformcacheconstraint"></span><span id="index-0"></span><h1>Transform Cache Constraint</h1>
+<p>The <em>Transform Cache Constraint</em> streams an animation from an
+<a class="reference internal" href="?p=files/import_export/alembic.html" data-mp="files/import_export/alembic.html"><span class="doc">Alembic</span></a> or <a class="reference internal" href="?p=files/import_export/usd.html" data-mp="files/import_export/usd.html"><span class="doc">USD</span></a>
+file. For example, it can apply a baked rigid body simulation to an object.</p>
+<p>The constraint is automatically added when importing such a file. However, it only applies
+to transforms (location/rotation/scale of the whole object). For animations that cause
+deformation, the <a class="reference internal" href="?p=modeling/modifiers/modify/mesh_sequence_cache.html" data-mp="modeling/modifiers/modify/mesh_sequence_cache.html"><span class="doc">Mesh Sequence Cache Modifier</span></a> is used instead.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_transform-cache_panel.png" />
+<figcaption>
+<p><span class="caption-text">Transform Cache Constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Cache File</dt><dd><p>Data-block menu to select the Alembic or USD file.</p>
+</dd>
+<dt>File Path</dt><dd><p>Path to the Alembic or USD file.</p>
+</dd>
+<dt>Sequence</dt><dd><p>Whether or not the cache is separated in a series of files.</p>
+</dd>
+<dt>Override Frame</dt><dd><p>Whether to use a custom frame for looking up data in the cache file,
+instead of using the current scene frame.</p>
+<p>The <em>Frame</em> value is the time to use for looking up the data in the cache file,
+or to determine which to use in a file sequence.</p>
+</dd>
+<dt>Frame Offset</dt><dd><p>Subtracted from the current frame to use for looking up the data in the cache file,
+or to determine which file to use in a file sequence.</p>
+</dd>
+<dt>Manual Scale</dt><dd><p>Value by which to enlarge or shrink the object with respect to the world’s origin.</p>
+</dd>
+<dt>Velocity Attribute</dt><dd><p>The name of the Alembic attribute used for generating motion blur data;
+by default, this is <code class="docutils literal notranslate"><span class="pre">.velocities</span></code> which is standard for most Alembic files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Velocity Attribute</em> option is currently for Alembic files only.</p>
+</div>
+</dd>
+<dt>Velocity Unit</dt><dd><p>Defines how the velocity vectors are interpreted with regard to time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The velocity unit was encoded in frames and does not need to be scaled by scene FPS.</p>
+</dd>
+<dt class="field-even">Second<span class="colon">:</span></dt>
+<dd class="field-even"><p>The velocity unit was encoded in seconds and needs to be scaled by the scene FPS (1 / FPS).</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Velocity Unit</em> option is currently for Alembic files only.</p>
+</div>
+</dd>
+<dt>Object Path</dt><dd><p>The path to the Alembic or USD object inside the archive or stage.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the object.</p>
+</dd>
+</dl>
+</section>
+</section>

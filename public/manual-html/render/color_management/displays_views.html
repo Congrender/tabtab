@@ -1,0 +1,269 @@
+<section id="displays-and-views">
+<h1>Displays and Views</h1>
+<section id="overview">
+<span id="render-post-color-management"></span><h2>Overview</h2>
+<p>To display an image, it must be converted from
+<a class="reference internal" href="?p=render/color_management/color_spaces.html#color-management-linear-space" data-mp="render/color_management/color_spaces.html"><span class="std std-ref">scene linear</span></a> to a display color space.
+This involves both technical and artistic choices.</p>
+<p>The technical choice of <a class="reference internal" href="#bpy-types-colormanageddisplaysettings-display-device"><span class="std std-ref">display color space</span></a>
+depends on the target display device and its capabilities. sRGB works for all
+computer displays, but different choices may be made for digital cinema, HD TVs,
+and computers with wide gamut or HDR support.</p>
+<p>Because display devices cannot display the full spectrum of colors and only have
+limited brightness, colors must be fitted to the gamut of the device. Blender
+includes a choice of <a class="reference internal" href="#bpy-types-colormanagedviewsettings-view-transform"><span class="std std-ref">views</span></a>,
+each resulting in a different look.</p>
+<p>Further artistic choices can be made with color management settings like exposure and
+white balance, and color grading in the compositor.
+.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_color-management_linear-display-space.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_color-management_linear-display-space.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Conversion from linear to display device space.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="displays">
+<span id="bpy-types-colormanageddisplaysettings-display-device"></span><span id="bpy-types-colormanageddisplaysettings"></span><h2>Displays</h2>
+<p>The color space of the display that images and video are being created for.</p>
+<p>Regular computer displays support sRGB, and most images and videos are
+stored in this color space. However moderns displays often support a wider
+gamut and high dynamic range content.</p>
+<dl class="simple">
+<dt>Standard Dynamic Range (SDR)</dt><dd><dl class="field-list simple">
+<dt class="field-odd">sRGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Basic display supported everywhere.</p>
+</dd>
+<dt class="field-even">Display P3<span class="colon">:</span></dt>
+<dd class="field-even"><p>Wide gamut for Apple devices and other modern displays.</p>
+</dd>
+<dt class="field-odd">Rec.1886<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Used by many older TVs.</p>
+</dd>
+<dt class="field-even">Rec.2020<span class="colon">:</span></dt>
+<dd class="field-even"><p>Even wider gamut than P3 supported by some displays.</p>
+</dd>
+</dl>
+</dd>
+<dt>High Dynamic Range (HDR)</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Rec.2100 PQ<span class="colon">:</span></dt>
+<dd class="field-odd"><p>For HDR displays with Rec.2020 wide gamut, up to 10000 nits.</p>
+</dd>
+<dt class="field-even">Rec.2100 HLG<span class="colon">:</span></dt>
+<dd class="field-even"><p>For HDR TVs with Rec.2020 wide gamut, up to 1000 nits.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="wide-gamut">
+<h3>Wide Gamut</h3>
+<p>Select the “Display P3” or “Rec.2020” display to view wide gamut colors.</p>
+<p>This should be used in conjunction with the “ACEScg” or “Linear Rec.2020” working space
+for materials, lights, rendering and compositing.</p>
+<p>See <a class="reference internal" href="?p=render/color_management/system_configuration.html#color-management-system-configuration" data-mp="render/color_management/system_configuration.html"><span class="std std-ref">System Configuration</span></a> for how to enable
+wide gamut colors on supported systems.</p>
+</section>
+<section id="high-dynamic-range">
+<h3>High Dynamic Range</h3>
+<p>Select the “Rec.2100 PQ” or “Rec.2100 HLG” display to view high dynamic range (HDR) colors.</p>
+<p>With standard dynamic range (SDR), views must significantly lower bright colors to fit within the range.
+With high dynamic range it is possible to go beyond and more accurately display the scene. HDR displays have limits
+too, and there are separate views for 500, 1000, 2000 and 4000 nits to target displays with different maximum
+luminance.</p>
+<p>In Blender, HDR content automatically scales up and down along with display brightness. Seeing the full range often
+requires lowering the display brightness, to make enough headroom above SDR white.</p>
+<p>See <a class="reference internal" href="?p=render/color_management/system_configuration.html#color-management-system-configuration" data-mp="render/color_management/system_configuration.html"><span class="std std-ref">System Configuration</span></a> for how to enable
+HDR colors on supported systems.</p>
+</section>
+<section id="display-emulation">
+<h3>Display Emulation</h3>
+<p>See <a class="reference internal" href="?p=render/color_management/system_configuration.html#bpy-types-colormanageddisplaysettings-emulation" data-mp="render/color_management/system_configuration.html"><span class="std std-ref">Display Emulation</span></a> for
+details on how Blender interacts with operating systems color management.</p>
+</section>
+</section>
+<section id="views">
+<span id="bpy-types-colormanagedviewsettings-view-transform"></span><h2>Views</h2>
+<p>These are different ways to view the image on the same display.</p>
+<dl class="field-list">
+<dt class="field-odd">Standard<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Does no extra conversion besides the conversion for the display. Often used for
+non-photorealistic results or video editing where a specific look is already baked into
+the input video.</p>
+</dd>
+<dt class="field-even">ACES 1.3<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://www.oscars.org/science-technology/sci-tech-projects/aces" target="_blank" rel="noopener">ACES</a> view transforms,
+a widely used standard in film and TV production. Suitable for photorealistic results.</p>
+</dd>
+<dt class="field-odd">ACES 2.0<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Version 2.0 of the ACES view transform, with a more neutral look. It features a less
+aggressive tone scale with reduced mid-tone contrast and gentler highlight rolloff,
+and improve gamut mapping.</p>
+</dd>
+<dt class="field-even">Khronos PBR Neutral<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tone mapping transform designed specifically for PBR color accuracy,
+to get sRGB colors in the output render that match as faithfully as possible
+the input sRGB base color in materials, under gray-scale lighting.
+This is aimed toward product photography use cases, where the scene
+is well-exposed and HDR color values are mostly restricted to small specular highlights.</p>
+</dd>
+<dt class="field-odd">AgX<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A tone mapping transform that improves on <em>Filmic</em>, giving more photorealistic results.
+AgX offers 16.5 stops of dynamic range and desaturates highly
+exposed colors to mimic film’s natural response to light.</p>
+</dd>
+<dt class="field-even">Filmic<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tone mapping transform designed to handle high dynamic range colors.
+Filmic is deprecated and is superseded by AgX which improves handling of saturated colors.</p>
+</dd>
+<dt class="field-odd">Filmic Log<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Converts to Filmic log color space. This can be used for export to color grading applications,
+or to inspect the image by flattening out very dark and light areas.</p>
+</dd>
+<dt class="field-even">False Color<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shows a heat map of image intensities, to visualize the dynamic range, and help properly expose an image.</p>
+<p>Below is a table that represents how normalized linear color data is represented with False Color.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Luminance Value</p></th>
+<th class="head"><p>Color</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Low Clip</p></td>
+<td><p>Black</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.0001% to 0.05%</p></td>
+<td><p>Blue</p></td>
+</tr>
+<tr class="row-even"><td><p>0.05% to 0.5%</p></td>
+<td><p>Blue-Cyan</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.5% to 5%</p></td>
+<td><p>Cyan</p></td>
+</tr>
+<tr class="row-even"><td><p>5% to 16%</p></td>
+<td><p>Green-Cyan</p></td>
+</tr>
+<tr class="row-odd"><td><p>16% to 22%</p></td>
+<td><p>Gray</p></td>
+</tr>
+<tr class="row-even"><td><p>22% to 35%</p></td>
+<td><p>Green-Yellow</p></td>
+</tr>
+<tr class="row-odd"><td><p>35% to 55%</p></td>
+<td><p>Yellow</p></td>
+</tr>
+<tr class="row-even"><td><p>55% to 80%</p></td>
+<td><p>Orange</p></td>
+</tr>
+<tr class="row-odd"><td><p>80% to 97%</p></td>
+<td><p>Red</p></td>
+</tr>
+<tr class="row-even"><td><p>High Clip</p></td>
+<td><p>White</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-odd">Raw<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Intended for inspecting the image but not for final export.
+Raw gives the image without any color space conversion.</p>
+</dd>
+</dl>
+<section id="look">
+<span id="bpy-types-colormanagedviewsettings-look"></span><h3>Look</h3>
+<p>Choose an artistic effect from a set of measured film response data
+which roughly emulates the look of certain film types. Applied before color space conversion.</p>
+</section>
+<section id="exposure">
+<span id="bpy-types-colormanagedviewsettings-exposure"></span><h3>Exposure</h3>
+<p>Used to control the image brightness (in stops) applied before color space conversion.
+It is calculated as follows: <span class="math notranslate nohighlight">\(output\_value = render\_value × 2^{(exposure)}\)</span></p>
+</section>
+<section id="gamma">
+<span id="bpy-types-colormanagedviewsettings-gamma"></span><h3>Gamma</h3>
+<p>Extra gamma correction applied after color space conversion.
+Note that the default display transforms already perform the appropriate conversion,
+so this mainly acts as an additional effect for artistic tweaks.</p>
+</section>
+<section id="curves">
+<span id="bpy-types-colormanagedviewsettings-use-curve-mapping"></span><h3>Curves</h3>
+<p>Adjust RGB Curves to control the image colors before the color space conversion.
+Read more about using the <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve Widget</span></a>.</p>
+</section>
+<section id="white-balance">
+<span id="bpy-types-colormanagedviewsettings-white-balance"></span><span id="bpy-types-colormanagedviewsettings-use-white-balance"></span><h3>White Balance</h3>
+<p>Adjusts colors so that a given white point (expressed in color temperature and tint) ends up as white on the display.</p>
+<p>As an alternative to manually specifying the values, there’s also a color picker.
+When a color is selected, temperature and tint are set such that this color ends up being balanced to white.
+This only works if the color is close enough to a blackbody emitter.</p>
+<p>White balancing can also be accomplished as part of the compositing
+pipeline by using the <a class="reference internal" href="?p=compositing/types/color/adjust/color_balance.html" data-mp="compositing/types/color/adjust/color_balance.html"><span class="doc">Color Balance Node</span></a></p>
+<dl class="simple">
+<dt>Temperature</dt><dd><p>The blackbody temperature of the primary illuminant. By default a D65 white point is used.</p>
+</dd>
+<dt>Tint</dt><dd><p>The amount of green/magenta shift of the blackbody curve.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_color-management_white-balance-curve.png" />
+<figcaption>
+<p><span class="caption-text">Blackbody temperature curve.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="images">
+<h2>Images</h2>
+<section id="display">
+<h3>Display</h3>
+<p>By default, only renders are displayed and saved with the render <em>View</em> applied.
+These images are the “Render Result” and “Viewer” image data-blocks,
+and the files saved directly to disk with the Render Animation operator.
+However, when loading a render saved to an intermediate OpenEXR file,
+Blender cannot detect automatically that this is a render
+(it could be e.g. an image texture or displacement map).
+We need to specify that this is a render and that we want the transformations
+applied, with the following settings.</p>
+<dl class="simple">
+<dt>View as Render</dt><dd><p>Display the image data-block (not only renders) with view, exposure, gamma, RGB curves applied.
+Useful for viewing rendered frames in linear OpenEXR files the same as when rendering them directly.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h3>Output</h3>
+<p>For file saving an equivalent option exists.</p>
+<dl class="simple">
+<dt>Save as Render</dt><dd><p>Option in the image save operator to apply the view, exposure, gamma, RGB curves.
+This is useful for saving linear OpenEXR to e.g. PNG or JPEG files in display space.</p>
+</dd>
+</dl>
+<p>Wide gamut images can be written in the following file formats: PNG, JPEG, WebP, AVIF, TIFF and JPEG 2000.</p>
+<p>HDR images can be written as AVIF or PNG files. They are written with 203 nits diffuse
+white to match the convention in most browsers and image viewers.</p>
+</section>
+</section>
+<section id="video">
+<h2>Video</h2>
+<section id="id1">
+<h3>Output</h3>
+<p>Videos can be rendered with both wide gamut and HDR color spaces. They use the scene display
+by default, but can also be assigned a different color space by overriding the color management
+settings in the output properties.</p>
+<p>Saving HDR videos has a few additional requirements:</p>
+<ul class="simple">
+<li><p>Set color management display to Rec.2100 PQ or HLG</p></li>
+<li><p>Set codec to H.265 or AV1</p></li>
+<li><p>Set bit depth to 10 or 12</p></li>
+</ul>
+<p>Video players and devices have different levels of support for HDR video.
+Bit depth 10 with PQ encoding is a good default choice to maximize compatibility.</p>
+<p>HDR videos are written with 100 nits diffuse white, to match the convention in most video
+players and browsers.</p>
+</section>
+</section>
+</section>

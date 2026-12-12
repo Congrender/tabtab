@@ -1,0 +1,56 @@
+<section id="limit-rotation-constraint">
+<span id="bpy-types-limitrotationconstraint"></span><span id="index-0"></span><h1>Limit Rotation Constraint</h1>
+<p>The <em>Limit Rotation</em> constraint limits the Euler rotation angle for each axis
+to a certain range.</p>
+<p>Angles outside a range are clamped to whichever boundary is closer on a circle.
+For example, if an axis is limited to the range 0°-90° and the original rotation
+is 340°, the constraint changes this to 0°, not 90°.</p>
+<p>This constraint doesn’t work for bones that are affected by <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="doc">Inverse Kinematics</span></a>.
+Please use the <em>Limit</em> settings in the bone’s <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html#bpy-types-posebone-ik" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="std std-ref">IK panel</span></a>
+instead.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_limit-rotation_panel.png" />
+<figcaption>
+<p><span class="caption-text">Limit Rotation constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Limit X, Y, Z</dt><dd><p>The number fields determine the angle range for each axis.
+The checkboxes determine whether each range applies.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Even if all limits are disabled, the constraint still removes shearing
+as a side effect.</p>
+</div>
+</dd>
+<dt>Order</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> order to use when applying the limits.
+Defaults to the order of the owner, or XYZ if the owner uses a non-Euler
+rotation.</p>
+</dd>
+<dt>Affect Transform</dt><dd><p>When the owner is manually rotated, restrict not just its
+<a class="reference internal" href="?p=animation/constraints/introduction.html#constraint-visual-transform" data-mp="animation/constraints/introduction.html"><span class="std std-ref">visual</span></a> rotation but also its
+<em>Rotation</em> in the <a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Properties Editor</span></a>’s <em>Transform</em> panel.</p>
+</dd>
+<dt>Legacy Behavior</dt><dd><p>For backwards compatibility: make the constraint behave in the semi-broken
+way it did prior to Blender 4.2. This old behavior does not properly account
+for the looping nature of rotations, and therefore causes
+unpredictable/erratic rotation snapping. However, this behavior can still be
+useful in some specific circumstances when <cite>Owner</cite> is set to <em>Local Space</em>, and
+some older rig setups utilize that. However, that behavior is better and more
+robustly accomplished with drivers directly on the object/bone’s rotation
+properties, so new rigs should favor that approach over using this option.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-space" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Owner</span></a></dt><dd><p>The space for determining and limiting the rotation of the owner.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/3ce2539e-3bb9-4caf-9911-1217a1e8907c?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

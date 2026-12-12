@@ -1,0 +1,289 @@
+<section id="viewport-shading">
+<span id="bpy-types-view3dshading"></span><h1>Viewport Shading</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Location<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Header ‣ Viewport Shading</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Z</kbd> <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Z</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Blender offers different shading modes for helping with different tasks.
+For example, Solid shading is well-suited for modeling, while Rendered
+is useful for setting up lighting.</p>
+<p>The radio buttons let you change the shading mode, while the drop-down button
+opens a popover with additional options described below.</p>
+<p>Pressing <kbd class="kbd docutils literal notranslate">Z</kbd> opens a pie menu for changing the shading mode.
+Pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Z</kbd> switches between the current shading mode and Wireframe.</p>
+<section id="wireframe">
+<span id="dview-shading-wireframe"></span><h2><span class="bl-icons-shading_wire"></span> – Wireframe</h2>
+<p>Only displays the edges (wireframes) of the objects in the scene.</p>
+<dl class="simple" id="bpy-types-view3dshading-wireframe-color-type">
+<dt>Wireframe Color</dt><dd><p>How wireframes are colored. This affects the Wireframe shading mode and overlay.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Theme<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the <em>Active Object</em>, <em>Wire</em>, or <em>Wire Edit</em> <a class="reference internal" href="?p=editors/preferences/themes.html" data-mp="editors/preferences/themes.html"><span class="doc">theme color</span></a>
+based on the object’s current state.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the color from the object’s
+<a class="reference internal" href="?p=render/workbench/display_settings.html#properties-object-viewport-display" data-mp="render/workbench/display_settings.html"><span class="std std-ref">Viewport Display</span></a> settings.</p>
+</dd>
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Each object gets displayed in a random color.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-view3dshading-background-type">
+<dt>Background</dt><dd><p>How the background is displayed in the 3D Viewport.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Theme<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the background of the theme. This can be configured in the
+<a class="reference internal" href="?p=editors/preferences/themes.html" data-mp="editors/preferences/themes.html"><span class="doc">Themes Preferences</span></a>
+under <span class="menuselection">3D Viewport ‣ Theme Space ‣ Gradient Colors</span>.</p>
+</dd>
+<dt class="field-even">World<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the color from the <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a>’s Viewport Display options.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Select a custom color for the background of the 3D Viewport.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="options">
+<h3>Options</h3>
+<dl class="simple">
+<dt>X-Ray <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Z</kbd></dt><dd><p>Make objects transparent, allowing you to see and select items that would otherwise be occluded.
+The slider controls object opacity.</p>
+</dd>
+<dt>Outline</dt><dd><p>Draw an outline around objects. The color of the outline can be adjusted.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="solid">
+<span id="dview-shading-solid"></span><h2><span class="bl-icons-shading_solid"></span> – Solid</h2>
+<p>This mode utilizes the <a class="reference internal" href="?p=render/workbench/index.html" data-mp="render/workbench/index.html"><span class="doc">Workbench Render Engine</span></a> to render the 3D Viewport.
+It shows solid geometry but uses simplified shading and lighting without the use of shader nodes.
+Solid mode is good for modeling and sculpting, and is really useful with the multitude of
+options to emphasize certain geometric features.</p>
+<dl>
+<dt>Lighting</dt><dd><p>How lights are computed.</p>
+<dl class="field-list">
+<dt class="field-odd">Flat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Do not calculate any lighting. The base color of the scene will be rendered.</p>
+</dd>
+<dt class="field-even">Studio<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use studio lights to light the objects.
+The studio lights can be <a class="reference internal" href="?p=editors/preferences/lights.html#prefs-lights-studio" data-mp="editors/preferences/lights.html"><span class="std std-ref">configured in the preferences</span></a>.
+Studio lights can follow the camera or be fixed. When fixed the angle of the lights can be adjusted.</p>
+<dl class="simple">
+<dt>World Space Lighting</dt><dd><p>Uses world space lighting so lights do not follow the view camera.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The rotation of the studio lights on the Z axis.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">MatCap<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use a material capture to light the objects in the scene.
+MatCaps can be flipped horizontally by clicking the Flip MatCap button.</p>
+<p>Custom MatCaps can be <a class="reference internal" href="?p=editors/preferences/lights.html#prefs-lights-matcaps" data-mp="editors/preferences/lights.html"><span class="std std-ref">loaded in the preferences</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="viewport-shading-solid-color">
+<dt>Object Color</dt><dd><p>The source to compute the color for objects in the viewport.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Material<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the color that can be set per material
+in the Viewport Display <a class="reference internal" href="?p=render/workbench/display_settings.html#properties-material-viewport-display" data-mp="render/workbench/display_settings.html"><span class="std std-ref">Material</span></a> panel.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the color that can be set per object
+in the Viewport Display <a class="reference internal" href="?p=render/workbench/display_settings.html#properties-object-viewport-display" data-mp="render/workbench/display_settings.html"><span class="std std-ref">Object</span></a> panel.</p>
+</dd>
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A random color will be selected for every object in the scene.</p>
+</dd>
+<dt class="field-even">Attribute<span class="colon">:</span></dt>
+<dd class="field-even"><p>Display the active <a class="reference internal" href="?p=modeling/meshes/properties/object_data.html#modeling-meshes-properties-object-data-color-attributes" data-mp="modeling/meshes/properties/object_data.html"><span class="std std-ref">Color Attribute</span></a>
+of an object. When an object has no active Color Attribute it will be rendered in the color set
+in the Viewport Display <a class="reference internal" href="?p=render/workbench/display_settings.html#properties-object-viewport-display" data-mp="render/workbench/display_settings.html"><span class="std std-ref">Object</span></a> panel.</p>
+</dd>
+<dt class="field-odd">Texture<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show the texture from the active image texture node using the active UV map coordinates
+When an object has no active texture the object will be rendered with the settings
+in the Viewport Display <a class="reference internal" href="?p=render/workbench/display_settings.html#properties-material-viewport-display" data-mp="render/workbench/display_settings.html"><span class="std std-ref">Material</span></a> panel.</p>
+</dd>
+<dt class="field-even">Custom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Render the whole scene using a single color. The color can be chosen.</p>
+</dd>
+</dl>
+</dd>
+<dt>Background</dt><dd><p>How the background is displayed in the 3D Viewport.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Theme<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the background of the theme. This can be configured in the
+<a class="reference internal" href="?p=editors/preferences/themes.html" data-mp="editors/preferences/themes.html"><span class="doc">Themes Preferences</span></a>
+under <span class="menuselection">3D Viewport ‣ Theme Space ‣ Gradient Colors</span>.</p>
+</dd>
+<dt class="field-even">World<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the color from the <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a>’s Viewport Display options.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Select a custom color for the background of the 3D Viewport.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="id2">
+<h3>Options</h3>
+<dl>
+<dt>Backface Culling</dt><dd><p>Use backface culling to hide backsides of faces.</p>
+</dd>
+<dt>Outline</dt><dd><p>Render the outline of objects in the viewport. The color of the outline can be adjusted.</p>
+</dd>
+<dt>Specular Highlighting</dt><dd><p>Render specular highlights.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only available when Lighting is set to <em>Studio</em> lighting or when a MatCap
+has been selected that contains a specular pass.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-view3dshading-show-xray">
+<dt>X-Ray <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Z</kbd></dt><dd><p>Render the scene transparent.
+With the slider you can control how transparent the scene should appear.</p>
+</dd>
+<dt>Shadow</dt><dd><p>Renders a sharp shadow in the scene.</p>
+<dl class="simple">
+<dt>Darkness</dt><dd><p>Defines how dark the shadow should be rendered. This slider can be adjusted
+between 0 (shadow not visible) and 1 (shadow is black).</p>
+</dd>
+<dt>Shadow Settings</dt><dd><dl class="simple">
+<dt>Direction</dt><dd><p>Controls the direction of the light source that casts the shadows.</p>
+</dd>
+<dt>Offset</dt><dd><p>Controls the Shadow termination angle. It can be used to limit self shadowing artifacts.</p>
+</dd>
+<dt>Focus</dt><dd><p>Controls the falloff near the edge of the shadow.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Depth of Field</dt><dd><p>Use the Depth of Field settings of the active camera in the viewport.
+Only visible when looking through the camera.</p>
+<p>The settings are located on <span class="menuselection">Properties ‣ Camera ‣ Depth of Field</span> panel.</p>
+</dd>
+</dl>
+<section id="cavity">
+<h4>Cavity</h4>
+<p>Highlight ridges and valleys in the scene geometry.</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>Method how to calculate the cavity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">World<span class="colon">:</span></dt>
+<dd class="field-odd"><p>More precise but is slower to calculate.</p>
+</dd>
+<dt class="field-even">Screen<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fast but does not take the size of the ridges and valleys into account.</p>
+</dd>
+<dt class="field-odd">Both<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Both will use both methods.</p>
+</dd>
+</dl>
+</dd>
+<dt>Ridge</dt><dd><p>Control the visibility of ridges.</p>
+</dd>
+<dt>Valley</dt><dd><p>Control the visibility of valleys.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<section id="material-preview">
+<span id="dview-shading-material"></span><h2><span class="bl-icons-shading_texture"></span> – Material Preview</h2>
+<p>Render the 3D Viewport with <a class="reference internal" href="?p=render/eevee/index.html" data-mp="render/eevee/index.html"><span class="doc">EEVEE</span></a> and an HDRI environment.
+This mode is particularly suited for previewing materials and painting textures.
+You can select different lighting conditions to test your materials.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Material Preview shading mode is not available when the scene’s render engine
+is set to <a class="reference internal" href="?p=render/workbench/index.html" data-mp="render/workbench/index.html"><span class="doc">Workbench</span></a>.</p>
+</div>
+<section id="lighting">
+<h3>Lighting</h3>
+<dl class="simple">
+<dt>Scene Lights</dt><dd><p>Use the lights in the scene. When disabled (or when the scene contains no lights),
+a virtual light is used instead.</p>
+</dd>
+</dl>
+<dl id="bpy-types-view3dshading-use-scene-world">
+<dt>Scene World</dt><dd><p>Use the World of the scene.
+When disabled, a world will be constructed with the following options:</p>
+<dl>
+<dt>HDRI Environment</dt><dd><p>The environment map used to light the scene.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The rotation of the environment on the Z axis.</p>
+<dl class="simple">
+<dt>World Space Lighting</dt><dd><p>Makes the lighting rotation fixed and not follow the camera.</p>
+</dd>
+</dl>
+</dd>
+<dt>Strength</dt><dd><p>Light intensity of the environment.</p>
+</dd>
+<dt>World Opacity</dt><dd><p>Opacity of the HDRI as a background image in the viewport.</p>
+</dd>
+<dt>Blur</dt><dd><p>Factor to unfocus the HDRI.
+Note that this does not change the diffusion of the lighting,
+only the appearance of the background.</p>
+</dd>
+</dl>
+</dd>
+<dt>Render Pass</dt><dd><p>Instead of the combined render, show a specific
+<a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">render pass</span></a>.
+Useful to analyze and debug geometry, materials and lighting.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-view3dshading-use-compositor">
+<dt>Compositor</dt><dd><p>When to preview the result of <a class="reference internal" href="?p=compositing/introduction.html" data-mp="compositing/introduction.html"><span class="doc">compositing</span></a> in the 3D Viewport.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Disabled<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Never show the compositing output.</p>
+</dd>
+<dt class="field-even">Camera<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only show the compositing output when in <a class="reference internal" href="?p=editors/3dview/navigate/camera_view.html" data-mp="editors/3dview/navigate/camera_view.html"><span class="doc">Camera View</span></a>,
+which gives the best vantage point for previewing the final result.</p>
+</dd>
+<dt class="field-odd">Always<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Always show the compositing output.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="rendered">
+<span id="dview-shading-rendered"></span><h2><span class="bl-icons-shading_rendered"></span> – Rendered</h2>
+<p>Renders the 3D Viewport using the scene’s <em>Render Engine</em> for interactive rendering.
+This provides a preview of the final result, including scene lighting, materials,
+and other rendering effects.</p>
+<p>The options are the same as for <em>Material Preview</em>, except that the <em>Render Pass</em>
+selector offers different passes when using the <a class="reference internal" href="?p=render/cycles/index.html" data-mp="render/cycles/index.html"><span class="doc">Cycles</span></a> render engine.</p>
+<dl class="simple" id="bpy-types-regionview3d-pause-render">
+<dt><span class="bl-icons-pause"></span> / <span class="bl-icons-play"></span> Pause Render <span class="guilabel">Cycles</span></dt><dd><p>Pauses interactive rendering in the 3D Viewport while keeping the current rendered image visible.
+This prevents the viewport from updating when the scene or view changes,
+reducing the processing resources used by the render engine.</p>
+</dd>
+</dl>
+</section>
+</section>

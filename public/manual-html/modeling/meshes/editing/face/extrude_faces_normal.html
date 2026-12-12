@@ -1,0 +1,107 @@
+<section id="extrude-faces-along-normals">
+<span id="bpy-ops-view3d-edit-mesh-extrude-move-shrink-fatten"></span><h1>Extrude Faces Along Normals</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Extrude Along Normals</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Face ‣ Extrude Faces Along Normals</span>,
+<span class="menuselection">Mesh ‣ Extrude ‣ Extrude Faces Along Normals</span></p>
+</dd>
+</dl>
+</div>
+<p>This tool is similar to <a class="reference internal" href="?p=modeling/meshes/editing/face/extrude_faces.html" data-mp="modeling/meshes/editing/face/extrude_faces.html"><span class="doc">Extrude Faces</span></a>, but instead of moving
+all vertices along the same axis, it moves each vertex along its normal. This means an outward
+extrusion on a convex surface will make the faces larger, for example.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_extrude-faces-normal_before.png" />
+<figcaption>
+<p><span class="caption-text">Before extrusion</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_extrude-faces-normal_extrude-standard.png" />
+<figcaption>
+<p><span class="caption-text">Regular extrusion</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_extrude-faces-normal_extrude-normals.png" />
+<figcaption>
+<p><span class="caption-text">Extrusion along normals</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>After extruding, the following options are available in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel:</p>
+<dl>
+<dt>Flip Normals</dt><dd><p>Flip the normals of the newly created faces, as they might be pointing the wrong way
+depending on the extrusion direction. See the <a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-view3doverlay-show-face-orientation" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Face Orientation</span></a>
+overlay of the 3D Viewport to check whether they are correct.</p>
+</dd>
+<dt>Dissolve Orthogonal Edges</dt><dd><p>When enabled, newly created faces will be merged with surrounding existing faces
+(potentially turning them into <a class="reference internal" href="?p=glossary/index.html#term-N-gon" data-mp="glossary/index.html"><span class="xref std std-term">n-gons</span></a>) <em>if</em> they form a flat surface together.</p>
+</dd>
+<dt>Offset</dt><dd><p>Distance to move the vertices.</p>
+</dd>
+<dt>Offset Even</dt><dd><p>When disabled, each vertex is offset by the same distance. When enabled, each <em>face</em> is offset
+by the same distance.</p>
+<p>This option can also be toggled while extruding by pressing <kbd class="kbd docutils literal notranslate">S</kbd> or holding <kbd class="kbd docutils literal notranslate">Alt</kbd>.
+(These shortcuts are shown in the status bar.)</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_extrude-faces-normal_offset-even-before.png" />
+<figcaption>
+<p><span class="caption-text">Before extrusion</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_extrude-faces-normal_offset-even-off.png" />
+<figcaption>
+<p><span class="caption-text">Offset Even off (default)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_extrude-faces-normal_offset-even-on.png" />
+<figcaption>
+<p><span class="caption-text">Offset Even on</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="simple">
+<dt>Mirror Editing</dt><dd><p>Enabling this option moves the corresponding vertices on the other side of the mesh <em>without</em>
+extruding any faces, making it not very useful here.</p>
+</dd>
+<dt><a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a></dt><dd><p>Enabling this option also moves the surrounding unselected vertices along their normals,
+making it not very useful for extrusion.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/shrink-fatten.html" data-mp="modeling/meshes/editing/mesh/transform/shrink-fatten.html"><span class="doc">Shrink/Fatten</span></a> for moving vertices along their
+normal without extruding.</p>
+</div>
+</section>

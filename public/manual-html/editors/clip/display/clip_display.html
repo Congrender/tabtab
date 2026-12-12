@@ -1,0 +1,81 @@
+<section id="clip-display">
+<span id="clip-editor-clip-display-label"></span><h1>Clip Display</h1>
+<p>This pop-over contains various display settings for both Tracking mode and Mask mode.</p>
+<span id="bpy-types-spaceclipeditor-show-green-channel"></span><span id="bpy-types-spaceclipeditor-show-red-channel"></span><dl id="bpy-types-spaceclipeditor-show-blue-channel">
+<dt>R, G, B</dt><dd><p>Controls the color channels used for the frame preview. The tracking algorithm works with grayscale images,
+and with these options, you can check which combination of enabled and disabled channels will yield
+the best contrast and the least noise.</p>
+<p>Note that this only affects the preview. To select which channels to use for the actual tracking,
+use the <a class="reference internal" href="?p=movie_clip/tracking/clip/toolbar/track.html" data-mp="movie_clip/tracking/clip/toolbar/track.html"><span class="doc">Track tab in the Toolbar</span></a> to set a default
+for newly created markers, or the <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/track.html" data-mp="movie_clip/tracking/clip/sidebar/track/track.html"><span class="doc">Track tab in the Sidebar</span></a>
+to configure existing markers.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceclipeditor-use-grayscale-preview">
+<dt>Grayscale Preview (B/W)</dt><dd><p>Shows the whole frame as a grayscale image.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceclipeditor-use-mute-footage">
+<dt><span class="bl-icons-hide_off"></span> Mute Footage <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd></dt><dd><p>Hides the movie clip and displays a black image instead.
+This helps to find markers that are tracked inaccurately or not at all.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movieclipuser-use-render-undistorted">
+<dt>Render Undistorted</dt><dd><p>Applies the <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/camera.html#motion-tracking-camera-lens" data-mp="movie_clip/tracking/clip/sidebar/track/camera.html"><span class="std std-ref">Lens settings</span></a> to the
+video preview to undo lens distortion. Does not change the footage itself.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceclipeditor-show-stable">
+<dt>Show Stable</dt><dd><p>Applies the <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/stabilization/introduction.html" data-mp="movie_clip/tracking/clip/sidebar/stabilization/introduction.html"><span class="doc">2D stabilization</span></a>
+settings to the video preview. Does not change the footage itself.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceclipeditor-show-grid">
+<dt>Grid</dt><dd><p>Displays a grid which is originally orthographic, but is distorted by the Lens settings.
+This can be used for manual calibration: the distorted grid lines should match lines
+in the footage that are meant to be straight.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceclipeditor-use-manual-calibration">
+<dt>Calibration</dt><dd><p>Applies the Lens settings to annotation strokes.
+Like the Grid, this option also helps to perform manual calibration.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movieclip-display-aspect">
+<dt>Display Aspect Ratio</dt><dd><p>Changes the aspect ratio for displaying only. It does not affect the tracking or solving process.</p>
+</dd>
+</dl>
+<section id="marker-display">
+<h2>Marker Display</h2>
+<p>Determines how markers are displayed in the editor.</p>
+<dl class="simple">
+<dt>Pattern</dt><dd><p>Whether to show the pattern areas of tracks. Can be used to reduce clutter and
+check how good tracking is.</p>
+</dd>
+<dt>Search <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></dt><dd><p>Whether to show the search areas of <em>selected</em> tracks. Can be used to reduce clutter and
+check how good tracking is.</p>
+</dd>
+<dt>Path</dt><dd><p>Shows past (red) and future (blue) positions of tracks relative to the current frame,
+visualizing how they move. This makes it easier to spot irregularities.</p>
+</dd>
+<dt>Length</dt><dd><p>Length (in frames) of the <em>Path</em>.</p>
+</dd>
+<dt>Show Disabled <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></dt><dd><p>When unchecked, hides the tracks that are disabled on the current frame
+(except for the active track, i.e. the one that was selected last).
+This helps to make the view more clear and see if the tracking is accurate enough.</p>
+</dd>
+<dt>Info</dt><dd><p>Displays the name and status of each selected track.
+The status can be “keyframed,” “tracked,” “disabled” and so on.</p>
+</dd>
+<dt>3D Markers</dt><dd><p>Shows the result of <a class="reference internal" href="?p=movie_clip/tracking/clip/toolbar/solve.html" data-mp="movie_clip/tracking/clip/toolbar/solve.html"><span class="doc">solving</span></a> the
+markers’ 3D locations based on their 2D movement. Each 3D location is projected
+back to the movie clip and displayed as a small point, which is colored green if
+it’s close to the original 2D marker (meaning a good solve) or red if it’s far away
+(meaning it needs to be tweaked).</p>
+</dd>
+<dt>Display Thin</dt><dd><p>By default, marker areas are displayed as bright boxes with a black outline.
+This option displays them using thin dashed lines instead.</p>
+</dd>
+</dl>
+</section>
+</section>

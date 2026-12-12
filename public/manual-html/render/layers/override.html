@@ -1,0 +1,38 @@
+<section id="view-layer-override">
+<h1>View Layer Override</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ View Layer ‣ Override</span></p>
+</dd>
+</dl>
+</div>
+<p>View Layer overrides allow selectively replacing certain scene-level settings for a specific view layer.
+This is useful for rendering multiple versions of a scene, for example, with different materials, lighting,
+or sampling settings, without modifying the original scene data.</p>
+<p>Overrides are applied only when rendering the specific view layer and do not affect the scene globally.</p>
+<dl id="bpy-types-viewlayer-material-override">
+<dt>Material Override</dt><dd><p>Replaces all materials used in the view layer with a single material.
+This is often used for clay renders or lighting passes where the original material data is not needed.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use a neutral diffuse material for previewing lighting or form without distractions from textures or shaders.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-viewlayer-world-override">
+<dt>World Override</dt><dd><p>Replaces the scene’s world settings (such as background color or HDRI lighting) for the current view layer.</p>
+<p>This can be used to render different lighting conditions
+or to isolate objects against a flat background for compositing.</p>
+</dd>
+</dl>
+<dl id="bpy-types-viewlayer-samples">
+<dt>Samples</dt><dd><p>Allows the view layer to use a different number of samples than the main scene.
+This is controlled by the <a class="reference internal" href="?p=render/cycles/render_settings/sampling.html#bpy-types-cyclesrendersettings-use-layer-samples" data-mp="render/cycles/render_settings/sampling.html"><span class="std std-ref">Layer Samples</span></a>
+when using the Cycles renderer. When using EEVEE, the <em>Samples</em> override is always used.</p>
+<p>Lowering the number of samples for background or utility passes can speed up render times,
+while still using higher samples for beauty passes.</p>
+</dd>
+</dl>
+</section>

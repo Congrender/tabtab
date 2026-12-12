@@ -1,0 +1,43 @@
+<section id="distribute-points-in-volume">
+<span id="bpy-types-geometrynodedistributepointsinvolume"></span><span id="index-0"></span><h1>Distribute Points in Volume</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Distribute Points in Volume node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeDistributePointsInVolume.webp" />
+</figure>
+<p>The <em>Distribute Points in Volume</em> node creates points inside of volume grids.
+The node has two basic modes of operation: distributing points randomly, or in
+a regular grid. Both methods operate on all of the float grids in the volume.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>Standard volume geometry input.</p>
+</dd>
+<dt>Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distribute points randomly inside of the volume. The local point count is implicitly
+defined as a product of the global from the <em>Density</em> input and the local voxel value.
+This method creates a distribution that is not stable as the input volume deforms.</p>
+</dd>
+<dt class="field-even">Grid<span class="colon">:</span></dt>
+<dd class="field-even"><p>Distribute the points in a grid pattern inside of the volume. At each grid point, the voxel
+value is used to determine whether to add a point.</p>
+</dd>
+</dl>
+</dd>
+<dt>Density <span class="guilabel">Random</span></dt><dd><p>Number of points to sample per unit volume.</p>
+</dd>
+<dt>Seed <span class="guilabel">Random</span></dt><dd><p>Seed used by the random number generator to generate random points</p>
+</dd>
+<dt>Spacing <span class="guilabel">Grid</span></dt><dd><p>Spacing between grid points.</p>
+</dd>
+<dt>Threshold <span class="guilabel">Grid</span></dt><dd><p>Minimum value of a volume cell to contain a grid point.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Points</dt><dd><p>Standard point cloud geometry output.</p>
+</dd>
+</dl>
+</section>
+</section>

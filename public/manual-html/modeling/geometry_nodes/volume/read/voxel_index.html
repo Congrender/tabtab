@@ -1,0 +1,51 @@
+<section id="voxel-index-node">
+<span id="bpy-types-geometrynodeinputvoxelindex"></span><span id="index-0"></span><h1>Voxel Index Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Voxel Index node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeInputVoxelIndex.webp" />
+</figure>
+<p>The <em>Voxel Index</em> node outputs the integer index of the voxel that the field
+is currently being evaluated on.</p>
+<p>Unlike a position in object space, the voxel index refers to the discrete
+cell coordinates inside a voxel grid. This makes it possible to reason
+about neighboring voxels directly in index space, without converting
+through world or object space.</p>
+<p>This node can be combined with nodes such as
+<a class="reference internal" href="?p=modeling/geometry_nodes/utilities/math/integer_math.html" data-mp="modeling/geometry_nodes/utilities/math/integer_math.html"><span class="doc">Integer Math</span></a>
+and <a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid_index.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid_index.html"><span class="doc">Sample Grid Index</span></a>
+to sample values from nearby voxels by offsetting the indices.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no inputs.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>X, Y, Z</dt><dd><p>The integer indices of the current voxel in the grid along each axis.</p>
+<p>These values identify which voxel is being sampled by the field at this
+evaluation point. They can be offset (for example, add or subtract 1 on X)
+and then passed to <a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid_index.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid_index.html"><span class="doc">Sample Grid Index</span></a>
+to read values from neighboring voxels.</p>
+</dd>
+</dl>
+<section id="tile">
+<h3>Tile</h3>
+<dl>
+<dt>Is Tile</dt><dd><p>Whether the current evaluation is happening on a <em>tile</em> rather than on a
+single voxel.</p>
+<p>Some operations evaluate fields on tiles that cover multiple voxels at
+once for performance reasons. In those cases the coordinates given by
+<em>X</em>, <em>Y</em>, and <em>Z</em> alone are not enough to describe the full covered region.</p>
+<p>If this is false, the extent is always 1.</p>
+</dd>
+<dt>Extent X, Extent Y, Extent Z</dt><dd><p>The number of voxels along each axis of the tile.</p>
+<p>For a normal voxel, the extent on each axis is <code class="docutils literal notranslate"><span class="pre">1</span></code>.
+For a tile that covers multiple voxels, the extents describe how many
+voxels are grouped together in X, Y, and Z.</p>
+<p>These outputs can be used to detect and handle cases where an evaluation
+represents an aggregated region (a tile) instead of an individual voxel,
+so that the result is not misinterpreted as referring to just one voxel.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

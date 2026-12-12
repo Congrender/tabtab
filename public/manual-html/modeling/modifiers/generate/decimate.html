@@ -1,0 +1,105 @@
+<section id="decimate-modifier">
+<span id="bpy-types-decimatemodifier"></span><span id="index-0"></span><h1>Decimate Modifier</h1>
+<p>The <em>Decimate</em> modifier allows you to reduce the vertex/face count of a mesh with minimal shape changes.</p>
+<p>This is not usually used on meshes which have been created by modeling carefully and economically
+(where all vertices and faces are necessary to correctly define the shape).
+But if the mesh is the result of complex modeling,
+sculpting and/or applied <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface</span></a>/
+<a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution</span></a> modifiers,
+the <em>Decimate</em> one can be used to reduce the polygon count for a performance increase,
+or simply remove unnecessary vertices and edges.</p>
+<p>Unlike the majority of existing modifiers, this one does not allow
+you to visualize your changes in Edit Mode.</p>
+<p>The modifier displays the number of remaining faces as a result of the <em>Decimate</em> modifier.</p>
+<section id="options">
+<h2>Options</h2>
+<section id="collapse">
+<h3>Collapse</h3>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_decimate_panel-collapse.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_decimate_panel-collapse.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Decimate modifier in Collapse mode.</span></p>
+</figcaption>
+</figure>
+<p>Merges vertices together progressively, taking the shape of the mesh into account.</p>
+<dl>
+<dt>Ratio</dt><dd><p>The ratio of faces to keep after decimation.</p>
+<ul class="simple">
+<li><p>On 1.0: the mesh is unchanged.</p></li>
+<li><p>On 0.5: edges have been collapsed such that half the number of faces remain (see note below).</p></li>
+<li><p>On 0.0: all faces have been removed.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although the <em>Ratio</em> is directly proportional to the number of remaining faces,
+triangles are used when calculating the ratio.</p>
+<p>This means that if your mesh contains quads or other polygons,
+the number of remaining faces will be larger than expected,
+because those will remain unchanged if their edges are not collapsed.</p>
+<p>This is only true if the <em>Triangulate</em> option is disabled.</p>
+</div>
+</dd>
+<dt>Symmetry</dt><dd><p>Maintains symmetry on a single axis.</p>
+</dd>
+<dt>Triangulate</dt><dd><p>Keeps any resulting triangulated geometry from the decimation process.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>A vertex group that controls what parts of the mesh are decimated.</p>
+</dd>
+<dt>Factor</dt><dd><p>The amount of influence the <em>Vertex Group</em> has on the decimation.</p>
+</dd>
+</dl>
+</section>
+<section id="un-subdivide">
+<h3>Un-Subdivide</h3>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_decimate_panel-un-subdivide.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_decimate_panel-un-subdivide.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Decimate modifier in Un-Subdivide mode.</span></p>
+</figcaption>
+</figure>
+<p>It can be thought of as the reverse of subdivide.
+It attempts to remove edges that were the result of a subdivide operation.
+It is intended for meshes with a mainly grid-based topology (without giving uneven geometry).
+If additional editing has been done after the subdivide operation, the results may be unexpected.</p>
+<dl class="simple">
+<dt>Iterations</dt><dd><p>The number of times to perform the un-subdivide operation.
+Two iterations is the same as one subdivide operation, so you will usually want to use even numbers.</p>
+</dd>
+</dl>
+</section>
+<section id="planar">
+<h3>Planar</h3>
+<figure class="align-right" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_decimate_panel-planar.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_decimate_panel-planar.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Decimate modifier in Planar mode.</span></p>
+</figcaption>
+</figure>
+<p>It reduces details on forms comprised of mainly flat surfaces.</p>
+<dl>
+<dt>Angle Limit</dt><dd><p>Dissolve geometry which form angles (between surfaces) higher than this setting.</p>
+</dd>
+<dt>Delimit</dt><dd><p>Prevent dissolving geometry in certain places.</p>
+<dl class="simple">
+<dt>Normal</dt><dd><p>Does not dissolve edges on the borders of areas where the face normals are reversed.</p>
+</dd>
+<dt>Material</dt><dd><p>Does not dissolve edges on the borders of where different materials are assigned.</p>
+</dd>
+<dt>Seam</dt><dd><p>Does not dissolve edges marked as <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/seams.html" data-mp="modeling/meshes/uv/unwrapping/seams.html"><span class="doc">UV Seams</span></a>.</p>
+</dd>
+<dt>Sharp</dt><dd><p>Does not dissolve edges marked as <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a>.</p>
+</dd>
+<dt>UVs</dt><dd><p>Does not dissolve edges that are part of a UV map.</p>
+</dd>
+</dl>
+</dd>
+<dt>All Boundaries</dt><dd><p>When enabled, all vertices along the boundaries of faces are dissolved.
+This can give better results when using a high <em>Angle Limit</em>.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

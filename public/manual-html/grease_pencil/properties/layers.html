@@ -1,0 +1,251 @@
+<section id="layers">
+<span id="bpy-types-greasepencillayer"></span><h1>Layers</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object Data tab ‣ Layers</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_layers_panel.png" />
+<figcaption>
+<p><span class="caption-text">Grease Pencil Layers panel.</span></p>
+</figcaption>
+</figure>
+<p>Grease Pencil objects can be organized into a tree known as the layer tree for grouping and arranging strokes.</p>
+<p>Any stroke can only belong to a single 2D layer. The selected layer is the active layer. Only one layer or group can
+be active at a time. When you draw, the new strokes are added to the active layer. By default the view order of the
+layers in the viewport is top to bottom.</p>
+<p>Layers can be grouped using Layer Groups. A layer can only be in one group at a time. Layers can be moved into groups
+using drag-and-drop. Groups can be color coded with a color tag.</p>
+<p>Every layer corresponds to a channel in the Dope Sheet editor (in Grease Pencil mode).
+See <a class="reference internal" href="?p=editors/dope_sheet/modes/grease_pencil.html" data-mp="editors/dope_sheet/modes/grease_pencil.html"><span class="doc">Dope Sheet</span></a> for more information.</p>
+<p>Layers can also be used together with Modifiers to only affect part of your drawing.
+See <a class="reference internal" href="?p=grease_pencil/modifiers/introduction.html" data-mp="grease_pencil/modifiers/introduction.html"><span class="doc">Modifiers</span></a> for more information.</p>
+<p>Layers can mask other layers by clicking <span class="bl-icons-clipuv_hlt"></span> (<em>Use Mask</em>)
+or using the checkbox in the Masks panel header.
+See <a class="reference internal" href="#bpy-types-greasepenciltreenode-use-masks"><span class="std std-ref">Masks</span></a> for more information.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Sometimes the layers you are not working on can be a distraction in the 3D Viewport.
+Activate the <a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-view3doverlay-use-gpencil-fade-layers" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Fade Inactive Layers</span></a>
+overlay to control the opacity of the non-active layers.</p>
+</div>
+<dl>
+<dt>Layer Tree</dt><dd><p><a class="reference internal" href="?p=interface/controls/templates/tree_view.html#ui-tree-view" data-mp="interface/controls/templates/tree_view.html"><span class="std std-ref">Tree View</span></a> of all layers and groups for the Grease Pencil object.</p>
+<p>Next to the layer name there are four icons buttons that control common properties of the layer:</p>
+<dl class="simple">
+<dt><span class="bl-icons-clipuv_hlt"></span> / <span class="bl-icons-clipuv_dehlt"></span> Use Mask</dt><dd><p>Toggle the affect of <a class="reference internal" href="#bpy-types-greasepenciltreenode-use-masks"><span class="std std-ref">Masks</span></a> on the layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepenciltreenode-use-onion-skinning">
+<dt><span class="bl-icons-onionskin_on"></span> / <span class="bl-icons-onionskin_off"></span> Onion Skinning</dt><dd><p>Toggle using the layer for <a class="reference internal" href="?p=grease_pencil/properties/onion_skinning.html" data-mp="grease_pencil/properties/onion_skinning.html"><span class="doc">Onion Skinning</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepenciltreenode-hide">
+<dt><span class="bl-icons-hide_off"></span> / <span class="bl-icons-hide_on"></span> Hide</dt><dd><p>Toggle layer visibility in the viewport and in render.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-lock">
+<dt><span class="bl-icons-unlocked"></span> / <span class="bl-icons-locked"></span> Lock</dt><dd><p>Toggle layer from being editable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-add">
+<dt>Add New Layer</dt><dd><p>Adds a new layer to the active object.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-group-add">
+<dt>Add New Layer Group</dt><dd><p>Adds a new layer group to the active object.
+Note, layer groups cannot be added from the Dopesheet; they must be added from the Properties editor.</p>
+</dd>
+</dl>
+<span id="bpy-ops-grease-pencil-layer-remove"></span><dl id="bpy-ops-grease-pencil-layer-group-remove">
+<dt>Remove Layer/Group</dt><dd><p>Removes the active layer or layer group.</p>
+</dd>
+<dt>Layer Specials</dt><dd><p>Operators for working with layers.</p>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-duplicate">
+<dt>Duplicate</dt><dd><p>Makes an exact copy of the selected layer appending a number to differentiate its name.</p>
+</dd>
+<dt>Duplicate Empty Keyframes</dt><dd><p>Makes a copy of the selected layer but with empty keyframes. Useful to easily have empty keyframes preset to
+work on the cleanup or filling process.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-reveal">
+<dt>Show All</dt><dd><p>Turns on the visibility of every layer in the list.</p>
+</dd>
+<dt>Hide Others</dt><dd><p>Turns off the visibility of every layer in the list except the active one.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-lock-all">
+<dt>Lock All</dt><dd><p>Locks editing of all the layers in the list.</p>
+</dd>
+<dt>Unlock All</dt><dd><p>Unlocks editing of all the layers in the list.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencil-use-autolock-layers">
+<dt>Autolock Inactive Layer</dt><dd><p>Automatically locks the editing of every layer in the list except the active one. This way you avoid making
+unwanted changes in other layers without the need to lock them every time.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-ignore-locked-materials">
+<dt>Ignore Material Locking</dt><dd><p>Allow editing strokes even if they use locked materials.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-merge">
+<dt>Merge Down <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd></dt><dd><p>Combine the selected layer with the layer below, the new layer keeps the name of the lower layer.</p>
+</dd>
+<dt>Merge Group</dt><dd><p>Combine layers in the active layer group into a single layer.</p>
+</dd>
+<dt>Merge All</dt><dd><p>Combine all layers into the active layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-relative-layer-mask-add">
+<dt>Mask with Layer Above/Below</dt><dd><p>Adds a mask to the active layer with layer above or below.</p>
+</dd>
+<dt>Copy Layer to Selected</dt><dd><p>Copy the active layer to the selected Grease Pencil object.</p>
+</dd>
+<dt>Copy All Layers to Selected</dt><dd><p>Copy all layers to the selected Grease Pencil object.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-layer-move">
+<dt>Reorder Layer</dt><dd><p>Moves the active layer or layer group up/down in the tree.</p>
+</dd>
+</dl>
+<p>Below the layers list there are additional settings:</p>
+<dl class="simple" id="bpy-types-greasepencillayer-blend-mode">
+<dt>Blend Mode</dt><dd><p>The layer blending operation to perform. See <a class="reference internal" href="?p=glossary/index.html#term-Color-Blend-Modes" data-mp="glossary/index.html"><span class="xref std std-term">Color Blend Modes</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-opacity">
+<dt>Opacity</dt><dd><p>Used to set the opacity of the layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-use-lights">
+<dt>Lights</dt><dd><p>When enabled, the layer is affected by lights.</p>
+</dd>
+</dl>
+<section id="masks">
+<span id="bpy-types-greasepenciltreenode-use-masks"></span><h2>Masks</h2>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_panel.png" />
+<figcaption>
+<p><span class="caption-text">Masks panel.</span></p>
+</figcaption>
+</figure>
+<p>In Grease Pencil there are no special mask layers, any layer can act as a mask for other layers.
+The mask system is flexible enough to allow top-bottom and bottom-top masking.</p>
+<p>Layers used as masks can use all the blend modes and different opacity values like any other layer.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you want to make a full transparent masking
+you will have to set the mask layer’s opacity to 0.</p>
+</div>
+<p>The layer/s that will act as mask of the current layer could be added
+to the Mask <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">list view</span></a>.</p>
+<p>In the Masks list next to the layers name there are two icons buttons that control
+common properties of the layer mask:</p>
+<dl class="simple">
+<dt><span class="bl-icons-select_intersect"></span> / <span class="bl-icons-select_difference"></span> Invert</dt><dd><p>Inverts the mask.</p>
+</dd>
+<dt><span class="bl-icons-hide_off"></span> / <span class="bl-icons-hide_on"></span> Hide</dt><dd><p>Toggle layer visibility in the viewport and in render.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container" id="id4">
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">Mask (green circle) samples.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_example-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_example-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original image (Blend: Regular, Opacity: 1).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_example-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_example-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Blend: Hard Light, Opacity: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_example-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_masks_example-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Blend: Regular, Opacity: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="transform">
+<span id="bpy-types-greasepencillayer-scale"></span><span id="bpy-types-greasepencillayer-rotation"></span><span id="bpy-types-greasepencillayer-translation"></span><h2>Transform</h2>
+<p>Allows per-layer location, rotation and scale transformations.</p>
+</section>
+<section id="adjustments">
+<span id="layer-adjustments"></span><h2>Adjustments</h2>
+<figure class="align-right" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_properties_layers_adjustment.png" />
+<figcaption>
+<p><span class="caption-text">Layers adjustment panel.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-greasepencillayer-tint-color">
+<dt>Tint Color</dt><dd><p>Color that tint any material colors used in the layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-tint-factor">
+<dt>Factor</dt><dd><p>Controls the amount of tint color to apply.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-radius-offset">
+<dt>Stroke Thickness</dt><dd><p>Thickness value that override the strokes thickness in the layer.</p>
+</dd>
+</dl>
+</section>
+<section id="relations">
+<h2>Relations</h2>
+<dl class="simple" id="bpy-types-greasepencillayer-parent">
+<dt>Parent</dt><dd><p>Select a Parent object to manipulate the layer.
+The layer will inherit the transformations of the parent,
+this is especially useful when rigging for cut-out animation.</p>
+</dd>
+</dl>
+<dl id="bpy-types-greasepencillayer-pass-index">
+<dt>Pass Index</dt><dd><p>The layer index number can be used with some modifiers to restrict changes to only certain areas.</p>
+<p>See <a class="reference internal" href="?p=grease_pencil/modifiers/introduction.html" data-mp="grease_pencil/modifiers/introduction.html"><span class="doc">Modifiers</span></a> for more information.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-viewlayer-render">
+<dt>View Layer</dt><dd><p>Defines the View Layer to use for the Grease Pencil layer.
+If empty, the layer will be included in all View Layers.
+This is useful to separate drawings parts for <a class="reference internal" href="?p=compositing/introduction.html" data-mp="compositing/introduction.html"><span class="doc">compositing</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-greasepencillayer-use-viewlayer-masks">
+<dt>Use Masks in Render</dt><dd><p>If disabled, no masks on the layer are included in the view layer render.</p>
+</dd>
+</dl>
+</section>
+<section id="display">
+<h2>Display</h2>
+<dl class="simple" id="bpy-types-greasepenciltreenode-channel-color">
+<dt>Channel Color</dt><dd><p>Sets the color to use in the channel region of the <a class="reference internal" href="?p=editors/dope_sheet/modes/grease_pencil.html" data-mp="editors/dope_sheet/modes/grease_pencil.html"><span class="doc">Dope Sheet</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>

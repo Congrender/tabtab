@@ -1,0 +1,81 @@
+<section id="troubleshooting-linux-nvidia">
+<h1>Troubleshooting Linux – NVIDIA</h1>
+<p>Blender uses OpenGL for the 3D Viewport and user interface. The graphics processing unit (GPU) and driver have a big
+impact on Blender’s behavior and performance.</p>
+<p>This section lists possible solutions for graphics glitches, problems with EEVEE and Cycles, and crashes related to
+your GPU.</p>
+<section id="drivers">
+<h2>Drivers</h2>
+<p>Upgrading to the latest graphics drivers often solves problems. Newer drivers have bug fixes that help Blender
+function correctly.</p>
+<p>On Linux, graphics drivers are usually installed as a package by your Linux distribution. Installing the latest
+drivers is typically done by upgrading packages or the distribution as a whole. Some distributions provide multiple
+packages for multiple drivers versions, giving you the choice to install newer versions.</p>
+<p>For NVIDIA, there are open source (Nouveau) and closed source (by NVIDIA) graphics drivers. Blender functions best
+with the closed source drivers as they are more optimized and complete. Linux graphics drivers can be downloaded from
+NVIDIA’s website, however in most cases the ones from your Linux distribution are fine and make things easier.
+Manually downloading drivers is mostly useful to get the very latest version, for example for a GPU that was only
+recently released.</p>
+<p>Note, drivers before 550 do not support Vulkan!</p>
+<p><a class="reference external" href="https://www.nvidia.com/en-us/drivers/" target="_blank" rel="noopener">NVIDIA Website</a></p>
+</section>
+<section id="laptops">
+<h2>Laptops</h2>
+<p>Laptops often have two GPUs for power saving purposes. One slower onboard GPU integrated into the main CPU (typically
+Intel or AMD) that uses lower power, and one faster dedicated GPU for better performance (AMD or NVIDIA) that uses
+more power.</p>
+<p>For the best performance, the dedicated GPU should be used for Blender. Which GPU to use for which application can be
+configured in your graphics driver or operating system settings.</p>
+<p>If there is a graphics glitch or crash specific to the onboard GPU, then using the dedicated GPU can help avoid that.
+Or vice versa, if the dedicated GPU causes issues, then using the onboard graphics can help.</p>
+</section>
+<section id="common-problems">
+<h2>Common Problems</h2>
+<section id="unsupported-graphics-driver-error">
+<h3>Unsupported Graphics Driver Error</h3>
+<p>This means your graphics card and driver do not have the minimum required OpenGL 3.3 version needed by Blender.</p>
+<p>Installing the latest version of the correct driver can help upgrade the OpenGL version, though some graphics cards
+are simply too old to run the latest Blender. In such cases, using Blender 2.79 or earlier is the only option.
+Starting with Blender 2.8 (which added EEVEE), there is less support for older graphics hardware.</p>
+</section>
+<section id="crash-on-startup">
+<h3>Crash on Startup</h3>
+<p>Try running Blender from the <a class="reference internal" href="?p=advanced/command_line/index.html" data-mp="advanced/command_line/index.html"><span class="doc">command line</span></a>, to see if any helpful error messages
+are printed.</p>
+<p>On Windows, graphics drivers can sometimes get corrupted or incorrectly replaced by Windows Update. In this case, it
+can help to uninstall all graphics drivers (there may be multiple sets installed from Intel, AMD and NVIDIA) and
+perform a clean installation with drivers from the manufacturer’s website.</p>
+</section>
+<section id="poor-performance">
+<h3>Poor Performance</h3>
+<ul class="simple">
+<li><p>Update your graphics drivers (see above).</p></li>
+<li><p>On laptops, make sure you are using a dedicated GPU (see above).</p></li>
+<li><p>Try lowering quality settings in <span class="menuselection">Preferences ‣ System ‣ Memory &amp; Limits</span>.</p></li>
+<li><p>Try undoing settings in your graphics drivers, if you made any changes there.</p></li>
+</ul>
+</section>
+<section id="render-errors">
+<h3>Render Errors</h3>
+<p>See <a class="reference internal" href="?p=render/eevee/limitations/index.html" data-mp="render/eevee/limitations/index.html"><span class="doc">EEVEE</span></a> and <a class="reference internal" href="?p=render/cycles/gpu_rendering.html" data-mp="render/cycles/gpu_rendering.html"><span class="doc">Cycles</span></a> documentation
+respectively.</p>
+</section>
+<section id="wrong-selection-in-3d-viewport">
+<h3>Wrong Selection in 3D Viewport</h3>
+<p>See <a class="reference internal" href="?p=troubleshooting/3d_view.html#troubleshooting-3dview-invalid-selection" data-mp="troubleshooting/3d_view.html"><span class="std std-ref">Invalid Selection, Disable Anti-Aliasing</span></a>.</p>
+</section>
+<section id="virtual-machines">
+<h3>Virtual Machines</h3>
+<p>Running Blender inside a virtual machine is known to have problems when OpenGL drawing calls are forwarded to the host
+operating system.</p>
+<p>To resolve this, configure the system to use PCI passthrough.</p>
+<p>Some VM hosts may require turning on GPU paravirtualization. Some GPU vendors restrict this function to higher-priced
+cards or models.</p>
+</section>
+</section>
+<section id="information">
+<h2>Information</h2>
+<p>To find out which graphics card and driver Blender is using, use <span class="menuselection">Help ‣ Save System Info</span> inside
+Blender. The OpenGL section will have information about your graphics card, vendor and driver version.</p>
+</section>
+</section>

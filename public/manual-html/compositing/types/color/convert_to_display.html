@@ -1,0 +1,73 @@
+<section id="convert-to-display-node">
+<span id="bpy-types-compositornodeconverttodisplay"></span><span id="index-0"></span><h1>Convert to Display Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Convert to Display Node" src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeConvertToDisplay.webp" />
+</figure>
+<p>The <em>Convert to Display</em> node applies an <a class="reference internal" href="?p=render/color_management/opencolorio.html" data-mp="render/color_management/opencolorio.html"><span class="doc">OpenColorIO</span></a>
+<a class="reference internal" href="?p=render/color_management/displays_views.html" data-mp="render/color_management/displays_views.html"><span class="doc">display, view, and look transform</span></a>
+to an image in the <em>scene linear</em> color space.
+It converts linear render data into a color-accurate representation for a specific display and view
+combination, following the configuration defined in the active color management settings.</p>
+<p>This node complements the <a class="reference internal" href="?p=compositing/types/color/convert_colorspace.html" data-mp="compositing/types/color/convert_colorspace.html"><span class="doc">Convert Colorspace</span></a> node
+by supporting display-view-look combinations, which are not represented as individual color spaces
+in modern OCIO configurations.
+Unlike <em>Convert Colorspace</em>, this node reproduces the same color management transforms used by
+the <em>Save As Render</em> option or the <em>Render View</em> display.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node does not provide controls for exposure, gamma, or white point.
+These adjustments can be performed using dedicated compositor nodes:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=compositing/types/color/adjust/exposure.html" data-mp="compositing/types/color/adjust/exposure.html"><span class="doc">Exposure</span></a></p></li>
+<li><p><a class="reference internal" href="?p=compositing/types/color/adjust/gamma.html" data-mp="compositing/types/color/adjust/gamma.html"><span class="doc">Gamma</span></a></p></li>
+<li><p><a class="reference internal" href="?p=compositing/types/color/adjust/rgb_curves.html" data-mp="compositing/types/color/adjust/rgb_curves.html"><span class="doc">RGB Curves</span></a></p></li>
+</ul>
+</div>
+<section id="workflow">
+<h2>Workflow</h2>
+<p>This node is often used for additional control in color grading, replacing the
+display and view transform in the color management settings.</p>
+<p>To avoid doubling up transforms, it is recommended to:</p>
+<ul class="simple">
+<li><p>Add a second Convert to Display node with the Standard view transform and
+Inverse enabled, as the last node in the compositing node graph.</p></li>
+<li><p>Set the view transform to Standard in the scene color management settings.</p></li>
+</ul>
+<p>The compositor will then output colors in the
+<a class="reference internal" href="?p=render/color_management/color_spaces.html#bpy-types-blendfilecolorspace-working-space" data-mp="render/color_management/color_spaces.html"><span class="std std-ref">working space</span></a> as usual,
+but with color grading baked in. Unlike workflows using the Raw view
+transform, this works correctly with the video sequencer and OpenEXR output.</p>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The input image in <em>scene linear</em> color space to be converted.</p>
+</dd>
+<dt>Invert</dt><dd><p>Converts from display space back to <em>scene linear</em>.
+Not all view transforms can be inverted exactly, so the result may differ from the original image.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Display</dt><dd><p>The target display device as defined in the current OCIO configuration.
+See <a class="reference internal" href="?p=render/color_management/displays_views.html#bpy-types-colormanageddisplaysettings-display-device" data-mp="render/color_management/displays_views.html"><span class="std std-ref">Display</span></a> for an explanation of all options.</p>
+</dd>
+<dt>View</dt><dd><p>The view transform to apply for the selected display.
+See <a class="reference internal" href="?p=render/color_management/displays_views.html#bpy-types-colormanagedviewsettings-view-transform" data-mp="render/color_management/displays_views.html"><span class="std std-ref">View</span></a> for an explanation of all options.</p>
+</dd>
+<dt>Look</dt><dd><p>The look transform to apply.
+Optional, and may be <em>None</em> depending on the configuration.
+See <a class="reference internal" href="?p=render/color_management/displays_views.html#bpy-types-colormanagedviewsettings-look" data-mp="render/color_management/displays_views.html"><span class="std std-ref">Look</span></a> for an explanation of all options.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The color-converted image, suitable for display according to the chosen display, view, and look.</p>
+</dd>
+</dl>
+</section>
+</section>

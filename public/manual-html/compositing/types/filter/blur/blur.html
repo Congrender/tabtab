@@ -1,0 +1,133 @@
+<section id="blur-node">
+<span id="bpy-types-compositornodeblur"></span><span id="index-0"></span><h1>Blur Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Blur Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeBlur.webp" />
+</figure>
+<p>The Blur node blurs an image, providing several blur modes.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Size</dt><dd><p>The horizontal and vertical blur radius, in pixels.
+It also accepts a value image, to control the blur radius with a mask.</p>
+</dd>
+<dt>Type</dt><dd><p>The difference between the types is in the way they handle sharp edges,
+smooth gradients and preserve the highs and the lows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Flat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Simply blurs everything uniformly.</p>
+</dd>
+<dt class="field-even">Tent<span class="colon">:</span></dt>
+<dd class="field-even"><p>Preserves the high and the lows better by making a linear falloff.</p>
+</dd>
+<dt class="field-odd">Quadratic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Looks similar to <em>Gaussian</em> but can be a little faster but slightly worse looking.</p>
+</dd>
+<dt class="field-even">Cubic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Preserve the highs, but give an almost out-of-focus blur while smoothing sharp edges.</p>
+</dd>
+<dt class="field-odd">Gaussian<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Gives the best looking results but tends to be the slowest.</p>
+</dd>
+<dt class="field-even">Fast Gaussian<span class="colon">:</span></dt>
+<dd class="field-even"><p>An approximation of the Gaussian.</p>
+</dd>
+<dt class="field-odd">Catmull-Rom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Catmull-Rom keeps sharp contrast edges crisp.</p>
+</dd>
+<dt class="field-even">Mitch<span class="colon">:</span></dt>
+<dd class="field-even"><p>Preserve the highs, but give an almost out-of-focus blur while smoothing sharp edges.</p>
+</dd>
+</dl>
+</dd>
+<dt>Extend Bounds</dt><dd><p>Allows the image, that is being blurred, to extend past its original dimension.</p>
+</dd>
+<dt>Separable</dt><dd><p>Use faster approximation by blurring along the horizontal and vertical directions independently.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="table-wrapper docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Blur node blur modes using 20% of image size as XY, no Bokeh/Gamma.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-1-original.png" />
+<figcaption>
+<p><span class="caption-text">Original image.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-2-flat.png" />
+<figcaption>
+<p><span class="caption-text">Flat.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-3-tent.png" />
+<figcaption>
+<p><span class="caption-text">Tent.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-4-quadratic.png" />
+<figcaption>
+<p><span class="caption-text">Quadratic.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-5-cubic.png" />
+<figcaption>
+<p><span class="caption-text">Cubic.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-6-gaussian.png" />
+<figcaption>
+<p><span class="caption-text">Gaussian.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-7-fast-gaussian.png" />
+<figcaption>
+<p><span class="caption-text">Fast Gaussian.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-8-catmull-rom.png" />
+<figcaption>
+<p><span class="caption-text">Catmull-Rom.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_blur-node_example-9-mitch.png" />
+<figcaption>
+<p><span class="caption-text">Mitch.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

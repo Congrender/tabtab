@@ -1,0 +1,44 @@
+<section id="bounding-box-node">
+<span id="bpy-types-geometrynodeboundbox"></span><span id="index-0"></span><h1>Bounding Box Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Bounding Box node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeBoundBox.webp" />
+</figure>
+<p>The <em>Bounding Box</em> node creates a box mesh with the minimum volume that encapsulates
+the geometry of the input. The node also can output the vector positions of the bounding dimensions.</p>
+<p>The mesh output and the <em>Min</em> and <em>Max</em> outputs do not take instances into account. Instead,
+for instanced geometry, a bounding box is computed for each instance rather than the whole geometry.
+To compute the bounding box including the instances,
+a <a class="reference internal" href="?p=modeling/geometry_nodes/instances/realize_instances.html" data-mp="modeling/geometry_nodes/instances/realize_instances.html"><span class="doc">Realize Instances Node</span></a> can be used.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Use Radius</dt><dd><p>For curves, point clouds, and Grease Pencil objects,
+include the <code class="docutils literal notranslate"><span class="pre">radius</span></code> attribute when calculating the bounds.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Bounding Box</dt><dd><p>The resulting box that encapsulate the input geometry.</p>
+</dd>
+<dt>Min</dt><dd><p>The coordinates corresponding to the box’s -X, -Y, -Z position values,
+i.e. how far the box extends in each of the negative axes directions.</p>
+</dd>
+<dt>Max</dt><dd><p>The coordinates corresponding to the box’s +X, +Y, +Z position values,
+i.e. how far the box extends in each of the positive axes directions.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_geometry_bounding-box_example.png" />
+<figcaption>
+<p><span class="caption-text">Bounding Box node used to create a box that encapsulates the geometry of the monkey mesh.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

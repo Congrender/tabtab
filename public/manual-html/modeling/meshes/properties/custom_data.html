@@ -1,0 +1,54 @@
+<section id="geometry-data">
+<h1>Geometry Data</h1>
+<p>This panel is used to manage any generic data attributes that a mesh could have.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Clearing any data will result in the data loss of these values.</p>
+</div>
+<dl class="simple" id="bpy-ops-mesh-customdata-mask-clear">
+<dt>Clear Sculpt Mask Data</dt><dd><p>Deletes the internal <code class="docutils literal notranslate"><span class="pre">sculpt_mask</span></code> attribute.
+This attribute is used by the <a class="reference internal" href="?p=sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html#sculpt-masks" data-mp="sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html"><span class="std std-ref">Sculpt Masking Feature</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-mesh-customdata-face-sets-clear">
+<dt>Clear Sculpt Face Sets</dt><dd><p>Deletes the internal <code class="docutils literal notranslate"><span class="pre">sculpt_face_set</span></code> attribute.
+This attribute is used by the <a class="reference internal" href="?p=sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html#face-sets" data-mp="sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html"><span class="std std-ref">Sculpt Face Set Feature</span></a>.</p>
+</dd>
+</dl>
+<span id="bpy-ops-mesh-customdata-skin-clear"></span><dl class="simple" id="bpy-ops-mesh-customdata-skin-add">
+<dt>Add/Clear Skin Data</dt><dd><p>Used to manage the skin data which is used by the <a class="reference internal" href="?p=modeling/modifiers/generate/skin.html" data-mp="modeling/modifiers/generate/skin.html"><span class="doc">Skin Modifier</span></a>.
+This operator can be needed in case a Skin modifier is created but no skin data exist.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-mesh-reorder-vertices-spatial">
+<dt>Reorder Mesh Spatially</dt><dd><p>The operation sorts the vertex and face indices according to their location in space,
+so nearby geometry elements are also nearby in memory.</p>
+<p>This does not change the visible geometry or topology of the mesh.
+This does however improve performance in areas where spatial coherence is important, such as:</p>
+<ul class="simple">
+<li><p>Faster BVH (Bounding Volume Hierarchy) building for rendering and viewport performance.</p></li>
+<li><p>Improved memory access patterns during sculpting on high-poly meshes.</p></li>
+<li><p>Potentially smoother interaction in edit and sculpt modes on dense geometry.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<ul class="simple">
+<li><p>Vertex and face indices will change.
+This can break any workflows that rely on stable indices, such as shape keys, UV maps,
+or external scripts referencing vertex indices.</p></li>
+<li><p>Use with caution on meshes that are already bound to rigs or shape keys.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This operator is most useful for static high-resolution meshes used in sculpting or rendering,
+where index stability is less important than performance.</p>
+<p>For meshes used in animation or deformation, it is generally safer to avoid reordering.</p>
+</div>
+</dd>
+</dl>
+<span id="bpy-ops-mesh-customdata-custom-splitnormals-clear"></span><dl class="simple" id="bpy-ops-mesh-customdata-custom-splitnormals-add">
+<dt>Add/Clear Custom Split Normals Data</dt><dd><p>Adds <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">Custom Split Normals</span></a> data, if none exists yet.</p>
+</dd>
+</dl>
+</section>

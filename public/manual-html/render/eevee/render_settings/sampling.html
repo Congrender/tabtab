@@ -1,0 +1,90 @@
+<section id="sampling">
+<h1>Sampling</h1>
+<p>EEVEE uses a process called Temporal Anti-Aliasing (TAA) which reduces <a class="reference internal" href="?p=glossary/index.html#term-Aliasing" data-mp="glossary/index.html"><span class="xref std std-term">Aliasing</span></a>.
+TAA is sample based so the more samples the more aliasing is reduced at the cost of performance.</p>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Sampling</span></p>
+</dd>
+</dl>
+</div>
+<section id="viewport">
+<h2>Viewport</h2>
+<dl class="simple" id="bpy-types-sceneeevee-taa-samples">
+<dt>Samples</dt><dd><p>The number of samples to use in the 3D Viewport.
+When setting this to zero the viewport will be resampled continuously.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sceneeevee-use-taa-reprojection">
+<dt>Temporal Reprojection</dt><dd><p>Reduces noise while moving the viewport or during animation playback. Can leave some ghosting.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sceneeevee-use-shadow-jitter-viewport">
+<dt>Jittered Shadows</dt><dd><p>Enable jittered shadows on the viewport.
+Jittered shadows are always enabled for final renders.
+This also affects any transparent shadows.</p>
+</dd>
+</dl>
+</section>
+<section id="render">
+<h2>Render</h2>
+<dl class="simple" id="bpy-types-sceneeevee-taa-render-samples">
+<dt>Samples</dt><dd><p>The number of samples to use in the final render.</p>
+</dd>
+</dl>
+<dl id="bpy-types-sceneeevee-time-limit">
+<dt>Time Limit</dt><dd><p>Stops rendering if the time exceeds the limit, even if the desired sample count
+hasn’t been reached yet. Setting this value to zero disables the limit.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The time limit does not include pre-render processing time, only render time.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="shadows">
+<span id="bpy-types-sceneeevee-use-shadows"></span><h2>Shadows</h2>
+<dl class="simple" id="bpy-types-sceneeevee-shadow-ray-count">
+<dt>Rays</dt><dd><p>Number of rays to trace for each light.
+Higher values reduces the noise caused by random shadow sampling.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sceneeevee-shadow-step-count">
+<dt>Steps</dt><dd><p>Number of shadow map sample per shadow ray.
+Higher step count results in softer shadows but have a higher cost.</p>
+</dd>
+</dl>
+<dl id="bpy-types-sceneeevee-use-volumetric-shadows">
+<dt>Volumetric Shadows</dt><dd><p>Approximate light absorption of the surrounding volume objects. This makes the volumes more opaque to light.
+This is a very computationally expensive option and has limitations.</p>
+<dl class="simple" id="bpy-types-sceneeevee-volumetric-shadow-samples">
+<dt>Steps</dt><dd><p>Number of steps to compute volumetric shadowing.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-volumetrics" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Volume Limitations</span></a>.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sceneeevee-shadow-resolution-scale">
+<dt>Resolution</dt><dd><p>Resolution percentage of shadow maps.</p>
+</dd>
+</dl>
+</section>
+<section id="advanced">
+<h2>Advanced</h2>
+<dl id="bpy-types-sceneeevee-light-threshold">
+<dt>Light Threshold</dt><dd><p>Minimum light intensity for a light to contribute to the lighting.
+Used to compute the distance at which to cut-off lights influence.
+Lower values improve performance.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/eevee/light_settings.html#bpy-types-light-use-custom-distance" data-mp="render/eevee/light_settings.html"><span class="std std-ref">Custom Distance</span></a> overrides this setting.</p>
+</div>
+</dd>
+</dl>
+</section>
+</section>

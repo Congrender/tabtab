@@ -1,0 +1,342 @@
+<section id="workflow-examples">
+<h1>Workflow &amp; Examples</h1>
+<p>Simple Drivers can be configured from the pop-over that appears when adding a new Driver.
+When adding multiple Drivers or for more advanced configurations,
+it is useful to have open the <a class="reference internal" href="?p=editors/drivers_editor.html" data-mp="editors/drivers_editor.html"><span class="doc">Drivers Editor</span></a>.</p>
+<section id="transform-driver">
+<h2>Transform Driver</h2>
+<p>Control a property with an object’s transform.
+In this example, the Y rotation of Object 2 will be driven by the X position of Object 1.
+Starting from a simple setup with two objects:</p>
+<ol class="arabic">
+<li><p>Add a Driver to the <em>Rotation Y</em> property of the second object via the context menu or with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd>.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_transform-driver-1.png" />
+</figure>
+</li>
+<li><p>Open the <em>Drivers Editor</em> and select the <em>Y Euler Rotation</em> property in the channels region.</p></li>
+<li><p>Open the Sidebar region and select the <em>Drivers</em> tab.</p></li>
+<li><p>Configure the driver to be the <em>Averaged Value</em> of a <em>Transform Channel</em> of the first object.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_transform-driver-2.png" />
+</figure>
+</li>
+<li><p>Experiment with moving the first object and notice how it affects the Y rotation of the second object.</p></li>
+</ol>
+</section>
+<section id="scripted-expression-orbit-a-point">
+<h2>Scripted Expression - Orbit a Point</h2>
+<p>Orbit an object’s position around a point with a custom <em>Scripted Expression</em>.
+The object’s position will change when scrubbing the timeline.
+Using trigonometry, circular motion can be defined in 2D using the sine and cosine functions.
+(See <a class="reference external" href="https://en.wikipedia.org/wiki/Unit_circle" target="_blank" rel="noopener">Unit Circle</a>.)
+In this example, the current frame is used as the variable that induces the motion.
+<code class="docutils literal notranslate"><span class="pre">frame</span></code> is a <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-simple-expressions" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Simple Expression</span></a> that corresponds to
+<code class="docutils literal notranslate"><span class="pre">bpy.context.scene.frame_current</span></code>.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_object-rotation.png" />
+</figure>
+<ol class="arabic simple">
+<li><p>Add a driver to the X Location property.</p>
+<ol class="arabic simple">
+<li><p>Set the <em>Driver Type</em> to <em>Scripted Expression</em>.</p></li>
+<li><p>Add the expression <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">+</span> <span class="pre">(sin(frame</span> <span class="pre">/</span> <span class="pre">8)</span> <span class="pre">*</span> <span class="pre">4)</span></code>, where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frame/8</span></code> : is the current frame of the animation, divided by 8 to slow the orbit down.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(sin(</span> <span class="pre">)*4)</span></code> : multiplies the result of <code class="docutils literal notranslate"><span class="pre">sin(frame/8)</span></code> by 4 for a bigger circle.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">+</span></code> : is used to control the offset to the orbit center point.</p></li>
+</ul>
+</li>
+</ol>
+</li>
+<li><p>Add a driver to the Y Location property with the expression <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">+</span> <span class="pre">(cos(frame</span> <span class="pre">/</span> <span class="pre">8)</span> <span class="pre">*</span> <span class="pre">4)</span></code>.</p></li>
+<li><p>Scrub the timeline to see the effect.
+Experiment with the variables to control the size and center of the orbit.</p></li>
+</ol>
+</section>
+<section id="custom-function-square-value">
+<span id="driver-namespace"></span><h2>Custom Function - Square Value</h2>
+<p>Create a custom function to get the square of a value (i.e. <em>value</em><sup>2</sup>).
+Adding the function to the <em>Driver Namespace</em> allows it to be used from driver expressions.
+The <em>Driver Namespace</em> has a list of built-in functions for use in driver expressions,
+as well as constants such as π and e.
+These can be inspected via the Python Console:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bpy</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">driver_namespace</span><span class="p">[</span><span class="s1">&#39; &lt;tab&gt;</span>
+<span class="go">                              acos&#39;]</span>
+<span class="go">                              acosh&#39;]</span>
+<span class="go">                              asin&#39;]</span>
+<span class="go">                              asinh&#39;]</span>
+<span class="go">                              atan&#39;]</span>
+<span class="go">                              ...</span>
+</pre></div>
+</div>
+<p>To add a new function to the <em>Driver Namespace</em>, the function itself needs to be implemented
+and then added to the <code class="docutils literal notranslate"><span class="pre">bpy.app.driver_namespace</span></code>.</p>
+<ol class="arabic">
+<li><p>Add the following to the Text Editor inside Blender and press <em>Run Script</em>.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
+<span class="w">   </span><span class="sd">&quot;&quot;&quot;Returns the square of the given value&quot;&quot;&quot;</span>
+   <span class="k">return</span> <span class="n">val</span> <span class="o">*</span> <span class="n">val</span>
+<span class="c1"># Add function to driver_namespace.</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">driver_namespace</span><span class="p">[</span><span class="s1">&#39;square&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">square</span>
+</pre></div>
+</div>
+</li>
+<li><p>Add a driver with a <em>Scripted Expression</em> such as <code class="docutils literal notranslate"><span class="pre">square(frame)</span></code>.</p></li>
+<li><p>Observe the effect when scrubbing the timeline.</p></li>
+</ol>
+<p>There are more custom function examples available in Blender’s Text Editor
+<span class="menuselection">Templates ‣ Python ‣ Driver Functions</span>.
+Since <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-simple-expressions" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Simple Expressions</span></a> cannot access
+custom functions, using them only makes sense for complex computations.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Trying to replace built-in entries of the driver namespace may result in undefined behavior.</p>
+</div>
+</section>
+<section id="dependency-graph-context">
+<span id="driver-dependency-graph"></span><h2>Dependency Graph Context</h2>
+<p>Scripted driver expressions have access to a built-in <code class="docutils literal notranslate"><span class="pre">depsgraph</span></code> variable containing the dependency graph
+that is currently evaluating the driver. This provides the correct scene and view layer when multiple contexts
+are evaluated at the same time, such as a render running while another view layer is displayed in a viewport.</p>
+<p>Avoid using <code class="docutils literal notranslate"><span class="pre">bpy.context</span></code> in driver expressions and custom driver functions. It represents the interface context
+and may not match the context evaluating the driver. Pass <code class="docutils literal notranslate"><span class="pre">depsgraph</span></code> to a custom function instead.</p>
+<p>For example, the following function returns whether the driver is being evaluated for a view layer named
+<code class="docutils literal notranslate"><span class="pre">View</span> <span class="pre">Layer</span> <span class="pre">1</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bpy</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_view_layer_1</span><span class="p">(</span><span class="n">depsgraph</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">depsgraph</span><span class="o">.</span><span class="n">view_layer</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;View Layer 1&quot;</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">driver_namespace</span><span class="p">[</span><span class="s2">&quot;is_view_layer_1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">is_view_layer_1</span>
+</pre></div>
+</div>
+<p>After running the script, use <code class="docutils literal notranslate"><span class="pre">is_view_layer_1(depsgraph)</span></code> as the driver expression. The Boolean result is
+converted to <code class="docutils literal notranslate"><span class="pre">1.0</span></code> when true and <code class="docutils literal notranslate"><span class="pre">0.0</span></code> when false.</p>
+<p>Expressions using <code class="docutils literal notranslate"><span class="pre">depsgraph</span></code> require Python evaluation and are not part of the
+<a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-simple-expressions" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Simple Expressions</span></a> subset.</p>
+</section>
+<section id="view-layer-attribute-lookup">
+<span id="driver-attribute-node-emulation"></span><h2>View Layer Attribute Lookup</h2>
+<p>The material <a class="reference internal" href="?p=render/shader_nodes/input/attribute.html" data-mp="render/shader_nodes/input/attribute.html"><span class="doc">Attribute Node</span></a> in the View Layer mode
+automatically searches for the attribute property in multiple locations. This, for example, can allow
+setting a certain value of the custom attribute at the <a class="reference internal" href="?p=scene_layout/scene/introduction.html" data-mp="scene_layout/scene/introduction.html"><span class="doc">Scene</span></a>
+or <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a> level, and then overriding it
+differently for one <a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">View Layer</span></a>.</p>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_attribute-lookup.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_attribute-lookup.png" style="width: 200px;" />
+</a>
+</figure>
+<p>Context Properties of drivers don’t implement this behavior, so if necessary it has to be manually
+emulated via fallback values and a conditional expression (conditions are
+<a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-simple-expressions" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Simple Expressions</span></a>).</p>
+<p>For an attribute named <code class="docutils literal notranslate"><span class="pre">attr</span></code>, the node tries the following six RNA path lookups in order:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;attr&quot;]</span></code> in the active View Layer (custom property).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code> in the active View Layer (built-in property).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[&quot;attr&quot;]</span></code> in the active Scene.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attr</span></code> in the active Scene.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">world[&quot;attr&quot;]</span></code> in the active Scene.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">world.attr</span></code> in the active Scene.</p></li>
+</ul>
+<p>Depending on the specific property it may be sufficient to check only a subset of these locations.
+For example, the image on the right shows how to access an attribute that is known to definitely be
+a custom property with a color value.</p>
+<p>Driver variables accessing locations that are not final in the lookup chain should use fallback values that are
+invalid for the attribute (e.g. negative color values), which can then be checked by the conditional expression.
+The final variable should fallback to a valid default value to be used when the property is not set at all.</p>
+</section>
+<section id="shape-key-drivers">
+<span id="shapekey-driver-example"></span><h2>Shape Key Drivers</h2>
+<section id="improved-mesh-deformation">
+<h3>Improved Mesh Deformation</h3>
+<p>Fix intersection problems that happen when using armatures and weight painting, especially at joints.
+Shape keys can also be used to tweak and refine a rig, for example to suggest muscle formations.
+In this example, a shape key is used to improve the deformation at the elbow of a rudimentary arm.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_shape-key-improved-deformation.png" />
+<figcaption>
+<p><span class="caption-text">Left: Skeletal mesh deformation without correction.
+Right: Corrective shape key applied</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Setup</dt><dd><ol class="arabic simple">
+<li><p>Add a mesh (in this example, a cylinder with loop cuts).</p></li>
+<li><p>Add an armature with a chain of bones.</p></li>
+<li><p>Skin the mesh to the armature using weight painting.</p></li>
+</ol>
+<p>(Note: to parent the mesh to the armature: select the mesh first,
+then the armature and use <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd> to parent with auto weights.)</p>
+</dd>
+</dl>
+<p>Experiment with posing the armature and observe the deformation at the joint.
+To fix intersection problems or angles that look unsatisfactory,
+you can associate a <a class="reference internal" href="?p=animation/shape_keys/index.html" data-mp="animation/shape_keys/index.html"><span class="doc">Shape Key</span></a> with a pose.</p>
+<dl class="simple">
+<dt>Shape Key</dt><dd><ol class="arabic simple">
+<li><p>Pose the armature such that the problems are visible.
+Be sure to cover the extreme poses that you want to support for the rig.</p></li>
+<li><p>With the mesh selected, add a new <em>Shape Key</em> in addition to the <em>Basis</em> key.
+<span class="menuselection">Properties ‣ Mesh tab ‣ Shape Keys</span></p></li>
+<li><p>In order to author the shape key on top of the armature deformation,
+enable both <em>Edit Mode Display</em> and <em>Cage Editing</em> in the Armature modifier.
+<span class="menuselection">Properties ‣ Modifiers tab ‣ Armature Modifier ‣ Header</span></p></li>
+<li><p>Enter Edit Mode and select the new shape key in the properties panel.
+Adjust the vertices as desired.
+Select the <em>Basis</em> key to toggle between the original mesh and your edits.
+(Note: be careful to apply edits only to your shape and not to
+the original mesh or other existing keys.)</p></li>
+</ol>
+</dd>
+</dl>
+<p>Once you are satisfied with how the deformation looks for the problematic pose,
+you’ll need to configure a driver to activate the shape smoothly when entering that position.</p>
+<dl>
+<dt>Driver</dt><dd><ol class="arabic simple">
+<li><p>Add a driver to the <em>Value</em> of the shape key you’ve created.</p></li>
+<li><p>Open the Drivers Editor and select the driver.</p></li>
+</ol>
+<dl>
+<dt>Method 1 – Direct mapping to a bone rotation value</dt><dd><p>A simple way to configure the driver is with a direct correspondence of
+the value of a bone’s rotation channel to the shape key activation <em>Value</em>.
+This method has the disadvantage of relying on a single channel of a bone’s
+rotation which might be insufficient to precisely express the condition
+under which the shape key should be activated.</p>
+<ol class="arabic">
+<li><p>In the Drivers tab, select the <em>Averaged Value</em> of the rotation of
+the bone you are posing.</p>
+<p>Understand the rotation axis that you are interested in by enabling axes display
+in the armature or by observing the bone’s transform values in the Properties.</p>
+<p>Select the rotation channel and set it to local, meaning, the bone’s
+rotation value relative to its parent bone.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_shape-key-method1.png" />
+</figure>
+</li>
+<li><p>Manually set points in the driver curve by selecting a handle and
+dragging it or inserting values in the <em>F-Curve</em> tab.
+The Y axis represents the shape key <em>Value</em>, which should go from 0.0 to 1.0.
+The X axis is usually the frame, but for this driver it represents the rotation value in radians.
+You can have more than two points in the curve and tweak the transitions
+with the handles in the curve view (<kbd class="kbd docutils literal notranslate">G</kbd> to move).</p></li>
+<li><p>To verify that the driver behaves correctly, deselect the option to
+only show drivers for selected objects. This way, you can pose the armature
+and keep an eye on the driver.</p></li>
+</ol>
+</dd>
+<dt>Method 2 – Rotational difference to a target bone</dt><dd><p>This method requires an additional <em>target</em> or <em>corrective</em> bone, but it
+better expresses the spatial condition in 3D space of the bone that is
+causing the problem.</p>
+<ol class="arabic">
+<li><p>In armature Edit Mode, add a new bone extruded from Bone 1,
+in the position at which Bone 2 should have the shape key active.
+This type of bones usually follow a naming convention such as
+“TAR-” (target) or “COR-” (corrective).</p></li>
+<li><p>In the Drivers tab, select the <em>Averaged Value</em> of the rotational difference
+between the bone you are rotating and the target bone.
+A rotational difference is the minimum angle between two objects in World Space.
+It is therefore important that the bones have the same root,
+so that the only thing affecting the angle between the bones is the rotation of one of them.
+When the deformation bone (Bone 2) reaches the target rotation (TAR-Bone 2)
+the rotational difference will be 0°.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_shape-key-method2.png" />
+</figure>
+</li>
+<li><p>Manually adjust the driver curve handles so that the shape key <em>Value</em>
+(Y axis) is 1.0 when the rotational difference (X axis) is 0°.
+The <em>Value</em> should be 0.0 when the arm is extended, at which point
+the rotational difference should be around 90° or more (in radians).</p></li>
+<li><p>See the steps in Method 1 on how to adjust the curve handles and
+confirm that the functionality is working. Pose the armature to
+verify that the ranges are correct.</p></li>
+</ol>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="chained-relative-shape-keys">
+<h3>Chained Relative Shape Keys</h3>
+<p>Activate different shape keys in succession.
+In this example, moving a single bone will activate first <em>Key 1</em> and then <em>Key 2</em>.
+See also <a class="reference internal" href="?p=animation/shape_keys/introduction.html#animation-shapekeys-relative-vs-absolute" data-mp="animation/shape_keys/introduction.html"><span class="std std-ref">relative shape keys mix additively</span></a>.</p>
+<dl class="simple">
+<dt>Shape Keys</dt><dd><p>Add two shape keys to a mesh, besides the <em>Basis</em>.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-basis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-basis.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Basis.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-key1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-key1.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Key 1: top faces moved up by 1 m.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-key2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-key2.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Key 2: inner top moved up by 1 m.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl>
+<dt>Drivers</dt><dd><p>Add an armature with a single bone to control the shape keys.
+The goal is to activate the keys in succession as this bone moves up.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-result.png" />
+</figure>
+<p>As shown in the picture above, when the bone is halfway up, both <em>Key 1</em> and <em>Key 2</em> have an influence.
+It is a matter of preference if <em>Key 1</em> should be at its maximum <em>Value</em> before <em>Key 2</em> starts to become active,
+or how much they should overlap. This example shows a seamless blend.</p>
+<p>For a seamless blend where there is overlap, <em>Key 1</em> should have a <em>Value</em> of 0.0 when the bone
+is at the bottom and increase linearly to 1.0 until the bone is past the midpoint height.
+<em>Key 2</em> should have a value of 0.0 before the midpoint height and then increase at the same
+rate than <em>Key 1</em> until reaching <em>Value</em> 1.0 when the bone is at maximum height.</p>
+<ol class="arabic">
+<li><p>Add a driver to the <em>Value</em> of <em>Key 1</em> and <em>Key 2</em>.
+In the <em>Drivers</em> tab, configure both drivers to be the <em>Averaged Value</em> of
+a variable with the bone’s Z location.</p></li>
+<li><p>Determine the range of the bone’s motion in the World Z axis by moving it up so that it is
+aligned with the top of the mesh when both keys are active. Here we will use [0.0, 2.5].</p></li>
+<li><p>Configure the driver functions so that the <em>Value</em> of the shape keys (Y axis) is as
+desired for the bone’s height (X axis).</p>
+<p>The driver functions should be linear, therefore, they can be defined analytically
+with a function of type <span class="math notranslate nohighlight">\(y = a + bx\)</span>,
+where <span class="math notranslate nohighlight">\(a\)</span> is an offset in <span class="math notranslate nohighlight">\(y\)</span> and <span class="math notranslate nohighlight">\(b\)</span> is the slope.</p>
+<ol class="arabic">
+<li><p>In the <em>Modifiers</em> tab, add a <em>Generator</em> of type <em>Extended Polynomial</em> for both drivers.</p></li>
+<li><p>Play with the values of <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> so that the curves go from [0.0, 1.0]
+in the Y axis and from [0.0, 2.5] in the X axis.
+The curves should overlap in the mid area of the X axis and they should have the same slope (<span class="math notranslate nohighlight">\(b\)</span>).</p>
+<p>Possible values are <em>Key 1</em>: <span class="math notranslate nohighlight">\(y = 0.0 + 0.6x\)</span> and <em>Key 2</em>: <span class="math notranslate nohighlight">\(y = -0.5 + 0.6x\)</span>.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_workflow-examples_chained-shape-keys-driver-setup.png" />
+</figure>
+<p>Note that the functions go outside the range [0.0, 1.0] for the shape keys’ <em>Value</em>,
+but that has no effect because <em>Value</em> is clamped in a <em>Range</em> in the <em>Shape Keys</em> panel.</p>
+</li>
+</ol>
+</li>
+</ol>
+</dd>
+</dl>
+</section>
+</section>
+</section>

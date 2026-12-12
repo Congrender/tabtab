@@ -28,7 +28,7 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
       (manual ?? []).map(([path, title, , parent]) => {
         const ch = path.split("/")[0];
         const crumbs = [CHAPTER[ch]?.[lang] ?? ch, parent >= 0 && manual![parent][3] >= 0 ? manual![parent][1] : ""].filter(Boolean).join(" › ");
-        return { kind: "manual", id: path, title, sub: `${crumbs} · ${path}`, href: manualHref(path) };
+        return { kind: "manual", id: path, title, sub: `${crumbs} · ${path}`, href: manualHref(lang, path) };
       }),
     [manual, lang]
   );
@@ -87,11 +87,7 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
   const go = (d: SearchDoc) => {
     onClose();
     if (d.kind === "manual") {
-      visit({ kind: "manual", id: d.id, title: d.title, href: d.href });
-      if (d.href.startsWith("http")) {
-        window.open(d.href, "_blank", "noopener");
-        return;
-      }
+      visit({ kind: "manual", id: d.id, title: d.title, href: `/manual/read/?p=${d.id}` });
     }
     router.push(d.href);
   };

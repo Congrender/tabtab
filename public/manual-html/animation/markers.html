@@ -1,0 +1,346 @@
+<section id="markers">
+<span id="bpy-ops-marker"></span><span id="bpy-types-timelinemarker"></span><h1>Markers</h1>
+<p>Markers are used to denote frames with key points or significant events within an animation.
+E.g. it could be that a character’s animation starts, the camera changes position, or a door opens.
+Markers can be given names to make them more meaningful at a quick glance.
+They are available in many of Blender’s editors.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike keyframes, markers are always placed at a whole frame number, you cannot set a marker at frame 2.5.</p>
+</div>
+<p>Markers can be created and edited in the following editors:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=editors/graph_editor/introduction.html" data-mp="editors/graph_editor/introduction.html"><span class="doc">Graph Editor</span></a></p></li>
+<li><p><a class="reference internal" href="?p=editors/dope_sheet/introduction.html" data-mp="editors/dope_sheet/introduction.html"><span class="doc">Dope Sheet</span></a></p></li>
+<li><p><a class="reference internal" href="?p=editors/nla/index.html" data-mp="editors/nla/index.html"><span class="doc">NLA Editor</span></a></p></li>
+<li><p><a class="reference internal" href="?p=video_editing/index.html" data-mp="video_editing/index.html"><span class="doc">Video Sequence Editor</span></a></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A marker created in one of these editors will also appear in all others that support them.</p>
+</div>
+<section id="types">
+<span id="marker-types"></span><h2>Types</h2>
+<p>Blender supports two types of markers: <em>timeline markers</em> and <em>pose markers</em>.</p>
+<ul>
+<li><p><strong>Timeline Markers</strong> – Mark specific frames in the scene’s timeline.
+They are shared across animation editors and can be used to identify important events,
+animation transitions, or other points of interest.</p>
+<p>See <a class="reference internal" href="#"><span class="doc">Timeline Markers</span></a> for more information.</p>
+</li>
+<li><p><strong>Pose Markers</strong> – Mark specific frames within an <a class="reference internal" href="?p=animation/actions.html" data-mp="animation/actions.html"><span class="doc">Action</span></a>,
+allowing poses or shape key configurations to be identified and organized.</p>
+<p>Unlike timeline markers, pose markers belong to an individual Action rather than the scene.
+They are displayed in the <em>Action Editor</em> and <em>Shape Key Editor</em> modes of the Dope Sheet
+when the corresponding Action is active.</p>
+<p>Pose markers can be used to label key poses, identify important animation states,
+and make it easier to navigate and reuse poses within an Action.</p>
+<p>Existing timeline markers can be converted into pose markers using
+<a class="reference internal" href="#bpy-ops-action-markers-make-local"><span class="std std-ref">Convert to Pose Markers</span></a>.</p>
+</li>
+</ul>
+</section>
+<section id="visualization">
+<h2>Visualization</h2>
+<p>In the supported editors, if at least one is created, markers are visualized
+in a separate row at their bottom.
+This area can be disabled per editor via the <span class="menuselection">View ‣ Show Markers</span> menu option.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While the markers area is disabled, markers operators are not available in that editor,
+and in the header the <em>Marker</em> menu is hidden.</p>
+</div>
+<section id="standard">
+<h3>Standard</h3>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_markers_standard.png" />
+</figure>
+<p>Regular markers are shown as small white triangles, empty if unselected or filled if selected,
+and with a dashed line that covers the editor height at the corresponding frame.
+If they have a name, this is shown to their right in white.</p>
+</section>
+<section id="d-viewport">
+<h3>3D Viewport</h3>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_markers_3d-view.png" />
+</figure>
+<p>The 3D Viewport does not allow you to create, edit or remove markers,
+but it shows their name in the Object Info in the upper left corner,
+when on their frame.</p>
+</section>
+<section id="pose-markers">
+<h3>Pose Markers</h3>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_markers_pose.png" />
+</figure>
+<p>Pose markers show a diamond-shaped icon in the Dope Sheet.
+In the NLA editor pose markers are shown as a red dashed line inside the relative action strip.</p>
+<div class="lead docutils container">
+</div>
+</section>
+</section>
+<section id="add-marker">
+<span id="bpy-ops-marker-add"></span><h2>Add Marker</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Add Marker</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The simplest way to add a marker is to move to the frame where you would like it to appear,
+and press <kbd class="kbd docutils literal notranslate">M</kbd>.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Markers can also be added during playback.</p>
+</div>
+<section id="marker-pose-add">
+<span id="id2"></span><h3>Pose Markers</h3>
+<p>If <a class="reference internal" href="#bpy-types-spacedopesheeteditor-show-pose-markers"><span class="std std-ref">Show Pose Markers</span></a> is enabled, a pose marker is added.</p>
+</section>
+</section>
+<section id="selecting">
+<span id="bpy-ops-marker-select"></span><h2>Selecting</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">LMB</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Click <kbd class="kbd docutils literal notranslate">LMB</kbd> on the marker’s triangle to select it.
+Use <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> to select multiple markers.</p>
+<p>In the Graph Editor, Dope Sheet, NLA Editor, Timeline, and Video Sequence Editor,
+you can also select all markers with <kbd class="kbd docutils literal notranslate">A</kbd> while hovering the mouse over the marker row,
+and apply selection tools on them like Box Select, etc.
+(as usual, <kbd class="kbd docutils literal notranslate">LMB</kbd> to select, <kbd class="kbd docutils literal notranslate">RMB</kbd> to deselect).
+The corresponding options are found in the Select menu of these editors.</p>
+</section>
+<section id="editing">
+<span id="animation-markers-editing"></span><h2>Editing</h2>
+<section id="duplicate-marker">
+<span id="bpy-ops-marker-duplicate"></span><h3>Duplicate Marker</h3>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Duplicate Marker</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>You can duplicate the selected markers by pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd>. Once duplicated,
+the new ones are automatically placed in select mode, so you can move them to the desired location.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that unlike most other duplications in Blender,
+the names of the duplicated markers are not altered at all
+(no <code class="docutils literal notranslate"><span class="pre">.001</span></code> numeric counter append).</p>
+</div>
+</section>
+<section id="duplicate-marker-to-scene">
+<span id="bpy-ops-marker-make-links-scene"></span><h3>Duplicate Marker to Scene</h3>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Duplicate Marker to Scene…</span></p>
+</dd>
+</dl>
+</div>
+<p>Duplicates the selected markers into another scene.</p>
+</section>
+<section id="delete-marker">
+<span id="bpy-ops-marker-delete"></span><h3>Delete Marker</h3>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Delete Marker</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">X</kbd></p>
+</dd>
+</dl>
+</div>
+<p>To delete the selected markers simply press <kbd class="kbd docutils literal notranslate">X</kbd>,
+and confirm the pop-up message with <kbd class="kbd docutils literal notranslate">LMB</kbd>.</p>
+</section>
+<section id="rename-marker">
+<h3>Rename Marker</h3>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Rename Marker</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">F2</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Having dozens of markers scattered throughout your scene’s time will not help you much unless you
+know what they stand for. You can name a marker by selecting it, pressing <kbd class="kbd docutils literal notranslate">F2</kbd>,
+typing the name, and press <kbd class="kbd docutils literal notranslate">Return</kbd></p>
+</section>
+<section id="move-marker">
+<span id="bpy-ops-marker-move"></span><h3>Move Marker</h3>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Move Marker</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">G</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Once you have one or more markers selected, press <kbd class="kbd docutils literal notranslate">G</kbd>,
+while hovering with the mouse over the marker bar,
+to move them, and confirm the move with <kbd class="kbd docutils literal notranslate">LMB</kbd> or <kbd class="kbd docutils literal notranslate">Return</kbd>
+(as usual, cancel the move with <kbd class="kbd docutils literal notranslate">RMB</kbd>, or <kbd class="kbd docutils literal notranslate">Esc</kbd>).
+Or drag them with the <kbd class="kbd docutils literal notranslate">LMB</kbd>.</p>
+<p>By default, you move the markers in one-frame steps, but if you hold <kbd class="kbd docutils literal notranslate">Ctrl</kbd>,
+the markers will move in steps corresponding to 1 second (according to the scene’s <em>FPS</em>).</p>
+</section>
+<section id="select">
+<h3>Select</h3>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Select</span></p>
+</dd>
+</dl>
+</div>
+<p>Convenient operators for selecting Marks; see <a class="reference internal" href="#bpy-ops-marker-select"><span class="std std-ref">Selecting</span></a> for more information on selecting Markers.</p>
+<dl class="simple" id="bpy-ops-marker-select-all">
+<dt>All <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Selects all Markers.</p>
+</dd>
+<dt>None <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Deselects any already selected Markers.</p>
+</dd>
+<dt>Invert <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Select all unselected Markers and deselects all selected Markers.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-marker-select-leftright">
+<dt>Before Current Frame <kbd class="kbd docutils literal notranslate">[</kbd></dt><dd><p>Selects all markers before the current frame, including the marker on the current frame if one exists.</p>
+</dd>
+<dt>After Current Frame <kbd class="kbd docutils literal notranslate">]</kbd></dt><dd><p>Selects all markers after the current frame, including the marker on the current frame if one exists.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Markers can also be selected interactively by clicking with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on either side of the playhead.</p>
+</div>
+</section>
+<section id="show-pose-markers">
+<span id="bpy-types-spacedopesheeteditor-show-pose-markers"></span><h3>Show Pose Markers</h3>
+<div class="refbox admonition" id="id10">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dope Sheet</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Action Editor or Shape Keys Editor mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Marker ‣ Show Pose Markers</span></p>
+</dd>
+</dl>
+</div>
+<p>Shows markers belonging to the active action instead of scene markers.</p>
+</section>
+<section id="convert-to-pose-markers">
+<span id="bpy-ops-action-markers-make-local"></span><h3>Convert to Pose Markers</h3>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dope Sheet (Action Editor mode only)</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Convert to Pose Markers</span></p>
+</dd>
+</dl>
+</div>
+<p>Converts timeline markers into <a class="reference internal" href="#marker-types"><span class="std std-ref">Pose Markers</span></a>
+associated with the active Action.</p>
+<p>The original timeline markers are removed during conversion.
+To preserve them, duplicate the markers before converting.</p>
+</section>
+<section id="jump-to-next-previous-marker">
+<span id="bpy-ops-screen-marker-jump"></span><h3>Jump to Next/Previous Marker</h3>
+<div class="refbox admonition" id="id12">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Jump to Next/Previous Marker</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the Playhead to the next/previous marker relative to the current frame.</p>
+</section>
+</section>
+<section id="bind-camera-to-markers">
+<span id="bpy-ops-marker-camera-bind"></span><h2>Bind Camera to Markers</h2>
+<div class="refbox admonition" id="id13">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Marker ‣ Bind Camera to Markers</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd></p>
+</dd>
+</dl>
+</div>
+<p><em>Bind Camera to Markers</em> allows markers to be used to set the active object as the active camera.</p>
+<p>To use this operator, select the object to become the active camera
+and select a marker to bind the active camera to.
+If no marker is selected when the operator is applied, a marker will be added.
+When an object is bound to a marker, the marker will be renamed to the name of the active object.
+These markers also have a camera icon next to the left of the name
+to easily distinguish them from other informative markers.</p>
+<p>These markers can be moved to change the frame at which
+the active camera is changed to the object the marker is bound to.</p>
+</section>
+</section>

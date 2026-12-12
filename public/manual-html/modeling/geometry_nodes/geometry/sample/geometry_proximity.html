@@ -1,0 +1,73 @@
+<section id="geometry-proximity-node">
+<span id="bpy-types-geometrynodeproximity"></span><span id="index-0"></span><h1>Geometry Proximity Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Geometry Proximity node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeProximity.webp" />
+</figure>
+<p>The <em>Geometry Proximity</em> node computes the closest location on the target geometry.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/math/map_range.html" data-mp="modeling/geometry_nodes/utilities/math/map_range.html"><span class="doc">Map Range Node</span></a> is often helpful to use with the distance
+output of this node to create a falloff with a maximum distance.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Group ID</dt><dd><p>Splits the elements of the input geometry into groups which can be sampled individually.</p>
+</dd>
+<dt>Sample Position</dt><dd><p>The given position to calculate the closest location on the target.</p>
+</dd>
+<dt>Sample Group ID</dt><dd><p>Determines in which group the closest nearest element is detected.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Target Element</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculate the closest point anywhere on the faces of the target’s mesh geometry.</p>
+</dd>
+<dt class="field-even">Edges<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculate the closest point anywhere on the edges of the target’s mesh geometry.</p>
+</dd>
+<dt class="field-odd">Points<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculate the closest point or vertex on the target geometry. This mode is usually the fastest.
+This mode works for both point cloud and mesh geometry, the other modes only work for meshes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Position</dt><dd><p>Closest location on the surface of the target mesh, or the closest point in the target point cloud
+in <em>Points</em> mode.</p>
+</dd>
+<dt>Distance</dt><dd><p>Distance (as floating-point value) from the source position to the closest location in the target.</p>
+</dd>
+<dt>Is Valid</dt><dd><p>Whether the sampling was successful. It can fail when the sampled group is empty.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>The different modes of the node: faces, edges and points.
+In this example the Geometry Nodes modifier is added on the target plane.
+Note that the larger plane is subdivided and the smaller plane is not.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_geometry-proximity_modes.png" />
+<figcaption>
+<p><span class="caption-text">The three target element modes: faces, edges, and points.</span></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_geometry-proximity_example.png" />
+<figcaption>
+<p><span class="caption-text">Points distributed on a sphere used as a target for a distance used in a shader.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

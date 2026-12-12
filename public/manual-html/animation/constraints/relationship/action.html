@@ -1,0 +1,128 @@
+<section id="action-constraint">
+<span id="bpy-types-actionconstraint"></span><span id="index-0"></span><h1>Action Constraint</h1>
+<p>The <em>Action</em> constraint evaluates the location, rotation, and scale inside
+a certain <a class="reference internal" href="?p=animation/actions.html" data-mp="animation/actions.html"><span class="doc">Action</span></a> at a certain frame,
+then applies those to an object or bone.</p>
+<p>The frame can either be given directly, or it can be derived from a location
+coordinate, rotation angle, or scale factor of another object or bone.
+An example of the latter would be to use frame 0 of the Action if an
+<a class="reference internal" href="?p=modeling/empties.html" data-mp="modeling/empties.html"><span class="doc">Empty</span></a> is at X = 0 and frame 100 if the Empty is at X = 10.
+If the Empty is then placed at X = 5, the constraint will interpolate this and
+evaluate frame 50.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=animation/constraints/transform/copy_transforms.html" data-mp="animation/constraints/transform/copy_transforms.html"><span class="doc">Copy Transforms Constraint</span></a> may be a sufficient
+replacement if the Action is very simple.</p>
+<p><a class="reference internal" href="?p=animation/drivers/index.html" data-mp="animation/drivers/index.html"><span class="doc">Drivers</span></a> allow defining more complex mathematical
+relationships, again without setting up an Action.</p>
+</div>
+<p>An alternative (if obscure) way of using this constraint is to reference an Action
+that animates properties of <em>other</em> constraints. The <em>Action</em> constraint will
+then apply these properties to the constraints that come after it, as long
+as their names match the ones in the Action.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_action_panel.png" />
+<figcaption>
+<p><span class="caption-text">Action constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The object or bone to use for calculating the Action frame. Not needed if <em>Evaluation Time</em> is used.</p>
+</dd>
+<dt>Evaluation Time</dt><dd><p>Allows specifying the Action frame through a number rather than through a transform property of a <em>Target</em>.
+A value of 0 corresponds to <em>Frame Start</em> while 1 corresponds to <em>Frame End</em> (see below).</p>
+<p>Like other properties, the <em>Evaluation Time</em> can be fixed,
+<a class="reference internal" href="?p=animation/keyframes/introduction.html" data-mp="animation/keyframes/introduction.html"><span class="doc">keyframed</span></a>, or controlled by a
+<a class="reference internal" href="?p=animation/drivers/introduction.html" data-mp="animation/drivers/introduction.html"><span class="doc">Driver</span></a>. The latter can further make use of
+<a class="reference internal" href="?p=files/custom_properties.html" data-mp="files/custom_properties.html"><span class="doc">Custom Properties</span></a>.</p>
+</dd>
+<dt>Mix</dt><dd><p>Specifies how the evaluated Action transformation is combined with the owner’s original transformation
+(from its preceding constraints).</p>
+<dl class="field-list">
+<dt class="field-odd">Replace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The Action’s transformation replaces the owner’s.</p>
+</dd>
+<dt class="field-even">Before Original (Full)<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Action’s transformation is applied before the owner’s. The result is the same as
+the owner’s transformation if it were a child of the Action and there was no constraint.</p>
+<p>If the “parent” is non-uniformly scaled and the “child” was originally rotated,
+the constraint will cause shearing, just like the default
+<a class="reference internal" href="?p=animation/armatures/bones/properties/relations.html#bpy-types-editbone-inherit-scale" data-mp="animation/armatures/bones/properties/relations.html"><span class="std std-ref">Inherit Scale Full</span></a> setting for bones.</p>
+</dd>
+<dt class="field-odd">Before Original (Aligned)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prevents shearing by scaling the “child” along its own axes instead of the axes of
+the “parent,” just like the <a class="reference internal" href="?p=animation/armatures/bones/properties/relations.html#bpy-types-editbone-inherit-scale" data-mp="animation/armatures/bones/properties/relations.html"><span class="std std-ref">Inherit Scale Aligned</span></a>
+setting for bones.</p>
+</dd>
+<dt class="field-even">Before Original (Split Channels)<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculates each transform “channel” – location, rotation, and scale – separately
+from the others. The difference with <em>Before Original (Aligned)</em> is that the child’s
+location is only affected by the parent’s location, not by its rotation and scale.</p>
+</dd>
+<dt class="field-odd">After Original (Full/Aligned/Split Channels)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like <em>Before Original</em>, except the result is the transformation of the Action
+if it were a child of the owner.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The page of the <a class="reference internal" href="?p=animation/constraints/transform/copy_transforms.html" data-mp="animation/constraints/transform/copy_transforms.html"><span class="doc">Copy Transforms Constraint</span></a> demonstrates
+the Mix modes with screenshots.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For technical reasons, modes other than <em>After Original (Full)</em> and <em>After Original (Aligned)</em> may
+not work as expected on objects (not bones) without a parent.</p>
+</div>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+<section id="target">
+<h3>Target</h3>
+<dl>
+<dt>Channel</dt><dd><p>The transform property (location/rotation/scale) and axis to use for calculating the Action frame.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-space" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The space in which to evaluate the above <em>Channel</em>.</p>
+</dd>
+<dt>Range Min/Max</dt><dd><p>The values of the <em>Channel</em> that correspond to <em>Frame Start/End</em>.
+Despite the names, <em>Range Max</em> is allowed to be less than <em>Range Min</em>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Target rotations are “wrapped around” so they’re always in the range -180° to 180°.</p>
+<p>Negative scales don’t work (they are treated as positive scales instead).</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="action">
+<h3>Action</h3>
+<dl>
+<dt>Action</dt><dd><p>The Action to use.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Actions can be stored as <a class="reference internal" href="?p=glossary/index.html#term-Asset" data-mp="glossary/index.html"><span class="xref std std-term">Assets</span></a> for reuse.
+See <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a> for details.</p>
+</div>
+</dd>
+<dt>Slot</dt><dd><p>The Slot inside the Action to use.</p>
+</dd>
+<dt>Object Action <span class="guilabel">Bone constraint only</span></dt><dd><p>By default, the constraint finds Action keyframes for a bone with the same name.
+Checking <em>Object Action</em> will use the Action’s object keyframes instead.</p>
+<p>The opposite – applying a bone animation to a constrained object – is not supported.
+Neither is applying all bone animations in an Action to all bones in an Armature.</p>
+</dd>
+<dt>Frame Start/End</dt><dd><p>The frames within the Action that correspond to <em>Range Min/Max</em>. <em>Frame End</em> is allowed
+to be less than <em>Frame Start</em> – this will play the animation in reverse.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/c138e7b5-34cb-49cb-af07-d5d5f27f1cfb?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

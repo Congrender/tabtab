@@ -1,0 +1,109 @@
+<section id="introduction">
+<span id="index-1"></span><span id="index-0"></span><h1>Introduction</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Modifiers</span></p>
+</dd>
+</dl>
+</div>
+<p>Grease Pencil has their own set of modifiers.
+Modifiers are automatic operations that affect an object in a non-destructive way.
+With modifiers, you can perform many effects automatically that would otherwise be
+too tedious to do manually and without affecting the base geometry of your object.</p>
+<p>With <a class="reference internal" href="?p=modeling/geometry_nodes/index.html" data-mp="modeling/geometry_nodes/index.html"><span class="doc">Geometry Nodes</span></a>, it is possible to create custom Grease Pencil modifiers.</p>
+<p>They work by changing how an object is displayed and rendered, but not the geometry which you can edit directly.
+You can add several modifiers to a single object forming the modifier stack
+and <a class="reference internal" href="#grease-pencil-modifiers-apply"><span class="std std-ref">Apply</span></a> a modifier if you wish to make its changes permanent.</p>
+<p>There are four types of modifiers for Grease Pencil:</p>
+<dl class="simple">
+<dt>Edit</dt><dd><p>These are tools similar to the Deform ones (see below), however, they usually do not directly
+affect the geometry of the object, but some other data, such as vertex groups.</p>
+</dd>
+<dt>Generate</dt><dd><p>The <em>Generate</em> group of modifiers includes constructive tools that either change
+the general appearance of or automatically add new geometry to an object.</p>
+</dd>
+<dt>Deform</dt><dd><p>The <em>Deform</em> group of modifiers only changes the shape of an object without adding new geometry,</p>
+</dd>
+<dt>Color</dt><dd><p>The <em>Color</em> group of modifiers change the object color output.</p>
+</dd>
+</dl>
+<section id="interface">
+<h2>Interface</h2>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_introduction_interface.png" />
+<figcaption>
+<p><span class="caption-text">Panel layout (Thickness modifier as an example).</span></p>
+</figcaption>
+</figure>
+<p>Each modifier’s interface shares the same basic components like modifiers for meshes.</p>
+<p>See <a class="reference internal" href="?p=modeling/modifiers/introduction.html#bpy-types-modifier-show" data-mp="modeling/modifiers/introduction.html"><span class="std std-ref">Modifiers Interface</span></a> for more information.</p>
+<section id="applying-modifiers">
+<span id="grease-pencil-modifiers-apply"></span><h3>Applying Modifiers</h3>
+<p>Applying a modifier makes the effects of the modifier “real”;
+converts the strokes to match the applied modifier’s results, and deletes the modifier.</p>
+<p>When applying a modifier to an object that shares Object Data between multiple objects,
+the object must first be made a <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-make-single-user" data-mp="files/data_blocks.html"><span class="std std-ref">Single User</span></a>
+which can be performed by confirming the pop-up message.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Applying a modifier that is not first in the stack will ignore the stack order
+(it will be applied as if it was the first one), and may produce undesired results.</p>
+</div>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Modifiers ‣ Modifier Header ‣ Specials</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple">
+<dt>Apply (Active Keyframe) <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Applies the modifier for the current keyframe.</p>
+</dd>
+<dt>Apply (All Keyframes)</dt><dd><p>Applies the modifier for all keyframes.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With <a class="reference internal" href="?p=modeling/index.html" data-mp="modeling/index.html"><span class="doc">Geometry Nodes</span></a> it is possible to add new layers to the geometry.
+When applying, this will create a single keyframe on the first frame of evaluation.
+Layers with duplicated names in evaluated geometry will be deduplicated.</p>
+<p>It is also possible to have layers with empty names.
+When applying these get renamed to <cite>Layer</cite> (and <cite>Layer.001</cite> etc.
+when such a layer already exists in the original geometry).</p>
+</div>
+</section>
+<section id="influence-filters">
+<span id="grease-pencil-modifier-influence-filters"></span><h3>Influence Filters</h3>
+<p>Most Grease Pencil modifiers share a set of options that control where the modifier is applied.
+These filters restrict the modifier’s effect to specific layers, materials, or geometry components.</p>
+<p>For each filter, you can invert the selection by clicking
+the <span class="bl-icons-arrow_leftright"></span> (Invert) icon next to the control.</p>
+<dl class="simple">
+<dt>Layer / Group</dt><dd><p>Restricts the effect to points or strokes of the specified <a class="reference internal" href="?p=grease_pencil/properties/layers.html" data-mp="grease_pencil/properties/layers.html"><span class="doc">layer</span></a>.
+Alternatively, to filter by layer groups, click the <span class="bl-icons-greasepencil_layer_group"></span> icon.</p>
+</dd>
+<dt>Layer Pass</dt><dd><p>Restricts the effect to points or strokes in layers with a matching
+<a class="reference internal" href="?p=grease_pencil/properties/layers.html#bpy-types-greasepencillayer-pass-index" data-mp="grease_pencil/properties/layers.html"><span class="std std-ref">Pass Index</span></a>.</p>
+</dd>
+<dt>Material</dt><dd><p>Restricts the effect to points or strokes using the specified material.</p>
+</dd>
+<dt>Material Pass</dt><dd><p>Restricts the effect to points or strokes whose material has a matching
+<a class="reference internal" href="?p=grease_pencil/materials/properties.html#bpy-types-materialgpencilstyle-pass-index" data-mp="grease_pencil/materials/properties.html"><span class="std std-ref">Pass Index</span></a>.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>Restricts the effect to points or strokes assigned to a specific vertex group.</p>
+</dd>
+<dt>Custom Curve</dt><dd><p>When enabled, applies a custom falloff curve to control how the modifier’s influence varies
+along each stroke from start to end.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The availability of each filter depends on the specific modifier.
+Not all modifiers support all filters.</p>
+</div>
+</section>
+</section>
+</section>

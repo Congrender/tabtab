@@ -1,0 +1,65 @@
+<section id="grid-dilate-erode-node">
+<span id="bpy-types-geometrynodegriddilateanderode"></span><span id="index-0"></span><h1>Grid Dilate &amp; Erode Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Dilate &amp; Erode node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridDilateAndErode.webp" />
+</figure>
+<p>The <em>Grid Dilate &amp; Erode</em> node expands or contracts the active regions of a volume grid.
+It modifies which voxels are considered active, without changing the stored voxel values.</p>
+<p>This operation is commonly used to grow or shrink volume regions, fill small gaps,
+remove noise, or adjust boundaries in volumetric data.</p>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>,
+<em>Vector</em>).
+Must match the type of the input grid.</p>
+</dd>
+</dl>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input volume grid whose active voxels are modified.</p>
+</dd>
+<dt>Connectivity</dt><dd><p>Defines which neighboring voxels are considered connected during the operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Face<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use 6-connectivity, affecting only voxels connected by faces.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use 18-connectivity, affecting voxels connected by faces or edges.</p>
+</dd>
+<dt class="field-odd">Vertex<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use 26-connectivity, affecting voxels connected by faces, edges, or vertices.</p>
+</dd>
+</dl>
+</dd>
+<dt>Tiles</dt><dd><p>Controls how active tiles are handled during dilation or erosion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Ignore<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ignore active tiles entirely.
+Tiles are neither modified nor contribute to the operation.</p>
+</dd>
+<dt class="field-even">Expand<span class="colon">:</span></dt>
+<dd class="field-even"><p>Convert active tiles to individual voxels, apply the operation,
+and leave the result fully voxelized.</p>
+</dd>
+<dt class="field-odd">Preserve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Keep tiles unchanged when possible, only performing voxelization when necessary.
+This option is more memory efficient.</p>
+</dd>
+</dl>
+</dd>
+<dt>Steps</dt><dd><p>Number of times to apply the dilation or erosion operation.
+Higher values increase the distance the active region is expanded or contracted.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting grid with updated active voxel regions.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,89 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>Freestyle is an edge/line-based non-photorealistic (NPR) rendering engine.
+It relies on mesh data and Z-depth information to draw lines on selected edge types.
+Various line styles can be added to produce artistic (“hand drawn”, “painted”, etc.)
+or technical (hard line) looks.</p>
+<p>Freestyle can generate a powerful diversity of line styles and results.
+There are currently, two ways to define the way lines look;
+the first uses a series of parameter to create a <a class="reference internal" href="?p=render/freestyle/view_layer/line_style/index.html" data-mp="render/freestyle/view_layer/line_style/index.html"><span class="doc">Line Style</span></a>.
+This mode allows intuitive editing of features such as dotted lines
+and easy setup of multiple line types and edge definitions.
+On top of all of that, with line style modifiers, the sky is the limit!</p>
+<p>The second method of generating lines is by using <a class="reference internal" href="?p=render/freestyle/python.html" data-mp="render/freestyle/python.html"><span class="doc">Python Scripting</span></a>.
+This method is much more advanced but Blender includes many pre-scripted styles
+such as Japanese big brush, cartoon, blueprint, and thickness-with-depth.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_introduction_example-1.png" />
+<figcaption>
+<p><span class="caption-text">ATV buggy by Rylan Wright (RONIN). CC BY.
+(<a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:AtvBuggy.zip" target="_blank" rel="noopener">File:AtvBuggy.zip</a>)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_introduction_example-2.png" />
+<figcaption>
+<p><span class="caption-text">By mato.sus304. CC BY-SA.
+(<a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:Mato_sus304_cut02.zip" target="_blank" rel="noopener">File:Mato_sus304_cut02.zip</a>)</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_introduction_example-3.png" />
+<figcaption>
+<p><span class="caption-text">A cartoon scene from <a class="reference external" href="https://oha-studios.com/" target="_blank" rel="noopener">OHA Studio</a>
+© Mechanimotion Entertainment.
+(<a class="reference external" href="https://download.blender.org/demo/test/freestyle_demo_file.blend.zip" target="_blank" rel="noopener">blend-file</a>)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_introduction_example-4.png" />
+<figcaption>
+<p><span class="caption-text">Blueprint render of Martin M-130 from 1935 by LightBWK. CC0. Warning:
+heavy file! designed for stress test Blender to the limits and may crash Blender.
+(<a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:M-130Blueprint.zip" target="_blank" rel="noopener">File:M-130Blueprint.zip</a>)</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-big-picture">
+<h2>The Big Picture</h2>
+<ul class="simple">
+<li><p>Activate Freestyle by the <span class="menuselection">Properties ‣ Render ‣ Freestyle</span> checkbox.</p></li>
+<li><p>Freestyle settings are located in the <a class="reference internal" href="?p=render/layers/index.html" data-mp="render/layers/index.html"><span class="doc">View Layer</span></a> properties.</p></li>
+<li><p>One view layer can only have one view map. A view map holds the edge detection settings
+(Crease Angle, Culling toggle, Face Smoothness toggle, Material Boundaries toggle,
+Sphere Radius, and Kr Derivative Epsilon advanced options).</p></li>
+<li><p>A view map can have multiple Line Sets.</p></li>
+<li><p>A line set controls which line types and selections will be rendered, from lines based on your scene.</p></li>
+<li><p>Each line set uses one line style (which can be shared between multiple Line Sets).</p></li>
+<li><p>A line style tells Freestyle how to render the linked Line Sets in terms of color, alpha,
+thickness and other aspects.</p></li>
+</ul>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_introduction_view-map-processes.png" />
+<figcaption>
+<p><span class="caption-text">Block diagram of Freestyle view map and processes.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<ul class="simple">
+<li><p>Highly memory demanding: All mesh objects in a view layer are loaded at once.</p></li>
+<li><p>Only faced mesh objects are supported.</p></li>
+<li><p>No edges at face intersections are detected yet.</p></li>
+<li><p>Freestyle rendering results do not have any Z depth information.</p></li>
+<li><p>Panoramic cameras are not supported.</p></li>
+</ul>
+</section>
+</section>

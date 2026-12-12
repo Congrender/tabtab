@@ -1,0 +1,148 @@
+<section id="custom-camera">
+<h1>Custom Camera</h1>
+<p>In addition to the built-in camera types (Perspective, Orthographic and Panoramic cameras),
+Cycles also supports implementing custom cameras using
+<a class="reference external" href="https://github.com/AcademySoftwareFoundation/OpenShadingLanguage" target="_blank" rel="noopener">Open Shading Language</a> (OSL).</p>
+<p>Custom cameras are implemented as OSL shaders. A camera shader receives a sensor position
+as its input and outputs the corresponding ray’s position, direction and throughput.</p>
+<p>OSL for shading and custom cameras are independent, so the latter can be used even when OSL shading
+is disabled.</p>
+<section id="using-custom-cameras">
+<h2>Using Custom Cameras</h2>
+<p>In order to use a custom camera, set the <a class="reference internal" href="?p=render/cameras.html#bpy-types-camera-type" data-mp="render/cameras.html"><span class="std std-ref">Lens Type</span></a> to <em>Custom</em>.</p>
+<p>This enables the selection of a text data-block or external file, similar to the
+<a class="reference internal" href="?p=render/shader_nodes/utilities/script.html#bpy-types-shadernodescript" data-mp="render/shader_nodes/utilities/script.html"><span class="std std-ref">Script node</span></a> in shaders.</p>
+<p>If the selected camera shader has parameters, they will be displayed below the Lens panel.</p>
+</section>
+<section id="writing-camera-shaders">
+<h2>Writing Camera Shaders</h2>
+<section id="inputs">
+<h3>Inputs</h3>
+<p>The primary input to the camera shader is the sensor position. This is provided by the function
+<code class="docutils literal notranslate"><span class="pre">camera_shader_raster_position()</span></code>, which returns a point whose X and Y components store the
+position within the image in the range of 0-1.</p>
+<p>In order to support random sampling in the shader, a pair of random numbers is provided by
+<code class="docutils literal notranslate"><span class="pre">camera_shader_random_sample()</span></code>, which returns a vector containing random numbers in its
+X and Y components. For the particular case of sampling the aperture, it’s better
+to use the <code class="docutils literal notranslate"><span class="pre">cam:aperture_position</span></code> attribute (see below) to be compatible with Blender’s usual
+aperture options.</p>
+</section>
+<section id="outputs">
+<h3>Outputs</h3>
+<dl class="simple">
+<dt>The shader is expected to output three variables:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">position</span></code>, a variable of type <code class="docutils literal notranslate"><span class="pre">point</span></code> which contains the origin of the generated ray.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">direction</span></code>, a variable of type <code class="docutils literal notranslate"><span class="pre">vector</span></code> which contains the normalized direction of the generated ray.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">throughput</span></code>, a variable of type <code class="docutils literal notranslate"><span class="pre">color</span></code> which contains the throughput of the ray - a weighting factor</p></li>
+</ul>
+</dd>
+</dl>
+<p>that can be used to dim or tint the resulting color seen by the camera.</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">direction</span></code> are in camera coordinates, where the origin is the position of
+the camera itself, the positive Z axis is the view direction, and the positive Y axis is up.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">throughput</span></code> is black, the resulting ray is skipped. This can be used to e.g. indicate
+invalid rays for panoramic mappings.</p>
+</section>
+<section id="attributes">
+<h3>Attributes</h3>
+<p>Since camera shaders are not shaders in the traditional sense, many of OSL’s features such as closures
+or geometry-related attributes are not available.</p>
+<p>Instead, the following camera-specific attributes are available through <code class="docutils literal notranslate"><span class="pre">getattribute()</span></code>:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">cam:sensor_size</span></code></dt><dd><p>Size of the camera sensor in millimeters, as set in the
+<a class="reference internal" href="?p=render/cameras.html#bpy-types-camera-sensor-fit" data-mp="render/cameras.html"><span class="std std-ref">Camera properties</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cam:image_resolution</span></code></dt><dd><p>Resolution of the rendered image.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cam:focal_distance</span></code></dt><dd><p>Focal distance of the camera in millimeters, as set in the
+<a class="reference internal" href="?p=render/cameras.html#bpy-types-cameradofsettings" data-mp="render/cameras.html"><span class="std std-ref">Depth of Field properties</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cam:aperture_aspect_ratio</span></code></dt><dd><p>Aspect ratio of the camera aperture, as set in the
+<a class="reference internal" href="?p=render/cameras.html#bpy-types-cameradofsettings" data-mp="render/cameras.html"><span class="std std-ref">Depth of Field properties</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cam:aperture_size</span></code></dt><dd><p>Size of the camera aperture, as set in the
+<a class="reference internal" href="?p=render/cameras.html#bpy-types-cameradofsettings" data-mp="render/cameras.html"><span class="std std-ref">Depth of Field properties</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cam:aperture_position</span></code></dt><dd><p>A random position on the aperture, taking into account its size, shape and aspect ratio as set
+in the <a class="reference internal" href="?p=render/cameras.html#bpy-types-cameradofsettings" data-mp="render/cameras.html"><span class="std std-ref">Depth of Field properties</span></a>. Note that this uses the
+same random numbers as provided by <cite>camera_shader_random_sample()</cite>, so avoid using both as it
+would lead to correlation issues.</p>
+</dd>
+</dl>
+</section>
+<section id="derivatives">
+<h3>Derivatives</h3>
+<p>For some features such as the Wireframe node, Cycles needs derivatives of the ray origin and
+direction with respect to image X and Y coordinates.</p>
+<p>By default, OSL auto-differentiation will be used to compute these. For advanced cases where you
+can compute the derivatives more accurately or efficiently, you can make your shader output four
+additional variables named <code class="docutils literal notranslate"><span class="pre">dPdx</span></code>, <code class="docutils literal notranslate"><span class="pre">dPdy</span></code>, <code class="docutils literal notranslate"><span class="pre">dDdx</span></code> and <code class="docutils literal notranslate"><span class="pre">dDdy</span></code>. If any of these are present, their
+values will be used instead. Note that you can not mix both options - either all or none must be
+explicitly provided.</p>
+</section>
+<section id="parameters">
+<h3>Parameters</h3>
+<p>Shaders can define additional input parameters. These will be exposed to the user in the Camera
+properties panel, under the Lens options.</p>
+<p>To further control how they are presented, the following OSL metadata can be used:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">help</span> <span class="pre">=</span> <span class="pre">&quot;This</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">parameter&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Description of the parameter, shown in the tooltip.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">float</span> <span class="pre">sensitivity</span> <span class="pre">=</span> <span class="pre">0.25</span> <span class="pre">]]</span></code></dt><dd><p>How far to increment/decrement the parameter when dragging/clicking.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">int</span> <span class="pre">digits</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">]]</span></code></dt><dd><p>How many digits are displayed for numerical parameters.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">float</span> <span class="pre">min</span> <span class="pre">=</span> <span class="pre">-5,</span> <span class="pre">float</span> <span class="pre">max</span> <span class="pre">=</span> <span class="pre">5</span> <span class="pre">]]</span></code></dt><dd><p>What range the property can take on.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">int</span> <span class="pre">slider</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">float</span> <span class="pre">slidermin</span> <span class="pre">=</span> <span class="pre">-4,</span> <span class="pre">float</span> <span class="pre">slidermax</span> <span class="pre">=</span> <span class="pre">4</span> <span class="pre">]]</span></code></dt><dd><p>Display the property as a slider with the given range.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">widget</span> <span class="pre">=</span> <span class="pre">&quot;boolean&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Display the <code class="docutils literal notranslate"><span class="pre">`int`</span></code> property as a checkbox, resulting in values 0 or 1.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">widget</span> <span class="pre">=</span> <span class="pre">&quot;filename&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Displays the parameter as a file path selector.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">widget</span> <span class="pre">=</span> <span class="pre">&quot;mapper&quot;,</span> <span class="pre">string</span> <span class="pre">options</span> <span class="pre">=</span> <span class="pre">&quot;left:0|right:1&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Displays an integer parameter as an enumerated menu.</p>
+<p>The <em>options</em> string defines a list of label-value pairs separated by <code class="docutils literal notranslate"><span class="pre">|</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">vecsemantics</span> <span class="pre">=</span> <span class="pre">&quot;POINT&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Marks a vector parameter as a translation input (position vector).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">vecsemantics</span> <span class="pre">=</span> <span class="pre">&quot;NORMAL&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Marks a vector parameter as a normal input (direction vector).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">unit</span> <span class="pre">=</span> <span class="pre">&quot;radians&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Marks a float parameter as an angle input, displayed in radians.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">unit</span> <span class="pre">=</span> <span class="pre">&quot;m&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Marks a float parameter as a distance input, displayed in meters.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">unit</span> <span class="pre">=</span> <span class="pre">&quot;mm&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Marks a float parameter as a distance input, displayed in millimeters.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">unit</span> <span class="pre">=</span> <span class="pre">&quot;s&quot;</span> <span class="pre">]]</span></code> or <code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">string</span> <span class="pre">unit</span> <span class="pre">=</span> <span class="pre">&quot;sec&quot;</span> <span class="pre">]]</span></code></dt><dd><p>Marks a float parameter as a time input, displayed in seconds.</p>
+</dd>
+</dl>
+</section>
+<section id="an-example">
+<h3>An Example</h3>
+<p>This is a very basic shader implementing a perspective camera:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">shader</span><span class="w"> </span><span class="nf">perspective_camera</span><span class="p">(</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">focal_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">90.0</span><span class="w"> </span><span class="p">[[</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">sensitivity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">]],</span>
+<span class="w">    </span><span class="n">output</span><span class="w"> </span><span class="n">point</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">output</span><span class="w"> </span><span class="n">vector</span><span class="w"> </span><span class="n">direction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">output</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="n">throughput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">vector</span><span class="w"> </span><span class="n">sensor_size</span><span class="p">;</span>
+<span class="w">  </span><span class="n">getattribute</span><span class="p">(</span><span class="s">&quot;cam:sensor_size&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">sensor_size</span><span class="p">);</span>
+<span class="w">  </span><span class="n">point</span><span class="w"> </span><span class="n">Pcam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camera_shader_raster_position</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">point</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Pcam</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="n">sensor_size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">focal_length</span><span class="p">;</span>
+<span class="w">  </span><span class="n">direction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">normalize</span><span class="p">(</span><span class="n">vector</span><span class="p">(</span><span class="n">Pcam</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Pcam</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>More examples can be found in <span class="menuselection">Text Editor ‣ Templates ‣ Open Shading Language</span>.</p>
+</section>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Custom cameras are not supported with GPU rendering unless using the OptiX backend.</p>
+</div>
+<p>Some features in Cycles, in particular the Vector pass and Window texture coordinates, require
+inverse mappings from rays to image coordinates. This is not yet supported with custom cameras.</p>
+</section>
+</section>

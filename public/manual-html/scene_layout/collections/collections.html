@@ -1,0 +1,310 @@
+<section id="collections">
+<span id="bpy-ops-collection"></span><span id="bpy-types-collection"></span><h1>Collections</h1>
+<p>There can be many objects in a scene: A typical stage scene consists of furniture, props,
+lights, and backdrops.
+Blender helps you keep everything organized by allowing you to group like objects together.
+Objects can be grouped together without any kind of transformation relationship (unlike parenting).
+Collections are used to just logically organize your scene,
+or to facilitate one-step appending or linking between files or across scenes.</p>
+<section id="collections-tab">
+<span id="scene-layout-collections-collections-tab"></span><h2>Collections Tab</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Collection Properties</span></p>
+</dd>
+</dl>
+</div>
+<p>Collection properties tab allows convenient access to properties for the active collection.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/scene-layout_collections_property_panel.png" />
+<figcaption>
+<p><span class="caption-text">Collection properties.</span></p>
+</figcaption>
+</figure>
+<section id="visibility">
+<h3>Visibility</h3>
+<dl id="bpy-types-collection-hide-select">
+<dt>Selectable</dt><dd><p>Toggles the ability to select the objects of this collection in the 3D Viewport.</p>
+<p>This is useful for if you have placed something in the scene and
+do not want to accidentally select it when working on something else for example references images.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-collection-hide-render">
+<dt>Show In – Renders</dt><dd><p>Enables/disables visibility of the collection in renders.</p>
+</dd>
+</dl>
+<section id="view-layer">
+<span id="bpy-types-layercollection"></span><h4>View Layer</h4>
+<p>Each collection in a scene can be configured per <a class="reference internal" href="?p=render/layers/index.html" data-mp="render/layers/index.html"><span class="doc">View Layer</span></a>
+to control how its contents appear in the render.
+These settings allow for flexible render setups by including or excluding specific collections,
+masking objects, or limiting their contribution to indirect effects.</p>
+<dl id="bpy-types-layercollection-exclude">
+<dt>Include</dt><dd><p>Includes this collection in the active View Layer.
+When disabled, all objects in the collection will be excluded from the render, the 3D Viewport, and the Outliner
+for the current view layer.</p>
+<p>This is useful for rendering alternate versions of a scene or isolating elements for compositing.</p>
+</dd>
+</dl>
+<dl id="bpy-types-layercollection-holdout">
+<dt>Holdout</dt><dd><p>Marks all objects in this collection as holdouts in the active view layer.</p>
+<p>Holdouts render as transparent regions in the final image, effectively masking out anything behind them. This is
+typically used in compositing workflows to create cutouts or to separate foreground and background elements.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/shader_nodes/shader/holdout.html" data-mp="render/shader_nodes/shader/holdout.html"><span class="doc">Holdout Shader Node</span></a></p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-layercollection-indirect-only">
+<dt>Indirect Only <span class="guilabel">Cycles Only</span></dt><dd><p>Objects in this collection will not appear directly in the rendered image,
+but they will still contribute indirectly through lighting, shadows, and reflections.</p>
+<p>This is useful for rendering clean product shots while preserving realistic environmental lighting or reflections.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="instancing">
+<h3>Instancing</h3>
+<dl class="simple" id="bpy-types-collection-instance-offset">
+<dt>Instance Offset X, Y Z</dt><dd><p>Applies a spatial offset of the instanced collections from the original object’s origin.</p>
+</dd>
+</dl>
+</section>
+<section id="importer">
+<span id="collections-import"></span><h3>Importer</h3>
+<p>An empty collection can be associated with a file format importer, which can then import
+data directly into the collection. This can help both in organization and to streamline
+the process of re-importing the same asset(s) repeatedly.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The content of the collection is strictly managed by the importer. Content cannot
+be added, removed, or changed unless done so by modifying the file referenced by the importer.</p>
+</div>
+<p>The following file formats are supported, see each for the documentation of import parameters:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=files/import_export/usd.html" data-mp="files/import_export/usd.html"><span class="doc">Universal Scene Description</span></a></p></li>
+</ul>
+<dl class="simple" id="bpy-ops-collection-importer-add">
+<dt>Add</dt><dd><p>Opens a menu to choose an importer to add.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-importer-import">
+<dt>Import to Collection</dt><dd><p>Perform the import into the collection. If an import has already occurred,
+this functions as a reload and the contents of the file will be re-imported accordingly.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-importer-control">
+<dt><span class="bl-icons-downarrow_hlt"></span> (Importer Control)</dt><dd><p>Opens a menu that provides further control over the contents of the collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-importer-make-local">
+<dt>Apply and Make Local</dt><dd><p>Make all imported data local to the .blend file and remove the importer from the collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-importer-clear">
+<dt>Delete Collection Content</dt><dd><p>Delete the imported data while keeping the importer associated with the collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-importer-remove">
+<dt>Remove Importer</dt><dd><p>Delete the imported data and remove the importer from the collection.</p>
+</dd>
+</dl>
+<div class="important admonition">
+<p class="admonition-title">Implementation Caveats</p>
+<p>Once an importer has been associated with a collection, this collection can no longer be appended or linked
+into another .blend file.</p>
+</div>
+</section>
+<section id="exporters">
+<span id="collections-exporters"></span><h3>Exporters</h3>
+<p>Each collection can be exported to a number of various file formats.
+These exporters are available globally, see <a class="reference internal" href="?p=files/import_export/index.html" data-mp="files/import_export/index.html"><span class="doc">Importing &amp; Exporting Files</span></a>,
+however, this panel streamlines the process of re-exporting the same asset(s) repeatedly.
+For example when creating glTF assets for a game and iterating on the look,
+or when using Blender in a studio pipeline to create USD assets.</p>
+<p>The following file formats are supported, see each for the documentation of export parameters:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=files/import_export/alembic.html" data-mp="files/import_export/alembic.html"><span class="doc">Alembic</span></a></p></li>
+<li><p><a class="reference internal" href="?p=files/import_export/usd.html" data-mp="files/import_export/usd.html"><span class="doc">Universal Scene Description</span></a></p></li>
+<li><p><a class="reference internal" href="?p=files/import_export/obj.html" data-mp="files/import_export/obj.html"><span class="doc">Wavefront OBJ</span></a></p></li>
+<li><p><a class="reference internal" href="?p=files/import_export/ply.html" data-mp="files/import_export/ply.html"><span class="doc">Stanford PLY</span></a></p></li>
+<li><p><a class="reference internal" href="?p=files/import_export/fbx_legacy.html" data-mp="files/import_export/fbx_legacy.html"><span class="doc">FBX (Legacy)</span></a></p></li>
+<li><p><a class="reference internal" href="?p=addons/scene_gltf2.html" data-mp="addons/scene_gltf2.html"><span class="doc">glTF 2.0</span></a></p></li>
+</ul>
+<dl class="simple" id="bpy-types-collection-active-exporter-index">
+<dt>Exporter List</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">list view</span></a> of all the enabled exporters for the active collection.
+The selecting an exporter from the list will show it’s options in a sub panel below.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-exporter-add">
+<dt><span class="bl-icons-add"></span> (Add Exporter)</dt><dd><p>Opens a menu to choose an exporter to add.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-exporter-remove">
+<dt><span class="bl-icons-remove"></span> (Remove Exporter)</dt><dd><p>Removes the selected exporter.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-collection-export-all">
+<dt>Export All</dt><dd><p>Exports all exports for the active collection.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use <span class="menuselection">File ‣ Export All Collections</span> to export all exporters for all collections.</p>
+</div>
+</section>
+<section id="line-art">
+<span id="scene-layout-collections-line-art"></span><h3>Line Art</h3>
+<dl class="simple" id="bpy-types-collection-lineart-usage">
+<dt>Usage</dt><dd><p>How the collection is loaded into Line Art.
+Child objects of the collection can override this setting
+if they wish in <a class="reference internal" href="?p=scene_layout/object/properties/line_art.html#bpy-types-objectlineart-usage" data-mp="scene_layout/object/properties/line_art.html"><span class="std std-ref">Object Properties</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Include<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Generate feature lines for this collection.</p>
+</dd>
+<dt class="field-even">Occlusion Only<span class="colon">:</span></dt>
+<dd class="field-even"><p>Objects in the collection will only cause occlusion to existing feature lines
+and their geometry stay invisible.</p>
+</dd>
+<dt class="field-odd">Exclude<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Objects in this collection will not be loaded into Line Art at all.</p>
+</dd>
+<dt class="field-even">Intersection Only<span class="colon">:</span></dt>
+<dd class="field-even"><p>Objects in the collection will only produce intersection lines in
+the scene and their own geometry stay invisible.</p>
+</dd>
+<dt class="field-odd">No Intersection<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Include this collection but do not generate intersection lines.</p>
+</dd>
+<dt class="field-even">Force Intersection<span class="colon">:</span></dt>
+<dd class="field-even"><p>Generate intersection lines even with objects that disabled intersection.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-collection-lineart-use-intersection-mask">
+<dt>Collection Mask</dt><dd><p>Use custom intersection mask for faces in this collection.
+Intersection masks can be used by the Line Art modifier to filter lines.
+See <a class="reference internal" href="?p=grease_pencil/modifiers/generate/line_art.html#bpy-types-greasepencillineartmodifier-use-intersection-mask" data-mp="grease_pencil/modifiers/generate/line_art.html"><span class="std std-ref">Collection Masks</span></a> for more information.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-collection-lineart-intersection-mask">
+<dt>Mask</dt><dd><p>Intersections generated by this collection will have this mask value.</p>
+</dd>
+</dl>
+<span id="bpy-types-collection-use-lineart-intersection-priority"></span><dl class="simple" id="bpy-types-collection-lineart-intersection-priority">
+<dt>Intersection Priority</dt><dd><p>Assigns an intersection priority value for this collection.
+The intersection line will be included into the object with the higher intersection priority value.</p>
+</dd>
+</dl>
+</section>
+<section id="custom-properties">
+<h3>Custom Properties</h3>
+<p>Create and manage your own properties to store data in the collection’s data block.
+See the <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">Custom Properties</span></a> page for more information.</p>
+</section>
+</section>
+<section id="collections-menu">
+<h2>Collections Menu</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Collection</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Collections</em> menu provides tools for organizing and managing objects within collections.
+Collections are used to group objects for easier scene organization,
+visibility control, and rendering management.
+Objects can belong to one or multiple collections, allowing flexible structuring of complex scenes.</p>
+<dl class="simple" id="bpy-ops-object-move-to-collection">
+<dt>Move to Collection <kbd class="kbd docutils literal notranslate">M</kbd></dt><dd><p>Moves the selected objects to a different collection.
+The menu allows choosing an existing collection, creating a new one,
+or moving the objects to the <em>Scene Collection</em> (the root level of the scene).
+Once moved, the objects are removed from their previous collection unless they are also linked elsewhere.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-link-to-collection">
+<dt>Link to Collection <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd></dt><dd><p>Links the selected objects to an additional collection without removing them from their existing collections.
+This allows the same object to appear in multiple collections simultaneously,
+useful for managing shared elements across different scene layers or views.
+A new collection can also be created from the menu.</p>
+</dd>
+<dt>Create New Collection <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Creates a new collection and adds the selected object(s) to it.
+The name of the new collection can be specified in
+the <em>Create New Collection</em> <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.
+This collection is not linked to the active scene.</p>
+</dd>
+<dt>Remove from Collection <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Remove the selected objects from a collection. If the object belongs to more than one collection,
+a pop-up lets you select the collection and an option to remove it from all collections.</p>
+</dd>
+<dt>Remove from All Collections <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Remove the selected objects from all collections.</p>
+</dd>
+<dt>Add Selected to Active Objects Collection <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Adds the selected objects to one of the collections active object belongs to.
+Optionally add to &quot;All Collections&quot;
+to ensure selected objects are included in the same collections as the active object.</p>
+</dd>
+<dt>Remove Selected from Active Collection <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Causes the selected objects to be removed from the collections to which the active object belongs.</p>
+</dd>
+<dt>Hide Other Collections <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd></dt><dd><p>Hides collections which were not selected.</p>
+</dd>
+</dl>
+</section>
+<section id="collections-panel">
+<span id="scene-layout-collections-collections-panel"></span><h2>Collections Panel</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object tab ‣ Collections</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/scene-layout_collections_collections_panel.png" />
+<figcaption>
+<p><span class="caption-text">Collections panel.</span></p>
+</figcaption>
+</figure>
+<p>All collections that an object has been assigned to are listed in the Properties
+<span class="menuselection">Object tab ‣ Collections panel</span>.</p>
+<dl class="simple">
+<dt>Add to Collection</dt><dd><p>Adds the selected object to a collection.
+A pop-up lets you specify the collection to add to.</p>
+</dd>
+<dt><span class="bl-icons-add"></span> (Add to Collection)</dt><dd><p>Creates a new collection and adds the selected object to it.</p>
+</dd>
+<dt>Name</dt><dd><p>To rename a collection, simply click in the collections name field.</p>
+</dd>
+<dt><span class="bl-icons-x"></span> (Remove Collection)</dt><dd><p>Removes the object from the specified collection.</p>
+</dd>
+<dt><span class="bl-icons-downarrow_hlt"></span> (Collection Specials)</dt><dd><p>Unlink Collection, Select Objects in Collection, Set Offset from Cursor</p>
+</dd>
+<dt>X, Y, Z</dt><dd><p>Applies a spatial offset of the instanced collections from the original object’s origin.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Appending or Linking Collections</p>
+<p>To append a collection from another blend-file,
+consult <a class="reference internal" href="?p=files/linked_libraries/index.html" data-mp="files/linked_libraries/index.html"><span class="doc">this page</span></a>.
+In summary, <span class="menuselection">File ‣ Link/Append Link</span>, Select a blend-file, and then the collection.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Selecting Collections</p>
+<p>Collections can be selected, see <a class="reference internal" href="?p=scene_layout/object/selecting.html#bpy-ops-object-select-grouped" data-mp="scene_layout/object/selecting.html"><span class="std std-ref">Select Grouped</span></a> for more information.</p>
+</div>
+</section>
+</section>

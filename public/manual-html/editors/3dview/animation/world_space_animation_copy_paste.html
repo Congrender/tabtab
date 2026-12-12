@@ -1,0 +1,63 @@
+<section id="world-space-animation">
+<h1>World Space Animation</h1>
+<p>Copy the <a class="reference internal" href="?p=glossary/index.html#term-World-Space" data-mp="glossary/index.html"><span class="xref std std-term">world space</span></a> animation between selected objects or bones.
+Any copied data is stored on disk in a temporary file so it is possible to copy paste between
+different files.
+The tool also works with multiple objects or bones at once. Blender will apply the
+animation data in the correct order to preserve the world space.</p>
+<dl class="simple">
+<dt>Matching Logic</dt><dd><p>When working with multiple objects or bones,
+Blender matches the animation data to an element based on the following rules.</p>
+<ul class="simple">
+<li><p>Copy and paste to a single element: animation is just pasted.</p></li>
+<li><p>Copy one element, paste to more than one: The same animation is pasted to all selected.</p></li>
+<li><p>Copy more than one element, paste to one or more: The name between the pasted element
+and the copied element has to match. Note that this still works between objects and bones
+as long as they are named the same.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">3D Viewport ‣ Sidebar ‣ Animation ‣ World Space Animation</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/copy_world_space_anim-main.png" />
+</figure>
+<dl class="simple" id="bpy-ops-anim-world-space-copy">
+<dt>Copy Playback Range</dt><dd><p>Copies the animation of the selected Objects (in Object mode) or Bones (in Pose mode)
+and stores it as a temporary file on disk. The range of frames copied is the current playback range.
+That means if the <a class="reference internal" href="?p=editors/graph_editor/introduction.html#graph-preview-range" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">Preview Range</span></a> is enabled it is used,
+otherwise the scene range is used.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-anim-world-space-paste">
+<dt>Paste</dt><dd><p>Pastes the copied animation onto the selected Objects or Bones.
+The matching logic described above is used to determine which data is pasted to what object or bone.
+The keys are placed at the same frames that they were copied from.</p>
+</dd>
+<dt>Paste at Playhead</dt><dd><p>Same as <em>Paste</em> except that the keys are placed starting at the current
+<a class="reference internal" href="?p=animation/animation_editors.html#playhead" data-mp="animation/animation_editors.html"><span class="std std-ref">Playhead</span></a> position. That allows creating a time offset when pasting.</p>
+</dd>
+</dl>
+<section id="limitations">
+<h2>Limitations</h2>
+<p>Pasting a transform adjusts the Object/Bone’s location, rotation, and
+scale. This means that when copying a skewed transform, this skew is lost.</p>
+<p>Pasting to Objects or Bones with constraints is not supported. It may not produce
+the correct world space result.</p>
+<p>Pasting animation always results in keys on every frame. Pasting animation only on frames where
+the object or bone has existing keys is not yet supported.</p>
+<p>when the rotation mode is animated, pasting world space animation will override all keys in the
+baked range to be the value at the start of the range.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These tools are not compatible with <a class="reference internal" href="?p=editors/3dview/animation/copy_global_transform.html" data-mp="editors/3dview/animation/copy_global_transform.html"><span class="doc">World Space Transform</span></a>.
+Data copied from one can not be pasted with the other.</p>
+</div>
+</section>
+</section>

@@ -1,0 +1,67 @@
+<section id="image-node">
+<span id="bpy-types-compositornodeimage"></span><span id="index-0"></span><h1>Image Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Image Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeImage.webp" />
+</figure>
+<p>The <em>Image</em> node injects any image <a class="reference internal" href="?p=files/media/image_formats.html" data-mp="files/media/image_formats.html"><span class="doc">format that is supported by Blender</span></a>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no input sockets.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Image</dt><dd><p>Selection of different types of media. For controls see <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a>.
+For the options see <a class="reference internal" href="?p=editors/image/image_settings.html" data-mp="editors/image/image_settings.html"><span class="doc">Image Settings</span></a>.</p>
+</dd>
+<dt>Source</dt><dd><p>Type of image (Single Image, Movie…). See <a class="reference internal" href="?p=editors/image/image_settings.html" data-mp="editors/image/image_settings.html"><span class="doc">Image Settings</span></a>.</p>
+</dd>
+<dt>Frames</dt><dd><p>How many frames of the Movie-type image (video) to play. Past this point, the video will be paused
+(unless <em>Cyclic</em> is enabled).</p>
+<p>If you want to play the whole video, you can click
+<a class="reference internal" href="?p=editors/image/image_settings.html#bpy-ops-image-match-movie-length" data-mp="editors/image/image_settings.html"><span class="std std-ref">Match Movie Length</span></a> in the Image Editor’s Sidebar,
+then copy the <em>Frames</em> from there to the node.</p>
+</dd>
+<dt>Start Frame</dt><dd><p>Scene frame at which the video should start playing.</p>
+</dd>
+<dt>Offset</dt><dd><p>Number of frames to offset the video to an earlier point in time.
+(Put differently: how many frames at the start of the video to skip.)</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Blender plays video textures at the scene frame rate, not their original frame rate,
+meaning they’ll be faster or slower than intended if these frame rates don’t match up.
+You can put a <a class="reference internal" href="?p=animation/drivers/introduction.html" data-mp="animation/drivers/introduction.html"><span class="doc">Driver</span></a> on the Offset to work
+around this. Simply type the following into the field, replacing <em>StartFrame</em>,
+<em>VideoFrameRate</em> and <em>SceneFrameRate</em> by their respective numbers:</p>
+<p>#(frame - StartFrame) * (VideoFrameRate - SceneFrameRate) / SceneFrameRate</p>
+</div>
+</dd>
+<dt>Cyclic</dt><dd><p>Start over after the last frame to create a continuous loop.</p>
+</dd>
+<dt>Auto-Refresh</dt><dd><p>Update the video texture in the 3D Viewport when moving through the timeline.</p>
+</dd>
+<dt>Color Space</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a> the image file was saved in.
+See <a class="reference internal" href="?p=editors/image/image_settings.html#bpy-types-colormanagedinputcolorspacesettings-name" data-mp="editors/image/image_settings.html"><span class="std std-ref">Image Settings</span></a> for details.</p>
+</dd>
+<dt>Alpha</dt><dd><p>How the image uses its <a class="reference internal" href="?p=glossary/index.html#term-Alpha-Channel" data-mp="glossary/index.html"><span class="xref std std-term">Alpha Channel</span></a>.
+See <a class="reference internal" href="?p=editors/image/image_settings.html#bpy-types-image-alpha-mode" data-mp="editors/image/image_settings.html"><span class="std std-ref">Image Settings</span></a> for details.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>The first two sockets are the minimum.</p>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output.</p>
+</dd>
+<dt>Alpha</dt><dd><p>Separate Alpha value.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Multi-Layer Format</p>
+<p>When a multi-layer file format, like <code class="docutils literal notranslate"><span class="pre">EXR</span></code>, is loaded,
+each layer is made available as a socket.</p>
+</div>
+</section>
+</section>

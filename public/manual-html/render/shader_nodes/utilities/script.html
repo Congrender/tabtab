@@ -1,0 +1,58 @@
+<section id="script-node">
+<span id="bpy-types-shadernodescript"></span><h1>Script Node</h1>
+<p><span class="guilabel">Cycles Only</span></p>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Script Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeScript.webp" />
+</figure>
+<p>The <em>Script Node</em> allows you to load and use custom shaders written in
+<a class="reference internal" href="?p=render/cycles/osl/index.html" data-mp="render/cycles/osl/index.html"><span class="doc">Open Shading Language (OSL)</span></a> within the Cycles renderer.
+This node acts as a bridge between OSL shader code and the node-based material system in Blender.</p>
+<p>Each Script node represents a single OSL shader, with its inputs
+and outputs defined by the parameters in the shader script.
+These shaders can be stored directly within the blend-file or referenced externally.</p>
+<p>This feature is ideal for technical artists and shader developers
+who need fine-grained control over shading behavior beyond what the standard shader nodes provide.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Script node is only evaluated if
+<a class="reference internal" href="?p=render/cycles/render_settings/index.html#bpy-types-cyclesrendersettings-shading-system" data-mp="render/cycles/render_settings/index.html"><span class="std std-ref">Open Shading Language</span></a> is enabled.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For use in production, we suggest to use a node group to wrap shader script nodes,
+and link that into other blend-files.
+This makes it easier to make changes to the node afterwards as sockets are added or removed,
+without having to update the script nodes in all files.</p>
+</div>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Mode</dt><dd><p>How to link to OSL shaders.</p>
+<dl class="field-list">
+<dt class="field-odd">Internal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A text data-block is used to store the OSL shader, and the OSO bytecode is stored in the node itself.
+This is useful for distributing a blend-file with everything packed into it.</p>
+<dl class="simple" id="bpy-ops-node-shader-script-update">
+<dt><span class="bl-icons-file_refresh"></span> Script Node Update</dt><dd><p>Reloads the text file data-block, creating new inputs and outputs if needed.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">External<span class="colon">:</span></dt>
+<dd class="field-even"><p>Used to specify a <code class="docutils literal notranslate"><span class="pre">.osl</span></code> file from a drive,
+and this will then be automatically compiled into a <code class="docutils literal notranslate"><span class="pre">.oso</span></code> file in the same directory.
+It is also possible to specify a path to a <code class="docutils literal notranslate"><span class="pre">.oso</span></code> file, which will then be used directly,
+with compilation done manually by the user. The third option is to specify just the module name,
+which will be looked up in the shader search path.</p>
+<p>The shader search path is located in the same place as the scripts or configuration path, under:</p>
+<p class="rubric"><strong>Linux:</strong></p>
+<pre class="literal-block">$HOME/.config/blender/5.3/shaders/</pre>
+<p class="rubric"><strong>Windows:</strong></p>
+<pre class="literal-block">C:\Users\$user\AppData\Roaming\Blender Foundation\Blender\5.3\shaders\</pre>
+<p class="rubric"><strong>macOS:</strong></p>
+<pre class="literal-block">/Users/$USER/Library/Application Support/Blender/5.3/shaders/</pre>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

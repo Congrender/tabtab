@@ -1,0 +1,218 @@
+<section id="mesh-structure">
+<h1>Mesh Structure</h1>
+<p>With meshes, everything is built from three basic elements:
+<em>vertices</em>, <em>edges</em> and <em>faces</em>.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_structure_example.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_structure_example.svg" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example of mesh structure.</span></p>
+</figcaption>
+</figure>
+<section id="vertices">
+<h2>Vertices</h2>
+<p>The most elementary part of a mesh is the vertex (vertices plural) which is a single point or position in 3D space.
+Vertices are represented in the 3D Viewport in Edit Mode as small dots.
+The vertices of an object are stored as an array of coordinates.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Do not mistake the <a class="reference internal" href="?p=scene_layout/object/origin.html" data-mp="scene_layout/object/origin.html"><span class="doc">object origin</span></a> for a vertex.
+It may look similar, but it is bigger and cannot be selected.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_structure_cube-example.png" />
+<figcaption>
+<p><span class="caption-text">The vertex is labeled as “A”; the object’s origin dot is labeled as “B”.</span></p>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="edges">
+<h2>Edges</h2>
+<p>An edge always connects two vertices by a straight line.
+The edges are the “wires” you see when you look at a mesh in wireframe view.
+They are usually invisible on the rendered image. They are used to construct faces.</p>
+</section>
+<section id="faces">
+<h2>Faces</h2>
+<p>Faces are used to build the actual surface of the object.
+They are what you see when you render the mesh.
+If this area does not contain a face,
+it will simply be transparent or nonexistent in the rendered image.</p>
+<p>A face is defined as the area between either three (triangles), four (quadrangles) or more (n-gons) vertices,
+with an edge on every side. The faces are often abbreviated to <em>tris, quads &amp; n-gons</em>.</p>
+<p>Triangles are always flat and therefore easy to calculate. On the other hand,
+quadrangles “deform well” and are therefore preferred for animation and subdivision modeling.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://blender.stackexchange.com/questions/2931" target="_blank" rel="noopener">Why should triangles be avoided for character animation?</a></p></li>
+<li><p><a class="reference external" href="https://blender.stackexchange.com/questions/89" target="_blank" rel="noopener">When should N-gons be used, and when shouldn’t they?</a></p></li>
+</ul>
+</div>
+</section>
+<section id="normals">
+<span id="modeling-meshes-structure-normals"></span><h2>Normals</h2>
+<p>In geometry, a normal is a direction or line that is perpendicular to something,
+typically a triangle or surface but can also be relative to a line,
+a tangent line for a point on a curve, or a tangent plane for a point on a surface.</p>
+<p>Normals help to determine the shading of the mesh among other things.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_structure_viewport.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_structure_viewport.png" style="width: 350px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A visualization of the face normals of a torus.</span></p>
+</figcaption>
+</figure>
+<p>In the figure above, each blue line represents the normal for a face on the torus.
+The lines are each perpendicular to the face on which they lie.
+The visualization can be activated, in Edit Mode,
+in the <a class="reference internal" href="?p=editors/3dview/display/overlays.html#mesh-display-normals" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Mesh Display Viewport Overlays panel</span></a>.</p>
+<section id="shading">
+<span id="modeling-meshes-structure-normals-shading"></span><h3>Shading</h3>
+<p>Surface normals play a fundamental role in determining how light interacts with 3D objects
+and thus greatly influence the shading of those objects. Normals can be shaded smooth or flat.</p>
+<p>When a mesh uses flat shading, the faces are rendered and displayed uniformly.
+This is usually desirable for objects with flat surfaces such as a cube or pyramid.</p>
+<p>When a mesh uses smooth shading, the normals are interpolated across the vertices of a polygonal mesh,
+smooth transitions between adjacent polygons can be achieved, resulting in a more realistic appearance.</p>
+<p>By default face normals have flat shading however, this can be adjusted either for the whole object or per face.</p>
+<p>To adjust the shading of the whole object, use:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">Shade Smooth</span></a> – To mark the whole object as smooth.</p></li>
+<li><p><a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-auto-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">Shade Auto Smooth</span></a> – To mark portions of the object as smooth.</p></li>
+</ul>
+<p>To revert to flat shading, use <a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-flat" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">Shade Flat</span></a>.</p>
+<p>The shading of objects can also be adjusted per face, edge, or vertex.</p>
+</section>
+<section id="custom-split-normals">
+<span id="modeling-meshes-normals-custom"></span><h3>Custom Split Normals</h3>
+<p>Custom split normals are a way to tweak/fake shading by pointing normals towards
+other directions than the default, auto-computed ones. It is mostly used in game development,
+where it helps counterbalance some issues generated by low-poly objects
+(the most common examples are low-poly trees, bushes, grass, etc. and the ‘rounded’ corners).</p>
+<p>Blender supports custom normals on a ‘smooth fan’ base, defined as a set of neighbor face corners
+sharing the same vertex and ‘linked’ by smooth edges. This means you can have normals per face corners,
+per a set of neighbor face corners, or per vertex.</p>
+<p>Custom split normal data is stored as the <code class="docutils literal notranslate"><span class="pre">custom_normal</span></code>
+<a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">Attribute</span></a> on the face corner <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">Domain</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The computation of custom split normals can be disabled to improve performance.
+This option can be found in the <a class="reference internal" href="?p=render/cycles/render_settings/simplify.html#bpy-types-rendersettings-use-simplify-normals" data-mp="render/cycles/render_settings/simplify.html"><span class="std std-ref">Simplify Rendering Settings</span></a>.</p>
+</div>
+<section id="free-normals">
+<h4>Free Normals</h4>
+<p>Free normals are a type of custom normal stored directly as direction vectors in object space.
+Unlike traditional custom normals, which are defined relative to the surrounding geometry
+(known as tangent or corner fan space),
+free normals are independent of mesh topology and do not rely on smooth groups or edge connectivity.</p>
+<p>Because they are simple vectors, free normals are:</p>
+<ul class="simple">
+<li><p>Efficient: Fast to evaluate, significantly improving viewport performance compared to tangent space normals.</p></li>
+<li><p>Lightweight: Require less memory, especially beneficial for dense or heavily instanced meshes.</p></li>
+<li><p>Static: They do not automatically update when the mesh is deformed (e.g. through modifiers or animations),
+so they are best suited for static geometry or cases where performance is critical.</p></li>
+</ul>
+<p>Free normals can be assigned using the <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/write/set_mesh_normal.html" data-mp="modeling/geometry_nodes/mesh/write/set_mesh_normal.html"><span class="doc">Set Mesh Normal Node</span></a> in Free mode,
+and stored on the vertex, face, or face corner domain depending on the desired granularity.</p>
+</section>
+<section id="editing-custom-split-normals">
+<h4>Editing Custom Split Normals</h4>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">N</kbd></p>
+</dd>
+</dl>
+</div>
+<p>There are a number of tools for editing custom split normals.
+The custom normal mesh edit tools can affect all normals (the default), or only selected ones.
+To select a custom normal associated with a particular vertex and face:</p>
+<ul class="simple">
+<li><p>Make the element selection mode both Vertex and Face (use <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> to enable the second one).</p></li>
+<li><p>Select one or more vertices, then select a face.
+This can be repeated to select more vertices and a different face and so on.
+It is easiest to see the effect of these tools if you turn on
+the Edit Mode Overlays option <em>Display vertex-per-face normals as lines</em>.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/mesh/normals.html" data-mp="modeling/meshes/editing/mesh/normals.html"><span class="doc">Editing Normals</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="importing-custom-split-normals">
+<h3>Importing Custom Split Normals</h3>
+<p>Some tools, particularly those used in <abbr title="Computer-Aided Design">CAD</abbr>, tend to generate irregular geometry
+when tessellating their objects into meshes (very thin and long triangles, etc.).
+Auto-computed normals on such geometry often gives bad artifacts,
+so it is important to be able to import and use the normals as generated by the CAD tool itself.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently, only the <a class="reference internal" href="?p=files/import_export/fbx.html" data-mp="files/import_export/fbx.html"><span class="doc">FBX Importer</span></a> and
+<a class="reference internal" href="?p=files/import_export/alembic.html" data-mp="files/import_export/alembic.html"><span class="doc">Alembic Importer</span></a> are capable of importing custom normals.</p>
+</div>
+</section>
+</section>
+<section id="topology">
+<span id="modeling-meshes-structure-topology"></span><h2>Topology</h2>
+<section id="loops">
+<h3>Loops</h3>
+<figure class="align-default" id="id5">
+<span id="fig-mesh-topo-loop"></span><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_structure_edge-face-loops.png" />
+<figcaption>
+<p><span class="caption-text">Edge and face loops.</span></p>
+</figcaption>
+</figure>
+<p><em>Edge</em> and <em>face</em> loops are sets of faces or edges that form continuous “loops” as shown in
+Fig. <a class="reference internal" href="#fig-mesh-topo-loop"><span class="std std-ref">Edge and face loops.</span></a>.</p>
+<p>In the image above, loops that do not end in poles are cyclic (1 and 3).
+They start and end at the same vertex and divide the model into two partitions.
+Loops can be a quick and powerful tool to work with specific,
+continuous regions of a mesh and are a prerequisite for organic character animation.
+For a detailed description of how to work with loops in Blender, see:
+<a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-loop-multi-select" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Loops</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that loops (2 and 4) do not go around the whole model.
+Loops stop at so-called poles because there is no unique way to continue a loop from a pole.
+Poles are vertices that are connected to either three, five, or more edges. Accordingly,
+vertices connected to exactly one, two or four edges are not poles.</p>
+</div>
+<p class="rubric" id="modeling-mesh-structure-edge-loops">Edge Loops</p>
+<p>Loops (1 and 2) in Fig. <a class="reference internal" href="#fig-mesh-topo-loop"><span class="std std-ref">Edge and face loops.</span></a> are edge loops.
+They connect vertices so that each one on the loop has exactly two neighbors that are not on
+the loop and placed on both sides of the loop (except the start and end vertex in case of poles).</p>
+<p>Edge loops are an important concept especially in organic (subsurface)
+modeling and character animation. When used correctly, they allow you to build models with
+relatively few vertices that look very natural when used as subdivision surfaces and
+deform very well in animation.</p>
+<p>Take Fig. <a class="reference internal" href="#fig-mesh-topo-loop"><span class="std std-ref">Edge and face loops.</span></a> in organic modeling as an example: the edge loops follow
+the natural contours and deformation lines of the skin and the underlying muscles.
+The loops are denser in areas that deform more when the character moves, for example at the shoulders or knees.</p>
+<p>Further details on working with edge loops can be found in <a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-loop-multi-select" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Loops</span></a>.</p>
+<p class="rubric">Face Loops</p>
+<p>These are a logical extension of edge loops in that they consist of the faces between
+two edge loops, as shown in loops (3 and 4) in Fig. <a class="reference internal" href="#fig-mesh-topo-loop"><span class="std std-ref">Edge and face loops.</span></a>.
+Note that for non-circular loops (4)
+the faces containing the poles are not included in a face loop.</p>
+<p>Further details on working with face loops can be found in
+<a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#modeling-meshes-selecting-face-loops" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Face Loop Selection</span></a>.</p>
+</section>
+<section id="poles">
+<h3>Poles</h3>
+<p>See <a class="reference external" href="https://blender.stackexchange.com/a/133676/55" target="_blank" rel="noopener">N-poles &amp; E-poles</a>.</p>
+</section>
+<section id="non-manifold">
+<h3>Non-Manifold</h3>
+<p>See <a class="reference internal" href="?p=glossary/index.html#term-Non-manifold" data-mp="glossary/index.html"><span class="xref std std-term">Non-manifold</span></a>.</p>
+</section>
+</section>
+</section>

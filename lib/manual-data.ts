@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { MANUAL_BASE } from "./manual-shared";
+import { readerHref } from "./manual-shared";
 import type { Lang, SearchDoc } from "./types";
 
 /** [path, title, depth, parentIndex] as written by scripts/build-manual-index.py */
@@ -50,5 +50,5 @@ export function useSearchDocs(lang: Lang) {
 export const useManual = (enabled = true) => useData(loadManual, enabled);
 export const useCatalogIndex = (enabled = true) => useData(loadCatalogIndex, enabled);
 
-/** Where a manual page opens. Step E switches this to the in-app reader. */
-export const manualHref = (path: string) => MANUAL_BASE + path;
+/** Where a manual page opens: the in-app reader. */
+export const manualHref = (lang: Lang, path: string) => readerHref(lang, path);

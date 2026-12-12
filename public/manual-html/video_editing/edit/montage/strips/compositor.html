@@ -1,0 +1,133 @@
+<section id="compositor-strip">
+<span id="bpy-types-compositorstrip"></span><h1>Compositor Strip</h1>
+<p>The <em>Compositor</em> strip applies a <a class="reference internal" href="?p=compositing/index.html" data-mp="compositing/index.html"><span class="doc">Compositor</span></a> node group
+directly inside the Video Sequence Editor.</p>
+<p>Unlike built-in effect strips with fixed behavior, compositor strips allow creating
+custom effects, transitions, and procedural visuals using compositor nodes.
+The effect behavior depends entirely on the assigned node group.</p>
+<p>Compositor strips can operate as:</p>
+<ul class="simple">
+<li><p>A transition between two strips.</p></li>
+<li><p>A single-input effect applied to one strip.</p></li>
+<li><p>A procedural effect with no strip inputs.</p></li>
+</ul>
+<p>The type is determined automatically from the selected strips when the strip is created.</p>
+<section id="add">
+<h2>Add</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sequencer</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Add ‣ Compositor</span></p>
+</dd>
+</dl>
+</div>
+<p>The type of compositor strip created depends on the current strip selection.</p>
+<p>The selected strips become the inputs of the compositor effect and can later be
+reassigned using the same workflow as other VSE effect strips.
+For two-input compositor strips, the inputs can also be swapped.</p>
+<ul class="simple">
+<li><p><strong>No Strips Selected</strong> – Creates a compositor strip without inputs.</p></li>
+<li><p><strong>One Strip Selected</strong> – Creates a single-input compositor effect.</p></li>
+<li><p><strong>Two Strips Selected</strong> – Creates a two-input compositor effect or transition.</p></li>
+</ul>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Node Group</dt><dd><p>The compositing node group to use.</p>
+</dd>
+<dt>Node Group Inputs</dt><dd><p>Inputs exposed by the selected node group are displayed here.
+The available properties and their behavior depend on the node group’s interface.</p>
+</dd>
+<dt>Input 1</dt><dd><p>The first strip used as an input for the compositor effect.</p>
+</dd>
+<dt>Input 2</dt><dd><p>The second strip used as an input for the compositor effect.</p>
+<p>Only available for two-input compositor strips.</p>
+</dd>
+<dt>Default Fade</dt><dd><p>Automatically drives the <em>Effect Fader</em> compositor input from <code class="docutils literal notranslate"><span class="pre">0.0</span></code> to <code class="docutils literal notranslate"><span class="pre">1.0</span></code> across the strip duration.</p>
+<p>When disabled, the <em>Effect Fader</em> value becomes manually editable,
+allowing custom animation using keyframes or drivers.</p>
+</dd>
+<dt>Effect Fader</dt><dd><p>Controls the blend amount of the effect.</p>
+<p>Typically, a value of <code class="docutils literal notranslate"><span class="pre">0.0</span></code> represents the start or disabled state of the effect,
+while <code class="docutils literal notranslate"><span class="pre">1.0</span></code> represents the fully applied state.</p>
+<p>This property is only available when <em>Default Fade</em> is disabled.</p>
+</dd>
+</dl>
+</section>
+<section id="node-group">
+<h2>Node Group</h2>
+<p>The compositor strip uses a compositor node group to define its behavior.</p>
+<p>The node group selector is available in the strip properties.</p>
+<section id="group-inputs">
+<h3>Group Inputs</h3>
+<p>The available node group inputs depend on the compositor strip type.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The first node group output socket must be a <code class="docutils literal notranslate"><span class="pre">Color</span></code> type.</p></li>
+<li><p>If the node group does not contain a <code class="docutils literal notranslate"><span class="pre">Float</span></code> input socket,
+the strip Fade control has no effect.</p></li>
+</ul>
+</div>
+<section id="zero-input-effects">
+<h4>Zero-Input Effects</h4>
+<p>Used for procedural effects such as gradients, textures, or generated visuals.</p>
+<p>The node group contains:</p>
+<dl class="simple">
+<dt>Effect Fader</dt><dd><p>A float value automatically animated from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code> over the strip duration.</p>
+</dd>
+</dl>
+</section>
+<section id="single-input-effects">
+<h4>Single-Input Effects</h4>
+<p>Used for screen-space processing effects such as blur, glow, or stylization.</p>
+<p>The node group contains:</p>
+<dl class="simple">
+<dt>Input</dt><dd><p>The image from the input strip.</p>
+</dd>
+<dt>Effect Fader</dt><dd><p>A float value automatically animated from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code> over the strip duration.</p>
+</dd>
+</dl>
+</section>
+<section id="two-input-effects">
+<h4>Two-Input Effects</h4>
+<p>Used for transitions and combining two strips together.</p>
+<p>The node group contains:</p>
+<dl class="simple">
+<dt>Input 1</dt><dd><p>The first strip input.</p>
+</dd>
+<dt>Input 2</dt><dd><p>The second strip input.</p>
+</dd>
+<dt>Effect Fader</dt><dd><p>A float value automatically animated from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">1</span></code> over the strip duration.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>Compositor strips support all compositor nodes that operate on image data,
+allowing custom effects directly in the timeline.</p>
+<p>Typical use cases include:</p>
+<ul class="simple">
+<li><p>Custom transitions.</p></li>
+<li><p>Stylized screen-space effects.</p></li>
+<li><p>Color processing pipelines.</p></li>
+<li><p>Procedural overlays and gradients.</p></li>
+<li><p>Glows, blurs, and distortion effects.</p></li>
+<li><p>Multi-layer image compositing.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Compositor strips process images in screen space after strip transformations
+are applied.</p>
+<p>This differs from strip modifiers, which process strips in their local image space
+before transformations.</p>
+</div>
+</section>
+</section>

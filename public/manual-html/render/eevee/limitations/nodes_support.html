@@ -1,0 +1,165 @@
+<section id="supported-nodes">
+<h1>Supported Nodes</h1>
+<p>Most nodes are taken from Cycles. However, some features are missing and
+may (or may not) be implemented in EEVEE in the future.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/shader_nodes/index.html" data-mp="render/shader_nodes/index.html"><span class="doc">Shader Nodes</span></a>.</p>
+</div>
+<section id="eevee-only-nodes">
+<h2>EEVEE only Nodes</h2>
+<p>These nodes are only available if EEVEE is the active render engine. These nodes will not work in Cycles.</p>
+<section id="shader-to-rgb">
+<h3>Shader to RGB</h3>
+<p>EEVEE supports the conversion of BSDF outputs into color inputs to make a wide variety of custom shading.
+This is supported using the <a class="reference internal" href="?p=render/shader_nodes/color/shader_to_rgb.html" data-mp="render/shader_nodes/color/shader_to_rgb.html"><span class="doc">Shader to RGB</span></a> node.
+This node evaluates the lighting of the BSDFs connected to it similarly to a
+<em>Blended</em> material and inherits its limitations.</p>
+<p>Transparent BSDF is supported through the <em>Shader to RGB</em> workflow.
+This allows access to the radiance behind an object, depending on the material type:</p>
+<ul class="simple">
+<li><p><strong>Dithered</strong> material with <em>Raytraced Transmission</em> disabled will sample the nearest light probe.</p></li>
+<li><p><strong>Dithered</strong> material with <em>Raytraced Transmission</em> enabled will show other
+Dithered materials with transmission disabled, or fall back to the nearest probe.</p></li>
+<li><p><strong>Blended</strong> material will show all Dithered materials, or fall back to the nearest probe.</p></li>
+</ul>
+</section>
+<section id="specular-bsdf">
+<h3>Specular BSDF</h3>
+<p>This <a class="reference internal" href="?p=render/shader_nodes/shader/specular_bsdf.html" data-mp="render/shader_nodes/shader/specular_bsdf.html"><span class="doc">node</span></a> implements the specular workflow
+found in other render engines.</p>
+</section>
+</section>
+<section id="other-nodes-support">
+<h2>Other Nodes Support</h2>
+<p>If something is not listed here, it is supported.</p>
+<section id="shader-nodes">
+<h3>Shader Nodes</h3>
+<p>In the general case, shader nodes should behave more or less like in Cycles.
+So be sure to check out the Cycles section of this manual for that.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/shader_nodes/shader/index.html" data-mp="render/shader_nodes/shader/index.html"><span class="doc">Materials</span></a>.</p>
+</div>
+<p>Although most BSDFs are supported, many of them are approximations and are not feature complete.</p>
+<dl class="simple">
+<dt>Diffuse BSDF</dt><dd><p>Roughness is not supported. Only Lambertian diffusion is supported.</p>
+</dd>
+<dt>Glass / Refraction BSDF</dt><dd><p>Only supports GGX and Multiscatter GGX distribution.
+See <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-raytracing" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Raytracing limitations</span></a>.</p>
+</dd>
+<dt>Glossy BSDF</dt><dd><p>Only supports GGX and Multiscatter GGX distributions.</p>
+</dd>
+<dt>Subsurface Scattering</dt><dd><p>Random Walk sampling, IOR and Anisotropic are not supported.</p>
+</dd>
+<dt>Transparent BSDF</dt><dd><p>Colored and additive transparency are only compatible with blended modes.
+When used with <a class="reference internal" href="?p=render/shader_nodes/color/shader_to_rgb.html" data-mp="render/shader_nodes/color/shader_to_rgb.html"><span class="doc">Shader to RGB</span></a>,
+transparency can expose radiance behind objects depending on the material mode
+and ray-traced transmission settings.</p>
+</dd>
+<dt>Translucent BSDF</dt><dd><p>Does not diffuse the light inside the object. It only lights the object with reversed normals.</p>
+</dd>
+<dt>Principled BSDF</dt><dd><p>Cumulative limitations from Diffuse BSDF, Glossy BSDF, Refraction BSDF and Subsurface Scattering.
+Anisotropy is not supported. The Sheen layer is a crude approximation.</p>
+</dd>
+<dt>Volume Absorption</dt><dd><p>See <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-volumetrics" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Volume Limitation</span></a>.</p>
+</dd>
+<dt>Volume Scatter</dt><dd><p>The anisotropy parameter will be mixed and averaged for all overlapping volumetric objects,
+which is not physically correct and differs from Cycles.
+Also see <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-volumetrics" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Volume Limitation</span></a>.</p>
+</dd>
+<dt>Principled Volume</dt><dd><p>Same as Volume Scatter. See <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-volumetrics" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Volume Limitation</span></a>.</p>
+</dd>
+<dt>Holdout</dt><dd><p>Partially supported, using dithered mode may give incorrect results.</p>
+</dd>
+<dt>Anisotropic BSDF</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Toon BSDF</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Hair BSDF</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Sheen BSDF</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Principled Hair BSDF</dt><dd><p>Not supported.</p>
+</dd>
+</dl>
+</section>
+<section id="input-nodes">
+<h3>Input Nodes</h3>
+<dl>
+<dt>Ambient Occlusion</dt><dd><p>The <em>Only Local</em> option is not supported.</p>
+</dd>
+<dt>Geometry</dt><dd><p>Pointiness is not supported.</p>
+</dd>
+<dt>Random per Island</dt><dd><p>Random per Island is not supported.</p>
+</dd>
+<dt>Attribute</dt><dd><p>Defaults to active UV layer. Only “density”, “color”, “flame” and “temperature” built-in Geometry attributes
+are supported. UVs and Color Attributes are supported.
+Only up to 8 Object or Instancer attributes per material (both types share the same limit), and 512 View Layer
+attributes per scene are supported.</p>
+</dd>
+<dt>Bevel</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Curves Info</dt><dd><p>The Random output uses a different <abbr title="Random Number Generator">RNG</abbr> algorithm.
+Range and statistical distribution of the values should be the same but the values will be different.</p>
+</dd>
+<dt>Light Path</dt><dd><p>EEVEE has no real concept of rays. But in order to ease the workflow between Cycles and EEVEE
+some of the outputs are only supported in particular cases.
+This node makes it possible to tweak indirect lighting in the shader.</p>
+<ul class="simple">
+<li><p><em>Is Camera</em>: Supported.</p></li>
+<li><p><em>Is Shadow</em>: Supported.</p></li>
+<li><p><em>Is Diffuse</em>: Set to 1.0 when baking light probe volume. Otherwise is set to 0.0.</p></li>
+<li><p><em>Is Glossy</em>: Set to 1.0 when baking light probe sphere or plane. Otherwise is set to 0.0.</p></li>
+<li><p><em>Is Singular</em>: Not supported. Same as Is Glossy.</p></li>
+<li><p><em>Is Reflection</em>: Not supported. Same as Is Glossy.</p></li>
+<li><p><em>Is Transmission</em>: Not supported. Same as Is Glossy.</p></li>
+<li><p><em>Ray Length</em>: Not supported. Defaults to 1.0.</p></li>
+<li><p><em>Ray Depth</em>: Not supported. Defaults to 0.0.</p></li>
+<li><p><em>Diffuse Depth</em>: Partially supported. Set to 1.0 when baking light probe volume. Otherwise is set to 0.0.</p></li>
+<li><p><em>Glossy Depth</em>: Partially supported. Set to 1.0 when baking light probe sphere or plane. Otherwise is set to 0.0.</p></li>
+<li><p><em>Transparent Depth</em>: Not supported. Defaults to 0.</p></li>
+<li><p><em>Transmission Depth</em>: Not supported. Same as Glossy Depth.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em>Is Glossy</em> and <em>Is Camera</em> do not work with Screen Space Reflections/Refractions
+but do work with reflection planes (whether used with SSR or not).</p>
+</div>
+</dd>
+<dt>Particle Info</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Texture Coordinate</dt><dd><p><em>From Instancer</em> is not supported.</p>
+</dd>
+<dt>UV Map</dt><dd><p><em>From Instancer</em> is not supported.</p>
+</dd>
+<dt>Wireframe</dt><dd><p>Pixel size option does not give exactly the same output as Cycles. The width can be a bit different.</p>
+</dd>
+</dl>
+</section>
+<section id="texture-nodes">
+<h3>Texture Nodes</h3>
+<p>Most texture nodes are supported except for the exceptions listed below:</p>
+<dl class="simple">
+<dt><abbr title="Illuminating Engineering Society">IES</abbr> Texture</dt><dd><p>Not supported.</p>
+</dd>
+<dt>Image Texture</dt><dd><p>Smart Interpolation always uses Cubic interpolation.
+Artifact present using Tube or Sphere projection with linear interpolation.
+This is due to hardware mip-mapping and Anisotropic filtering.
+This kind of artifact will be also visible if the texture coordinates provided are not continuous.
+Using Box projection with <em>Extend type</em> set to Clip or Extend is not supported.
+Instead, it will always use Repeat.</p>
+</dd>
+<dt>Point Density</dt><dd><p>Not supported.</p>
+</dd>
+</dl>
+</section>
+<section id="other-nodes">
+<h3>Other Nodes</h3>
+<dl class="simple">
+<dt>Light Falloff</dt><dd><p>Not supported.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

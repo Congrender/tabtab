@@ -1,0 +1,190 @@
+<span class="target" id="index-0"></span><section id="gabor-texture-node">
+<h1>Gabor Texture Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Gabor Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexGabor.webp" />
+</figure>
+<p>The <em>Gabor Texture</em> node evaluates a Gabor noise at the input texture coordinates. Gabor noise is
+visually characterized by random interleaved bands whose direction and width can be controlled.
+Additionally, it can be used to create omnidirectional noise like the standard Noise Texture node,
+but since it is more expensive to compute, using the Noise Texture node is probably the better
+option in those cases. See the examples for more information.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Vector</dt><dd><p>The coordinates at which Gabor noise will be evaluated. The Z component is ignored in the 2D
+case. Defaults to <em>Generated</em> texture coordinates if the socket is left unconnected.</p>
+</dd>
+<dt>Scale</dt><dd><p>Scale of the Gabor noise.</p>
+</dd>
+<dt>Frequency</dt><dd><p>The rate at which the Gabor noise changes across space. This is different from the Scale input
+in that it only scales perpendicular to the Gabor noise direction.</p>
+</dd>
+<dt>Anisotropy</dt><dd><p>The directionality of Gabor noise. 1 means the noise is completely directional, while 0 means
+the noise is omnidirectional.</p>
+</dd>
+<dt>Orientation</dt><dd><p>The direction of anisotropic Gabor noise. This is an angle for the 2D case, while it is a unit
+direction vector for the 3D case.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Type</dt><dd><p>Type of Gabor noise texture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">2D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Evaluates the noise in 2D space. The Z component of the input vector is ignored.</p>
+</dd>
+<dt class="field-even">3D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluates the noise in 3D space.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Higher dimensions corresponds to higher render time, so lower dimensions should be used
+unless higher dimensions are necessary.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The Gabor noise value with both random intensity and phase. This is equal to sine the phase
+multiplied by the intensity.</p>
+</dd>
+<dt>Phase</dt><dd><p>The phase of the Gabor noise, which has no random intensity.</p>
+</dd>
+<dt>Intensity</dt><dd><p>The intensity of the Gabor noise, which has no random phase.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>The following table demonstrates different outputs of the node with different parameters. As can be
+seen, the noise is visually characterized by interleaved bands that are generally oriented in a
+specific direction. But the <em>Anisotropy</em> parameter can be decreased below 1 to make the bands more
+random in directions. The <em>Frequency</em> parameter determines the number of bands perpendicular to the
+direction of the noise. However, the <em>Scale</em> parameter can also be used to globally increase the
+number of bands, so consider increasing the scale first since high frequency noise can suffer from
+low contrast and limited interleaving of bands.</p>
+<div class="table-wrapper docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Different outputs with different parameters.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Value output. Frequency = 2. Anisotropy = 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-phase.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-phase.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Phase output. Frequency = 2. Anisotropy = 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-intensity.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-intensity.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Intensity output. Frequency = 2. Anisotropy = 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value-high-frequency.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value-high-frequency.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Value output. Frequency = 3. Anisotropy = 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-phase-high-frequency.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-phase-high-frequency.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Phase output. Frequency = 3. Anisotropy = 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-intensity-high-frequency.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-intensity-high-frequency.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Intensity output. Frequency = 3. Anisotropy = 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value-isotropic.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value-isotropic.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Value output. Frequency = 2. Anisotropy = 0.7.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-phase-isotropic.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-phase-isotropic.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Phase output. Frequency = 2. Anisotropy = 0.7.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-intensity-isotropic.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-intensity-isotropic.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Intensity output. Frequency = 2. Anisotropy = 0.7.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Gabor noise is decomposed into a <em>Phase</em> and an <em>Intensity</em> components, where the Gabor value is
+computed as sine the phase multiplied by the intensity, noting that the phase output is normalized
+to the [0, 1] range.</p>
+<figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-value-from-phase-intensity.png" />
+<figcaption>
+<p><span class="caption-text">Compute the value output from the phase and intensity outputs.</span></p>
+</figcaption>
+</figure>
+<p>The advantage of the <em>Phase</em> output is that it has no random intensities and no low contrast areas
+as in the value output, so it can be used as a base for textures that are more structured in nature,
+like sand dunes.</p>
+<figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-sand.png" />
+<figcaption>
+<p><span class="caption-text">Sand dune-like structures creates using the phase output.</span></p>
+</figcaption>
+</figure>
+<p>The main advantage and use of the <em>Intensity</em> output is that it provides information about the
+location of <em>singularities</em> in the <em>Phase</em> output. Singularities are those areas in the phase where
+the bands meet, which are shown in red in the following figure. Those areas will be close to zero in
+the <em>Intensity</em> output. So if those areas are undesirable, they can be hidden by multiplying by a
+variant of the <em>Intensity</em> output.</p>
+<figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-singularities.png" />
+<figcaption>
+<p><span class="caption-text">Visualization of the areas where singularities happen.</span></p>
+</figcaption>
+</figure>
+<p>Inputs can be varies across space to get more interesting patterns.</p>
+<figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_gabor_example-variable-inputs.png" />
+<figcaption>
+<p><span class="caption-text">Varying the frequency and orientation across space.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

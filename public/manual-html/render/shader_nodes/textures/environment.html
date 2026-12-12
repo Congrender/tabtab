@@ -1,0 +1,82 @@
+<section id="environment-texture-node">
+<span id="bpy-types-shadernodetexenvironment"></span><h1>Environment Texture Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Environment Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexEnvironment.webp" />
+</figure>
+<p>The Node <em>Environmental Texture</em> is used to light your scene using an environment map image file as a texture.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>An <em>Environment Texture</em> node can be created by dragging an image file into
+the Shader Editor while editing the <em>World</em> shader.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Vector</dt><dd><p>Texture coordinate for texture look-up. If this socket is left unconnected,
+the image is mapped as environment with the Z axis as up.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Image</dt><dd><p>Image data-block used as the image source.
+Additional settings can be found in <span class="menuselection">Sidebar ‣ Item ‣ Properties</span>:
+These include options to control the alpha channel along with addition options for the color space.
+These addition options are documented with the rest of
+<a class="reference internal" href="?p=editors/image/image_settings.html#editors-image-image-settings-common" data-mp="editors/image/image_settings.html"><span class="std std-ref">Common Image Settings</span></a>.</p>
+</dd>
+<dt>Color Space</dt><dd><p>Type of data that the image contains, either Color or Non-Color Data.
+For most color textures the default of Color should be used, but in case of e.g. a bump or alpha map,
+the pixel values should be interpreted as Non-Color Data, to avoid doing any unwanted color space conversions.</p>
+<p>The list of color spaces depends on the active <a class="reference internal" href="?p=render/color_management/opencolorio.html#ocio-config" data-mp="render/color_management/opencolorio.html"><span class="std std-ref">OCIO config</span></a>.
+The default supported color spaces are described in detail here:
+<a class="reference internal" href="?p=render/color_management/color_spaces.html#ocio-config-default-color-spaces" data-mp="render/color_management/color_spaces.html"><span class="std std-ref">Default OpenColorIO Configuration</span></a></p>
+</dd>
+<dt>Texture Interpolation</dt><dd><p>Interpolation method used for the environment texture. The following interpolations are available:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Regular quality interpolation.</p>
+</dd>
+<dt class="field-even">Closest<span class="colon">:</span></dt>
+<dd class="field-even"><p>No interpolation, use closest pixel.</p>
+</dd>
+<dt class="field-odd">Cubic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Smoother, better quality interpolation.</p>
+</dd>
+<dt class="field-even">Smart<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bicubic when magnifying, otherwise Bilinear is used.
+This is only available for <a class="reference internal" href="?p=render/cycles/osl/index.html" data-mp="render/cycles/osl/index.html"><span class="doc">OSL</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Projection Method</dt><dd><p>Allows you to use different types of environmental maps. The following methods are supported:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Equirectangular<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Projection from an Equirectangular photo.</p>
+</dd>
+<dt class="field-even">Mirror Ball<span class="colon">:</span></dt>
+<dd class="field-even"><p>Projection from an orthographic photo or mirror ball.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>RGB color from the image.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_environment_example.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_environment_example.jpg" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">HDR image from <a class="reference external" href="https://www.openfootage.net/?p=986" target="_blank" rel="noopener">OpenFootage.net</a>.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

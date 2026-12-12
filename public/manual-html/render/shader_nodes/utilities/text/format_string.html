@@ -1,0 +1,140 @@
+<section id="format-string-node">
+<span id="index-0"></span><h1>Format String Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Format String node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_FunctionNodeFormatString.webp" />
+</figure>
+<p>The <em>Format String</em> node inserts values into a string using either a Python compatible
+string format syntax or <a class="reference internal" href="?p=files/file_paths.html#files-path-templates-specifiers" data-mp="files/file_paths.html"><span class="std std-ref">Blender’s format specifier</span></a> syntax.</p>
+<p>This node simplifies string construction, allowing values to be combined
+and formatted without converting numbers to strings or using multiple concatenate nodes.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Python Syntax references:
+- <a class="reference external" href="https://docs.python.org/3/library/string.html#format-string-syntax" target="_blank" rel="noopener">Python Format String Syntax</a>
+- <a class="reference external" href="https://fmt.dev/latest/syntax/" target="_blank" rel="noopener">{fmt} Format String Syntax</a></p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Format</dt><dd><p>A string using either python format style or Blender’s format specifier.
+For example, <code class="docutils literal notranslate"><span class="pre">Count:</span> <span class="pre">{}</span></code> inserts the first input value in place of the <cite>{}</cite>.</p>
+</dd>
+</dl>
+<p>Additional input values (Float, Integer, or String) can be managed in the Format Items list in the sidebar.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<section id="format-items">
+<h3>Format Items</h3>
+<p>A <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">list view</span></a>. to manage the dynamic list of inputs used in the format string.
+Each entry corresponds to a value that can be inserted into the format using a placeholder.
+See <a class="reference internal" href="#input-naming-behavior">Input Naming Behavior</a> to understand how inputs must be named.</p>
+<dl class="simple">
+<dt>Socket Type</dt><dd><p>The type of value for this input:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A floating-point number (e.g. <code class="docutils literal notranslate"><span class="pre">3.14</span></code>).</p>
+</dd>
+<dt class="field-even">Integer<span class="colon">:</span></dt>
+<dd class="field-even"><p>An integer number (e.g. <code class="docutils literal notranslate"><span class="pre">42</span></code>).</p>
+</dd>
+<dt class="field-odd">String<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A text string.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>String</dt><dd><p>The formatted string.</p>
+</dd>
+</dl>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<ul class="simple">
+<li><p>Supports both unnamed (<code class="docutils literal notranslate"><span class="pre">{}</span></code>) and named (<code class="docutils literal notranslate"><span class="pre">{name}</span></code>) placeholders.
+However, all unnamed placeholders must appear before any named ones.</p></li>
+<li><p>Only float, integer, and string inputs are supported.</p></li>
+<li><p>Python-style conversions such as <code class="docutils literal notranslate"><span class="pre">!r</span></code> are not supported.</p></li>
+<li><p>Sub-attribute access (e.g. <code class="docutils literal notranslate"><span class="pre">{vector.x}</span></code>) is not supported.</p></li>
+<li><p>Percent-based formatting (e.g. <code class="docutils literal notranslate"><span class="pre">%d</span></code>, <code class="docutils literal notranslate"><span class="pre">%s</span></code>) is not supported.</p></li>
+<li><p>Alternate form specifiers using <code class="docutils literal notranslate"><span class="pre">#</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">{:#x}</span></code>) are not supported.</p></li>
+<li><p>Locale-based formatting using <code class="docutils literal notranslate"><span class="pre">L</span></code> (as in the <cite>fmt</cite> library) is not supported.</p></li>
+<li><p>Grouping options like thousands separators (e.g. <code class="docutils literal notranslate"><span class="pre">{:,}</span></code> or <code class="docutils literal notranslate"><span class="pre">{:_}</span></code>) are not supported.</p></li>
+</ul>
+<section id="input-naming-behavior">
+<h3>Input Naming Behavior</h3>
+<p>Each input must have a unique, valid identifier name used in placeholders (e.g. <code class="docutils literal notranslate"><span class="pre">{value}</span></code>).
+This node uses special logic to automatically assign names to new inputs:</p>
+<ul class="simple">
+<li><p>If connected, the first character of the linked socket’s name is used.</p></li>
+<li><p>Otherwise, names default to letters <code class="docutils literal notranslate"><span class="pre">a</span></code> through <code class="docutils literal notranslate"><span class="pre">z</span></code>.</p></li>
+<li><p>If needed, the original socket name is converted to a valid identifier.</p></li>
+<li><p>If all else fails, a unique suffix is appended (e.g. <code class="docutils literal notranslate"><span class="pre">_001</span></code>, <code class="docutils literal notranslate"><span class="pre">_002</span></code>).</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Input names must be valid identifiers and must be unique.
+If a name is invalid, the format operation may fail or produce incorrect output.</p>
+</div>
+</section>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Format String node example with CSV data import." src="https://docs.blender.org/manual/en/5.3/_images/importing_csv.jpeg" />
+</figure>
+<section id="basic">
+<h3>Basic</h3>
+<ul class="simple">
+<li><p><strong>Format:</strong> <code class="docutils literal notranslate"><span class="pre">Count:</span> <span class="pre">{}</span></code></p></li>
+<li><p><strong>Inputs:</strong> Integer with value <cite>5</cite></p></li>
+<li><p><strong>Result:</strong> <code class="docutils literal notranslate"><span class="pre">Count:</span> <span class="pre">5</span></code></p></li>
+</ul>
+</section>
+<section id="multiple-values">
+<h3>Multiple Values</h3>
+<ul class="simple">
+<li><p><strong>Format:</strong> <code class="docutils literal notranslate"><span class="pre">X:</span> <span class="pre">{},</span> <span class="pre">Y:</span> <span class="pre">{}</span></code></p></li>
+<li><p><strong>Inputs:</strong> Float <cite>1.5</cite>, Float <cite>2.0</cite></p></li>
+<li><p><strong>Result:</strong> <code class="docutils literal notranslate"><span class="pre">X:</span> <span class="pre">1.5,</span> <span class="pre">Y:</span> <span class="pre">2.0</span></code></p></li>
+</ul>
+</section>
+<section id="named-inputs">
+<h3>Named Inputs</h3>
+<ul class="simple">
+<li><p><strong>Format:</strong> <code class="docutils literal notranslate"><span class="pre">Size:</span> <span class="pre">{width}</span> <span class="pre">x</span> <span class="pre">{height}</span></code></p></li>
+<li><p><strong>Inputs:</strong> <cite>width=1920</cite>, <cite>height=1080</cite></p></li>
+<li><p><strong>Result:</strong> <code class="docutils literal notranslate"><span class="pre">Size:</span> <span class="pre">1920</span> <span class="pre">x</span> <span class="pre">1080</span></code></p></li>
+</ul>
+</section>
+<section id="padded-numbers">
+<h3>Padded Numbers</h3>
+<ul class="simple">
+<li><p><strong>Format:</strong> <code class="docutils literal notranslate"><span class="pre">Frame_{:04}</span></code></p></li>
+<li><p><strong>Inputs:</strong> Integer <cite>12</cite></p></li>
+<li><p><strong>Result:</strong> <code class="docutils literal notranslate"><span class="pre">Frame_0012</span></code></p></li>
+</ul>
+</section>
+<section id="number-format-template-style">
+<h3>Number Format (Template Style)</h3>
+<ul class="simple">
+<li><p><strong>Format:</strong> <code class="docutils literal notranslate"><span class="pre">##.00</span></code></p></li>
+<li><p><strong>Input:</strong> Float <cite>3.1415</cite></p></li>
+<li><p><strong>Result:</strong> <code class="docutils literal notranslate"><span class="pre">03.14</span></code></p></li>
+</ul>
+</section>
+<section id="path-with-frame-number">
+<h3>Path with Frame Number</h3>
+<ul class="simple">
+<li><p><strong>Format:</strong> <code class="docutils literal notranslate"><span class="pre">/output/image_{:04}.png</span></code></p></li>
+<li><p><strong>Input:</strong> Integer <cite>42</cite></p></li>
+<li><p><strong>Result:</strong> <code class="docutils literal notranslate"><span class="pre">/output/image_0042.png</span></code></p></li>
+</ul>
+</section>
+</section>
+</section>

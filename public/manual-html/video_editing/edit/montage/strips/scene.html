@@ -1,0 +1,93 @@
+<section id="scene-strip">
+<span id="bpy-types-scenestrip"></span><h1>Scene Strip</h1>
+<p>Scene strips are a way to insert the render output of another scene into your sequence.
+Instead of rendering out a video, then inserting the video file, you can insert the scene directly.</p>
+<p>The strip length will be determined based on the animation settings in that scene.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Scene strips cannot be used to reference the sequence’s own scene; a secondary scene must be used instead.</p>
+</div>
+<section id="adding-scene-strips">
+<h2>Adding Scene Strips</h2>
+<p>Existing scenes can be added from the <span class="menuselection">Add ‣ Scene ‣ “Scene Name”</span>.
+Additionally, any scene asset in the current file or in an <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-libraries-introduction" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Asset Library</span></a>
+will also show up in the <span class="menuselection">Add ‣ Scene</span>. If a scene asset is assigned to a <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Catalog</span></a>, the catalog hierarchy will show up as a sub-menu. When adding a scene asset as a
+strip, the scene is always appended/duplicated.</p>
+<p>New scenes can also be created directly from the add menu with <span class="menuselection">Add ‣ Scene ‣ Empty Scene</span>.</p>
+<p class="rubric">Options</p>
+<dl class="simple">
+<dt>Start Frame</dt><dd><p>The first frame to start the scene strip.</p>
+</dd>
+<dt>Channel</dt><dd><p>The channel to place the strip in.</p>
+</dd>
+<dt>Replace Selection</dt><dd><p>Replace the active strip with the new scene strip.</p>
+</dd>
+</dl>
+<p>When creating a new scene you have the following options:</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>How the new scene is created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">New<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Add new Strip with a new empty Scene with default settings.</p>
+</dd>
+<dt class="field-even">Copy Settings<span class="colon">:</span></dt>
+<dd class="field-even"><p>Add a new Strip, with an empty scene, and copy settings from the current scene.</p>
+</dd>
+<dt class="field-odd">Linked Copy<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Add a Strip and link in the collections from the current scene (shallow copy).</p>
+</dd>
+<dt class="field-even">Full Copy<span class="colon">:</span></dt>
+<dd class="field-even"><p>Add a Strip and make a full copy of the current scene.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="options">
+<h2>Options</h2>
+<dl>
+<dt>Scene</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a> to select or create the scene to render from.</p>
+</dd>
+<dt>View Layer</dt><dd><p><a class="reference internal" href="?p=render/layers/introduction.html#bpy-types-viewlayer" data-mp="render/layers/introduction.html"><span class="std std-ref">View Layer</span></a> from the selected scene used for rendering.</p>
+</dd>
+<dt>Input</dt><dd><p>Input type to use for the Scene strip.</p>
+<dl class="field-list">
+<dt class="field-odd">Camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the Scene’s 3D camera as input.</p>
+</dd>
+<dt class="field-even">Sequencer<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the scene’s Sequencer timeline as input, allowing one scene to reuse
+another scene’s edit (instead of taking the render output from the scene).</p>
+<p>This is similar to how <a class="reference internal" href="?p=video_editing/edit/montage/meta.html" data-mp="video_editing/edit/montage/meta.html"><span class="doc">Meta Strips</span></a> work,
+with the added advantage of supporting multiple instances of the same data.</p>
+</dd>
+</dl>
+</dd>
+<dt>Camera</dt><dd><p>This can be used to override the scene’s camera with any other object.</p>
+<p>It is useful to support switching views within a single scene.</p>
+</dd>
+<dt>Show</dt><dd><dl class="simple">
+<dt>Annotations</dt><dd><p>Shows <a class="reference internal" href="?p=interface/annotate_tool.html" data-mp="interface/annotate_tool.html"><span class="doc">Annotations</span></a> while in non-render
+<a class="reference internal" href="?p=editors/video_sequencer/preview/sidebar.html#bpy-types-rendersettings-sequencer-gl-preview" data-mp="editors/video_sequencer/preview/sidebar.html"><span class="std std-ref">Preview Shading Modes</span></a>
+i.e. <em>Solid</em> or <em>Wireframe</em> mode.</p>
+</dd>
+<dt>Transparent</dt><dd><p>Creates a transparent background.
+This is useful for doing overlays like rendering out Grease Pencil films via the Sequencer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="sound">
+<h3>Sound</h3>
+<dl class="simple" id="bpy-types-scenestrip-volume">
+<dt>Strip Volume</dt><dd><p>Volume of the audio taken from the chosen scene.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<p>Scene strips do not render individual <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Render Passes</span></a>;
+only the <em>Combined</em> render pass will be used.</p>
+</section>
+</section>

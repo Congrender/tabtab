@@ -1,0 +1,62 @@
+<section id="blur-attribute-node">
+<span id="bpy-types-geometrynodeblurattribute"></span><span id="index-0"></span><h1>Blur Attribute Node</h1>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeBlurAttribute.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="Blur Attribute node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeBlurAttribute.webp" style="width: 300px;" />
+</a>
+</figure>
+<p>The <em>Blur Attribute</em> node smooths attribute values between neighboring geometry elements.</p>
+<p>The goal of each step is mixing values of each element with its neighbors.
+The weight for element is factor for multiplying all neighbor’s values before accumulating them as new primitive
+value.</p>
+<p>Blurring will only work with certain geometry types and <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute domains</span></a>.
+Therefore, the attribute can only be affected on the <a class="reference internal" href="?p=modeling/meshes/introduction.html" data-mp="modeling/meshes/introduction.html"><span class="doc">Meshes</span></a> and
+<a class="reference internal" href="?p=modeling/curves/introduction.html" data-mp="modeling/curves/introduction.html"><span class="doc">Curves</span></a> components.</p>
+<p>The domains this node works on is based on the <a class="reference internal" href="?p=modeling/geometry_nodes/fields.html#field-context" data-mp="modeling/geometry_nodes/fields.html"><span class="std std-ref">field context</span></a> of the node’s evaluation.
+Only domains with explicit relations with their neighbors will work with this node.
+Explicit relations for correct blurring are vertices, edges, and faces of meshes, and curve control points.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Blurring of face corner attributes is not handled by this node,
+because the ideal behavior for mixing face corner values is not clear.</p>
+</div>
+<p>All <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute data types</span></a> are supported except
+for boolean attributes.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The immediate value of each primitive to blur.</p>
+</dd>
+<dt>Iterations</dt><dd><p>Number of repetitions of mixing value with neighbors. Each iteration is independent.
+Until one iteration is completed, its results are not used as a source for next blurring.</p>
+</dd>
+<dt>Weight</dt><dd><p>Weight of each primitive.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> used for the evaluated data.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>Values, mixed with neighbors defined number of times.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_blur_attribute-attribute_example.png" />
+</figure>
+<p>Input is Mesh Plane. First <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/operations/subdivide_mesh.html" data-mp="modeling/geometry_nodes/mesh/operations/subdivide_mesh.html"><span class="doc">Subdivide Mesh Node</span></a> add some
+faces for capture color with <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/random_value.html" data-mp="modeling/geometry_nodes/utilities/random_value.html"><span class="doc">Random Value Node</span></a>
+used as hue in <a class="reference internal" href="?p=modeling/geometry_nodes/color/combine_color.html" data-mp="modeling/geometry_nodes/color/combine_color.html"><span class="doc">Combine Color Node</span></a> on this.
+Now second <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/operations/subdivide_mesh.html" data-mp="modeling/geometry_nodes/mesh/operations/subdivide_mesh.html"><span class="doc">Subdivide Mesh Node</span></a> split each face on a lot of new.
+Each one new duplicates original attribute.
+Blur Attribute node mixes all attributes for each face. Due to this, the result is smoothed.</p>
+</section>
+</section>

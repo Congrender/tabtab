@@ -1,0 +1,108 @@
+<section id="uvs-texture-space">
+<h1>UVs &amp; Texture Space</h1>
+<section id="uv-maps">
+<span id="uv-maps-panel"></span><h2>UV Maps</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Data ‣ UV Maps</span></p>
+</dd>
+</dl>
+</div>
+<p>If you have a mesh object selected, you’ll find its UV maps in the Data tab of the
+<a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Properties editor</span></a>. After selecting a map,
+you can view and edit it in the <a class="reference internal" href="?p=editors/uv/introduction.html" data-mp="editors/uv/introduction.html"><span class="doc">UV editor</span></a>.</p>
+<p>One mesh can have multiple UV maps (e.g. one map per texture), although it’s
+also possible to reuse a UV map for multiple textures.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_uv-texture-spaces_uv-maps.png" />
+<figcaption>
+<p><span class="caption-text">The UV Maps panel in the Data tab.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-meshuvlooplayer-active-render">
+<dt><span class="bl-icons-restrict_render_off"></span>/<span class="bl-icons-restrict_render_on"></span> Active Render</dt><dd><p>Marks the UV map as the default one for rendering. The <em>Active Render</em> UV map is used for:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="?p=render/layers/passes.html#bpy-types-viewlayer-use-pass-uv" data-mp="render/layers/passes.html"><span class="std std-ref">UV Pass</span></a> for compositing</p></li>
+<li><p>The <a class="reference internal" href="?p=render/shader_nodes/input/texture_coordinate.html" data-mp="render/shader_nodes/input/texture_coordinate.html"><span class="doc">Texture Coordinate Node</span></a> for material shading.</p></li>
+<li><p>The <a class="reference internal" href="?p=render/shader_nodes/input/uv_map.html" data-mp="render/shader_nodes/input/uv_map.html"><span class="doc">UV Map Node</span></a> for material shading when no UV map is specified.</p></li>
+</ul>
+</dd>
+<dt><span class="bl-icons-add"></span> Add UV Map</dt><dd><p>Duplicates the selected UV map, or creates a new one if the list is empty.</p>
+</dd>
+<dt><span class="bl-icons-remove"></span> Remove UV Map</dt><dd><p>Removes the selected UV map.</p>
+</dd>
+</dl>
+</section>
+<section id="texture-space">
+<span id="properties-texture-space"></span><h2>Texture Space</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Data ‣ Texture Space</span></p>
+</dd>
+</dl>
+</div>
+<p>This panel lets you configure the object’s <a class="reference internal" href="?p=glossary/index.html#term-Texture-Space" data-mp="glossary/index.html"><span class="xref std std-term">Texture Space</span></a>, which is a 3D box
+used for generating texture coordinates without the use of a UV map.
+You can visualize the texture space using the option in the
+<a class="reference internal" href="?p=scene_layout/object/properties/display.html" data-mp="scene_layout/object/properties/display.html"><span class="doc">Viewport Display</span></a> panel.</p>
+<dl class="simple" id="bpy-types-mesh-texture-mesh">
+<dt>Texture Mesh <span class="guilabel">Mesh objects</span></dt><dd><p>Use another mesh for texture indices. The vertices of the two objects must be perfectly aligned
+or the UV map will be distorted.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-mesh-use-auto-texspace">
+<dt>Auto Texture Space</dt><dd><p>Calculates the texture space automatically.</p>
+</dd>
+</dl>
+<span id="bpy-types-mesh-texspace-location"></span><dl class="simple" id="bpy-types-mesh-texspace-size">
+<dt>Location X, Y, Z, Size X, Y, Z</dt><dd><p>Lets you define the texture space manually, relative to the object.
+Note that you can also edit it in the 3D Viewport – see <a class="reference internal" href="#editing">Editing</a> below.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-curve-match-texture-space">
+<dt>Match Texture Space <span class="guilabel">Curve objects</span></dt><dd><p>Modifies the <em>Location</em> and <em>Size</em> to match the object’s bounding box.
+This disables Auto Texture Space.</p>
+</dd>
+</dl>
+<section id="editing">
+<span id="properties-texture-space-editing"></span><h3>Editing</h3>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Transform ‣ Move/Scale Texture Space</span></p>
+</dd>
+</dl>
+</div>
+<p>Click one of these menu items, then move the mouse to adjust the texture space
+and press <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm. While transforming, you can use keyboard shortcuts to lock
+certain axes; see the status bar.</p>
+</section>
+<section id="accessing">
+<h3>Accessing</h3>
+<p>When setting up a material shader, you can use the <em>Generated</em> output of the
+<a class="reference internal" href="?p=render/shader_nodes/input/texture_coordinate.html" data-mp="render/shader_nodes/input/texture_coordinate.html"><span class="doc">Texture Coordinate Node</span></a> to read the 3D coordinate
+inside the object’s texture space. You can then pass this coordinate to a texture
+node.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Texture spaces do not have rotation support. You can use a
+<a class="reference internal" href="?p=render/shader_nodes/utilities/vector/mapping.html" data-mp="render/shader_nodes/utilities/vector/mapping.html"><span class="doc">Mapping Node</span></a> to manually rotate the coordinate
+in the material shader instead.</p>
+</div>
+</section>
+</section>
+</section>

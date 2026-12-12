@@ -1,0 +1,93 @@
+<section id="keymap-customization">
+<span id="keymap-customize"></span><h1>Keymap Customization</h1>
+<section id="keys">
+<h2>Keys</h2>
+<section id="available-keys">
+<h3>Available Keys</h3>
+<p>When customizing keymaps it’s useful to use keys which won’t conflict with Blender’s default keymap.</p>
+<p>Here are keys which aren’t used and aren’t likely to be used in the future.</p>
+<dl>
+<dt>F-Keys (<kbd class="kbd docutils literal notranslate">F5</kbd> - <kbd class="kbd docutils literal notranslate">F8</kbd>)</dt><dd><p>These F-keys (including modifier combination)
+have been intentionally kept free for users to bind their own keys to.</p>
+</dd>
+<dt><kbd class="kbd docutils literal notranslate">OSKey</kbd> (also known as the <code class="docutils literal notranslate"><span class="pre">Windows-Key</span></code>, <code class="docutils literal notranslate"><span class="pre">Cmd</span></code> or <code class="docutils literal notranslate"><span class="pre">Super</span></code>)</dt><dd><p>Blender doesn’t use this key for any bindings.</p>
+<p><em>macOS</em> is an exception, where <kbd class="kbd docutils literal notranslate">Cmd</kbd> replaces <kbd class="kbd docutils literal notranslate">Ctrl</kbd>
+except in cases it would conflict with the system’s key bindings.</p>
+</dd>
+<dt><kbd class="kbd docutils literal notranslate">Hyper</kbd> is a modifier available on Wayland and X11</dt><dd><p>Blender doesn’t use this key for any bindings.</p>
+<p>Note that this modifier typically needs to be configured,
+see: <a class="reference external" href="https://projects.blender.org/blender/blender/pulls/136340" target="_blank" rel="noopener">!136340</a> for details.</p>
+</dd>
+<dt>Modifier Double Click</dt><dd><p>Binding modifier keys as primary keys is supported,
+to avoid conflicts with regular usage you can bind them to double click.</p>
+</dd>
+</dl>
+</section>
+<section id="multi-action-keys">
+<h3>Multi-Action Keys</h3>
+<section id="click-drag">
+<h4>Click/Drag</h4>
+<p>It’s possible to configure a single key to perform multiple operations
+using <em>Click</em> event instead of <em>Press</em>. Then you may bind <em>Drag</em> to a separate action.</p>
+<p>This is useful for mixing actions where one uses a drag event, e.g:
+Toggle a setting using with <kbd class="kbd docutils literal notranslate">Tab</kbd>, drag to open a pie menu showing all options related to the setting.</p>
+<p>This is used in the default keymap in the 3D Viewport,
+<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">MMB</kbd> dragging in different directions rotates the view.</p>
+</section>
+</section>
+</section>
+<section id="common-operations">
+<h2>Common Operations</h2>
+<p>This section lists useful generic operations which can be used.</p>
+<section id="key-bindings-for-pop-ups">
+<h3>Key Bindings for Pop-Ups</h3>
+<p>Menus and panels can be assigned key shortcuts,
+even if they’re only accessible from submenus elsewhere.</p>
+<dl class="simple">
+<dt>Open a Pop-up Menu (<code class="docutils literal notranslate"><span class="pre">wm.call_menu</span></code>)</dt><dd><p>Open any menu on key press.</p>
+</dd>
+<dt>Open a Pie Menu (<code class="docutils literal notranslate"><span class="pre">wm.call_menu_pie</span></code>)</dt><dd><p>Open any pie menu on key press.</p>
+</dd>
+<dt>Open a Panel (<code class="docutils literal notranslate"><span class="pre">wm.call_panel</span></code>)</dt><dd><p>Open a pop-up panel (also known as a pop-over).</p>
+</dd>
+</dl>
+<section id="menu-panel-identifiers">
+<h4>Menu &amp; Panel Identifiers</h4>
+<p>To find the <code class="docutils literal notranslate"><span class="pre">name</span></code> of a menu,
+enable the preference <span class="menuselection">Interface ‣ Display ‣ Python Tooltips</span>.</p>
+<p>Then hover the cursor over the popover button or menu item.
+For submenus you will need to use the back arrow to prevent the submenu from opening and gaining focus.</p>
+</section>
+</section>
+<section id="key-bindings-for-properties">
+<h3>Key Bindings for Properties</h3>
+<p>There are many properties you might want to bind a key with.
+To avoid having to define operators for each property,
+there are generic operators for this purpose:</p>
+<p>Operators for adjusting properties begin with <code class="docutils literal notranslate"><span class="pre">wm.context_</span></code>.</p>
+<p>Some of these include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_toggle</span></code> toggle a Boolean property.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_cycle_enum</span></code> cycle an <abbr title="enumeration">enum</abbr> property forwards or backwards.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_menu_enum</span></code> show a pop-up menu for an enum property.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_pie_enum</span></code> show a pie menu for an enum property.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_scale_float</span></code> scale a number (used for increasing / decreasing brush size for example).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_toggle_enum</span></code> toggle between two options of an enum.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wm.context_modal_mouse</span></code> moving the cursor to interactively change a value.</p></li>
+</ul>
+<p>See <a class="reference external" href="https://docs.blender.org/api/current/bpy.ops.wm.html" target="_blank" rel="noopener">bpy.ops.wm</a> for a complete list.</p>
+<p>Each of these operators has a <code class="docutils literal notranslate"><span class="pre">data_path</span></code> setting to reference the property to change.</p>
+<p>To find the <code class="docutils literal notranslate"><span class="pre">data_path</span></code>, basic Python knowledge is needed.</p>
+<p>For example, you can use the Python Console to access a Boolean property you wish to map to a key:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">show_name</span>
+</pre></div>
+</div>
+<p>To bind this to a key, add a new keymap item using the operator <code class="docutils literal notranslate"><span class="pre">wm.context_toggle</span></code>
+with <code class="docutils literal notranslate"><span class="pre">data_path</span></code> set to <code class="docutils literal notranslate"><span class="pre">object.show_name</span></code> (notice the <code class="docutils literal notranslate"><span class="pre">bpy.context</span></code> prefix is implicit).</p>
+<p>See <a class="reference external" href="https://docs.blender.org/api/current/bpy.context.html" target="_blank" rel="noopener">bpy.context</a>
+for other context attributes.</p>
+<p>The Python API documentation can be used to find properties
+or you may use the Python Console’s auto-complete to inspect available properties.</p>
+</section>
+</section>
+</section>

@@ -1,0 +1,821 @@
+<section id="editing-f-curves">
+<h1>Editing F-Curves</h1>
+<section id="transform">
+<h2>Transform</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Key ‣ Transform</span></p>
+</dd>
+</dl>
+</div>
+<p>An F-Curve can be edited by transforming the locations of its keyframes.</p>
+<dl>
+<dt>Move, Rotate, Scale</dt><dd><p>Like other elements in Blender, keyframes can be
+moved, rotated, and scaled as described in
+<a class="reference internal" href="?p=scene_layout/object/editing/transform/introduction.html" data-mp="scene_layout/object/editing/transform/introduction.html"><span class="doc">Basic Transformations</span></a>.</p>
+</dd>
+<dt>Extend <kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>Lets you quickly move the selected keyframes that are on a certain side of the Playhead.
+This is handy if you need to, say, move all the keyframes after a certain time point to
+the right to make space for new ones.</p>
+<p>To use this operator, first select some or all keyframes and place your mouse cursor to
+the left or right of the Playhead. Then, press <kbd class="kbd docutils literal notranslate">E</kbd>, move the mouse to move (only)
+the keyframes on that side of the Playhead, and press <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm
+(or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel).</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can also change the <em>Key Frame</em> and <em>Value</em> properties in
+<span class="menuselection">Sidebar ‣ F-Curve ‣ Active Keyframe</span> if you want to specify exact numbers.</p>
+</div>
+<p>While transforming keyframes, you can hold <kbd class="kbd docutils literal notranslate">Shift</kbd> to move them more slowly for
+better precision, or <kbd class="kbd docutils literal notranslate">Ctrl</kbd> to move them in coarse increments.</p>
+</section>
+<section id="snap">
+<span id="bpy-ops-graph-snap"></span><h2>Snap</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Snap</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Apart from using the snapping operators in this menu, you can also turn on
+<a class="reference internal" href="?p=editors/graph_editor/introduction.html#bpy-types-toolsettings-use-snap-anim" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">snapping</span></a> in the header.</p>
+<dl>
+<dt>Selection to Current Frame</dt><dd><p>Set the selected keyframes’ time to the current frame.</p>
+</dd>
+<dt>Selection to Cursor Value</dt><dd><p>Set the selected keyframes’ value to that of the <a class="reference internal" href="?p=editors/graph_editor/introduction.html#graph-editor-2d-cursor" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">2D Cursor</span></a>.</p>
+</dd>
+<dt>Selection to Nearest Frame</dt><dd><p>Round the time of each keyframe to the nearest frame.</p>
+</dd>
+<dt>Selection to Nearest Second</dt><dd><p>Round the time of each keyframe to the nearest second.
+You can use <a class="reference internal" href="?p=editors/graph_editor/introduction.html#bpy-types-spacegrapheditor-show-seconds" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">Use Timecode</span></a>
+to show seconds instead of frames at the top of the editor.</p>
+</dd>
+<dt>Selection to Nearest Marker</dt><dd><p>Set the time of each keyframe to that of the nearest <a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">marker</span></a>.</p>
+</dd>
+<dt>Flatten Handles</dt><dd><p>Flatten the <em>Bézier</em> handles for the selected keyframes.</p>
+<div class="table-wrapper docutils container" id="id32">
+<table class="docutils align-default" id="id32">
+<caption><span class="caption-text">Flatten Handles snapping example.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id33">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_flatten-handles-1.png" />
+<figcaption>
+<p><span class="caption-text">Before Flatten Handles.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id34">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_flatten-handles-2.png" />
+<figcaption>
+<p><span class="caption-text">After Flatten Handles.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl id="bpy-ops-graph-equalize-handles">
+<dt>Equalize Handles</dt><dd><p>Ensure selected keyframes’ handles have equal length.</p>
+<dl class="simple">
+<dt>Side</dt><dd><p>Which handles to affect (left, right, or both).</p>
+</dd>
+<dt>Handle Length</dt><dd><p>Length to make selected keyframes’ Bézier handles.</p>
+</dd>
+<dt>Flatten</dt><dd><p>Make the values of the handles the same as their respective keyframes.</p>
+</dd>
+</dl>
+</dd>
+<dt>Cursor to Selected <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Changes the time and value of the 2D Cursor to the average time and value of the selected keyframes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-graph-snap-cursor-value">
+<dt>Cursor Value to Selection</dt><dd><p>Changes the value of the 2D Cursor to the average value of the selected keyframes.</p>
+</dd>
+</dl>
+</section>
+<section id="mirror">
+<span id="bpy-ops-graph-mirror"></span><h2>Mirror</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Mirror</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Mirrors the selected keyframes across a reference point.</p>
+<dl class="simple">
+<dt>By Times over Current Frame</dt><dd><p>Mirror horizontally across the current frame.</p>
+</dd>
+<dt>By Times over First Selected Marker</dt><dd><p>Mirror horizontally across the first selected marker.</p>
+</dd>
+<dt>By Times over Zero Time</dt><dd><p>Mirror horizontally across frame 0.</p>
+</dd>
+<dt>By Values over Cursor Value</dt><dd><p>Mirror vertically across the 2D Cursor’s value.</p>
+</dd>
+<dt>By Values over Zero Value</dt><dd><p>Mirror vertically across value 0.</p>
+</dd>
+</dl>
+</section>
+<section id="jump-to-selected">
+<span id="bpy-ops-graph-frame-jump"></span><h2>Jump to Selected</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Jump to Selected</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Places the 2D Cursor at the average time and value of the selected keyframes.</p>
+</section>
+<section id="insert">
+<span id="bpy-ops-graph-keyframe-insert"></span><h2>Insert</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Insert</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">I</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Adds new keyframes and selects them. Previously selected keyframes stay selected too.</p>
+<dl class="simple">
+<dt>All Channels</dt><dd><p>Insert a keyframe on all visible and editable F-Curves using each curve’s current value.</p>
+</dd>
+<dt>Only Selected Channels</dt><dd><p>Insert a keyframe on the selected F-Curves using each curve’s current value.</p>
+</dd>
+<dt>Only Active F-Curve</dt><dd><p>Insert a keyframe on the active F-Curve using the curve’s current value.</p>
+</dd>
+<dt>Active Channels at Cursor</dt><dd><p>Insert a keyframe on the active F-Curve at the 2D Cursor’s value.</p>
+</dd>
+<dt>Selected Channels at Cursor</dt><dd><p>Insert a keyframe on the selected F-Curves at the 2D Cursor’s value.</p>
+</dd>
+</dl>
+</section>
+<section id="copy-paste">
+<span id="bpy-ops-graph-paste"></span><span id="bpy-ops-graph-copy"></span><h2>Copy/Paste</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Copy</span>, <span class="menuselection">Key ‣ Paste</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Use <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd> to copy the selected keyframes and <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd> to paste them.
+After pasting, the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel provides some extra options:</p>
+<dl>
+<dt>Frame Offset</dt><dd><p>Offsets the pasted keyframes horizontally so that…</p>
+<dl class="simple">
+<dt>Frame Start</dt><dd><p>…the first one lands on the current frame.</p>
+</dd>
+<dt>Frame End</dt><dd><p>…the last one lands on the current frame.</p>
+</dd>
+<dt>Frame Relative</dt><dd><p>…they land at the same distance from the current frame as when they were copied.</p>
+</dd>
+<dt>No Offset</dt><dd><p>…they stay at their original frames.</p>
+</dd>
+</dl>
+</dd>
+<dt>Value Offset</dt><dd><p>Offsets the pasted keyframes vertically so that…</p>
+<dl class="simple">
+<dt>Left Key</dt><dd><p>…the first one has the value of the existing keyframe to the left of the Playhead.</p>
+</dd>
+<dt>Right Key</dt><dd><p>…the last one has the value of the existing keyframe to the right of the Playhead.</p>
+</dd>
+<dt>Current Frame Value</dt><dd><p>…the first one has the value of the curve at the current frame.</p>
+</dd>
+<dt>Cursor Value</dt><dd><p>…the first one has the value of the <a class="reference internal" href="?p=editors/graph_editor/introduction.html#graph-editor-2d-cursor" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">2D Cursor</span></a>.</p>
+</dd>
+<dt>No Offset</dt><dd><p>…they keep their original values.</p>
+</dd>
+</dl>
+</dd>
+<dt>Type</dt><dd><dl class="simple">
+<dt>Mix</dt><dd><p>Integrates the pasted keyframes with existing ones, only overwriting those that share a frame.</p>
+</dd>
+<dt>Overwrite All</dt><dd><p>Removes all previous keyframes in the target F-Curves.</p>
+</dd>
+<dt>Overwrite Range</dt><dd><p>Within each F-Curve, remove the existing keyframes that are in the range of the keyframes
+pasted into it.</p>
+</dd>
+<dt>Overwrite Entire Range</dt><dd><p>Within each F-Curve, remove the existing keyframes that are in the range of all pasted
+keyframes combined.</p>
+</dd>
+</dl>
+</dd>
+<dt>Flipped</dt><dd><p>If you copied keyframes from one or more pairs of
+<a class="reference internal" href="?p=animation/armatures/bones/editing/naming.html" data-mp="animation/armatures/bones/editing/naming.html"><span class="doc">symmetrically opposite bones</span></a>,
+enabling this option will paste the keyframes of the left bones into the curves of the right ones
+and vice versa. In addition, the values are inverted, effectively mirroring the animation.</p>
+</dd>
+</dl>
+</section>
+<section id="duplicate">
+<span id="bpy-ops-graph-duplicate-move"></span><h2>Duplicate</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Duplicate</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Duplicates the selected keyframes. You can reposition them by moving the mouse.</p>
+</section>
+<section id="delete">
+<span id="bpy-ops-graph-delete"></span><h2>Delete</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Delete</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">X</kbd>, <kbd class="kbd docutils literal notranslate">Delete</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Pressing <kbd class="kbd docutils literal notranslate">X</kbd> or <kbd class="kbd docutils literal notranslate">Delete</kbd> opens a pop-up menu from where you can delete the selected keyframes.</p>
+</section>
+<section id="handle-type">
+<span id="bpy-ops-graph-handle-type"></span><h2>Handle Type</h2>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Handle Type</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Sets the <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-handles" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">handle type</span></a> of the selected keyframes.</p>
+</section>
+<section id="interpolation-mode">
+<span id="bpy-ops-graph-interpolation-type"></span><h2>Interpolation Mode</h2>
+<div class="refbox admonition" id="id10">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Interpolation Mode</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">T</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Sets the <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-interpolation" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">interpolation mode</span></a> of the selected keyframes.
+This determines the curve interpolation between each keyframe and the next.</p>
+</section>
+<section id="easing-type">
+<span id="bpy-ops-graph-easing-type"></span><h2>Easing Type</h2>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Easing Type</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">E</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Sets the <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-easing" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">easing mode</span></a> of the selected keyframes.
+This determines whether easing is applied to the left side, right side, or both sides of the
+curve segments between each keyframe and the next.</p>
+</section>
+<section id="density">
+<h2>Density</h2>
+<section id="decimate">
+<span id="bpy-ops-graph-decimate"></span><h3>Decimate</h3>
+<div class="refbox admonition" id="id12">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Density ‣ Decimate (Ratio)</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Key ‣ Density ‣ Decimate (Allowed Change)</span></p>
+</dd>
+</dl>
+</div>
+<p>Simplifies an F-Curve by removing the keyframes that influence its shape the least.</p>
+<dl>
+<dt>Mode</dt><dd><p>How to pick the number of keyframes to delete.</p>
+<dl>
+<dt>Ratio</dt><dd><p>Deletes a certain percentage of keyframes.</p>
+<dl class="simple">
+<dt>Remove</dt><dd><p>The percentage of keyframes to remove.</p>
+</dd>
+</dl>
+</dd>
+<dt>Error Margin</dt><dd><p>Deletes as many keyframes as possible while ensuring the F-Curve’s shape changes
+no more than a certain amount.</p>
+<dl class="simple">
+<dt>Max Error Margin</dt><dd><p>How much the decimated curve may deviate from the original.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="bake-keyframes">
+<span id="bpy-ops-graph-bake-keys"></span><h3>Bake Keyframes</h3>
+<div class="refbox admonition" id="id13">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Density ‣ Bake Keyframes</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">O</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Creates a keyframe at every frame.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=editors/graph_editor/channels/editing.html#bpy-ops-graph-channels-bake" data-mp="editors/graph_editor/channels/editing.html"><span class="std std-ref">Bake Channels</span></a>, which offers options on
+what range to bake and how.</p>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id35">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_sample.png" />
+<figcaption>
+<p><span class="caption-text">F-Curve before baking.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id36">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_sample2.png" />
+<figcaption>
+<p><span class="caption-text">F-Curve after baking.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="clean-keyframes">
+<span id="bpy-ops-graph-clean"></span><h3>Clean Keyframes</h3>
+<div class="refbox admonition" id="id14">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Density ‣ Clean Keyframes</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">X</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Finds redundant keyframes among the selected ones and deletes them. A keyframe is seen as
+redundant if it has the same value as its neighbors – even if the curve segments around it
+aren’t flat.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This operator is likely to change the shape of the affected curves, so it’s best run after
+e.g. bulk keyframe insertion on all the bones of an armature (which creates useless keyframes
+on bones that haven’t moved) and before tweaking the curves by hand.</p>
+</div>
+<dl class="simple">
+<dt>Threshold</dt><dd><p>Value threshold. By increasing this, you can also delete keyframes that <em>almost</em> have the
+same value as their neighbors.</p>
+</dd>
+<dt>Channels</dt><dd><p>Cleans all the keyframes (even unselected ones) in the selected F-Curves.
+If a curve is left with only one keyframe, it’s deleted entirely.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id37">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_clean1.png" />
+<figcaption>
+<p><span class="caption-text">F-Curve before cleaning.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id38">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_clean2.png" />
+<figcaption>
+<p><span class="caption-text">F-Curve after cleaning.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="blend">
+<h2>Blend</h2>
+<div class="refbox admonition" id="id15">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Adjusts the values of the selected keyframes by a certain percentage. Select a blending operator,
+move the mouse left or right to adjust the factor, and click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm
+(or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel).</p>
+<p>Several blending operators work based on “neighboring keyframes.” This means that they divide the
+selected keyframes into contiguous groups, then reference the unselected keyframes immediately
+before and after each group.</p>
+<section id="breakdown">
+<span id="bpy-ops-graph-breakdown"></span><h3>Breakdown</h3>
+<div class="refbox admonition" id="id16">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Breakdown</span></p>
+</dd>
+</dl>
+</div>
+<p>Sets the value of the selected keyframes to an interpolation of their neighbors.</p>
+<dl>
+<dt>Factor</dt><dd><p>At -1, the keyframes are set to the value of the left neighbor.</p>
+<p>At 1, they’re set to the value of the right neighbor.</p>
+<p>For other factors, they’re set to an interpolation between the two neighbor values,
+with 0 being right in the middle.</p>
+</dd>
+</dl>
+</section>
+<section id="blend-to-neighbor">
+<span id="bpy-ops-graph-blend-to-neighbor"></span><h3>Blend to Neighbor</h3>
+<div class="refbox admonition" id="id17">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Blend to Neighbor</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves each selected keyframe towards the value of the left or right neighbor by a certain percentage.</p>
+<dl>
+<dt>Blend</dt><dd><p>When negative, each keyframe moves <em>Blend</em> percent to the value of the left neighbor.</p>
+<p>When positive, they move to the right neighbor.</p>
+<p>When zero, they keep their original values.</p>
+</dd>
+</dl>
+</section>
+<section id="blend-to-default-value">
+<span id="bpy-ops-graph-blend-to-default"></span><h3>Blend to Default Value</h3>
+<div class="refbox admonition" id="id18">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Blend to Default Value</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected keyframes towards the property’s default value by a certain percentage.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>How much to change the keyframes’ values, going from 0 (no change) to 1 (reset to the default value).</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=interface/controls/buttons/menus.html#bpy-ops-ui-reset-default-button" data-mp="interface/controls/buttons/menus.html"><span class="std std-ref">Reset to Default</span></a> operator resets
+any property to its default value without the need of keyframing.</p>
+</div>
+</section>
+<section id="ease">
+<span id="bpy-ops-graph-ease"></span><h3>Ease</h3>
+<div class="refbox admonition" id="id19">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Ease</span></p>
+</dd>
+</dl>
+</div>
+<p>Makes the selected keyframes follow an S-curve. While the slider is visible (so after activating
+the operator but before confirming with <kbd class="kbd docutils literal notranslate">LMB</kbd>), you can press <kbd class="kbd docutils literal notranslate">Tab</kbd> to toggle which
+of the following settings to edit:</p>
+<dl class="simple">
+<dt>Curve Bend</dt><dd><p>A negative value gives more weight to the left side, while a positive value gives more weight
+to the right. A value of 0 results in a balanced curve.</p>
+</dd>
+<dt>Sharpness</dt><dd><p>A low value results in an almost straight diagonal line, while a high value results in a steep
+rise/drop in the curve.</p>
+</dd>
+</dl>
+</section>
+<section id="blend-offset">
+<span id="bpy-ops-graph-blend-offset"></span><h3>Blend Offset</h3>
+<div class="refbox admonition" id="id20">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Blend Offset</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected keyframes up or down – all by the same amount – until the first/last one matches
+the left/right neighbor.</p>
+<dl>
+<dt>Offset Factor</dt><dd><p>At -1, the first selected key gets aligned to its left neighbor.</p>
+<p>At 1, the last selected key gets aligned to its right neighbor.</p>
+<p>At 0, nothing changes.</p>
+</dd>
+</dl>
+</section>
+<section id="blend-to-ease">
+<span id="bpy-ops-graph-blend-to-ease"></span><h3>Blend to Ease</h3>
+<div class="refbox admonition" id="id21">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Blend to Ease</span></p>
+</dd>
+</dl>
+</div>
+<p>Blends the selected keys to either an “ease in” or an “ease out” curve.</p>
+<dl>
+<dt>Blend</dt><dd><p>At -1, the keys will follow an “ease in” curve, with small value changes in the beginning
+and large changes towards the end.</p>
+<p>At 1, the keys will follow an “ease out” curve, with large value changes in the beginning
+and small changes towards the end.</p>
+<p>At 0, nothing changes.</p>
+</dd>
+</dl>
+</section>
+<section id="match-slope">
+<span id="bpy-ops-graph-match-slope"></span><h3>Match Slope</h3>
+<div class="refbox admonition" id="id22">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Match Slope</span></p>
+</dd>
+</dl>
+</div>
+<p>Blends the selected keys towards a straight line going through two keys just outside the current selection.</p>
+<dl>
+<dt>Factor</dt><dd><p>Negative values use the two keys to the left of the selection.</p>
+<p>Positive values use the keys to the right.</p>
+<p>At zero, nothing changes.</p>
+</dd>
+</dl>
+</section>
+<section id="push-pull">
+<span id="bpy-ops-graph-push-pull"></span><h3>Push Pull</h3>
+<div class="refbox admonition" id="id23">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Push Pull</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected keys towards, or away from, the straight line going through the first and last
+selected key.</p>
+<dl>
+<dt>Factor</dt><dd><p>At 0, the keys will lie on the straight line.</p>
+<p>At 1, they keep their original values.</p>
+<p>At 2, each key’s value will be twice as far from the straight line as before.</p>
+</dd>
+</dl>
+</section>
+<section id="shear-keys">
+<span id="bpy-ops-graph-shear"></span><h3>Shear Keys</h3>
+<div class="refbox admonition" id="id24">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Shear Keys</span></p>
+</dd>
+</dl>
+</div>
+<p>Shears the selected keyframes – that is, changes their value by an amount that increases
+as they get further away in time from a reference keyframe. By default, this reference keyframe
+is the leftmost selected one, but you can instead use the rightmost one by pressing <kbd class="kbd docutils literal notranslate">D</kbd>.</p>
+<dl class="simple">
+<dt>Shear Factor</dt><dd><p>How much to shear. Negative values move keyframes downwards, while positive ones move them up.</p>
+</dd>
+<dt>Direction</dt><dd><p>Whether to use the leftmost or the rightmost selected keyframe as a reference.</p>
+</dd>
+</dl>
+</section>
+<section id="scale-average">
+<span id="bpy-ops-graph-scale-average"></span><h3>Scale Average</h3>
+<div class="refbox admonition" id="id25">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Scale Average</span></p>
+</dd>
+</dl>
+</div>
+<p>Scales the selected keyframes vertically, using their average value as the pivot.</p>
+<dl>
+<dt>Factor</dt><dd><p>At 0, the keyframes will all have the average value.</p>
+<p>At 1, they keep their original values.</p>
+<p>At 2, each keyframe’s value will be twice as far from the average as before.</p>
+</dd>
+</dl>
+</section>
+<section id="scale-from-neighbor">
+<span id="bpy-ops-graph-scale-from-neighbor"></span><h3>Scale from Neighbor</h3>
+<div class="refbox admonition" id="id26">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Scale from Neighbor</span></p>
+</dd>
+</dl>
+</div>
+<p>Scales the selected keyframes vertically, using a keyframe just outside the selection as
+the pivot. By default, this is the neighbor to the left of the selection,
+but you can instead use the right one by pressing <kbd class="kbd docutils literal notranslate">D</kbd>.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The scale factor to apply.</p>
+</dd>
+<dt>Reference Key</dt><dd><p>Whether to use the left or right neighbor as the pivot.</p>
+</dd>
+</dl>
+</section>
+<section id="time-offset">
+<span id="bpy-ops-graph-time-offset"></span><h3>Time Offset</h3>
+<div class="refbox admonition" id="id27">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Blend ‣ Time Offset</span></p>
+</dd>
+</dl>
+</div>
+<p>Shifts the values of the selected keyframes so that the resulting F-Curve appears to move in time.
+Works best with dense keyframes.</p>
+<p>As the curve leaves the selected keyframes’ time range on one end, it wraps back in on the other,
+offset vertically so that the ends connect and there is no jump.</p>
+<dl class="simple">
+<dt>Frame Offset</dt><dd><p>By how many frames to shift the F-Curve. The slider is limited to the range -10 … 10,
+but you can type larger numbers too.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="smooth">
+<h2>Smooth</h2>
+<div class="refbox admonition" id="id28">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Smooth</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<section id="smooth-gaussian">
+<span id="bpy-ops-graph-gaussian-smooth"></span><h3>Smooth (Gaussian)</h3>
+<div class="refbox admonition" id="id29">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Smooth ‣ Smooth (Gaussian)</span></p>
+</dd>
+</dl>
+</div>
+<p>Smooths the selected keyframes using a Gaussian kernel. Click the menu item, move the mouse left or right to
+adjust the strength, and click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm (or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel).</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>How strongly the smoothing should be applied.</p>
+</dd>
+<dt>Sigma</dt><dd><p>The shape of the Gaussian distribution. Lower values mean a sharper curve, giving keys that are close to each
+other more weight. A high value behaves like a simple average filter.</p>
+</dd>
+<dt>Filter Width</dt><dd><p>A wider filter looks at more keyframes, producing a smoother result.
+At a width of 1, the filter only looks at the keyframes to the immediate left and right for a weighted average.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id39">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_gaussian_smooth.jpg" />
+<figcaption>
+<p><span class="caption-text">F-Curve after applying the Gaussian Smooth with the original curve overlaid.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="smooth-legacy">
+<span id="bpy-ops-graph-smooth"></span><h3>Smooth (Legacy)</h3>
+<div class="refbox admonition" id="id30">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Smooth ‣ Smooth (Legacy)</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">O</kbd></p>
+</dd>
+</dl>
+</div>
+<p>There is also an option to smooth the selected curves, but beware: its algorithm seems to be
+to halve the distance between each keyframe and the average linear value of the curve,
+which gives quite a strong smoothing! Note that the first and last keys
+seem to be never modified by this tool.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id40">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_clean1.png" />
+<figcaption>
+<p><span class="caption-text">F-Curve before smoothing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id41">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_editing_smooth.png" />
+<figcaption>
+<p><span class="caption-text">F-Curve after smoothing.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="butterworth-smooth">
+<h3>Butterworth Smooth</h3>
+<div class="refbox admonition" id="id31">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Key ‣ Smooth ‣ Butterworth Smooth</span></p>
+</dd>
+</dl>
+</div>
+<p>Smooth the selected keyframes using a Butterworth filter. Click the menu item,
+move the mouse left or right to adjust the frequency,
+and click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm (or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel).</p>
+<p>This filter is ideal for smoothing large amounts of data because it preserves the peaks
+of the animation. The downside is that it can introduce a ripple effect when the key
+values change rapidly.</p>
+<dl class="simple">
+<dt>Frequency Cutoff</dt><dd><p>The lower the value, the smoother the curve. There is an implicit maximum at which
+the value no longer changes the curve, which is at half the sample rate. The sample
+rate in this case is the scene frame rate multiplied by the <strong>Samples per Frame</strong> of this operator.</p>
+</dd>
+<dt>Filter order</dt><dd><p>Higher values mean the frequency cutoff is steeper.</p>
+</dd>
+<dt>Samples per Frame</dt><dd><p>Before the filter is applied, the curve is resampled at this interval to avoid errors when there
+are uneven spaces between frames. If keys are on subframes, e.g. a 60fps file in a 30fps scene,
+increase this value to 2.</p>
+</dd>
+<dt>Blend</dt><dd><p>A value between 0 and 1 for blending between the original curve and the smoothed one.</p>
+</dd>
+<dt>Blend In/Out</dt><dd><p>The number of frames at the start and end for which to blend between the original and smoothed curve.
+This can help reduce jumps in the animation at the selection border. At value 1, it only locks the first and
+last frames of the selection to their original values.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

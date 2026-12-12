@@ -1,0 +1,76 @@
+<section id="dyntopo">
+<span id="bpy-ops-sculpt-dynamic-topology-toggle"></span><h1>Dyntopo</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool ‣ Dyntopo</span></p>
+</dd>
+</dl>
+</div>
+<p>Dynamic Topology (aka Dyntopo) can be toggled with the checkbox.
+With dynamic topology active, most brushes will subdivide the mesh during the stroke.</p>
+<p>For a general explanation of dynamic topology, visit
+the <a class="reference internal" href="?p=sculpt_paint/sculpting/introduction/adaptive.html" data-mp="sculpt_paint/sculpting/introduction/adaptive.html"><span class="doc">Introduction</span></a>.</p>
+<span id="bpy-types-sculpt-detail-percent"></span><span id="bpy-types-sculpt-constant-detail-resolution"></span><span id="bpy-types-sculpt-detail-size"></span><dl id="bpy-ops-sculpt-dyntopo-detail-size-edit">
+<dt>Detail Size/Percentage, Resolution <kbd class="kbd docutils literal notranslate">R</kbd></dt><dd><p>Each Detail Type’s detail is set here. Depending on the Detail Type being used
+this property will rather show as a pixel count (px), or percentage.</p>
+<p><kbd class="kbd docutils literal notranslate">R</kbd> allows you to interactively set the detail, with a preview of the detail’s density in the 3D Viewport.</p>
+<dl class="simple">
+<dt><span class="bl-icons-eyedropper"></span> Sample Detail Size</dt><dd><p>When using <em>Constant Detail</em>, it is possible to sample the detail value of a certain mesh area
+by clicking the pipette icon next to the detail setting and then clicking on the area.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sculpt-detail-refine-method">
+<dt>Refine Method</dt><dd><p>Setting the option will determine which of the methods will be used when altering the topology.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Subdivide Edges<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Just like the Subdivide tool, this method will only subdivide topology
+to match the detail given.</p>
+</dd>
+<dt class="field-even">Collapse Edges<span class="colon">:</span></dt>
+<dd class="field-even"><p>When topology is too dense, and is smaller than the detail given, edges will
+be collapsed to fit the detail size appropriately.</p>
+</dd>
+<dt class="field-odd">Subdivide Collapse<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This method combines the two methods, subdividing edges smaller than
+the detail size, and collapsing topology.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sculpt-detail-type-method">
+<dt>Detailing</dt><dd><p>Dyntopo uses the following different detail methods to create dynamic detail on an object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Relative Detail<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This method uses a detail size based on the number of pixels, and in turn
+will create topology in that size. Zoom out big details, zoom in small fine details.</p>
+</dd>
+<dt class="field-even">Constant Detail<span class="colon">:</span></dt>
+<dd class="field-even"><p>To keep detail uniform across the entire object, Constant Detail can be used.
+The detail is a divisor of a Blender unit - higher values mean finer details.</p>
+</dd>
+<dt class="field-odd">Brush Detail<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Giving more control over the topology, with this method you can create topology
+based on the brush size. You can increase and lower topology by resizing the brush itself.
+The detail size is based the size of the brush itself,
+where full detail will create topology the size of the brush radius itself.</p>
+</dd>
+<dt class="field-even">Manual Detail<span class="colon">:</span></dt>
+<dd class="field-even"><p>Similar to constant detail, this value sets a percentage value uniform across the object, but only
+applies detailing changes when using Flood Fill.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-sculpt-detail-flood-fill">
+<dt>Detail Flood Fill <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd></dt><dd><p>When using <em>Constant</em> or <em>Manual</em> <em>Detailing</em>, this option is made available,
+allowing you to fill the entire object with a uniform detail, based on the resolution.</p>
+</dd>
+</dl>
+</section>

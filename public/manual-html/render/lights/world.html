@@ -1,0 +1,73 @@
+<section id="world-environment">
+<span id="bpy-types-world"></span><h1>World Environment</h1>
+<figure class="align-right" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_lights_world_environment-lighting.jpg" />
+<figcaption>
+<p><span class="caption-text">Lighting with an HDR image.</span></p>
+</figcaption>
+</figure>
+<p>The world defines the environment that the scene is in.
+The surface shader sets the background and environment lighting,
+either as a fixed color, sky model or HDRI texture.
+With volume shaders the entire scene can be covered in mist or other volumetric effects.</p>
+<section id="surface">
+<h2>Surface</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">World ‣ Surface</span></p>
+</dd>
+</dl>
+</div>
+<p>The surface shader defines the light emission from the environment into the scene.
+The world surface is rendered as if it is very distant from the scene,
+and as such there is no two-way interacting between objects in the scene and the environment,
+only light coming in. The only shader accepted is the Background node with a color input and
+strength factor for the intensity of the light.</p>
+<section id="image-based-lighting">
+<h3>Image Based Lighting</h3>
+<p>For image based lighting,
+use the Environment Texture node rather than the Image Texture node for correct mapping.
+This supports <em>Equirectangular</em> (also known as latitude/longitude) for environment maps,
+and <em>Mirror Ball</em> mapping for converting photos of mirror balls to environment maps.</p>
+</section>
+</section>
+<section id="volume">
+<h2>Volume</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">World ‣ Volume</span></p>
+</dd>
+</dl>
+</div>
+<p>A volume shader can be applied to the entirely world, filling the entire space.</p>
+<p>Currently this is most useful for night time or other dark scenes,
+as the world surface shader or sun lights will have no effect if a volume shader is used.
+This is because the world background is assumed to be infinitely far away,
+which is accurate enough for the sun for example.
+However, for modeling effects such as fog or atmospheric scattering,
+it is not a good assumption that the volume fills the entire space,
+as most of the distance between the sun and the earth is empty space.
+For such effects it is be better to create a volume object surrounding the scene.
+The size of this object will determine how much light is scattered or absorbed.</p>
+</section>
+<section id="viewport-display">
+<h2>Viewport Display</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">World ‣ Viewport Display</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-types-world-color">
+<dt>Color</dt><dd><p>The color to render the 3D Viewport background when choosing
+<a class="reference internal" href="?p=editors/3dview/display/shading.html#bpy-types-view3dshading-background-type" data-mp="editors/3dview/display/shading.html"><span class="std std-ref">World Background</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>

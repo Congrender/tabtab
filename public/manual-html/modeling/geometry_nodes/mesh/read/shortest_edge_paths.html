@@ -1,0 +1,70 @@
+<section id="shortest-edge-paths-node">
+<span id="bpy-types-geometrynodeinputshortestedgepaths"></span><span id="index-0"></span><h1>Shortest Edge Paths Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Shortest Edge Paths Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeInputShortestEdgePaths.webp" />
+</figure>
+<p>The <em>Shortest Edge Paths</em> node finds paths along mesh edges to a selection of end vertices.
+The cost used to define “shortest” can be set to anything. By default there is a constant cost
+for every edge, but a typical input would be the length of each edge.</p>
+<p>The output is encoded with vertex indices, and is meant to be used on the vertex domain.
+For each vertex, the <em>Next Vertex Index</em> output gives the index of the following vertex
+in the path to the “closest” endpoint.</p>
+<p>The node is implemented with <a class="reference external" href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" target="_blank" rel="noopener">Dijkstra’s algorithm</a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_mesh_shortest-edge-paths_distance.png" />
+</figure>
+<p>The edge length is a natural input to the <em>Edge Cost</em>. It can be implemented with the
+<a class="reference internal" href="?p=modeling/geometry_nodes/mesh/read/edge_vertices.html" data-mp="modeling/geometry_nodes/mesh/read/edge_vertices.html"><span class="doc">Edge Vertices Node</span></a> and the
+<a class="reference internal" href="?p=modeling/geometry_nodes/utilities/vector/vector_math.html" data-mp="modeling/geometry_nodes/utilities/vector/vector_math.html"><span class="doc">Vector Math Node</span></a> set to the <em>Distance</em> operation.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>This node can be used with the <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/operations/edge_paths_to_selection.html" data-mp="modeling/geometry_nodes/mesh/operations/edge_paths_to_selection.html"><span class="doc">Edge Paths to Selection Node</span></a>
+or the <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/operations/edge_paths_to_curves.html" data-mp="modeling/geometry_nodes/mesh/operations/edge_paths_to_curves.html"><span class="doc">Edge Paths to Curves Node</span></a> to generate new geometry
+based on the paths.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>End Vertex</dt><dd><p>A selection of the goal vertices that terminate the edge paths.</p>
+</dd>
+<dt>Edge Cost</dt><dd><p>The weight for each edge, used to determine the meaning of “shortest.”</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Next Vertex Index</dt><dd><p>The following vertex on the shortest path from every vertex to the closest endpoint
+(as defined by the cost input).</p>
+</dd>
+<dt>Total Cost</dt><dd><p>The remaining cost before an end vertex is reached.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_shortest_edge_paths_example-1.jpg" />
+<figcaption>
+<p><span class="caption-text">Shortest Edge Paths on a deformed Ico Sphere.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_shortest_edge_paths_example-2.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_shortest_edge_paths_example-2.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Gradient-colored maze showing shortest paths to a target sphere.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_shortest_edge_paths_example-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_shortest_edge_paths_example-3.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Organic branching structure on Suzanne.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

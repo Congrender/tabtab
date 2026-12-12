@@ -1,0 +1,128 @@
+<section id="follow-path-constraint">
+<span id="bpy-types-followpathconstraint"></span><span id="index-0"></span><h1>Follow Path Constraint</h1>
+<p>The <em>Follow Path</em> constraint positions an object or bone on a <a class="reference internal" href="?p=modeling/curves/introduction.html" data-mp="modeling/curves/introduction.html"><span class="doc">Curve</span></a>.
+The desired position can be specified in two ways:</p>
+<ul class="simple">
+<li><p>Using a frame number, namely the <a class="reference internal" href="?p=modeling/curves/properties/path_animation.html#bpy-types-curve-eval-time" data-mp="modeling/curves/properties/path_animation.html"><span class="std std-ref">Evaluation Time</span></a> of the Curve with an optional
+<em>Offset</em> in the constraint.</p></li>
+<li><p>Using a number between 0 and 1, namely the <em>Offset Factor</em> in the constraint.</p></li>
+</ul>
+<p>By animating these properties, the object or bone can be made to move along the Curve.
+It’s also possible to make it rotate to match the Curve’s direction.
+Use cases include cameras on rails, vehicles on roads, boxes on conveyor belts, and so on.</p>
+<p>To set up the constraint more quickly, select the object, add the Curve to the selection,
+press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd>, and click <em>Path Constraint</em>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <em>Follow Path</em> constraint can be combined with a
+<a class="reference internal" href="?p=animation/constraints/tracking/index.html" data-mp="animation/constraints/tracking/index.html"><span class="doc">tracking constraint</span></a> to, for example,
+keep a moving camera pointed at an object.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=animation/constraints/tracking/clamp_to.html" data-mp="animation/constraints/tracking/clamp_to.html"><span class="doc">Clamp To Constraint</span></a> snaps an object or bone to
+a Curve based on its location.</p>
+</div>
+<section id="position-offsetting">
+<h2>Position Offsetting</h2>
+<p>The constraint uses its owner’s position and rotation in <a class="reference internal" href="?p=glossary/index.html#term-World-Space" data-mp="glossary/index.html"><span class="xref std std-term">World Space</span></a>
+as offsets to the position and rotation on the Curve. If <em>Follow Curve</em>
+is disabled, the offsets are added in the Curve’s <a class="reference internal" href="?p=glossary/index.html#term-Local-Space" data-mp="glossary/index.html"><span class="xref std std-term">Local Space</span></a>.
+If it’s enabled, the offsets are added in the space of the current curve point,
+with the global Y axis corresponding to the tangent direction.</p>
+<p>In both cases, the Curve’s scale acts as a multiplier for the position offset.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_follow-path_offset-no-constraint.png" />
+<figcaption>
+<p><span class="caption-text">Before adding the constraint, the cone is offset along the world Y axis.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_follow-path_offset-no-follow-curve.png" />
+<figcaption>
+<p><span class="caption-text">After adding the constraint, the cone is offset along the Curve’s local Y axis.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_follow-path_offset-follow-curve.png" />
+<figcaption>
+<p><span class="caption-text">When enabling Follow Curve, the cone is offset along the curve point’s tangent.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To have the owner perfectly positioned and aligned on the Curve, ensure its
+world position and rotation are both zero. This can be done by pressing <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd>
+and <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd> respectively.</p>
+</section>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_follow-path_panel.png" />
+<figcaption>
+<p><span class="caption-text">Follow Path constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The Curve object to follow.</p>
+</dd>
+<dt>Offset <span class="guilabel">Fixed Position disabled</span></dt><dd><p>The number of frames to subtract from the Curve’s <em>Evaluation Time</em>. A positive value will
+move the owner to an earlier point on the Curve, while a negative value will move it to
+a later point.</p>
+</dd>
+<dt>Offset Factor <span class="guilabel">Fixed Position enabled</span></dt><dd><p>Relative position along the Curve, independent of its <em>Evaluation Time</em>. A value of 0 corresponds
+to the start of the Curve while a value of 1 corresponds to the end.</p>
+</dd>
+<dt>Forward Axis</dt><dd><p>The local axis of the owner that should be aligned to the Curve’s tangent direction.
+Requires that <em>Follow Curve</em> is enabled.</p>
+<p>A negative axis will make the owner point in the opposite direction.</p>
+</dd>
+<dt>Up Axis</dt><dd><p>The local axis of the owner that should be aligned (as much as possible) to the global Z axis.
+Requires that <em>Follow Curve</em> is enabled.</p>
+</dd>
+</dl>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <em>Forward Axis</em> and the <em>Up Axis</em> must be different. If they are the same,
+the constraint will stop working and its icon will turn red.</p>
+</div>
+<dl>
+<dt>Fixed Position</dt><dd><p>Ignore the Curve’s <em>Evaluation Time</em> and position the owner using only the <em>Offset Factor</em>.</p>
+<p>Despite the name of this property, the owner can still be moved over time by animating
+the <em>Offset Factor</em>.</p>
+</dd>
+<dt>Curve Radius</dt><dd><p>Scale the owner based on the <a class="reference internal" href="?p=modeling/curves/editing/curve.html#modeling-curve-radius" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">radii</span></a> of the Curve’s
+control points.</p>
+</dd>
+<dt>Follow Curve</dt><dd><p>Rotate the owner according to the <em>Forward Axis</em> and the <em>Up Axis</em>.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-constraint-followpath-path-animate">
+<dt>Animate Path</dt><dd><p>By default, the Curve’s <em>Evaluation Time</em> is static and the constraint owner doesn’t move.
+Clicking this button will animate the <em>Evaluation Time</em> so that it’s always equal to the
+current scene frame.</p>
+<p>Of course, it’s also possible to skip this button and animate the <em>Evaluation Time</em> by hand.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/24507160-624d-423e-a8dd-5110ff8823d1?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

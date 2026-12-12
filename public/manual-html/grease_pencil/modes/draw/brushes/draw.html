@@ -1,0 +1,262 @@
+<section id="draw-brushes">
+<h1>Draw Brushes</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Draw Mode</p>
+</dd>
+<dt class="field-even">Brush<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Asset Shelf ‣ Draw</span></p>
+</dd>
+</dl>
+</div>
+<p>The Draw brush allows you to draw free-hand strokes.</p>
+<section id="brush-settings">
+<span id="grease-pencil-draw-common-options"></span><h2>Brush Settings</h2>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_draw_settings.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_draw_settings.png" style="width: 275px;" />
+</a>
+</figure>
+<dl>
+<dt>Material</dt><dd><p>Data-block selector for the <a class="reference internal" href="?p=grease_pencil/materials/index.html" data-mp="grease_pencil/materials/index.html"><span class="doc">material</span></a>.</p>
+</dd>
+<dt>Size</dt><dd><p>This option controls the size of the brush, measured in pixels.
+<kbd class="kbd docutils literal notranslate">F</kbd> allows you to change the brush size interactively by
+dragging the mouse from left to right and then <kbd class="kbd docutils literal notranslate">LMB</kbd> to accept.
+Meanwhile the texture of the brush will be visible inside the circle.
+You can also enter the size numerically with the number keys.</p>
+<p>The size can be decreased/increased using <kbd class="kbd docutils literal notranslate">[</kbd> and <kbd class="kbd docutils literal notranslate">]</kbd> respectively.</p>
+<dl>
+<dt><span class="bl-icons-stylus_pressure"></span> (Size Pressure)</dt><dd><p>Adjusts the size based on the stylus pressure when using a <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-tablet" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Graphics Tablet</span></a>.</p>
+</dd>
+<dt><span class="bl-icons-brushes_all"></span> (Use Unified Size)</dt><dd><p>Use the shared brush <em>Size</em> value for this brush.</p>
+</dd>
+<dt><span class="bl-icons-rightarrow"></span> / <span class="bl-icons-downarrow_hlt"></span> (Expand/Collapse)</dt><dd><p>Show or hide the customizable pressure curve.</p>
+<dl>
+<dt>Custom Curve</dt><dd><p>By default this is a straight line with positive slope such that
+increased pressure results in a larger brush size.</p>
+<p>For the curve controls see: <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Strength</dt><dd><p>For painting brushes the <em>Strength</em> defines the maximum effect of each brush stroke.
+For example, higher values cause a <em>Paint</em> brush to give each stroke a higher opacity.
+The opacity is never stronger than the set <em>Strength</em>,
+no matter how often the same surface is painted during the same stroke.</p>
+<p>For sculpting brushes on the other hand the <em>Strength</em> relates to how strong each step of the stroke is,
+resulting in a slower/faster buildup towards the full brush effect during the stroke.</p>
+<p>You can change the brush strength interactively by pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd>
+and then moving the brush and then <kbd class="kbd docutils literal notranslate">LMB</kbd>.
+You can also enter the strength numerically with the number keys.</p>
+<dl>
+<dt><span class="bl-icons-stylus_pressure"></span> (Strength Pressure)</dt><dd><p>Adjusts the strength based on the stylus pressure when using a <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-tablet" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Graphics Tablet</span></a>.</p>
+</dd>
+<dt><span class="bl-icons-brushes_all"></span> (Use Unified Strength)</dt><dd><p>Use the shared brush <em>Strength</em> value for this brush.</p>
+</dd>
+<dt><span class="bl-icons-rightarrow"></span> / <span class="bl-icons-downarrow_hlt"></span> (Expand/Collapse)</dt><dd><p>Show or hide the customizable pressure curve.</p>
+<dl>
+<dt>Custom Curve</dt><dd><p>By default this is a straight line with positive slope such that
+increased pressure results in a stronger brush deformation.</p>
+<p>For the curve controls see: <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-stroke-type">
+<dt>Stroke Mode</dt><dd><p>Defines which part of the Grease Pencil material is affected when drawing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Stroke<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies only the stroke (outline) component of the material.
+The fill is not created or modified.</p>
+</dd>
+<dt class="field-even">Fill<span class="colon">:</span></dt>
+<dd class="field-even"><p>Applies only the fill component of the material.
+No stroke outline is drawn.</p>
+</dd>
+<dt class="field-odd">Both<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies both the stroke and fill components of the material
+when creating or editing strokes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-cyclic-stroke">
+<dt>Cyclic</dt><dd><p>Connect the end of the stroke to its start, creating a closed loop.
+Use this to draw enclosed shapes, such as outlines for filled areas.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-caps-type">
+<dt>Caps Type</dt><dd><p>The shape of the start and end of the stroke.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Round<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Strokes start and stop with a curved shape.</p>
+</dd>
+<dt class="field-even">Flat<span class="colon">:</span></dt>
+<dd class="field-even"><p>Strokes start and stop with a straight cutoff.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="advanced">
+<h3>Advanced</h3>
+<dl>
+<dt>Spacing</dt><dd><p>Controls the minimum spacing between points in the stroke as a percentage of
+the brush size.</p>
+<p>A lower spacing is useful when doing fast movements. Normally this would generate
+less samples and lead to a larger spacing between points. When the spacing percentage
+is lowered, more points are generated to ensure the minimum spacing.</p>
+<p>When drawing slowly, the point density is usually already high. In this case the
+spacing setting doesn’t add new points. It only ensures a minimum spacing and won’t
+remove points.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-active-smooth-factor">
+<dt>Active Smooth</dt><dd><p>The number of smoothing iterations to apply to the stroke while drawing.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-angle">
+<dt>Angle</dt><dd><p>Direction of the input device that gives the maximum thickness to the stroke (0° for horizontal).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-angle-factor">
+<dt>Factor</dt><dd><p>Amount of thickness reduction when the stroke is perpendicular to the <em>Angle</em> value.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-hardness">
+<dt>Hardness</dt><dd><p>Amount of transparency (alpha) to apply from the border of the point to the center.
+Works only when the brush is using stroke materials of <em>Dot</em> or <em>Box</em> style.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-aspect">
+<dt>Aspect X, Y</dt><dd><p>Controls the width and height of the alpha gradient.</p>
+</dd>
+</dl>
+</section>
+<section id="stroke">
+<h3>Stroke</h3>
+<section id="post-processing">
+<span id="bpy-types-brushgpencilsettings-use-settings-postprocess"></span><h4>Post-Processing</h4>
+<p>Post-processing methods that are executed on the strokes
+when you finished drawing, right after releasing the <kbd class="kbd docutils literal notranslate">LMB</kbd> or <kbd class="kbd docutils literal notranslate">Pen</kbd> tip.
+You can toggle the use of post-processing using the checkbox in the section panel header.</p>
+<dl class="simple" id="bpy-types-brushgpencilsettings-pen-smooth-factor">
+<dt>Smooth</dt><dd><p>Strength of smoothing process on the points location along the stroke.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-pen-smooth-steps">
+<dt>Iterations</dt><dd><p>The number of smoothing iterations to apply to the stroke.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-pen-subdivision-steps">
+<dt>Subdivisions</dt><dd><p>Number of subdivisions to apply to newly created strokes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-simplify-factor">
+<dt>Simplify</dt><dd><p>Reduces final points numbers in the stroke with an adaptive algorithm.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-trim">
+<dt>Trim Strokes End</dt><dd><p>Automatically trim intersection strokes ends.</p>
+</dd>
+</dl>
+<span id="bpy-types-brushgpencilsettings-material-alt"></span><span id="bpy-types-brushgpencilsettings-use-settings-outline"></span><dl id="bpy-types-brushgpencilsettings-outline-thickness-factor">
+<dt>Outline</dt><dd><p>Activate the conversion of the newly created stroke to its outline.</p>
+<dl class="simple">
+<dt>Material</dt><dd><p>Material used for outline stroke.</p>
+</dd>
+<dt>Thickness</dt><dd><p>Thickness used for outline stroke.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-curve-type">
+<dt>Curve Type</dt><dd><p>The type of curve used to interpolate between stroke points when drawing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Catmull Rom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates a smooth interpolating curve that passes through all points,
+producing natural-looking strokes.</p>
+</dd>
+<dt class="field-even">Poly<span class="colon">:</span></dt>
+<dd class="field-even"><p>Connects points with straight line segments without smoothing.</p>
+</dd>
+<dt class="field-odd">Bézier<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Generates a smooth curve using Bézier interpolation,
+allowing for more controlled and rounded stroke shapes.</p>
+</dd>
+<dt class="field-even">NURBS<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses Non-Uniform Rational B-Splines for smooth curves,
+suitable for precise and mathematically defined shapes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-brushgpencilsettings-conversion-threshold">
+<dt>Threshold</dt><dd><p>The minimum distance between points required when converting strokes.</p>
+<p>Points closer than this distance are merged or ignored during conversion,
+reducing the number of points and simplifying the resulting curve.</p>
+</dd>
+</dl>
+</section>
+<section id="randomize">
+<span id="bpy-types-brushgpencilsettings-use-settings-random"></span><h4>Randomize</h4>
+<p>Adds randomness to the position of the points along the stroke.
+You can toggle the use of Randomize using the checkbox in the section panel header.</p>
+<span id="bpy-types-brushgpencilsettings-use-random-press-radius"></span><span id="bpy-types-brushgpencilsettings-use-stroke-random-radius"></span><dl class="simple" id="bpy-types-brushgpencilsettings-random">
+<dt>Radius</dt><dd><p>The amount of randomness to apply using the pressure of the input device.</p>
+</dd>
+</dl>
+<span id="bpy-types-brushgpencilsettings-use-random-press-strength"></span><span id="bpy-types-brushgpencilsettings-use-stroke-random-strength"></span><dl class="simple" id="bpy-types-brushgpencilsettings-random-strength">
+<dt>Strength</dt><dd><p>The amount of randomness to apply to the stroke strength value (alpha).</p>
+</dd>
+</dl>
+<span id="bpy-types-brushgpencilsettings-use-random-press-uv"></span><span id="bpy-types-brushgpencilsettings-use-stroke-random-uv"></span><dl class="simple" id="bpy-types-brushgpencilsettings-uv-random">
+<dt>UV</dt><dd><p>The amount of randomness to apply to the UV rotation.</p>
+</dd>
+</dl>
+<span id="bpy-types-brushgpencilsettings-use-random-press-val"></span><span id="bpy-types-brushgpencilsettings-use-stroke-random-val"></span><span id="bpy-types-brushgpencilsettings-random-saturation-factor"></span><span id="bpy-types-brushgpencilsettings-use-random-press-sat"></span><span id="bpy-types-brushgpencilsettings-use-stroke-random-sat"></span><span id="bpy-types-brushgpencilsettings-random-hue-factor"></span><span id="bpy-types-brushgpencilsettings-use-random-press-hue"></span><span id="bpy-types-brushgpencilsettings-use-stroke-random-hue"></span><dl class="simple" id="bpy-types-brushgpencilsettings-random-value-factor">
+<dt>Hue, Saturation, Value</dt><dd><p>Randomizes the hue, saturation, and value of the stroke’s <a class="reference internal" href="?p=grease_pencil/modes/draw/tool_settings/color.html#grease-pencil-draw-color" data-mp="grease_pencil/modes/draw/tool_settings/color.html"><span class="std std-ref">Color</span></a>.</p>
+</dd>
+</dl>
+<span id="bpy-types-brushgpencilsettings-use-jitter-pressure"></span><dl class="simple" id="bpy-types-brushgpencilsettings-pen-jitter">
+<dt>Jitter</dt><dd><p>The amount of jittering to add to the stroke.</p>
+</dd>
+</dl>
+<p class="rubric">Common Options</p>
+<dl class="simple">
+<dt><span class="bl-icons-gp_select_strokes"></span> Stroke Random</dt><dd><p>Use randomness only at stroke level.</p>
+</dd>
+<dt><span class="bl-icons-stylus_pressure"></span> Use Pressure</dt><dd><p>Uses the stylus pressure to control how strong the effect is.
+The gradient of the pressure can be customized using
+the <a class="reference internal" href="?p=interface/controls/templates/curve.html" data-mp="interface/controls/templates/curve.html"><span class="doc">curve widget</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="stabilize-stroke">
+<span id="bpy-types-brushgpencilsettings-use-settings-stabilizer"></span><h4>Stabilize Stroke</h4>
+<p><em>Stabilize Stroke</em> helps to reduce jitter of the strokes while drawing by
+delaying and correcting the location of points.
+You can toggle the use of <em>Stabilize Stroke</em> using the checkbox in the section panel header.</p>
+<dl class="simple">
+<dt>Radius</dt><dd><p>Minimum distance from the last point before the stroke continues.</p>
+</dd>
+<dt>Factor</dt><dd><p>A smooth factor, where higher values result in smoother strokes but the drawing sensation
+feels like as if you were pulling the stroke.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="cursor">
+<h3>Cursor</h3>
+<p>The cursor can be disabled by toggling the checkbox in the <em>Cursor</em> header.</p>
+<dl class="simple" id="bpy-types-brushgpencilsettings-show-lasso">
+<dt>Show Fill Color while Drawing</dt><dd><p>Shows the brush linked material color in the viewport.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

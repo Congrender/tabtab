@@ -1,0 +1,243 @@
+<section id="knife-topology-tool">
+<span id="tool-mesh-knife"></span><span id="bpy-ops-mesh-knife"></span><h1>Knife Topology Tool</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Knife</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Mesh ‣ Knife Topology Tool</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">K</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The Knife tool allows to interactively “cut through” faces,
+subdividing them and creating a chain of new edges along the way.</p>
+<section id="usage">
+<h2>Usage</h2>
+<p>First, select the tool in the Toolbar or press <kbd class="kbd docutils literal notranslate">K</kbd>. The cursor
+will change into a scalpel to indicate it’s active.</p>
+<p>Click <kbd class="kbd docutils literal notranslate">LMB</kbd> at the place where you want to start cutting.
+This can be anywhere: on an existing vertex, edge, or face,
+or even outside of the mesh.</p>
+<p>Move your mouse to the next location. You’ll see a yellow line indicating
+the new edges that will be created, and aqua dots indicating the new
+vertices. Click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm and start on the next cutting segment.</p>
+<p>Once you’re done, press <kbd class="kbd docutils literal notranslate">Spacebar</kbd> or <kbd class="kbd docutils literal notranslate">Return</kbd> to apply the cuts.
+Alternatively, press <kbd class="kbd docutils literal notranslate">Esc</kbd> to cancel.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>By using <a class="reference internal" href="?p=editors/3dview/modes.html#dview-multi-object-mode" data-mp="editors/3dview/modes.html"><span class="std std-ref">Multi-Object Editing</span></a>, you can cut multiple objects
+at the same time.</p>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_line-before.png" />
+<figcaption>
+<p><span class="caption-text">Mesh before knife cut.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_line-active.png" />
+<figcaption>
+<p><span class="caption-text">Knife cut active.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_line-after.png" />
+<figcaption>
+<p><span class="caption-text">After applying knife cut.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<p>These settings are only available when using the tool from the Toolbar
+(not when pressing <kbd class="kbd docutils literal notranslate">K</kbd>). They can be found in the <em>Tool</em> tab of the
+<a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Properties Editor</span></a> editor and of the Sidebar.</p>
+<dl>
+<dt>Occlude Geometry</dt><dd><p>Only cut geometry visible on screen. By disabling this, you can cut all the way
+through the mesh, including faces that are on the backside or behind others.</p>
+</dd>
+<dt>Only Selected</dt><dd><p>Only cut through selected geometry. You can press <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">K</kbd> instead of
+<kbd class="kbd docutils literal notranslate">K</kbd> to start cutting with this option enabled.</p>
+</dd>
+<dt>X-Ray</dt><dd><p>Show the cutting path even if it’s occluded by geometry.</p>
+</dd>
+<dt>Measurements</dt><dd><p>The measurements to show along the cutting path: distances, angles, or both.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife-measurement-distance.png" />
+<figcaption>
+<p><span class="caption-text">Only distances.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife-measurement-angles.png" />
+<figcaption>
+<p><span class="caption-text">Only angles.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife-measurement-both.png" />
+<figcaption>
+<p><span class="caption-text">Both distances and angles.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Angle Snapping</dt><dd><p>Whether to constrain the cutting lines to multiples of the <em>Snap Increment</em> angle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No snapping.</p>
+</dd>
+<dt class="field-even">Screen<span class="colon">:</span></dt>
+<dd class="field-even"><p>Snap in screen space (the viewing plane).</p>
+</dd>
+<dt class="field-odd">Relative<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap in a plane on the geometry, relative to an adjacent edge or cutting line.</p>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_angle-before.png" />
+<figcaption>
+<p><span class="caption-text">Relative snapping at 90°. Blender highlights the reference edge in red
+and shows the snapping direction in white.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_angle-after.png" />
+<figcaption>
+<p><span class="caption-text">Doing a few more cuts and applying.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Snap Increment</dt><dd><p>The angle to use for <em>Angle Snapping</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="controls">
+<h2>Controls</h2>
+<p>These keyboard shortcuts are shown in the
+<a class="reference internal" href="?p=interface/window_system/status_bar.html" data-mp="interface/window_system/status_bar.html"><span class="doc">status bar</span></a> while cutting.
+They’re available both when using the tool from the Toolbar and when pressing <kbd class="kbd docutils literal notranslate">K</kbd>.</p>
+<dl>
+<dt>Cut <kbd class="kbd docutils literal notranslate">LMB</kbd></dt><dd><p>You can either click to add a new cutting line, or drag to create cutting lines
+as you move the mouse over edges.</p>
+</dd>
+<dt>Close Loop - Double-click <kbd class="kbd docutils literal notranslate">LMB</kbd></dt><dd><p>Adds a cutting point at the cursor (just like when single-clicking) and then connects
+it to the first point in the current path, closing the loop.</p>
+</dd>
+<dt>Stop <kbd class="kbd docutils literal notranslate">RMB</kbd></dt><dd><p>Completes the current cutting path and begins a new one. The cursor will snap to previously
+defined cuts.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_multiple-before.png" />
+<figcaption>
+<p><span class="caption-text">After defining the horizontal cut, press <kbd class="kbd docutils literal notranslate">RMB</kbd> and define
+the vertical one.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_knife_multiple-after.png" />
+<figcaption>
+<p><span class="caption-text">Result after applying.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Confirm <kbd class="kbd docutils literal notranslate">Spacebar</kbd> or <kbd class="kbd docutils literal notranslate">Return</kbd></dt><dd><p>Confirms the cut, turning the cutting paths into edges.</p>
+</dd>
+<dt>Cancel <kbd class="kbd docutils literal notranslate">Esc</kbd></dt><dd><p>Cancels the cut.</p>
+</dd>
+<dt>Undo <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Z</kbd></dt><dd><p>Undoes the previous cutting line (or, if you dragged the mouse before, all the cutting
+lines created during that drag).</p>
+</dd>
+<dt>Midpoint Snap <kbd class="kbd docutils literal notranslate">Shift</kbd></dt><dd><p>Hold to snap the cursor to the center of edges.</p>
+</dd>
+<dt>Ignore Snap <kbd class="kbd docutils literal notranslate">Ctrl</kbd></dt><dd><p>Hold to temporarily stop the cursor from snapping to existing vertices, edges,
+and cutting lines.</p>
+</dd>
+<dt>Cut Through <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Also cut through occluded faces, instead of only the visible ones.
+This is linked to (and the opposite of) the <em>Occlude Geometry</em> setting above.</p>
+</dd>
+<dt>Axis <kbd class="kbd docutils literal notranslate">X</kbd>, <kbd class="kbd docutils literal notranslate">Y</kbd>, or <kbd class="kbd docutils literal notranslate">Z</kbd></dt><dd><p>Constrains the current cutting line to a global axis. Press a second time to use the
+object’s local axis, and a third time to disable the constraint again.</p>
+</dd>
+<dt>Measure <kbd class="kbd docutils literal notranslate">S</kbd></dt><dd><p>Cycles between measurements to show: distances, angles, or both.</p>
+</dd>
+<dt>X-Ray <kbd class="kbd docutils literal notranslate">V</kbd></dt><dd><p>Toggles whether to display cuts occluded by geometry.</p>
+</dd>
+<dt>Angle Constraint <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Constrains cutting lines to multiples of the <em>Snap Increment</em> angle. This angle
+can be specified in the Tool Settings before cutting (see above) or typed
+while cutting with <em>Angle Constraint</em> active.</p>
+<p>By default, the snapping is done in the <em>Screen</em> plane. Press <kbd class="kbd docutils literal notranslate">A</kbd>
+a second time to snap in planes on the geometry, <em>Relative</em> to an automatically
+chosen edge or cutting line. You can press <kbd class="kbd docutils literal notranslate">R</kbd> to select a different reference line.</p>
+<p>Press <kbd class="kbd docutils literal notranslate">A</kbd> a third time to disable the snapping again.</p>
+</dd>
+</dl>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="duplicate-vertices">
+<h3>Duplicate Vertices</h3>
+<p>If a cut creates duplicate vertices, this is often caused by the clipping range
+being too large. Try increasing the <a class="reference internal" href="?p=editors/3dview/sidebar.html#bpy-types-spaceview3d-clip-start" data-mp="editors/3dview/sidebar.html"><span class="std std-ref">Clip Start</span></a>
+to avoid this problem.
+Also see <a class="reference internal" href="?p=troubleshooting/3d_view.html#troubleshooting-depth" data-mp="troubleshooting/3d_view.html"><span class="std std-ref">Depth Troubleshooting</span></a> for details.</p>
+</section>
+</section>
+</section>

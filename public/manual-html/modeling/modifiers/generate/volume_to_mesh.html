@@ -1,0 +1,64 @@
+<section id="volume-to-mesh-modifier">
+<span id="bpy-types-volumetomeshmodifier"></span><span id="index-0"></span><h1>Volume to Mesh Modifier</h1>
+<p>The <em>Volume to Mesh</em> modifier generates a mesh from a volume object by converting
+one of its scalar grids (such as the <code class="docutils literal notranslate"><span class="pre">density</span></code> grid) into a polygonal surface.
+This is the inverse of the <a class="reference internal" href="?p=modeling/modifiers/generate/mesh_to_volume.html" data-mp="modeling/modifiers/generate/mesh_to_volume.html"><span class="doc">Mesh to Volume</span></a>
+modifier.</p>
+<p>The modifier is available on mesh objects and uses a separate volume object as its source.
+The generated mesh is evaluated as part of the mesh object’s geometry and updates automatically
+when the source volume changes.</p>
+<p>Only scalar grids can be converted to a mesh.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To copy and move the generated mesh separately from the volume object,
+use a <a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">collection instance</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_volume-to-mesh_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_volume-to-mesh_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Volume to Mesh modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Object</dt><dd><p>The source volume object.</p>
+</dd>
+<dt>Grid Name</dt><dd><p>The name of the grid that will be converted.
+This has to be a scalar grid.</p>
+</dd>
+<dt>Resolution Mode</dt><dd><p>Mode for how the resolution of the final mesh is controlled.</p>
+<dl class="simple">
+<dt>Grid</dt><dd><p>This makes the resolution dependent on the resolution of the grid that is converted.
+Higher resolution grids result in a higher resolution mesh.
+In many cases, that is the most efficient mode.</p>
+</dd>
+<dt>Voxel Amount</dt><dd><p>Specifies the approximate resolution of the final mesh.
+The voxel size is adapted to the size of the entire volume.</p>
+</dd>
+<dt>Voxel Size</dt><dd><p>Use a fixed resolution that does not change when the volume changes.</p>
+</dd>
+</dl>
+</dd>
+<dt>Threshold</dt><dd><p>Voxels with a larger value are considered to be inside the mesh and all other voxels outside.
+The mesh will be generated on the boundary of inside and outside voxels.
+This is sometimes also called the “iso value”.</p>
+</dd>
+<dt>Adaptivity</dt><dd><p>This is similar to decimating the final to reduce resolution where it is not needed.</p>
+</dd>
+<dt>Smooth Shading</dt><dd><p>Enables smooth shading on the generated mesh.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_volume-to-mesh_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_volume-to-mesh_example.png" style="width: 500px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Converting a cloud-shaped volume to a mesh.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

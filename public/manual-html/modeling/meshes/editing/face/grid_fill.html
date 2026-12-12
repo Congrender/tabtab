@@ -1,0 +1,69 @@
+<section id="grid-fill">
+<span id="bpy-ops-mesh-fill-grid"></span><h1>Grid Fill</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Face ‣ Grid Fill</span></p>
+</dd>
+</dl>
+</div>
+<p>Generates a grid of quads. Two types of input are supported:</p>
+<ul class="simple">
+<li><p>If a (roughly) rectangular loop of edges is selected – or just two opposing sides of such a loop –
+it generates a grid inside those edges.</p></li>
+<li><p>If a (roughly) rectangular patch of faces is selected, it generates a grid replacing those faces.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_grid-fill_before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_grid-fill_before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Input.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_grid-fill_after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_grid-fill_after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Grid Fill result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The operator gives the best results if each pair of opposing sides has the same number of vertices.
+However, this is not required.</p>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Span</dt><dd><p>The number of columns in the grid. (The number of rows is calculated automatically based on this.)</p>
+</dd>
+<dt>Offset</dt><dd><p>Determines which vertex is the first corner of the grid.
+By default, this is the active vertex. Use this to rotate the grid layout.</p>
+</dd>
+<dt>Simple Blending</dt><dd><p>Use a simpler interpolation algorithm for generating grid geometry.
+This method is better suited for flat surfaces or cases where preserving curvature gives undesirable results.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Blender may give an error such as “Loops are not connected by wire/boundary edges.” The “loops” here
+can be confusing as it is Blender terminology for “chains,” not “closed loops.” As such, this error
+really means “The selected <em>edge chains</em> are not connected to each other; please create more edges
+to form a closed loop.”</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/edge/bridge_edge_loops.html" data-mp="modeling/meshes/editing/edge/bridge_edge_loops.html"><span class="doc">Bridge Edge Loops</span></a></p>
+</div>
+</section>
+</section>

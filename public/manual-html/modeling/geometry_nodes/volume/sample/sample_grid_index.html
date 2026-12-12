@@ -1,0 +1,42 @@
+<section id="sample-grid-index-node">
+<span id="bpy-types-geometrynodesamplegridindex"></span><span id="index-0"></span><h1>Sample Grid Index Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Sample Grid Index node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSampleGridIndex.webp" />
+</figure>
+<p>The <em>Sample Grid Index</em> node retrieves values directly from a voxel grid at
+specific voxel indices rather than at arbitrary spatial positions.
+Unlike the <a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid.html"><span class="doc">Sample Grid</span></a>
+node, which interpolates between voxels in object space, this node reads the
+exact stored value of the voxel located at the specified integer coordinates.</p>
+<p>This makes it useful for working in <em>index space</em>, for example when performing
+voxel neighborhood lookups, procedural filtering, or sampling based on values
+from the <a class="reference internal" href="?p=modeling/geometry_nodes/volume/read/voxel_index.html" data-mp="modeling/geometry_nodes/volume/read/voxel_index.html"><span class="doc">Voxel Index</span></a> node.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input voxel grid to sample values from. The grid may store scalar,
+vector, color, or boolean data depending on its data type.</p>
+</dd>
+<dt>X, Y, Z</dt><dd><p>The integer voxel coordinates in grid index space to sample from.
+Each coordinate specifies which voxel to retrieve the value from along its respective axis.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, or <em>Vector</em>).
+Determines both the expected data type of the <em>Grid</em> input and the type of the <em>Value</em> output.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The voxel value retrieved at the specified grid indices.
+The output type matches the grid’s <em>Data Type</em>. No interpolation is
+performed—values are sampled exactly as stored in the grid.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,246 @@
+<section id="flow">
+<h1>Flow</h1>
+<p>Fluid <em>Flow</em> types are used to add or remove fluid to a domain object. Flow objects should be
+contained within the domain’s <a class="reference internal" href="?p=glossary/index.html#term-Bounding-Box" data-mp="glossary/index.html"><span class="xref std std-term">Bounding Box</span></a> in order to work.</p>
+<p>To define any mesh object as a <em>Flow</em> object, add Fluid physics by clicking <em>Fluid</em> in
+<span class="menuselection">Properties ‣ Physics</span>. Then select <em>Flow</em> as the fluid <em>Type</em>. Now you should have
+a default fluid flow source object.</p>
+<section id="settings">
+<span id="bpy-types-fluidflowsettings"></span><h2>Settings</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Fluid ‣ Settings</span></p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Flow</p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-types-fluidflowsettings-flow-type">
+<dt>Flow Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Smoke<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Emit only smoke.</p>
+</dd>
+<dt class="field-even">Fire + Smoke<span class="colon">:</span></dt>
+<dd class="field-even"><p>Emit both fire and smoke.</p>
+</dd>
+<dt class="field-odd">Fire<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Emit only fire.
+Note that the domain will automatically create some smoke to simulate smoke left by burnt fuel.</p>
+</dd>
+<dt class="field-even">Liquid<span class="colon">:</span></dt>
+<dd class="field-even"><p>Emit liquid.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-flow-behavior">
+<dt>Flow Behavior</dt><dd><p>Controls if the Flow object either adds (<em>Inflow</em>), removes (<em>Outflow</em>),
+or turns the mesh itself into fluid (<em>Geometry</em>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Inflow<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This object will emit fluid into the simulation, like a water tap or base of a fire.</p>
+</dd>
+<dt class="field-even">Outflow<span class="colon">:</span></dt>
+<dd class="field-even"><p>Any fluid that enters the <a class="reference internal" href="?p=glossary/index.html#term-Bounding-Box" data-mp="glossary/index.html"><span class="xref std std-term">Bounding Box</span></a> of this object will be removed from
+the domain (think of a drain or a black hole). This can be useful in combination with
+an inflow to prevent the whole domain from filling up. Outflow objects can be animated
+and the area where the fluid disappears will follow the object as it moves around.</p>
+</dd>
+<dt class="field-odd">Geometry<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All regions of this object that are inside the domain bounding box will be used as
+actual fluid in the simulation. You can place more than one fluid object inside the domain.
+Also make sure that the surface normals are pointing outwards or else they will not simulate
+properly. In contrast to domain objects, the actual mesh geometry is used for fluid objects.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-use-inflow">
+<dt>Use Flow <span class="guilabel">Inflow</span> <span class="guilabel">Outflow</span></dt><dd><p>Enables or disables the flow of fluid, this property is useful for animations to selectively enable and
+disable when fluid is being added to or removed from the domain.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluidflowsettings-subframes">
+<dt>Sampling Substeps</dt><dd><p>Number of sub-steps used to reduce gaps in emission of fluid from fast-moving sources.</p>
+<div class="table-wrapper docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Comparison of smoke inflow quickly rising upwards at different sub-step rates.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_flow_substep-off.png" />
+<figcaption>
+<p><span class="caption-text">Sampling sub-steps: 0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_flow_substep-on.png" />
+<figcaption>
+<p><span class="caption-text">Sampling sub-steps: 3.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Sub-Steps occur at every simulation step and not per frame.
+The simulation step count is controlled by the adaptive time stepping.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-smoke-color">
+<dt>Smoke Color</dt><dd><p>The color of emitted smoke. When smoke of different colors are mixed they will blend together,
+eventually settling into a new combined color.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-use-absolute">
+<dt>Absolute Density</dt><dd><p>If this checkbox is enabled, the emitter will only produce more smoke or fire if there is space for
+it in the emitter region. Otherwise smoke or fire will always be produced and add up.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-temperature">
+<dt>Initial Temperature</dt><dd><p>Difference between the temperature of emitted smoke and the domain’s ambient temperature.
+This setting’s effect on smoke depends on the domain’s <a class="reference internal" href="?p=physics/fluid/type/domain/settings.html#bpy-types-fluiddomainsettings-beta" data-mp="physics/fluid/type/domain/settings.html"><span class="std std-ref">Heat Buoyancy</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-density">
+<dt>Density</dt><dd><p>Amount of smoke to emit at once. Larger values result in more density being produced.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluidflowsettings-fuel-amount">
+<dt>Fuel</dt><dd><p>Amount of “fuel” being burned per second. Larger values result in larger flames,
+smaller values result in smaller flames:</p>
+<div class="table-wrapper docutils container" id="id6">
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Comparison of flames with varying fuel rates.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_flow_fuelrate-0-5.png" />
+<figcaption>
+<p><span class="caption-text">Fuel: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_flow_fuelrate-1-0.png" />
+<figcaption>
+<p><span class="caption-text">Fuel: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-density-vertex-group">
+<dt>Vertex Group</dt><dd><p>When set, use the specified <a class="reference internal" href="?p=modeling/meshes/properties/vertex_groups/vertex_groups.html" data-mp="modeling/meshes/properties/vertex_groups/vertex_groups.html"><span class="doc">Vertex Group</span></a>
+to control where smoke is emitted.</p>
+</dd>
+</dl>
+<section id="flow-source">
+<span id="bpy-types-fluidflowsettings-use-particle-size"></span><h3>Flow Source</h3>
+<dl id="bpy-types-fluidflowsettings-flow-source">
+<dt>Flow Source</dt><dd><p>This setting defines the method used to emit fluid.</p>
+<dl class="field-list">
+<dt class="field-odd">Mesh<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Emit fluid directly from the object’s mesh.</p>
+<dl class="simple" id="bpy-types-fluidflowsettings-use-plane-init">
+<dt>Is Planar</dt><dd><p>Defines the effector as either a single dimension object i.e. a plane or the mesh is <a class="reference internal" href="?p=glossary/index.html#term-Non-manifold" data-mp="glossary/index.html"><span class="xref std std-term">Non-manifold</span></a>.
+This ensures that the fluid simulator will give the most accurate results for these types of meshes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-surface-distance">
+<dt>Surface Emission</dt><dd><p>Maximum distance in <a class="reference internal" href="?p=glossary/index.html#term-Voxel" data-mp="glossary/index.html"><span class="xref std std-term">Voxels</span></a> from the surface of the mesh in which fluid is emitted.
+Since this setting uses voxels to determine the distance,
+results will vary depending on the domain’s resolution.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-volume-density">
+<dt>Volume Emission <span class="guilabel">Fire or Smoke Only</span>:</dt><dd><p>Amount of fluid to emit inside the emitter mesh, where 0 is none and 1 is the full amount.
+Note that emitting fluid based on volume can have unpredictable results
+if your mesh is <a class="reference internal" href="?p=glossary/index.html#term-Non-manifold" data-mp="glossary/index.html"><span class="xref std std-term">Non-manifold</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Particle System<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Fire or Smoke Only</span>:
+Create smoke or fire from a particle system on the flow object.</p>
+<p id="bpy-types-fluidflowsettings-particle-system">The particle system can be selected with a <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-id" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data ID</span></a>.</p>
+<p>Note that only <em>Emitter</em> type particle systems can add smoke.
+See <a class="reference internal" href="?p=physics/particles/introduction.html" data-mp="physics/particles/introduction.html"><span class="doc">Particles</span></a> for information on
+how to create a particle system.</p>
+<dl>
+<dt>Set Size</dt><dd><p>When this setting is enabled, it allows the <em>Size</em> setting to define the maximum distance in voxels
+at which particles can emit smoke, similar to the <em>Surface Emission</em> setting for mesh sources.</p>
+<p>When disabled, particles will fill the nearest <a class="reference internal" href="?p=glossary/index.html#term-Voxel" data-mp="glossary/index.html"><span class="xref std std-term">Voxel</span></a> with smoke.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="initial-velocity">
+<span id="bpy-types-fluidflowsettings-use-initial-velocity"></span><h3>Initial Velocity</h3>
+<p>When enabled, the fluid will inherit the momentum of the flow source.</p>
+<dl class="simple" id="bpy-types-fluidflowsettings-velocity-factor">
+<dt>Source</dt><dd><p>Factor for the inherited velocity. A value of 1 will emit fluid moving at the same speed as the source.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-velocity-normal">
+<dt>Normal</dt><dd><p>This option controls how much velocity fluid is given along a face <a class="reference internal" href="?p=glossary/index.html#term-Normal" data-mp="glossary/index.html"><span class="xref std std-term">Normal</span></a>.
+Note that, initial velocities will always be applied along all face normals.
+Thus with a closed flow source mesh, fluid will always be emitted in more than one direction.
+To set initial velocities along only one direction all normals need to point in the same direction.
+This can be achieved when using a plane as the flow object.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-velocity-coord">
+<dt>Initial X, Y, Z</dt><dd><p>Initial velocity along X, Y, Z coordinates in world space.
+This can be used in addition to the initial velocity along
+the <a class="reference internal" href="#bpy-types-fluidflowsettings-velocity-normal"><span class="std std-ref">Normal</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="texture">
+<span id="bpy-types-fluidflowsettings-use-texture"></span><h3>Texture</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flow</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Physics ‣ Fluid ‣ Settings ‣ Texture</span></p>
+</dd>
+</dl>
+</div>
+<p>When enabled, use the specified texture and settings to control where on
+the mesh smoke or fire can be emitted from. These settings have no effect on <em>Outflow Flow Behavior</em>.</p>
+<dl class="simple" id="bpy-types-fluidflowsettings-noise-texture">
+<dt>Texture</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-id" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data ID</span></a> selector to choose the <a class="reference internal" href="?p=render/materials/legacy_textures/index.html" data-mp="render/materials/legacy_textures/index.html"><span class="doc">Texture</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-texture-map-type">
+<dt>Mapping</dt><dd><p>Controls whether to use <a class="reference internal" href="?p=modeling/meshes/uv/uv_texture_spaces.html#properties-texture-space" data-mp="modeling/meshes/uv/uv_texture_spaces.html"><span class="std std-ref">Generated UVs</span></a> or manual UV mapping.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-texture-size">
+<dt>Size</dt><dd><p>Overall texture scale.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluidflowsettings-texture-offset">
+<dt>Offset</dt><dd><p>Translates the texture along the Z axis.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

@@ -1,0 +1,327 @@
+<section id="vector-math-node">
+<span id="index-0"></span><h1>Vector Math Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Vector Math Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeVectorMath.webp" />
+</figure>
+<p>The <em>Vector Math</em> node performs the selected math operation on vectors.
+It is widely used for transforming normals, computing directional relationships,
+manipulating texture coordinates, and building procedural effects in shader and geometry node setups.</p>
+<p>The node’s inputs and outputs change dynamically depending on the selected operation.
+Some operations output a single float value (e.g. <em>Dot Product</em>, <em>Length</em>),
+while others output a vector (e.g. <em>Add</em>, <em>Cross Product</em>).</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>The inputs are dynamic: they appear only when needed by the selected operation.
+The labels of the input sockets also change depending on the operation.</p>
+<dl>
+<dt>Vector</dt><dd><p>The primary vector input <span class="math notranslate nohighlight">\(A = \begin{pmatrix} A_x \\ A_y \\ A_z \end{pmatrix}\)</span>.
+When <em>Power</em> is selected, this input is labeled <em>Base</em>.</p>
+</dd>
+<dt>Vector</dt><dd><p>The secondary vector input <span class="math notranslate nohighlight">\(B = \begin{pmatrix} B_x \\ B_y \\ B_z \end{pmatrix}\)</span>.</p>
+<p>This input is hidden for single-operand operations:
+<em>Sine</em>, <em>Cosine</em>, <em>Tangent</em>, <em>Ceil</em>, <em>Floor</em>, <em>Length</em>, <em>Absolute</em>,
+<em>Fraction</em>, <em>Normalize</em>, <em>Sign</em>, <em>Round</em>, and <em>Scale</em>.</p>
+<p>The label changes depending on the operation:</p>
+<ul class="simple">
+<li><p><em>Power</em> → <em>Exponent</em></p></li>
+<li><p><em>Multiply Add</em> → <em>Multiplier</em></p></li>
+<li><p><em>Faceforward</em> → <em>Incident</em></p></li>
+<li><p><em>Wrap</em> → <em>Max</em></p></li>
+<li><p><em>Snap</em> → <em>Increment</em></p></li>
+</ul>
+</dd>
+<dt>Vector</dt><dd><p>The tertiary vector input <span class="math notranslate nohighlight">\(C = \begin{pmatrix} C_x \\ C_y \\ C_z \end{pmatrix}\)</span>.</p>
+<p>Only available for <em>Faceforward</em>, <em>Multiply Add</em>, and <em>Wrap</em>.</p>
+<p>The label changes depending on the operation:</p>
+<ul class="simple">
+<li><p><em>Multiply Add</em> → <em>Addend</em></p></li>
+<li><p><em>Faceforward</em> → <em>Reference</em></p></li>
+<li><p><em>Wrap</em> → <em>Min</em></p></li>
+</ul>
+</dd>
+<dt>Scale / IOR</dt><dd><p>Scalar input.</p>
+<p>Only available for <em>Scale</em> (as a multiplier) and <em>Refract</em> (as the IOR ratio).</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Operation</dt><dd><p>The vector math operator to be applied on the input vectors.</p>
+<p class="rubric">Vector Operations</p>
+<p>Basic component-wise arithmetic on vectors. Each component (X, Y, Z) is processed independently.
+Used for combining, scaling, and offsetting vector values like texture coordinates or normals.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The sum of A and B.
+<span class="math notranslate nohighlight">\(\begin{pmatrix} A_x + B_x \\ A_y + B_y \\ A_z + B_z \end{pmatrix}\)</span></p>
+</dd>
+<dt class="field-even">Subtract<span class="colon">:</span></dt>
+<dd class="field-even"><p>The difference between A and B.
+<span class="math notranslate nohighlight">\(\begin{pmatrix} A_x - B_x \\ A_y - B_y \\ A_z - B_z \end{pmatrix}\)</span></p>
+</dd>
+<dt class="field-odd">Multiply<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The component-wise product of A and B.
+<span class="math notranslate nohighlight">\(\begin{pmatrix} A_x \cdot B_x \\ A_y \cdot B_y \\ A_z \cdot B_z \end{pmatrix}\)</span></p>
+</dd>
+<dt class="field-even">Divide<span class="colon">:</span></dt>
+<dd class="field-even"><p>The component-wise division of A by B. Division by zero results in zero.
+<span class="math notranslate nohighlight">\(\begin{pmatrix} A_x / B_x \\ A_y / B_y \\ A_z / B_z \end{pmatrix}\)</span></p>
+</dd>
+<dt class="field-odd">Multiply Add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise combination of multiply and add: <span class="math notranslate nohighlight">\(A × B + C\)</span>.
+Useful for scaling then offsetting vectors in a single node.</p>
+</dd>
+<dt class="field-even">Scale<span class="colon">:</span></dt>
+<dd class="field-even"><p>The result of multiplying A by the scalar <em>Scale</em> input.
+<span class="math notranslate nohighlight">\(\begin{pmatrix} s \cdot A_x \\ s \cdot A_y \\ s \cdot A_z \end{pmatrix}\)</span></p>
+</dd>
+</dl>
+<p class="rubric">Vector Products</p>
+<p>Operations that produce a meaningful geometric result from two vectors.
+These are essential for lighting, orientation, and 3D math calculations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Dot Product<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The dot product of A and B. The result is a single scalar value.
+<span class="math notranslate nohighlight">\(A_x \cdot B_x + A_y \cdot B_y + A_z \cdot B_z\)</span>
+Positive values mean the vectors point in a similar direction; negative means opposite;
+zero means perpendicular. Commonly used for lighting (angle between surface normal and light direction)
+and to determine which side of a plane a point lies on.</p>
+</dd>
+<dt class="field-even">Cross Product<span class="colon">:</span></dt>
+<dd class="field-even"><p>The cross product of A and B. The result is a vector perpendicular to both inputs.
+<span class="math notranslate nohighlight">\(\begin{pmatrix} A_y \cdot B_z - A_z \cdot B_y \\ A_z \cdot B_x - A_x \cdot B_z
+\\ A_x \cdot B_y - A_y \cdot B_x \end{pmatrix}\)</span>
+Used to compute surface normals, perpendicular directions, and rotation axes.</p>
+</dd>
+</dl>
+<p class="rubric">Vector Manipulation</p>
+<p>Operations that transform vectors in space — normalizing, aligning, reflecting, and correcting directions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Normalize<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Scales A to have a length of 1 while preserving its direction.
+If A is (0, 0, 0), the result is (0, 0, 0).</p>
+</dd>
+<dt class="field-even">Absolute<span class="colon">:</span></dt>
+<dd class="field-even"><p>The component-wise absolute value of A. Turns each component positive.
+Useful for making signed vector effects bidirectional.</p>
+</dd>
+<dt class="field-odd">Project<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The projection of A onto B — finds the component of A that lies along the direction of B.
+Think of it as “how much of A points in B’s direction.” Useful for decomposing vectors
+into parallel and perpendicular components.</p>
+</dd>
+<dt class="field-even">Reflect<span class="colon">:</span></dt>
+<dd class="field-even"><p>Reflects the vector A around the normal B, as if bouncing off a surface.
+B does not need to be normalized. Commonly used for mirror-like effects and
+computing reflected view or light directions.</p>
+</dd>
+<dt class="field-odd">Refract<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Computes the refraction vector when light passes between two media.
+Takes an incident vector A, surface normal B, and a ratio of indices of refraction (IOR),
+provided by the <em>Scale</em> input.
+The IOR is the ratio of the first medium’s IOR to the second’s (e.g. air-to-water = 1.0/1.33 ≈ 0.75).</p>
+</dd>
+<dt class="field-even">Faceforward<span class="colon">:</span></dt>
+<dd class="field-even"><p>Flips a vector A to point toward (rather than away from) a surface.
+Given a reference normal C, this ensures A points in the same general direction as C.
+Computes <span class="math notranslate nohighlight">\((B \cdot C &lt; 0) \;?\; A : -A\)</span>.
+Commonly used to make normals always face the camera, regardless of backface orientation.</p>
+</dd>
+</dl>
+<p class="rubric">Measurement</p>
+<p>Operations that produce scalar measurements from vectors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Distance<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The distance between A and B. Outputs a scalar value.</p>
+</dd>
+<dt class="field-even">Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>The length (magnitude) of A. <span class="math notranslate nohighlight">\(\sqrt{A_x^2 + A_y^2 + A_z^2}\)</span></p>
+</dd>
+</dl>
+<p class="rubric">Component Math</p>
+<p>Operations adapted from the regular <a class="reference internal" href="?p=render/shader_nodes/utilities/math/math.html" data-mp="render/shader_nodes/utilities/math/math.html"><span class="doc">Math Node</span></a>
+that work on vectors component by component. Each component (X, Y, Z) is processed independently
+with the same operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Power<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise power where A is the base and B is the exponent (<span class="math notranslate nohighlight">\(A^B\)</span>).</p>
+</dd>
+<dt class="field-even">Sign<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component-wise sign extraction. Each component outputs 1.0, -1.0, or 0.0.</p>
+</dd>
+<dt class="field-odd">Minimum<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise minimum of A and B.</p>
+</dd>
+<dt class="field-even">Maximum<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component-wise maximum of A and B.</p>
+</dd>
+<dt class="field-odd">Round<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise round to nearest integer, with 0.5 rounding upward.</p>
+</dd>
+<dt class="field-even">Floor<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component-wise floor (round down).</p>
+</dd>
+<dt class="field-odd">Ceil<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise ceil (round up).</p>
+</dd>
+<dt class="field-even">Fraction<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component-wise fractional part.</p>
+</dd>
+<dt class="field-odd">Modulo<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise modulo of A by B.</p>
+</dd>
+<dt class="field-even">Wrap<span class="colon">:</span></dt>
+<dd class="field-even"><p>Component-wise wrap of A between the minimum (C) and maximum (B).
+Creates a repeating sawtooth pattern along each axis.</p>
+</dd>
+<dt class="field-odd">Snap<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component-wise round down to the nearest multiple of B.</p>
+</dd>
+</dl>
+<p class="rubric">Trigonometry</p>
+<p>Trigonometric functions applied component-wise to each element of the input vector.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Sine<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The component-wise sine of A.</p>
+</dd>
+<dt class="field-even">Cosine<span class="colon">:</span></dt>
+<dd class="field-even"><p>The component-wise cosine of A.</p>
+</dd>
+<dt class="field-odd">Tangent<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The component-wise tangent of A.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>The output of the node is dynamic. It is either a vector or a scalar depending on the operator.
+For instance, the <em>Length</em> operator has a scalar output while the <em>Add</em> operator has a vector output.</p>
+<dl class="simple">
+<dt>Vector</dt><dd><p>Output vector (available when the operation produces a vector result).</p>
+</dd>
+<dt>Value</dt><dd><p>Output value (available when the operation produces a scalar result, e.g. <em>Dot Product</em>, <em>Distance</em>, <em>Length</em>).</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="lambertian-lighting-with-dot-product">
+<h3>Lambertian Lighting with Dot Product</h3>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_vector_math_example-lambertian-lighting.png" />
+<figcaption>
+<p><span class="caption-text">Lambertian lighting with Dot Product.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Dot Product</em> computes the cosine of the angle between two vectors,
+making it the standard way to calculate how much a surface faces a light source:</p>
+<ul class="simple">
+<li><p>Plug the <em>Geometry</em> node’s <em>Normal</em> output into Vector A.</p></li>
+<li><p>Plug a fixed light direction into Vector B.</p></li>
+<li><p>Use a <em>Color Ramp</em> to visualize the intensity gradient, then drive an <em>Emission</em> shader.</p></li>
+<li><p>The result ranges from 1 (surface faces the light directly) to -1 (surface faces away).</p></li>
+</ul>
+</section>
+<section id="normalizing-world-position">
+<h3>Normalizing World Position</h3>
+<div class="table-wrapper colwidths-given docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Without Normalize (left) vs. with Normalize (right)</span></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_vector_math_example-normalize-texcoords-direct.png" />
+<figcaption>
+<p><span class="caption-text">Without Normalize — Position feeds directly into the checker.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_vector_math_example-normalize-texcoords-normalized.png" />
+<figcaption>
+<p><span class="caption-text">With Normalize — Position is normalized first, producing a radial pattern.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Normalize</em> scales a vector to length 1 while preserving its direction.
+When applied to world <em>Position</em> coordinates,
+it projects every point onto a unit sphere centered at the world origin:</p>
+<ul class="simple">
+<li><p>Place a grid plane and apply a checker texture.</p></li>
+<li><p>Without <em>Normalize</em>: plug the <em>Geometry</em> node’s <em>Position</em> directly
+into the checker — the pattern forms a uniform grid in world space.</p></li>
+<li><p>With <em>Normalize</em>: route <em>Position</em> through <em>Normalize</em> first — the pattern becomes denser near
+the center and stretched toward the outer edges, as if the grid is being mapped onto the surface of a sphere.</p></li>
+</ul>
+</section>
+<section id="procedural-gradient-with-distance">
+<h3>Procedural Gradient with Distance</h3>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_vector_math_example-distance-gradient.png" />
+<figcaption>
+<p><span class="caption-text">Procedural radial gradient with Distance.</span></p>
+</figcaption>
+</figure>
+<p><em>Distance</em> computes the Euclidean distance between two vectors, producing a scalar value:</p>
+<ul class="simple">
+<li><p>Plug <em>Geometry</em> → <em>Position</em> into Vector A.
+The second <em>Vector</em> input can be left at its default (0, 0, 0) to measure distance from the world origin.</p></li>
+<li><p>The output is 0 at the center and increases outward.</p></li>
+<li><p>Feed the result into a <em>Color Ramp</em> → <em>Emission</em> to produce a smooth radial gradient.</p></li>
+<li><p>This technique is the foundation for procedural spots, vignettes, proximity effects, and signed distance fields.</p></li>
+</ul>
+</section>
+<section id="reflecting-the-view-direction">
+<h3>Reflecting the View Direction</h3>
+<div class="table-wrapper colwidths-given docutils container" id="id6">
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Incoming direction (left) vs. reflected direction (right)</span></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_vector_math_example-reflect-incoming.png" />
+<figcaption>
+<p><span class="caption-text">Incoming direction mapped directly — near-uniform color.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_vector_math_example-reflect-reflected.png" />
+<figcaption>
+<p><span class="caption-text">Reflected direction — vibrant color bands from the surface normal.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Reflect</em> computes the bounce direction of a ray hitting a surface, using the surface normal as the mirror axis.
+The contrast between the incoming and reflected directions reveals how Reflect works:</p>
+<ul class="simple">
+<li><p>Place two UV Spheres side by side.</p></li>
+<li><p>On the left sphere: plug <em>Geometry</em> → <em>Incoming</em> through <em>Normalize</em> and
+remap it to RGB colors — the incoming direction varies smoothly across the surface,
+producing a near-uniform color.</p></li>
+<li><p>On the right sphere: route <em>Incoming</em> through <em>Reflect</em> (with <em>Normal</em> as B) first,
+then normalize and remap — the reflected direction changes more sharply across the surface,
+producing a varied, colorful pattern.</p></li>
+<li><p>The left sphere shows the unchanged viewing direction;
+the right sphere shows how Reflect redirects it based on the surface normal.</p></li>
+</ul>
+</section>
+</section>
+</section>

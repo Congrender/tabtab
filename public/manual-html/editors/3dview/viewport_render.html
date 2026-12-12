@@ -1,0 +1,99 @@
+<section id="viewport-render">
+<h1>Viewport Render</h1>
+<p>Viewport rendering lets you create quick preview renders from the current viewpoint
+(rather than from the active camera, as would be the case with a regular render).</p>
+<p>You can use <em>Viewport Render</em> to render both images and animations.</p>
+<p>Below is a comparison between the Viewport render and a final render using
+the Cycles Renderer.</p>
+<div class="table-wrapper docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Model by © 2016 pokedstudio.com</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_viewport-render_example-workbench-render.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_viewport-render_example-workbench-render.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Viewport render using Solid Mode.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_viewport-render_example-eevee-render.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_viewport-render_example-eevee-render.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Viewport render using Material Preview Mode.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_viewport-render_example-cycles-render.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_viewport-render_example-cycles-render.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Full render.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Viewport rendering only works for the Workbench and EEVEE render engines.
+It’s not supported for Cycles.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Disable overlays to get a render without “clutter” like rigs, empties and so on.</p>
+</div>
+<section id="settings">
+<h2>Settings</h2>
+<p>For the most part, <em>Viewport Render</em> uses the current viewport settings.
+Some settings are located in the properties of the render engine
+that is used to render the view.</p>
+<p>Solid mode uses the render settings of Workbench;
+Material Preview mode uses the render settings of EEVEE.</p>
+<p>Additionally, some output settings are used too:</p>
+<ul class="simple">
+<li><p>Resolution</p></li>
+<li><p>Aspect</p></li>
+<li><p>Output path</p></li>
+<li><p>File format</p></li>
+</ul>
+</section>
+<section id="rendering">
+<h2>Rendering</h2>
+<p>Activating <em>Viewport Render</em> will render from the current active view.
+This means that if you are not in an active camera view,
+a virtual camera is used to match the current perspective.
+To get an image from the camera point of view,
+enter the active camera view with <kbd class="kbd docutils literal notranslate">Numpad0</kbd>.</p>
+<p>As with a normal render, you can abort it with <kbd class="kbd docutils literal notranslate">Esc</kbd>.</p>
+<dl id="bpy-ops-render-opengl">
+<dt>Render a Still Image</dt><dd><p>To render a still image, use <span class="menuselection">3D Viewport ‣ View ‣ Render Viewport Preview</span>.</p>
+</dd>
+<dt>Render an Animation</dt><dd><p>To render an animation, use <span class="menuselection">3D Viewport ‣ View ‣ Render Playblast</span>.</p>
+</dd>
+<dt>Render Keyframes</dt><dd><p>To render an animation, but only those frames that have a keyframe, use
+<span class="menuselection">3D Viewport ‣ View ‣ Render Playblast on Keyframes</span>. This only renders those frames for which
+the selected objects have an animation key. The other frames are still written to the output, but will simply
+repeat the last-rendered frame.</p>
+<p>For example, when a six-frame animation is rendered, and the selected objects have a key on frames 3 and 5, the
+following frames will be output:</p>
+<ol class="arabic simple">
+<li><p>The 1st frame is always rendered.</p></li>
+<li><p>The 1st frame is repeated because there is no key on this frame.</p></li>
+<li><p>The 3rd frame is rendered.</p></li>
+<li><p>The 3rd frame is repeated because there is no key on this frame.</p></li>
+<li><p>The 5th frame is rendered.</p></li>
+<li><p>The 5th frame is repeated because there is no key on this frame.</p></li>
+</ol>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can limit the viewport render to a particular region with
+<a class="reference internal" href="?p=editors/3dview/navigate/regions.html#editors-3dview-navigate-render-region" data-mp="editors/3dview/navigate/regions.html"><span class="std std-ref">Render Regions</span></a>.</p>
+</div>
+</section>
+</section>

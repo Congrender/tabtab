@@ -1,0 +1,77 @@
+<section id="translate-node">
+<span id="bpy-types-compositornodetranslate"></span><span id="index-0"></span><h1>Translate Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Translate Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeTranslate.webp" />
+</figure>
+<p>The Translate node moves an image.</p>
+<p>Could also be used to add a 2D camera shake.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>X, Y</dt><dd><p>Used to move the input image horizontally and vertically.</p>
+</dd>
+</dl>
+<section id="sampling">
+<h3>Sampling</h3>
+<dl class="simple">
+<dt>Interpolation</dt><dd><p>Determines how pixel values are interpolated when scaling or transforming images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nearest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the value of the closest pixel with no smoothing.
+This is the fastest method and is well-suited for pixel art or low-resolution images
+where sharp, blocky edges are desirable.
+In animations, motion appears in single-pixel steps, which can cause visible jittering.</p>
+</dd>
+<dt class="field-even">Bilinear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Averages the values of surrounding pixels to create a smoother result than <em>Nearest</em>.
+Provides a good balance between performance and visual quality.</p>
+</dd>
+<dt class="field-odd">Bicubic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Computes a weighted average of a larger neighborhood of pixels for even smoother results.
+Ideal for photographic images or gradients where preserving fine detail is important.</p>
+</dd>
+<dt class="field-even">Anisotropic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts interpolation based on the direction and scale of the transformation.
+Helps reduce blurring or aliasing when scaling at steep angles or uneven resolutions,
+especially useful in textures viewed at oblique angles or in detailed 3D projections.</p>
+</dd>
+</dl>
+</dd>
+<dt>Extension X/Y</dt><dd><p>The extension mode applied to the X axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Clip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Areas outside of the image are filled with transparency.</p>
+</dd>
+<dt class="field-even">Extend<span class="colon">:</span></dt>
+<dd class="field-even"><p>Areas outside of the image are filled with the closest boundary pixel in the image.</p>
+</dd>
+<dt class="field-odd">Repeat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Areas outside of the image are filled with repetitions of the image.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output.</p>
+</dd>
+</dl>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<section id="interactive-gizmo">
+<h3>Interactive Gizmo</h3>
+<p>The Translate node provides an interactive gizmo for repositioning the image.
+Dragging the gizmo adjusts the <em>X</em> and <em>Y</em> inputs directly.</p>
+<p>The gizmo also works when multiple transformation nodes are connected in sequence,
+allowing the image position to be adjusted relative to preceding transformations.</p>
+<p>See <a class="reference internal" href="?p=compositing/usage.html#compositor-node-gizmos" data-mp="compositing/usage.html"><span class="std std-ref">Node Gizmos</span></a> for information on
+enabling and using gizmos in the Compositor and Image Editor.</p>
+</section>
+</section>
+</section>

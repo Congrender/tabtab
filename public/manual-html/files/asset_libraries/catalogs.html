@@ -1,0 +1,175 @@
+<section id="asset-catalogs">
+<span id="asset-libraries-catalogs"></span><h1>Asset Catalogs</h1>
+<p>Asset Catalogs help you to organize your assets. They look a little bit like file directories,
+but they are completely independent of the location of your blend-files.
+Assign each asset in a blend-file to its own catalog, or have one big catalog
+with all the assets of all the blend-files combined. It’s all up to you.</p>
+<p>Similar to <a class="reference internal" href="?p=scene_layout/collections/collections.html" data-mp="scene_layout/collections/collections.html"><span class="doc">Collections</span></a>, catalogs can be nested
+i.e. you can have a main catalog that contains several nested catalogs.
+For example, this allows you to have a catalog of assets for “Furniture”
+with sub-catalogs of “Tables”, “Chairs”, “Lamps”, etc…</p>
+<p>For more technical information,
+see <a class="reference external" href="https://developer.blender.org/docs/features/asset_system/backend/asset_catalogs/" target="_blank" rel="noopener">Asset Catalogs on the Blender Developer Documentation</a>.</p>
+<figure class="only-light align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/asset-browser-catalogs.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset-browser-catalogs.png" style="width: 640px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example file system and catalog structures.</span></p>
+</figcaption>
+</figure>
+<figure class="only-dark align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/asset-browser-catalogs_dark.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset-browser-catalogs_dark.png" style="width: 640px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example file system and catalog structures.</span></p>
+</figcaption>
+</figure>
+<section id="the-home-location-of-assets">
+<h2>The Home Location of Assets</h2>
+<p>There can be as many catalogs as you want, but <strong>an asset can be assigned to a single catalog</strong> at a time.
+This is similar to a file system, where a file is only in one directory
+(ignoring advanced things like symbolic links).</p>
+<p>Catalogs themselves can be nested and moved by dragging and dropping.
+Moving a catalog will not modify the assets it contains; they will simply move along
+to the new location of the catalog.</p>
+<p>Selecting a catalog in the Asset Browser will show all assets in that catalog and in child catalogs.
+So, in the preceding example, selecting <code class="docutils literal notranslate"><span class="pre">Characters/Ellie/Poses</span></code> will also show assets from
+<code class="docutils literal notranslate"><span class="pre">Characters/Ellie/Poses/Head</span></code> and <code class="docutils literal notranslate"><span class="pre">Characters/Ellie/Poses/Hands</span></code>.</p>
+</section>
+<section id="using-catalogs-to-extend-menus">
+<h2>Using Catalogs to Extend Menus</h2>
+<p>Some menus in Blender can be extended using assets. For example, the <em>Add Modifier</em> menu, or the <em>Add</em> menus
+in the Geometry Nodes Editor and Compositor. The catalog hierarchy will be used to define which submenu the
+assets will go to.</p>
+<p>So a compositing asset placed in a <span class="menuselection">My Compositor Assets ‣ Effects</span> catalog hierarchy means
+the asset will show up under <span class="menuselection">My Compositor Assets ‣ Effects</span> in the <em>Add</em> menu of the
+Compositor, for example.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Contents of top-level catalogs named “Geometry Nodes” or “Compositing” will be placed into the
+corresponding menus directly, skipping this top-level sub-menu. For example, geometry nodes assets stored
+in a  <span class="menuselection">Geometry Nodes ‣ Generate</span> catalog will be displayed under <em>Generate</em> in the
+<em>Add Modifier</em> menu, or the Geometry Node Editor’s <em>Add</em> menu.</p>
+<p>Assets directly placed inside <em>Compositing</em> or <em>Geometry Nodes</em> catalogs will show up under
+<em>Unassigned</em> in the menus.</p>
+</div>
+</section>
+<section id="creating-catalogs">
+<span id="bpy-ops-asset-catalog-new"></span><h2>Creating Catalogs</h2>
+<p>New catalogs can be created in the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>
+through <span class="menuselection">Header ‣ Catalog ‣ New Asset Catalog</span>.
+Once the catalog is created you can double <kbd class="kbd docutils literal notranslate">LMB</kbd> on its name in the
+<em>Source List</em> region of the editor to give the catalog a more descriptive name.
+Catalogs can also be created in this region by clicking the plus icon found at the top of the <a class="reference internal" href="?p=interface/controls/templates/tree_view.html#ui-tree-view" data-mp="interface/controls/templates/tree_view.html"><span class="std std-ref">Tree View</span></a>.</p>
+</section>
+<section id="assigning-an-asset">
+<h2>Assigning an Asset</h2>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-assign_catalog.png" />
+<figcaption>
+<p><span class="caption-text">Assigning a selection of “Scale material” assets to a catalog.</span></p>
+</figcaption>
+</figure>
+<p>To assign assets to a catalog, just select and drag the assets on top of the catalog.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can assign an asset to the “Unassigned” catalog,
+this will remove it from any existing catalogs.</p>
+</div>
+</section>
+<section id="saving-catalogs">
+<span id="bpy-ops-asset-catalogs-save"></span><h2>Saving Catalogs</h2>
+<p>Saving catalogs makes any edits to any catalogs permanent by writing the current set up to the asset library.
+Catalogs can be saved in the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>
+through <span class="menuselection">Header ‣ Catalog ‣ Save Asset Catalog</span>.
+Once the catalog is created you can double <kbd class="kbd docutils literal notranslate">LMB</kbd> on its name
+Catalogs can also be saved in the <em>Source List</em> region of the editor
+by clicking the save icon found at the top of the <a class="reference internal" href="?p=interface/controls/templates/tree_view.html#ui-tree-view" data-mp="interface/controls/templates/tree_view.html"><span class="std std-ref">Tree View</span></a>.</p>
+</section>
+<section id="components-of-a-catalog">
+<h2>Components of a Catalog</h2>
+<p>Each catalog consists of a <em>catalog path</em>, a <em>UUID</em>, and a <em>simple name</em>.
+Normally you would only deal with the catalog path; the rest is for internal Blender
+use and/or for emergency situations.</p>
+<section id="catalog-path">
+<h3>Catalog Path</h3>
+<p>The path of a catalog determines where in the catalog hierarchy the catalog is shown.
+Examples are <code class="docutils literal notranslate"><span class="pre">Characters/Ellie/Poses/Hand</span></code> or <code class="docutils literal notranslate"><span class="pre">Kitbash/City/Skyscrapers</span></code>,
+which would result in the following catalog tree.
+The highlighted catalog has path <code class="docutils literal notranslate"><span class="pre">Characters/Ellie/Poses/Hand</span></code>.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/asset-catalog-tree.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset-catalog-tree.png" style="width: 257px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example tree of asset catalogs.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="uuid">
+<h3>UUID</h3>
+<p>Each catalog has a <a class="reference external" href="https://en.wikipedia.org/wiki/Universally_unique_identifier" target="_blank" rel="noopener">UUID</a>,
+which is normally hidden from the user interface
+(enable Developer Extras and the experimental Asset Debug Info option to see them).
+This is what is stored in the asset, and what determines the “identity” of the catalog.
+As a result, a catalog can be renamed or moved around (i.e. you can change its path),
+and all assets that are contained in it will move along with it.
+This only requires a change to the catalog itself, and not to any asset blend-file.</p>
+</section>
+<section id="simple-name">
+<h3>Simple Name</h3>
+<p>Each catalog has an optional <em>simple name</em>. This name is stored along with the UUID in each asset.
+The purpose is to make it possible for humans to recognize the catalog the asset was assigned to,
+even when the <em>catalog definition file</em> (see below) is lost.</p>
+<p>Like the UUID, the simple name is normally hidden from the user interface.
+Enable Developer Extras in the interface preferences to make it visible in the Asset Browser.</p>
+</section>
+</section>
+<section id="catalog-definition-files">
+<span id="asset-catalog-definition-file"></span><h2>Catalog Definition Files</h2>
+<p>Asset catalogs are stored in Catalog Definition Files (CDFs). Blender 3.0 supports a single CDF per asset library.
+It is stored in <code class="docutils literal notranslate"><span class="pre">blender_assets.cats.txt</span></code> in the root directory of the asset library. If the file does not exist,
+Blender will create it when the catalogs are saved. When catalogs are changed, Blender updates that file, but also
+creates a backup of the previous state to a file named <code class="docutils literal notranslate"><span class="pre">blender_assets.cats.txt~</span></code>.</p>
+<section id="which-file-to-write-to">
+<h3>Which File to Write To</h3>
+<p>Asset catalogs can be saved independently of the blend-file; the catalog editor has its own “Save” button.</p>
+</section>
+<section id="format">
+<h3>Format</h3>
+<p>Catalog Definition Files (CDFs) are relatively simple text files, encoded in UTF-8.
+Each CDF consists of a version indicator, and a line of text per catalog.
+Each catalog line is colon-separated, of the form <code class="docutils literal notranslate"><span class="pre">{UUID}:{path}:{simple</span> <span class="pre">name}</span></code>.</p>
+</section>
+<section id="example">
+<h3>Example</h3>
+<p>This is an example of a valid catalog definition file:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># This is an Asset Catalog Definition file for Blender.</span>
+<span class="c1">#</span>
+<span class="c1"># Empty lines and lines starting with `#` will be ignored.</span>
+<span class="c1"># The first non-ignored line should be the version indicator.</span>
+<span class="c1"># Subsequent lines are of the format &quot;CATALOG_UUID:catalog/path/for/assets:simple catalog name&quot;</span>
+<span class="n">VERSION</span> <span class="mi">1</span>
+<span class="mi">313</span><span class="n">ea471</span><span class="o">-</span><span class="mi">7</span><span class="n">c81</span><span class="o">-</span><span class="mi">4</span><span class="n">de6</span><span class="o">-</span><span class="n">af81</span><span class="o">-</span><span class="n">fb04c3535d0e</span><span class="p">:</span><span class="n">catalog</span><span class="o">/</span><span class="n">without</span><span class="o">/</span><span class="n">simple</span><span class="o">/</span><span class="n">name</span><span class="p">:</span>
+<span class="n">ee9c7b60</span><span class="o">-</span><span class="mi">02</span><span class="n">f1</span><span class="o">-</span><span class="mi">4058</span><span class="o">-</span><span class="n">bed6</span><span class="o">-</span><span class="mi">539</span><span class="n">b8d2a6d34</span><span class="p">:</span><span class="n">character</span><span class="o">/</span><span class="n">Ellie</span><span class="o">/</span><span class="n">poselib</span><span class="p">:</span><span class="n">character</span><span class="o">-</span><span class="n">Ellie</span><span class="o">-</span><span class="n">poselib</span>
+<span class="n">cd66bf52</span><span class="o">-</span><span class="mi">58</span><span class="n">f4</span><span class="o">-</span><span class="mi">45</span><span class="n">cb</span><span class="o">-</span><span class="n">a4e2</span><span class="o">-</span><span class="n">dc0e0ee8f3fe</span><span class="p">:</span><span class="n">character</span><span class="o">/</span><span class="n">Ellie</span><span class="o">/</span><span class="n">poselib</span><span class="p">:</span><span class="n">character</span><span class="o">-</span><span class="n">Ellie</span>
+<span class="mi">4</span><span class="n">eb44ec6</span><span class="o">-</span><span class="mi">3424</span><span class="o">-</span><span class="mi">405</span><span class="n">b</span><span class="o">-</span><span class="mi">9782</span><span class="o">-</span><span class="n">ca006953e799</span><span class="p">:</span><span class="n">character</span><span class="o">/</span><span class="n">Ellie</span><span class="o">/</span><span class="n">poselib</span><span class="o">/</span><span class="n">white</span> <span class="n">space</span><span class="p">:</span><span class="n">character</span><span class="o">-</span><span class="n">Ellie</span><span class="o">-</span><span class="n">poselib</span><span class="o">-</span><span class="n">white</span> <span class="n">space</span>
+<span class="n">b63ed357</span><span class="o">-</span><span class="mi">2511</span><span class="o">-</span><span class="mi">4</span><span class="n">b96</span><span class="o">-</span><span class="mi">8728</span><span class="o">-</span><span class="mi">1</span><span class="n">b5a7093824c</span><span class="p">:</span><span class="n">character</span><span class="o">/</span><span class="n">Ružena</span><span class="o">/</span><span class="n">poselib</span><span class="p">:</span><span class="n">Ružena</span> <span class="n">pose</span> <span class="n">library</span>
+<span class="n">dcdee4df</span><span class="o">-</span><span class="mf">926e-4</span><span class="n">d72</span><span class="o">-</span><span class="n">b995</span><span class="o">-</span><span class="mi">33106983</span><span class="n">bb9a</span><span class="p">:</span><span class="n">character</span><span class="o">/</span><span class="n">Ružena</span><span class="o">/</span><span class="n">poselib</span><span class="o">/</span><span class="n">face</span><span class="p">:</span><span class="n">Ružena</span> <span class="n">face</span>
+<span class="n">fb698f2e</span><span class="o">-</span><span class="mf">9e2</span><span class="n">b</span><span class="o">-</span><span class="mi">4146</span><span class="o">-</span><span class="n">a539</span><span class="o">-</span><span class="mi">3</span><span class="n">af292d44899</span><span class="p">:</span><span class="n">character</span><span class="o">/</span><span class="n">Ružena</span><span class="o">/</span><span class="n">poselib</span><span class="o">/</span><span class="n">hand</span><span class="p">:</span><span class="n">Ružena</span> <span class="n">hands</span>
+</pre></div>
+</div>
+</section>
+<section id="valid-catalog-paths">
+<h3>Valid Catalog Paths</h3>
+<p>Catalog paths follow the following rules:</p>
+<ul class="simple">
+<li><p>All paths are absolute; there is no difference between <code class="docutils literal notranslate"><span class="pre">/a/b</span></code> and <code class="docutils literal notranslate"><span class="pre">a/b</span></code>.</p></li>
+<li><p>Only <code class="docutils literal notranslate"><span class="pre">/</span></code> as separator (no <code class="docutils literal notranslate"><span class="pre">\</span></code>; think less filesystem path and more URL).</p></li>
+<li><p>Not empty (it’s required for a valid catalog).</p></li>
+<li><p>No empty components (so not <code class="docutils literal notranslate"><span class="pre">a//b</span></code>; <code class="docutils literal notranslate"><span class="pre">a/b</span></code> is fine).</p></li>
+<li><p>Invalid characters: <code class="docutils literal notranslate"><span class="pre">:</span></code>, <code class="docutils literal notranslate"><span class="pre">\</span></code>.</p></li>
+<li><p>Paths are always interpreted as UTF-8.</p></li>
+</ul>
+</section>
+</section>
+</section>

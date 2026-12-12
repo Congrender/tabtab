@@ -1,0 +1,107 @@
+<section id="spline-ik">
+<h1>Spline IK</h1>
+<p>Spline IK is a constraint which aligns a chain of bones along a curve. By leveraging the ease
+and flexibility of achieving aesthetically pleasing shapes offered by curves and
+the predictability and well-integrated control offered by bones,
+Spline IK is an invaluable tool in the riggers’ toolbox.
+It is particularly well suited for rigging flexible body parts such as tails, tentacles,
+and spines, as well as inorganic items such as ropes.</p>
+<p>Full description of the settings for the spline IK can be found on
+the <a class="reference internal" href="?p=animation/constraints/tracking/spline_ik.html" data-mp="animation/constraints/tracking/spline_ik.html"><span class="doc">Spline IK</span></a> page.</p>
+<section id="basic-setup">
+<h2>Basic Setup</h2>
+<p>The Spline IK Constraint is not strictly an <em>Inverse Kinematics</em> method (i.e. IK Constraint),
+but rather a <em>Forward Kinematics</em> method (i.e. normal bone posing). However,
+it still shares some characteristics of the IK Constraint,
+such as operating on multiple bones, not being usable for Objects,
+and being evaluated after all other constraints have been evaluated. It should be noted that
+if a Standard IK chain and a Spline IK chain both affect a bone at the same time the Standard
+IK chain takes priority. Such setups are best avoided though,
+since the results may be difficult to control.</p>
+<p>To setup Spline IK,
+it is necessary to have a chain of connected bones and a curve to constrain these bones to:</p>
+<ol class="arabic simple">
+<li><p>With the last bone in the chain selected,
+add a <a class="reference internal" href="?p=animation/constraints/tracking/spline_ik.html" data-mp="animation/constraints/tracking/spline_ik.html"><span class="doc">Spline IK</span></a>
+Constraint from the Bone Constraints tab in the Properties.</p></li>
+<li><p>Set the <em>Chain Length</em> setting to the number of bones in the chain
+(starting from and including the selected bone) that should be influenced by the curve.</p></li>
+<li><p>Finally, set the <em>Target</em> field to the curve that should control the curve.</p></li>
+</ol>
+<p>Congratulations, the bone chain is now controlled by the curve.</p>
+</section>
+<section id="settings-and-controls">
+<h2>Settings and Controls</h2>
+<p>For the precise list of options, see <a class="reference internal" href="?p=animation/constraints/tracking/spline_ik.html" data-mp="animation/constraints/tracking/spline_ik.html"><span class="doc">Spline IK</span></a> constraint.
+This section is intended to introduce the workflow.</p>
+<section id="roll-control">
+<h3>Roll Control</h3>
+<p>To control the <a class="reference internal" href="?p=glossary/index.html#term-Roll" data-mp="glossary/index.html"><span class="xref std std-term">Roll</span></a> of the Spline IK chain,
+the standard methods of rotating the bones in the chain along their local Y axes still apply.
+For example, start at the farthest bone and simply rotate the bones in the chain around their
+local Y axes to adjust the roll of the chain from that point onward.</p>
+<p>Applying Copy Rotation constraints on the bones also works.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There are a couple of limitations to consider:</p>
+<ul class="simple">
+<li><p>Bones do not inherit a curve’s <a class="reference internal" href="?p=modeling/curves/editing/control_points.html#modeling-curve-tilt" data-mp="modeling/curves/editing/control_points.html"><span class="std std-ref">tilt</span></a> value to control their roll.</p></li>
+<li><p>There is no way of automatically creating a twisting effect
+where a dampened rotation is inherited up the chain.
+Consider using <a class="reference internal" href="?p=animation/armatures/bones/properties/bendy_bones.html" data-mp="animation/armatures/bones/properties/bendy_bones.html"><span class="doc">Bendy Bones</span></a> instead.</p></li>
+</ul>
+</div>
+</section>
+<section id="offset-controls">
+<h3>Offset Controls</h3>
+<p>The entire bone chain can be made to follow the shape of the curve while still being able to
+be placed at an arbitrary point in 3D space when the <em>Chain Offset</em> option is enabled.
+By default, this option is not enabled,
+and the bones will be made to follow the curve in its untransformed position.</p>
+</section>
+<section id="length-control">
+<h3>Length Control</h3>
+<p>The <em>Y Scale Mode</em> setting can be used to choose the way bones are scaled length-wise.
+The available options allow stretching the bone chain to fit the curve, using the pre-IK
+scaling, or doing neither. In addition, the scale of the curve Object affects the result.</p>
+</section>
+<section id="thickness-controls">
+<h3>Thickness Controls</h3>
+<p>The thickness of the bones in the chain is controlled using the constraint’s <em>XZ Scale Mode</em> setting.
+This setting determines the method used for determining the scaling on
+the X and Z axes of each bone in the chain.</p>
+<p>The available modes are:</p>
+<dl class="simple">
+<dt>None</dt><dd><p>This option keeps the X and Z scaling factors as 1.0.</p>
+</dd>
+<dt>Volume Preserve</dt><dd><p>The X and Z scaling factors are taken as the inverse of the Y scaling factor (length of the bone),
+maintaining the ‘volume’ of the bone.</p>
+</dd>
+<dt>Bone Original</dt><dd><p>This options just uses the X and Z scaling factors the bone would have after being evaluated in the standard way.</p>
+</dd>
+</dl>
+<p>In addition to these modes, there is an option, <em>Use Curve Radius</em>.
+When this option is enabled, the average radius of the radii of the points on the curve where
+the joints of each bone are placed, are used to derive X and Z scaling factors.
+This allows the scaling effects, determined using the modes above,
+to be tweaked as necessary for artistic control.</p>
+</section>
+</section>
+<section id="tips-for-nice-setups">
+<h2>Tips for Nice Setups</h2>
+<ul class="simple">
+<li><p>For optimal deformations, it is recommended that the bones are roughly the same length,
+and that they are not too long, to facilitate a better fit to the curve.
+Also, bones should ideally be created in a way that follows the shape of the curve in its ‘rest pose’ shape,
+to minimize the problems in areas where the curve has sharp bends
+which may be especially noticeable when stretching is disabled.</p></li>
+<li><p>For control of the curve, it is recommended that hooks (in particular, Bone Hooks)
+are used to control the control points of the curve, with one hook per control point.
+In general, only a few control points should be needed for the curve
+(e.g. one for every 3-5 bones offers decent control).</p></li>
+<li><p>The type of curve used does not really matter,
+as long as a path can be extracted from it that could also be used by the Follow Path Constraint.
+This really depends on the level of control required from the hooks.</p></li>
+</ul>
+</section>
+</section>

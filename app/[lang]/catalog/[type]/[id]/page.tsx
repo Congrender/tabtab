@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, ExternalLink, GraduationCap, Quote, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, BookOpen, BookOpenText, ExternalLink, GraduationCap, Quote, SlidersHorizontal } from "lucide-react";
 import Icon from "@/components/Icon";
 import KeyPhrase from "@/components/KeyPhrase";
 import TrackVisit from "@/components/TrackVisit";
@@ -9,7 +9,7 @@ import LessonDoneMark from "@/components/LessonDoneMark";
 import { entryOf, getEntries, lessonsForEntry, topicsForEntry } from "@/lib/catalog";
 import { catalogType, catalogTypes, catLabel } from "@/lib/catalog-shared";
 import { getLessons } from "@/lib/content";
-import { MANUAL_BASE } from "@/lib/manual-shared";
+import { MANUAL_BASE, readerHref } from "@/lib/manual-shared";
 import { LANGS, type Lang } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
 
@@ -101,10 +101,12 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
         )}
 
         <section>
-          <a href={href} target="_blank" rel="noopener" className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 font-semibold text-on-accent hover:opacity-90">
-            {t(lang, "cat_open_manual")} <ExternalLink size={16} aria-hidden />
+          <Link href={readerHref(lang, e.path)} className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 font-semibold text-on-accent hover:opacity-90">
+            <BookOpenText size={16} aria-hidden /> {t(lang, "cat_open_manual")}
+          </Link>
+          <a href={href} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-muted hover:text-ink">
+            {e.path.replace(/\.html$/, "")} <ExternalLink size={11} aria-hidden />
           </a>
-          <p className="mt-2 font-mono text-[11px] text-muted">{e.path.replace(/\.html$/, "")}</p>
           <p className="mt-4 text-[12px] leading-[18px] text-muted">{t(lang, "cat_credit")}</p>
         </section>
       </div>

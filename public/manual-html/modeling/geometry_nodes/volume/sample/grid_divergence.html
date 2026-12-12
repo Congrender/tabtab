@@ -1,0 +1,44 @@
+<section id="grid-divergence-node">
+<span id="bpy-types-geometrynodegriddivergence"></span><span id="index-0"></span><h1>Grid Divergence Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Divergence node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridDivergence.webp" />
+</figure>
+<p>The <em>Grid Divergence</em> node computes the <strong>divergence</strong> of a vector field stored
+in a voxel grid. Divergence measures how much a field is “spreading out” or
+“converging” at each point, representing the net flow entering or leaving a
+voxel.</p>
+<p>A positive divergence value indicates that the field is expanding outward
+from that voxel (acting as a source), while a negative value indicates that the
+field is converging inward (acting as a sink). A divergence near zero means
+the field is locally balanced, with equal flow in and out.</p>
+<p>This operator is commonly used in fluid and smoke simulation workflows, where
+it helps enforce incompressibility or visualize the flow behavior of vector
+fields such as velocity grids.</p>
+<p>Mathematically, for a 3D vector field <span class="math notranslate nohighlight">\(\mathbf{F} = (F_x, F_y, F_z)\)</span>,
+the divergence is defined as:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\nabla \cdot \mathbf{F} =
+\frac{\partial F_x}{\partial x} +
+\frac{\partial F_y}{\partial y} +
+\frac{\partial F_z}{\partial z}\]</div>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input vector grid whose divergence will be calculated.
+The grid must store 3D vector values, such as a velocity or directional
+field.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Divergence</dt><dd><p>A float grid representing the divergence of the input field.</p>
+<p>Positive values correspond to regions where vectors spread apart (sources),
+while negative values represent regions where vectors converge (sinks).</p>
+</dd>
+</dl>
+</section>
+</section>

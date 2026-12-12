@@ -1,0 +1,129 @@
+<section id="mix-color-node">
+<h1>Mix Color Node</h1>
+<p>The <em>Mix Node</em> mixes values, colors and vectors inputs
+using a factor to control the amount of interpolation.
+The <em>Color</em> mode has additional blending modes.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Mix Node." src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_mix_node.jpg" />
+</figure>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Controls the amount of mixing between the <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code> inputs.</p>
+</dd>
+<dt>A/B</dt><dd><p>The two inputs that are mixed together.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Data Type</dt><dd><p>The data type that is used for mixing.
+The node supports float, vector, color, and rotation data types.</p>
+</dd>
+<dt>Factor Mode (Vector only)</dt><dd><p>The factor mode can be set to <em>Uniform</em> and <em>Non-Uniform</em>.
+In uniform mode, a single float controls the factor.
+In non-uniform mode, a vector controls the factor for
+each XYZ channel separately.</p>
+</dd>
+<dt>Mix (Color only)</dt><dd><p>The Blend modes can be selected in the select menu.
+See <a class="reference internal" href="?p=glossary/index.html#term-Color-Blend-Modes" data-mp="glossary/index.html"><span class="xref std std-term">Color Blend Modes</span></a> for details on each blending mode.</p>
+<p>Add, Subtract, Multiply, Screen, Divide, Difference,
+Darken, Lighten, Overlay, Color Dodge, Color Burn,
+Hue, Saturation, Value, Color, Soft Light, Linear Light</p>
+</dd>
+<dt>Clamp Factor</dt><dd><p>Limit the factor value between 0.0 and 1.0. If this option is
+unchecked then the node operates using <em>Extrapolation</em>.</p>
+</dd>
+<dt>Clamp Result (Color only)</dt><dd><p>Limit the Result to the range between 0.0 and 1.0.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Result</dt><dd><p>Output the result of the mix using the data type selected.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>Below are examples of blending modes, as well as some practical use cases.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_blend-modes.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_blend-modes.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Blending a colored pattern with a flat color (top row) and a circular mask (bottom row).</span></p>
+</figcaption>
+</figure>
+<section id="fixing-overexposure">
+<h3>Fixing overexposure</h3>
+<p>The Compositing setup below shows how to fix an overexposed render by
+darkening it and increasing contrast.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_contrast-enhancement.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_contrast-enhancement.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example node setup showing two RGB Curves nodes and a Mix node for composition.</span></p>
+</figcaption>
+</figure>
+<p>The top <a class="reference internal" href="?p=compositing/types/color/adjust/rgb_curves.html" data-mp="compositing/types/color/adjust/rgb_curves.html"><span class="doc">RGB Curves Node</span></a> darkens the image by linearly scaling each
+color value to a smaller one.</p>
+<p>The bottom curve node increases contrast by making small values smaller and large values larger.</p>
+<p>Finally, the Mix node blends the two together.</p>
+</section>
+<section id="watermark-images">
+<h3>Watermark Images</h3>
+<p>In the old days, a pattern was pressed into the paper mush as it dried,
+creating a mark that identified who made the paper and where it came from.
+The mark was barely perceptible except in just the right light.
+Probably the first form of subliminal advertising.</p>
+<p>Nowadays, people watermark their images to identify them as personal intellectual property,
+for subliminal advertising of the author or hosting service,
+or simply to track their image’s proliferation throughout the web.</p>
+<p>Blender provides a complete set of tools for you to both encode your watermark
+and to tell if an image has your watermark.</p>
+<section id="encoding-your-watermark-in-an-image">
+<h4>Encoding your Watermark in an Image</h4>
+<p>First, construct your own personal watermark.
+You can use your name, a word, or a shape or image not easily replicated.
+While neutral gray works best using the encoding method suggested,
+you are free to use other colors or patterns.
+It can be a single pixel or a whole gradient; it is up to you.</p>
+<p>In the example below, we are encoding the watermark in a specific location
+in the image using the <em>Translate</em> node;
+this helps later because we only have to look at a specific location for the mark.
+We then use the <em>RGB to BW node</em> to convert the color image to grayscale numbers,
+which we then feed into the <em>Map Range</em> node to reduce the mark to one-tenth of
+its original intensity.</p>
+<p>The <em>Add</em> node (<em>Mix</em> node with blending mode <em>Add</em>) adds the corresponding pixels,
+making the ones containing the mark ever-so-slightly brighter.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-encode.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-encode.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Embedding a watermark in an image.</span></p>
+</figcaption>
+</figure>
+<p>Of course, if you <em>want</em> people to notice your mark, do not scale it so much,
+or make it a contrasting color. There are also many other ways,
+using other mix settings and fancier rigs. Feel free to experiment!</p>
+</section>
+<section id="decoding-an-image-for-your-watermark">
+<h4>Decoding an Image for your Watermark</h4>
+<p>When you see an image that you think might be yours,
+use the node tree below to compare it to your stock image (non-watermarked original).
+In this tree, the <em>Mix</em> node is set to Difference,
+and the <em>Map Value</em> node amplifies any difference.
+You can see how the original mark clearly stands out.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-decode.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-decode.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Checking an image for your watermark.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>
+</section>

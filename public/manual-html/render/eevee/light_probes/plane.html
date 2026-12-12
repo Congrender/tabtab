@@ -1,0 +1,74 @@
+<section id="light-probe-plane">
+<span id="bpy-types-lightprobeplane"></span><h1>Light Probe Plane</h1>
+<p>A light probe plane records the light incoming from a single direction for all visible points on a plane.
+The specular reflection direction is the only one currently available.</p>
+<p>This type of light probe is suited to smooth planar surfaces.</p>
+<p>Each visible planar light probe increases the render time as the scene needs to be rendered for
+each of them.</p>
+<p>Light probe planes only work when the ray tracing method is set to <code class="docutils literal notranslate"><span class="pre">Screen-Trace</span></code>.
+When enabled, they accelerate the tracing process and complete the missing data from the screen space ray tracing.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Reflections and volumetrics are not supported inside Light probe planes.</p>
+</div>
+<section id="placement">
+<h2>Placement</h2>
+<p>If Backface Culling is not enabled, snapping the light probe plane to the planar surface
+will effectively capture the underside of the surface.</p>
+<p>You can manually move the light probe plane above the surface enough for it to not appear in the capture.
+Alternatively you can disable the light probe visibility in the object visibility panel.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Data ‣ Probe</span></p>
+</dd>
+</dl>
+</div>
+<dl id="bpy-types-lightprobe-influence-distance">
+<dt>Distance</dt><dd><p>A probe object only influences the lighting of surfaces inside its influence zone.
+This influence zone is defined by the distance parameter and the object’s scale.</p>
+<p>For light probe planes, the influence distance is the distance from the plane.
+Only surfaces whose normals are aligned with the Reflection Plane will receive the captured reflection.</p>
+</dd>
+</dl>
+<dl id="bpy-types-lightprobe-parallax-distance">
+<dt>Parallax</dt><dd><p>Controls the amount of parallax applied to reflections on
+<a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-surface-render-method" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Blended materials</span></a> and
+<a class="reference internal" href="?p=render/shader_nodes/color/shader_to_rgb.html" data-mp="render/shader_nodes/color/shader_to_rgb.html"><span class="doc">Shader To RGB evaluation</span></a>.</p>
+<p>Increasing this value enhances the perceived depth of reflections,
+while lower values produce a flatter, less distorted result.</p>
+</dd>
+</dl>
+<section id="capture">
+<h3>Capture</h3>
+<dl class="simple">
+<dt>Clipping Offset</dt><dd><p>Define how far below the plane the near clip is when capturing the scene.
+Increasing this can fix reflection contact problems.</p>
+</dd>
+</dl>
+</section>
+<section id="viewport-display">
+<h3>Viewport Display</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Data ‣ Viewport Display</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple">
+<dt>Arrow Size</dt><dd><p>Size of the arrow showing the reflection plane normal.</p>
+</dd>
+<dt>Capture</dt><dd><p>Show the captured reflected image onto a fully reflective plane in the 3D Viewport.</p>
+</dd>
+<dt>Influence</dt><dd><p>Show the influence bounds in the 3D Viewport.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

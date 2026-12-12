@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { BookOpenText, ExternalLink } from "lucide-react";
 import type { Lang, NewsItem } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
-import { MANUAL_BASE } from "@/lib/manual-shared";
+import { readerHref } from "@/lib/manual-shared";
 
 const NOTES = "https://developer.blender.org/docs/release_notes/5.3/";
 
@@ -38,9 +38,9 @@ export default function NewsView({ lang, items, labels }: { lang: Lang; items: N
                     {labels[n.link]} →
                   </Link>
                 )}
-                <a href={MANUAL_BASE + n.doc} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-muted hover:text-ink">
-                  {t(lang, "nw_page")} <ExternalLink size={12} aria-hidden />
-                </a>
+                <Link href={readerHref(lang, n.doc)} className="inline-flex items-center gap-1 text-muted hover:text-ink">
+                  <BookOpenText size={12} aria-hidden /> {t(lang, "nw_page")}
+                </Link>
               </div>
             </article>
           )

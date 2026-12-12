@@ -1,0 +1,104 @@
+<section id="image-kernels">
+<h1>Image Kernels</h1>
+<p>An <em>image kernel</em> is a small matrix of numeric values used to process an image by applying a
+mathematical operation known as <em>convolution</em>.
+Each value in the kernel defines how much neighboring pixels contribute to the output pixel’s value.</p>
+<p>Kernels are a fundamental concept in image processing and are used to perform operations such as
+blurring, sharpening, and edge detection.
+They determine how pixel neighborhoods are weighted and combined to produce new image details.</p>
+<section id="concept">
+<h2>Concept</h2>
+<p>When an image is convolved with a kernel, the kernel is centered over each pixel in the image.
+Each pixel in the neighborhood is multiplied by the corresponding kernel value, and the results
+are summed to form the output pixel color.
+The process repeats for every pixel in the image.</p>
+<p>The kernel values can be positive, negative, or fractional,
+and their pattern determines the effect produced.</p>
+</section>
+<section id="common-examples">
+<h2>Common Examples</h2>
+<p>Below are a few common kernels and their uses:</p>
+<section id="blur">
+<h3>Blur</h3>
+<p>A simple blur can be achieved with evenly weighted positive values.
+For example, a 3x3 average blur kernel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="mi">1</span><span class="o">/</span><span class="mi">9</span>  <span class="mi">1</span><span class="o">/</span><span class="mi">9</span>  <span class="mi">1</span><span class="o">/</span><span class="mi">9</span>
+<span class="mi">1</span><span class="o">/</span><span class="mi">9</span>  <span class="mi">1</span><span class="o">/</span><span class="mi">9</span>  <span class="mi">1</span><span class="o">/</span><span class="mi">9</span>
+<span class="mi">1</span><span class="o">/</span><span class="mi">9</span>  <span class="mi">1</span><span class="o">/</span><span class="mi">9</span>  <span class="mi">1</span><span class="o">/</span><span class="mi">9</span>
+</pre></div>
+</div>
+<p>This softens the image by averaging neighboring pixels.</p>
+</section>
+<section id="sharpen">
+<h3>Sharpen</h3>
+<p>A sharpening kernel enhances contrast at edges by emphasizing differences
+between the center pixel and its neighbors:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span> <span class="mi">0</span>  <span class="o">-</span><span class="mi">1</span>   <span class="mi">0</span>
+<span class="o">-</span><span class="mi">1</span>   <span class="mi">5</span>  <span class="o">-</span><span class="mi">1</span>
+ <span class="mi">0</span>  <span class="o">-</span><span class="mi">1</span>   <span class="mi">0</span>
+</pre></div>
+</div>
+</section>
+<section id="edge-detection">
+<h3>Edge Detection</h3>
+<p>Edge detection kernels highlight transitions in brightness by measuring differences between
+adjacent pixels.
+For example, the <em>Laplacian</em> kernel:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span> <span class="mi">0</span>  <span class="o">-</span><span class="mi">1</span>   <span class="mi">0</span>
+<span class="o">-</span><span class="mi">1</span>   <span class="mi">4</span>  <span class="o">-</span><span class="mi">1</span>
+ <span class="mi">0</span>  <span class="o">-</span><span class="mi">1</span>   <span class="mi">0</span>
+</pre></div>
+</div>
+<p>Or the <em>Sobel</em> kernel (horizontal edges):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="o">-</span><span class="mi">1</span>  <span class="o">-</span><span class="mi">2</span>  <span class="o">-</span><span class="mi">1</span>
+ <span class="mi">0</span>   <span class="mi">0</span>   <span class="mi">0</span>
+ <span class="mi">1</span>   <span class="mi">2</span>   <span class="mi">1</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="normalization">
+<h2>Normalization</h2>
+<p>Often, kernels are normalized so that the sum of all values equals 1.
+This prevents overall brightening or darkening of the image.
+For example, dividing each element of a blur kernel by the total sum of all values ensures
+consistent brightness after convolution.</p>
+</section>
+<section id="creating-a-kernel-in-the-compositor">
+<h2>Creating a Kernel in the Compositor</h2>
+<p>Kernels can be created directly inside the compositor using Blender’s existing nodes,
+without the need for an external image.</p>
+<p>This approach is useful for designing procedural or parameterized filters, blurs,
+and glare patterns that can be modified interactively.</p>
+<ol class="arabic">
+<li><p><strong>Start with a Constant Image</strong>
+Use an <a class="reference internal" href="?p=compositing/types/input/image.html" data-mp="compositing/types/input/image.html"><span class="doc">Image Node</span></a> set to a small resolution,
+such as 9x9 or 15x15 pixels.
+Alternatively, generate a solid color using a <a class="reference internal" href="?p=compositing/types/input/constant/rgb.html" data-mp="compositing/types/input/constant/rgb.html"><span class="doc">RGB</span></a> node.</p></li>
+<li><p><strong>Shape the Kernel</strong>
+Modify the pixel values to define the kernel weights:</p>
+<ul class="simple">
+<li><p>Use the <a class="reference internal" href="?p=compositing/types/mask/ellipse_mask.html" data-mp="compositing/types/mask/ellipse_mask.html"><span class="doc">Ellipse Mask</span></a> or
+<a class="reference internal" href="?p=compositing/types/filter/blur/blur.html" data-mp="compositing/types/filter/blur/blur.html"><span class="doc">Blur</span></a> nodes to create soft, circular falloffs.</p></li>
+<li><p>Combine multiple masks with <a class="reference internal" href="?p=compositing/types/color/mix_color.html" data-mp="compositing/types/color/mix_color.html"><span class="doc">Mix</span></a> nodes to form
+complex or directional shapes (for example, a star or streak pattern).</p></li>
+</ul>
+<p>Scale the overall strength using a <a class="reference internal" href="?p=compositing/types/utilities/math/math.html" data-mp="compositing/types/utilities/math/math.html"><span class="doc">Math</span></a> node
+in <em>Multiply</em> mode, or normalize the kernel values by dividing by their total sum.</p>
+</li>
+<li><p><strong>Feed into the Convolve Node</strong>
+Connect the resulting procedural image to the <em>Kernel</em> input of the
+<a class="reference internal" href="?p=compositing/types/filter/convolve.html" data-mp="compositing/types/filter/convolve.html"><span class="doc">Convolve Node</span></a>.
+The pattern and brightness of this image directly control the convolution effect.</p></li>
+</ol>
+<section id="tips">
+<h3>Tips</h3>
+<ul class="simple">
+<li><p>Small images (under 20x20 pixels) produce efficient, responsive kernels.</p></li>
+<li><p>Use <em>Normalize Kernel</em> in the <em>Convolve</em> node to maintain brightness balance automatically.</p></li>
+<li><p>Animated masks or procedural noise patterns can be used to create dynamic or flickering filter effects.</p></li>
+<li><p>Kernels with positive and negative values can be used to emphasize edges or textures.</p></li>
+</ul>
+</section>
+</section>
+</section>

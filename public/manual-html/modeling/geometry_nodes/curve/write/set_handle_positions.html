@@ -1,0 +1,67 @@
+<section id="set-handle-positions-node">
+<span id="bpy-types-geometrynodesetcurvehandlepositions"></span><span id="index-0"></span><h1>Set Handle Positions Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Set Handle Positions node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSetCurveHandlePositions.webp" />
+</figure>
+<p>The <em>Set Handle Positions</em> node sets the positions for the handles of <a class="reference internal" href="?p=modeling/curves/structure.html#curve-bezier" data-mp="modeling/curves/structure.html"><span class="std std-ref">Bézier curves</span></a>.
+They can be used to alter the generated shape of the curve.
+The input node for this data is the <a class="reference internal" href="?p=modeling/geometry_nodes/curve/read/curve_handle_positions.html" data-mp="modeling/geometry_nodes/curve/read/curve_handle_positions.html"><span class="doc">Curve Handle Positions Node</span></a>.
+See the <a class="reference internal" href="?p=modeling/curves/structure.html#curve-bezier-handle-type" data-mp="modeling/curves/structure.html"><span class="std std-ref">Bézier curves</span></a> page for more details.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the position is changed, <em>Auto</em> handle types will be converted to <em>Aligned</em>, and <em>Vector</em> handle
+types will be converted to <em>Free</em>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The left and right handles cannot be changed at the same time with this node. That is because it would
+break the alignment for left and right handles at the same control point.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Curve</dt><dd><p>Standard geometry input, containing curves.</p>
+</dd>
+<dt>Selection</dt><dd><p>Whether or not to change the handle position on each control point.
+True values mean the resolution will be changed, false values mean
+the resolution will remain the same.</p>
+</dd>
+<dt>Position</dt><dd><p>The new handle position.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The handle positions are the global position of the handle, they are not relative to
+the position of the corresponding control point.</p>
+</div>
+<dl class="simple">
+<dt>Offset</dt><dd><p>An optional translation for each handle. This is evaluated at the same time as the <em>Position</em> input,
+meaning that fields evaluated for it will not reflect the changed position.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Left / Right</dt><dd><p>Whether to set the handle position of the left or right handle.
+The <em>Left</em> handle is closer to the start of the spline, and the <em>Right</em> handle is closer to the end.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Curve</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_curve_set-handle-positions_example.png" />
+</figure>
+<p>Here, the handles are adjusted to the same position as the control points, but offset down in
+the Z direction slightly. With the <a class="reference internal" href="?p=modeling/geometry_nodes/curve/write/set_spline_type.html" data-mp="modeling/geometry_nodes/curve/write/set_spline_type.html"><span class="doc">Set Spline Type Node</span></a>,
+the curve can be a poly spline in Edit Mode, to make adjustment simpler for the user of the node group.</p>
+</section>
+</section>

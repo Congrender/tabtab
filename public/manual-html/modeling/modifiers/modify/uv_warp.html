@@ -1,0 +1,52 @@
+<section id="uv-warp-modifier">
+<span id="bpy-types-uvwarpmodifier"></span><span id="index-0"></span><h1>UV Warp Modifier</h1>
+<p>The <em>UV Warp</em> modifier transforms an object’s UV map based on values or two objects.
+Its purpose is to give you direct control over the object’s UVs in the 3D Viewport,
+allowing you to directly move, rotate, and scale existing UV coordinates
+using defined values or a controller object or bone.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_uv-warp_panel.png" />
+</figure>
+<dl>
+<dt>UV Map</dt><dd><p>Which UV map to modify; if not set it defaults to the active rendering layer.</p>
+</dd>
+<dt>UV Center</dt><dd><p>The center point of the UV map to use when applying scale or rotation.
+With (0, 0) at the bottom left and (1, 1) at the top right.</p>
+</dd>
+<dt>Axis U, V</dt><dd><p>The axes to use when mapping the 3D coordinates into 2D.</p>
+</dd>
+<dt>Object From, To</dt><dd><p>The two objects used to define the transformation. See <a class="reference internal" href="#usage">Usage</a> below.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>The vertex group can be used to scale the influence of the transformation per vertex.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="transform">
+<h3>Transform</h3>
+<dl class="simple">
+<dt>Offset</dt><dd><p>Amount to move the UV map.</p>
+</dd>
+<dt>Scale</dt><dd><p>Amount to scale the UV map.</p>
+</dd>
+<dt>Rotation</dt><dd><p>Amount to rotate the UV map.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>How the UVs are warped is determined by the difference between the transforms (location, rotation and scale)
+of the <em>from</em> and <em>to</em> objects.</p>
+<p>If the <em>to</em> object has the same transforms as the <em>from</em> object, the UVs will not be changed.</p>
+<p>Assuming the <em>UV Axis</em> of the modifier is X/Y and the scale of the objects is (1, 1, 1), if the <em>to</em> object is
+one unit away from the <em>from</em> object on the X axis, the UVs will be transformed on the U axis (horizontally)
+by one full UV space (the entire width of the image).</p>
+</section>
+</section>

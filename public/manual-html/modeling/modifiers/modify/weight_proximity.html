@@ -1,0 +1,126 @@
+<section id="vertex-weight-proximity-modifier">
+<span id="bpy-types-vertexweightproximitymodifier"></span><span id="index-0"></span><h1>Vertex Weight Proximity Modifier</h1>
+<p>This modifier sets the weights of the given vertex group,
+based on the distance between the object (or its vertices),
+and another target object (or its geometry).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This modifier does implicit clamping of weight values in the standard (0.0 to 1.0) range.
+All values below 0.0 will be set to 0.0, and all values above 1.0 will be set to 1.0.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can view the modified weights in Weight Paint Mode.
+This also implies that you will have to disable the <em>Vertex Weight Proximity</em> modifier
+if you want to see the original weights of the vertex group you are editing.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-proximity_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-proximity_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Vertex Weight Proximity modifier panel.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Vertex Group</dt><dd><p>The vertex group to affect.</p>
+</dd>
+<dt>Target Object</dt><dd><p>The object from which to compute distances.</p>
+</dd>
+<dt>Proximity Mode</dt><dd><p>Defines how distances are measured.</p>
+<dl class="field-list">
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the distance between the modified object origin and the target object origin.</p>
+<p>All affected vertices receive the same weight value.</p>
+</dd>
+<dt class="field-even">Geometry<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the distance between each vertex and the target object’s geometry.</p>
+</dd>
+</dl>
+</dd>
+<dt>Geometry <span class="guilabel">Geometry Mode</span></dt><dd><p>Defines which geometric elements of the target object are used when computing distances.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Vertex<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the distance to the nearest vertex of the target object.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the distance to the nearest edge of the target object.</p>
+</dd>
+<dt class="field-odd">Face<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the distance to the nearest face of the target object.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When multiple geometry types are enabled, the shortest distance is used.</p>
+<p>If the target object has no geometry, such as an empty or camera,
+the object origin is used instead.</p>
+</div>
+</dd>
+<dt>Lowest</dt><dd><p>Distance value mapped to a weight of <code class="docutils literal notranslate"><span class="pre">0.0</span></code>.</p>
+</dd>
+<dt>Highest</dt><dd><p>Distance value mapped to a weight of <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><em>Lowest</em> can be set above <em>Highest</em> to reverse the mapping.</p>
+</div>
+<dl class="simple">
+<dt>Normalize Weights</dt><dd><p>Scale the weights in the vertex group to keep the relative weight
+but the lowest and highest values follow the full 0 - 1 range.</p>
+</dd>
+</dl>
+<section id="falloff">
+<h3>Falloff</h3>
+<dl class="simple">
+<dt>Type</dt><dd><p>Defines how distances are converted into weight values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a direct linear mapping.</p>
+</dd>
+<dt class="field-even">Custom Curve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a user-defined curve for the mapping.</p>
+</dd>
+<dt class="field-odd">Sharp<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates a sharper transition.</p>
+</dd>
+<dt class="field-even">Smooth<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates a smoother transition.</p>
+</dd>
+<dt class="field-odd">Root<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Biases the mapping toward higher values.</p>
+</dd>
+<dt class="field-even">Sphere<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates a rounded spherical-style falloff.</p>
+</dd>
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Assigns random weights to vertices.</p>
+</dd>
+<dt class="field-even">Median Step<span class="colon">:</span></dt>
+<dd class="field-even"><p>Produces binary weights of either <code class="docutils literal notranslate"><span class="pre">0.0</span></code> or <code class="docutils literal notranslate"><span class="pre">1.0</span></code>,
+using <code class="docutils literal notranslate"><span class="pre">0.5</span></code> as the threshold.</p>
+</dd>
+</dl>
+</dd>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the falloff.</p>
+</dd>
+</dl>
+</section>
+<section id="influence">
+<h3>Influence</h3>
+<p>Those settings are the same for the three <em>Vertex Weight</em> modifiers,
+see the <a class="reference internal" href="?p=modeling/modifiers/modify/weight_edit.html#modeling-modifiers-weight-edit-influence-mask-options" data-mp="modeling/modifiers/modify/weight_edit.html"><span class="std std-ref">Vertex Weight Edit modifier</span></a> page.</p>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>This example shows the usage of distance from a target object to dynamically control
+a <a class="reference internal" href="?p=modeling/modifiers/deform/wave.html" data-mp="modeling/modifiers/deform/wave.html"><span class="doc">Wave</span></a> modifier with a modified vertex group:</p>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/579d7bd1-3f25-4441-ad7e-2d52667845c1?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><p><a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:ManModifiersWeightVGroupEx.blend" target="_blank" rel="noopener">The blend-file</a>,
+TEST_1 scene.</p>
+</section>
+</section>

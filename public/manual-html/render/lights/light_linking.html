@@ -1,0 +1,49 @@
+<section id="light-linking">
+<span id="bpy-types-object-light-linking"></span><h1>Light Linking</h1>
+<p>With light linking, you can set up lights that only illuminate specific objects in the scene.
+Shadow linking additionally gives control over which objects block the light (cast shadows).</p>
+<p>This adds more artistic control by breaking the laws of physics. For example, you could
+have a rim light that <em>only</em> illuminates a character in a scene (light linking) and is
+not blocked by any objects in the scene (shadow linking).</p>
+<section id="setup">
+<h2>Setup</h2>
+<ul class="simple">
+<li><p>Select the light or emissive mesh object and go to the
+<a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#render-cycles-object-light-linking-settings" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Cycles Shading panel</span></a> or
+<a class="reference internal" href="?p=render/eevee/object_settings/object_data.html#render-eevee-object-light-linking-settings" data-mp="render/eevee/object_settings/object_data.html"><span class="std std-ref">EEVEE Shading panel</span></a>.</p></li>
+<li><p>Create a new light/shadow linking collection.</p></li>
+<li><p>Drag &amp; drop objects or collections from the <a class="reference internal" href="?p=editors/outliner/introduction.html" data-mp="editors/outliner/introduction.html"><span class="doc">Outliner</span></a>
+onto the list.</p></li>
+</ul>
+<p>You can also use the <a class="reference internal" href="?p=scene_layout/object/editing/link_transfer/link_data.html" data-mp="scene_layout/object/editing/link_transfer/link_data.html"><span class="doc">Link Data</span></a> menu for this:
+select the objects, add the light to the selection, press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd>, and choose
+<span class="menuselection">Link Receivers/Blockers to Emitter</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Emissive mesh objects only support light linking with Cycles.</p>
+<p><a class="reference internal" href="?p=grease_pencil/introduction.html" data-mp="grease_pencil/introduction.html"><span class="doc">Grease Pencil</span></a> objects don’t support light linking at all.</p>
+</div>
+<p>Multiple light objects can use the same linking collection. They can also use an existing scene collection,
+but in general, it’s recommended to create dedicated linking collections so you can change these
+without affecting the scene layout.</p>
+</section>
+<section id="include-exclude">
+<h2>Include &amp; Exclude</h2>
+<p>Light receiver/blocker objects can be set to be either included or excluded.
+The behavior is as follows:</p>
+<ul class="simple">
+<li><p>If only included objects are specified, the light only affects those objects.</p></li>
+<li><p>If only excluded objects are specified, the light affects all objects in the scene except those specified.</p></li>
+<li><p>If both included and excluded objects are specified, the light affects only included objects minus the excluded
+objects. This can be used to for example set a character collection to be included, and then exclude specific
+objects part of the character.</p></li>
+</ul>
+</section>
+<section id="performance">
+<h2>Performance</h2>
+<p>Sampling for light linking is most efficient with the <a class="reference internal" href="?p=render/cycles/render_settings/sampling.html#bpy-types-cyclesrendersettings-use-light-tree" data-mp="render/cycles/render_settings/sampling.html"><span class="std std-ref">light tree</span></a> enabled, where a specialized acceleration structure is built for
+light linking.</p>
+<p>When using shadow linking, renders can be slower and trace additional rays,
+as direct and indirect lighting take different paths.</p>
+</section>
+</section>

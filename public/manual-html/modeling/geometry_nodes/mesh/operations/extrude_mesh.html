@@ -1,0 +1,175 @@
+<section id="extrude-mesh-node">
+<span id="bpy-types-geometrynodeextrudemesh"></span><span id="index-0"></span><h1>Extrude Mesh Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Extrude Mesh node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeExtrudeMesh.webp" />
+</figure>
+<p>The <em>Extrude Mesh Node</em> generates new edges or faces on the selected geometry elements
+and moves them by a certain offset.</p>
+<p>The operations are similar to the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/extrude.html" data-mp="modeling/meshes/editing/mesh/extrude.html"><span class="doc">extrude tools</span></a>
+in mesh edit mode, though there are some differences. Most importantly, the node never keeps the back-faces
+of the extrusion in place, they are always removed. Attribute propagation rules may also be different.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Mesh</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Selection</dt><dd><p>A boolean field indicating which elements should be extruded.</p>
+</dd>
+<dt>Offset</dt><dd><p>The translation vector for each extruded element. By default, this is the element’s
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/normal.html" data-mp="modeling/geometry_nodes/geometry/read/normal.html"><span class="doc">normal</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If all the elements are extruded in the same direction, you may be able to improve performance
+by connecting a <a class="reference internal" href="?p=modeling/geometry_nodes/input/constant/vector.html" data-mp="modeling/geometry_nodes/input/constant/vector.html"><span class="doc">Vector Node</span></a> to this input,
+thereby skipping the normal calculation.</p>
+</div>
+</dd>
+<dt>Offset Scale</dt><dd><p>Scaling factor for the above translation vector.</p>
+</dd>
+<dt>Individual <span class="guilabel">Face Mode Only</span></dt><dd><p>Whether to extrude each face individually rather than extruding connected groups of faces together.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Mode</dt><dd><dl class="field-list">
+<dt class="field-odd">Vertices<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Attaches a new freestanding edge to each selected vertex.</p>
+</dd>
+<dt class="field-even">Edges<span class="colon">:</span></dt>
+<dd class="field-even"><p>Attaches a new quad face to each selected edges. Vertices shared by the
+original selected edges are also shared in the duplicated edges.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the situation, the normals of the new faces may be arbitrary. If the selected
+edges each have only one connected face, then the node can pick a consistent orientation for the
+new faces, but if there is more than one connected face, or no connected faces, the normals
+may have to be adjusted afterwards.</p>
+</div>
+</dd>
+<dt class="field-odd">Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Extrudes contiguous regions of selected faces, or each selected face individually,
+depending on the <em>Individual</em> boolean input.</p>
+<p>When the <em>Individual</em> input is false, the node will find regions of connected faces and generate
+new “side” faces on the boundaries of those regions. Any vertices, edges or faces on the <em>inside</em>
+of the regions simply are moved, not duplicated. If the whole mesh is selected and it is already
+a <a class="reference internal" href="?p=glossary/index.html#term-Manifold" data-mp="glossary/index.html"><span class="xref std std-term">Manifold</span></a> shape, then the result will just be that the whole mesh gets resized.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>Standard geometry output.</p>
+</dd>
+<dt>Top</dt><dd><p>A boolean field indicating the “top” elements in the extrusion. In <em>Vertex</em> mode, these are the new vertices;
+in <em>Edge</em> mode, the new edges; and in <em>Face</em> mode, the moved faces.</p>
+</dd>
+<dt>Side</dt><dd><p>A boolean field indicating the “side” elements in the extrusion. In <em>Vertex</em> mode, these are the new edges;
+in <em>Edge</em> mode, the new faces; and in <em>Face</em> mode, too, the newly generated faces (as opposed to the moved ones).</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_sphere-materials.png" />
+</figure>
+<p>Here, the selection outputs are used to set materials on certain faces of the mesh.
+A <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/random_value.html" data-mp="modeling/geometry_nodes/utilities/random_value.html"><span class="doc">Random Value Node</span></a> is used to limit the
+extrusion to a random set of faces.</p>
+</section>
+<section id="attribute-propagation">
+<h2>Attribute Propagation</h2>
+<p>Attributes are transferred to the new elements with specific rules.
+An attribute will never change domains on the resulting mesh.
+The <code class="docutils literal notranslate"><span class="pre">id</span></code> attribute does not have any special handling.</p>
+<p>Generally boolean attributes are propagated with “or”, meaning any connected
+“true” value that is mixed in for other types will cause the new value
+to be “true” as well.</p>
+<p>The following sections describe:</p>
+<section id="vertex-mode">
+<h3>Vertex Mode</h3>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-vertex-new-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-vertex-new-edges.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The new edges created in vertex mode use the average value of all connected edges.</span></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>New <strong>vertices</strong> have copied values from their original vertices.</p></li>
+<li><p>New <strong>edges</strong> have the average value of any connected original edges.
+For boolean attributes, edges are selected if any connected edges were selected.</p></li>
+</ul>
+</section>
+<section id="edge-mode">
+<h3>Edge Mode</h3>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-edge-connecting-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-edge-connecting-edges.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Attribute propagation for new connecting edges (the vertical yellow edge).
+The final value is a mix of the values from the two middle blue edges.
+The darker maroon edges lower on the image are not used.</span></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>New <strong>vertices</strong> have copied values from their original vertices.</p></li>
+<li><p>Vertical connecting <strong>edges</strong> get the average value
+from any connected extruded edges. For booleans, the edges are selected if any connected extruded
+edges were selected. (<em>Propagation rules are shown in the figure above</em>.)</p></li>
+<li><p>Horizontal duplicate <strong>edges</strong> have copied values from their original edges.</p></li>
+<li><p>New <strong>faces</strong> get the average values of all faces connected to the selected edge.
+For booleans, faces are selected if any connected original faces were selected.</p></li>
+<li><p>New <strong>face corners</strong> get the averaged value of corresponding corners in all faces connected to selected edges.
+For booleans, corners are selected if one of those corners are selected.</p></li>
+</ul>
+</section>
+<section id="face-mode">
+<h3>Face Mode</h3>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-face-connecting-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-face-connecting-edges.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Attribute propagation for new connecting edges (the vertical yellow edge).
+The final value is a mix of the values from the two middle blue edges.
+The values from the darker maroon edges between unselected faces and
+on top of the extruded region are not used.</span></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>New <strong>vertices</strong> have copied values from their original vertices.</p></li>
+<li><p>Vertical connecting <strong>edges</strong> get the average value from any connected extruded edges,
+not including the edges “on top” of extruded regions. For booleans,
+the edges are selected if any of those connected edges were selected.
+(<em>Propagation rules are shown in the figure above</em>.)</p></li>
+<li><p>Horizontal duplicate <strong>edges</strong> have copied values from their original edges.</p></li>
+<li><p>New <strong>faces</strong> have copied values from the corresponding extruded faces.</p></li>
+<li><p>New <strong>face corners</strong> have copied values from the corresponding corners of extruded faces.</p></li>
+</ul>
+</section>
+<section id="individual-face-mode">
+<h3>Individual Face Mode</h3>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-face-individual-connecting-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_extrude-mesh_attributes-face-individual-connecting-edges.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Attribute propagation for new connecting edge. Each edge uses the average values of the two neighboring
+edges on its extruded face.</span></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>New <strong>vertices</strong> have copied values from their original vertices.</p></li>
+<li><p>Vertical connecting <strong>edges</strong> get the average value of the two neighboring edges on each extruded face.
+For booleans, the edges are selected when at least one neighbor on the extruded face was selected.</p></li>
+<li><p>Horizontal duplicate <strong>edges</strong> have copied values from their original edges.</p></li>
+<li><p>New side <strong>faces</strong> have copied values from their corresponding selected face.</p></li>
+<li><p>New <strong>face corners</strong> have copied values from the corresponding corners of selected faces.</p></li>
+</ul>
+</section>
+</section>
+</section>

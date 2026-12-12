@@ -1,0 +1,318 @@
+<section id="mesh-primitives">
+<h1>Mesh Primitives</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode, Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Add ‣ Mesh</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Meshes are the most common object type used in 3D scenes.
+Blender provides a variety of built-in mesh primitives that serve as starting points for modeling.
+These primitives can be added in both Object Mode and Edit Mode, where they appear at the location of the 3D Cursor.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_primitives_all.png" />
+<figcaption>
+<p><span class="caption-text">Blender’s standard mesh primitives.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Planar meshes like <em>Plane</em>, <em>Circle</em>, and <em>Grid</em> can become three-dimensional
+by moving vertices out of their original plane.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Additional primitives can be enabled through add-on extensions.
+See <a class="reference internal" href="?p=editors/preferences/extensions.html" data-mp="editors/preferences/extensions.html"><span class="doc">Get Extensions</span></a> for more information.</p>
+</div>
+<section id="common-options">
+<h2>Common Options</h2>
+<p>These options can be specified in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel,
+which appears when the object is created.
+Options included in more than one primitive are:</p>
+<dl class="simple">
+<dt>Generate UVs</dt><dd><p>Generates a default UV unwrapping of new geometry.
+This will be defined in the first UV layer (which will get added if needed).</p>
+</dd>
+<dt>Align to View, Location, Rotation</dt><dd><p>See <a class="reference internal" href="?p=scene_layout/object/types.html#object-common-options" data-mp="scene_layout/object/types.html"><span class="std std-ref">Common Object Options</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="plane">
+<span id="bpy-ops-mesh-primitive-plane-add"></span><h2>Plane</h2>
+<p>The standard plane is a single quad face composed of four vertices, four edges, and one face.
+It lies flat and has no thickness, making it a purely two-dimensional object.</p>
+<p>Planes are commonly used to represent surfaces such as floors, walls, tabletops, or mirrors.
+They are also frequently used as emitter objects, camera backgrounds, or for projection mapping.</p>
+<dl class="simple">
+<dt>Size</dt><dd><p>Sets the width and height of the plane (the full extent from edge to edge).</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/import_images_as_planes.html#bpy-ops-image-import-as-mesh-planes" data-mp="modeling/meshes/import_images_as_planes.html"><span class="std std-ref">Mesh Plane</span></a> allows importing an image as a textured plane.
+The plane’s dimensions are automatically scaled to match the image’s aspect ratio.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Planes are useful as a starting point for modeling panels, ceilings, cloth simulations, or sculpting surfaces.
+Apply modifiers like <em>Subdivision Surface</em> or <em>Displace</em> to turn a flat plane into complex geometry.</p>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="cube">
+<span id="bpy-ops-mesh-primitive-cube-add"></span><h2>Cube</h2>
+<p>Adds a standard cube mesh composed of six quad faces, eight vertices, and twelve edges.
+This is one of the most basic and frequently used primitives in modeling,
+serving as a starting point for creating boxes, crates, buildings, or sculpting bases.</p>
+<dl class="simple">
+<dt>Size</dt><dd><p>Sets the total width, height, and depth of the cube (i.e., the full diameter along each axis).
+A size of 2 creates a cube that spans from -1 to +1 on all axes.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The cube is ideal for hard-surface modeling and is commonly used as a base for applying
+modifiers such as <em>Subdivision Surface</em>, <em>Boolean</em>, or <em>Bevel</em>.</p>
+</div>
+</section>
+<section id="circle">
+<span id="bpy-ops-mesh-primitive-circle-add"></span><h2>Circle</h2>
+<p>Adds a flat, 2D ring of vertices forming a polygonal approximation of a circle.
+This primitive is useful as a starting point for cylindrical objects, holes, pipe ends,
+or extrusion-based modeling workflows.</p>
+<dl class="simple">
+<dt>Vertices</dt><dd><p>Number of vertices used to define the perimeter of the circle.
+Higher values result in a smoother shape.</p>
+</dd>
+<dt>Fill Type</dt><dd><p>Sets how the center of the circle is filled:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Triangle Fan<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fills the circle with triangular faces sharing a central vertex.</p>
+</dd>
+<dt class="field-even">N-gon<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fills the center with a single N-gon face.</p>
+</dd>
+<dt class="field-odd">Nothing<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Leaves the circle unfilled; only the perimeter vertices are created.</p>
+</dd>
+</dl>
+</dd>
+<dt>Radius</dt><dd><p>Distance from the center to the outer edge of the circle.</p>
+</dd>
+</dl>
+</section>
+<section id="quad-sphere">
+<span id="bpy-ops-mesh-primitive-quad-sphere-add"></span><h2>Quad Sphere</h2>
+<p>A quad sphere is built by subdividing a cube and projecting the result onto a sphere,
+so the surface is made entirely of quads.
+The topology is close to uniform over the whole surface,
+which makes it well suited to sculpting and <a class="reference internal" href="?p=glossary/index.html#term-Subdivision-Surface" data-mp="glossary/index.html"><span class="xref std std-term">Subdivision Surface</span></a> modeling.</p>
+<dl class="simple">
+<dt>Segments</dt><dd><p>Number of faces along each edge of the underlying cube.</p>
+</dd>
+<dt>Method</dt><dd><p>The mapping used to project the cube onto the sphere:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Even Area<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distributes the area evenly between faces, giving the most uniform face sizes.</p>
+</dd>
+<dt class="field-even">Even Angle<span class="colon">:</span></dt>
+<dd class="field-even"><p>Places vertices at an even angle, so the profile along each axis forms an exact circle.
+Useful when the sphere is halved and connected with other circular shapes such as cylinders.</p>
+</dd>
+</dl>
+</dd>
+<dt>Radius</dt><dd><p>Distance from the center to the outer surface of the sphere.</p>
+</dd>
+</dl>
+</section>
+<section id="uv-sphere">
+<span id="bpy-ops-mesh-primitive-uv-sphere-add"></span><h2>UV Sphere</h2>
+<p>A UV sphere is composed of quad faces arranged in horizontal rings and vertical segments,
+with triangle fans at the poles. This structure mirrors how textures are typically mapped
+in 2D (hence the name “UV” sphere), making it well-suited for texturing.</p>
+<p>It resembles lines of latitude and longitude on a globe, which also makes it useful for
+planetary models or spherical shapes with pole-to-pole UV seams.</p>
+<dl>
+<dt>Segments</dt><dd><p>Number of vertical segments (longitudinal divisions).
+These are like meridians on a globe, running from the north to south pole.</p>
+</dd>
+<dt>Rings</dt><dd><p>Number of horizontal segments (latitudinal divisions).
+These are like parallels on a globe, stacked from top to bottom.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Rings correspond to face loops, not edge loops, so the actual number of visible edge loops is one less.</p>
+</div>
+</dd>
+<dt>Radius</dt><dd><p>Distance from the center to the outer surface of the sphere.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For clean shading, enable <em>Smooth Shading</em> and apply a <em>Subdivision Surface</em> modifier.</p>
+</div>
+</section>
+<section id="icosphere">
+<span id="bpy-ops-mesh-primitive-ico-sphere-add"></span><h2>Icosphere</h2>
+<p>An icosphere is a sphere built from equilateral triangles
+and has a more uniform distribution of vertices compared to a UV sphere.
+This makes it ideal for sculpting, simulations, or applications where topological regularity is important.</p>
+<p>It is created by recursively subdividing the faces of an icosahedron, which is a polyhedron with 20 triangular faces.</p>
+<dl>
+<dt>Subdivisions</dt><dd><p>Number of recursive subdivision steps.
+Each step splits every triangle into four new triangles, increasing the mesh resolution exponentially.</p>
+<ul class="simple">
+<li><p>Subdivision Level 1 creates the base icosahedron.</p></li>
+<li><p>Higher levels smooth the surface and increase vertex count.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Subdividing an icosphere quickly increases the vertex count.
+For example, 10 subdivisions generate over 5 million triangles and may crash Blender.</p>
+</div>
+</dd>
+<dt>Radius</dt><dd><p>Distance from the center to the outer surface of the sphere.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Icospheres are often used in simulations, particle emitters,
+and sculpting workflows where uniformity and triangle-only topology are beneficial.</p>
+</div>
+</section>
+<section id="cylinder">
+<span id="bpy-ops-mesh-primitive-cylinder-add"></span><h2>Cylinder</h2>
+<p>Creates a cylindrical mesh composed of two circular ends and vertical faces.
+This shape is commonly used to model objects like handles, rods, pillars, and barrels.</p>
+<dl class="simple">
+<dt>Vertices</dt><dd><p>Number of vertices used to define the circular ends.
+Higher values result in a smoother circular profile.</p>
+</dd>
+<dt>Radius</dt><dd><p>Radius of the cylinder’s circular ends, measured from the center to the perimeter.</p>
+</dd>
+<dt>Depth</dt><dd><p>Height of the cylinder along the Z axis.</p>
+</dd>
+<dt>Cap Fill Type</dt><dd><p>Determines how the top and bottom of the cylinder are filled:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nothing<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No end caps are added. Only the side faces are created, forming a tube.
+Useful for modeling pipes or hollow containers.</p>
+</dd>
+<dt class="field-even">N-gon<span class="colon">:</span></dt>
+<dd class="field-even"><p>Each end is filled with a single N-gon face.</p>
+</dd>
+<dt class="field-odd">Triangle Fan<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Each end is filled with triangular faces sharing a central vertex.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="cone">
+<span id="bpy-ops-mesh-primitive-cone-add"></span><h2>Cone</h2>
+<p>Creates a cone- or pyramid-shaped mesh. Useful for modeling objects like spikes, traffic cones, or wizard hats.
+You can also create frustums (truncated cones) or simple pyramids by adjusting the top radius.</p>
+<dl class="simple">
+<dt>Vertices</dt><dd><p>Number of vertices used to define the circular base (or polygon base in the case of a pyramid).
+Higher values produce smoother curves.</p>
+</dd>
+<dt>Radius 1</dt><dd><p>Radius of the base of the cone (bottom circle).</p>
+</dd>
+<dt>Radius 2</dt><dd><p>Radius of the tip (top circle). A value of 0 creates a standard cone with a pointed tip.
+Non-zero values result in a frustum shape.</p>
+</dd>
+<dt>Depth</dt><dd><p>Height of the cone along the Z axis.</p>
+</dd>
+<dt>Cap Fill Type</dt><dd><p>Determines how the base of the cone is filled:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nothing<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No bottom cap is added. Only the side faces are created.
+Useful for creating open containers or hollow cones.</p>
+</dd>
+<dt class="field-even">N-gon<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fills the base with a single N-gon face.</p>
+</dd>
+<dt class="field-odd">Triangle Fan<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fills the base with triangular faces sharing a central vertex.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To create a pyramid, set <em>Vertices</em> to 4 and use <em>N-gon</em> or <em>Triangle Fan</em> as the cap type.
+Adjust <em>Radius 2</em> to 0 to keep the top pointed.</p>
+</div>
+</section>
+<section id="torus">
+<span id="bpy-ops-mesh-primitive-torus-add"></span><h2>Torus</h2>
+<p>A doughnut-shaped primitive created by rotating a circle around an axis.
+This shape is commonly used for rings, pipes, and stylized details.</p>
+<dl class="simple">
+<dt>Operator Presets</dt><dd><p>Saved torus settings that can be reused.
+These are stored as Python scripts in the presets directory.</p>
+</dd>
+<dt>Major Segments</dt><dd><p>Number of segments that make up the main circular ring of the torus.
+Think of this as the number of steps in the spin operation around the central axis.</p>
+</dd>
+<dt>Minor Segments</dt><dd><p>Number of segments making up the circular cross-section of the torus.
+Each segment is rotated around the main ring.</p>
+</dd>
+<dt>Dimensions Mode</dt><dd><p>Selects the method used to define the shape and size of the torus:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Major/Minor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Define the torus using the radius of the main ring and the radius of the cross-sectional circle.</p>
+</dd>
+<dt class="field-even">Exterior/Interior<span class="colon">:</span></dt>
+<dd class="field-even"><p>Define the torus using the total outer radius and the radius of the central hole.</p>
+</dd>
+</dl>
+</dd>
+<dt>Major Radius <span class="guilabel">Major/Minor</span></dt><dd><p>Distance from the center of the torus to the center of the cross section.</p>
+</dd>
+<dt>Minor Radius <span class="guilabel">Major/Minor</span></dt><dd><p>Radius of the cross-sectional circle (thickness of the ring).</p>
+</dd>
+<dt>Exterior Radius <span class="guilabel">Exterior/Interior</span></dt><dd><p>Total radius from the center of the torus to its outer edge.</p>
+</dd>
+<dt>Interior Radius <span class="guilabel">Exterior/Interior</span></dt><dd><p>Radius of the hole at the center of the torus.</p>
+</dd>
+</dl>
+</section>
+<section id="grid">
+<span id="bpy-ops-mesh-primitive-grid-add"></span><h2>Grid</h2>
+<p>A regular grid composed of quadrilateral faces, useful as a base for landscapes, cloth, or organic surfaces.
+You can increase the number of subdivisions to create a more detailed mesh suitable for sculpting or simulation.</p>
+<dl class="simple">
+<dt>X Subdivisions</dt><dd><p>Number of face spans along the X axis.</p>
+</dd>
+<dt>Y Subdivisions</dt><dd><p>Number of face spans along the Y axis.</p>
+</dd>
+<dt>Size</dt><dd><p>Sets the width and height of the plane (the full extent from edge to edge).</p>
+</dd>
+</dl>
+</section>
+<section id="monkey">
+<span id="bpy-ops-mesh-primitive-monkey-add"></span><h2>Monkey</h2>
+<p>Adds a stylized monkey head mesh named “Suzanne”.
+Suzanne is a gift from old NaN to the community and
+remains in Blender as a playful “Easter egg” and is widely recognized as Blender’s mascot.</p>
+<p>This primitive is commonly used for testing materials, lighting setups, and modifiers such as
+<a class="reference internal" href="?p=glossary/index.html#term-Subdivision-Surface" data-mp="glossary/index.html"><span class="xref std std-term">Subdivision Surface</span></a>.</p>
+<p>It serves a similar purpose to well-known test models like the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Utah_teapot" target="_blank" rel="noopener">Utah Teapot</a> or the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Stanford_Bunny" target="_blank" rel="noopener">Stanford Bunny</a>.</p>
+<dl class="simple">
+<dt>Size</dt><dd><p>Controls the overall scale of the mesh.</p>
+</dd>
+</dl>
+</section>
+</section>

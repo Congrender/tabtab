@@ -1,0 +1,99 @@
+<section id="armature-deform-parent">
+<h1>Armature Deform Parent</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode and Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object/Pose ‣ Parent ‣ Armature Deform</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Armature Deform Parenting is a way of creating and setting up
+an <a class="reference internal" href="?p=modeling/modifiers/deform/armature.html" data-mp="modeling/modifiers/deform/armature.html"><span class="doc">Armature Modifier</span></a>.</p>
+<p>To use <em>Armature Deform Parenting</em> you must first select all the child objects that will be
+influenced by the armature and then lastly, select the armature object itself.
+Once all the child objects and the armature are selected, press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd> and
+select <em>Armature Deform</em> in the <em>Set Parent To</em> pop-up menu.</p>
+<p>The armature will be the parent object of all the other child objects and each child object
+will have an Armature Modifier with the armature associated (<em>Object</em> field).</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_skinning_parenting_deform-object-mode.png" />
+<figcaption>
+<p><span class="caption-text">Bone associated with Mesh Object.</span></p>
+</figcaption>
+</figure>
+<section id="with-empty-groups">
+<h2>With Empty Groups</h2>
+<p>When parenting it will create empty <a class="reference internal" href="?p=modeling/meshes/properties/vertex_groups/index.html" data-mp="modeling/meshes/properties/vertex_groups/index.html"><span class="doc">vertex groups</span></a>
+on the child objects (if they do not already exist) for and named after each deforming bone in the armature.
+The newly created vertex groups will be empty. This means they will not have any weights assigned.
+Vertex groups will only be created for bones which are setup as deforming
+(<span class="menuselection">Properties ‣ Bone ‣ Deform Panel</span>).</p>
+<p>You can then manually select the vertices and assign them to a particular vertex group of your
+choosing to have bones in the armature influence them.</p>
+<p>Choose this option if you have already created (and weighted) all the vertex groups the mesh requires.</p>
+<section id="example">
+<h3>Example</h3>
+<p>For example, if you have an armature which consists of three bones named “BoneA”,
+“BoneB” and “BoneC” and cube mesh called “Cube”. If you parent the cube to
+the armature, the cube will get three new vertex groups created on it called “BoneA”,
+“BoneB” and “BoneC”. Notice that each vertex group is empty.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_skinning_parenting_bone-empty-groups.png" />
+<figcaption>
+<p><span class="caption-text">Cube in Edit Mode using Armature Deform with empty groups.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="with-automatic-weights">
+<h2>With Automatic Weights</h2>
+<p><em>With Automatic Weights</em> parenting works similar to <em>With Empty Groups</em>,
+but it will not leave the vertex groups empty. It calculates how much influence a particular bone
+would have on vertices based on the distance from those vertices to a particular bone (“bone heat” algorithm).
+This influence will be assigned as weights in the vertex groups.</p>
+<p>This method of parenting is certainly easier to setup, but it can often lead to armatures which do not deform child
+objects in ways you would want. Overlaps can occur when it comes to determining which bones should
+influence certain vertices when calculating influences for more complex armatures and child objects.
+Symptoms of this confusion are that when transforming the armature in <em>Pose Mode</em>,
+parts of the child objects do not deform as you expect;
+If Blender does not give you the results you require,
+you will have to manually alter the weights of vertices in relation to the vertex groups they belong to and
+have influence in.</p>
+</section>
+<section id="with-envelope-weights">
+<h2>With Envelope Weights</h2>
+<p>Works in a similar way to <em>With Automatic Weights</em>. The difference is that the influences are calculated
+based on the <a class="reference internal" href="?p=animation/armatures/bones/properties/deform.html#armature-bones-envelope" data-mp="animation/armatures/bones/properties/deform.html"><span class="std std-ref">Bone Envelopes</span></a> settings.
+It will assign a weight to each vertex group the vertices that is inside its bone’s influence volume,
+depending on their distance to this bone.</p>
+<p>This means newly included/excluded vertices or new envelope settings will not be taken into account.
+You will have to apply Armature Deform With Envelope Weights parenting again.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you want the envelope setting to be used instantly, bind the Armature Modifier to <em>Bone Envelopes</em>.</p>
+</div>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_skinning_parenting_envelope-influence.png" />
+<figcaption>
+<p><span class="caption-text">Two sets of armatures, each with three bones.</span></p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If you had defined vertex groups using same names as skinned bones, their content will be
+completely overridden by both <em>Automatic</em> and <em>Envelope Weights</em>.
+In this case <em>With Empty Groups</em> could be used instead.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=sculpt_paint/weight_paint/usage.html#weight-painting-bones" data-mp="sculpt_paint/weight_paint/usage.html"><span class="std std-ref">Vertex Groups for Bones</span></a>.</p>
+</div>
+</section>
+</section>

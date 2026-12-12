@@ -1,0 +1,209 @@
+<section id="selecting-grease-pencil-elements">
+<h1>Selecting Grease Pencil Elements</h1>
+<section id="select-mode">
+<span id="bpy-types-toolsettings-gpencil-selectmode-edit"></span><span id="bpy-ops-grease-pencil-set-selection-mode"></span><h2>Select Mode</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">3D Viewport Header ‣ Select Mode</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">1</kbd>, <kbd class="kbd docutils literal notranslate">2</kbd>, <kbd class="kbd docutils literal notranslate">3</kbd></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_selecting_mode-buttons.png" />
+<figcaption>
+<p><span class="caption-text">Edit Mode selection buttons.</span></p>
+</figcaption>
+</figure>
+<p>In Edit Mode there are three different selection modes.
+You can enter the different modes by selecting one of the three buttons in the header.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Points<span class="colon">:</span></dt>
+<dd class="field-odd"><p>To select individual points.</p>
+</dd>
+<dt class="field-even">Strokes<span class="colon">:</span></dt>
+<dd class="field-even"><p>To select an entire stroke.</p>
+</dd>
+<dt class="field-odd">Segments<span class="colon">:</span></dt>
+<dd class="field-odd"><p>To select all points that are between other strokes.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_selecting_example.png" />
+<figcaption>
+<p><span class="caption-text">Points, stroke and in between stroke selection sample.</span></p>
+</figcaption>
+</figure>
+<p>Selection tools and operators shared with Draw Mode are documented in the
+<a class="reference internal" href="?p=grease_pencil/modes/selection.html" data-mp="grease_pencil/modes/selection.html"><span class="doc">Grease Pencil selection</span></a> section.</p>
+</section>
+<section id="select-all-none-invert">
+<h2><a class="reference internal" href="?p=grease_pencil/modes/selection.html#bpy-ops-grease-pencil-select-all" data-mp="grease_pencil/modes/selection.html"><span class="std std-ref">Select All/None/Invert</span></a></h2>
+</section>
+<section id="select-random">
+<span id="bpy-ops-grease-pencil-select-random"></span><h2>Select Random</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Random</span></p>
+</dd>
+</dl>
+</div>
+<p>Randomly selects unselected points or strokes.</p>
+<dl class="simple">
+<dt>Ratio</dt><dd><p>The likelihood of an unselected elements being selected.
+Note that, this is not the percentage amount of elements that will be selected.</p>
+</dd>
+<dt>Random Seed</dt><dd><p><a class="reference internal" href="?p=glossary/index.html#term-Seed" data-mp="glossary/index.html"><span class="xref std std-term">Seed</span></a> used by the pseudo-random number generator.</p>
+</dd>
+<dt>Action</dt><dd><p>Selection or deselection of elements.</p>
+</dd>
+</dl>
+</section>
+<section id="select-alternated">
+<span id="bpy-ops-grease-pencil-select-alternate"></span><h2>Select Alternated</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Alternated</span></p>
+</dd>
+</dl>
+</div>
+<p>Selects alternate points in the selected strokes.</p>
+</section>
+<section id="select-more-less">
+<span id="bpy-ops-grease-pencil-select-less"></span><span id="bpy-ops-grease-pencil-select-more"></span><h2>Select More/Less</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ More/Less</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadPlus</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadMinus</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The purpose of these operators is to reduce or enlarge the current selection within a stroke
+(i.e. they will never “go outside” of a stroke or “jump” to another stroke in the same object).</p>
+<dl class="simple">
+<dt>More</dt><dd><p>For each selected point, select <em>all</em> its linked points (i.e. one or two…).</p>
+</dd>
+<dt>Less</dt><dd><p>For each selected point, if <em>all</em> points linked to this point are selected, keep this one selected.
+Otherwise, deselect it.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>When <em>all</em> points of a stroke are selected, nothing will happen
+(as for <em>Less</em>, all linked points are always selected, and of course, <em>More</em> cannot add any).
+Conversely, the same goes when no points are selected.</p>
+</div>
+</section>
+<section id="by-stroke-type">
+<h2><a class="reference internal" href="?p=grease_pencil/modes/selection.html#bpy-ops-grease-pencil-select-by-stroke-type" data-mp="grease_pencil/modes/selection.html"><span class="std std-ref">By Stroke Type</span></a></h2>
+</section>
+<section id="select-similar">
+<span id="bpy-ops-grease-pencil-select-similar"></span><h2>Select Similar</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Similar</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Select all strokes with similar characteristics.</p>
+<dl class="simple">
+<dt>Mode</dt><dd><p>The characteristics to compare.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Layer<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects all the points/strokes with a similar layer index.</p>
+</dd>
+<dt class="field-even">Material<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects all the points/strokes with a similar material index.</p>
+</dd>
+<dt class="field-odd">Vertex Color<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects all the points/strokes with a similar vertex color.</p>
+</dd>
+<dt class="field-even">Radius<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects all the points/strokes with a similar stroke radius.</p>
+</dd>
+<dt class="field-odd">Opacity<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects all the points/strokes with a similar layer opacity</p>
+</dd>
+</dl>
+</dd>
+<dt>Threshold</dt><dd><p>How similar the selection must be.</p>
+</dd>
+</dl>
+</section>
+<section id="select-fill">
+<h2><a class="reference internal" href="?p=grease_pencil/modes/selection.html#bpy-ops-grease-pencil-select-fill" data-mp="grease_pencil/modes/selection.html"><span class="std std-ref">Select Fill</span></a></h2>
+</section>
+<section id="select-linked">
+<span id="bpy-ops-grease-pencil-select-linked"></span><h2>Select Linked</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Linked</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">L</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Selects the stroke under the cursor along with all connected points belonging to the same stroke.</p>
+<p>This is useful for quickly selecting an entire stroke for editing, transforming,
+moving between layers, or applying material changes.</p>
+<dl>
+<dt>Deselect Linked</dt><dd><p>Removes the linked stroke under the cursor from the selection.</p>
+<p>Shortcut: <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd></p>
+</dd>
+</dl>
+</section>
+<section id="select-first-last">
+<span id="bpy-ops-grease-pencil-select-ends"></span><h2>Select First/Last</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ First/Last</span></p>
+</dd>
+</dl>
+</div>
+<p>These operators will toggle the selection of the first or last point(s) of the stroke(s) in the object.
+This is useful to quickly find the start of a stroke.</p>
+</section>
+</section>

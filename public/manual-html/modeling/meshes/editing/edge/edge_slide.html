@@ -1,0 +1,110 @@
+<section id="edge-slide">
+<span id="tool-mesh-edge-slide"></span><span id="modeling-meshes-editing-edge-slide"></span><span id="bpy-ops-transform-edge-slide"></span><h1>Edge Slide</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Edge ‣ Edge Slide</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">G</kbd> twice</p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected edges across their neighboring faces.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Use <a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-loop-select" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Loops</span></a> to quickly select a chain of edges
+that goes around the mesh.</p>
+</div>
+<section id="usage">
+<h2>Usage</h2>
+<p>Select one or more edges, press <kbd class="kbd docutils literal notranslate">G</kbd> twice, move the mouse, and click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm
+(or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel).</p>
+<p>By default, the vertices on the selected edges all move by the same <em>percentage</em> towards their
+neighbor:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_edge-slide_before.png" />
+<figcaption>
+<p><span class="caption-text">Selected edges.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_edge-slide_after.png" />
+<figcaption>
+<p><span class="caption-text">Repositioned edges.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In <em>Even</em> mode, the vertices instead keep the same <em>distance</em> from their neighbor.
+The red dot indicates which side they look at (i.e. which neighbor they pick):</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_edge-slide_even.png" />
+<figcaption>
+<p><span class="caption-text">Even Mode enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_edge-slide_even-flip.png" />
+<figcaption>
+<p><span class="caption-text">Even Mode with Flip enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="options">
+<h2>Options</h2>
+<p>While the tool is active, the <em>Factor</em> is shown at the top of the 3D Viewport and the shortcuts
+are shown in the <a class="reference internal" href="?p=interface/window_system/status_bar.html" data-mp="interface/window_system/status_bar.html"><span class="doc">status bar</span></a>. After confirming
+with <kbd class="kbd docutils literal notranslate">LMB</kbd>, the options can still be changed in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Direction and amount to slide. Values of -1 and 1 move each selected edge fully towards
+one of its neighbors.</p>
+</dd>
+<dt>Even <kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>By default, each vertex is moved by the same percentage along the length of its edge.
+Use <em>Even</em> to instead move all vertices so they’re at the same absolute distance from
+a neighboring vertex. (The <em>Factor</em> input is still a relative number, however.)</p>
+</dd>
+<dt>Flipped <kbd class="kbd docutils literal notranslate">F</kbd></dt><dd><p>Use the other neighboring vertex when <em>Even</em> is active.</p>
+</dd>
+<dt>Clamp <kbd class="kbd docutils literal notranslate">Alt</kbd> or <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Prevents the edges from moving outside their neighboring faces.</p>
+</dd>
+<dt>Mirror Editing</dt><dd><p>Also slide matching edges on the other side of the mesh.
+<a class="reference internal" href="?p=modeling/meshes/tools/tool_settings.html#modeling-meshes-tools-settings-mirror" data-mp="modeling/meshes/tools/tool_settings.html"><span class="std std-ref">Mesh Symmetry</span></a> needs to be enabled for this to work.</p>
+</dd>
+<dt>Correct UVs</dt><dd><p>Corrects the UV coordinates of the moved vertices to avoid texture distortion.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/vertex/slide_vertices.html" data-mp="modeling/meshes/editing/vertex/slide_vertices.html"><span class="doc">Slide Vertices</span></a></p>
+</div>
+</section>
+</section>

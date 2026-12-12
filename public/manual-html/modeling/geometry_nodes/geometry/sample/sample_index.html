@@ -1,0 +1,66 @@
+<section id="sample-index-node">
+<span id="bpy-types-geometrynodesampleindex"></span><span id="index-0"></span><h1>Sample Index Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Sample Index node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSampleIndex.webp" />
+</figure>
+<p>The <em>Sample Index</em> node retrieves values from a source geometry at a specific index.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If the <em>Geometry</em> used for the input is the same as the geometry from the <a class="reference internal" href="?p=modeling/geometry_nodes/fields.html#field-context" data-mp="modeling/geometry_nodes/fields.html"><span class="std std-ref">field context</span></a>,
+this node is equivalent to the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/field/evaluate_at_index.html" data-mp="modeling/geometry_nodes/utilities/field/evaluate_at_index.html"><span class="doc">Evaluate at Index Node</span></a>. Using that node
+is usually preferable since avoiding the geometry socket makes the whole setup easier to use in other situations
+and share.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The Point domain is shared by different components (Mesh, Point Cloud, Curve).
+This node simply samples the <em>Value</em> from the first non-empty component,
+checked in the order: Mesh, Point Cloud, Curve.
+The <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/operations/separate_components.html" data-mp="modeling/geometry_nodes/geometry/operations/separate_components.html"><span class="doc">Separate Components Node</span></a> can be used to sample directly from a
+specific component.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The geometry to retrieve the attribute from.</p>
+</dd>
+<dt>Value</dt><dd><p>A field to evaluate on the source <em>Geometry</em>. The values are then retrieved from specific
+indices for the output.</p>
+</dd>
+<dt>Index</dt><dd><p>Which index to use when retrieving the data from the input <em>Value</em> field. Any index can be
+connected, resulting in a “shuffling” of the values.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> to use for the retrieved values.</p>
+</dd>
+<dt>Domain</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute domain</span></a> that the attribute is transferred from, or in other words,
+the domain used to evaluate the <em>Attribute</em> input. For example, it is possible to transfer data from the
+faces of one geometry to the points of another.</p>
+</dd>
+<dt>Clamp</dt><dd><p>Clamp the indices to the size of the attribute domain instead of outputting a default value for invalid indices.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The data retrieved from the source <em>Geometry</em> input.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_sample_index-example.png" />
+<figcaption>
+<p><span class="caption-text">Here the node is used to copy the positions of one object to another. This recreates the behavior of the
+<em>Transfer Attribute</em> node from Blender versions before 3.4. This works best when their geometries have
+the same number of points and the same <a class="reference internal" href="?p=glossary/index.html#term-Topology" data-mp="glossary/index.html"><span class="xref std std-term">Topology</span></a>.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

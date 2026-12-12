@@ -1,0 +1,64 @@
+<section id="displacement">
+<h1>Displacement</h1>
+<p>Detail can be added to the shape of a surface with displacement shaders.</p>
+<p>To create displacement, connect a <a class="reference internal" href="?p=render/shader_nodes/displacement/displacement.html" data-mp="render/shader_nodes/displacement/displacement.html"><span class="doc">Displacement</span></a>
+or <a class="reference internal" href="?p=render/shader_nodes/displacement/vector_displacement.html" data-mp="render/shader_nodes/displacement/vector_displacement.html"><span class="doc">Vector Displacement</span></a> node
+to the displacement input of the Material Output node. Procedural, painted or baked textures can
+then be connected to these nodes.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_materials_components_displacement_node-setup.png" />
+<figcaption>
+<p><span class="caption-text">Typical displacement node setup.</span></p>
+</figcaption>
+</figure>
+<p>Three displacement methods exist, with varying accuracy, performance and memory usage.
+The displacement method can be set per material in the
+<a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-displacement-method" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Material Settings</span></a>.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_materials_components_displacement_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Bump only, displacement only, and displacement and bump combined.</span></p>
+</figcaption>
+</figure>
+<section id="bump-only">
+<h2>Bump Only</h2>
+<p>The least accurate but most memory efficient method is bump mapping.
+This method does not actually alter the mesh surface, but merely changes the shading to make it seem so.</p>
+<p>Bump maps are often used to add smaller details on a model, for example pores or wrinkles on skin.</p>
+<p>For baked bump maps, 8-bit images are commonly used. However, 16 or 32-bit float maps can provide
+better looking results. When using image textures use Cubic interpolation to avoid stepping artifacts,
+these are more visible for bump maps than other types of textures.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Because bump mapping is a fake effect, it can cause artifacts if the actual shape of the geometry
+is too different from the bump mapped shape. If this happens the strength of bump mapping should
+be reduced or actual displacement should be used.</p>
+</div>
+</section>
+<section id="displacement-only">
+<h2>Displacement Only</h2>
+<p>The most accurate and memory intensive displacement method is to apply true displacement to
+the mesh surface.</p>
+<p>It requires the mesh to be finely subdivided, which can be memory intensive.
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html#modifiers-generate-subsurf-adaptive-subdivision" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="std std-ref">Adaptive Subdivision</span></a> is the best way
+to subdivide the mesh, so that exactly the right amount of subdivision is used depending on
+the distance of the object to the camera.</p>
+<p>For baked displacement maps, best results are achieved with 16 or 32-bit float maps,
+as 8-bit images often can not represent all the necessary detail.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/deform/displace.html" data-mp="modeling/modifiers/deform/displace.html"><span class="doc">Displace Modifier</span></a> can also be used to displace a mesh.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Cycles does not support unique displacement per instance.</p>
+</div>
+</section>
+<section id="displacement-and-bump">
+<h2>Displacement and Bump</h2>
+<p>Both methods can be combined to use actual displacement for the bigger displacement and
+bump for the finer details. This can provide a good balance to reduce memory usage.</p>
+<p>Once you subdivide the mesh very finely, it is better to use only actual displacement in Cycles.
+Keeping bump maps will then only increase memory usage and slow down renders.</p>
+</section>
+</section>

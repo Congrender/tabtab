@@ -1,0 +1,116 @@
+<section id="map-uv-node">
+<span id="bpy-types-compositornodemapuv"></span><span id="index-0"></span><h1>Map UV Node</h1>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeMapUV.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="Map UV node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeMapUV.webp" style="width: 220px;" />
+</a>
+</figure>
+<p>Map a texture using UV coordinates, to apply a texture to objects in compositing.</p>
+<p>May be used in combination with the <a class="reference internal" href="?p=compositing/types/mask/cryptomatte.html" data-mp="compositing/types/mask/cryptomatte.html"><span class="doc">Cryptomatte Node</span></a>
+to only apply the texture to specific objects.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The texture to distort.</p>
+</dd>
+<dt>UV</dt><dd><p>The UV coordinates at which to sample the texture. The UV coordinates can either come directly from the UV render
+pass (Cycles only, see <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Cycles render passes</span></a>), or from the image coordinates
+in which case the Z component must be manually set to 1 (see example below).</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>It’s possible to store the UV information in a multi-layer OpenEXR file.</p>
+</div>
+<section id="sampling">
+<h3>Sampling</h3>
+<dl>
+<dt>Interpolation</dt><dd><p>Determines how pixel values are interpolated when scaling or transforming images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nearest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the value of the closest pixel with no smoothing.
+This is the fastest method and is well-suited for pixel art or low-resolution images
+where sharp, blocky edges are desirable.
+In animations, motion appears in single-pixel steps, which can cause visible jittering.</p>
+</dd>
+<dt class="field-even">Bilinear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Averages the values of surrounding pixels to create a smoother result than <em>Nearest</em>.
+Provides a good balance between performance and visual quality.</p>
+</dd>
+<dt class="field-odd">Bicubic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Computes a weighted average of a larger neighborhood of pixels for even smoother results.
+Ideal for photographic images or gradients where preserving fine detail is important.</p>
+</dd>
+<dt class="field-even">Anisotropic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts interpolation based on the direction and scale of the transformation.
+Helps reduce blurring or aliasing when scaling at steep angles or uneven resolutions,
+especially useful in textures viewed at oblique angles or in detailed 3D projections.</p>
+</dd>
+</dl>
+</dd>
+<dt>Extension X/Y</dt><dd><p>The extension mode applied to the X axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Clip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Areas outside of the image are filled with transparency.</p>
+</dd>
+<dt class="field-even">Extend<span class="colon">:</span></dt>
+<dd class="field-even"><p>Areas outside of the image are filled with the closest boundary pixel in the image.</p>
+</dd>
+<dt class="field-odd">Repeat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Areas outside of the image are filled with repetitions of the image.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option is not available for the <em>Anisotropic</em> <em>Interpolation</em> mode.</p>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The distorted texture, which can then be overlaid on the render using e.g. the
+<a class="reference internal" href="?p=compositing/types/color/alpha_over.html" data-mp="compositing/types/color/alpha_over.html"><span class="doc">Alpha Over Node</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>In the first example, we overlay a grid pattern on top of two Suzanne heads after they have
+been rendered. To achieve this, we enable the UV pass in the
+<a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Property Editor</span></a>’s
+<span class="menuselection">View Layer ‣ Passes</span> panel, use it to distort the grid image,
+and combine the result with the rendered image using the Alpha Over Node.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-1.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Overlaying a grid texture.</span></p>
+</figcaption>
+</figure>
+<p>In the next example, we do the same thing with the Blender logo, using a cryptomatte
+to ensure it only gets applied to one of the cubes.</p>
+<p>It’s here that the limitations of the Map UV node become apparent: the overlaid image is
+really just “plastered on” and is not affected by the lighting and shadows in the scene.
+At most, you can cheat a little by making the image translucent like in the previous example.</p>
+<p>So, while this node can be handy for certain post-production effects or fixes,
+it’s generally not a replacement for including the image during rendering.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-2.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Overlaying a logo.</span></p>
+</figcaption>
+</figure>
+<p>The third example shows how an input image can be distorted using the Map UV node, where the image UV coordinates can
+be extracted from the <a class="reference internal" href="?p=compositing/types/input/image_coordinates.html#bpy-types-compositornodeimagecoordinates" data-mp="compositing/types/input/image_coordinates.html"><span class="std std-ref">Image Coordinates node</span></a>.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-3.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Procedural distortion.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

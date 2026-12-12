@@ -1,0 +1,414 @@
+<span class="target" id="tool-mesh-bevel"><span id="bpy-ops-mesh-bevel"></span></span><section id="bevel">
+<h1>Bevel</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Vertex ‣ Bevel Vertices</span>, <span class="menuselection">Edge ‣ Bevel Edges</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> (Bevel Vertices), <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> (Bevel Edges)</p>
+</dd>
+</dl>
+</div>
+<p>The <em>Bevel</em> tool smooths out corners and edges. This helps make objects look more realistic –
+after all, nothing in real life is infinitely sharp.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_cubes.png" />
+<figcaption>
+<p><span class="caption-text">Cubes without and with bevel.</span></p>
+</figcaption>
+</figure>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/generate/bevel.html" data-mp="modeling/modifiers/generate/bevel.html"><span class="doc">Bevel Modifier</span></a> does this non-destructively.</p>
+</div>
+<section id="usage">
+<h2>Usage</h2>
+<p>Select one or more vertices, edges, or faces, then press either <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> to smooth both edges and
+corners or <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> to smooth only corners. Move the mouse to increase the bevel radius
+and roll the <kbd class="kbd docutils literal notranslate">Wheel</kbd> to set the density of the new geometry.
+Finally, press <kbd class="kbd docutils literal notranslate">LMB</kbd>/<kbd class="kbd docutils literal notranslate">Return</kbd> to confirm or <kbd class="kbd docutils literal notranslate">RMB</kbd>/<kbd class="kbd docutils literal notranslate">Esc</kbd> to cancel.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_example-1.png" />
+<figcaption>
+<p><span class="caption-text">Before beveling.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_example-2.png" />
+<figcaption>
+<p><span class="caption-text">Increased bevel width.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_example-3.png" />
+<figcaption>
+<p><span class="caption-text">Increased bevel segments.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="options">
+<h2>Options</h2>
+<p>While the tool is active, the current settings are shown at the top of the 3D Viewport. Use the keyboard shortcuts
+(also shown in the <a class="reference internal" href="?p=interface/window_system/status_bar.html" data-mp="interface/window_system/status_bar.html"><span class="doc">status bar</span></a>) to select a setting, then move the
+mouse or type a number to change it. When moving the mouse, hold <kbd class="kbd docutils literal notranslate">Shift</kbd> to change the value more slowly
+for better precision, or <kbd class="kbd docutils literal notranslate">Ctrl</kbd> to snap to coarse increments.</p>
+<p>After confirming with <kbd class="kbd docutils literal notranslate">LMB</kbd>, the settings can still be changed in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.</p>
+<dl>
+<dt>Affect <kbd class="kbd docutils literal notranslate">V</kbd></dt><dd><dl class="simple">
+<dt>Vertices</dt><dd><p>Bevel the selected vertices, leaving the edges unchanged.</p>
+</dd>
+<dt>Edges</dt><dd><p>Bevel the selected edges, as well as the vertices where three or more edges meet.</p>
+</dd>
+</dl>
+</dd>
+<dt>Width Type <kbd class="kbd docutils literal notranslate">M</kbd></dt><dd><p>The meaning of the <em>Width</em> setting. In the examples below, the <em>Width</em> is set to 50% for the
+“Percent” <em>Width Type</em> and to 1.0 for the other types.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_width-type-original.png" />
+<figcaption>
+<p><span class="caption-text">Before beveling</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_width-type-offset.png" />
+<figcaption>
+<p><span class="caption-text">Offset</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_width-type-width.png" />
+<figcaption>
+<p><span class="caption-text">Width</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_width-type-depth.png" />
+<figcaption>
+<p><span class="caption-text">Depth</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_width-type-percent.png" />
+<figcaption>
+<p><span class="caption-text">Percent</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_width-type-absolute.png" />
+<figcaption>
+<p><span class="caption-text">Absolute</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Width <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>The size/radius of the bevel. The precise meaning depends on the <em>Width Type</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When multiple edges are beveled at the same time,
+it is sometimes impossible to make the width match the above definition on all edges simultaneously.
+Bevel tries to compromise in such cases.
+Sometimes turning off <em>Loop Slide</em> (see below) can make it easier for Bevel to make the widths as specified.</p>
+</div>
+</dd>
+<dt>Segments <kbd class="kbd docutils literal notranslate">S</kbd></dt><dd><p>The density of the new geometry. Higher values will give a smoother result.</p>
+<p>While the tool is active, this setting can be changed with <kbd class="kbd docutils literal notranslate">Wheel</kbd> even if it is not selected.</p>
+</dd>
+<dt>Profile Shape <kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>A number between 0 and 1 that controls the shape of the profile (side view of each beveled edge).</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_profile-shape.png" />
+</figure>
+<p>If <em>Miter Outer</em> or <em>Miter Inner</em> is set to <em>Arc</em>, this also controls the shape of the miters.</p>
+</dd>
+<dt>Material Index</dt><dd><p>The 0-based index of the <a class="reference internal" href="?p=render/materials/assignment.html#bpy-types-materialslot" data-mp="render/materials/assignment.html"><span class="std std-ref">material slot</span></a> to assign to the newly created faces.
+If set to -1, the new faces inherit the materials of their neighbors.</p>
+</dd>
+<dt>Harden Normals <kbd class="kbd docutils literal notranslate">H</kbd></dt><dd><p>When enabled, assigns <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom split normals</span></a> to the newly created
+faces to make them appear <a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">smoothly shaded</span></a> without affecting the
+rest of the mesh.</p>
+</dd>
+<dt>Clamp Overlap <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Prevents beveled edges from overshooting past the end of their neighboring faces.</p>
+</dd>
+<dt>Loop Slide</dt><dd><p>Whether the new inner edges should be perpendicular to the beveled edge or match the direction
+of the existing inner edges.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_loop-slide-before.png" />
+<figcaption>
+<p><span class="caption-text">Before beveling.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_loop-slide-off.png" />
+<figcaption>
+<p><span class="caption-text">Loop Slide off.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_loop-slide-on.png" />
+<figcaption>
+<p><span class="caption-text">Loop Slide on.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Mark</dt><dd><dl class="simple">
+<dt>Seams <kbd class="kbd docutils literal notranslate">U</kbd></dt><dd><p>When beveling three or more edges that share a vertex, and two of those edges
+are marked as <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/seams.html" data-mp="modeling/meshes/uv/unwrapping/seams.html"><span class="doc">UV Seams</span></a>,
+the new edges between them will also be marked as Seams.</p>
+</dd>
+<dt>Sharp <kbd class="kbd docutils literal notranslate">K</kbd></dt><dd><p>Same as <em>Mark Seams</em>, but for <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a> edges.</p>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_mark-seams-before.png" />
+<figcaption>
+<p><span class="caption-text">Before beveling.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_mark-seams-off.png" />
+<figcaption>
+<p><span class="caption-text">Mark Seams off.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id17">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_mark-seams-on.png" />
+<figcaption>
+<p><span class="caption-text">Mark Seams on.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Miter Outer <kbd class="kbd docutils literal notranslate">O</kbd></dt><dd><p>When beveling three or more edges connected to the same vertex, and two of those edges
+form a corner of more than 180° on the side where there are faces, the <em>Outer Miter</em>
+determines if any extra geometry is created in that corner to avoid pinching.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id18">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-2.png" />
+<figcaption>
+<p><span class="caption-text">Sharp outer miter (no extra geometry).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id19">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-3.png" />
+<figcaption>
+<p><span class="caption-text">Patch outer miter.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id20">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-4.png" />
+<figcaption>
+<p><span class="caption-text">Arc outer miter.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>(Miter) Inner <kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>When beveling two or more edges connected to the same vertex, and there are edges that form a
+corner of less than 180° on the side where there are faces, the <em>Inner Miter</em> determines if
+any extra geometry is created in those corners.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id21">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-5.png" />
+<figcaption>
+<p><span class="caption-text">Sharp inner miter (no extra geometry).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id22">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-6.png" />
+<figcaption>
+<p><span class="caption-text">Arc inner miter.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Spread</dt><dd><p>The size of the <em>Inner Miter</em> when set to <em>Arc</em>. This also affects the <em>Outer Miter</em>.</p>
+</dd>
+<dt>Intersection Type <kbd class="kbd docutils literal notranslate">N</kbd></dt><dd><p>The type of geometry to generate at points where three or more beveled edges meet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Grid Fill<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fill the space between the edges with geometry that smoothly connects them.</p>
+</dd>
+<dt class="field-even">Cutoff<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cap off each edge with a flat face.</p>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id23">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-1.png" />
+<figcaption>
+<p><span class="caption-text">Grid fill.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id24">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-2.png" />
+<figcaption>
+<p><span class="caption-text">Cutoff.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id25">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-3.png" />
+<figcaption>
+<p><span class="caption-text">Cutoff with a center face.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Face Strength</dt><dd><p>Whether to apply a <em>Face Strength</em> to the faces involved in the bevel.
+This can be used in conjunction with
+a <a class="reference internal" href="?p=modeling/modifiers/normals/weighted_normal.html" data-mp="modeling/modifiers/normals/weighted_normal.html"><span class="doc">Weight Normals Modifier</span></a>
+(with the <em>Face Influence</em> option checked).</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Do not set face strength.</p>
+</dd>
+<dt class="field-even">New<span class="colon">:</span></dt>
+<dd class="field-even"><p>Set the face strength of new faces along edges to <em>Medium</em>,
+and the face strength of new faces at vertices to <em>Weak</em>.</p>
+</dd>
+<dt class="field-odd">Affected<span class="colon">:</span></dt>
+<dd class="field-odd"><p>In addition to those set for the <em>New</em> case,
+also set the faces adjacent to new faces to have strength <em>Strong</em>.</p>
+</dd>
+<dt class="field-even">All<span class="colon">:</span></dt>
+<dd class="field-even"><p>In addition to those set for the <em>Affected</em> option,
+also set all the rest of the faces of the model to have strength <em>Strong</em>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Profile Type <kbd class="kbd docutils literal notranslate">Z</kbd></dt><dd><p>Determines the flow of the edges that are generated along each beveled edge.</p>
+<dl>
+<dt>Superellipse</dt><dd><p>Use an auto-generated profile based on the <em>Profile Shape</em> setting.</p>
+</dd>
+<dt>Custom</dt><dd><figure class="align-right" id="id26">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_profile-widget.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_profile-widget.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The custom profile widget.</span></p>
+</figcaption>
+</figure>
+<p>Use a custom profile as defined in the <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve Widget</span></a> in the Adjust Last Operation
+panel. The curve is a side view of a bevel between two faces that meet at a right angle;
+the darkened area represents the inside of the mesh.</p>
+<dl class="simple">
+<dt>Presets</dt><dd><p>The <em>Support Loops</em> and <em>Steps</em> presets are built dynamically depending on
+the number of bevel <em>Segments</em>. If the number of segments is changed,
+the preset will have to be re-applied.</p>
+</dd>
+<dt>Sample Straight Edges</dt><dd><p>Whether to sample the profile in the middle of perfectly straight curve segments
+(lines between two control points with the <em>Vector</em> <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget-handle-type" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">handle type</span></a>).
+This is disabled by default, as it’s normally enough to sample the profile at the control
+points themselves.</p>
+</dd>
+<dt>Sample Even Lengths</dt><dd><p>By default, each profile segment (piece between two control points) receives the
+same number of sample points. By enabling this option, the sample points are instead
+distributed evenly along the whole length of the profile.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

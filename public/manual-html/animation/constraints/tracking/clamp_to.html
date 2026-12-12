@@ -1,0 +1,66 @@
+<section id="clamp-to-constraint">
+<span id="bpy-types-clamptoconstraint"></span><span id="index-0"></span><h1>Clamp To Constraint</h1>
+<p>The <em>Clamp To</em> constraint snaps an object or bone to a <a class="reference internal" href="?p=modeling/curves/introduction.html" data-mp="modeling/curves/introduction.html"><span class="doc">Curve</span></a>.
+Specifically, it works as follows:</p>
+<ul class="simple">
+<li><p>If no explicit <em>Main Axis</em> is chosen, the constraint picks one automatically based on the longest
+side of the Curve’s bounding box.</p></li>
+<li><p>Using this axis, it compares the original coordinate of the object or bone to the minimum and maximum
+coordinates of the Curve, and remaps it to the range 0-1 accordingly.</p></li>
+<li><p>This remapped coordinate is then used as a “curve time” to determine the position along the Curve,
+where a value of 0 corresponds to the first control point and 1 to the last.</p></li>
+</ul>
+<p>Unless the Curve is a perfectly straight line, the object’s/bone’s coordinate along the <em>Main Axis</em>
+will likely change.</p>
+<p>If the object or bone moves along the Curve in the opposite direction than the expected one,
+use <a class="reference internal" href="?p=modeling/curves/editing/segments.html#bpy-ops-curve-switch-direction" data-mp="modeling/curves/editing/segments.html"><span class="std std-ref">Switch Direction</span></a> to flip the order of the Curve’s control points.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>While the object’s/bone’s original coordinate is evaluated in world space, the Curve’s bounding box
+is evaluated in the Curve’s local space.</p>
+<p>This means that, if the Curve originally stretched from -5 to 10 on the global X axis but was then moved,
+rotated, and scaled so that it now stretches from 20 to 90 on the global Z axis, the <em>Main Axis</em> will
+still be chosen as X, and the object/bone still needs to move from -5 to 10 on the global X axis to be
+successfully moved along the Curve.</p>
+<p>For the most intuitive results, keep the Curve object at the default rotation.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="?p=modeling/curves/structure.html#curve-bezier" data-mp="modeling/curves/structure.html"><span class="std std-ref">Bézier handles</span></a> and control point <a class="reference internal" href="?p=modeling/curves/editing/curve.html#modeling-curve-radius" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">radii</span></a>
+are included in the calculation of the bounding box.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=animation/constraints/relationship/follow_path.html" data-mp="animation/constraints/relationship/follow_path.html"><span class="doc">Follow Path Constraint</span></a> can not just position an
+object/bone on a Curve, but also orient it along the Curve’s direction.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_tracking_clamp-to_panel.png" />
+<figcaption>
+<p><span class="caption-text">Clamp To constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The Curve object to snap to.</p>
+</dd>
+<dt>Main Axis</dt><dd><p>The axis for determining the constraint owner’s coordinate and the Curve’s minimum/maximum
+coordinates.</p>
+</dd>
+<dt>Cyclic</dt><dd><p>When disabled, the constraint owner will stop at the start/end of the Curve when it leaves
+the range of the Curve’s bounding box. When enabled, it will jump to the opposite side
+and begin another run along the Curve.</p>
+<p>This option is mainly useful for Curves that are also <a class="reference internal" href="?p=modeling/curves/editing/curve.html#bpy-ops-curve-cyclic-toggle" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">cyclic</span></a>
+(closed).</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the object.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/c3e07449-aff7-43d6-b017-5bbd888cf52c?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

@@ -1,0 +1,63 @@
+<section id="cache">
+<h1>Cache</h1>
+<p>The <em>Cache</em> is used to store preview frames in memory so they can be displayed much faster
+during playback, rather than being re-rendered for each frame. This is especially useful for
+maintaining smooth performance when editing or scrubbing through a sequence.</p>
+<p>The total cache memory limit can be configured in the <a class="reference internal" href="?p=editors/preferences/system.html" data-mp="editors/preferences/system.html"><span class="doc">System tab</span></a>
+of the Preferences.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Which frames are cached can be visualized by enabling
+<a class="reference internal" href="?p=editors/video_sequencer/sequencer/display.html#bpy-types-sequencercacheoverlay-show-cache" data-mp="editors/video_sequencer/sequencer/display.html"><span class="std std-ref">Show Cache</span></a> in the Timeline overlay settings.</p>
+</div>
+<section id="cache-settings">
+<h2>Cache Settings</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Cache ‣ Cache Settings</span></p>
+</dd>
+</dl>
+</div>
+<p>This panel allows configuration of how and when image data is cached during editing.
+These settings apply globally to all strips in the Video Sequence Editor.</p>
+<dl id="bpy-types-sequenceeditor-use-prefetch">
+<dt>Prefetch Frames</dt><dd><p>When enabled, Blender will automatically prefetch and cache frames after the current frame
+in the background. This can result in smoother playback performance.</p>
+<p>Note: prefetching is not currently supported for Scene strips.</p>
+</dd>
+</dl>
+<span id="bpy-types-sequenceeditor-use-cache-raw"></span><dl class="simple" id="bpy-types-sequenceeditor-use-cache-final">
+<dt>Cache</dt><dd><dl class="simple">
+<dt>Raw</dt><dd><p>Caches raw image data immediately after it is read from disk.
+This speeds up adjustments to strip parameters such as color correction,
+but increases memory usage.</p>
+</dd>
+<dt>Final</dt><dd><p>Caches the final composited image for each frame,
+allowing faster playback of fully processed strips.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="display">
+<h3>Display</h3>
+<p>Visual indicators in the Timeline showing which frames are cached.</p>
+<span id="bpy-types-sequencercacheoverlay-show-cache-raw"></span><dl class="simple" id="bpy-types-sequencercacheoverlay-show-cache-final">
+<dt>Cache</dt><dd><dl class="simple">
+<dt>Raw</dt><dd><p>Displays a red bar in the Timeline below frames cached in their raw state.</p>
+</dd>
+<dt>Final</dt><dd><p>Displays a blue bar at the top of Timeline for frames cached in their final composited state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>A readout at the bottom of the panel shows real-time statistics about cache usage:</p>
+<ul class="simple">
+<li><p><strong>Current Cache Size</strong>: Total amount of memory currently used by the cache system.</p></li>
+<li><p><strong>Raw</strong>: Memory usage by raw image cache.</p></li>
+<li><p><strong>Final</strong>: Memory usage by final rendered frame cache.</p></li>
+</ul>
+</section>
+</section>
+</section>

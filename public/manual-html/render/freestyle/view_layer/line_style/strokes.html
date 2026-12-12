@@ -1,0 +1,170 @@
+<section id="strokes">
+<h1>Strokes</h1>
+<p>Strokes are the final rendered lines. Yet you can tweak them, for example,
+by removing the ones longer/shorter than some threshold,
+chaining lines into a single stroke or breaking a stroke into several ones based on angles,
+dashed pattern, etc.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_parameter-editor_line-style_strokes_tab.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_parameter-editor_line-style_strokes_tab.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Line Style: Strokes.</span></p>
+</figcaption>
+</figure>
+<dl id="bpy-types-freestylelinestyle-caps">
+<dt>Caps</dt><dd><p>You can choose between three types of line caps:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Butt<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Flat cap, exactly at the point the line ends.</p>
+</dd>
+<dt class="field-even">Round<span class="colon">:</span></dt>
+<dd class="field-even"><p>A half circle centered on the end point of the line.</p>
+</dd>
+<dt class="field-odd">Square<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A square centered on the end point of the line
+(hence, like the circle, the drawn end of the line is slightly extended compared to its computed value).</p>
+</dd>
+</dl>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_parameter-editor_line-style_strokes_caps-example.png" />
+<figcaption>
+<p><span class="caption-text">Line caps example.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<section id="chaining">
+<span id="bpy-types-freestylelinestyle-use-chaining"></span><h2>Chaining</h2>
+<p>By default all retrieved lines from the line set are chained together.
+There are two basic chaining methods:</p>
+<dl id="bpy-types-freestylelinestyle-chaining">
+<dt>Method</dt><dd><dl class="field-list">
+<dt class="field-odd">Plain<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The default chaining method; it creates simple chains.</p>
+</dd>
+<dt class="field-even">Sketchy<span class="colon">:</span></dt>
+<dd class="field-even"><p>This chaining option allows for generating chains of feature edges with sketchy multiple strokes.
+Basically, it generates <em>Round</em> strokes instead of a single one.
+It is only really useful if you use some random-driven modifiers in the line style!</p>
+<dl class="simple" id="bpy-types-freestylelinestyle-rounds">
+<dt>Rounds</dt><dd><p>It specifies the number of rounds in sketchy strokes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylelinestyle-use-same-object">
+<dt>Same Object</dt><dd><p>If true, only feature edges of the same object are joined.</p>
+</dd>
+</dl>
+<p>Chaining can also be turned off to render each line separately,
+which can be useful for line styles which depend on accurate representation of the line set.</p>
+</section>
+<section id="splitting">
+<h2>Splitting</h2>
+<p>You can split up chains of Freestyle lines by enabling one of the following:</p>
+<span id="bpy-types-freestylelinestyle-angle-min"></span><span id="bpy-types-freestylelinestyle-use-angle-max"></span><span id="bpy-types-freestylelinestyle-use-angle-min"></span><dl class="simple" id="bpy-types-freestylelinestyle-angle-max">
+<dt>Min/Max 2D Angle</dt><dd><p>Splits chains of feature edges when they make a 2D angle above (or below) a minimum (or maximum) threshold.</p>
+</dd>
+</dl>
+<span id="bpy-types-freestylelinestyle-use-split-length"></span><dl class="simple" id="bpy-types-freestylelinestyle-split-length">
+<dt>2D Length</dt><dd><p>Splits chains when they are longer than the given value.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylelinestyle-material-boundary">
+<dt>Material Boundary</dt><dd><p>Splits chains of feature edges if they cross from one material to another.</p>
+</dd>
+</dl>
+<section id="split-pattern">
+<span id="bpy-types-freestylelinestyle-use-split-pattern"></span><h3>Split Pattern</h3>
+<p>Splits the chains using the given dashed pattern (see also <a class="reference internal" href="#dashed-line">Dashed Line</a>).</p>
+<dl class="simple" id="bpy-types-freestylelinestyle-split-dash">
+<dt>Dash 1, 2, 3</dt><dd><p>Length of the specified dash for splitting.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylelinestyle-split-gap">
+<dt>Gap 1, 2, 3</dt><dd><p>Length of the specified gap for splitting.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="sorting">
+<span id="bpy-types-freestylelinestyle-use-sorting"></span><h2>Sorting</h2>
+<p>You can sort the order of your strokes, allowing the lines to stack in the order given.</p>
+<dl class="simple" id="bpy-types-freestylelinestyle-sort-key">
+<dt>Sort Key</dt><dd><p>A sort key is used to determine the stacking order of lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Distance from Camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lines closer to the camera lie on top of further lines.</p>
+</dd>
+<dt class="field-even">2D Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>Longer lines lie on top of shorter lines.</p>
+</dd>
+<dt class="field-odd">Projected X/Y<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sort by the projected X or Y value in the image coordinate system.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylelinestyle-integration-type">
+<dt>Integration Type</dt><dd><p>Use in tandem with the Sort Key to determine the range for sorting.
+Since the distance of a line from the camera may vary over vertices,
+this option computes the sort key for a line from the values computed at
+individual vertices. The value computed for the line is:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mean<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The mean of the values obtained for the vertices.</p>
+</dd>
+<dt class="field-even">Min<span class="colon">:</span></dt>
+<dd class="field-even"><p>The minimum of the values obtained for the vertices.</p>
+</dd>
+<dt class="field-odd">Max<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The maximum of the values obtained for the vertices.</p>
+</dd>
+<dt class="field-even">First<span class="colon">:</span></dt>
+<dd class="field-even"><p>The value obtained for the first vertex.</p>
+</dd>
+<dt class="field-odd">Last<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value obtained for the last vertex.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylelinestyle-sort-order">
+<dt>Sort Order</dt><dd><p>With the given result you can choose to “Reverse” the sort order.</p>
+</dd>
+</dl>
+</section>
+<section id="selection">
+<h2>Selection</h2>
+<p>You can also choose to only render selected chains.</p>
+<span id="bpy-types-freestylelinestyle-length-min"></span><span id="bpy-types-freestylelinestyle-use-length-max"></span><span id="bpy-types-freestylelinestyle-use-length-min"></span><dl class="simple" id="bpy-types-freestylelinestyle-length-max">
+<dt>Min/Max 2D Length</dt><dd><p>Chains longer and/or shorter than <em>2D Length</em>.</p>
+</dd>
+</dl>
+<span id="bpy-types-freestylelinestyle-use-chain-count"></span><dl class="simple" id="bpy-types-freestylelinestyle-chain-count">
+<dt>Chain Count</dt><dd><p>Allows the selection of first N chains.</p>
+</dd>
+</dl>
+</section>
+<section id="dashed-line">
+<span id="bpy-types-freestylelinestyle-use-dashed-line"></span><h2>Dashed Line</h2>
+<p>By enabling the <em>Dashed Line</em> checkbox,
+you can specify three pairs of dash and gap lengths.
+Dash values define the lengths of dash strokes,
+while gap values specify intervals between two dashes.</p>
+<p>If a zero gap is specified,
+then the corresponding dash is ignored even if it has a nonzero value.</p>
+<p>Dashes are treated as separate strokes, meaning that you can apply line caps,
+as well as color, alpha and thickness modifiers.</p>
+<dl class="simple" id="bpy-types-freestylelinestyle-dash">
+<dt>Dash 1, 2, 3</dt><dd><p>Length of the specified dash for dashed lines.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylelinestyle-gap">
+<dt>Gap 1, 2, 3</dt><dd><p>Length of the specified gap for dashed lines.</p>
+</dd>
+</dl>
+</section>
+</section>

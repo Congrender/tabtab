@@ -1,0 +1,32 @@
+<span class="target" id="index-0"></span><section id="matrix-svd-node">
+<h1>Matrix SVD Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Matrix SVD node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_FunctionNodeMatrixSVD.webp" />
+</figure>
+<p>The <em>Matrix SVD</em> node computes the 3D <a class="reference external" href="https://en.wikipedia.org/wiki/Singular_value_decomposition" target="_blank" rel="noopener">singular value decomposition</a> of the input matrix. The SVD describes the matrix in
+terms of a left and a right transformation <code class="docutils literal notranslate"><span class="pre">U</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code> with a diagonal scaling matrix <code class="docutils literal notranslate"><span class="pre">`S</span></code> inbetween.</p>
+<p><code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">U</span> <span class="pre">*</span> <span class="pre">S</span> <span class="pre">*</span> <span class="pre">transpose(V)</span></code></p>
+<p>Only the 3x3 part of the input matrix <code class="docutils literal notranslate"><span class="pre">M</span></code> is used, the translation part (4th column vector) is not used. The matrix
+does not have to be a pure (affine) transformation, any input matrix can be decomposed.</p>
+<p>The output matrices <code class="docutils literal notranslate"><span class="pre">U</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code> consist only of rotations and reflections (+1 or -1 scaling). If the input matrix
+<code class="docutils literal notranslate"><span class="pre">M</span></code> has a positive determinant then <code class="docutils literal notranslate"><span class="pre">U</span></code> and <code class="docutils literal notranslate"><span class="pre">V</span></code> are pure rotations. The scaling matrix <code class="docutils literal notranslate"><span class="pre">S</span></code> is described only
+by the diagonal vector.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Matrix</dt><dd><p>The matrix to decompose.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>U</dt><dd><p>Left-hand transform.</p>
+</dd>
+<dt>S</dt><dd><p>Singular values.</p>
+</dd>
+<dt>V</dt><dd><p>Right-hand transform.</p>
+</dd>
+</dl>
+</section>
+</section>

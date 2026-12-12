@@ -1,0 +1,353 @@
+<section id="introduction">
+<span id="asset-libraries-introduction"></span><h1>Introduction</h1>
+<p>This section describes Blender’s asset library system.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a></dt><dd><p>The main interface for organizing and using assets.</p>
+</dd>
+<dt><a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalogs</span></a></dt><dd><p>For organizing assets.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a></dt><dd><p>Built on top of the Asset Browser.</p>
+</dd>
+</dl>
+</div>
+<section id="what-is-an-asset">
+<span id="what-is-asset"></span><h2>What is an Asset?</h2>
+<p><strong>An asset is a data-block with meaning</strong>.</p>
+<p>A blend-file is a database with multiple <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">Data-Blocks</span></a>: objects, textures, materials,
+etc. When planning to re-use or share these, the data needs a meaning. What is this? What is this for?
+<strong>Assets are curated data-blocks that are meant for easy reuse</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The general term “asset” often also refers to other file types, such as images, sounds, video files, etc.
+These are currently not supported as asset in Blender.</p>
+<p>For more info, see <a class="reference internal" href="#asset-libraries-future-development"><span class="std std-ref">Future Development</span></a>.</p>
+</div>
+</section>
+<section id="what-is-an-asset-library">
+<span id="what-is-asset-library"></span><h2>What is an Asset Library?</h2>
+<p>An asset library is a collection of Blender assets that is registered in the Preferences as an asset library.</p>
+<p>Asset libraries may be stored locally as directories containing blend-files
+or hosted online and downloaded on demand.</p>
+<p>Registering it means that you give the library a name (like “Dinosaurs”)
+and the location on drive (like <code class="docutils literal notranslate"><span class="pre">/home/user/asset_libs/dinosaurs</span></code>).</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-asset_library_preferences.png" />
+<figcaption>
+<p><span class="caption-text">Name and Location of asset libraries in the Preferences.</span></p>
+</figcaption>
+</figure>
+<p>Once registered, you can select the asset library in the Asset Browser.
+All the blend-files in the asset library will be scanned for assets,
+and all those assets will be shown in the Asset Browser.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Loading an asset library for the first time may take a while, but the next time it is loaded should be
+significantly faster. Blender generates an index of all assets contained inside an asset library,
+and keeps it up-to-date as files are modified within it. The indices are stored in the <a class="reference internal" href="?p=advanced/blender_directory_layout.html#local-cache-dir" data-mp="advanced/blender_directory_layout.html"><span class="std std-ref">Local Cache Directory</span></a>.</p>
+</div>
+<p>The blend-files can be directly in the top-level directory of the asset library, or in any subdirectory.
+The on-drive organization of asset libraries is all up to you. Regardless of which blend-file contains the assets,
+each asset can be assigned a <strong>catalog</strong>. For more info about how to organize your assets
+this way, see <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalogs</span></a>.</p>
+<p>Asset libraries can be registered either in Blender’s <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">preferences</span></a> or (when in a Blender Project) in <a class="reference internal" href="?p=projects/project_asset_libraries.html#projects-asset-libraries" data-mp="projects/project_asset_libraries.html"><span class="std std-ref">project
+settings</span></a>. Asset libraries registered in Blender’s
+preferences will be available at all times. Asset libraries registered in
+project settings will only be available when working inside that project.</p>
+</section>
+<section id="online-asset-libraries">
+<h2>Online Asset Libraries</h2>
+<p>In addition to directories stored on a local drive, Blender also supports
+online asset libraries.</p>
+<p>Online asset libraries provide assets that are downloaded on demand and
+cached locally. Once downloaded, assets behave the same as assets from a
+local library, subject to the selected <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#bpy-types-userassetlibrary-import-method" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">Import Method</span></a>.</p>
+<p>Unlike local asset libraries, online libraries are identified by a URL
+instead of a directory path and do not require manually managing asset files on disk.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Downloading assets from online libraries requires
+<a class="reference internal" href="?p=editors/preferences/system.html#bpy-types-preferencessystem-use-online-access" data-mp="editors/preferences/system.html"><span class="std std-ref">Online Access</span></a>
+to be enabled in the Preferences.</p>
+</div>
+<section id="caching">
+<h3>Caching</h3>
+<p>Downloaded assets are stored in Blender’s local cache so they only need
+to be downloaded once.</p>
+<p>If an asset has already been downloaded, Blender will reuse the cached
+copy instead of downloading it again.</p>
+<p>See <a class="reference internal" href="?p=advanced/blender_directory_layout.html#local-cache-dir" data-mp="advanced/blender_directory_layout.html"><span class="std std-ref">Local Cache Directory</span></a> for more information about the cache location.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Downloading can be canceled by clicking the <em>Downloading Asset(s)</em>
+button in the <a class="reference internal" href="?p=interface/window_system/status_bar.html" data-mp="interface/window_system/status_bar.html"><span class="doc">Status Bar</span></a>.</p>
+</div>
+</section>
+<section id="limitations">
+<h3>Limitations</h3>
+<p>Online asset libraries have a few differences compared to local libraries:</p>
+<ul class="simple">
+<li><p>Assets cannot be <a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-link" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">linked</span></a> directly and must instead
+be appended or packed.</p></li>
+<li><p>The library contents depend on the availability of the remote server.</p></li>
+<li><p>An internet connection is required to download assets that are not already cached locally.</p></li>
+</ul>
+</section>
+</section>
+<section id="asset-types">
+<span id="id1"></span><h2>Asset Types</h2>
+<p>Assets can be broadly divided into two types: <strong>primitive</strong> and <strong>preset</strong> assets.
+Which is which depends on the <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">Data-Blocks</span></a> type.</p>
+<p>Primitive assets are data-blocks that are either <strong>linked or appended</strong> to the current file.
+Examples are objects, materials, and worlds. These can be dragged from the Asset Browser into
+the scene (objects and worlds), or onto existing objects (materials).</p>
+<p>Preset assets are data-blocks that are loaded and then <strong>applied</strong> to something or <strong>activated</strong>.
+An example is a pose asset. When applying the pose, the data-block is loaded from its blend-file,
+and then the pose is applied to the active armature. Brush assets are an example of an asset type
+that is activated. They get loaded into the current file and activated for painting or sculpting,
+but don’t get saved in the file.</p>
+<p>In the future, the asset type definition will be expanded;
+see <a class="reference internal" href="#asset-libraries-future-development"><span class="std std-ref">Future Development</span></a> for more info.</p>
+<section id="supported-assets">
+<h3>Supported Assets</h3>
+<div class="table-wrapper colwidths-given valign docutils container">
+<table class="valign docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Asset</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Material</p></td>
+<td><p>Primitive</p></td>
+<td><p>A <a class="reference internal" href="?p=render/materials/index.html" data-mp="render/materials/index.html"><span class="doc">Material</span></a> data-block that can be applied to objects.
+When dragged onto an object, it replaces the material slot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Collection</p></td>
+<td><p>Primitive</p></td>
+<td><p>A <a class="reference internal" href="?p=scene_layout/collections/index.html" data-mp="scene_layout/collections/index.html"><span class="doc">Collection</span></a> is a group of objects that
+can be linked or appended into a scene. Collections maintain their internal hierarchy
+and can be instanced or used for modular scene composition.</p></td>
+</tr>
+<tr class="row-even"><td><p>Object</p></td>
+<td><p>Primitive</p></td>
+<td><p>A standard <a class="reference internal" href="?p=scene_layout/object/index.html" data-mp="scene_layout/object/index.html"><span class="doc">Object</span></a> asset that can be dragged into the scene.
+It may contain mesh, curve, light, or other data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brush</p></td>
+<td><p>Preset</p></td>
+<td><p>A <a class="reference internal" href="?p=sculpt_paint/brush/index.html" data-mp="sculpt_paint/brush/index.html"><span class="doc">Brush</span></a> asset used for sculpting, texture painting, or vertex painting.
+When activated, it becomes the current brush but is not stored permanently in the file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Node Group</p></td>
+<td><p>Primitive</p></td>
+<td><p>A <a class="reference internal" href="?p=interface/controls/nodes/groups.html" data-mp="interface/controls/nodes/groups.html"><span class="doc">Node Group</span></a> asset that can be dragged into compatible node editors
+such as Geometry Nodes, Shader Editor, or Compositor. Acts as a reusable building block of node logic.</p></td>
+</tr>
+<tr class="row-odd"><td><p>World</p></td>
+<td><p>Primitive</p></td>
+<td><p>A <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a> asset defining ambient lighting and background.
+When dragged into the viewport, it replaces the current world. It can also be appended as a data-block.</p></td>
+</tr>
+<tr class="row-even"><td><p>Scene</p></td>
+<td><p>Primitive</p></td>
+<td><p>A full <a class="reference internal" href="?p=scene_layout/scene/index.html" data-mp="scene_layout/scene/index.html"><span class="doc">Scene</span></a> asset, including its cameras, lights, and linked objects.</p>
+<ul class="simple">
+<li><p>Scenes generate previews by rendering the active camera view in Solid mode.
+This requires the scene to have an active camera.</p></li>
+<li><p>Dragging a scene asset into a window (except the Asset Browser itself)
+imports or links the scene and makes it the active scene in that window.</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Pose Action</p></td>
+<td><p>Preset</p></td>
+<td><p>A <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Asset</span></a> based on an Action data-block.
+Applying it loads the pose data and applies it to the selected or active armature, updating bone transforms
+without permanently modifying the source action.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="the-current-file-asset-library">
+<span id="asset-library-current-file"></span><h2>The Current File Asset Library</h2>
+<p>To help with the management of assets in the current blend-file, you can set the Asset Browser
+to show the <strong>Current File asset library</strong>. This always shows the assets in the current file,
+even when the current file is not saved in an asset library.
+This also makes it possible to create assets and use them in the same file,
+for small single-file projects.</p>
+<p>When the current blend-file is part of an asset library, you can also see its assets in that library, of course.
+The assets that are in the current file are marked with an icon; only those are editable.</p>
+</section>
+<section id="life-cycle-of-an-asset">
+<span id="asset-life-cycle"></span><h2>Life Cycle of an Asset</h2>
+<p>This section describes how to create, edit, share, and use assets.</p>
+<section id="creating-an-asset">
+<span id="bpy-ops-asset-mark"></span><span id="asset-create"></span><h3>Creating an Asset</h3>
+<p>To create an asset, first create the thing you want to turn into an asset.
+That is, create the object, material, world, or pose your character.
+The next step depends on the type of asset (see <a class="reference internal" href="#asset-types"><span class="std std-ref">Asset Types</span></a> above).</p>
+<p>For primitive assets, use the <strong>Mark as Asset</strong> operator. It can be found in
+the data-block selector, in the Outliner, and for objects in the 3D Viewport Object menu.
+When using <em>Mark as Asset</em>, an automatic preview is generated.
+If you want, you can also change or replace this with an image of your own choosing;
+use the folder button next to the preview image in the Asset Details region of the Asset Browser.</p>
+<p>For preset assets, there will be a dedicated button for the different asset types. For example for
+poses there is a <strong>Create Pose Asset</strong> button in the Action editor. Brush assets are created by
+using <strong>Duplicate Asset</strong> from existing brush assets.</p>
+<p>After creating the asset, make sure the current blend-file is saved in your asset library.
+Blender does not copy the asset into the asset library for you.</p>
+</section>
+<section id="editing-assets">
+<span id="asset-edit"></span><h3>Editing Assets</h3>
+<p>Since assets are regular data-blocks, with just a little bit of metadata attached,
+they can be edited like any other Blender data.
+Just open the file and edit the object, material, world, etc.</p>
+<p>For poses assets, this is also possible. With the pose library file open,
+just click the <strong>Assign Action</strong> button to assign the pose action to the currently selected armature.
+Then you can use all of the animation tooling to edit the pose, remove or add keys, etc.</p>
+<p>Editing asset metadata can be done via the <a class="reference internal" href="?p=editors/asset_browser.html#editing-asset-metadata" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>.</p>
+</section>
+<section id="sharing-assets">
+<h3>Sharing Assets</h3>
+<p>Because assets are simply stored in blend-files, they can be shared by sharing their blend-file.
+Be sure to include the <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-catalog-definition-file" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalog Definition File</span></a> as well.</p>
+<p>There is currently no functionality to extract selected assets and save them
+(together with their catalog definitions) into a different blend-file.
+This could be implemented as an add-on.</p>
+</section>
+<section id="using-assets">
+<h3>Using Assets</h3>
+<p>Assets can be used from the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>.</p>
+<p>The pose library extends this, and adds an Asset View to the 3D Viewport.
+See <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html#pose-library-from-viewport" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="std std-ref">Use from 3D Viewport</span></a>.</p>
+</section>
+<section id="removing-assets">
+<span id="assets-clear-set-fake-user"></span><span id="bpy-ops-asset-clear"></span><h3>Removing Assets</h3>
+<p>Asset metadata can be erased by the <em>Clear Asset</em> operator.
+This operator is available in data-block selectors, the Asset Browser,
+and for objects in the 3D Viewport menu.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-clear-asset.png" />
+<figcaption>
+<p><span class="caption-text"><em>Clear Asset</em> in the Asset Browser.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Clear Asset</dt><dd><p>Removes the asset metadata (catalog, description, author, tags), effectively turning an asset into
+a regular data-block. As such, the same removal rules apply as with other data-blocks. For example,
+if a mesh object is still placed in the scene, <em>Clear Asset</em> will not remove it from the scene.
+See <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-life-time" data-mp="files/data_blocks.html"><span class="std std-ref">Life Time</span></a>. The preview will be kept inside the data-block
+and not be removed.</p>
+</dd>
+<dt>Clear Asset (Set Fake User)</dt><dd><p>Performs the same operation as <em>Clear Asset</em>, and then marks the data-block
+as <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-fake-user" data-mp="files/data_blocks.html"><span class="std std-ref">protected</span></a>.
+This makes it possible to no longer have the data-block marked as asset,
+and still be sure it is not lost when saving the blend-file.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="bundled-assets">
+<span id="assets-bundled"></span><h2>Bundled Assets</h2>
+<p>Blender includes many assets out of the box, these are contained in the “Essentials” library.</p>
+<p>Included in this library are:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/hair/index.html" data-mp="modeling/geometry_nodes/hair/index.html"><span class="doc">Hair node groups</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/normals/smooth_by_angle.html" data-mp="modeling/geometry_nodes/normals/smooth_by_angle.html"><span class="doc">Smooth By Angle Node Group</span></a></p></li>
+<li><p>Brushes:</p>
+<ul>
+<li><p><a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/index.html" data-mp="sculpt_paint/sculpting/brushes/index.html"><span class="doc">Mesh Sculpt</span></a></p></li>
+<li><p><a class="reference internal" href="?p=sculpt_paint/curves_sculpting/brushes/index.html" data-mp="sculpt_paint/curves_sculpting/brushes/index.html"><span class="doc">Curve Sculpt</span></a></p></li>
+<li><p><a class="reference internal" href="?p=sculpt_paint/texture_paint/brushes.html" data-mp="sculpt_paint/texture_paint/brushes.html"><span class="doc">Texture Paint</span></a></p></li>
+<li><p><a class="reference internal" href="?p=sculpt_paint/vertex_paint/brushes.html" data-mp="sculpt_paint/vertex_paint/brushes.html"><span class="doc">Vertex Paint</span></a></p></li>
+<li><p><a class="reference internal" href="?p=sculpt_paint/weight_paint/brushes.html" data-mp="sculpt_paint/weight_paint/brushes.html"><span class="doc">Weight Paint</span></a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="asset-system-files-asset-blend-extension">
+<span id="asset-system-files"></span><h2>Asset System Files (<cite>.asset.blend</cite> Extension)</h2>
+<p>Some types of assets can be edited without having to open a blend-file inside of an asset library.
+Blender saves these assets to libraries in special files using the <cite>.asset.blend</cite> extension. They
+are entirely managed by Blender’s asset system, and only contain a single asset and its
+dependencies.</p>
+<p>It is still possible to save a normal file with the <cite>.asset.blend</cite> extension. This will then not
+be treated as an asset system file, Blender knows the difference.</p>
+<p>Asset system files have one more special characteristic: You can open, but not save them. The
+<a class="reference internal" href="?p=files/blend/open_save.html#bpy-ops-wm-save-as-mainfile" data-mp="files/blend/open_save.html"><span class="std std-ref">Save As</span></a> operator can still be used to create a new file from
+them, which will then be just a normal blend-file. Thus contained assets cannot be edited without
+opening the file itself. Blender shows some clear warnings to communicate that asset system files
+cannot be changed and saved the normal way.</p>
+<p>The reason these files are special is that the asset system might need to regenerate them. Any
+additional changes done by the user might be lost then. To prevent this data-loss, these files are
+protected from user modifications.</p>
+<p>Currently, only brush assets support this feature.</p>
+</section>
+<section id="design-limitations">
+<span id="asset-libraries-design-limitations"></span><h2>Design Limitations</h2>
+<p>Blender is <strong>not allowed to write to other blend-files</strong> than the one you have currently open, or
+the special <cite>.asset.blend</cite> files explained above. This means that to edit an asset, you have to
+open its blend-file. Fortunately this is only a single click away, both in the Source List region of the Asset Browser
+and in the asset context menu.</p>
+</section>
+<section id="future-development">
+<span id="asset-libraries-future-development"></span><h2>Future Development</h2>
+<p>This section describes interesting avenues for further development.
+Even though it is not an exhaustive list, it might help to better understand
+the current functionality of Blender’s Asset Browser.</p>
+<section id="non-data-block-assets">
+<h3>Non-Data-Block Assets</h3>
+<p>Non-Blender assets, such as image or audio files, will likely be supported in a future version.
+For such files, asset metadata is then stored in XMP sidecar files, similar to what other software is also doing.
+Importers (USD, glTF, FBX, …) could add support for their file types as assets this way too.
+Furthermore, it should become possible to enrich an asset with a Python script,
+which can then provide code to be run when the asset is used.</p>
+</section>
+<section id="cross-blend-file-editing">
+<h3>Cross Blend-File Editing</h3>
+<p>As described above, Blender itself is not allowed to write to other blend-files
+than the currently open one. This rule helps to limit complexities; for example,
+it is hard to reliably implement an undo system when manipulating other files.
+The rule does get in the way of mass-updating assets when they are stored in various blend-files.</p>
+<p>Since there is already tooling that can manipulate blend-files outside of Blender itself
+(see <a class="reference external" href="https://projects.blender.org/blender/blender-asset-tracer" target="_blank" rel="noopener">Blender Asset Tracer</a>),
+it’s possible to also create an external tool for doing such edits across blend-files.
+Such a tool might even be implemented via Blender’s application templates system,
+or as an add-on; the rule above applies to Blender itself, not to its add-ons.</p>
+</section>
+<section id="asset-pushing">
+<span id="id2"></span><h3>Asset Pushing</h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The introduction of Brush assets in Blender 4.3 includes support for an asset pushing concept as
+described here. This might be brought to more asset types in future.</p>
+</div>
+<p>Asset <strong>pushing</strong> is a way of getting assets into the asset library, where you are working on a file
+and want to copy the asset from that file into the library. This is a concept that appears deceptively simple.
+In certain cases it is actually simple, but often enough it gets quite complex. For example,
+when you want to push an object into an external asset library, should that also copy the materials?
+What about the texture images referenced by those materials?
+What about objects referenced by custom properties, constraints, or modifiers?
+And in which files would they have to go?
+Do they all go into one big <code class="docutils literal notranslate"><span class="pre">assets.blend</span></code>, individual blend-files,
+or into a directory per asset type? Blender should not be making such decisions for you.</p>
+<p>For specific cases, these things are all solvable. For this reason the pose library has been created as
+an add-on which is enabled by default. Studios with specific needs can disable the add-on
+and implement their own functionality; the building blocks are all in Blender’s core,
+and thus do not need to be copied for this. Furthermore, add-ons can write to other blend-files,
+so they could make the decisions for users.</p>
+<p>Asset pushing is desirable. Because of the questions above, it is unknown how to
+implement this well, in a way that still allows artists control over their assets.</p>
+</section>
+</section>
+</section>

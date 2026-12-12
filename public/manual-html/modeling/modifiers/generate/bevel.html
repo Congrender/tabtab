@@ -1,0 +1,353 @@
+<section id="bevel-modifier">
+<span id="bpy-types-bevelmodifier"></span><span id="index-0"></span><h1>Bevel Modifier</h1>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_panel.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Bevel modifier.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Bevel</em> modifier bevels the edges of the mesh it is applied to,
+with some control of how and where the bevel is applied to the mesh.</p>
+<p>It is a non-destructive alternative to
+the <a class="reference internal" href="?p=modeling/meshes/editing/edge/bevel.html" data-mp="modeling/meshes/editing/edge/bevel.html"><span class="doc">Bevel Operation</span></a> in Edit Mode.</p>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-center" id="id2">
+<caption><span class="caption-text">Side views of a cube.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_square-not.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_square-not.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Not beveled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_square.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_square.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Beveled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="lead docutils container">
+</div>
+<section id="options">
+<h2>Options</h2>
+<dl>
+<dt>Affect</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Vertices<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only the areas near vertices are beveled, the edges remain unchanged.</p>
+</dd>
+<dt class="field-even">Edges<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bevel the edges, creating intersections at vertices.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_cubes-vertices-only.png" />
+<figcaption>
+<p><span class="caption-text">Three cubes with 0.1, 0.3 and 0.5 bevel widths, with <em>Vertices</em> option selected.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_width-methods.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_width-methods.png" style="width: 250px;" />
+</a>
+</figure>
+<dl>
+<dt>Width Type</dt><dd><p>Defines how <em>Width</em> will be interpreted to determine the amount of bevel.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Offset<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The distance from the new edge to the original.</p>
+</dd>
+<dt class="field-even">Width<span class="colon">:</span></dt>
+<dd class="field-even"><p>The distance between the two new edges formed by the bevel
+(or the edges on either side of the bevel if there is more than one segment).</p>
+</dd>
+<dt class="field-odd">Depth<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Value is the perpendicular distance from the new bevel face to original edge.</p>
+</dd>
+<dt class="field-even">Percent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The percentage of the length of adjacent edge length that the new edges slide along.</p>
+</dd>
+<dt class="field-odd">Absolute<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The exact distance along edges adjacent to the beveled edge. A difference from <strong>Offset</strong> is visible
+when the unbeveled edges attached to beveled edges meet at an angle besides a right angle.</p>
+</dd>
+</dl>
+</dd>
+<dt>Width</dt><dd><p>The size of the bevel effect. See <em>Width Method</em> below.</p>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_cubes.png" />
+<figcaption>
+<p><span class="caption-text">Three Cubes with 0.1, 0.3 and 0.5 bevel widths.</span></p>
+</figcaption>
+</figure>
+</dd>
+<dt>Segments</dt><dd><p>The number of edge loops added along the bevel’s face.</p>
+</dd>
+<dt>Limit Method</dt><dd><p>Used to control where a bevel is applied to the mesh.</p>
+<dl class="field-list">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No limit, all edges will be beveled.</p>
+</dd>
+<dt class="field-even">Angle<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only bevels edges whose angle of adjacent face normals plus the defined <em>Angle</em> is less than 180 degrees.
+Intended to allow you to bevel only the sharp edges of an object without affecting its smooth surfaces.</p>
+</dd>
+<dt class="field-odd">Weight<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use an attribute to determine the width of a bevel.
+When the bevel weight is 0.0, no bevel is applied.</p>
+<p>Any attribute on the input mesh can be chosen. By default the <code class="docutils literal notranslate"><span class="pre">bevel_weight_edge</span></code> and <code class="docutils literal notranslate"><span class="pre">bevel_weight_vert</span></code>
+attributes adjusted in <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="doc">edit mode</span></a> are used.
+For convenience, the modifier lists the attributes from the original mesh in the dropdown,
+but attributes created by previous modifiers can also be used. Attributes with non-matching
+<a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">domains</span></a> or <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">types</span></a> will be automatically
+interpolated to the correct type.</p>
+</dd>
+<dt class="field-even">Vertex Group<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use weights from a vertex group to determine the width of the bevel.
+When the vertex weight is 0.0, no bevel is applied.
+An edge is only beveled if both of its vertices are in the vertex group.
+See <a class="reference internal" href="?p=modeling/meshes/properties/vertex_groups/vertex_groups.html" data-mp="modeling/meshes/properties/vertex_groups/vertex_groups.html"><span class="doc">here</span></a> about adjusting vertex group weights.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="profile">
+<h3>Profile</h3>
+<section id="superellipse">
+<h4>Superellipse</h4>
+<p>Creates a bevel with a uniform concave or convex curve.</p>
+<dl class="simple">
+<dt>Shape</dt><dd><p>The shape of the bevel, from concave to convex. It has no effect if <em>Segments</em> is less than 2.</p>
+</dd>
+</dl>
+</section>
+<section id="custom-profile">
+<h4>Custom Profile</h4>
+<figure class="align-right" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_profile-widget.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_bevel_profile-widget.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The custom profile widget.</span></p>
+</figcaption>
+</figure>
+<p>This widget allows the creation of a user-defined profile with more complexity than
+with the single profile parameter. The modal tool allows toggling the custom profile,
+but the shape of the profile is only editable in the options panel after the operation is confirmed.</p>
+<p>The profile starts at the bottom right of the widget and ends at the top left, as if it
+were between two edges meeting at a right angle. Control points are created in the widget and
+then the path is sampled with the number of segments from the Bevel modifier.</p>
+<div class="lead docutils container">
+</div>
+<dl>
+<dt>Miter Shape</dt><dd><p>The shape of the miter patterns, from concave to convex. It has no effect if <em>Segments</em> is less than 2.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Miter Shape</em> slider stays active when miters are enabled
+because it still controls the shape of the miter profiles.</p>
+</div>
+</dd>
+<dt>Presets</dt><dd><p>The <em>Support Loops</em> and <em>Steps</em> presets are built dynamically depending on the number of segments in the bevel.
+If the number of segments is changed, the preset will have to be re-applied.</p>
+</dd>
+<dt>Sampling</dt><dd><p>Samples will first be added to each control point, then if there are enough samples,
+they will be divided evenly between the edges. The <em>Sample Straight Edges</em> option toggles whether
+the samples are added to edges with sharp control points on either side. If there aren’t enough samples
+to give each edge the same number of samples, they will just be added to the most curved edges,
+so it is recommended to use at least as many segments as there are control points.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="geometry">
+<h3>Geometry</h3>
+<dl>
+<dt>Miter Inner/Outer</dt><dd><p>A <em>miter</em> is formed when two beveled edges meet at an angle.
+On the side where the angle is greater than 180 degrees, if any, it is called an <em>outer miter</em>.
+If it is less than 180 degrees, then it is called an <em>inner miter</em>.
+The outer and inner miters can each be set to one of these patterns:</p>
+<dl class="field-list">
+<dt class="field-odd">Sharp<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edges meet at a sharp point, with no extra vertices introduced on the edges.</p>
+</dd>
+<dt class="field-even">Patch<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edges meet at a sharp point but in addition, two extra vertices are introduced near the point
+so that the edges and faces at the vertex may be less pinched together than
+what occurs in the <em>Sharp</em> case.
+This pattern makes no sense for inner miters, so it behaves like <em>Arc</em> for them.</p>
+</dd>
+<dt class="field-odd">Arc<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Two vertices are introduced near the meeting point, and a curved arc joins them together.</p>
+<p>The <em>Spread</em> slider controls how far the new vertices are from the meeting point.</p>
+<p>The <em>Profile</em> curve widget controls the shape of the arc.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container" id="id8">
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">Diagrams of the miter patterns.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-2.png" />
+<figcaption>
+<p><span class="caption-text">Sharp outer miter.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-3.png" />
+<figcaption>
+<p><span class="caption-text">Patch outer miter.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-4.png" />
+<figcaption>
+<p><span class="caption-text">Arc outer miter.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-5.png" />
+<figcaption>
+<p><span class="caption-text">Sharp inner miter.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_miter-6.png" />
+<figcaption>
+<p><span class="caption-text">Arc inner miter.</span></p>
+</figcaption>
+</figure>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Spread</dt><dd><p>The value used to spread extra vertices apart for non-sharp miters.
+This option is available when Miter Inner is set to Arc.</p>
+</dd>
+<dt>Intersections</dt><dd><p>When more than two beveled edges meet at a vertex, a mesh is created as a way to complete the intersection
+between the generated geometry. This option controls the method used to create that mesh.</p>
+<dl class="field-list">
+<dt class="field-odd">Grid Fill<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The default method for building intersections, useful when a smooth continuation of
+the bevel profile is desired. Without <em>Custom Profile</em> enabled, the curve of the profile continues through
+the intersection, but with a custom profile it just creates a smooth grid
+within the boundary of the intersection.</p>
+</dd>
+<dt class="field-even">Cutoff<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates a cutoff face at the end of each beveled edge coming into the vertex.
+This is most useful for custom profiles when the new intersection is too complex for a smooth grid fill.</p>
+<p>With a three way intersection, when the inner corners of the cutoff profiles faces meet at
+the same location, no center face is created.</p>
+<p>The direction of the cutoff faces depends on the original vertex’s normal.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container" id="id14">
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-text">Intersection method options.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-1.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Grid fill intersection method.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-2.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Three way cutoff intersection where the inner vertices are merged.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bevel_vmesh-3.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Cutoff intersection method with a center face.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Clamp Overlap</dt><dd><p>Limits the width of each beveled edge so that edges cannot cause
+overlapping intersections with other geometry.</p>
+</dd>
+<dt>Loop Slide</dt><dd><p>If there are unbeveled edges along with beveled edges into a vertex,
+the bevel tries to slide along those edges when possible.
+Turning the option off can lead to more even bevel widths.</p>
+</dd>
+</dl>
+</section>
+<section id="shading">
+<h3>Shading</h3>
+<dl class="simple">
+<dt>Harden Normals</dt><dd><p>When enabled, the per-vertex face normals of the bevel faces are adjusted to
+match the surrounding faces, and the normals of the surrounding faces are not affected.
+This will keep the surrounding faces flat (if they were before),
+with the bevel faces shading smoothly into them. For this effect to work,
+a mesh must have a <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom split normals</span></a> attribute.
+As a convenience, a <code class="docutils literal notranslate"><span class="pre">custom_normal</span></code> attribute will be created if one does not already exist.</p>
+</dd>
+<dt>Mark</dt><dd><dl class="simple">
+<dt>Seam</dt><dd><p>If a seam edge crosses a non-seam one and you bevel all of them,
+this option will maintain the expected propagation of seams.</p>
+</dd>
+<dt>Sharp</dt><dd><p>Similar to Mark Seams, but for sharp edges.</p>
+</dd>
+</dl>
+</dd>
+<dt>Material Index</dt><dd><p>The index of the material slot to use for the bevel.
+When set to -1, the material of the nearest original face will be used.</p>
+</dd>
+<dt>Face Strength</dt><dd><p>Set <em>Face Strength</em> on the faces involved in the bevel, according to the mode specified here.
+This can be used in conjunction with a following
+<a class="reference internal" href="?p=modeling/modifiers/normals/weighted_normal.html" data-mp="modeling/modifiers/normals/weighted_normal.html"><span class="doc">Weighted Normals</span></a> modifier
+(with the <em>Face Influence</em> option checked).</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Do not set face strength.</p>
+</dd>
+<dt class="field-even">New<span class="colon">:</span></dt>
+<dd class="field-even"><p>Set the face strength of new faces along edges to <em>Medium</em>,
+and the face strength of new faces at vertices to <em>Weak</em>.</p>
+</dd>
+<dt class="field-odd">Affected<span class="colon">:</span></dt>
+<dd class="field-odd"><p>In addition to those set for the <em>New</em> case,
+also set the faces adjacent to new faces to have strength <em>Strong</em>.</p>
+</dd>
+<dt class="field-even">All<span class="colon">:</span></dt>
+<dd class="field-even"><p>In addition to those set for the <em>Affected</em> case,
+also set all the rest of the faces of the model to have strength <em>Strong</em>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+</section>

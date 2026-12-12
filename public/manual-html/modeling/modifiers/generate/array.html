@@ -1,0 +1,153 @@
+<section id="array-modifier">
+<span id="index-0"></span><h1>Array Modifier</h1>
+<p>The <em>Array</em> modifier creates multiple copies of an input geometry and arranges them in
+a linear, circular, or custom pattern. It offers flexible options for count, spacing,
+and randomization, allowing for both precise and organic duplication of geometry.</p>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Shape</dt><dd><p>The method used for arranging the duplicates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Line<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Arranges copies along a straight line.</p>
+</dd>
+<dt class="field-even">Circle<span class="colon">:</span></dt>
+<dd class="field-even"><p>Arranges copies around a circle.</p>
+</dd>
+<dt class="field-odd">Curve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Arranges copies along a curve input.</p>
+</dd>
+<dt class="field-even">Transform<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a transform offset or object transform to position each copy.</p>
+</dd>
+</dl>
+</dd>
+<dt>Offset Method <span class="guilabel">Line</span></dt><dd><p>Determines how copies are spaced along a line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Relative<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Offsets each copy relative to the bounding box size of the geometry.</p>
+</dd>
+<dt class="field-even">Offset<span class="colon">:</span></dt>
+<dd class="field-even"><p>Offsets copies by a fixed world-space distance.</p>
+</dd>
+<dt class="field-odd">Endpoint<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distributes copies evenly between start and end points.</p>
+</dd>
+</dl>
+</dd>
+<dt>Offset <span class="guilabel">Line</span> <span class="guilabel">Relative</span></dt><dd><p>The amount to move each copy relative to its bounding box size when using <em>Relative</em> mode.</p>
+</dd>
+<dt>Count Method <span class="guilabel">Circle</span> <span class="guilabel">Curve</span></dt><dd><p>Determines how the number of duplicates is defined.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Count<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sets a fixed number of copies.</p>
+</dd>
+<dt class="field-even">Distance<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sets copies based on distance between them.</p>
+</dd>
+</dl>
+</dd>
+<dt>Count <span class="guilabel">Circle</span> <span class="guilabel">Curve</span> <span class="guilabel">Count</span></dt><dd><p>The number of copies to generate.</p>
+</dd>
+<dt>Angular Distance <span class="guilabel">Circle</span> <span class="guilabel">Distance</span></dt><dd><p>The angular distance between copies when using <em>Circle</em> shape.</p>
+</dd>
+<dt>Central Axis <span class="guilabel">Circle</span></dt><dd><p>The axis used as the up direction for circular arrangements.</p>
+</dd>
+<dt>Circle Segment <span class="guilabel">Circle</span></dt><dd><p>Determines whether the copies form a full circle or just a partial arc.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Full<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Copies are evenly spaced around a full 360° circle.</p>
+</dd>
+<dt class="field-even">Arc<span class="colon">:</span></dt>
+<dd class="field-even"><p>Copies fan out along a circular arc.</p>
+</dd>
+</dl>
+</dd>
+<dt>Radius <span class="guilabel">Circle</span></dt><dd><p>The radius of the circle along which the copies are distributed.</p>
+</dd>
+<dt>Sweep Angle <span class="guilabel">Circle</span> <span class="guilabel">Arc</span></dt><dd><p>The total angle (in radians or degrees) spanned by the arc when <em>Circle Segment</em> is set to <em>Arc</em>.</p>
+</dd>
+<dt>Per Curve <span class="guilabel">Curve</span></dt><dd><p>Specify the number of copies for each curve separately.</p>
+</dd>
+<dt>Curve Object <span class="guilabel">Curve</span></dt><dd><p>Reference curve object for array.</p>
+</dd>
+<dt>Transform Reference <span class="guilabel">Transform</span></dt><dd><p>Defines how the transform is applied for <em>Transform</em> shape.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Input<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the transform specified directly in the node inputs.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the transform of a specified object as the reference.</p>
+</dd>
+</dl>
+</dd>
+<dt>Translation <span class="guilabel">Inputs</span> <span class="guilabel">Line</span> <span class="guilabel">Offset</span> <span class="guilabel">Endpoint</span></dt><dd><p>The positional offset applied to each copy.</p>
+</dd>
+<dt>Rotation <span class="guilabel">Inputs</span> <span class="guilabel">Line</span></dt><dd><p>The rotation offset applied per copy.</p>
+</dd>
+<dt>Scale <span class="guilabel">Inputs</span> <span class="guilabel">Line</span></dt><dd><p>The scale factor applied per copy.</p>
+</dd>
+<dt>Transform Object <span class="guilabel">Transform</span> <span class="guilabel">Object</span></dt><dd><p>The object whose transform is used when <em>Transform Reference</em> is set to <em>Object</em>.</p>
+</dd>
+<dt>Relative Space <span class="guilabel">Transform</span> <span class="guilabel">Object</span></dt><dd><p>Determines whether the transform is applied in object or world space.</p>
+</dd>
+<dt>Realize Instances</dt><dd><p>Converts the generated instances into real geometry.
+This must be enabled for certain operations such as merging or boolean operations.</p>
+</dd>
+</dl>
+<section id="align-rotation-circle-curve">
+<h3>Align Rotation <span class="guilabel">Circle</span> <span class="guilabel">Curve</span></h3>
+<p>Automatically aligns the rotation of instances to follow the direction of the array distribution.</p>
+<ul class="simple">
+<li><p>For <em>Circle</em>, instances are aligned tangentially around the circle while adapting
+their base orientation to the selected <em>Central Axis</em>.</p></li>
+<li><p>For <em>Curve</em>, instances are aligned to the curve tangent and orientation,
+allowing geometry to naturally follow the shape of the curve.</p></li>
+</ul>
+<p>When disabled, all instances keep the original rotation of the input geometry.</p>
+<dl>
+<dt>Local Rotation X, Y, Z</dt><dd><p>Additional local rotation offsets applied after automatic alignment.</p>
+<p>This is useful for correcting the orientation of geometry when the source object
+does not initially face the desired forward or up axis.</p>
+</dd>
+</dl>
+</section>
+<section id="randomize">
+<h3>Randomize</h3>
+<dl class="simple">
+<dt>Offset</dt><dd><p>Maximum random translation offset for each axis, defining the variation in instance position.</p>
+</dd>
+<dt>Rotation</dt><dd><p>Maximum random rotation for each axis, defining how much each instance can be rotated.</p>
+</dd>
+<dt>Scale Axes</dt><dd><p>Determines how scaling randomization is applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Uniform<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies a single random scale factor uniformly to all axes.</p>
+</dd>
+<dt class="field-even">Axes<span class="colon">:</span></dt>
+<dd class="field-even"><p>Applies independent random scale factors per axis.</p>
+</dd>
+</dl>
+</dd>
+<dt>Scale</dt><dd><p>Maximum random scaling factor applied to each instance.</p>
+</dd>
+<dt>Flipping</dt><dd><p>Randomly mirrors instances along one or more axes.</p>
+</dd>
+<dt>Exclude First / Last</dt><dd><p>Excludes the first (original) or last copy from randomization effects.</p>
+</dd>
+<dt>Seed</dt><dd><p>Initializes the random number generator.
+Changing the seed produces a different random arrangement while preserving other settings.</p>
+</dd>
+</dl>
+</section>
+<section id="merge">
+<h3>Merge</h3>
+<p>Merges overlapping points or vertices by distance.
+Requires <em>Realize Instances</em> to be enabled.</p>
+<dl class="simple">
+<dt>Distance</dt><dd><p>The distance threshold within which points are merged.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

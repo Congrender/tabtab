@@ -1,0 +1,136 @@
+<section id="inverse-kinematics-constraint">
+<span id="bpy-types-kinematicconstraint"></span><span id="index-0"></span><h1>Inverse Kinematics Constraint</h1>
+<p>The <em>Inverse Kinematics</em> constraint makes not just one bone, but a whole chain
+of bones rotate to follow a target. A common example is automatically rotating
+the bones in a character’s arm to achieve a desired hand position.
+See <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="doc">Inverse Kinematics</span></a> for details.</p>
+<p>The constraint can be added quickly using the shortcut <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd>.
+See <a class="reference internal" href="?p=animation/armatures/posing/editing/inverse_kinematics.html#bpy-ops-pose-ik-add" data-mp="animation/armatures/posing/editing/inverse_kinematics.html"><span class="std std-ref">Add IK to Bone</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The IK constraints are special in that they modify multiple bones.
+For this reason, they ignore their position in the stack and
+always run after all other constraints on the affected bones. To apply constraints after IK,
+it is necessary to first copy the final transformation to a new bone chain,
+e.g. using <a class="reference internal" href="?p=animation/constraints/transform/copy_transforms.html" data-mp="animation/constraints/transform/copy_transforms.html"><span class="doc">Copy Transforms</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_tracking_ik-solver_panel.png" />
+<figcaption>
+<p><span class="caption-text">Inverse Kinematics constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The object or bone which the IK chain should point towards.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Unlike other constraints which require a valid <em>Target</em>,
+the <em>Inverse Kinematics</em> constraint can work without one.
+In this case, the “chain tip” bone can be moved and rotated freely,
+and only its ancestors will be constrained.</p>
+</div>
+</dd>
+<dt>Pole Target</dt><dd><p>The object or bone that determines the roll of the IK chain. For example,
+when applying IK to a character’s arm and using the <em>Target</em> to determine the
+position of the hand, the <em>Pole Target</em> determines the rotation of the arm,
+or put differently, the position of the elbow.</p>
+</dd>
+<dt>Iterations</dt><dd><p>Maximum number of solving iterations.</p>
+</dd>
+<dt>Chain Length</dt><dd><p>The number of bones affected by the constraint, starting with the owner bone
+and walking up its chain of ancestors. A value of 1 will only rotate the bone
+itself, a value of 2 will rotate the bone and its parent, and so on.</p>
+<p>A value of 0 will include all of the bone’s ancestors (up to the root).</p>
+</dd>
+<dt>Use Tail</dt><dd><p>Use the bone’s tail as the end of the chain. Unchecking this will
+use the bone’s head instead.</p>
+</dd>
+<dt>Stretch</dt><dd><p>Whether bones are allowed to scale up or down in order to reach the <em>Target</em>.
+This only applies to bones with an <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html#bpy-types-posebone-ik-stretch" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="std std-ref">IK Stretch</span></a> value
+that’s greater than 0.</p>
+</dd>
+<dt>Weight Position</dt><dd><p>The checkbox determines whether the end of the chain should (try to) match
+the position of the <em>Target</em>.</p>
+<p>The slider determines how strongly this chain affects its bones, compared
+to other IK chains that affect those same bones. This kind of structure is
+called a “tree”, likening the chain tip bones to branches and their shared
+parents to a trunk. If a branch bone has a <em>Weight</em> of 1, it will “pull”
+on the trunk twice as hard as a branch with a <em>Weight</em> of 0.5.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The checkbox determines whether the end of the chain should match
+the rotation of the <em>Target</em>.</p>
+<p>The slider determines how strongly this chain affects its bones, compared
+to other IK chains that affect those same bones.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the bone.</p>
+</dd>
+</dl>
+<section id="itasc-solver">
+<h3>iTaSC Solver</h3>
+<p>If the armature is configured to use the
+<a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html#rigging-armatures-posing-bone-constraints-ik-model-itasc" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="std std-ref">iTaSC IK Solver</span></a>,
+the constraint has the following additional parameters:</p>
+<dl>
+<dt>IK Type</dt><dd><blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">Copy Pose<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Just as with the <em>Standard</em> IK solver, the chain tip matches the location and/or
+rotation of the <em>Target</em>.</p>
+<dl>
+<dt>Axis Reference</dt><dd><p>The meaning of the axes in the <em>Lock</em> settings below.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Bone<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The chain tip should be positioned (or rotated) so that the <em>Target</em> has an X/Y/Z
+coordinate (or angle) of 0 in the space of the bone.</p>
+</dd>
+<dt class="field-even">Target<span class="colon">:</span></dt>
+<dd class="field-even"><p>The chain tip should be positioned (or rotated) so that it has an X/Y/Z
+coordinate (or angle) of 0 in the space of the <em>Target</em>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Lock Position/Rotation X/Y/Z</dt><dd><p>Whether the chain tip is constrained to match the <em>Target</em> along each axis.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Despite their name, these settings do not lock the bones to a fixed pose.
+For that, see the <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html#bpy-types-posebone-lock-ik-x" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="std std-ref">Lock</span></a> settings in the bones’
+<em>Inverse Kinematics</em> properties.</p>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+</div></blockquote>
+<dl>
+<dt>: Distance:</dt><dd><p>The end of the chain stays inside, on the surface of, or outside a sphere centered
+on the <em>Target</em>.</p>
+<dl class="simple">
+<dt>Limit Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Inside<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The chain tip stays close to the target.</p>
+</dd>
+<dt class="field-even">Outside<span class="colon">:</span></dt>
+<dd class="field-even"><p>The chain tip stays away from the target.</p>
+</dd>
+<dt class="field-odd">On Surface<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The chain tip stays at an exact distance from the target.</p>
+</dd>
+</dl>
+</dd>
+<dt>Distance</dt><dd><p>The distance to maintain.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/20f9cc94-1c52-4485-bca3-272df8a899a2?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

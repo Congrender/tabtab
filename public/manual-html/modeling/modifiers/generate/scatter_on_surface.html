@@ -1,0 +1,139 @@
+<section id="scatter-on-surface-modifier">
+<span id="index-0"></span><h1>Scatter on Surface Modifier</h1>
+<p>The <em>Scatter on Surface</em> modifier distributes points or instances across the surface of a mesh.
+It provides flexible control over how elements are placed using density, randomization,
+and Poisson disk sampling.
+This modifier is useful for procedural scattering of objects such as grass, rocks, or debris
+on terrain or any other surface.</p>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Selection</dt><dd><p>Determines which faces or parts of the mesh are used for scattering.
+Unselected areas will not receive any scattered elements.</p>
+</dd>
+<dt>Density Method</dt><dd><p>Determines how the number of scattered points is controlled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Density<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a density field to define how many points are scattered per unit area.</p>
+</dd>
+<dt class="field-even">Amount<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a fixed number of total scattered points across the surface.</p>
+</dd>
+</dl>
+</dd>
+<dt>Distribution Method <span class="guilabel">Density</span></dt><dd><p>Determines the pattern of scattered points when <em>Density</em> is used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distributes points randomly across the surface.</p>
+</dd>
+<dt class="field-even">Poisson Disk<span class="colon">:</span></dt>
+<dd class="field-even"><p>Distributes points evenly using a minimum separation distance.</p>
+</dd>
+</dl>
+</dd>
+<dt>Density <span class="guilabel">Density</span></dt><dd><p>Controls the number of scattered points per unit area when using the <em>Density</em> method.</p>
+</dd>
+<dt>Amount <span class="guilabel">Amount</span></dt><dd><p>The total number of points to scatter when using the <em>Amount</em> method.</p>
+</dd>
+<dt>Distribution Mask</dt><dd><p>A mask that limits the areas where scattering occurs.
+Values closer to <code class="docutils literal notranslate"><span class="pre">1.0</span></code> allow scattering, while values near <code class="docutils literal notranslate"><span class="pre">0.0</span></code> exclude it.</p>
+</dd>
+<dt>Minimum Distance <span class="guilabel">Poisson Disk</span></dt><dd><p>Defines the minimum spacing between scattered points when using <em>Poisson Disk</em> distribution.
+Higher values result in more evenly spaced points but fewer total points.</p>
+</dd>
+<dt>Keep Surface</dt><dd><p>Keeps the original surface geometry in the output, instead of outputting only the instances.</p>
+</dd>
+<dt>Scatter on Instances</dt><dd><p>Enables scattering directly on existing instances rather than on a single mesh surface.</p>
+</dd>
+<dt>Seed</dt><dd><p>Random seed value used to vary the distribution pattern of scattered points or instances.</p>
+</dd>
+</dl>
+<section id="instancing">
+<h3>Instancing</h3>
+<dl class="simple">
+<dt>Input Type</dt><dd><p>Defines how the instance geometry input is provided.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Data-Block<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instances are created from an object or collection data-block.</p>
+</dd>
+<dt class="field-even">Geometry<span class="colon">:</span></dt>
+<dd class="field-even"><p>Instances are created from input geometry provided to the node.</p>
+</dd>
+</dl>
+</dd>
+<dt>Instance Type <span class="guilabel">Data-Block</span></dt><dd><p>When using <em>Data-Block</em> input, determines whether to instance an <em>Object</em> or a <em>Collection</em>.</p>
+</dd>
+<dt>Object / Collection <span class="guilabel">Data-Block</span></dt><dd><p>The specific object or collection to instance when using <em>Data-Block</em> input mode.</p>
+</dd>
+<dt>Instance <span class="guilabel">Geometry</span></dt><dd><p>The geometry to instance when using <em>Geometry</em> input mode.</p>
+</dd>
+<dt>Viewport Visibility</dt><dd><p>Controls the percentage of scattered instances that are visible in the viewport.</p>
+</dd>
+<dt>Realize Instances</dt><dd><p>Converts all instances into real geometry, producing a single combined geometry output.
+This can be required for some subsequent geometry operations or modifiers.</p>
+</dd>
+</dl>
+</section>
+<section id="pick-instance-data-block-collection">
+<h3>Pick Instance <span class="guilabel">Data-Block</span> <span class="guilabel">Collection</span></h3>
+<p>When instancing from a collection, this option enables random or controlled selection
+of which child object to instance per scattered point.</p>
+<dl class="simple">
+<dt>Reset Transform</dt><dd><p>Resets the transform of instances before applying the scattering transform.</p>
+</dd>
+<dt>Instance Seed</dt><dd><p>Controls the randomization of instance selection and transforms per scattered element.</p>
+</dd>
+</dl>
+<section id="transform">
+<h4>Transform</h4>
+<dl class="simple">
+<dt>Surface Offset</dt><dd><p>Moves instances along the element normal, offsetting them from the surface.</p>
+</dd>
+<dt>Align Rotation</dt><dd><p>Aligns instance rotation to the orientation of the geometry element (e.g., normal direction).</p>
+</dd>
+</dl>
+<p>Alignement Axis</p>
+<dl class="simple">
+<dt>Scale</dt><dd><p>Controls the uniform or per-axis scaling of instances.</p>
+</dd>
+</dl>
+<section id="randomize">
+<h5>Randomize</h5>
+<p>Can be enabled through the boolean found in the panel header.</p>
+<dl class="simple">
+<dt>Offset</dt><dd><p>The maximum translation offset for each axis. Defines the random range for instance movement.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The maximum rotation for each axis. Defines how much each instance can be rotated.</p>
+</dd>
+<dt>Scale Axes</dt><dd><p>Determines how scaling is applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Uniform<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies a single random scale factor uniformly to all axes.</p>
+</dd>
+<dt class="field-even">Axes<span class="colon">:</span></dt>
+<dd class="field-even"><p>Applies an independent random scale factor to each axis.</p>
+</dd>
+</dl>
+</dd>
+<dt>Scale</dt><dd><p>The maximum scaling factor applied to each instance.</p>
+</dd>
+<dt>Flipping</dt><dd><p>Randomly flips instances along one or more axes, effectively mirroring them.</p>
+</dd>
+<dt>Seed</dt><dd><p>An integer value that initializes the random number generator.
+Changing the seed produces a different random arrangement while keeping the same parameters.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<section id="masking">
+<h3>Masking</h3>
+<dl class="simple">
+<dt>Image Mask</dt><dd><p>An image used to control scattering density or placement via UV mapping.</p>
+</dd>
+<dt>UV Map</dt><dd><p>The UV map used to interpret the image mask for controlling distribution.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

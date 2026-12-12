@@ -1,0 +1,258 @@
+<section id="noise-texture-node">
+<span id="index-0"></span><h1>Noise Texture Node</h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node is ported from shader nodes. The manual and images are
+referencing the shader version of the node.
+This node accepts field inputs and outputs.
+When not connected the Vector input has an implicit <code class="docutils literal notranslate"><span class="pre">position</span></code> attribute value.</p>
+</div>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Noise Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexNoise.webp" />
+</figure>
+<p>The <em>Noise Texture</em> node evaluates a fractal Perlin noise at the input texture coordinates.
+It can be used for a single Perlin noise evaluation, or for combining multiple octaves
+(layers) with increasingly finer detail.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>The inputs are dynamic, they become available if needed depending on the node properties.</p>
+<dl class="simple">
+<dt>Vector</dt><dd><p>Texture coordinate to evaluate the noise at;
+defaults to <em>Generated</em> texture coordinates if the socket is left unconnected.</p>
+</dd>
+<dt>W</dt><dd><p>Texture coordinate to evaluate the noise at.</p>
+</dd>
+<dt>Scale</dt><dd><p>Scale of the base noise octave.</p>
+</dd>
+<dt>Detail</dt><dd><p>Number of noise octaves.
+The fractional part of the input is multiplied by the magnitude of the highest octave.
+Higher number of octaves corresponds to a higher render time.</p>
+</dd>
+<dt>Roughness</dt><dd><p>Blend between a smoother noise pattern, and rougher with sharper peaks.</p>
+</dd>
+<dt>Lacunarity</dt><dd><p>The difference between the scale of each two consecutive octaves.
+Larger values corresponds to larger scale for higher octaves.</p>
+</dd>
+<dt>Offset</dt><dd><p>An added offset to each octave, determines the level where the highest octave will appear.</p>
+</dd>
+<dt>Gain</dt><dd><p>An extra multiplier to tune the magnitude of octaves.</p>
+</dd>
+<dt>Distortion</dt><dd><p>Amount of distortion.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Dimensions</dt><dd><p>The dimensions of the space to evaluate the noise in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">1D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Evaluate the noise in 1D space at the input <em>W</em>.</p>
+</dd>
+<dt class="field-even">2D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluate the noise in 2D space at the input <em>Vector</em>. The Z component is ignored.</p>
+</dd>
+<dt class="field-odd">3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Evaluate the noise in 3D space at the input <em>Vector</em>.</p>
+</dd>
+<dt class="field-even">4D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluate the noise in 4D space at the input <em>Vector</em> and the input <em>W</em> as the fourth dimension.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Higher dimensions corresponds to higher render time,
+so lower dimensions should be used unless higher dimensions are necessary.</p>
+</div>
+</dd>
+<dt>Normalize</dt><dd><p>If enabled, ensures that the output values stay in the range 0.0 to 1.0.
+When disabled, output values are in the range -1.0 to 1.0.</p>
+</dd>
+<dt>Type</dt><dd><p>Type of Noise texture, with different ways to combine octaves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">FBM<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fractal Brownian motion, produces a homogeneous and isotropic result.
+Values from octaves are added together.</p>
+</dd>
+<dt class="field-even">Multifractal<span class="colon">:</span></dt>
+<dd class="field-even"><p>More uneven, varying by location similar to real terrain.
+Values from octaves are multiplied together.</p>
+</dd>
+<dt class="field-odd">Hybrid Multifractal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates peaks and valleys with different roughness values, like real mountains rise out of flat plains.
+Combines octaves using both addition and multiplication.</p>
+</dd>
+<dt class="field-even">Ridged Multifractal<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates sharp peaks. Calculates the absolute value of the noise,
+creating “canyons”, and then flips the surface upside down.</p>
+</dd>
+<dt class="field-odd">Hetero Terrain<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Similar to <em>Hybrid Multifractal</em> creates a heterogeneous terrain, but with the likeness of river channels.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Value of fractal noise.</p>
+</dd>
+<dt>Color</dt><dd><p>Color with different fractal noise in each component.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Noise Texture with high detail.</span></p>
+</figcaption>
+</figure>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Different Noise types with the same parameters.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-fbm.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-fbm.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">fBM (fractal Brownian Motion).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-multifractal.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-multifractal.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Multifractal.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-hybrid.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-hybrid.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Hybrid Multifractal.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-terrain.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-terrain.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Heterogeneous Terrain.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-ridged.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_musgrave_example-type-ridged.jpg" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Ridged Multifractal.</span></p>
+</figcaption>
+</figure>
+</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<p>While the noise is random in nature, it follows a certain pattern that might not evaluate to
+random values in some configurations. For instance, consider the following configuration
+where a grid of objects have a material that evaluates a noise texture at their locations.
+One might expect the objects to have random values since they have different locations,
+but this is not the case.</p>
+<figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_issue-constant-value.png" />
+<figcaption>
+<p><span class="caption-text">An example configuration where the noise evaluates to a constant value.</span></p>
+</figcaption>
+</figure>
+<p>It seems all objects have a value of 0.5. To understand why this happens, let us
+look at the following plot of a 1D noise texture.</p>
+<figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_1d-noise-plot.png" />
+<figcaption>
+<p><span class="caption-text">A plot of a 1D noise with zero details and zero distortion.</span></p>
+</figcaption>
+</figure>
+<p>The horizontal line denotes a value of 0.5 and the vertical lines denotes whole numbers assuming
+a noise scale of 1. As can be seen, the noise always intersects the 0.5 line at whole numbers.
+Since the aforementioned objects were distributed on a grid and have whole number locations,
+they all evaluate to 0.5. Which explains the issue at hand.</p>
+<p>Generally, any discrete evaluation of noise at integer multiples of the reciprocal of
+the noise scale will always evaluate to 0.5. It also follows that evaluations closer to
+that will have values close to 0.5. In such cases, it is almost always preferred to use
+the White Noise Texture.</p>
+<p>Regardless, one can mitigate this issue in a number of ways:</p>
+<ul class="simple">
+<li><p>Adjust the scale of the noise to avoid aligning the noise with the evaluation domain.</p></li>
+<li><p>Add an arbitrary offset to the texture coordinates to break the alignment with the evaluation domain.</p></li>
+<li><p>Evaluate the noise at a higher dimension and adjust the extra dimension
+until a satisfactory result is achieved.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_issue-constant-value.png" />
+<figcaption>
+<p><span class="caption-text">Constant value issue.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_solution1-constant-value.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by adjusting the scale.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_solution2-constant-value.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by adding an arbitrary offset.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_solution3-constant-value.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by evaluating at a higher dimension.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Similarly, in other configurations, one might experience some banding patterns in the noise,
+where there are bands of high contrast areas followed by banding of low contrast areas.
+For instance, planar surfaces that are slightly tilted along one of the axis
+will have such a banding pattern.</p>
+<figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_issue-banding.png" />
+<figcaption>
+<p><span class="caption-text">An example configuration where the noise have a banding pattern.</span></p>
+</figcaption>
+</figure>
+<p>This happens because the slight tilt along one of the axis causes values along
+the perpendicular axis to change very slowly making the grid structure of
+the noise more apparent. The easiest way to mitigate this issue to rotate
+the coordinates by an arbitrary amount.</p>
+<figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_noise_solution-banding.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by rotating the coordinates by an arbitrary amount.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

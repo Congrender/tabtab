@@ -1,0 +1,133 @@
+<section id="light-settings-cycles">
+<h1>Light Settings (Cycles)</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Object Data</span>
+and <span class="menuselection">Shader Editor ‣ Sidebar ‣ Options</span></p>
+</dd>
+</dl>
+</div>
+<p>Next to lighting from the background and any object with an emission shader,
+lights are another way to add light into the scene.
+The difference is that they are not directly visible in the rendered image,
+and can be more easily managed as objects of their own type.</p>
+<section id="light">
+<h2>Light</h2>
+<p><a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Light settings</span></a> for all renderers.</p>
+<section id="beam-shape">
+<h3>Beam Shape</h3>
+<dl id="bpy-types-arealight-spread">
+<dt>Spread <span class="guilabel">Area Lights</span></dt><dd><p>How wide the emitted light fans out controlling how diffused the area light is.
+Larger values create soft shadows while smaller values create sharper light
+simulating a <a class="reference external" href="https://en.wikipedia.org/wiki/Softbox" target="_blank" rel="noopener">gridded softbox</a>.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_lights_light-object-area-spread.png" />
+<figcaption>
+<p><span class="caption-text">Example of Spread at different angles.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+</section>
+</section>
+<section id="settings">
+<h2>Settings</h2>
+<dl class="simple" id="bpy-types-cycleslightsettings-max-bounces">
+<dt>Max Bounces</dt><dd><p>Maximum number of times light from the light is allowed to <a class="reference internal" href="?p=glossary/index.html#term-Light-Bounces" data-mp="glossary/index.html"><span class="xref std std-term">Bounce</span></a>.
+Limited by <a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html#bpy-types-cyclesrendersettings-max-bounces" data-mp="render/cycles/render_settings/light_paths.html"><span class="std std-ref">scene-wide bounce settings</span></a>.</p>
+</dd>
+<dt>Cast Shadow</dt><dd><p>By disabling this option, light from lights will not be blocked by objects in between.
+This can speed up rendering by not having to trace rays to the light source.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cycleslightsettings-use-multiple-importance-sampling">
+<dt>Multiple Importance Sample</dt><dd><p>By default lights use only direct light sampling. For area lights and sharp glossy reflections, however,
+this can be noisy,
+and enabling this option will enable indirect light sampling to be used in addition to reduce noise.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cycleslightsettings-is-caustics-light">
+<dt>Shadow Caustics</dt><dd><p>Mark a light as a refractive caustic caster. This setting can be used in conjunction with the
+<a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-caster" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Cast and Receive caustics object settings</span></a>
+to selectively speed up refractive caustic rendering of select objects.</p>
+</dd>
+</dl>
+<dl id="render-cycles-lights-area-portals">
+<dt>Portals <span class="guilabel">Area Lights</span></dt><dd><p>Area lights can also function as light portals to help sample the environment light,
+and significantly reduce noise in interior scenes.
+Note that rendering with portals is usually slower, but as it converges more quickly, less samples are required.</p>
+<p>Light portals work by enabling the <em>Portal</em> option, and placing areas lights in
+windows, door openings, and any place where light will enter the interior.</p>
+<p>In outdoor scenes most rays do not bounce much and just fly off into the sky and therefore,
+light portals are not helpful for outdoor scenes.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_light-settings_portals2.jpg" />
+</figure>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_light-settings_portals.jpg" />
+<figcaption>
+<p><span class="caption-text">White Room model by Jay Hardy.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+</section>
+<section id="nodes">
+<span id="cycles-light-nodes"></span><h2>Nodes</h2>
+<p>In Cycles, lights can be fully defined using shader nodes.
+This allows creating complex, physically based light behavior that goes beyond
+the basic light settings.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The basic <a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Light settings</span></a>
+are applied on top of the light output node.</p>
+</div>
+<p>Light shader nodes are edited in the <a class="reference internal" href="?p=render/shader_nodes/index.html" data-mp="render/shader_nodes/index.html"><span class="doc">Shader Editor</span></a>
+when the editor is set to <em>Light</em> context and a light object is selected.</p>
+<section id="emission-shader">
+<h3>Emission Shader</h3>
+<p>Light objects use an <a class="reference internal" href="?p=render/shader_nodes/shader/emission.html" data-mp="render/shader_nodes/shader/emission.html"><span class="doc">Emission</span></a> shader
+to define their output.</p>
+<p>The <em>Emission</em> shader controls:</p>
+<ul class="simple">
+<li><p><strong>Color</strong>: The spectral color of the emitted light.</p></li>
+<li><p><strong>Strength</strong>: The intensity of the emitted light.</p></li>
+</ul>
+<p>The output of the <em>Emission</em> shader must be connected to the
+<a class="reference internal" href="?p=render/shader_nodes/output/light.html" data-mp="render/shader_nodes/output/light.html"><span class="doc">Light Output</span></a> node.</p>
+</section>
+<section id="using-shader-nodes">
+<h3>Using Shader Nodes</h3>
+<p>By default, lights use a simple node setup consisting of an <em>Emission</em> shader
+connected directly to the <em>Light Output</em>.</p>
+<p>More advanced setups can be created using additional shader and utility nodes, for example:</p>
+<ul class="simple">
+<li><p>Mixing multiple <em>Emission</em> shaders to create layered light colors.</p></li>
+<li><p>Using <a class="reference internal" href="?p=render/shader_nodes/textures/index.html" data-mp="render/shader_nodes/textures/index.html"><span class="doc">Texture</span></a> nodes to vary light color
+or intensity across the light surface.</p></li>
+<li><p>Driving light intensity or color using math nodes or animation.</p></li>
+</ul>
+<p>This makes it possible to create effects such as patterned lights, animated flicker,
+or lights that change color based on time or other inputs.</p>
+</section>
+<section id="light-output">
+<h3>Light Output</h3>
+<p>The <a class="reference internal" href="?p=render/shader_nodes/output/light.html" data-mp="render/shader_nodes/output/light.html"><span class="doc">Light Output</span></a> node defines the final
+shader used by the light object.
+Only shader nodes connected to this output affect the light’s appearance in Cycles.</p>
+</section>
+<section id="limitations">
+<h3>Limitations</h3>
+<ul class="simple">
+<li><p>Shader-based light definitions are only supported in <strong>Cycles</strong>.
+EEVEE uses simplified light models and ignores light shader node trees.</p></li>
+<li><p>Only <em>Emission</em>-based shading contributes to lighting.
+Other shader types (such as <em>BSDF</em> shaders) have no effect when used on lights.</p></li>
+</ul>
+<p>Using shader nodes for lights provides fine-grained control and enables procedural
+lighting workflows that are not possible with standard light settings alone.</p>
+</section>
+</section>
+</section>

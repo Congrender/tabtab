@@ -1,0 +1,221 @@
+<section id="bone-positioning-guide">
+<h1>Bone Positioning Guide</h1>
+<section id="face-bones">
+<h2>Face Bones</h2>
+<p>Start by identifying basic face landmarks to follow as guide for bones placement.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-landmarks.png" />
+<figcaption>
+<p><span class="caption-text">Basic Face Landmarks.</span></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>Orange lines represent bones that should be placed in closed loops.</p></li>
+<li><p>Yellow lines represent bones whose position depends on surrounding bone loops.</p></li>
+<li><p>Red lines represent outer edge bones.</p></li>
+<li><p>Purple lines represent bridging bones used to cover deforming flesh.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-eyes-nose-landmarks.png" />
+<figcaption>
+<p><span class="caption-text">Eyes-Nose Landmarks.</span></p>
+</figcaption>
+</figure>
+<p>The eyes-nose loop area is split in different parts identified by bone names. Follow the image to place the bones.</p>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-eyes-nose-bones.png" />
+<figcaption>
+<p><span class="caption-text">Eyes-Nose Bone Positions.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Brow Placement</p>
+<p>Keeping aligned the mid bones in “brow”, “brow.b”, “lid.t”, “lid.b” and
+cheek will give better results after rig generation.</p>
+</div>
+<figure class="align-center" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-jaw-ear-bones.png" />
+<figcaption>
+<p><span class="caption-text">Jaw-Ear Bone Positions.</span></p>
+</figcaption>
+</figure>
+<p>Also the jaw-ear area is split in different parts identified by bone names. Follow the image to place the bones.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Jaw Placement</p>
+<p>Try to place “ear.L” bone covering the part of the ear attached to the mandible (lower jaw).
+Do the same with temple bone trying to cover the part you don’t want to move with the jaw,
+this way you will also determine the jaw pivot position.</p>
+</div>
+<figure class="align-center" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-lips-merge-point.png" />
+<figcaption>
+<p><span class="caption-text">Lips Merge Point.</span></p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>While moving the face bones it is necessary to preserve merge points, i.e. whenever heads
+or tails of two or more bones overlap at the same point, they should still do so after
+repositioning. Tearing a merge point apart may result in multiple controls being created
+instead of one, or even the generation of errors.</p>
+</div>
+<figure class="align-center" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-stretcher-bones.png" />
+<figcaption>
+<p><span class="caption-text">Face Stretcher Bones.</span></p>
+</figcaption>
+</figure>
+<p>After the main face bones are placed use the cheek bone to connect the eye-nose area to the jaw mouth area.
+Then do the same with the brow area. This process will automatically define face muscles compression areas.</p>
+<p>Position the eye bones in the eye pivot point facing right <strong>toward</strong> the face on the Y axis.
+The length of the eye bones should correspond to the radius of the eye.</p>
+<figure class="align-center" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-eyes-pivot-position.png" />
+<figcaption>
+<p><span class="caption-text">Eyes Pivot Position.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Eye Pivot</p>
+<p>If your eye has a spherical shape you can define its pivot by entering Edit Mode.
+Select two opposite vertices on the center meridian – or the opposite poles – and
+snapping the cursor to selection by pressing <span class="menuselection">Snap ‣ Cursor To Selected</span>.
+If your eye is a complete sphere and its location it’s not applied, then you can just use its center of mass.</p>
+</div>
+<p>Finally position the teeth bones on your teeth geometry and the tongue bone chain as described in the figure.</p>
+<figure class="align-center" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_face-mouth-teeth-positions.png" />
+<figcaption>
+<p><span class="caption-text">Mouth and Teeth Positions.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Tongue</p>
+<p>The tongue will work better if the bones are aligned at the symmetry line.</p>
+</div>
+<p>Before generating the rig ensure the face master bone is facing upward.</p>
+</section>
+<section id="torso-bones">
+<h2>Torso Bones</h2>
+<p>Start by identifying on your character basic torso zones to follow as guide for bones placement.</p>
+<p>Head, chest and pelvis are rigid zones, so they require less bones.
+Having a good edge loop placement around zone boundaries on your model
+will help in having correct deformation after armature binding.</p>
+<figure class="align-center" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_torso-landmarks.png" />
+<figcaption>
+<p><span class="caption-text">Torso Landmarks.</span></p>
+</figcaption>
+</figure>
+<p>Starting from the side view, place the main spine bones trying to use
+one bone for the rigid areas and two for the flexible ones.
+In addition to the main spine, the torso is provided with additional pelvis bones (to oppose the leg bending),
+two breast controls and two shoulder bones.</p>
+<p>Even if the pelvis bones will not appear in the final rig as controls, they will contribute to deformation.</p>
+<figure class="align-center" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_torso-bones.png" />
+<figcaption>
+<p><span class="caption-text">Torso Bones Positioning.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Bone Placement</p>
+<p>Try to keep the spine as centered as possible inside the mesh bounding volume,
+just apply a slight offset toward the back. In a similar way, consider the shoulder bones as general deformers;
+placing it too forward – where the collar bone should be – could cause undesired deformations.</p>
+</div>
+</section>
+<section id="limbs-bones">
+<h2>Limbs Bones</h2>
+<p>While placing the arm bones try to start having a straight line that goes from
+the shoulder to the hand in both front and top view. After this is done just add a slight bend to the elbow.
+This can be easily done by going in the top view, entering armature Edit Mode and
+sliding the bone junction between forearm and upper_arm slightly toward the world’s Y axis.</p>
+<figure class="align-center" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_limbs-arm-bones.png" />
+<figcaption>
+<p><span class="caption-text">Arm Bones Positioning.</span></p>
+</figcaption>
+</figure>
+<p>For the leg you can follow a similar process. Start by aligning the leg bones creating a straight line from
+the hips to the ankle, then place the foot and the toe accordingly.
+Remember to add a slight bend to the knee. This can be easily done by going in the side view,
+entering armature Edit Mode and sliding the bone junction between thigh and shin slightly toward the world’s Y axis.</p>
+<figure class="align-center" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_limbs-leg-bones.png" />
+<figcaption>
+<p><span class="caption-text">Leg Bones Positioning.</span></p>
+</figcaption>
+</figure>
+<p>Finally align the heel bone by going in the front view and placing the head and tail to
+fill the foot size from side to side. Then, in the side view,
+align the bone at the point where the heel just touches the ground floor.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>From version 0.5 and above there is no more need of manual bone rolls alignment.
+The generate function will take care of that for you by evaluating it from bend axis;
+just insert a slight bend in your limb and it’s done!
+If you need more control on the orientation, follow the guidelines described in Advanced Usage.</p>
+</div>
+</section>
+<section id="fingers-bones">
+<h2>Fingers Bones</h2>
+<p>Start by placing, finger by finger, all the knuckles in place.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Fingers Placement</p>
+<p>An easy and effective method to do this operation is to select on the mesh
+the corresponding edge loop in Edit Mode and use the <em>Cursor to Selection</em> snap.
+Then you can snap the bone to the corresponding loop using the <em>Selection to Cursor</em> snap.</p>
+</div>
+<figure class="align-center" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_fingers-edge-loops.png" />
+<figcaption>
+<p><span class="caption-text">Knuckles Edge Loops and Cursor Snapping.</span></p>
+</figcaption>
+</figure>
+<p>Finalize the positioning by taking care of bone rolls (the X axis is set as bend axis).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Bone Roll</p>
+<p>Finger axis alignment can be easily be made consistent by selecting all the finger bones
+and recalculating the bone rolls <span class="menuselection">Recalculate Roll ‣ Global -Z Axis</span>.</p>
+<p>Thumb may require more tweaking depending on your character’s mesh topology,
+usually <span class="menuselection">Recalculate Roll ‣ Global +Y Axis</span> is a good starting point.</p>
+<p>Once your bone rolls are consistent, try generating the rig and scaling the finger master controls.
+This should cause the fingers to curl. If they are rotating on the wrong axis,
+change the Bend Rotation Axis parameter on the first finger’s parameters under Rigify Type.</p>
+</div>
+<figure class="align-center" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_fingers-bend-axis.png" />
+<figcaption>
+<p><span class="caption-text">Fingers Bend Axis.</span></p>
+</figcaption>
+</figure>
+<p>When the fingers are in place proceed placing the palm bones.</p>
+<figure class="align-center" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_rigging_rigify_bone-positioning_fingers-palm-alignment.png" />
+<figcaption>
+<p><span class="caption-text">Palm Alignment.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Palm Placement</p>
+<p>Try to keep palm bones’ heads at a little distance between each other.
+This distance is required for Rigify to define the palm controls hierarchy.
+Palm axis alignment can be easily done by selecting all the palm bones and
+recalculating the bone rolls <span class="menuselection">Recalculate Roll ‣ Global -Z Axis</span>.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For more detailed information on bones and rolls refer to
+the <a class="reference internal" href="?p=animation/armatures/bones/structure.html" data-mp="animation/armatures/bones/structure.html"><span class="doc">Bone Structure</span></a> and <a class="reference internal" href="?p=animation/armatures/bones/editing/bone_roll.html#armature-bone-roll" data-mp="animation/armatures/bones/editing/bone_roll.html"><span class="std std-ref">Bone Roll</span></a>.</p>
+</div>
+</section>
+</section>

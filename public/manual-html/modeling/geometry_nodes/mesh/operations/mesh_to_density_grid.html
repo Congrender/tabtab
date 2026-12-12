@@ -1,0 +1,44 @@
+<section id="mesh-to-density-grid-node">
+<span id="bpy-types-geometrynodemeshtodensitygrid"></span><span id="index-0"></span><h1>Mesh to Density Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Mesh to Density Grid node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMeshToDensityGrid.webp" />
+</figure>
+<p>The <em>Mesh to Density Grid</em> node converts a mesh into a <strong>density grid</strong>, where
+each voxel stores a scalar value representing how far it lies inside or near
+the surface of the mesh. This can be used to generate fog volumes, soft-body
+representations, or as input to volumetric and field-based effects.</p>
+<p>The resulting grid contains smooth gradients that transition from high values
+inside the mesh to low values outside, allowing for continuous blending and
+sampling operations.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>The input mesh to be converted into a density grid.
+The mesh defines the surface that will be voxelized.</p>
+</dd>
+<dt>Density</dt><dd><p>The scalar value assigned to voxels inside the mesh.
+Typically a value of <code class="docutils literal notranslate"><span class="pre">1.0</span></code> for full density and <code class="docutils literal notranslate"><span class="pre">0.0</span></code> for empty space,
+though any scalar range can be used to represent material thickness or opacity.</p>
+</dd>
+<dt>Voxel Size</dt><dd><p>The size of each voxel in object space units.
+Smaller values produce higher-resolution grids with more detail, while
+larger values reduce detail but improve performance and memory efficiency.</p>
+</dd>
+<dt>Gradient Width</dt><dd><p>The width of the gradient region inside the mesh.
+Controls how smoothly the density falls off from the interior toward the
+exterior. Larger values create a broader transition, while smaller values
+produce a sharper surface boundary.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Density Grid</dt><dd><p>The resulting float grid representing the density of the mesh.
+Voxels inside the mesh will have higher density values, while voxels
+outside the mesh will approach zero. The smooth transition is defined by
+the <em>Gradient Width</em> parameter.</p>
+</dd>
+</dl>
+</section>
+</section>

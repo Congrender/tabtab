@@ -1,0 +1,59 @@
+<section id="maintain-volume-constraint">
+<span id="bpy-types-maintainvolumeconstraint"></span><span id="index-0"></span><h1>Maintain Volume Constraint</h1>
+<p>The <em>Maintain Volume</em> constraint ensures that an object or bone keeps its
+original volume by automatically scaling down two axes when another axis
+is scaled up (and vice versa). This can be useful for stretching and squashing
+stylized characters, for example.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_maintain-volume_panel.png" />
+<figcaption>
+<p><span class="caption-text">Maintain Volume constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Mode</dt><dd><p>Specifies how the constraint handles scaling of the non-free axes.</p>
+<dl class="field-list">
+<dt class="field-odd">Strict<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the scales of the non-free axes so that the volume is always exactly maintained.
+Scaling up the free axis will scale down both non-free axes. Scaling up a non-free axis
+will scale down the other non-free axis.</p>
+</dd>
+<dt class="field-even">Uniform<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unlike <em>Strict</em>, this mode only maintains the volume correctly as long as the object
+is scaled equally along all three axes.</p>
+<p>Scaling up the free axis alone will also scale down the non-free axes, but
+in an exaggerated manner that results in a loss of volume. As such, this is
+not recommended.</p>
+<p>Scaling up a non-free axis has no effect on the other non-free axis. This
+makes it possible to deviate from the target volume.</p>
+</dd>
+<dt class="field-odd">Single Axis<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Similar to <em>Uniform</em>, except the mode only maintains the volume correctly as long
+as the object is scaled purely along the free axis. Because only one axis needs to
+be adjusted to keep the volume instead of three, this may reduce the number of
+animation curves needed.</p>
+<p>Changing the scale of a non-free axis again has no effect on the other non-free axis.</p>
+</dd>
+</dl>
+</dd>
+<dt>Free Axis</dt><dd><p>The axis that should keep its user-specified scale. The other two (non-free) axes will
+be adjusted to maintain the volume.</p>
+</dd>
+<dt>Volume</dt><dd><p>The target volume as a ratio of the original volume (when all axes have a scale of 1).</p>
+<p>If all three axes have a default scale of 2 and this should be maintained, <em>Volume</em> should
+be set to 2×2×2 = 8.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-space" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Owner</span></a></dt><dd><p>The space for determining and adjusting the scale of the owner.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/8f39c857-6e59-43d7-86a0-c0aa4549202f?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

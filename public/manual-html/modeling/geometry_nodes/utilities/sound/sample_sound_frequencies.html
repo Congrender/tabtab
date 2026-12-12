@@ -1,0 +1,92 @@
+<section id="sample-sound-frequencies-node">
+<span id="bpy-types-geometrynodesamplesoundfrequencies"></span><span id="index-0"></span><h1>Sample Sound Frequencies Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Sample Sound Frequencies node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSampleSoundFrequencies.webp" />
+</figure>
+<p>The <em>Sample Sound Frequencies</em> node retrieves the amplitude of a frequency range
+from a sound data-block at a given point in time.</p>
+<p>This can be used to drive animations, procedural effects, or geometry based on
+the intensity of specific frequency bands in an audio file.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Sound</dt><dd><p>The sound data-block to sample.</p>
+</dd>
+<dt>Time</dt><dd><p>The time, in seconds, at which to sample the sound.</p>
+</dd>
+<dt>All Channels</dt><dd><p>Mix all audio channels together before sampling.</p>
+<p>For example, a stereo sound is converted to a single mono signal.</p>
+</dd>
+<dt>Channel</dt><dd><p>The audio channel to sample when <em>All Channels</em> is disabled.</p>
+</dd>
+<dt>Low</dt><dd><p>The lower bound of the sampled frequency range, in Hertz.</p>
+</dd>
+<dt>High</dt><dd><p>The upper bound of the sampled frequency range, in Hertz.</p>
+</dd>
+</dl>
+<section id="fft">
+<h3>FFT</h3>
+<p>Settings that control the Fourier transform used for frequency analysis.</p>
+<dl>
+<dt>FFT Size</dt><dd><p>The number of audio samples processed in each discrete Fourier transform.</p>
+<p>Higher values provide better frequency resolution but lower time resolution.
+Lower values provide better time resolution but lower frequency resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">128<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Very high time resolution with coarse frequency resolution.</p>
+</dd>
+<dt class="field-even">256<span class="colon">:</span></dt>
+<dd class="field-even"><p>High time resolution with coarse frequency resolution.</p>
+</dd>
+<dt class="field-odd">512<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Balanced toward time resolution.</p>
+</dd>
+<dt class="field-even">1024<span class="colon">:</span></dt>
+<dd class="field-even"><p>Moderate frequency and time resolution.</p>
+</dd>
+<dt class="field-odd">2048<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Good balance between frequency and time resolution.</p>
+</dd>
+<dt class="field-even">4096<span class="colon">:</span></dt>
+<dd class="field-even"><p>Increased frequency resolution with reduced time resolution.</p>
+</dd>
+<dt class="field-odd">8192<span class="colon">:</span></dt>
+<dd class="field-odd"><p>High frequency resolution for detailed spectral analysis.</p>
+</dd>
+<dt class="field-even">16384<span class="colon">:</span></dt>
+<dd class="field-even"><p>Very high frequency resolution with low time resolution.</p>
+</dd>
+<dt class="field-odd">32768<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Maximum frequency resolution with the lowest time resolution.</p>
+</dd>
+</dl>
+</dd>
+<dt>Window Function</dt><dd><p>Applies a weighting function to the analyzed samples before performing the
+Fourier transform. This reduces discontinuities at the edges of the sample
+window, helping to reduce spectral artifacts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Hann<span class="colon">:</span></dt>
+<dd class="field-odd"><p>General-purpose window with good frequency analysis characteristics.</p>
+</dd>
+<dt class="field-even">Hamming<span class="colon">:</span></dt>
+<dd class="field-even"><p>Similar to Hann with slightly different side-lobe behavior.</p>
+</dd>
+<dt class="field-odd">Blackman<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Provides stronger suppression of spectral leakage at the cost of wider frequency peaks.</p>
+</dd>
+<dt class="field-even">Rectangular<span class="colon">:</span></dt>
+<dd class="field-even"><p>No windowing is applied.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Amplitude</dt><dd><p>The summed amplitude of all frequencies within the specified frequency range.</p>
+</dd>
+</dl>
+</section>
+</section>

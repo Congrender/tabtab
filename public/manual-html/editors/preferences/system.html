@@ -1,0 +1,331 @@
+<section id="system">
+<span id="bpy-types-preferencessystem"></span><h1>System</h1>
+<p>The <em>System</em> section allows you to set graphics card options, memory limits &amp; sound settings.</p>
+<p>If your hardware does not support some of the options described on this page,
+then they will either not be displayed or be corrected on startup.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_preferences_section_system.webp" />
+<figcaption>
+<p><span class="caption-text">Preferences System section.</span></p>
+</figcaption>
+</figure>
+<section id="cycles-render-devices">
+<span id="editors-preferences-cycles"></span><h2>Cycles Render Devices</h2>
+<p>Changes the <a class="reference internal" href="?p=render/cycles/render_settings/index.html#bpy-types-cyclesrendersettings-device" data-mp="render/cycles/render_settings/index.html"><span class="std std-ref">Computing Device</span></a>
+the <a class="reference internal" href="?p=render/cycles/index.html" data-mp="render/cycles/index.html"><span class="doc">Cycles</span></a> render engine uses to render images.
+Cycles can use either the CPU or certain GPUs to render images,
+for more information see the <a class="reference internal" href="?p=render/cycles/gpu_rendering.html" data-mp="render/cycles/gpu_rendering.html"><span class="doc">GPU Rendering</span></a> page.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>When set to <em>None</em> or when the only option is <em>None</em>:
+the CPU will be used as the computing device for Cycles.</p>
+</dd>
+<dt class="field-even">CUDA<span class="colon">:</span></dt>
+<dd class="field-even"><p>If the system has a compatible NVIDIA CUDA device, it will be available as an option for rendering with Cycles.</p>
+</dd>
+<dt class="field-odd">OptiX<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If the system has a compatible NVIDIA OptiX device, it will be available as an option for rendering with Cycles.</p>
+</dd>
+<dt class="field-even">HIP<span class="colon">:</span></dt>
+<dd class="field-even"><p>If the system has a compatible AMD HIP device, it will be available as an option for rendering with Cycles.</p>
+</dd>
+<dt class="field-odd">oneAPI<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If the system has a compatible Intel oneAPI device, it will be available as an option for rendering with Cycles.</p>
+</dd>
+<dt class="field-even">Metal<span class="colon">:</span></dt>
+<dd class="field-even"><p>If the system has a compatible Apple Metal device, it will be available as an option for rendering with Cycles.</p>
+</dd>
+</dl>
+<dl id="prefs-system-cycles-distributive-memory">
+<dt>Distribute Memory Across Devices</dt><dd><p>Allocates resources across multiple GPUs rather than duplicating data,
+effectively freeing up space for larger scenes. Note that in order for this option to be available,
+the GPUs must be connected together with a high bandwidth communication protocol.</p>
+<p>Currently only NVLink on NVIDIA GPUs is supported.</p>
+</dd>
+<dt>Embree on GPU</dt><dd><p>Enables the use of hardware ray tracing on Intel GPUs, providing better overall performance.</p>
+<p>Only supported with oneAPI rendering devices.</p>
+</dd>
+<dt>HIP RT</dt><dd><p>Speeds up rendering by enabling AMD hardware ray tracing on RDNA2 and above.</p>
+<p>This feature is only available when using a <em>HIP</em> render device.</p>
+</dd>
+<dt>MetalRT</dt><dd><p>MetalRT for ray tracing uses less memory for scenes which use curves extensively,
+and can give better performance in specific cases.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Off<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Disable MetalRT (uses BVH2 layout for intersection queries).</p>
+</dd>
+<dt class="field-even">On<span class="colon">:</span></dt>
+<dd class="field-even"><p>Enable MetalRT for intersection queries.</p>
+</dd>
+<dt class="field-odd">Auto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Automatically pick the fastest intersection method.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="display-graphics">
+<span id="editors-preferences-display-graphics"></span><h2>Display Graphics</h2>
+<p>Settings that control how Blender draws its user interface and other display graphics.
+These options can influence performance and compatibility.</p>
+<dl id="bpy-types-preferencessystem-gpu-backend">
+<dt>Backend</dt><dd><p>Selects the graphics API used for drawing the interface and rendering display content.</p>
+<p>Changing the backend requires restarting Blender for the change to take effect.</p>
+<dl class="field-list simple">
+<dt class="field-odd">OpenGL<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the OpenGL backend.
+This is the traditional backend, compatible with a wide range of systems.</p>
+</dd>
+<dt class="field-even">Vulkan<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the Vulkan backend. Vulkan may offer improved performance and better support for modern GPU features,
+but compatibility may vary depending on the system and drivers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-gpu-preferred-device">
+<dt>Device <span class="guilabel">Vulkan</span></dt><dd><p>Specifies which GPU device to use for display drawing operations.</p>
+<p>This setting is useful for systems with multiple GPUs (e.g., integrated + discrete)
+where you want to force Blender to use a specific GPU for UI rendering.</p>
+<p>Changing the backend requires restarting Blender for the change to take effect.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Auto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Automatically selects the most appropriate GPU based on system configuration and driver support.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="operating-system-settings">
+<h2>Operating System Settings</h2>
+<p>Make this installation your default Blender (MS-Windows &amp; Linux only).</p>
+<p>On Linux, if Blender is installed from a package manager such as Snap,
+file association is handled by the package manager.</p>
+<dl class="simple" id="bpy-ops-preferences-associate-blend">
+<dt>Register</dt><dd><p>Make the currently in use Blender installation the default
+for generating thumbnails and the default for opening blend-files.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-preferences-unassociate-blend">
+<dt>Unregister</dt><dd><p>Remove file association &amp; thumbnailer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-register-all-users">
+<dt>For All Users</dt><dd><p>Register Blender for all users, requires escalated privileges.</p>
+</dd>
+</dl>
+<div class="note admonition">
+<p class="admonition-title">Linux Registration</p>
+<p>Files are setup files under: <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code> for all users, otherwise <code class="docutils literal notranslate"><span class="pre">~/.local</span></code> is used.</p>
+<ul class="simple">
+<li><p>A desktop file &amp; icon is installed so the application is available in launchers.</p></li>
+<li><p>A file association for <code class="docutils literal notranslate"><span class="pre">*.blend</span></code> is setup.</p></li>
+<li><p>The thumbnailer is installed so blend-file thumbnails will be shown in file managers (<strong>For All Users</strong> only).</p></li>
+</ul>
+</div>
+</section>
+<section id="network">
+<h2>Network</h2>
+<dl id="bpy-types-preferencessystem-use-online-access">
+<dt>Allow Online Access</dt><dd><p>Allow Blender to access the internet.</p>
+<p>Add-ons that follow this setting will only connect to the internet if enabled.
+However, Blender cannot prevent third-party add-ons from violating this rule.</p>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-network-timeout">
+<dt>Time Out</dt><dd><p>The time (in seconds) that online operations may wait before timing out.</p>
+<p>Use the system’s default when zero.</p>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-network-connection-limit">
+<dt>Connection Limit</dt><dd><p>The maximum number of simultaneous connections an online operation may make.</p>
+<p>Do not limit the number of connections when zero.</p>
+</dd>
+</dl>
+</section>
+<section id="memory-limits">
+<span id="prefs-system-memory-and-limits"></span><h2>Memory &amp; Limits</h2>
+<dl class="simple" id="bpy-types-preferencesedit-undo-steps">
+<dt>Undo Steps</dt><dd><p>Number of Undo steps available.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-undo-memory-limit">
+<dt>Undo Memory Limit</dt><dd><p>Maximum memory usage in Mb (0 is unlimited).</p>
+</dd>
+</dl>
+<dl id="bpy-types-preferencesedit-use-global-undo">
+<dt>Global Undo</dt><dd><p>This enables Blender to save actions done when you are <strong>not</strong> in <em>Edit Mode</em>.
+For example, duplicating objects, changing panel settings or switching between modes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>While disabling this option does save memory,
+it stops the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel from functioning,
+also preventing tool options from being changed in some cases.
+For typical usage, it’s best to keep this enabled.</p>
+</div>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=interface/undo_redo.html" data-mp="interface/undo_redo.html"><span class="doc">Read more about Undo and Redo options</span></a>.</p>
+</div>
+<dl class="simple" id="bpy-types-preferencessystem-scrollback">
+<dt>Console Scroll-back Lines</dt><dd><p>The number of lines, buffered in memory of the console window.
+Useful for debugging purposes and command-line rendering.</p>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-texture-time-out">
+<dt>Texture Time Out</dt><dd><p>Time since last access of a GL texture in seconds, after which it is freed.
+Set this to 0 to keep textures allocated.</p>
+<dl class="simple" id="bpy-types-preferencessystem-texture-collection-rate">
+<dt>Garbage Collection Rate</dt><dd><p>Number of seconds between each run of the GL texture garbage collector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-vbo-time-out">
+<dt>VBO Time Out</dt><dd><p>Time since last access of a GL vertex buffer object (VBO) in seconds after which it is freed
+(set to 0 to keep VBO allocated).</p>
+<dl class="simple" id="bpy-types-preferencessystem-vbo-collection-rate">
+<dt>Garbage Collection Rate</dt><dd><p>Number of seconds between each run of the GL vertex buffer object garbage collector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-shader-compilation-method">
+<dt>Shader Compilation Method</dt><dd><p>Defines the method used for compiling GPU shaders in parallel.</p>
+<ul class="simple">
+<li><p>This option is not available on macOS and requires using OpenGL backend.</p></li>
+<li><p>Changing this setting requires restarting Blender to take effect.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Thread<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses multiple threads within a single process to compile shaders concurrently.
+This method is more memory-efficient but may be slower on some systems.</p>
+</dd>
+<dt class="field-even">Subprocess<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses multiple separate subprocesses to compile shaders in parallel.
+This can be faster, especially on systems with high core counts, but consumes significantly more RAM.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-preferencessystem-gpu-shader-workers">
+<dt>Threads / Subprocesses</dt><dd><p>The number of shader compilation threads or subprocesses to use.
+The maximum value is limited by the number of logical CPU cores on the system.</p>
+<p>Increasing the number can reduce shader compilation time at the cost of higher memory usage.
+A value of 0 lets Blender automatically choose a suitable number based on the system configuration.</p>
+<ul class="simple">
+<li><p>This option is not available on macOS and requires using OpenGL backend.</p></li>
+<li><p>Changing this setting requires restarting Blender to take effect.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-nodes-stack-limit">
+<dt>Geometry Nodes Stack Limit</dt><dd><p>Approximate maximum size of the call stack used by node group evaluation.
+For example, this corresponds to the number of allowed nested node groups.
+Setting this too high can result in crashes caused by running out of stack memory.</p>
+</dd>
+</dl>
+</section>
+<section id="video-sequencer">
+<span id="prefs-system-video-sequencer"></span><h2>Video Sequencer</h2>
+<dl class="simple" id="bpy-types-preferencessystem-memory-cache-limit">
+<dt>Memory Cache Limit</dt><dd><p>Upper limit of the Video Sequencer and Movie Clip Editor memory cache (in megabytes).
+For an optimal Clip editor and Sequencer performance, high values are recommended.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-sequencer-proxy-setup">
+<dt>Proxy Setup</dt><dd><p>When and how <a class="reference internal" href="?p=editors/video_sequencer/sequencer/sidebar/proxy.html" data-mp="editors/video_sequencer/sequencer/sidebar/proxy.html"><span class="doc">Proxies</span></a> are created.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Automatic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Build proxies for added movie and image strips in each preview size.</p>
+</dd>
+<dt class="field-even">Manual<span class="colon">:</span></dt>
+<dd class="field-even"><p>Set up proxies manually.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=editors/video_sequencer/sequencer/sidebar/cache.html" data-mp="editors/video_sequencer/sequencer/sidebar/cache.html"><span class="doc">Sequencer Cache Properties</span></a></p>
+</div>
+</section>
+<section id="sound">
+<span id="prefs-system-sound"></span><h2>Sound</h2>
+<p>This panel contains the sound settings for live playback
+within Blender and are only available with a device other than <em>None</em>.
+To control these settings for exporting sound
+see the <a class="reference internal" href="?p=render/output/properties/output.html#render-output-video-encoding-panel" data-mp="render/output/properties/output.html"><span class="std std-ref">Encoding Panel</span></a>
+and <a class="reference internal" href="?p=scene_layout/scene/properties.html#data-scenes-audio" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Audio Panel</span></a>.</p>
+<dl class="simple" id="bpy-types-preferencessystem-audio-device">
+<dt>Audio Device</dt><dd><p>Sets the audio engine to use to process and output audio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No audio playback support (audio strips can still be loaded and rendered normally).</p>
+</dd>
+<dt class="field-even">CoreAudio<span class="colon">:</span></dt>
+<dd class="field-even"><p>On macOS, CoreAudio is the native audio API.
+This is the default setting for macOS users and should be preferred.</p>
+</dd>
+<dt class="field-odd">PulseAudio<span class="colon">:</span></dt>
+<dd class="field-odd"><p>PulseAudio is the most commonly used sound server on modern Linux distributions.
+If PulseAudio is available, this should be the preferred setting on Linux.</p>
+</dd>
+<dt class="field-even">WASAPI<span class="colon">:</span></dt>
+<dd class="field-even"><p>On Windows, WASAPI is the native audio API introduced with Windows Vista.
+This is the default setting for Windows users and should be preferred.</p>
+</dd>
+<dt class="field-odd">Jack<span class="colon">:</span></dt>
+<dd class="field-odd"><p>High quality professional audio engine that needs a properly configured server running on your system.
+Supports accurate synchronization with other professional audio applications using Jack.</p>
+</dd>
+<dt class="field-even">OpenAL<span class="colon">:</span></dt>
+<dd class="field-even"><p>Available on all platforms in case the native engines do not work.
+The played back 3D audio might sound different than when rendered.</p>
+</dd>
+<dt class="field-odd">SDL<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses Simple Direct Media Layer API from <a class="reference external" href="https://www.libsdl.org" target="_blank" rel="noopener">libsdl.org</a>
+which supports all platforms. Might be of lower quality and thus should only be used as backup.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-audio-channels">
+<dt>Channels</dt><dd><p>The number of audio source “locations” to output.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mono<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output a single audio channel.</p>
+</dd>
+<dt class="field-even">Stereo<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output two audio channels; typically a left and right channel.</p>
+</dd>
+<dt class="field-odd">4 Channels<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output a four audio channels.</p>
+</dd>
+<dt class="field-even">5.1 Surround<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output a five audio channels with one <abbr title="low-frequency effects">LFE</abbr> channel.</p>
+</dd>
+<dt class="field-odd">7.1 Surround<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output a seven audio channels with one <abbr title="low-frequency effects">LFE</abbr> channel.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-audio-mixing-buffer">
+<dt>Mixing Buffer</dt><dd><p>Sets the number of samples used by the audio mixing buffer.
+Higher buffer sizes can cause latency issues,
+but if you hear clicks or other problems, try to increase the size.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-audio-sample-rate">
+<dt>Sample Rate</dt><dd><p>Sets the audio <a class="reference external" href="https://en.wikipedia.org/wiki/Sampling_(signal_processing)#Sampling_rate" target="_blank" rel="noopener">sampling rate</a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencessystem-audio-sample-format">
+<dt>Sample Format</dt><dd><p>Sets the audio sample format.</p>
+</dd>
+</dl>
+</section>
+</section>

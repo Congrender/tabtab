@@ -1,0 +1,117 @@
+<section id="controls">
+<h1>Controls</h1>
+<section id="auto-masking">
+<span id="bpy-types-meshautomaskingsettings"></span><h2>Auto-Masking</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Header ‣ Auto-Masking</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<p>These properties automatically mask geometry based on geometric features of the mesh.
+It’s an quick alternative to frequent manual masking.
+These masks are initialized on every new stroke or tool usage. They are also never visible as an overlay.</p>
+<p>Note, these properties are applied across all sculpt brushes, however, they can also be configured
+per brush in the <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-advanced" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Advanced Brush Settings</span></a>.</p>
+<p>These properties can be accessed via a <a class="reference internal" href="?p=interface/controls/buttons/menus.html#bpy-types-uipiemenu" data-mp="interface/controls/buttons/menus.html"><span class="std std-ref">Pie Menus</span></a> by pressing <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd>.</p>
+<p>All auto-masking modes can be combined, which makes the generated auto-mask more specific.
+For example it’s possible to auto-mask a specific face set,
+while excluding disconnected topology and face set boundaries,
+and only affect faces that are oriented towards the view via View Normal.</p>
+<dl>
+<dt>Topology</dt><dd><p>Only vertices that are topologically connected to where you started
+the stroke/tool on are affected. So loose geometry islands will be auto-masked.</p>
+<p>Additionally for the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/grab.html" data-mp="sculpt_paint/sculpting/brushes/grab.html"><span class="doc">Grab</span></a> and
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/thumb.html" data-mp="sculpt_paint/sculpting/brushes/thumb.html"><span class="doc">Thumb</span></a> brushes, anything that
+is not connected within the brush radius will be auto-masked.
+So even if geometry is connected somewhere,
+it is considered separate if the connection is not within the radius.</p>
+</dd>
+<dt>Face Sets</dt><dd><p>Only vertices that are part of the same face set that you started the stroke/tool on are affected.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If no topology or face set is visible under the cursor at the start of the stroke,
+the previously auto-masked area will be targeted.
+This is especially useful with the “Projected” falloff shape in the
+<a class="reference internal" href="?p=sculpt_paint/brush/falloff.html" data-mp="sculpt_paint/brush/falloff.html"><span class="doc">Falloff Settings</span></a>.</p>
+</div>
+<dl>
+<dt>Mesh Boundary</dt><dd><p>Vertices that are part of open boundary edges are not affected.
+This also includes boundary edges to hidden faces.</p>
+<dl class="simple">
+<dt>Propagation Steps</dt><dd><p>Increases the soft gradient towards the auto-masked boundary edges.
+Each step iterates the distance one edge further.
+This setting is used for both Mesh Boundary and Face Sets Boundary.</p>
+</dd>
+<dt>Create Mask</dt><dd><p>This will execute the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#sculpt-mask-from-mesh-boundary" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">Mask From Mesh Boundary</span></a> operator with the current auto-masking
+settings. This is very useful to visualize the current auto-mask, or to edit the mask further manually.</p>
+</dd>
+</dl>
+</dd>
+<dt>Face Sets Boundary</dt><dd><p>Vertices that are part of a boundary between face sets are not affected.
+This also includes boundary edges to hidden faces.
+Propagation Steps are shared with Mesh Boundary auto-masking.</p>
+<dl class="simple">
+<dt>Create Mask</dt><dd><p>This will execute the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#bpy-ops-sculpt-mask-from-boundary" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">Mask From Face Sets Boundary</span></a> operator with the current auto-masking
+settings. This is very useful to visualize the current auto-mask, or to edit the mask further manually.</p>
+</dd>
+</dl>
+</dd>
+<dt>Cavity</dt><dd><p>Vertices that are the peaks of the surface curvature are not affected.
+While this auto-mask is primarily meant for painting,
+it can also be used for regular sculpting.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The overall contrast of how strong the cavity is applied. The value of 0.5 is the default,
+but better results can also be achieved on 0.2 if a Custom Curve is used as well.</p>
+</dd>
+<dt>Blur</dt><dd><p>The number of times the cavity mask is blurred. A value of 0 will give the pure cavity auto-mask.
+Anything higher than 6 will likely have a less visible effect and decrease performance.
+Even though the value is capped to 10, it can be increased up to 25 if typing in the value.</p>
+</dd>
+<dt>Custom Curve</dt><dd><p>Use a custom curve to fine tweak the cavity auto-mask.
+This is very useful if only small crevices or flat surfaces should be affected.
+Or for example if the contrast should be increased/decreased in a specific way.</p>
+</dd>
+<dt>Create Mask</dt><dd><p>This will execute the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#bpy-ops-sculpt-mask-from-cavity" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">Mask From Cavity</span></a> operator with the current auto-masking settings.
+This is very useful to visualize the current auto-mask, or to edit the mask further manually.</p>
+</dd>
+</dl>
+</dd>
+<dt>Cavity (Inverted)</dt><dd><p>This is the same as “Cavity”, but inverted.
+This means the valleys/crevices of the surface curvature will not be affected.
+It cannot be used at the same time as Cavity and shares all of its settings.
+Enable this to quickly invert the cavity auto-mask.</p>
+</dd>
+<dt>View Normal</dt><dd><p>Only vertices with a <a class="reference internal" href="?p=glossary/index.html#term-Normal" data-mp="glossary/index.html"><span class="xref std std-term">Normal</span></a> that face the viewer are affected.
+This is similar to the “Front Faces Only” toggle in the
+<a class="reference internal" href="?p=sculpt_paint/sculpting/tool_settings/brush_settings.html" data-mp="sculpt_paint/sculpting/tool_settings/brush_settings.html"><span class="doc">Brush Setting</span></a>, to only affect visible geometry.
+The advantage of this auto-mask is that it has more options and works on sculpt mode as a whole.</p>
+<dl class="simple">
+<dt>Occlusion</dt><dd><p>Change the View Normal behavior to only affect vertices that are not occluded by other faces.
+This setting is incompatible with the other Limit and Falloff sliders.
+It also causes a much slower performance.</p>
+</dd>
+<dt>Limit</dt><dd><p>Determines the range of angles that will be affected. 90 degrees encompasses all that is visible.</p>
+</dd>
+<dt>Falloff</dt><dd><p>Extends the angular range of the Limit slider with a soft falloff gradient.
+This falloff will visually extend the limit range further.</p>
+</dd>
+</dl>
+</dd>
+<dt>Area Normal</dt><dd><p>Very similar to the View Normal, but uses the Normal of the surface that you started the stroke/tool on.
+This way any direction can be chosen for what vertices will be affected.
+It has the same Limit and Falloff sliders as the View Normal auto-mask.</p>
+</dd>
+</dl>
+</section>
+</section>

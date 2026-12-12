@@ -1,0 +1,102 @@
+<section id="move-rotate-scale">
+<h1>Move, Rotate, Scale</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Move, Rotate, Scale</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Mesh ‣ Transform ‣ Move, Rotate, Scale</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">G</kbd>, <kbd class="kbd docutils literal notranslate">R</kbd>, <kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Move <kbd class="kbd docutils literal notranslate">G</kbd>, rotate <kbd class="kbd docutils literal notranslate">R</kbd>, or scale <kbd class="kbd docutils literal notranslate">S</kbd> the selected vertices, edges, or faces.
+This can also be done using the <a class="reference internal" href="?p=editors/3dview/display/gizmo.html" data-mp="editors/3dview/display/gizmo.html"><span class="doc">transform gizmos</span></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=scene_layout/object/editing/transform/introduction.html" data-mp="scene_layout/object/editing/transform/introduction.html"><span class="doc">Manipulation in 3D Space</span></a></p></li>
+<li><p><a class="reference internal" href="?p=editors/3dview/controls/orientation.html" data-mp="editors/3dview/controls/orientation.html"><span class="doc">Transform Orientation</span></a></p></li>
+<li><p><a class="reference internal" href="?p=editors/3dview/controls/pivot_point/index.html" data-mp="editors/3dview/controls/pivot_point/index.html"><span class="doc">Transform Pivot Point</span></a></p></li>
+</ul>
+</div>
+<p>These transformations are affected by <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a>.</p>
+<p>Pressing <kbd class="kbd docutils literal notranslate">G</kbd> twice will instead activate
+<a class="reference internal" href="?p=modeling/meshes/editing/vertex/slide_vertices.html" data-mp="modeling/meshes/editing/vertex/slide_vertices.html"><span class="doc">Vertex Slide</span></a>
+or <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_slide.html" data-mp="modeling/meshes/editing/edge/edge_slide.html"><span class="doc">Edge Slide</span></a> depending on the selection.</p>
+<section id="transform-panel">
+<span id="modeling-mesh-transform-panel"></span><h2>Transform Panel</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar region ‣ Item ‣ Transform</span></p>
+</dd>
+</dl>
+</div>
+<p>This panel shows the properties of the selected vertex or edge.
+If more than one item is selected, it shows the average of their properties instead.</p>
+<dl class="simple">
+<dt>X/Y/Z</dt><dd><p>The coordinates of the selected vertex. (When multiple vertices are selected, the label
+says “Median,” even though technically speaking the panel does <em>not</em> show the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Geometric_median" target="_blank" rel="noopener">geometric median</a>
+but the <a class="reference external" href="https://en.wikipedia.org/wiki/Centroid" target="_blank" rel="noopener">geometric center</a>.)</p>
+</dd>
+<dt>Space</dt><dd><p>Whether to show the coordinates in <a class="reference internal" href="?p=glossary/index.html#term-Local-Space" data-mp="glossary/index.html"><span class="xref std std-term">Local Space</span></a> or <a class="reference internal" href="?p=glossary/index.html#term-Global-Space" data-mp="glossary/index.html"><span class="xref std std-term">Global Space</span></a>.</p>
+</dd>
+</dl>
+<section id="vertex-data">
+<h3>Vertex Data</h3>
+<dl id="modeling-vertex-bevel-weight">
+<dt>Bevel Weight</dt><dd><p>Typically used with the <a class="reference internal" href="?p=modeling/modifiers/generate/bevel.html" data-mp="modeling/modifiers/generate/bevel.html"><span class="doc">Bevel Modifier</span></a> (with <em>Affect</em> set to
+<em>Vertices</em>). By default, this modifier applies the same bevel amount to all vertices,
+but if its <em>Limit Method</em> is set to <em>Weight</em>, the Bevel Weight of each vertex serves as
+a multiplier. This makes it possible to apply a smaller bevel, or no bevel at all,
+to specific vertices.</p>
+<p>Internally, the Bevel Weight is stored as an
+<a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">attribute</span></a>
+called <code class="docutils literal notranslate"><span class="pre">bevel_weight_vert</span></code>. This means it can also be read by the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/named_attribute.html" data-mp="modeling/geometry_nodes/geometry/read/named_attribute.html"><span class="doc">Named Attribute Node</span></a> in
+<a class="reference internal" href="?p=modeling/geometry_nodes/introduction.html" data-mp="modeling/geometry_nodes/introduction.html"><span class="doc">geometry nodes</span></a>.</p>
+</dd>
+</dl>
+<dl id="modeling-vertex-crease-subdivision">
+<dt>Crease</dt><dd><p>A higher Crease value makes the corner at the vertex appear sharper when using the
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>.</p>
+<p>Internally, the Crease value is stored as an attribute called <code class="docutils literal notranslate"><span class="pre">crease_vert</span></code>.</p>
+</dd>
+<dt>Radius X/Y</dt><dd><p>The radii for the <a class="reference internal" href="?p=modeling/modifiers/generate/skin.html" data-mp="modeling/modifiers/generate/skin.html"><span class="doc">Skin Modifier</span></a>.
+Only shown if the mesh has this modifier.</p>
+</dd>
+</dl>
+</section>
+<section id="edge-data">
+<h3>Edge Data</h3>
+<p>When an edge is selected, the following options are available:</p>
+<dl id="modeling-edges-bevel-weight">
+<dt>Bevel Weight</dt><dd><p>Typically used with the <a class="reference internal" href="?p=modeling/modifiers/generate/bevel.html" data-mp="modeling/modifiers/generate/bevel.html"><span class="doc">Bevel Modifier</span></a> (with <em>Affect</em> set to
+<em>Edges</em>). See the vertex <em>Bevel Weight</em> above.</p>
+<p>Internally, this property is stored as an attribute called <code class="docutils literal notranslate"><span class="pre">bevel_weight_edge</span></code>.
+It can also be set using the <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-transform-edge-bevelweight" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Edge Bevel Weight</span></a> operator.</p>
+</dd>
+</dl>
+<dl id="modeling-edges-crease-subdivision">
+<dt>Crease</dt><dd><p>A higher Crease value makes the corner at the edge appear sharper when using the
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>.</p>
+<p>Internally, this property is stored as an attribute called <code class="docutils literal notranslate"><span class="pre">crease_edge</span></code>.
+It can also be set using the <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-transform-edge-crease" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Edge Crease</span></a> operator.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

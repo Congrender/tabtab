@@ -1,0 +1,199 @@
+<section id="metallic-bsdf">
+<span id="bpy-types-shadernodebsdfmetallic"></span><h1>Metallic BSDF</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Metallic BSDF node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeBsdfMetallic.webp" />
+</figure>
+<p>The <em>Metallic</em> <abbr title="Bidirectional Scattering Distribution Function">BSDF</abbr>
+node is used to recreate the appearance of metals.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<section id="f82-tint">
+<h3>F82 Tint</h3>
+<dl class="simple">
+<dt>Base Color</dt><dd><p>Color of the material when viewed straight on.</p>
+</dd>
+<dt>Edge Tint</dt><dd><p>Color of the material when viewed at a 82° angle.</p>
+</dd>
+</dl>
+</section>
+<section id="physical-conductor">
+<h3>Physical Conductor</h3>
+<dl class="simple">
+<dt>IOR</dt><dd><p>Refractive index per color channel. This is the real part of a complex refractive index,
+scientifically denoted as n.</p>
+</dd>
+<dt>Extinction</dt><dd><p>Extinction coefficients per color channel. This is the imaginary part of a
+complex refractive index, scientifically denoted as k.</p>
+</dd>
+</dl>
+</section>
+<section id="common">
+<h3>Common</h3>
+<dl>
+<dt>Roughness</dt><dd><p>Sharpness of the reflection; perfectly sharp at 0.0 and smoother with higher values.</p>
+</dd>
+<dt>Anisotropy <span class="guilabel">Cycles Only</span></dt><dd><p>Amount of anisotropy. Higher values give elongated highlights along the tangent direction;
+negative values give highlights shaped perpendicular to the tangent direction.</p>
+</dd>
+<dt>Rotation <span class="guilabel">Cycles Only</span></dt><dd><p>Rotates the direction of anisotropy, with 1.0 going full circle.</p>
+<p>Compared to the <em>Glossy BSDF</em> node, the direction of highlight elongation
+is rotated by 90°. Add 0.25 to the value to correct.</p>
+</dd>
+<dt>Normal</dt><dd><p>Normal used for shading; if nothing is connected the default shading normal is used.</p>
+</dd>
+<dt>Tangent</dt><dd><p>Tangent used for shading; if nothing is connected the default shading tangent is used.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Distribution</dt><dd><p>Microfacet distribution to use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">GGX<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GGX microfacet distribution.</p>
+</dd>
+<dt class="field-even">Multiscatter GGX<span class="colon">:</span></dt>
+<dd class="field-even"><p>Takes multiple scattering events between microfacets into account.
+This gives more energy conserving results, which would otherwise be visible as excessive darkening.</p>
+</dd>
+<dt class="field-odd">Beckmann<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">Cycles Only</span>
+Beckmann microfacet distribution.</p>
+</dd>
+</dl>
+</dd>
+<dt>Fresnel Type</dt><dd><p>Models for describing the metal’s appearance, by specifying the apparent color or the physical IOR.</p>
+<dl class="field-list">
+<dt class="field-odd">F82 Tint<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the <a class="reference external" href="https://helpx.adobe.com/content/dam/substance-3d/general-knowledge/asm/Adobe%20Standard%20Material%20-%20Technical%20Documentation%20-%20May2023.pdf" target="_blank" rel="noopener">Adobe F82-Tint formula</a>
+for the metallic fresnel. This allows for artist friendly control of the color near the edge of the
+material to simulate a complex IOR.</p>
+</dd>
+<dt class="field-even">Physical Conductor<span class="colon">:</span></dt>
+<dd class="field-even"><p>Accepts Complex IOR measurements from real world metals to replicate a more accurate rendering
+of metals than the <em>F82 Tint</em> Fresnel type.</p>
+<p>Complex IOR values can be found from sources like the
+<a class="reference external" href="https://physicallybased.info/" target="_blank" rel="noopener">Physically Based database for CG artists</a>
+and <a class="reference external" href="https://refractiveindex.info/" target="_blank" rel="noopener">Refractive Index nk database</a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>BSDF</dt><dd><p>Standard shader output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="id1">
+<h3>F82 Tint</h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td></td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_f82-Ti.webp" />
+</figure>
+</td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_f82-Al.webp" />
+</figure>
+</td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_f82-Cu.webp" />
+</figure>
+</td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_f82-Au.webp" />
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><p>Material</p></td>
+<td><p>Titanium (Default)</p></td>
+<td><p>Aluminum</p></td>
+<td><p>Copper</p></td>
+<td><p>Gold</p></td>
+</tr>
+<tr class="row-odd"><td><p>Base Color</p></td>
+<td><p>0.617, 0.576, 0.540</p></td>
+<td><p>0.911, 0.912, 0.917</p></td>
+<td><p>0.972, 0.694, 0.486</p></td>
+<td><p>1.000, 0.735, 0.353</p></td>
+</tr>
+<tr class="row-even"><td><p>Edge Tint</p></td>
+<td><p>0.695, 0.726, 0.770</p></td>
+<td><p>0.848, 0.877, 0.916</p></td>
+<td><p>0.961, 0.969, 0.942</p></td>
+<td><p>0.993, 1.000, 1.000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h3>Physical Conductor</h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td></td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_physical-Ti.webp" />
+</figure>
+</td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_physical-Al.webp" />
+</figure>
+</td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_physical-Cu.webp" />
+</figure>
+</td>
+<td><figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_metallic_physical-Au.webp" />
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><p>Material</p></td>
+<td><p>Titanium (Default)</p></td>
+<td><p>Aluminum</p></td>
+<td><p>Copper</p></td>
+<td><p>Gold</p></td>
+</tr>
+<tr class="row-odd"><td><p>IOR</p></td>
+<td><p>2.757, 2.512, 2.231</p></td>
+<td><p>1.333, 0.945, 0.582</p></td>
+<td><p>0.235, 0.729, 1.369</p></td>
+<td><p>0.000, 0.470, 1.439</p></td>
+</tr>
+<tr class="row-even"><td><p>Extinction</p></td>
+<td><p>3.867, 3.404, 3.009</p></td>
+<td><p>7.434, 6.340, 5.181</p></td>
+<td><p>5.666, 2.562, 2.227</p></td>
+<td><p>182.6, 2.189, 1.660</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>

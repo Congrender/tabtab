@@ -1,0 +1,67 @@
+<section id="set-mesh-normal-node">
+<span id="bpy-types-geometrynodesetmeshnormal"></span><span id="index-0"></span><h1>Set Mesh Normal Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Set Mesh Normal node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSetMeshNormal.webp" />
+</figure>
+<p>The <em>Set Mesh Normal</em> node stores a normal vector for each mesh element.</p>
+<p>This can be used to control shading appearance and influence subsequent operations that rely on surface normals.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Remove Custom <span class="guilabel">Sharpness mode</span></dt><dd><p>If enabled, removes any existing custom normals or sharpness data.</p>
+</dd>
+<dt>Edge Sharpness <span class="guilabel">Sharpness mode</span></dt><dd><p>Boolean field that defines whether an edge is marked sharp.
+True values result in sharp edges; false values result in smooth shading.</p>
+</dd>
+<dt>Face Sharpness <span class="guilabel">Sharpness mode</span></dt><dd><p>Boolean field that defines whether a face is marked flat.
+True values result in flat-shaded faces; false values result in smooth shading.</p>
+</dd>
+<dt>Custom Normal <span class="guilabel">Free mode</span>, <span class="guilabel">Tangent Space mode</span></dt><dd><p>The vector to store as the custom normal.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Mode</dt><dd><p>Storage mode for custom normal data:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Sharpness<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Store the sharpness of each face or edge. Similar to the “Shade Smooth” and “Shade Flat” operators.</p>
+</dd>
+<dt class="field-even">Free<span class="colon">:</span></dt>
+<dd class="field-even"><p>Store custom normals as simple vectors in the local space of the mesh.
+This is efficient and fast to evaluate but does not support deformation.</p>
+</dd>
+<dt class="field-odd">Tangent Space<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Store normals in a deformation dependent custom transformation space.
+This method is slower, but can be better when subsequent operations
+change the mesh without handling normals specifically.</p>
+</dd>
+</dl>
+</dd>
+<dt>Domain <span class="guilabel">Free mode</span></dt><dd><p><a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">Attribute domain</span></a>  to store free custom normals.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Store normals per vertex.</p>
+</dd>
+<dt class="field-even">Face<span class="colon">:</span></dt>
+<dd class="field-even"><p>Store normals per face.</p>
+</dd>
+<dt class="field-odd">Face Corner<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Store normals per face corner, this domain is necessary to bake
+existing mixed sharp and smooth edges into the custom normal vectors.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+</section>

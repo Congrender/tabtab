@@ -1,0 +1,59 @@
+<section id="grid-topology-boolean-node">
+<span id="bpy-types-geometrynodegridtopologyboolean"></span><span id="index-0"></span><h1>Grid Topology Boolean Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Topology Boolean node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridTopologyBoolean.webp" />
+</figure>
+<p>The <em>Grid Topology Boolean</em> node combines the topology of active voxels and tiles of two or more
+grids. The result is a grid with active voxels where at least one input grid has an active voxel,
+depending on the <em>operation</em>.</p>
+<p>The boolean combination happens in index space. All input grids should have the same grid transform,
+otherwise the node will show a warning.</p>
+<p>Conceptually this node is similar to the
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/sdf_grid_boolean.html" data-mp="modeling/geometry_nodes/volume/operations/sdf_grid_boolean.html"><span class="doc">SDF Grid Boolean node</span></a>. Unlike
+the SDF node it only takes active voxel state into account instead of signed distance values.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid 1</dt><dd><p>The first input grid for boolean combination.
+The output grid uses voxel values of this grid, or its background value.</p>
+</dd>
+<dt>Grid 2</dt><dd><p>The secondary input grids that are combined with <em>Grid 1</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The data type stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, <em>Vector</em>).
+This determines the type of the <em>Grid</em> output.</p>
+</dd>
+<dt>Operation</dt><dd><p>The boolean operation to perform between the input grids:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Intersection<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates active voxels where all input grids have active voxels.
+The voxel value is the value of the first input grid.</p>
+</dd>
+<dt class="field-even">Union<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates active voxels where any input grid has an active voxel.
+The voxel value is the value of the first input grid, or its background value if the voxel is
+inactive in the first input grid.</p>
+</dd>
+<dt class="field-odd">Difference<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates active voxel where the first input grid is active but none of the secondary input
+grids are active.
+The voxel value is the value of the first input grid.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting grid after the boolean operation is applied.
+The grid values are the same as in the first input grid, using the background value for any
+newly added voxels in <em>Union</em> mode.</p>
+</dd>
+</dl>
+</section>
+</section>

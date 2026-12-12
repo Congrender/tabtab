@@ -1,0 +1,142 @@
+<section id="curve-to-tube-modifier">
+<span id="index-0"></span><h1>Curve to Tube Modifier</h1>
+<p>The <em>Curve to Tube</em> modifier generates a mesh tube along an input curve.
+It creates cylindrical or custom-profiled geometry that follows the curve shape,
+with flexible control over radius, resampling, capping, and UV generation.
+This node is useful for modeling cables, pipes, wires, or other tubular structures.</p>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Scale</dt><dd><p>Distance factor multiplied by the curve’s radius attribute to define the resulting tube radius.</p>
+</dd>
+</dl>
+<section id="profile">
+<h3>Profile</h3>
+<dl class="simple">
+<dt>Profile Mode</dt><dd><p>Method used to define the profile shape of the tube.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Round<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a circular profile to define the tube cross-section.</p>
+</dd>
+<dt class="field-even">Custom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a custom object or geometry as the profile shape.</p>
+</dd>
+</dl>
+</dd>
+<dt>Resolution <span class="guilabel">Round</span></dt><dd><p>The number of points around the circular profile.
+Also defines the resolution of the <em>Round</em> cap type.</p>
+</dd>
+<dt>Profile Input <span class="guilabel">Custom</span></dt><dd><p>Defines how the custom profile is provided.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a single object as the custom profile.</p>
+</dd>
+<dt class="field-even">Geometry<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses input geometry directly as the profile.</p>
+</dd>
+</dl>
+</dd>
+<dt>Object / Geometry <span class="guilabel">Custom</span></dt><dd><p>The specific object or geometry to use as the profile when <em>Custom</em> mode is active.</p>
+</dd>
+<dt>Shade Smooth</dt><dd><p>Enables smooth shading for the generated mesh.</p>
+</dd>
+</dl>
+<section id="miter-scale">
+<h4>Miter Scale</h4>
+<p>Controls how the profile is scaled around sharp turns in the input curve.
+The profile is stretched along the direction of the turn to maintain a more
+consistent apparent width around corners.</p>
+<dl class="simple">
+<dt>Limit</dt><dd><p>Limits the amount of miter scaling at sharp corners. When the corner angle
+reaches the specified limit, the scale stops increasing, preventing
+excessively long geometry at very sharp turns.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="resample">
+<h3>Resample</h3>
+<p>Resamples the input curve before generating the mesh.
+This helps achieve evenly distributed geometry and consistent resolution along the tube.</p>
+<dl class="simple">
+<dt>Resample Mode</dt><dd><p>Determines how the curve is resampled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Evaluated<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the existing evaluated curve points.</p>
+</dd>
+<dt class="field-even">Auto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Automatically determines an appropriate sample length based on curve details.</p>
+</dd>
+<dt class="field-odd">Count<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a fixed number of sample points.</p>
+</dd>
+<dt class="field-even">Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a fixed distance between sample points.</p>
+</dd>
+</dl>
+</dd>
+<dt>Scale <span class="guilabel">Auto</span></dt><dd><p>Scale factor applied to the automatically derived resample length when using <em>Auto</em> mode.</p>
+</dd>
+<dt>Count <span class="guilabel">Count</span></dt><dd><p>Number of sample points along the curve when using <em>Count</em> mode.</p>
+</dd>
+<dt>Length <span class="guilabel">Length</span></dt><dd><p>Distance between sample points when using <em>Length</em> mode.</p>
+</dd>
+</dl>
+</section>
+<section id="caps">
+<h3>Caps</h3>
+<p>Fills the open ends of the tube with cap geometry.</p>
+<dl class="simple">
+<dt>Caps Type</dt><dd><p>Method used to fill the tube ends.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Flat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a single n-gon to cap each end.</p>
+</dd>
+<dt class="field-even">Round<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a half-circle shape for rounded caps.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses user-provided geometry or an object as the cap.</p>
+</dd>
+</dl>
+</dd>
+<dt>Smooth <span class="guilabel">Flat</span> <span class="guilabel">Round</span></dt><dd><p>Smooths the transition between the tube body and the caps instead of creating a sharp edge.</p>
+</dd>
+<dt>Caps Input <span class="guilabel">Custom</span></dt><dd><p>Defines how custom caps are provided.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a single object as the custom cap.</p>
+</dd>
+<dt class="field-even">Geometry<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses input geometry as the custom cap.</p>
+</dd>
+</dl>
+</dd>
+<dt>Start / End <span class="guilabel">Custom</span></dt><dd><p>Specifies the objects or geometry to use for the start and end caps when <em>Custom</em> mode is active.</p>
+</dd>
+</dl>
+</section>
+<section id="uv-map">
+<h3>UV Map</h3>
+<dl class="simple">
+<dt>Name</dt><dd><p>The name of the UV map to create or modify on the output mesh.</p>
+</dd>
+<dt>Parameter U/V</dt><dd><p>Defines how the UVs are generated along the tube.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Factor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a normalized 0-1 factor along the curve and profile.</p>
+</dd>
+<dt class="field-even">Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>Maps UVs based on the real length of the curve and circumference.</p>
+</dd>
+<dt class="field-odd">Index<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the point indices along the curve and profile.</p>
+</dd>
+</dl>
+</dd>
+<dt>Consider Curve Radius</dt><dd><p>When enabled, the UV generation takes into account variations in the curve’s radius.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

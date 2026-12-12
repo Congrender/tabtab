@@ -1,0 +1,126 @@
+<section id="stanford-ply">
+<h1>Stanford PLY</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Category<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Import-Export</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">File ‣ Import/Export ‣ Stanford (.ply)</span></p>
+</dd>
+</dl>
+</div>
+<p>Use the operator to import ASCII or binary PLY-files, you can select multiple files at once.
+For exporting, you can choose to enable or disable the modifiers during the export
+and you can choose which data you want to export (UV textures, Color Attributes, …).</p>
+<section id="import">
+<span id="bpy-ops-wm-ply-import"></span><h2>Import</h2>
+<section id="general">
+<h3>General</h3>
+<dl>
+<dt>Scale</dt><dd><p>Value by which to scale the imported objects in relation to the world’s origin.</p>
+</dd>
+<dt>Scene Unit</dt><dd><p>Apply current scene’s unit (as defined by unit scale) to imported data.</p>
+</dd>
+<dt>Forward Axis, Up Axis</dt><dd><p>Since many applications use a different axis for ‘Up’, these are axis conversion for these settings,
+Forward and Up axes – By mapping these to different axes you can convert rotations
+between applications default up and forward axes.</p>
+<p>Blender uses Y Forward, Z Up (since the front view looks along the +Y direction).
+For example, it’s common for applications to use Y as the up axis, in that case -Z Forward, Y Up is needed.</p>
+</dd>
+</dl>
+</section>
+<section id="options">
+<h3>Options</h3>
+<dl class="simple">
+<dt>Merge Vertices</dt><dd><p>Attempts to combine co-located vertices where possible.</p>
+</dd>
+<dt>Import Vertex Colors</dt><dd><p>The color space that the color data in the ply-file was saved in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Does not import vertex color data.</p>
+</dd>
+<dt class="field-even">sRGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vertex colors in the file are in sRGB <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a></p>
+</dd>
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertex colors in the file are in Linear <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="export">
+<span id="bpy-ops-wm-ply-export"></span><h2>Export</h2>
+<section id="id2">
+<h3>General</h3>
+<dl>
+<dt>Format: ASCII</dt><dd><p>Formats the file using the simple a ASCII format.
+This option might be helpful if the program that
+will later import the file does not support the binary file format.</p>
+</dd>
+<dt>Include: Selected Only</dt><dd><p>Only selected objects are exported.
+Instanced objects, for example collections that are instanced in the scene,
+are considered ‘selected’ when their instancer is selected.</p>
+</dd>
+<dt>Scale</dt><dd><p>Value by which to scale the exported objects in relation to the world’s origin.</p>
+</dd>
+<dt>Forward Axis, Up Axis</dt><dd><p>Since many applications use a different axis for ‘Up’, these are axis conversion for these settings,
+Forward and Up axes – By mapping these to different axes you can convert rotations
+between applications default up and forward axes.</p>
+<p>Blender uses Y Forward, Z Up (since the front view looks along the +Y direction).
+For example, it’s common for applications to use Y as the up axis, in that case -Z Forward, Y Up is needed.</p>
+</dd>
+</dl>
+</section>
+<section id="geometry">
+<h3>Geometry</h3>
+<dl>
+<dt>UV Coordinates</dt><dd><p>Write out the active UV layers coordinates from Blender.</p>
+</dd>
+<dt>Vertex Normals</dt><dd><p>Write out Blender’s face and vertex normals (depending on the faces smooth setting).</p>
+<p>Mostly this isn’t needed since most applications will calculate their
+own normals but to match Blender’s normal map textures you will need to write these too.</p>
+</dd>
+<dt>Vertex Colors</dt><dd><p>The color space that the color data in the ply-file was saved in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Does not import vertex color data.</p>
+</dd>
+<dt class="field-even">sRGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vertex colors in the file are in sRGB <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a></p>
+</dd>
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertex colors in the file are in Linear <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a></p>
+</dd>
+</dl>
+</dd>
+<dt>Triangulated Mesh</dt><dd><p>All <a class="reference internal" href="?p=glossary/index.html#term-N-gon" data-mp="glossary/index.html"><span class="xref std std-term">N-gons</span></a> with four or more vertices will be triangulated.
+Meshes in the scene will not be affected.
+Behaves like <a class="reference internal" href="?p=modeling/modifiers/generate/triangulate.html" data-mp="modeling/modifiers/generate/triangulate.html"><span class="doc">Triangulate Modifier</span></a> with the following settings:</p>
+<ul class="simple">
+<li><p>N-gon Method: “Beauty”</p></li>
+<li><p>Quad-method: “Shortest Diagonal”</p></li>
+<li><p>Min vertices: 4</p></li>
+</ul>
+</dd>
+<dt>Apply Modifiers</dt><dd><p>Export objects using the evaluated mesh, meaning the resulting mesh after all
+<a class="reference internal" href="?p=modeling/modifiers/index.html" data-mp="modeling/modifiers/index.html"><span class="doc">Modifiers</span></a> have been calculated.</p>
+</dd>
+<dt>Properties</dt><dd><p>For properties that have different settings for the viewport/final render pick which is used for output.
+One example where this is important is the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Viewport<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use viewport properties.</p>
+</dd>
+<dt class="field-even">Render<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use final render properties.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+</section>

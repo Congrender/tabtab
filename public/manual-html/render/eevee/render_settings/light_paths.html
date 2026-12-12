@@ -1,0 +1,82 @@
+<section id="light-paths">
+<h1>Light Paths</h1>
+<section id="clamping">
+<h2>Clamping</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Light Paths ‣ Clamping</span></p>
+</dd>
+</dl>
+</div>
+<section id="surface">
+<h3>Surface</h3>
+<dl class="simple" id="bpy-types-sceneeevee-clamp-surface-direct">
+<dt>Direct Light</dt><dd><p>This option limits the maximum light intensity a surface can reflect.
+It reduces <a class="reference internal" href="?p=glossary/index.html#term-Aliasing" data-mp="glossary/index.html"><span class="xref std std-term">Aliasing</span></a> noise and <a class="reference internal" href="?p=glossary/index.html#term-Fireflies" data-mp="glossary/index.html"><span class="xref std std-term">Fireflies</span></a> at the cost of accuracy.
+Setting this option to 0.0 disables clamping altogether.
+Lower values have a greater effect on the resulting image than higher values.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sceneeevee-clamp-surface-indirect">
+<dt>Indirect Light</dt><dd><p>Similar to <strong>Direct Light</strong> but limits the maximum light intensity reflected using
+ray-tracing and light-probes.
+This also limits the intensity of the world lighting since it is considered indirect light.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These options provide a way to limit <a class="reference internal" href="?p=glossary/index.html#term-Fireflies" data-mp="glossary/index.html"><span class="xref std std-term">Fireflies</span></a> and <a class="reference internal" href="?p=glossary/index.html#term-Aliasing" data-mp="glossary/index.html"><span class="xref std std-term">Aliasing</span></a>
+of highly reflective surfaces and dense volumes.
+However, as values are clamped, intentionally bright highlights may also be reduced.</p>
+<p>Care must be taken to balance firefly reduction against loss of desired brightness.</p>
+</div>
+</section>
+<section id="volume">
+<h3>Volume</h3>
+<dl class="simple" id="bpy-types-sceneeevee-clamp-volume-direct">
+<dt>Direct Light</dt><dd><p>The same as <em>Surface Direct Light</em> but applied to volume direct lighting.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sceneeevee-clamp-volume-indirect">
+<dt>Indirect Light</dt><dd><p>The same as <em>Surface Indirect Light</em> but applied to volume indirect lighting.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="intensity">
+<h2>Intensity</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Light Paths ‣ Intensity</span></p>
+</dd>
+</dl>
+</div>
+<p>The intensity controls scale the evaluated lighting contribution in EEVEE.
+They do not modify ray depth, sampling, accumulation, or performance characteristics.</p>
+<dl id="bpy-types-sceneeevee-direct-light-intensity">
+<dt>Direct Light</dt><dd><p>Scales the contribution of direct lighting, including light sources that directly
+illuminate surfaces and volumes.</p>
+<p>Increasing this value strengthens highlights and direct illumination.
+Lowering it reduces the apparent strength of light sources without modifying
+their energy settings.</p>
+</dd>
+</dl>
+<dl id="bpy-types-sceneeevee-indirect-light-intensity">
+<dt>Indirect Light</dt><dd><p>Scales the contribution of indirect lighting, including bounced light from
+ray tracing and light probes.</p>
+<p>This affects global illumination and world lighting.
+It can be used to strengthen or weaken the perceived bounce light in a scene.</p>
+<p>The scaling is applied after clamping, preserving firefly suppression behavior.
+This makes the result behave similarly to a post-lighting compositing adjustment,
+while remaining consistent across dithered and blended materials.</p>
+<p>These controls are useful for adjusting lighting balance in large environments,
+fine-tuning indirect illumination, and balancing direct versus indirect contribution
+without modifying individual light settings</p>
+</dd>
+</dl>
+</section>
+</section>

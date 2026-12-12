@@ -1,0 +1,63 @@
+<section id="repeat-zone">
+<h1>Repeat Zone</h1>
+<p>A <em>Repeat Zone</em> executes a set of nodes multiple times.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_repeat-zone.png" />
+</figure>
+<p>The zone consists of an input node on the left, an output node on the right,
+and an orange area in the middle for placing the nodes to repeat. When the zone executes
+for the first time, it evaluates its inputs and forwards them to its inner nodes.
+These inner nodes can then write to the output node for providing inputs to the next
+iteration, and for providing the result of the zone after the last iteration.</p>
+<p>The nodes inside the zone can also take inputs from nodes outside the zone – these
+inputs are then the same in every iteration. However, nodes inside the zone can’t
+send their outputs to nodes outside the zone.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Iterations</dt><dd><p>Number of times to execute the zone. The <em>Iteration</em> socket gives the index of
+the current iteration, starting from 0.</p>
+</dd>
+<dt>Geometry</dt><dd><p>Default geometry input. Further inputs can be added by connecting a node’s output
+to the zone’s blank input, or by using the <em>Repeat Items</em> list in the node’s
+<em>Properties</em> panel.</p>
+<p>The inputs can be renamed by clicking them with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> in the zone
+itself or in the <em>Repeat Items</em> list. The latter also accepts double clicking.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Node ‣ Properties</span></p>
+</dd>
+</dl>
+</div>
+<dl>
+<dt>Repeat Items</dt><dd><p><a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">List View</span></a> for adding, removing, reordering, and renaming the inputs of the zone.</p>
+<dl class="simple">
+<dt>Socket Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> of the selected input.</p>
+</dd>
+</dl>
+</dd>
+<dt>Inspection Index</dt><dd><p>The number of the iteration to show in <a class="reference internal" href="?p=modeling/geometry_nodes/inspection.html#socket-inspection" data-mp="modeling/geometry_nodes/inspection.html"><span class="std std-ref">socket inspection</span></a>
+and in the <a class="reference internal" href="?p=modeling/geometry_nodes/output/viewer.html" data-mp="modeling/geometry_nodes/output/viewer.html"><span class="doc">Viewer Node</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="cycles-and-eevee-differences">
+<h2>Cycles and EEVEE Differences</h2>
+<p>The number of iterations in <em>Cycles</em> must evaluate to a constant value. This means the number of iterations can’t be
+driven by <a class="reference internal" href="?p=render/shader_nodes/input/index.html" data-mp="render/shader_nodes/input/index.html"><span class="doc">Input Nodes</span></a> or <a class="reference internal" href="?p=render/shader_nodes/textures/index.html" data-mp="render/shader_nodes/textures/index.html"><span class="doc">Texture Nodes</span></a>.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/repeat-zone-dynamic-iterations-not-supported.png" />
+<figcaption>
+<p><span class="caption-text">Error shown when <em>Cycles</em> is selected as the active <em>Render Engine</em>.</span></p>
+</figcaption>
+</figure>
+<p><em>EEVEE</em> doesn’t have this limitation, so the number of iterations can be driven by any type of node.</p>
+</section>
+</section>

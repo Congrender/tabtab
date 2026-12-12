@@ -1,0 +1,119 @@
+<section id="mesh-filter">
+<h1>Mesh Filter</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Mesh Filter</span></p>
+</dd>
+</dl>
+</div>
+<p>Applies a deformation to all vertices in the mesh at the same time.
+Masking, auto-masking and visibility will be taken into account.</p>
+<p>To use this tool, click and drag away from left to right
+or from right to left for a negative effect.</p>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<dl>
+<dt>Filter Type</dt><dd><p>These are all of the available filter deformations.</p>
+<dl class="field-list">
+<dt class="field-odd">Smooth<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Smooths the positions of the vertices to either polish surfaces or remove volume from larger shapes.
+Especially useful to fix most of the artifacts of the voxel remesher.
+This filter works similar to the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/smooth.html" data-mp="sculpt_paint/sculpting/brushes/smooth.html"><span class="doc">Smooth</span></a> brush.</p>
+</dd>
+<dt class="field-even">Scale<span class="colon">:</span></dt>
+<dd class="field-even"><p>Increases the size of the mesh.
+This filter works similar to the <a class="reference internal" href="?p=scene_layout/object/editing/transform/scale.html#bpy-ops-transform-resize" data-mp="scene_layout/object/editing/transform/scale.html"><span class="std std-ref">Scale Transform</span></a>.</p>
+</dd>
+<dt class="field-odd">Inflate<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displaces vertices uniformly along their normal.
+This filter works similar to the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/inflate.html" data-mp="sculpt_paint/sculpting/brushes/inflate.html"><span class="doc">Inflate</span></a> brush.</p>
+</dd>
+<dt class="field-even">Sphere<span class="colon">:</span></dt>
+<dd class="field-even"><p>Morphs the mesh progressively into a sphere.
+This filter works similar to the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/to_sphere.html#bpy-ops-transform-tosphere" data-mp="modeling/meshes/editing/mesh/transform/to_sphere.html"><span class="std std-ref">To Sphere Transform</span></a>.</p>
+</dd>
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Randomly moves vertices along the vertex normal.
+This filter works similar to the <a class="reference internal" href="?p=scene_layout/object/editing/transform/randomize.html#bpy-ops-object-randomize-transform" data-mp="scene_layout/object/editing/transform/randomize.html"><span class="std std-ref">Randomize Transform</span></a>.</p>
+</dd>
+<dt class="field-even">Relax<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tries to create an even distribution of quads without deforming the volume of the mesh.
+This filter works the same as holding <kbd class="kbd docutils literal notranslate">Shift</kbd> with the
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/slide_relax.html" data-mp="sculpt_paint/sculpting/brushes/slide_relax.html"><span class="doc">Slide Relax</span></a> brush.</p>
+</dd>
+<dt class="field-odd">Relax Face Sets<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This will remove the jagged lines visible after drawing or creating a face set.
+This filter works the same as holding <kbd class="kbd docutils literal notranslate">Shift</kbd> with the
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/draw_facesets.html" data-mp="sculpt_paint/sculpting/brushes/draw_facesets.html"><span class="doc">Draw Face Set</span></a> brush.</p>
+</dd>
+<dt class="field-even">Surface Smooth<span class="colon">:</span></dt>
+<dd class="field-even"><p>Eliminates irregularities of the mesh by making the positions
+of the vertices more uniform while preserving the volume of the object.
+This filter works similar to the <em>Surface</em> deformation type of the
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/smooth.html" data-mp="sculpt_paint/sculpting/brushes/smooth.html"><span class="doc">Smooth</span></a> brush.</p>
+<dl class="simple">
+<dt>Shape Preservation</dt><dd><p>How much of the original shape is preserved when smoothing.</p>
+</dd>
+<dt>Per-Vertex Displacement</dt><dd><p>How much the position of each individual vertex influences the final result.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Sharpen<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sharpens and smooths the mesh based on its curvature,
+resulting in pinching hard edges and polishing flat surfaces.
+Especially useful when sculpting hard surfaces and stylized models
+with creasing and flattening brushes.</p>
+<dl class="simple">
+<dt>Smooth Ratio</dt><dd><p>How much smoothing is applied to polished surfaces.</p>
+</dd>
+<dt>Intensify Details</dt><dd><p>Increases the high frequency surface details of the mesh
+by intensifying the difference between creases and valleys.</p>
+</dd>
+<dt>Curvature Smooth Iterations</dt><dd><p>The number of times the smoothing operation is applied per brush step.
+Controls how much smooth the resulting shape is, ignoring high-frequency details.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Enhance Details<span class="colon">:</span></dt>
+<dd class="field-even"><p>Increases the high frequency surface details of the mesh
+by intensifying the difference between creases and valleys.
+This filter works similar to the inverted direction of the
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/smooth.html" data-mp="sculpt_paint/sculpting/brushes/smooth.html"><span class="doc">Smooth</span></a> brush.</p>
+</dd>
+<dt class="field-odd">Erase Displacement<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Deletes displacement information of
+the <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multires Modifier</span></a>,
+resetting the mesh to a regular subdivision surface result.
+This can be used to reset parts of the sculpt or to fix reprojection artifacts
+after applying a <a class="reference internal" href="?p=modeling/modifiers/deform/shrinkwrap.html" data-mp="modeling/modifiers/deform/shrinkwrap.html"><span class="doc">Shrinkwrap Modifier</span></a>.</p>
+<p>Negative strokes will intensify the displacement details,
+this method works similar to <em>Enhance Details</em> and can give better results in some circumstances.</p>
+</dd>
+</dl>
+</dd>
+<dt>Strength</dt><dd><p>The amount of effect the filter has on the mesh.
+At certain object scales it can be useful to change this value.</p>
+</dd>
+<dt>Deformation Axis</dt><dd><p>Apply the deformation only on the selected axis.</p>
+</dd>
+<dt>Orientation</dt><dd><p><a class="reference internal" href="?p=editors/3dview/controls/orientation.html" data-mp="editors/3dview/controls/orientation.html"><span class="doc">Orientation</span></a> of the axis to limit the filter displacement.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Local<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the local axis to limit the displacement.</p>
+</dd>
+<dt class="field-even">World<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the global axis to limit the displacement.</p>
+</dd>
+<dt class="field-odd">View<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the view axis to limit the displacement.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

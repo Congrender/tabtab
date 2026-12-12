@@ -1,0 +1,62 @@
+<section id="construct-curves-node">
+<span id="bpy-types-geometrynodeconstructcurves"></span><span id="index-0"></span><h1>Construct Curves Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Construct Curves node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeConstructCurves.webp" />
+</figure>
+<p>The <em>Construct Curves</em> node creates curves geometry from a list of point positions
+and curve topology information.</p>
+<p>Unlike nodes that generate curves from predefined shapes, this node allows the
+number of curves, their point counts, and their positions to be defined explicitly.
+This is useful for constructing procedural curves from externally generated data
+or manipulating curve topology.</p>
+<p>The topology is defined using <em>curve offsets</em>, which specify where each curve
+begins within the combined list of points.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Positions</dt><dd><p>A list of 3D vectors defining the positions of all points in the curves.
+Points are ordered sequentially, with the points of each curve stored together.</p>
+</dd>
+<dt>Curve Offsets</dt><dd><p>A list of integer offsets defining the start index of each curve in the <em>Positions</em> list.</p>
+<p>The offsets must follow these rules:</p>
+<ul class="simple">
+<li><p>The first offset must be 0.</p></li>
+<li><p>Each subsequent offset must be greater than the previous one.</p></li>
+<li><p>The final offset must equal the total number of points.</p></li>
+<li><p>The number of offsets must be one greater than the number of curves.</p></li>
+</ul>
+<p>The number of points in each curve is determined by the difference between
+consecutive offsets.</p>
+<p>For example, the offsets <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">8]</span></code> define three curves:</p>
+<ul class="simple">
+<li><p>The first curve contains points 0 through 2.</p></li>
+<li><p>The second curve contains point 3.</p></li>
+<li><p>The third curve contains points 4 through 7.</p></li>
+</ul>
+<p>The offsets can also be calculated as the prefix sum of the curve point counts:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Curve Point Counts</p></th>
+<th class="head"><p>Curve Offsets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">1,</span> <span class="pre">4]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">8]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Curves</dt><dd><p>The resulting curves geometry constructed from the supplied positions
+and curve offsets.</p>
+</dd>
+</dl>
+</section>
+</section>

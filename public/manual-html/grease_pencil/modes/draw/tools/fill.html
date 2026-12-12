@@ -1,0 +1,366 @@
+<section id="fill-tool">
+<span id="tool-grease-pencil-draw-fill"></span><h1>Fill Tool</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Draw Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Fill</span></p>
+</dd>
+</dl>
+</div>
+<p>The Fill tool creates filled Grease Pencil strokes by detecting enclosed
+regions formed by existing strokes. Multiple regions can be filled at once
+by dragging a path across them.</p>
+<p>Depending on the selected <em>Fill Solver</em>, the boundary can be computed from
+the stroke geometry or from a pixel-based representation, allowing fills to
+work with both clean line art and more complex drawings.</p>
+<p>The Fill tool uses any of the Grease Pencil <em>Fill</em> draw mode brushes.
+Activating a brush from an asset shelf or brush selector also activates this
+tool for convenience.</p>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<section id="brush-asset">
+<h3>Brush Asset</h3>
+<p>The asset selector can be used to open a pop-up asset browser to select the active brush asset for the tool.</p>
+<p>See <a class="reference internal" href="?p=sculpt_paint/brush/brush_management.html#brush-management-utility-operators" data-mp="sculpt_paint/brush/brush_management.html"><span class="std std-ref">Asset Operators</span></a> for more information.</p>
+</section>
+<section id="brush-settings">
+<h3>Brush Settings</h3>
+<p>You can also configure the brush’s main settings exposed in the Tool Settings for convenience.</p>
+<dl class="simple" id="bpy-types-brushgpencilsettings-fill-direction">
+<dt>Direction <kbd class="kbd docutils literal notranslate">Ctrl</kbd></dt><dd><p>Determines which side of the detected boundary is filled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fill the enclosed region under the cursor.</p>
+</dd>
+<dt class="field-even">Inverted<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fill the region outside the detected boundary. This is useful for
+filling the background around a drawing.</p>
+</dd>
+</dl>
+</dd>
+<dt>Size <span class="guilabel">Delaunay</span></dt><dd><p>Maximum distance used to search for an enclosed region around the cursor.</p>
+</dd>
+</dl>
+<dl id="bpy-types-brushgpencilsettings-fill-factor">
+<dt>Precision <span class="guilabel">Pixel</span></dt><dd><p>Controls the accuracy of the pixel-based boundary detection.</p>
+<p>Higher values produce more accurate fills at the cost of increase computation time.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-dilate">
+<dt>Dilate/Contract <span class="guilabel">Pixel</span></dt><dd><p>Expand or shrink the detected fill region relative to the boundary strokes.</p>
+</dd>
+<dt>Thickness <span class="guilabel">Pixel</span></dt><dd><p>Thickness of the boundary strokes used by the <em>Pixel</em> fill solver.</p>
+</dd>
+</dl>
+<section id="advanced">
+<h4>Advanced</h4>
+<dl id="bpy-types-brushgpencilsettings-fill-solver">
+<dt>Fill Solver</dt><dd><p>Method used to detect the fill region.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Delaunay<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the stroke geometry directly to compute enclosed regions.
+Produces accurate fills that are independent of viewport resolution.</p>
+</dd>
+<dt class="field-even">Pixel<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rasterizes the strokes and performs a flood fill.
+Useful for sketches or drawings where geometric boundaries are less reliable.</p>
+</dd>
+</dl>
+</dd>
+<dt>Size Unit <span class="guilabel">Delaunay</span></dt><dd><p>Controls how the brush <em>Size</em> is measured.</p>
+<dl class="field-list">
+<dt class="field-odd">View<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Measure the brush <em>Size</em> in screen space.</p>
+</dd>
+<dt class="field-even">Scene<span class="colon">:</span></dt>
+<dd class="field-even"><p>Measure the brush <em>Size</em> in scene units.</p>
+<p>The brush size remains constant regardless of the viewport zoom level.
+The unit system is configured in the <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-unitsettings" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Scene Units</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-brushgpencilsettings-fill-draw-mode">
+<dt>Boundary</dt><dd><p>Determines which strokes are considered when detecting fill boundaries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use both strokes and fill guide strokes.</p>
+</dd>
+<dt class="field-even">Strokes<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use only strokes.</p>
+</dd>
+<dt class="field-odd">Edit Lines<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use only fill guide strokes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-show-fill-boundary">
+<dt><span class="bl-icons-hide_on"></span> / <span class="bl-icons-hide_off"></span> Show Lines</dt><dd><p>Display the auxiliary lines used to compute the fill boundary.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-fill-layer-mode">
+<dt>Layers</dt><dd><p>Determines which <a class="reference internal" href="?p=grease_pencil/properties/layers.html" data-mp="grease_pencil/properties/layers.html"><span class="doc">Layers</span></a>
+contribute to the fill boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Visible<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculate boundaries using all visible layers.</p>
+</dd>
+<dt class="field-even">Active<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculate boundaries using only the active layer.</p>
+</dd>
+<dt class="field-odd">Layer Above<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculate boundaries using the layer above the active layer.</p>
+</dd>
+<dt class="field-even">Layer Below<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculate boundaries using the layer below the active layer.</p>
+</dd>
+<dt class="field-odd">All Above<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculate boundaries using all layers above the active layer.</p>
+</dd>
+<dt class="field-even">All Below<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculate boundaries using all layers below the active layer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-brushgpencilsettings-fill-simplify-level">
+<dt>Simplify <span class="guilabel">Pixel</span></dt><dd><p>Reduce the complexity of the detected boundary before filling.</p>
+<p>Higher values improve performance but may reduce the accuracy of the filled region.</p>
+</dd>
+</dl>
+<span id="bpy-types-brushgpencilsettings-show-fill"></span><dl id="bpy-types-brushgpencilsettings-fill-threshold">
+<dt>Ignore Transparent</dt><dd><p>Ignore strokes whose material opacity falls below the specified threshold
+when calculating fill boundaries.</p>
+<p>The slider controls the opacity threshold used to consider a material transparent.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-fill-limit">
+<dt>Limit to Viewport <span class="guilabel">Pixel</span></dt><dd><p>Fill only regions visible in the viewport.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-auto-remove-fill-guides">
+<dt>Auto-Remove Fill Guides</dt><dd><p>Automatically remove manually created fill guide strokes after creating a fill.</p>
+</dd>
+</dl>
+<section id="gap-closure">
+<h5>Gap Closure</h5>
+<p>Gap closure generates temporary helper lines to automatically close small
+gaps between strokes, allowing open regions to be filled.</p>
+<dl class="simple" id="bpy-types-brushgpencilsettings-fill-internal-gaps">
+<dt>Internal Gaps</dt><dd><p>Stop helper lines at internal gaps.</p>
+</dd>
+</dl>
+<dl id="bpy-types-brushgpencilsettings-fill-gap-factor">
+<dt>Detection Factor</dt><dd><p>Controls the sensitivity of gap detection.</p>
+<p>Higher values detect more gaps, which can result in smaller fill regions.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-extend-stroke-factor">
+<dt>Size <span class="guilabel">Pixel</span></dt><dd><p>Maximum distance used by the selected gap closure method when creating
+temporary helper lines.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-fill-extend-mode">
+<dt>Mode <kbd class="kbd docutils literal notranslate">S</kbd> <span class="guilabel">Pixel</span></dt><dd><p>Method used to generate temporary helper lines.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Radius<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Connect nearby open stroke endpoints that fall within the specified radius.</p>
+</dd>
+<dt class="field-even">Extend<span class="colon">:</span></dt>
+<dd class="field-even"><p>Extend open stroke ends until they intersect another stroke or reach
+the specified distance.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-show-fill-extend">
+<dt>Visual Aids <span class="guilabel">Pixel</span></dt><dd><p>Display the temporary helper lines used for gap closure.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-collide-strokes">
+<dt>Strokes Collision <kbd class="kbd docutils literal notranslate">D</kbd> <span class="guilabel">Pixel</span></dt><dd><p>Stop extending helper lines when they intersect an existing stroke.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<section id="selecting-a-brush-and-material">
+<h3>Selecting a Brush and Material</h3>
+<p>In the Tool Settings select the brush, material and color type to use with the tool.
+The Fill tool uses <em>Fill Brush</em> types.
+See <a class="reference internal" href="?p=grease_pencil/modes/draw/brushes/draw.html#grease-pencil-draw-common-options" data-mp="grease_pencil/modes/draw/brushes/draw.html"><span class="std std-ref">Brush Settings</span></a> for more information.</p>
+</section>
+<section id="filling-areas">
+<h3>Filling Areas</h3>
+<p>Click <kbd class="kbd docutils literal notranslate">LMB</kbd> in a closed stroke area. The tool will automatically calculate
+the boundary and create a new closed stroke filled with the material selected.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_example-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_example-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original Drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_example-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_example-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Use the fill tool to leak materials on closed areas.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_example-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_example-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Final filled drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="filling-multiple-areas">
+<h3>Filling Multiple Areas</h3>
+<p>Click and drag <kbd class="kbd docutils literal notranslate">LMB</kbd> to draw a path across multiple enclosed regions.
+All regions crossed by the path are filled in a single operation using
+the active material.</p>
+<p>The resulting fill geometry is combined into a single fill without
+internal borders between the regions.</p>
+<p>This is useful for filling several adjacent regions with the same material,
+without having to fill each region individually.</p>
+</section>
+<section id="fill-guides">
+<h3>Fill Guides</h3>
+<p>If you have a large gap in an area that you want fill,
+you can add fill guides manually, a temporary auxiliary lines for closing open shapes.
+To create a fill guide stroke use <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> and draw a line to close the desired area.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_boundary-strokes-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_boundary-strokes-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_boundary-strokes-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_boundary-strokes-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Add fill guide to close open areas (red lines).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_boundary-strokes-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_boundary-strokes-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Use the Fill tool to leak material on the new closed area.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When you are satisfied with the fill result you can delete the fill guide using
+the <em>Clean Up</em> tool in <a class="reference internal" href="?p=grease_pencil/modes/stroke_editing.html" data-mp="grease_pencil/modes/stroke_editing.html"><span class="doc">Grease Pencil Editing</span></a>.</p>
+</section>
+<section id="automatic-gap-closure">
+<h3>Automatic Gap Closure</h3>
+<p>A more automatic way to close gaps in an area that you want fill is using temporarily helper lines.
+There are two method to use “Radius” or “Extend”</p>
+<p><em>Radius</em> use temporary auxiliary lines calculated from the radius of nearby open points to close open shapes.
+Set the size more than zero to control the circle size over opened points
+(the circle will disappear when the line close the gap).
+Click over the area you want to be filled and change the length of the strokes using
+<kbd class="kbd docutils literal notranslate">PageUp</kbd> <kbd class="kbd docutils literal notranslate">PageDown</kbd> or <kbd class="kbd docutils literal notranslate">Wheel</kbd>.
+When you are satisfied with the length and you are sure the temporarily strokes cross each other,
+click again to fill the area.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original Drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_radius-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_radius-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Use Radius mode to close open areas (Red circles and cyan lines).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_radius-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_radius-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Use Fill Tool to leak material on the new closed area.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Extend</em> use temporary auxiliary lines extending the actual strokes ends for closing open shapes.
+Set the size more than zero to use the extended lines, click over the area you want to be filled
+and change the length of the strokes using <kbd class="kbd docutils literal notranslate">PageUp</kbd>/<kbd class="kbd docutils literal notranslate">PageDown</kbd>, <kbd class="kbd docutils literal notranslate">Wheel</kbd> or a pen’s <kbd class="kbd docutils literal notranslate">MMB</kbd>.
+When you are satisfied with the length and you are sure the temporarily strokes cross each other,
+click again to fill the area.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original Drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Use Extend mode to close open areas (cyan lines).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_fill_extended-strokes-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Use Fill Tool to leak material on the new closed area.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>

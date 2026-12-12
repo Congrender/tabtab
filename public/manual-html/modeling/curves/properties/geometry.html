@@ -1,0 +1,335 @@
+<section id="geometry">
+<h1>Geometry</h1>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_panel.png" />
+<figcaption>
+<p><span class="caption-text">Geometry panel.</span></p>
+</figcaption>
+</figure>
+<p>The Geometry panel lets you turn a curve from a 1D line into a 2D ribbon or a 3D tube.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_intro.png" />
+<figcaption>
+<p><span class="caption-text">Three copies of the same base curve: one without geometry (bright orange line);
+one with Offset and Extrude applied (blue ribbon); and one with Offset, Extrude,
+and Bevel applied (gray tube).</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-curve-offset">
+<dt>Offset</dt><dd><p>Moves the control points along their normals.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-curve-extrude">
+<dt>Extrude</dt><dd><p>Turns the curve from a line into a ribbon by extruding it to the “sides”:
+at each point, the curve normal is calculated as the “up” direction,
+and the curve is extruded to the “left” and “right.”</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>You can tweak the direction and distance of <em>Offset</em> and <em>Extrude</em> at each control point
+by changing its <a class="reference internal" href="?p=modeling/curves/editing/control_points.html#modeling-curve-tilt" data-mp="modeling/curves/editing/control_points.html"><span class="std std-ref">Tilt</span></a> (rotation around the tangent axis) and
+<a class="reference internal" href="?p=modeling/curves/editing/curve.html#modeling-curve-radius" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">Radius</span></a> (scale factor).</p>
+</div>
+<dl id="bpy-types-curve-taper-object">
+<dt>Taper Object</dt><dd><p>A separate Curve object, consisting of a single, non-<a class="reference internal" href="?p=modeling/curves/editing/curve.html#bpy-ops-curve-cyclic-toggle" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">cyclic</span></a>,
+2D spline, that controls the scale factor of the geometry along the length of each of the curve’s splines.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The “taper” in the name is misleading: this word means “to reduce in size towards the end,”
+while the <em>Taper Object</em> can apply any size anywhere. A better name might have been “Scale Curve.”</p>
+</div>
+<p>Specifically, the <em>Taper Object</em> defines a graph where the X axis represents the position on the
+curve and the Y axis represents the scale:</p>
+<ul class="simple">
+<li><p>The first control point of the <em>Taper Object</em> spline corresponds to the first control point of
+each geometry spline. Same thing for the last points.</p></li>
+<li><p>The first <em>Taper</em> point should have the highest X coordinate, and the last point the lowest
+(try <a class="reference internal" href="?p=modeling/curves/editing/segments.html#bpy-ops-curve-switch-direction" data-mp="modeling/curves/editing/segments.html"><span class="std std-ref">Switch Direction</span></a> if the scaling doesn’t seem to be working).
+The specific range of X coordinates doesn’t matter: it could be [-10, 10], [-1, 1], or anything else.</p></li>
+<li><p>A Y coordinate of 1.0 leaves the geometry unchanged. A coordinate of 0.5 makes it half as large,
+while 2.0 makes it twice as large.</p></li>
+</ul>
+<p>The Z coordinates of the <em>Taper Object</em> control points are ignored, but if you want,
+you can set the object’s <a class="reference internal" href="?p=modeling/curves/properties/shape.html#bpy-types-curve-dimensions" data-mp="modeling/curves/properties/shape.html"><span class="std std-ref">Shape</span></a> to “2D” to force them to 0.</p>
+</dd>
+</dl>
+<dl id="bpy-types-curve-taper-radius-mode">
+<dt>Taper Radius</dt><dd><p>How to combine the scale graph of the <em>Taper Object</em> with the radii of the control points.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As above, this setting is not limited to tapering and does not define any single radius.
+A better name might have been “Scale Curve Mode.”</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Override<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <em>Taper Object</em> (scale curve) overrides the radii (scales) of the curve’s control points.</p>
+</dd>
+<dt class="field-even">Multiply<span class="colon">:</span></dt>
+<dd class="field-even"><p>The scale given by the <em>Taper Object</em> is multiplied by that of the control points.</p>
+</dd>
+<dt class="field-odd">Add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The scale given by the <em>Taper Object</em> is added to that of the control points.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Examples of a curve with a Radius of 0 on the left and 1 on the right.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_taper-mode-override.png" />
+<figcaption>
+<p><span class="caption-text">Override mode.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_taper-mode-multiply.png" />
+<figcaption>
+<p><span class="caption-text">Multiply mode.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_taper-mode-add.png" />
+<figcaption>
+<p><span class="caption-text">Add mode.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-curve-use-map-taper">
+<dt>Map Taper</dt><dd><p>If geometry is only generated for part of the curve (which can be achieved by changing
+<a class="reference internal" href="#bpy-types-curve-bevel-factor-start"><span class="std std-ref">Factor Start/End</span></a>), enabling <em>Map Taper</em> will
+make the endpoints of the <em>Taper Object</em> correspond to those of the geometry instead of
+those of the curve.</p>
+</dd>
+</dl>
+<section id="bevel">
+<span id="bpy-types-curve-bevel"></span><h2>Bevel</h2>
+<p>Apply a Bevel to turn the 1D line (or 2D ribbon when using <a class="reference internal" href="#bpy-types-curve-extrude"><span class="std std-ref">Extrude</span></a>)
+into a 3D tube.</p>
+<section id="round">
+<h3>Round</h3>
+<p>The cross section of the tube becomes a circle (or pill when using Extrude).
+You can also get a half circle by changing the <a class="reference internal" href="?p=modeling/curves/properties/shape.html#bpy-types-curve-fill-mode" data-mp="modeling/curves/properties/shape.html"><span class="std std-ref">Fill Mode</span></a>.</p>
+<dl id="bpy-types-curve-bevel-depth">
+<dt>Depth</dt><dd><p>The size of the cross section.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel-depth.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel-depth.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Small Depth.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Large Depth.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-curve-bevel-resolution">
+<dt>Resolution</dt><dd><p>Drives the number of vertices in the cross section.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel-resolution.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel-resolution.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A low Resolution results in a blocky mesh.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A high Resolution results in a smooth mesh.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-curve-use-fill-caps">
+<dt>Fill Caps</dt><dd><p>Seals the ends of the tube.</p>
+</dd>
+</dl>
+</section>
+<section id="object">
+<h3>Object</h3>
+<p>This option lets you fully customize the shape of the cross section by selecting a separate Curve object.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel_object.png" />
+</figure>
+<dl id="bpy-types-curve-bevel-object">
+<dt>Object</dt><dd><p>The curve that defines the cross section. It can be either closed (<a class="reference internal" href="?p=modeling/curves/editing/curve.html#bpy-ops-curve-cyclic-toggle" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">cyclic</span></a>)
+or open.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This curve should be flat in its local XY plane; using another plane will not give the
+desired result.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the selected curve has modifiers, these will not be taken into account.
+The bevel will use the original curve shape. This happens because curves turn into
+meshes internally when they have modifiers on them,
+at which point they can’t be used as cross section curves anymore.</p>
+<p>To work around this, you can disable beveling on the path curve, and instead
+add geometry nodes to it: retrieve the cross section curve using an
+<a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/object_info.html" data-mp="modeling/geometry_nodes/input/scene/object_info.html"><span class="doc">Object Info Node</span></a>, convert it from
+a mesh back into a curve using a
+<a class="reference internal" href="?p=modeling/geometry_nodes/mesh/operations/mesh_to_curve.html" data-mp="modeling/geometry_nodes/mesh/operations/mesh_to_curve.html"><span class="doc">Mesh to Curve Node</span></a>,
+and finally pass both the path curve and the cross section curve to a
+<a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/curve_to_mesh.html" data-mp="modeling/geometry_nodes/curve/operations/curve_to_mesh.html"><span class="doc">Curve to Mesh Node</span></a>.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="profile">
+<h3>Profile</h3>
+<p>This option lets you customize the shape of the cross section without having to create a separate
+Curve object. However, unlike the <em>Object</em> option where the curve defines the full cross section,
+the <em>Profile</em> in the <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve Widget</span></a> only defines a quarter which is then repeated and mirrored.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel_profile.png" />
+</figure>
+<p>The black dots on the profile represent the points where it’s sampled (that is, where mesh vertices
+will be created). You can increase the <em>Resolution</em> to get more sample points, and thus a smoother result.</p>
+<dl class="simple">
+<dt>Preset</dt><dd><p>You can choose one of the predefined profiles instead of making your own.
+The <em>Support Loops</em> and <em>Steps</em> presets are generated dynamically based on the <em>Resolution</em>
+and need to be reapplied if you change it.</p>
+</dd>
+<dt>Reverse Path</dt><dd><p>Mirrors the profile around the diagonal.</p>
+</dd>
+<dt>Toggle Profile Clipping</dt><dd><p>Limits the X and Y coordinates of control points to the range [0, 1].</p>
+</dd>
+<dt>Sample Straight Edges</dt><dd><p>Whether to sample the profile in the middle of perfectly straight segments
+(lines between two control points with the <em>Vector</em> <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget-handle-type" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">handle type</span></a>).
+This is disabled by default, as it’s normally enough to sample the profile at the control
+points themselves.</p>
+</dd>
+<dt>Sample Even Lengths</dt><dd><p>By default, each profile segment receives the same number of sample points.
+By enabling this option, the sample points are instead distributed evenly
+along the whole length of the profile.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="start-end-mapping">
+<h2>Start &amp; End Mapping</h2>
+<span id="bpy-types-curve-bevel-factor-start"></span><dl id="bpy-types-curve-bevel-factor-end">
+<dt>Factor Start, End</dt><dd><p>The percentages along the length of the curve where the geometry should start
+and end. By default, these are set to 0 and 1, making the geometry cover the full length;
+but if you change them to 0.5 and 0.75, the geometry will only cover the third quarter
+of the curve.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A curve with Factor Start set to 0 and End to 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel-start-end-factor.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_bevel-start-end-factor.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Factor End changed to 0.6.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<span id="bpy-types-curve-bevel-factor-mapping-start"></span><dl class="simple" id="bpy-types-curve-bevel-factor-mapping-end">
+<dt>Mapping Start, End</dt><dd><p>How to map the <em>Factor Start, End</em> percentages to positions on the curve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Resolution<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only count control points, disregarding the lengths of the spline segments (pieces of
+spline between two control points). If a spline has three control points and <em>Factor Start</em>
+is set to 0.5, the geometry will always start at the second control point,
+even if its distances to the first and third control points are completely different.</p>
+</dd>
+<dt class="field-even">Segments<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculate an approximate percentage along the length of the spline by assuming that
+all the subdivisions within each segment are evenly distributed.</p>
+</dd>
+<dt class="field-odd">Spline<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculate an accurate percentage along the length of the spline.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="open-2d-curve">
+<h3>Open 2D Curve</h3>
+<p>An open (non-cyclic) curve with beveling applied becomes a tube.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_extrude-open-curve.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_extrude-open-curve.png" style="width: 320px;" />
+</a>
+</figure>
+</section>
+<section id="closed-2d-curve">
+<h3>Closed 2D Curve</h3>
+<p>A closed (cyclic) curve with beveling applied becomes a torus by default.
+If the curve is 2D and you set the <a class="reference internal" href="?p=modeling/curves/properties/shape.html#bpy-types-curve-fill-mode" data-mp="modeling/curves/properties/shape.html"><span class="std std-ref">Fill Mode</span></a> to <em>Both</em>,
+the top and bottom holes will be filled with flat discs, and you’ll get a cylinder
+with rounded edges instead.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_extrude-closed-curve.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_extrude-closed-curve.png" style="width: 320px;" />
+</a>
+</figure>
+<p>This doesn’t work with 3D curves.</p>
+</section>
+<section id="taper">
+<h3>Taper</h3>
+<p>By selecting a 2D curve as the <em>Taper Object</em> of another (2D or 3D) curve,
+you can let the radius of the latter curve’s geometry vary over the curve’s
+length without having to create additional control points.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_extrude-taper-example.png" />
+</figure>
+</section>
+<section id="tilt">
+<h3>Tilt</h3>
+<p>You can use the <a class="reference internal" href="?p=modeling/curves/editing/control_points.html#modeling-curve-tilt" data-mp="modeling/curves/editing/control_points.html"><span class="std std-ref">Tilt</span></a> tool to rotate a control point around
+its tangent axis, creating a twist in the curve. The example below also uses
+a custom profile (cross section).</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_geometry_extrude-bevel-curve-tilt.png" />
+</figure>
+</section>
+</section>
+</section>

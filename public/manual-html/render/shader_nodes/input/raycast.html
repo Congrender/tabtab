@@ -1,0 +1,70 @@
+<section id="raycast-node">
+<span id="bpy-types-shadernoderaycast"></span><h1>Raycast Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Raycast node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeRaycast.webp" />
+</figure>
+<p>The <em>Raycast</em> node traces a ray in the Scene and reports information from the first surface it hits (if any).</p>
+<p>This is an expensive node and can significantly slow down renders.
+You can <a class="reference internal" href="?p=render/cycles/baking.html" data-mp="render/cycles/baking.html"><span class="doc">bake</span></a> the results to improve render times.</p>
+<p><span class="guilabel">Cycles Only</span>
+The Raycast node interprets all scene geometry as opaque.
+It doesn’t take transparency into account to discard hits.</p>
+<p><span class="guilabel">EEVEE Only</span>
+The Raycast node has the usual <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-screenspace" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Screen-Space Effects limitations</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Objects can be excluded from ray cast intersections by disabling
+<a class="reference internal" href="?p=render/eevee/object_settings/object_data.html#bpy-types-object-visible-raycast" data-mp="render/eevee/object_settings/object_data.html"><span class="std std-ref">Raycast</span></a> in the object’s
+visibility settings.</p>
+<p>This can be useful to prevent helper geometry or other objects from
+being detected by the Raycast node.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Position</dt><dd><p>The starting position of the ray.
+When not connected, the surface position is used.</p>
+</dd>
+<dt>Direction</dt><dd><p>The direction the ray goes towards.
+When not connected, the surface normal is used.</p>
+</dd>
+<dt>Length</dt><dd><p>The maximum distance the ray can travel before being considered “no hit”.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Only Local</dt><dd><p>Only report hits against the object itself, not other objects.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Is Hit</dt><dd><p>One if a hit was detected, zero otherwise.</p>
+</dd>
+<dt>Self Hit</dt><dd><p>One if the detected hit was against the object itself, zero otherwise.</p>
+</dd>
+<dt>Hit Distance</dt><dd><p>The distance the ray has traveled before the hit.
+If no hit is found, the ray <em>Length</em> is returned.</p>
+</dd>
+<dt>Hit Position</dt><dd><p>The hit location.
+If no hit is found, a zero vector is returned.</p>
+</dd>
+<dt>Hit Normal</dt><dd><p>The geometry <em>Normal</em> of the hit surface.
+If no hit is found, a zero vector is returned.</p>
+</dd>
+</dl>
+</section>
+<section id="attributes">
+<h2>Attributes</h2>
+<p><span class="guilabel">Cycles Only</span></p>
+<p>Geometry attributes at the intersection point can be accessed.
+Add attributes in the Sample Attributes panel in the node editor sidebar,
+and new attribute sockets appear on the node.
+Fill in the attribute name and link the new output socket to use the value.
+When no intersection is found, the attribute output is zero.</p>
+<p>EEVEE does not support attribute access, and outputs attributes as zero.</p>
+</section>
+</section>

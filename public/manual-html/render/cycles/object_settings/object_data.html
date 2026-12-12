@@ -1,0 +1,280 @@
+<section id="object">
+<h1>Object</h1>
+<section id="visibility">
+<span id="render-cycles-object-settings-visibility"></span><h2>Visibility</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Properties ‣ Visibility</span></p>
+</dd>
+</dl>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>There are several other <a class="reference internal" href="?p=scene_layout/object/properties/visibility.html" data-mp="scene_layout/object/properties/visibility.html"><span class="doc">general visibility</span></a> properties.</p>
+</div>
+<dl id="bpy-types-object-is-shadow-catcher">
+<dt>Mask – Shadow Catcher</dt><dd><p>Enables the object to only receive shadow rays. It is to be noted that,
+shadow catcher objects will interact with other CG objects via indirect light interaction.
+This simplifies compositing <abbr title="Computer-Generated Imagery">CGI</abbr> elements into real-world footage.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Shadow Catcher</em> outputs different results depending on if the <em>Shadow Catcher</em> pass is enabled in
+<a class="reference internal" href="?p=render/layers/passes.html#render-layers-passes-data" data-mp="render/layers/passes.html"><span class="std std-ref">Render Layer</span></a> settings. With the <em>Shadow Catcher</em> pass enabled, all
+indirect light interactions are captured. With it disabled, a simple approximation is used instead.
+The simple approximation is used in viewport rendering.</p>
+</div>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_object-settings_object-data_shadow-catcher.jpg" />
+<figcaption>
+<p><span class="caption-text">Example of the shadow catcher. Note how the material of the plane can still be viewed in the spheres.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<section id="ray-visibility">
+<span id="cycles-ray-visibility"></span><h3>Ray Visibility</h3>
+<p>Objects can be set to be invisible to particular ray types.
+This can be used, for example, to make an emitting mesh invisible to camera rays.
+For instanced objects, visibility is inherited; if the parent object is hidden for some ray types,
+the children will be hidden for these too.</p>
+<p>In terms of performance, using these options is more efficient that using a shader node setup
+that achieves the same effect.
+Objects invisible to a certain ray will be skipped in ray traversal already,
+leading to fewer ray casts and shader executions.</p>
+<dl class="simple">
+<dt>Camera</dt><dd><p>Makes the object visible to the <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera</span></a>;
+this includes the viewport’s perspective in viewport rendering.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-visible-diffuse">
+<dt>Diffuse</dt><dd><p>Makes the object visible in diffuse rays.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-visible-glossy">
+<dt>Glossy</dt><dd><p>Makes the object visible in glossy rays.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-visible-transmission">
+<dt>Transmission</dt><dd><p>Makes the object visible in transmission rays.</p>
+</dd>
+</dl>
+<dl id="bpy-types-object-visible-volume-scatter">
+<dt>Volume Scatter</dt><dd><p>Makes the object visible in volumetric scatter rays.</p>
+</dd>
+<dt>Shadow</dt><dd><p>Enables the object to cast shadows.</p>
+</dd>
+<dt>Raycast</dt><dd><p>Controls whether the object can be intersected by ray cast rays during rendering.</p>
+<p>Disabling this option excludes the object from features that rely on ray
+casting, such as the <a class="reference internal" href="?p=render/shader_nodes/input/raycast.html" data-mp="render/shader_nodes/input/raycast.html"><span class="doc">Raycast</span></a> shader node.</p>
+<p>Objects using <em>Blended</em> materials are always excluded from ray cast visibility.</p>
+</dd>
+</dl>
+</section>
+<section id="culling">
+<h3>Culling</h3>
+<p>In order to activate these options the respectively camera cull options have to be enabled
+in the scene <a class="reference internal" href="?p=render/cycles/render_settings/simplify.html#render-cycles-settings-scene-simplify-culling" data-mp="render/cycles/render_settings/simplify.html"><span class="std std-ref">simplify panel</span></a>.</p>
+<dl class="simple" id="bpy-types-cyclesobjectsettings-use-camera-cull">
+<dt>Use Camera Cull</dt><dd><p>Ignore and this way make objects invisible to rays outside of the camera frustum.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesobjectsettings-use-distance-cull">
+<dt>Use Distance Cull</dt><dd><p>Will cull any objects further from the camera than a given distance. When used in combination with
+camera frustum culling, this can be used to avoid culling nearby objects that are outside the camera frustum,
+but still visible in reflections. It is also useful to cull small objects far from the camera.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="motion-blur">
+<span id="bpy-types-cyclesobjectsettings-use-motion-blur"></span><h2>Motion Blur</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Object Properties ‣ Motion Blur</span></p>
+</dd>
+</dl>
+</div>
+<p>Each object has its own motion blur settings along with
+the <a class="reference internal" href="?p=render/cycles/render_settings/motion_blur.html" data-mp="render/cycles/render_settings/motion_blur.html"><span class="doc">Scene Level Motion Blur</span></a>.
+These settings can be found in the Object Properties tab of the Properties.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option only applies to the motion of the object itself. Disabling it does not affect motion blur from
+other sources, such as camera motion or animated focal length.</p>
+</div>
+<dl class="simple" id="bpy-types-cyclesobjectsettings-motion-steps">
+<dt>Steps</dt><dd><p>Controls accuracy of deformation motion blur, more steps uses more memory.
+The actual number of time steps is <span class="math notranslate nohighlight">\(2^{steps -1}\)</span>.</p>
+</dd>
+</dl>
+<dl id="bpy-types-cyclesobjectsettings-use-deform-motion">
+<dt>Deformation</dt><dd><p>Enables motion blur for deformed meshes such as animated characters, including hair.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>An object modifier setup that changes mesh topology over time can not render
+deformation motion blur correctly. Deformation blur should be disabled for such objects.
+Common examples of this are animated Booleans, Deformation
+before Edge Split, Remesh, Skin or Decimate modifiers.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="shading">
+<h2>Shading</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Object Properties ‣ Shading</span></p>
+</dd>
+</dl>
+</div>
+<section id="shadow-terminator">
+<h3>Shadow Terminator</h3>
+<dl>
+<dt>Geometry Offset</dt><dd><p>Offset rays from the surface to reduce shadow terminator artifacts on low-poly geometry.
+Higher values affect more triangles, a value of one affecting all triangles and zero having no effect.
+The default value only affects triangles at grazing angles to light and should eliminate most artifacts.</p>
+<p>Unlike the <em>Shading Offset</em>, this option has little affect on the lighting
+making it the preferable method to handle shadow terminator artifacts.</p>
+</dd>
+</dl>
+<dl id="bpy-types-object-shadow-terminator-shading-offset">
+<dt>Shading Offset</dt><dd><p>Pushes the shadow terminator (the line that divides the light and dark) towards the light
+to hide artifacts on low-poly geometry such as the ones below:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_object-settings_object-data_shading-terminator1.jpg" />
+<figcaption>
+<p><span class="caption-text">Shadow Terminator Artifacts.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_object-settings_object-data_shading-terminator2.jpg" />
+<figcaption>
+<p><span class="caption-text">Result of using an offset of 0.15.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This property artificially alters the scene’s lighting
+and is not energy conserving and consequently not physically accurate (see <em>Geometry Offset</em> instead).</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="fast-gi-approximation">
+<h3>Fast GI Approximation</h3>
+<dl class="simple" id="bpy-types-cyclesobjectsettings-ao-distance">
+<dt>AO Distance</dt><dd><p>Override for the world’s <a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html#bpy-types-cyclesrendersettings-use-fast-gi" data-mp="render/cycles/render_settings/light_paths.html"><span class="std std-ref">AO Distance</span></a>,
+if the value is zero the world’s distance is used.</p>
+</dd>
+</dl>
+</section>
+<section id="caustics">
+<h3>Caustics</h3>
+<p>Mark objects as caustic casters or receivers. This is used in conjunction with a
+<a class="reference internal" href="?p=render/cycles/light_settings.html#bpy-types-cycleslightsettings-is-caustics-light" data-mp="render/cycles/light_settings.html"><span class="std std-ref">Light</span></a> or
+<a class="reference internal" href="?p=render/cycles/world_settings.html#bpy-types-cyclesworldsettings-is-caustics-light" data-mp="render/cycles/world_settings.html"><span class="std std-ref">World Shader</span></a> with <em>Shadow Caustics</em> enabled
+to selectively speed up caustic rendering of objects in your scene.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The rendering technique used to speed up the rendering of caustics is based on
+<abbr title="Manifold Next Event Estimation">MNEE</abbr>. There are a number of limitations with this technique
+and its implementation in Cycles:</p>
+<ul class="simple">
+<li><p>Only refractive caustics in the shadows of objects work. Caustics from reflections or caustics that
+fall outside shadows are not rendered with this technique.</p></li>
+<li><p>MNEE Caustics are an approximation of caustics and will produce physically inaccurate results
+in many situations. Examples include incorrect brightnesses and the incorrect representation of
+caustics caused by rough or curved surfaces.</p></li>
+<li><p>In complex materials with multiple refractive BSDFs, MNEE will only generate caustics for one of
+the BSDFs.</p></li>
+<li><p><a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html#bpy-types-cyclesrendersettings-blur-glossy" data-mp="render/cycles/render_settings/light_paths.html"><span class="std std-ref">Filter Glossy</span></a> settings are ignored when using
+MNEE for refractive caustics.</p></li>
+<li><p>MNEE Caustic rays can pass through up to 6 Caustic Caster surfaces between a Caustic Receiver and a
+Shadow Caustic light before the ray is terminated and caustics are ignored.</p></li>
+<li><p>The <a class="reference internal" href="?p=render/shader_nodes/input/ao.html#bpy-types-shadernodeambientocclusion" data-mp="render/shader_nodes/input/ao.html"><span class="std std-ref">Ambient Occlusion</span></a> and
+<a class="reference internal" href="?p=render/shader_nodes/input/bevel.html#bpy-types-shadernodebevel" data-mp="render/shader_nodes/input/bevel.html"><span class="std std-ref">Bevel</span></a> nodes will not produce a valid result on objects that are
+a Caustic caster or Caustic receiver while the scene contains a active Caustic caster,
+Caustic receiver, and <a class="reference internal" href="?p=render/cycles/light_settings.html#bpy-types-cycleslightsettings-is-caustics-light" data-mp="render/cycles/light_settings.html"><span class="std std-ref">Shadow Caustic Light</span></a>.</p></li>
+<li><p>MNEE Caustics only work if the caustic caster has smooth normals.</p></li>
+<li><p>Volumetric materials are not considered when calculating MNEE caustics.</p></li>
+<li><p>Bump and normal maps are ignored when calculating caustics.</p></li>
+<li><p>GPU rendering using Radeon RX 6000 series <em>HIP</em> devices on Windows is not supported.</p></li>
+</ul>
+</div>
+<dl class="simple" id="bpy-types-cyclesobjectsettings-is-caustics-caster">
+<dt>Cast Shadow Caustics</dt><dd><p>Mark an object as a caustic caster.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesobjectsettings-is-caustics-receiver">
+<dt>Receive Shadow Caustics</dt><dd><p>Mark an object as a caustic receiver.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_object-settings_caustics-example1.png" />
+<figcaption>
+<p><span class="caption-text">Rendering caustics inside an eye without MNEE at 32 samples per pixel.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_object-settings_caustics-example2.png" />
+<figcaption>
+<p><span class="caption-text">Rendering caustics inside an eye using MNEE at 32 samples per pixel.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="light-group">
+<h3>Light Group</h3>
+<dl id="bpy-types-object-lightgroup">
+<dt>Light Group</dt><dd><p>Select the <a class="reference internal" href="?p=render/layers/passes.html#bpy-types-viewlayer-active-lightgroup-index" data-mp="render/layers/passes.html"><span class="std std-ref">Light Group</span></a> to add the
+current <em>Object</em> or <em>Light</em> too.</p>
+<dl class="simple">
+<dt>Add Light Group</dt><dd><p>If the name input into the <em>Light Group</em> field does not align with an existing
+Light Group, then pressing this button will create a <em>Light Group</em> with that name
+and assign the selected <em>Object</em> or <em>Light</em> to it.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="light-linking">
+<h3>Light Linking</h3>
+<p id="render-cycles-object-light-linking-settings">Limit light influence to specified objects, with <a class="reference internal" href="?p=render/lights/light_linking.html#bpy-types-object-light-linking" data-mp="render/lights/light_linking.html"><span class="std std-ref">Light Linking</span></a>.</p>
+<dl class="simple">
+<dt>Receiver Collection</dt><dd><p>Collection of objects that will receive light emitted from the object.</p>
+</dd>
+</dl>
+</section>
+<section id="shadow-linking">
+<h3>Shadow Linking</h3>
+<p>Limit shadows to specified objects, with <a class="reference internal" href="?p=render/lights/light_linking.html#bpy-types-object-light-linking" data-mp="render/lights/light_linking.html"><span class="std std-ref">Light Linking</span></a>.</p>
+<dl class="simple">
+<dt>Shadow Blocker Collection</dt><dd><p>Collection of objects that will act as shadow blockers for light emitted from the object.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

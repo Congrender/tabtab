@@ -1,0 +1,74 @@
+<section id="texture">
+<span id="index-0"></span><h1>Texture</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Force Fields</span></p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Texture</p>
+</dd>
+</dl>
+</div>
+<p>You can use a <em>Texture</em> force field to create an arbitrarily complicated force field,
+which force in the three directions is color coded. Red is coding for the X axis,
+green for the Y axis and blue for the Z axis
+(like the color of the coordinate axes in the 3D Viewport). A value of 0.5 means no force,
+a value larger than 0.5 acceleration in negative axis direction (like -Z),
+a value smaller than 0.5 acceleration in positive axis direction (like +Z).</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_forces_force-fields_types_texture_panel.png" />
+<figcaption>
+<p><span class="caption-text">UI for a Texture force field.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Texture Mode</dt><dd><p>This sets the way a force vector is derived from the texture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Curl<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculates the force vector from the curl of the 3D-RGB texture (rotation of RGB vectors).
+This also works only with a color texture. It can be used for example to create a nice looking
+turbulence force with a color clouds texture with Perlin noise.</p>
+</dd>
+<dt class="field-even">Gradient<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculates the force vector as the 3D gradient of the intensity (grayscale) of the texture.
+The gradient vector always points to the direction of increasing brightness.</p>
+</dd>
+<dt class="field-odd">RGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the color components directly as the force vector components in the color encoded directions.
+You need an RGB texture for this, e.g. an image or a color ramp.
+So a <em>Blend</em> texture without a color ramp would not suffice.</p>
+</dd>
+</dl>
+</dd>
+<dt>Nabla</dt><dd><p>It is the offset used to calculate the partial derivatives needed
+for <em>Gradient</em> and <em>Curl</em> texture modes.</p>
+</dd>
+<dt>Use Coordinates</dt><dd><p>Uses the emitter object coordinates (and rotation &amp; scale) as the texture space the particles use.
+Allows for moving force fields, that have their coordinates bound to the location coordinates of an object.</p>
+</dd>
+<dt>Root Texture Coordinates</dt><dd><p>This is useful for hair as it uses the texture force calculated for
+the particle root position for all parts of the hair strand.</p>
+</dd>
+<dt>2D</dt><dd><p>Disregards the particles Z coordinate and only uses particles X &amp; Y as the texture coordinates.</p>
+</dd>
+</dl>
+<p>Remember that only procedural texture are truly 3D.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<ul class="simple">
+<li><p>A single colored texture (0.5, 0.0, 0.5) creates a force in the direction of the positive Y axis,
+e.g. hair is orientated to the Y axis.</p></li>
+<li><p>A blend texture with color ramp can be used to created a force “plane”. E.g. on the left side (0.5, 0.5, 0.5),
+on the right side (1.0, 0.5, 0.5) you have a force plane perpendicular to XY (i.e. parallel to Z).
+If you use an object for the coordinates, you can use the object to push particles around.</p></li>
+<li><p>An animated wood texture can be used to create a wave like motion.</p></li>
+</ul>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/5e17a045-6f20-4fef-b63d-37ab9f79547b?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

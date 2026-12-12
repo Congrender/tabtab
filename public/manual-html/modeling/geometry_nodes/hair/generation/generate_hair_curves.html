@@ -1,0 +1,106 @@
+<section id="generate-hair-curves">
+<span id="index-0"></span><h1>Generate Hair Curves</h1>
+<p>The <em>Generate Hair Curves</em> node procedurally creates new hair curves on the surface of a mesh.
+It generates curves from scratch at sampled point locations rather than using existing hair data.
+This modifier transfers surface attributes to the curves.</p>
+<p>For cases where curves should interpolate or follow existing guides, use the
+<a class="reference internal" href="?p=modeling/geometry_nodes/hair/generation/interpolate_hair_curves.html" data-mp="modeling/geometry_nodes/hair/generation/interpolate_hair_curves.html"><span class="doc">Interpolate Hair Curves</span></a> node instead.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node or modifier requires valid <em>Surface</em> geometry or object inputs,
+along with a <em>Surface UV Map</em>, to function properly.</p>
+</div>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/nkB43evNMakLmvuoExgKuF?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Hair Surface</dt><dd><p>Surface geometry or hair geometry with existing surface attachment for reference.</p>
+</dd>
+<dt>Surface Input Type</dt><dd><p>Determines how the surface data is provided for interpolation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attached<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the attached surface of the incoming hair geometry.</p>
+</dd>
+<dt class="field-even">Input<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use a geometry input directly connected to the surface mesh.</p>
+</dd>
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use an object reference to provide the surface.</p>
+</dd>
+</dl>
+</dd>
+<dt>Surface</dt><dd><p>The surface object used for generation.
+Its transforms must match those of the modifier object to ensure correct placement.</p>
+</dd>
+<dt>Surface UV Map</dt><dd><p>The UV map used to determine the root positions of the hair curves on the surface mesh.</p>
+</dd>
+<dt>Resting Surface</dt><dd><p>When enabled, sets the surface mesh to its rest position before generating the hair curves.
+This ensures consistent attachment locations when deforming the surface later.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When combining this node with <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html" data-mp="modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html"><span class="doc">Deform Curves on Surface</span></a>,
+enable <em>Surface Rest Position</em> if the deformation node follows this one in the modifier stack,
+so the generation uses pre-deformed surface positions.</p>
+</div>
+</dd>
+<dt>Hair Length</dt><dd><p>The length of the generated hair curves.</p>
+</dd>
+<dt>Hair Material</dt><dd><p>The material assigned to the generated hair curves.</p>
+</dd>
+<dt>Control Points</dt><dd><p>The number of control points used for each generated curve.
+More points allow smoother deformations and finer control.</p>
+</dd>
+</dl>
+<section id="distribution">
+<h3>Distribution</h3>
+<dl>
+<dt>Distribution Method</dt><dd><p>Determines how the root points are distributed across the surface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Places points randomly on the surface.</p>
+</dd>
+<dt class="field-even">Poisson Disk<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a Poisson disk distribution to ensure a minimum spacing between points.
+See <a class="reference internal" href="?p=modeling/geometry_nodes/point/distribute_points_on_faces.html" data-mp="modeling/geometry_nodes/point/distribute_points_on_faces.html"><span class="doc">Distribute Points on Faces</span></a> for more
+details.</p>
+</dd>
+</dl>
+</dd>
+<dt>Density</dt><dd><p>Controls the number of generated hair curves per surface area.
+Higher values produce denser hair coverage.</p>
+</dd>
+<dt>Density Mask</dt><dd><p>A scalar factor that modulates the density across the surface.
+This allows certain regions to have more or fewer generated curves.</p>
+</dd>
+<dt>Mask Texture</dt><dd><p>An image texture used to discard curves based on pixel values sampled with the <em>Surface UV Map</em> input.
+White areas retain curves, while black areas remove them.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The accuracy of the <em>Mask Texture</em> is independent of the mesh vertex density,
+since it is evaluated after the root points are distributed.
+However, using the <em>Density Mask</em> input instead can improve performance,
+and combining both provides flexibility and efficiency.</p>
+</div>
+</dd>
+<dt>Viewport Amount</dt><dd><p>A factor applied to reduce curve density in the viewport for better performance,
+without affecting the final render.</p>
+</dd>
+<dt>Seed</dt><dd><p>Sets the random seed for the distribution process.
+Changing this value alters the pattern of generated curves while maintaining the same parameters.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The output geometry containing the generated hair curves.</p>
+</dd>
+<dt>Curves</dt><dd><p>A separate output of the generated curve data for further processing or inspection.</p>
+</dd>
+<dt>Surface Normal</dt><dd><p>The surface normal direction at each curve’s attachment point.</p>
+</dd>
+</dl>
+</section>
+</section>

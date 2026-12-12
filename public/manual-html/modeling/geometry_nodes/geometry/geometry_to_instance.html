@@ -1,0 +1,45 @@
+<section id="geometry-to-instance-node">
+<span id="bpy-types-geometrynodegeometrytoinstance"></span><span id="index-0"></span><h1>Geometry to Instance Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Geometry to Instance node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGeometryToInstance.webp" />
+</figure>
+<p>The <em>Geometry to Instance</em> node turns every connected input geometry into an instance.
+Visually, the node has a similar result as the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/join_geometry.html" data-mp="modeling/geometry_nodes/geometry/join_geometry.html"><span class="doc">Join Geometry Node</span></a>,
+but it outputs the result as separate instances instead. The geometry data itself isn’t actually
+joined.</p>
+<p>The node can be used in combination with the <em>Pick Instances</em> option in the
+<a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="doc">Instance on Points Node</span></a>, as a way to pick
+between geometry generated in the node tree (as opposed to picking from separate
+instances from the <a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/collection_info.html" data-mp="modeling/geometry_nodes/input/scene/collection_info.html"><span class="doc">Collection Info Node</span></a>, for example).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This node can be much faster than the join geometry node when the inputs are large geometries.
+This is because the join geometry node must actually create a larger mesh, or a larger curve.
+Even though the operation is simple, just creating a large mesh can have a significant cost.
+This node can be better, because instead of merging large geometries, it just groups them
+together as instances.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Geometry that will be joined. Multiple inputs are allowed.
+When the node is muted, only the first link will be passed through.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_geometry_geometry-to-instance_instance.png" />
+</figure>
+<p>The node used in combination with the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="doc">Instance on Points Node</span></a>
+to choose between multiple primitives for instancing.</p>
+</section>
+</section>

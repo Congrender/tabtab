@@ -1,0 +1,492 @@
+<section id="subdivide">
+<span id="bpy-ops-mesh-subdivide"></span><h1>Subdivide</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Edge ‣ Subdivide</span></p>
+</dd>
+</dl>
+</div>
+<p>Subdividing adds resolution to the mesh by dividing faces or edges into smaller units.</p>
+<p>This process follows a few rules depending on the situation:</p>
+<ul class="simple">
+<li><p>When only one edge of a triangle or <a class="reference internal" href="?p=glossary/index.html#term-Quad" data-mp="glossary/index.html"><span class="xref std std-term">quad</span></a> is selected,
+that face is turned into a quad or <a class="reference internal" href="?p=glossary/index.html#term-N-gon" data-mp="glossary/index.html"><span class="xref std std-term">N-gon</span></a> respectively.
+If the <em>Create N-Gons</em> option is disabled, the face is split into triangles instead.</p></li>
+<li><p>When two edges of a face are selected:</p>
+<ul>
+<li><p>If the face is a triangle, a new edge is created between the two new vertices,
+subdividing the triangle into a triangle and a quad.</p></li>
+<li><p>If the face is a quad and the edges are neighbors, the face is split according
+to the <em>Quad Corner Type</em> setting (see below).</p></li>
+<li><p>If the face is a quad and the edges are opposite,
+the quad is just subdivided in two quads by the edge linking the two new vertices.</p></li>
+</ul>
+</li>
+<li><p>When three edges of a face are selected:</p>
+<ul>
+<li><p>If the face is a triangle, this means the whole face is selected and
+it is subdivided into four smaller triangles.</p></li>
+<li><p>If the face is a quad, first the two opposite edges are subdivided as described above.
+Then, the “middle” edge is subdivided, affecting its new “sub-quad” as described above for only one edge.</p></li>
+</ul>
+</li>
+<li><p>When all four edges of a quad are selected, the face is subdivided into four smaller quads.</p></li>
+<li><p>When one or more edges of an N-gon are selected,
+the individual edges will be subdivided but the face will stay unsubdivided.</p></li>
+</ul>
+<section id="options">
+<h2>Options</h2>
+<p>These options are available in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel after
+running the operator:</p>
+<dl>
+<dt>Number of Cuts</dt><dd><p>The number of cuts per edge to make. By default this is 1, cutting edges in half.
+A value of 2 will cut them into thirds, and so on.</p>
+</dd>
+<dt>Smoothness</dt><dd><p>Displaces subdivisions to maintain approximate curvature.
+The effect is similar to the way the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>
+might deform the mesh.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_smooth-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_smooth-before.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh before subdividing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_smooth-none.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_smooth-none.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Subdivided with no smoothing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_smooth-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_smooth-after.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Subdivided with Smoothness set to 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Create N-Gons</dt><dd><p>When unchecked, forces the subdivision to create triangles or quads instead of n-gons
+(see examples below).</p>
+</dd>
+<dt>Quad Corner Type</dt><dd><p>Controls the subdivision for quads with two selected, neighboring edges.</p>
+<dl class="simple">
+<dt>Inner Vertices</dt><dd><p>The selected edges are subdivided, then an edge is created between the two new vertices,
+creating a small triangle. This edge is also subdivided,
+and the “inner vertex” thus created is linked by another edge to the one opposite
+to the original selected edges. This results in a triangle and two quads.</p>
+</dd>
+<dt>Path</dt><dd><p>The selected edges are subdivided, then new edges are created between the new vertices
+as well as the existing outer vertices. This results in two triangles and a quad.</p>
+</dd>
+<dt>Straight Cut</dt><dd><p>The selected edges are subdivided, then an edge is created between
+the two new vertices, creating a small triangle and N-gon.
+If <em>Create N-Gons</em> is unchecked, this option works like <em>Inner Vertices</em> instead.</p>
+</dd>
+<dt>Fan</dt><dd><p>The quad is subdivided into a fan of a quad and two triangles,
+the common vertex being the one opposite to the selected edges.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Inner Vertices corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-path.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-path.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Path corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-straight_cut.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-straight_cut.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Straight Cut corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-fan2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-fan2.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fan corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Fractal</dt><dd><p>Displaces the vertices in random directions after the mesh is subdivided.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-before.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Plane before subdivision.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-none.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-none.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Regular subdivision.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-after1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-after1.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Same mesh with fractal added.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Along Normal</dt><dd><p>Causes the vertices to move along their normals, instead of random directions.</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-along-normal.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-along-normal.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Along Normal set to 1.</span></p>
+</figcaption>
+</figure>
+</dd>
+<dt>Random Seed</dt><dd><p>Changes the random seed of the <em>Fractal</em> noise function, producing a different result for each seed value.</p>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-after2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_fractal-after2.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Same mesh with a different seed value.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/randomize.html" data-mp="modeling/meshes/editing/mesh/transform/randomize.html"><span class="doc">Randomize</span></a> randomly displaces vertices without
+subdividing first.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>Below are some examples illustrating edge subdivision in various scenarios.</p>
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_before.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The sample mesh.</span></p>
+</figcaption>
+</figure>
+<section id="one-edge">
+<h3>One Edge</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_one-edge.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_one-edge.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">One edge.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_one-edge-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_one-edge-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="two-tri-edges">
+<h3>Two Tri Edges</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Two tri edges.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-tri-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-tri-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="two-opposite-quad-edges">
+<h3>Two Opposite Quad Edges</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id19">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-opposite.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-opposite.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Two quad edges.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-opposite-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-opposite-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="two-adjacent-quad-edges">
+<h3>Two Adjacent Quad Edges</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id21">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Inner Vertices corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id22">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id23">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-path.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-path.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Path corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id24">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-path-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-path-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id25">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-straight_cut.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-straight_cut.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Straight Cut corner type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id26">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-innervert-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id27">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-fan2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-fan2.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fan cut type.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id28">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-fan.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_two-edges-quad-fan.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="three-quad-edges">
+<h3>Three Quad Edges</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id29">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Three edges.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id30">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="full-triangle">
+<h3>Full Triangle</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id31">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges-tri2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges-tri2.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Full triangle.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id32">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges-tri-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_three-edges-tri-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="full-quad">
+<h3>Full Quad</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id33">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_four-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_four-edges.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Full quad.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id34">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_four-edges-tri.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_four-edges-tri.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text"><em>Create N-Gons</em> unchecked.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="multiple-cuts">
+<h3>Multiple Cuts</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id35">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_tri-multi.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_tri-multi.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Triangle with two cuts.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id36">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_quad-multi.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_subdivide_quad-multi.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Quad with two cuts.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>

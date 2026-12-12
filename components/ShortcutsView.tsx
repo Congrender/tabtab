@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Keyboard, RotateCcw, Zap } from "lucide-react";
+import { BookOpenText, Keyboard, RotateCcw, Zap } from "lucide-react";
 import type { Lang, Shortcut, ShortcutCtx } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
-import { MANUAL_BASE } from "@/lib/manual-shared";
+import { readerHref } from "@/lib/manual-shared";
 import KeyPhrase from "./KeyPhrase";
 
 const CTXS: ShortcutCtx[] = ["general", "viewport", "object", "edit", "sculpt", "anim", "node"];
@@ -305,9 +305,9 @@ export default function ShortcutsView({ lang, list, labels }: { lang: Lang; list
                           </Link>
                         )}
                       </span>
-                      <a href={MANUAL_BASE + s.src} target="_blank" rel="noopener" className="shrink-0 pt-1 text-muted hover:text-ink" aria-label={`${t(lang, "sc_source")}: ${s.src}`} title={s.src}>
-                        <ExternalLink size={14} aria-hidden />
-                      </a>
+                      <Link href={readerHref(lang, s.src)} className="shrink-0 pt-1 text-muted hover:text-ink" aria-label={`${t(lang, "sc_source")}: ${s.src}`} title={s.src}>
+                        <BookOpenText size={14} aria-hidden />
+                      </Link>
                     </li>
                   ))}
                 </ul>

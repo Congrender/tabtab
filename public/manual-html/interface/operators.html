@@ -1,0 +1,111 @@
+<section id="operators">
+<h1>Operators</h1>
+<p>Operators execute an action the moment they’re activated,
+which makes them different from tools (which require some sort of input).
+Operators can be started from <a class="reference internal" href="?p=interface/controls/buttons/buttons.html#ui-operator-buttons" data-mp="interface/controls/buttons/buttons.html"><span class="std std-ref">Operator Buttons</span></a>,
+<a class="reference internal" href="?p=interface/controls/buttons/menus.html#bpy-types-uipopupmenu" data-mp="interface/controls/buttons/menus.html"><span class="std std-ref">Popup Menus</span></a>, or <a class="reference internal" href="#bpy-ops-wm-search-menu"><span class="std std-ref">Menu Search</span></a>.
+Examples of operators include adding a new object,
+deleting it, or setting its shading to smooth.</p>
+<section id="operator-properties">
+<h2>Operator Properties</h2>
+<p>Most operators have properties that can be adjusted to refine their result.
+First run the operator (which will use its default settings),
+then adjust the properties in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> region.</p>
+</section>
+<section id="modal-operators">
+<h2>Modal Operators</h2>
+<p>Modal operators exist as a concept in between <a class="reference internal" href="?p=interface/tool_system.html" data-mp="interface/tool_system.html"><span class="doc">Tools</span></a>
+and regular operators.
+They require some sort of interactive input.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-left" style="width: 95%">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">Esc</kbd>, <kbd class="kbd docutils literal notranslate">RMB</kbd></p></td>
+<td><p>Cancels a modal operator.</p></td>
+</tr>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">Return</kbd>, <kbd class="kbd docutils literal notranslate">LMB</kbd></p></td>
+<td><p>Confirms the action of a modal operator.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="slider-operators">
+<h3>Slider Operators</h3>
+<p>Slider operators are used to interactively adjust a percentage value
+in the editor’s <a class="reference internal" href="?p=interface/window_system/regions.html#ui-region-header" data-mp="interface/window_system/regions.html"><span class="std std-ref">Header</span></a>.</p>
+<p>You can adjust the percentage by dragging the slider left or right.
+This can be made coarser (snapping in 10% increments) by holding <kbd class="kbd docutils literal notranslate">Ctrl</kbd>
+and more precise by holding <kbd class="kbd docutils literal notranslate">Shift</kbd>.
+For some sliders, you can toggle “overshoot” with <kbd class="kbd docutils literal notranslate">E</kbd>, which lets
+you go beyond the 0-100% range.</p>
+</section>
+</section>
+<section id="searching-for-operators">
+<h2>Searching for Operators</h2>
+<section id="menu-search">
+<span id="bpy-ops-wm-search-menu"></span><h3>Menu Search</h3>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Edit ‣ Menu Search</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">F3</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The Menu Search pop-up lets you search Blender’s interface for a certain
+<a class="reference internal" href="#"><span class="doc">operator</span></a> and execute it.
+First narrow down the list by typing (part of) the operator’s name,
+then either click the operator with <kbd class="kbd docutils literal notranslate">LMB</kbd>, or navigate to it with
+<kbd class="kbd docutils literal notranslate">Down</kbd> and <kbd class="kbd docutils literal notranslate">Up</kbd> and activate it with <kbd class="kbd docutils literal notranslate">Return</kbd>.</p>
+<p>Apart from the operator names, the pop-up also shows the menus
+where they’re located.</p>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_operator-search_pop-up.png" />
+<figcaption>
+<p><span class="caption-text">The Menu Search pop-up.</span></p>
+</figcaption>
+</figure>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=editors/preferences/keymap.html#keymap-blender-default-spacebar-action" data-mp="editors/preferences/keymap.html"><span class="std std-ref">Spacebar Action</span></a>
+option in the Preferences.</p>
+</div>
+</section>
+<section id="operator-search">
+<span id="bpy-ops-wm-search-operator"></span><h3>Operator Search</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Edit ‣ Operator Search</span></p>
+</dd>
+</dl>
+</div>
+<p>When <a class="reference internal" href="?p=editors/preferences/interface.html#bpy-types-preferencesview-show-developer-ui" data-mp="editors/preferences/interface.html"><span class="std std-ref">Developer Extras</span></a> are activated,
+the Operator Search can be accessed from the Edit menu in the Topbar.
+This menu searches all <a class="reference internal" href="#"><span class="doc">Operators</span></a>
+within Blender, even if they are not exposed in a menu.
+This is useful for Python developers for testing purposes.
+Blender might also include a few advanced operators that are not
+exposed in a menu and can only be accessed via this search menu.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=editors/preferences/interface.html#bpy-types-preferences-use-recent-searches" data-mp="editors/preferences/interface.html"><span class="std std-ref">User Preferences</span></a>
+has an option to change how the search results are scored.</p>
+</div>
+</section>
+</section>
+</section>

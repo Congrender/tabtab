@@ -1,0 +1,112 @@
+<section id="mesh-cache-modifier">
+<span id="bpy-types-meshcachemodifier"></span><span id="index-0"></span><h1>Mesh Cache Modifier</h1>
+<p>The <em>Mesh Cache</em> modifier applies animated mesh data from an external file to a mesh, allowing it to deform over time.
+It is commonly used for importing animations from other applications, enabling smooth playback of cached deformations.</p>
+<p>This modifier functions similarly to <a class="reference internal" href="?p=animation/shape_keys/introduction.html" data-mp="animation/shape_keys/introduction.html"><span class="doc">shape keys</span></a>,
+but is specifically designed for playback of externally stored animations rather than keyframe-based deformations.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Both <code class="docutils literal notranslate"><span class="pre">.mdd</span></code> and <code class="docutils literal notranslate"><span class="pre">.pc2</span></code> file formats rely on a consistent vertex order throughout the animation.
+Adding, removing, or reordering vertices after this modifier may cause unintended results.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_mesh-cache_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_mesh-cache_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh Cache Modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Format</dt><dd><p>Specifies the input file format. The modifier currently supports <code class="docutils literal notranslate"><span class="pre">.mdd</span></code> and <code class="docutils literal notranslate"><span class="pre">.pc2</span></code>.</p>
+</dd>
+<dt>File Path</dt><dd><p>Path to the external cache file containing the animation data.</p>
+</dd>
+<dt>Influence</dt><dd><p>Controls the strength of the deformation. Lower values blend the cached animation with the original mesh shape.</p>
+</dd>
+<dt>Deform Mode</dt><dd><p>Determines how the cache data influences the mesh:</p>
+<dl class="field-list">
+<dt class="field-odd">Overwrite<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Replaces vertex positions with those from the cache file.</p>
+</dd>
+<dt class="field-even">Integrate<span class="colon">:</span></dt>
+<dd class="field-even"><p>Blends the cache deformation with existing deformations, such as shape keys or modifiers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This mode is best suited for minor, localized adjustments.
+Large transformations, such as reposing limbs, may not work as expected.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt>Interpolation</dt><dd><p>Controls how frames between cache data are handled:</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses only the raw frame data from the cache without interpolation.</p>
+</dd>
+<dt class="field-even">Linear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Blends between frames for smoother transitions, useful when cache frames do not align perfectly with the scene
+frames.</p>
+</dd>
+</dl>
+</dd>
+<dt>Vertex Group</dt><dd><p>If set, restrict the effect to only the vertices in that vertex group.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="time-remapping">
+<h3>Time Remapping</h3>
+<dl>
+<dt>Time Mode</dt><dd><p>Defines how animation time is interpreted:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ignores timing data from the cache and plays back frames directly.
+This mode provides direct control over playback speed.</p>
+</dd>
+<dt class="field-even">Time<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the cache’s timing data, including offsets and frame durations.</p>
+</dd>
+<dt class="field-odd">Factor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Maps the entire animation to a range between <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code> for precise control.</p>
+</dd>
+</dl>
+</dd>
+<dt>Play Mode</dt><dd><p>Specifies how playback timing is determined:</p>
+<dl class="field-list">
+<dt class="field-odd">Scene<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the scene’s current frame for playback.</p>
+<dl class="simple">
+<dt>Frame Start</dt><dd><p>Defines the starting frame for playback.</p>
+</dd>
+<dt>Frame Scale</dt><dd><p>Adjusts the playback speed by scaling time.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Custom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Allows manual control of animation timing.</p>
+<dl class="simple">
+<dt>Evaluation Value</dt><dd><p>Determines animation playback position, which can be animated for precise control.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="axis-mapping">
+<h3>Axis Mapping</h3>
+<dl class="simple">
+<dt>Forward/Up Axis</dt><dd><p>Specifies the forward and up axes of the imported animation, ensuring proper orientation.</p>
+</dd>
+<dt>Flip Axis</dt><dd><p>Flips the animation along a chosen axis if the imported data requires correction.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

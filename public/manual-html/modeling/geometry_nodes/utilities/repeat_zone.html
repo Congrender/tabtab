@@ -1,0 +1,61 @@
+<span class="target" id="bpy-types-geometrynoderepeatoutput"><span id="bpy-types-geometrynoderepeatinput"></span><span id="index-0"></span></span><section id="repeat-zone">
+<h1>Repeat Zone</h1>
+<p>A <em>Repeat Zone</em> executes a set of nodes multiple times.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_repeat-zone.png" />
+</figure>
+<p>The zone consists of an input node on the left, an output node on the right,
+and an orange area in the middle for placing the nodes to repeat. When the zone executes
+for the first time, it evaluates its inputs and forwards them to its inner nodes.
+These inner nodes can then write to the output node for providing inputs to the next
+iteration, and for providing the result of the zone after the last iteration.</p>
+<p>The nodes inside the zone can also take inputs from nodes outside the zone – these
+inputs are then the same in every iteration. However, nodes inside the zone can’t
+send their outputs to nodes outside the zone.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Iterations</dt><dd><p>Number of times to execute the zone. The <em>Iteration</em> socket gives the index of
+the current iteration, starting from 0.</p>
+</dd>
+<dt>Geometry</dt><dd><p>Default geometry input. Further inputs can be added by connecting a node’s output
+to the zone’s blank input, or by using the <em>Repeat Items</em> list in the node’s
+<em>Properties</em> panel.</p>
+<p>The inputs can be renamed by clicking them with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> in the zone
+itself or in the <em>Repeat Items</em> list. The latter also accepts double clicking.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Node ‣ Properties</span></p>
+</dd>
+</dl>
+</div>
+<dl>
+<dt>Repeat Items</dt><dd><p><a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">List View</span></a> for adding, removing, reordering, and renaming the inputs of the zone.</p>
+<dl class="simple">
+<dt>Socket Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> of the selected input.</p>
+</dd>
+</dl>
+</dd>
+<dt>Inspection Index</dt><dd><p>The number of the iteration to show in <a class="reference internal" href="?p=modeling/geometry_nodes/inspection.html#socket-inspection" data-mp="modeling/geometry_nodes/inspection.html"><span class="std std-ref">socket inspection</span></a>
+and in the <a class="reference internal" href="?p=modeling/geometry_nodes/output/viewer.html" data-mp="modeling/geometry_nodes/output/viewer.html"><span class="doc">Viewer Node</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_repeat-zone_example.png" />
+</figure>
+<p>The above example generates a pyramid with a configurable number of levels.
+Each iteration creates a cube, brings it into position, and
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/join_geometry.html" data-mp="modeling/geometry_nodes/geometry/join_geometry.html"><span class="doc">joins</span></a> it with the result of
+the previous iteration.</p>
+</section>
+</section>

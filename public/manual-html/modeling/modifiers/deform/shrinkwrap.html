@@ -1,0 +1,134 @@
+<section id="shrinkwrap-modifier">
+<span id="bpy-types-shrinkwrapmodifier"></span><span id="index-0"></span><h1>Shrinkwrap Modifier</h1>
+<p>The <em>Shrinkwrap</em> modifier allows an object to “shrink” to the surface of another object.
+It moves each vertex of the object being modified to the closest position on
+the surface of the given mesh (using one of the four methods available).</p>
+<p>It can be applied to meshes, lattices, curves, surfaces and texts.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=animation/constraints/relationship/shrinkwrap.html" data-mp="animation/constraints/relationship/shrinkwrap.html"><span class="doc">Shrinkwrap Constraint</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_nearest-surface-point.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_nearest-surface-point.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Shrinkwrap modifier in Nearest Surface Point mode.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Wrap Method</dt><dd><p>This selector specifies the method to be used to determine the nearest
+point on the target’s surface for each vertex of the modified object.
+Some options will add some extra, specific controls to the panel.
+See <a class="reference internal" href="#wrap-methods">Wrap Methods</a> for an explanation of each method.</p>
+</dd>
+<dt>Snap Mode</dt><dd><p>Most modes support an additional setting to control how the vertex
+is moved to the target point selected by the methods described above.
+Some of the choices only differ if <em>Offset</em> is not zero.</p>
+<dl class="simple">
+<dt>On Surface</dt><dd><p>The vertex is always moved. The offset is applied along the projection line
+connecting the original vertex and selected target point towards the original position.</p>
+</dd>
+<dt>Outside Surface</dt><dd><p>Like <em>On Surface</em>, but the offset is always applied towards the outside of the target.</p>
+</dd>
+<dt>Above Surface</dt><dd><p>Like <em>On Surface</em>, but the offset is applied along the smooth normal of the target.</p>
+</dd>
+<dt>Inside</dt><dd><p>The vertex is not moved if it is already inside the target.
+Offset shrinks the allowed volume towards the inside along the projection line.</p>
+</dd>
+<dt>Outside</dt><dd><p>The vertex is not moved if it is already outside the target.
+Offset expands the exclusion volume towards the outside along the projection line.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Inside</em> and <em>Outside</em> options can be used for very crude collision detection.
+The inside vs outside determination is done based on the target normal and
+is not always stable near 90 degree and sharper angles in the target mesh.</p>
+</div>
+</dd>
+<dt>Target</dt><dd><p>Shrink target, the mesh to shrink to/wrap around.</p>
+</dd>
+<dt>Offset</dt><dd><p>The distance that must be kept from the calculated target position.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>The vertex group to control whether and how much each vertex is displaced to its target position.
+If a vertex is not a member of this group, it is not displaced (same as weight 0).</p>
+</dd>
+</dl>
+</section>
+<section id="wrap-methods">
+<h2>Wrap Methods</h2>
+<section id="nearest-surface-point">
+<h3>Nearest Surface Point</h3>
+<p>This will select the nearest point over the surface of the shrunk target.</p>
+</section>
+<section id="project">
+<h3>Project</h3>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_project.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_project.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Project mode.</span></p>
+</figcaption>
+</figure>
+<p>This will project vertices along a chosen axis until they touch the shrink target.
+Vertices that never touch the shrink target are left in their original position.</p>
+<dl class="simple">
+<dt>Limit</dt><dd><p>This is a distance limit between original vertex and surface.
+If the distance is larger than this limit vertex would not be projected onto the surface.</p>
+</dd>
+<dt>Subdivision Levels</dt><dd><p>This applies a (temporary) <em>Catmull-Clark</em> subdivision to the modified object’s geometry,
+before computing the wrap.</p>
+</dd>
+<dt>Axis</dt><dd><p>Along which local axis of the modified object the projection is done.
+These options can be combined with each other, yielding a “median axis” of projection.
+If none are selected, the normal direction is used.</p>
+</dd>
+<dt>Negative/Positive</dt><dd><p>This allows you to select the allowed direction(s) of the shrink along the selected axis.
+If both options are enabled, both ways are evaluated and the closest hit is selected.</p>
+</dd>
+<dt>Face Cull</dt><dd><p>Allows you to prevent any projection over the “front side”
+(respectively the “back side”) of the target’s faces. The “side” of a face is determined
+by its normal (front being the side “from where” the normal “originates”).</p>
+</dd>
+<dt>Invert Cull</dt><dd><p>If <em>Cull Faces</em> is enabled, and <em>Negative</em> direction along axis is allowed,
+this option can be used to invert the <em>Front</em> or <em>Back</em> cull choice
+for the <em>Negative</em> direction. This is useful when projecting in both directions.</p>
+</dd>
+<dt>Auxiliary Target</dt><dd><p>An additional object to project over.</p>
+</dd>
+</dl>
+</section>
+<section id="nearest-vertex">
+<h3>Nearest Vertex</h3>
+<figure class="align-right" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_nearest-vertex.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_nearest-vertex.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Nearest Vertex mode.</span></p>
+</figcaption>
+</figure>
+<p>This will snap vertices to the nearest vertex of the shrunk target. It adds no extra options.</p>
+<p>This method doesn’t support the <em>Snap Mode</em> setting.</p>
+<div class="lead docutils container">
+</div>
+</section>
+<section id="target-normal-project">
+<h3>Target Normal Project</h3>
+<figure class="align-right" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_normal-project.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_shrinkwrap_normal-project.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Target Normal Project mode.</span></p>
+</figcaption>
+</figure>
+<p>This mode is similar to <em>Nearest Surface Point</em>, but produces a much smoother
+projection in return for being significantly slower.</p>
+<p>Instead of finding the closest point, it searches for the nearest point
+that has its interpolated smooth normal pointing towards or away from the original vertex position.
+Non-manifold boundary edges are specially handled as infinitely thin cylinders
+that emit normals in all perpendicular directions; ignores flat shading.</p>
+</section>
+</section>
+</section>

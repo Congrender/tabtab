@@ -1,0 +1,87 @@
+<section id="edge-split-modifier">
+<span id="bpy-types-edgesplitmodifier"></span><span id="index-0"></span><h1>Edge Split Modifier</h1>
+<p>The <em>Edge Split</em> modifier splits, duplicates edges within a mesh,
+breaking ‘links’ between faces around those split edges.</p>
+<p>The edges to split can be determined from the edge angle (i.e. angle between faces forming that edge),
+and/or edges marked as <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a>.</p>
+<p>Splitting an edge affects vertex normal generation at that edge, making the edge appear sharp.
+It can also be used for manual control of the smoothing process,
+where the user defines which edges should appear smooth or sharp
+(see <a class="reference internal" href="?p=modeling/meshes/editing/mesh/shading.html#modeling-meshes-editing-normals-shading" data-mp="modeling/meshes/editing/mesh/shading.html"><span class="std std-ref">Mesh Smoothing</span></a> for other ways to do this).
+If desired, both modes can be active at once.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This modifier is kept mostly for historical/compatibility reasons.
+Everything it can do in shading, and much more,
+can now be achieved using <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom normals</span></a>.</p>
+<p>Unless you really need the topology changes it generates, it is not advised to use it in new projects.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Splitting edges can also be <a class="reference internal" href="?p=modeling/meshes/editing/mesh/split.html#bpy-ops-mesh-edge-split" data-mp="modeling/meshes/editing/mesh/split.html"><span class="std std-ref">performed manually</span></a> in Edit Mode.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_edge-split_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_edge-split_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Edge Split modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Edge Angle</dt><dd><p>When enabled, an edge will be split if the angle between its
+two adjacent faces is greater than the <em>Split Angle</em>.</p>
+<dl class="simple">
+<dt>Split Angle</dt><dd><p>On 0: all edges are split. On 180: no edges are split.</p>
+</dd>
+</dl>
+</dd>
+<dt>Sharp Edges</dt><dd><p>When enabled, edges will be split if they were <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">marked as sharp</span></a>.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="?p=glossary/index.html#term-Non-manifold" data-mp="glossary/index.html"><span class="xref std std-term">Non-manifold</span></a> edges will always be split.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_edge-split_example-1.png" />
+<figcaption>
+<p><span class="caption-text">Flat shading.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_edge-split_example-2.png" />
+<figcaption>
+<p><span class="caption-text">Smooth shading.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_edge-split_example-3.png" />
+<figcaption>
+<p><span class="caption-text">Smooth shading with Edge Split.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_edge-split_example-4.png" />
+<figcaption>
+<p><span class="caption-text">Smooth shading with Edge Split and Subdivision Surface.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

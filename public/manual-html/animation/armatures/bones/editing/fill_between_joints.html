@@ -1,0 +1,136 @@
+<section id="fill-between-joints">
+<span id="bpy-ops-armature-fill"></span><h1>Fill Between Joints</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Fill Between Joints</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">F</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The main use of this tool is to create one bone between two selected joints by pressing
+<kbd class="kbd docutils literal notranslate">F</kbd>, similar to how in mesh editing you can “create edges/faces”.</p>
+<p>If you have one root and one tip selected, the new bone:</p>
+<ul class="simple">
+<li><p>Will have the root placed on the selected tip.</p></li>
+<li><p>Will have the tip placed on the selected root.</p></li>
+<li><p>Will be parented and connected to the bone owning the selected tip.</p></li>
+</ul>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Fill between a tip and a root.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-1.png" />
+<figcaption>
+<p><span class="caption-text">Active tip on the left.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-2.png" />
+<figcaption>
+<p><span class="caption-text">Active tip on the right.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you have two tips selected, the new bone:</p>
+<ul class="simple">
+<li><p>Will have the root placed on the selected tip closest to the 3D cursor.</p></li>
+<li><p>Will have the tip placed on the other selected tip.</p></li>
+<li><p>Will be parented and connected to the bone owning the tip used as the new bone’s root.</p></li>
+</ul>
+<div class="table-wrapper docutils container" id="id5">
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Fill between tips.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-3.png" />
+<figcaption>
+<p><span class="caption-text">3D cursor on the left.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-4.png" />
+<figcaption>
+<p><span class="caption-text">3D cursor on the right.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you have two roots selected, you will face a small problem due to the event system in
+Blender not updating the interface in real-time.</p>
+<p>When clicking <kbd class="kbd docutils literal notranslate">F</kbd>, similar to the previous case, you will see a new bone:</p>
+<ul class="simple">
+<li><p>With the root placed on the selected root closest to the 3D cursor.</p></li>
+<li><p>With the tip placed on the other selected root.</p></li>
+<li><p>Parented and connected to the bone owning the root used as the new bone’s root.</p></li>
+</ul>
+<p>If you try to move the new bone, Blender will update the interface and you will see
+that the new bone’s root moves to the tip of the parent bone.</p>
+<div class="table-wrapper docutils container" id="id8">
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">Fill between roots.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-5.png" />
+<figcaption>
+<p><span class="caption-text">Before UI update (3D cursor on the left).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-6.png" />
+<figcaption>
+<p><span class="caption-text">After UI update, correct visualization.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Clicking <kbd class="kbd docutils literal notranslate">F</kbd> with only one bone joint selected will create a bone from the selected
+joint to the 3D cursor position, and it will not parent it to any bone in the armature.</p>
+<div class="table-wrapper docutils container" id="id11">
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-text">Fill with only one bone joint selected.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-7.png" />
+<figcaption>
+<p><span class="caption-text">Fill with only one tip selected.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_fill-between-joints_example-8.png" />
+<figcaption>
+<p><span class="caption-text">Fill with only one root selected.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You will get an error when:</p>
+<ul class="simple">
+<li><p>Trying to fill two joints of the same bone.</p></li>
+<li><p>Trying to fill more than two bone joints.</p></li>
+</ul>
+</section>

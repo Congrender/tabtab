@@ -1,0 +1,183 @@
+<section id="mesh">
+<span id="bpy-types-fluiddomainsettings-use-mesh"></span><h1>Mesh</h1>
+<p>The liquid mesh is, besides the liquid particles, another way to visualize the liquid simulation.
+It is generated directly from the liquid particles and often uses a higher resolution than
+the base <a class="reference internal" href="?p=physics/fluid/type/domain/settings.html#bpy-types-fluiddomainsettings-resolution-max" data-mp="physics/fluid/type/domain/settings.html"><span class="std std-ref">Resolution Divisions</span></a>.</p>
+<p>Besides enabling parts of the interface, checking <em>Mesh</em> lets the cache know
+which simulation data to read. If, for example, <em>Mesh</em> is enabled but
+there is no mesh simulation data to read it will show the original domain.
+The checkbox does not reset the cache and can be used to switch the view between
+the original domain and the baked liquid mesh.</p>
+<p>It is important to keep in mind that the shape of the mesh depends on a combination of <em>all</em> these
+parameters. E.g. changing the <a class="reference internal" href="?p=physics/fluid/type/domain/settings.html#bpy-types-fluiddomainsettings-resolution-max" data-mp="physics/fluid/type/domain/settings.html"><span class="std std-ref">Particle Radius</span></a>
+will lead to a different interpretation of the concavity values.</p>
+<dl class="simple" id="bpy-types-fluiddomainsettings-mesh-scale">
+<dt>Upres Factor</dt><dd><p>Factor by which to enhance the resolution of the mesh. The scaling factor is coupled to
+the <a class="reference internal" href="?p=physics/fluid/type/domain/settings.html#bpy-types-fluiddomainsettings-resolution-max" data-mp="physics/fluid/type/domain/settings.html"><span class="std std-ref">Resolution Divisions</span></a>
+(i.e. the mesh is this times bigger than the base simulation).</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-mesh-particle-radius">
+<dt>Particle Radius</dt><dd><p>The radius of one liquid particle in grid cells units. This value describes how much area is covered
+by a particle and thus determines how much area around it can be considered as liquid.
+A greater radius will let particles cover more area. This will result in meshes covering more
+volume around liquid particles.</p>
+<p>This property refers to the same <a class="reference internal" href="?p=physics/fluid/type/domain/settings.html#bpy-types-fluiddomainsettings-particle-radius" data-mp="physics/fluid/type/domain/settings.html"><span class="std std-ref">Particle Radius</span></a>
+described in the liquid domain settings. Yet for the mesh, it is useful to interpret
+the particle radius on its own. For one, the mesh can have a resolution different from the base
+resolution through the <a class="reference internal" href="#bpy-types-fluiddomainsettings-mesh-scale"><span class="std std-ref">Upres Factor</span></a>. For another,
+it is often desirable to be able to control the mesh size around a single liquid particle.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-use-speed-vectors">
+<dt>Speed Vectors</dt><dd><p>Creates a <code class="docutils literal notranslate"><span class="pre">velocity</span></code> <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">Attribute</span></a>
+which records the velocity of each vertex per frame.
+These will be used (automatically) when rendering with motion blur enabled.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In order to render motion blur with Cycles,
+<a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-use-deform-motion" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Deformation Motion Blur</span></a>
+must be enabled.</p>
+</div>
+<div class="table-wrapper docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Comparison of a liquid splash with and without motion blur (rendered with Cycles).</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_motionblur-on.png" />
+<figcaption>
+<p><span class="caption-text">Motion blur enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_motionblur-off.png" />
+<figcaption>
+<p><span class="caption-text">Motion blur disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-mesh-generator">
+<dt>Mesh Generator</dt><dd><p>The mesh generator method determines the accuracy of the mesh. The <em>Final</em> option produces a higher
+quality mesh and provides more configuration option than the <em>Preview</em> option which in turn is
+faster but not as smooth.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-mesh-smoothen-pos">
+<dt>Smoothing Positive</dt><dd><p>Positive mesh smoothing iterations. Higher values will make the mesh outline increasingly smooth.
+Yet higher values can prevent small details (e.g. smaller liquid drops) from getting meshed.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-mesh-smoothen-neg">
+<dt>Smoothing Negative</dt><dd><p>Negative mesh smoothing iterations. Higher values will make the mesh outline sharper.
+High values will preserve details, however, the mesh outline will become more ragged
+(e.g. a single mesh particle will become less rounded and have more flat sides).</p>
+<figure class="align-center" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_smoothing-comparison.png" />
+<figcaption>
+<p><span class="caption-text">Comparison of a liquid drop hitting a surface (viewed from top) with varying smoothing values.
+Left: 1, 1 (Smoothing Positive, Smoothing Negative). Middle: 10, 1. Right: 1, 10.
+Note the slightly sharper corners in the right splash (compared to the left one).</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-mesh-concave-upper">
+<dt>Concavity Upper</dt><dd><p>Upper mesh concavity bound. High values tend to smoothen and fill out concave regions.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-mesh-concave-lower">
+<dt>Concavity Lower</dt><dd><p>Lower mesh concavity bound. High values tend to smoothen and fill out concave regions.</p>
+<p>Using a lower concavity which is greater the upper concavity can result in distorted, non-manifold meshes.
+Unless the artist sees value in this kind of mesh, such concavity value combinations should be avoided.</p>
+<div class="table-wrapper docutils container" id="id5">
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Crown splash with varying upper and lower concavity settings. Note that setting
+the concavity values to the same value produces a very granular mesh.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-01.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 1.0, Lower: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-02.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 1.0, Lower: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-03.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 1.0, Lower: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-04.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 1.5, Lower: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-05.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 1.5, Lower: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-06.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 1.5, Lower: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-07.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 2.0, Lower: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-08.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 2.0, Lower: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_liquid_mesh_concavity-09.png" />
+<figcaption>
+<p><span class="caption-text">Upper: 2.0, Lower: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<span id="bpy-ops-fluid-bake-mesh"></span><dl id="bpy-ops-fluid-free-mesh">
+<dt>Bake Mesh, Free Mesh</dt><dd><p>This option is only available when using the <a class="reference internal" href="?p=physics/fluid/type/domain/cache.html#bpy-types-fluiddomainsettings-cache-type" data-mp="physics/fluid/type/domain/cache.html"><span class="std std-ref">Modular</span></a>
+cache type.</p>
+<p>The progress will be displayed in the status bar. Pressing <kbd class="kbd docutils literal notranslate">Esc</kbd> will abort the simulation.</p>
+<p>Once the simulation has been baked, the cache can be deleted by pressing <em>Free Mesh</em>.
+It is possible to pause or resume a <em>Bake Mesh</em> process.</p>
+</dd>
+</dl>
+</section>

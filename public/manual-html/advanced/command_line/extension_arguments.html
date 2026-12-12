@@ -1,0 +1,495 @@
+<section id="extensions-command-line-arguments">
+<span id="command-line-args-extensions"></span><h1>Extensions Command Line Arguments</h1>
+<p>Command for managing Blender extensions.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>subcommands:</p>
+<blockquote>
+<div><dl class="simple">
+<dt><a class="reference internal" href="#package-management">Package Management</a></dt><dd><dl class="field-list simple">
+<dt class="field-odd">list<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List all packages.</p>
+</dd>
+<dt class="field-even">sync<span class="colon">:</span></dt>
+<dd class="field-even"><p>Synchronize with remote repositories.</p>
+</dd>
+<dt class="field-odd">update<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Upgrade any outdated packages.</p>
+</dd>
+<dt class="field-even">install<span class="colon">:</span></dt>
+<dd class="field-even"><p>Install packages.</p>
+</dd>
+<dt class="field-odd">install-file<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Install package from file.</p>
+</dd>
+<dt class="field-even">remove<span class="colon">:</span></dt>
+<dd class="field-even"><p>Remove packages.</p>
+</dd>
+</dl>
+</dd>
+<dt><a class="reference internal" href="#repository-management">Repository Management</a></dt><dd><dl class="field-list simple">
+<dt class="field-odd">repo-list<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List repositories.</p>
+</dd>
+<dt class="field-even">repo-info<span class="colon">:</span></dt>
+<dd class="field-even"><p>Show repository information.</p>
+</dd>
+<dt class="field-odd">repo-add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Add repository.</p>
+</dd>
+<dt class="field-even">repo-remove<span class="colon">:</span></dt>
+<dd class="field-even"><p>Remove repository.</p>
+</dd>
+</dl>
+</dd>
+<dt><a class="reference internal" href="#extension-creation">Extension Creation</a></dt><dd><dl class="field-list simple">
+<dt class="field-odd">build<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Build a package.</p>
+</dd>
+<dt class="field-even">validate<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validate a package.</p>
+</dd>
+<dt class="field-odd">server-generate<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Create a listing from all packages.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</div></blockquote>
+<section id="package-management">
+<h2>Package Management</h2>
+<section id="subcommand-list">
+<span id="command-line-args-extension-list"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">list</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="nb">list</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>List packages from all enabled repositories.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">-s</span>, <span class="option">--sync</span></kbd></dt>
+<dd><p>Sync the remote directory before performing the action.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-sync">
+<span id="command-line-args-extension-sync"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">sync</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">sync</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Download package information for remote repositories.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-update">
+<span id="command-line-args-extension-update"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">update</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">update</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Download and update any outdated packages.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">-s</span>, <span class="option">--sync</span></kbd></dt>
+<dd><p>Sync the remote directory before performing the action.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-install">
+<span id="command-line-args-extension-install"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">install</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">install</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">e</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">prefs</span><span class="p">]</span>
+                                    <span class="n">PACKAGES</span>
+</pre></div>
+</div>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">PACKAGES<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The packages to operate on (separated by <code class="docutils literal notranslate"><span class="pre">,</span></code> without spaces).</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">-s</span>, <span class="option">--sync</span></kbd></dt>
+<dd><p>Sync the remote directory before performing the action.</p>
+</dd>
+<dt><kbd><span class="option">-e</span>, <span class="option">--enable</span></kbd></dt>
+<dd><p>Enable the extension after installation.</p>
+</dd>
+<dt><kbd><span class="option">--no-prefs</span></kbd></dt>
+<dd><p>Treat the user-preferences as read-only,
+preventing updates for operations that would otherwise modify them.
+This means removing extensions or repositories for example, won’t update the user-preferences.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-install-file">
+<span id="command-line-args-extension-install-file"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">install-file</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">install</span><span class="o">-</span><span class="n">file</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">r</span> <span class="n">REPO</span> <span class="p">[</span><span class="o">-</span><span class="n">e</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">prefs</span><span class="p">]</span>
+                                         <span class="n">FILE</span>
+</pre></div>
+</div>
+<p>Install a package file into a user repository.</p>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">FILE<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The packages file.</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">-r</span>, <span class="option">--repo <var>REPO</var></span></kbd></dt>
+<dd><p>The repository identifier.</p>
+</dd>
+<dt><kbd><span class="option">-e</span>, <span class="option">--enable</span></kbd></dt>
+<dd><p>Enable the extension after installation.</p>
+</dd>
+<dt><kbd><span class="option">--no-prefs</span></kbd></dt>
+<dd><p>Treat the user-preferences as read-only,
+preventing updates for operations that would otherwise modify them.
+This means removing extensions or repositories for example, won’t update the user-preferences.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-remove">
+<span id="command-line-args-extension-remove"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">remove</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">remove</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">prefs</span><span class="p">]</span> <span class="n">PACKAGES</span>
+</pre></div>
+</div>
+<p>Disable &amp; remove package(s).</p>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">PACKAGES<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The packages to operate on (separated by <code class="docutils literal notranslate"><span class="pre">,</span></code> without spaces).</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--no-prefs</span></kbd></dt>
+<dd><p>Treat the user-preferences as read-only,
+preventing updates for operations that would otherwise modify them.
+This means removing extensions or repositories for example, won’t update the user-preferences.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="repository-management">
+<h2>Repository Management</h2>
+<section id="subcommand-repo-list">
+<span id="command-line-args-extension-repo-list"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">repo-list</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">repo</span><span class="o">-</span><span class="nb">list</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>List all repositories stored in Blender’s preferences.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-repo-info">
+<span id="command-line-args-extension-repo-info"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">repo-info</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">repo</span><span class="o">-</span><span class="n">info</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span><span class="p">]</span> <span class="n">ID</span>
+</pre></div>
+</div>
+<p>Show high level information about a repository,
+using the listing downloaded by the last “sync”.</p>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The repository identifier.</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">-s</span>, <span class="option">--sync</span></kbd></dt>
+<dd><p>Sync the remote directory before performing the action.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-repo-add">
+<span id="command-line-args-extension-repo-add"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">repo-add</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">repo</span><span class="o">-</span><span class="n">add</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">name</span> <span class="n">NAME</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">directory</span> <span class="n">DIRECTORY</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">url</span> <span class="n">URL</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">access</span><span class="o">-</span><span class="n">token</span> <span class="n">ACCESS_TOKEN</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">source</span> <span class="n">SOURCE</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">cache</span> <span class="n">BOOLEAN</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">clear</span><span class="o">-</span><span class="nb">all</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">prefs</span><span class="p">]</span>
+                                     <span class="n">ID</span>
+</pre></div>
+</div>
+<p>Add a new local or remote repository.</p>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The repository identifier.</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--name <var>NAME</var></span></kbd></dt>
+<dd><p>The name to display in the interface (optional).</p>
+</dd>
+<dt><kbd><span class="option">--directory <var>DIRECTORY</var></span></kbd></dt>
+<dd><p>The directory where the repository stores local files (optional).
+When omitted a directory in the user’s directory is automatically selected.</p>
+</dd>
+<dt><kbd><span class="option">--url <var>URL</var></span></kbd></dt>
+<dd><p>The URL, for remote repositories (optional).
+When omitted the repository is considered “local”
+as it is not connected to an external repository,
+where packages may be installed by file or managed manually.</p>
+</dd>
+<dt><kbd><span class="option">--access-token <var>ACCESS_TOKEN</var></span></kbd></dt>
+<dd><p>The access token to use for remote repositories which require a token.</p>
+</dd>
+<dt><kbd><span class="option">--source <var>SOURCE</var></span></kbd></dt>
+<dd><p>The type of source in (‘USER’, ‘SYSTEM’).
+System repositories are managed outside of Blender and are considered read-only.</p>
+</dd>
+<dt><kbd><span class="option">--cache <var>BOOLEAN</var></span></kbd></dt>
+<dd><p>Use package cache (default=1).</p>
+</dd>
+<dt><kbd><span class="option">--clear-all</span></kbd></dt>
+<dd><p>Clear all repositories before adding, simplifies test setup.</p>
+</dd>
+<dt><kbd><span class="option">--no-prefs</span></kbd></dt>
+<dd><p>Treat the user-preferences as read-only,
+preventing updates for operations that would otherwise modify them.
+This means removing extensions or repositories for example, won’t update the user-preferences.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-repo-remove">
+<span id="command-line-args-extension-repo-remove"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">repo-remove</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">repo</span><span class="o">-</span><span class="n">remove</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">prefs</span><span class="p">]</span> <span class="n">ID</span>
+</pre></div>
+</div>
+<p>Remove a repository.</p>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">ID<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The repository identifier.</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--no-prefs</span></kbd></dt>
+<dd><p>Treat the user-preferences as read-only,
+preventing updates for operations that would otherwise modify them.
+This means removing extensions or repositories for example, won’t update the user-preferences.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="extension-creation">
+<h2>Extension Creation</h2>
+<section id="subcommand-build">
+<span id="command-line-args-extension-build"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">build</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">build</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">source</span><span class="o">-</span><span class="nb">dir</span> <span class="n">SOURCE_DIR</span><span class="p">]</span>
+                                  <span class="p">[</span><span class="o">--</span><span class="n">output</span><span class="o">-</span><span class="nb">dir</span> <span class="n">OUTPUT_DIR</span><span class="p">]</span>
+                                  <span class="p">[</span><span class="o">--</span><span class="n">output</span><span class="o">-</span><span class="n">filepath</span> <span class="n">OUTPUT_FILEPATH</span><span class="p">]</span>
+                                  <span class="p">[</span><span class="o">--</span><span class="n">valid</span><span class="o">-</span><span class="n">tags</span> <span class="n">VALID_TAGS_JSON</span><span class="p">]</span>
+                                  <span class="p">[</span><span class="o">--</span><span class="n">split</span><span class="o">-</span><span class="n">platforms</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">verbose</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Build a package in the current directory.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--source-dir <var>SOURCE_DIR</var></span></kbd></dt>
+<dd><p>The package source directory containing a <code class="docutils literal notranslate"><span class="pre">blender_manifest.toml</span></code> manifest.</p>
+<p>Defaults to the current directory.</p>
+</dd>
+<dt><kbd><span class="option">--output-dir <var>OUTPUT_DIR</var></span></kbd></dt>
+<dd><p>The package output directory.</p>
+<p>Defaults to the current directory.</p>
+</dd>
+<dt><kbd><span class="option">--output-filepath <var>OUTPUT_FILEPATH</var></span></kbd></dt>
+<dd><p>The package output filepath (should include a <code class="docutils literal notranslate"><span class="pre">.zip</span></code> extension).</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">{id}-{version}.zip</span></code> using values from the manifest.</p>
+</dd>
+<dt><kbd><span class="option">--valid-tags <var>VALID_TAGS_JSON</var></span></kbd></dt>
+<dd><p>Reference a file path containing valid tags lists.</p>
+<p>If you wish to reference custom tags a <code class="docutils literal notranslate"><span class="pre">.json</span></code> file can be used.
+The contents must be a dictionary of lists where the <code class="docutils literal notranslate"><span class="pre">key</span></code> matches the extension type.</p>
+<dl class="simple">
+<dt>For example:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">{&quot;add-on&quot;:</span> <span class="pre">[&quot;Example&quot;,</span> <span class="pre">&quot;Another&quot;],</span> <span class="pre">&quot;asset-library&quot;:</span> <span class="pre">[&quot;Wildlife&quot;],</span> <span class="pre">&quot;theme&quot;:</span> <span class="pre">[&quot;Other&quot;,</span> <span class="pre">&quot;Tags&quot;]}</span></code></p>
+</dd>
+</dl>
+<p>To disable validating tags, pass in an empty path <code class="docutils literal notranslate"><span class="pre">--valid-tags=&quot;&quot;</span></code>.</p>
+</dd>
+<dt><kbd><span class="option">--split-platforms</span></kbd></dt>
+<dd><p>Build a separate package for each platform.
+Adding the platform as a file name suffix (before the extension).</p>
+<p>This can be useful to reduce the upload size of packages that bundle large
+platform-specific modules (<code class="docutils literal notranslate"><span class="pre">*.whl</span></code> files).</p>
+</dd>
+<dt><kbd><span class="option">--verbose</span></kbd></dt>
+<dd><p>Include verbose output.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-validate">
+<span id="command-line-args-extension-validate"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">validate</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">validate</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="o">--</span><span class="n">valid</span><span class="o">-</span><span class="n">tags</span> <span class="n">VALID_TAGS_JSON</span><span class="p">]</span>
+                                     <span class="p">[</span><span class="n">SOURCE_PATH</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Validate the package meta-data in the current directory.</p>
+<dl>
+<dt>positional arguments:</dt><dd><dl class="field-list">
+<dt class="field-odd">SOURCE_PATH<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The package source path (either directory containing package files or the package archive).
+This path must containing a <code class="docutils literal notranslate"><span class="pre">blender_manifest.toml</span></code> manifest.</p>
+<p>Defaults to the current directory.</p>
+</dd>
+</dl>
+</dd>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--valid-tags <var>VALID_TAGS_JSON</var></span></kbd></dt>
+<dd><p>Reference a file path containing valid tags lists.</p>
+<p>If you wish to reference custom tags a <code class="docutils literal notranslate"><span class="pre">.json</span></code> file can be used.
+The contents must be a dictionary of lists where the <code class="docutils literal notranslate"><span class="pre">key</span></code> matches the extension type.</p>
+<dl class="simple">
+<dt>For example:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">{&quot;add-on&quot;:</span> <span class="pre">[&quot;Example&quot;,</span> <span class="pre">&quot;Another&quot;],</span> <span class="pre">&quot;asset-library&quot;:</span> <span class="pre">[&quot;Wildlife&quot;],</span> <span class="pre">&quot;theme&quot;:</span> <span class="pre">[&quot;Other&quot;,</span> <span class="pre">&quot;Tags&quot;]}</span></code></p>
+</dd>
+</dl>
+<p>To disable validating tags, pass in an empty path <code class="docutils literal notranslate"><span class="pre">--valid-tags=&quot;&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="subcommand-server-generate">
+<span id="command-line-args-extension-server-generate"></span><h3>Subcommand: <code class="docutils literal notranslate"><span class="pre">server-generate</span></code></h3>
+<p>usage:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">blender</span> <span class="o">--</span><span class="n">command</span> <span class="n">extension</span> <span class="n">server</span><span class="o">-</span><span class="n">generate</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">--</span><span class="n">repo</span><span class="o">-</span><span class="nb">dir</span> <span class="n">REPO_DIR</span>
+                                            <span class="p">[</span><span class="o">--</span><span class="n">repo</span><span class="o">-</span><span class="n">config</span> <span class="n">REPO_CONFIG</span><span class="p">]</span>
+                                            <span class="p">[</span><span class="o">--</span><span class="n">assetlib</span><span class="o">-</span><span class="n">auth</span><span class="o">-</span><span class="n">method</span> <span class="p">{</span><span class="n">PER_LIBRARY</span><span class="p">,</span><span class="n">FROM_REPOSITORY</span><span class="p">}]</span>
+                                            <span class="p">[</span><span class="o">--</span><span class="n">html</span><span class="p">]</span>
+                                            <span class="p">[</span><span class="o">--</span><span class="n">html</span><span class="o">-</span><span class="n">template</span> <span class="n">HTML_TEMPLATE_FILE</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Generate a listing of all packages stored in a directory.
+This can be used to host packages which only requires static-file hosting.</p>
+<dl>
+<dt>options:</dt><dd><dl class="option-list">
+<dt><kbd><span class="option">-h</span>, <span class="option">--help</span></kbd></dt>
+<dd><p>show this help message and exit</p>
+</dd>
+<dt><kbd><span class="option">--repo-dir <var>REPO_DIR</var></span></kbd></dt>
+<dd><p>The remote repository directory.</p>
+</dd>
+<dt><kbd><span class="option">--repo-config <var>REPO_CONFIG</var></span></kbd></dt>
+<dd><p>An optional server configuration to include information which can’t be detected.
+Defaults to <code class="docutils literal notranslate"><span class="pre">blender_repo.toml</span></code> (in the repository directory).</p>
+<p>This can be used to defined blocked extensions, for example</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">schema_version</span> <span class="o">=</span> <span class="s2">&quot;1.0.0&quot;</span>
+<span class="p">[[</span><span class="n">blocklist</span><span class="p">]]</span>
+<span class="nb">id</span> <span class="o">=</span> <span class="s2">&quot;my_example_package&quot;</span>
+<span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;Explanation for why this extension was blocked&quot;</span>
+<span class="p">[[</span><span class="n">blocklist</span><span class="p">]]</span>
+<span class="nb">id</span> <span class="o">=</span> <span class="s2">&quot;other_extension&quot;</span>
+<span class="n">reason</span> <span class="o">=</span> <span class="s2">&quot;Another reason for why this is blocked&quot;</span>
+</pre></div>
+</div>
+</dd>
+<dt><kbd><span class="option">--assetlib-auth-method <var>&lt;PER_LIBRARY,FROM_REPOSITORY&gt;</var></span></kbd></dt>
+<dd><p>How asset libraries provided by this repository’s extensions authenticate:</p>
+<ul class="simple">
+<li><p>PER_LIBRARY: Each asset library uses its own access token (default).</p></li>
+<li><p>FROM_REPOSITORY: Asset libraries use the access token of this repository.</p></li>
+</ul>
+</dd>
+<dt><kbd><span class="option">--html</span></kbd></dt>
+<dd><p>Create a HTML file (<code class="docutils literal notranslate"><span class="pre">index.html</span></code>) as well as the repository JSON
+to support browsing extensions online with static-hosting.</p>
+</dd>
+<dt><kbd><span class="option">--html-template <var>HTML_TEMPLATE_FILE</var></span></kbd></dt>
+<dd><p>An optional HTML file path to override the default HTML template with your own.</p>
+<p>The following keys will be replaced with generated contents:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">${body}</span></code> is replaced the extensions contents.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">${date}</span></code> is replaced the creation date.</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+</section>

@@ -1,0 +1,48 @@
+<section id="field-variance-node">
+<span id="bpy-types-geometrynodefieldvariance"></span><span id="index-0"></span><h1>Field Variance Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Field Variance Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeFieldVariance.webp" />
+</figure>
+<p>The <em>Field Variance</em> node computes the variance and standard deviation of a field over a given domain.
+This is useful for measuring how much a value varies across geometry or within specific groups.</p>
+<p>For example, it can be used to analyze the spread of values like weights, positions, or custom attributes
+within each group defined by the <em>Group ID</em>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The field to evaluate. Can be a float or a vector depending on the <em>Data Type</em>.
+For vector values, variance is computed separately per component (X, Y, Z).</p>
+</dd>
+<dt>Group ID</dt><dd><p>An index used to group values together for multiple separate variances.
+This can be thought of as a choice of the “bin” in which to place each value.
+This input has no effect when it is only a single value.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The node will average a <em>Float</em> field.</p>
+</dd>
+<dt class="field-even">Vector<span class="colon">:</span></dt>
+<dd class="field-even"><p>The node will average a <em>Vector</em> field.</p>
+</dd>
+</dl>
+</dd>
+<dt>Domain</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute domain</span></a> used for evaluate the <em>Value</em> input.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Standard Deviation</dt><dd><p>The square root of the variance, describing the spread of values.</p>
+</dd>
+<dt>Variance</dt><dd><p>A measure of the average squared deviation from the mean.
+Higher values indicate more variation in the input field.</p>
+</dd>
+</dl>
+</section>
+</section>

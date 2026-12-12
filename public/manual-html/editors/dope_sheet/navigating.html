@@ -1,0 +1,196 @@
+<section id="navigating">
+<h1>Navigating</h1>
+<p>As with most editors, you can:</p>
+<ul class="simple">
+<li><p>Pan the view vertically (channels) and horizontally (time) by dragging <kbd class="kbd docutils literal notranslate">MMB</kbd>.</p></li>
+<li><p>Zoom in and out by rolling <kbd class="kbd docutils literal notranslate">Wheel</kbd> or dragging <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">MMB</kbd>.</p></li>
+</ul>
+<p>You can also use the scrollbars for this.</p>
+<section id="view-menu">
+<span id="dope-sheet-view-menu"></span><h2>View Menu</h2>
+<dl class="simple">
+<dt>Sidebar <kbd class="kbd docutils literal notranslate">N</kbd></dt><dd><p>Shows or hides the <a class="reference internal" href="?p=interface/window_system/regions.html#ui-region-sidebar" data-mp="interface/window_system/regions.html"><span class="std std-ref">Sidebar Region</span></a>.</p>
+</dd>
+<dt>Adjust Last Operation</dt><dd><p>Displays a pop-up panel to alter the properties of the last
+completed operation. See <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a>.</p>
+</dd>
+<dt>Channels</dt><dd><p>Shows or hides the Channels region (the list of animated property names on the left).</p>
+</dd>
+<dt>Playback Controls</dt><dd><p>Show or hide the <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-footer" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback Controls</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Frame Selected <kbd class="kbd docutils literal notranslate">NumpadPeriod</kbd></dt><dd><p>Pans and zooms the view to focus on the selected keyframes.</p>
+</dd>
+<dt>Frame All <kbd class="kbd docutils literal notranslate">Home</kbd></dt><dd><p>Pans and zooms the view to show all keyframes.</p>
+</dd>
+<dt>Frame Scene/Preview Range</dt><dd><p>Reset the horizontal view to the current scene frame range,
+taking the preview range into account if it is active.</p>
+</dd>
+<dt>Go to Current Frame <kbd class="kbd docutils literal notranslate">Numpad0</kbd></dt><dd><p>Pans the view so the Playhead is in the center.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Multi-Word Match Search</dt><dd><p>Lets you filter by multiple search terms instead of just one (in the search textbox above the
+channel list and in the <a class="reference internal" href="#bpy-types-dopesheet-filter-fcurve-name"><span class="std std-ref">Filters popover</span></a>).
+The terms are space-separated, so you can for example type “loc rot” to find all channels that
+have “loc” or “rot” in their name. If this option were disabled, the list would only show
+channels containing the text “loc rot”, of which there are likely none.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Realtime Updates</dt><dd><p>Whether to update other views (such as the 3D Viewport) while you’re moving keyframes around.
+If disabled, the other views only get updated once you finish the move.</p>
+</dd>
+</dl>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_sliders.png" />
+<figcaption>
+<p><span class="caption-text">Sliders.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Show Sliders</dt><dd><p>Shows a value slider next to each channel. Adjusting such a slider automatically creates a keyframe.</p>
+</dd>
+</dl>
+<figure class="align-right" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_interpolation.png" />
+<figcaption>
+<p><span class="caption-text">Handle types.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Show Handles and Interpolation</dt><dd><p>Displays keyframes using shapes that represent their Bézier handle type.
+In addition, if a keyframe uses a non-default interpolation type for the curve segment
+that comes after it, this is indicated by a green line.</p>
+<p>See <a class="reference internal" href="?p=animation/keyframes/introduction.html#keyframe-handle-display" data-mp="animation/keyframes/introduction.html"><span class="std std-ref">Handles &amp; Interpolation Display</span></a>.</p>
+</dd>
+</dl>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_dope-sheet_introduction_extremes.png" />
+<figcaption>
+<p><span class="caption-text">Extreme markers.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Show Curve Extremes</dt><dd><p>Detects keys where the curve changes direction, and marks them by displaying an arrow inside their shape.
+Local maxima (hills) are shown as up arrows, while local minima (valleys) are shown as down arrows.</p>
+<p>A keyframe may show both arrows, namely when it’s part of a summary row containing a channel with a
+maximum and one with a minimum.</p>
+</dd>
+<dt>Auto-Merge Keyframes</dt><dd><p>Automatically merge keyframes that end up on the same frame after transformation.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Show Markers</dt><dd><p>Shows the marker region (provided any markers have been defined).
+When disabled, the <a class="reference internal" href="?p=editors/dope_sheet/editing.html#dopesheet-marker-menu" data-mp="editors/dope_sheet/editing.html"><span class="std std-ref">Marker menu</span></a> is also hidden and marker operators are
+not available in this editor.</p>
+</dd>
+<dt>Use Timecode <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">T</kbd></dt><dd><p>Shows timing in seconds instead of frames.</p>
+</dd>
+<dt>Sync Visible Range</dt><dd><p>Synchronizes the horizontal panning and scale of the editor
+with other time-based editors that also have this option enabled.
+That way, they always show the same section of time.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl>
+<dt>Set Preview Range <kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Lets you drag a box to define a time range for previewing. As long as this range is active,
+playback will be limited to it, letting you repeatedly view a segment of the animation without
+having to manually rewind each time.</p>
+<p>You can change the start or end frame using the corresponding button in the
+Timeline editor’s <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-playback" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback</span></a> popover.
+Alternatively, you can simply run <em>Set Preview Range</em> again.</p>
+</dd>
+<dt>Clear Preview Range <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Clears the preview range.</p>
+</dd>
+<dt>Set Preview Range to Selected <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Applies a preview range that encompasses the selected keyframes.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Toggle Graph Editor <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Tab</kbd></dt><dd><p>Changes the area’s editor to the <a class="reference internal" href="?p=editors/graph_editor/index.html" data-mp="editors/graph_editor/index.html"><span class="doc">Graph Editor</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl id="bpy-types-spacedopesheeteditor-show-cache">
+<dt>Cache</dt><dd><p>Which caches to show on the timeline.</p>
+<p>Baked simulations will be shown as fully opaque, cached simulations will be slightly transparent,
+and invalid caches will be slightly transparent with dark diagonal stripes.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_cache.png" />
+<figcaption>
+<p><span class="caption-text">Timeline Cache.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Area</dt><dd><p>Area controls. See the <a class="reference internal" href="?p=interface/window_system/areas.html" data-mp="interface/window_system/areas.html"><span class="doc">user interface</span></a>
+documentation for more information.</p>
+</dd>
+</dl>
+</section>
+<section id="filters">
+<h2>Filters</h2>
+<p>These filters are available in the funnel dropdown button in the header.</p>
+<dl class="simple" id="bpy-types-dopesheet-show-summary">
+<dt>Summary</dt><dd><p>Toggles the “Summary” row at the top of the Channels region.
+This row shows the union of all keyframes across all channels.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-dopesheet-show-only-selected">
+<dt>Only Show Selected</dt><dd><p>Only show keyframes belonging to objects/bones/… that are selected.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If this option is enabled, the Dope Sheet may not show all <a class="reference internal" href="?p=render/materials/introduction.html" data-mp="render/materials/introduction.html"><span class="doc">material</span></a>
+keyframes of the selected objects. Instead, it only shows the keyframes belonging to the selected nodes
+in the <a class="reference internal" href="?p=editors/shader_editor.html" data-mp="editors/shader_editor.html"><span class="doc">Shader Editor</span></a>.</p>
+</div>
+<dl class="simple">
+<dt>Show Hidden</dt><dd><p>Show keyframes from objects/bones/… that are hidden.</p>
+</dd>
+<dt>Only Show Errors</dt><dd><p>Only show channels that have errors (for example, because they try to animate a property that doesn’t
+exist on the object).</p>
+</dd>
+</dl>
+<dl id="bpy-types-dopesheet-filter-fcurve-name">
+<dt>Search</dt><dd><p>Filters the channel list by a search term (or multiple search terms if <em>Multi-Word Match Search</em>
+is enabled).</p>
+</dd>
+<dt>Filtering Collection</dt><dd><p>Select a collection to only show keyframes from objects in that collection.</p>
+</dd>
+<dt>Filter by Type</dt><dd><p>Filter curves by property type.</p>
+</dd>
+<dt>Sort Data-Blocks</dt><dd><p>Sorts data-blocks alphabetically to make them easier to find.</p>
+<p>If your playback speed suffers because of this
+(should only really be an issue when working with lots of objects),
+you can turn it off.</p>
+</dd>
+</dl>
+</section>
+<section id="playback-controls">
+<h2>Playback Controls</h2>
+<p>The Playback Controls region contains controls and options
+related to playback, keying, auto keyframing, and transport.</p>
+<p>These settings allow you to:</p>
+<ul class="simple">
+<li><p>Control how animations are previewed and synchronized with audio.</p></li>
+<li><p>Insert and manage keyframes through keying sets and auto keying.</p></li>
+<li><p>Navigate the timeline using playback and transport controls.</p></li>
+<li><p>Adjust frame ranges and preview specific segments of the animation.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For a detailed description of all properties and controls commonly found in the footer,
+see the <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-footer" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback Controls</span></a> documentation.</p>
+</div>
+</section>
+</section>

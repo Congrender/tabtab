@@ -1,0 +1,472 @@
+<section id="selecting-uvs">
+<span id="bpy-ops-uv-select"></span><h1>Selecting UVs</h1>
+<p>Much like the 3D Viewport, the UV Editor has selection mode buttons in the header,
+as well as a <em>Select</em> menu.</p>
+<section id="sync-selection">
+<span id="bpy-types-toolsettings-use-uv-select-sync"></span><h2>Sync Selection</h2>
+<p>When enabled (the default), the UV Editor and 3D Viewport share a synchronized selection state.
+Selecting components (vertices, edges, or faces) in one editor will automatically select the
+corresponding elements in the other.</p>
+<p>With <em>Sync Selection</em> enabled, all faces are visible in the UV Editor at all times,
+since UV visibility follows mesh selection in the 3D Viewport.</p>
+<dl>
+<dt>Viewport Selection</dt><dd><p>Selecting a vertex, edge, or face in the 3D Viewport selects all its corresponding UV elements.</p>
+</dd>
+<dt>UV Selection</dt><dd><p>Selecting a UV will select vertices, edges and faces in the 3D viewport.</p>
+<p>With vertex &amp; edge selection modes it is possible for only <em>some</em> of the UV’s attached to a vertex to be selected.</p>
+</dd>
+</dl>
+<p>When disabled, only the UVs belonging to the currently selected faces in the 3D Viewport are shown.
+Selections in the UV Editor are independent, allowing individual UV vertices and edges to be selected
+even if they correspond to the same mesh vertex or edge. Selecting in one editor no longer affects
+the other.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently, only some 3D Viewport selection operations preserve per-UV selection data, including
+basic picking, box, circle, and lasso selection. Other operators, such as <em>Select Random</em> or
+<em>Select Similar</em>, will reset the stored UV selection, causing all UVs connected to selected mesh
+elements to become selected. Support for additional operators may be added later.</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Internally, UV selection data is stored per face corner and created on demand to avoid overhead.
+Python scripts that modify mesh selections can use the API functions to synchronize or clear the
+UV selection state as needed.</p>
+</div>
+</section>
+<section id="selection-mode">
+<span id="bpy-types-toolsettings-uv-select-mode"></span><span id="bpy-ops-uv-select-mode"></span><h2>Selection Mode</h2>
+<dl class="field-list simple">
+<dt class="field-odd">Vertex<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">1</kbd> Select vertices.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">2</kbd> Select edges.</p>
+</dd>
+<dt class="field-odd">Face<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">3</kbd> Select faces.</p>
+</dd>
+</dl>
+<p>If <em>Sync Selection</em> is enabled, you can hold <kbd class="kbd docutils literal notranslate">Shift</kbd> while clicking a selection mode
+to activate multiple modes at the same time.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/selecting/introduction.html" data-mp="modeling/meshes/selecting/introduction.html"><span class="doc">Mesh Selection</span></a></p>
+</div>
+</section>
+<section id="uv-island-selection">
+<span id="bpy-types-toolsettings-use-uv-select-island"></span><h2>UV Island Selection</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Header ‣ UV Island Selection</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">4</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Select contiguous groups of faces that are connected in the UV map.</p>
+</section>
+<section id="sticky-selection-mode">
+<span id="bpy-types-toolsettings-uv-sticky-select-mode"></span><h2>Sticky Selection Mode</h2>
+<p>Options for automatically selecting additional UV vertices.</p>
+<dl class="simple">
+<dt>Disabled</dt><dd><p>Each UV vertex can be selected independently of the others.</p>
+</dd>
+<dt>Shared Location</dt><dd><p>Automatically select UV vertices that correspond to the same mesh vertex
+and have the same UV coordinates.
+This is the default and gives the illusion that multiple faces in a UV map
+can share the same vertex; in reality, they have separate vertices that overlap.</p>
+</dd>
+<dt>Shared Vertex</dt><dd><p>Automatically select UV vertices that correspond to the same mesh vertex,
+even if they have different UV coordinates.</p>
+</dd>
+</dl>
+</section>
+<section id="select-menu">
+<h2>Select Menu</h2>
+<dl class="simple" id="bpy-ops-uv-select-all">
+<dt>All <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Selects all UV elements.</p>
+</dd>
+<dt>None <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Deselects all UV elements.</p>
+</dd>
+<dt>Invert <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Inverts the current selection.</p>
+</dd>
+<dt>Box Select <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd></dt><dd><p>See <a class="reference internal" href="?p=interface/selecting.html#bpy-ops-select-box" data-mp="interface/selecting.html"><span class="std std-ref">Box Select</span></a>.</p>
+</dd>
+<dt>Box Select Pinned <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd></dt><dd><p>Like <em>Box Select</em>, but only selects <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-pin" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">pinned</span></a> UV vertices.</p>
+</dd>
+<dt>Circle Select</dt><dd><p>See <a class="reference internal" href="?p=interface/selecting.html#bpy-ops-select-circle" data-mp="interface/selecting.html"><span class="std std-ref">Circle Select</span></a>.</p>
+</dd>
+<dt>Lasso Select</dt><dd><p>See <a class="reference internal" href="?p=interface/selecting.html#bpy-ops-select-lasso" data-mp="interface/selecting.html"><span class="std std-ref">Lasso Select</span></a>.</p>
+</dd>
+<dt>More/Less <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadPlus</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">NumpadMinus</kbd></dt><dd><p>Expands/contracts the selection to/from adjacent elements.</p>
+</dd>
+<dt>All by Trait</dt><dd><dl class="simple">
+<dt>Tile</dt><dd><p>See <a class="reference internal" href="#bpy-ops-uv-select-tile"><span class="std std-ref">Select Tile</span></a>.</p>
+</dd>
+<dt>Pinned <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>See <a class="reference internal" href="#bpy-ops-uv-select-pinned"><span class="std std-ref">Select Pinned</span></a>.</p>
+</dd>
+<dt>Overlap</dt><dd><p>See <a class="reference internal" href="#bpy-ops-uv-select-overlap"><span class="std std-ref">Select Overlap</span></a>.</p>
+</dd>
+<dt>Winding</dt><dd><p>See <a class="reference internal" href="#bpy-ops-uv-select-by-winding"><span class="std std-ref">Select by Winding</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="select-similar">
+<span id="bpy-ops-uv-select-similar"></span><h2>Select Similar</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Similar</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Selects UV elements that are similar to the <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">active</span></a> one in some way.
+The <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel provides several options:</p>
+<dl>
+<dt>Type</dt><dd><p>The property to compare. Which properties are available depends on the
+<a class="reference internal" href="#bpy-types-toolsettings-uv-select-mode"><span class="std std-ref">Selection Mode</span></a>.</p>
+<dl class="simple">
+<dt>Vertex Selection Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Pinned<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects vertices with the same <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-pin" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">pinned</span></a> state.</p>
+</dd>
+</dl>
+</dd>
+<dt>Edge Selection Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Length<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects edges with a similar length in the UV map.</p>
+</dd>
+<dt class="field-even">Length 3D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects edges with a similar length in the 3D mesh.</p>
+</dd>
+<dt class="field-odd">Pinned<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects edges with the same pinned state.</p>
+</dd>
+</dl>
+</dd>
+<dt>Face Selection Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Area<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects faces with a similar area in the UV map.</p>
+</dd>
+<dt class="field-even">Area 3D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects faces with a similar area in the 3D mesh.</p>
+</dd>
+<dt class="field-odd">Material<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects faces that have the same <a class="reference internal" href="?p=render/materials/index.html" data-mp="render/materials/index.html"><span class="doc">Material</span></a>.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects faces that belong to the same object.
+This is useful when multiple objects are in Edit mode at once.</p>
+</dd>
+<dt class="field-odd">Polygon Sides<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects faces with a similar number of edges.</p>
+</dd>
+<dt class="field-even">Winding<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects faces that have the same orientation
+(facing upwards or downwards in the UV map).</p>
+</dd>
+</dl>
+</dd>
+<dt>Island Selection Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Area<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects islands with a similar area in the UV map.</p>
+</dd>
+<dt class="field-even">Area 3D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selects islands with a similar area in the 3D mesh.</p>
+</dd>
+<dt class="field-odd">Amount of Faces in Island<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selects islands with a similar number of faces.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Compare</dt><dd><p>The comparison operator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Equal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Select elements whose value is equal.</p>
+</dd>
+<dt class="field-even">Greater<span class="colon">:</span></dt>
+<dd class="field-even"><p>Select elements whose value is greater or equal.</p>
+</dd>
+<dt class="field-odd">Less<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Select elements whose value is less or equal.</p>
+</dd>
+</dl>
+</dd>
+<dt>Threshold</dt><dd><p>Tolerance for values that are almost, but not quite the same.
+A higher threshold will select more elements.</p>
+</dd>
+</dl>
+</section>
+<section id="select-linked">
+<h2>Select Linked</h2>
+<section id="linked">
+<span id="bpy-ops-uv-select-linked"></span><h3>Linked</h3>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Linked ‣ Linked</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Selects all UV elements that are connected to the currently selected ones.</p>
+<p>This operation expands the selection to include all UVs that are part of the same
+connected UV island. Connectivity is determined by shared UV edges, not by the
+underlying mesh topology.</p>
+<p>This is useful for quickly selecting an entire UV island when only a portion
+of it is currently selected, such as when adjusting layout, packing, or applying
+transforms to a whole island.</p>
+<dl class="simple">
+<dt>Delimit</dt><dd><p>Restricts how linked UV selection expands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Seam<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Stop selection across edges marked as seams.</p>
+</dd>
+<dt class="field-even">Sharp<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stop selection across sharp edges.</p>
+</dd>
+<dt class="field-odd">Material<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Stop selection across faces using different materials.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="shortest-path">
+<span id="bpy-ops-uv-shortest-path-pick"></span><span id="bpy-ops-uv-shortest-path-select"></span><h3>Shortest Path</h3>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Linked ‣ Shortest Path</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Selects all the UV elements along the shortest path between two elements:
+the two selected elements when activated using the menu,
+or the active one and the clicked one when activated using the shortcut.</p>
+<dl>
+<dt>Face Stepping</dt><dd><p>For vertices: allows the path to step across faces, following their diagonal
+rather than their edges.</p>
+<p>For edges: selects disconnected edges that are perpendicular to the path
+(edge ring), rather than connected edges along the path (edge loop).</p>
+<p>For faces: allows the path to go through faces that only share a vertex,
+rather than an edge.</p>
+</dd>
+<dt>Topology Distance</dt><dd><p>Calculates the distance by simply counting edges rather than measuring their lengths.</p>
+</dd>
+<dt>Fill Region <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd></dt><dd><p>Selects all shortest paths rather than just one.</p>
+</dd>
+</dl>
+<p>The following settings allow selecting elements at regular intervals,
+creating a “dashed line” rather than a continuous one.</p>
+<dl class="simple">
+<dt>Deselected</dt><dd><p>The number of deselected elements in the repetitive sequence.</p>
+</dd>
+<dt>Selected</dt><dd><p>The number of selected elements in the repetitive sequence.</p>
+</dd>
+<dt>Offset</dt><dd><p>The number of elements to offset the sequence by.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Mesh edit <a class="reference internal" href="?p=modeling/meshes/selecting/linked.html#bpy-ops-mesh-shortest-path-select" data-mp="modeling/meshes/selecting/linked.html"><span class="std std-ref">Select Shortest Path</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="select-split">
+<h2>Select Split</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select Split</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Y</kbd></p>
+</dd>
+</dl>
+</div>
+<p>“Detaches” the selected faces so they can be moved elsewhere without affecting
+their neighbors.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Unlike <a class="reference internal" href="?p=modeling/meshes/editing/mesh/split.html" data-mp="modeling/meshes/editing/mesh/split.html"><span class="doc">Split Selection</span></a> for meshes,
+which physically disconnects faces, this is a pure selection operator.
+In UV space, the faces were never connected to begin with;
+it only seemed that way because <em>Sticky Selection</em> automatically selected the
+vertices of neighboring faces. <em>Select Split</em> deselects those vertices again.</p>
+<p>As an alternative to <em>Select Split</em>, you can set the <em>Sticky Selection Mode</em>
+to <em>Disabled</em>.</p>
+</div>
+</section>
+<section id="select-all-by-trait">
+<h2>Select All by Trait</h2>
+<section id="select-tile">
+<span id="bpy-ops-uv-select-tile"></span><h3>Select Tile</h3>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select All by Trait ‣ Tile</span></p>
+</dd>
+</dl>
+</div>
+<p>Selects UV faces that lie within a specific UV tile, primarily intended for use
+with <a class="reference internal" href="?p=modeling/meshes/uv/workflows/udims.html" data-mp="modeling/meshes/uv/workflows/udims.html"><span class="doc">UDIM workflows</span></a>.</p>
+<p>The initial tile is determined by the position of the 2D Cursor.
+All UV faces whose coordinates fall inside that tile are selected.</p>
+<p>This operator is useful when working with multi-tile UV layouts, allowing you to
+quickly isolate and operate on UVs assigned to a particular UDIM tile, such as for
+packing, transforming, or baking textures.</p>
+<p>To select a different tile, move the 2D Cursor to the desired tile location
+and run the operator again.</p>
+</section>
+<section id="select-pinned">
+<span id="bpy-ops-uv-select-pinned"></span><h3>Select Pinned</h3>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select All by Trait ‣ Pinned</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Selects all pinned UVs in the UV Editor.</p>
+<p>Pinned UVs are constrained during unwrapping and certain transform operations,
+allowing them to stay fixed while other UVs are adjusted.
+This operator is useful for quickly identifying or modifying pinned regions,
+such as when refining UV layouts or controlling unwrap behavior.</p>
+</section>
+<section id="select-overlap">
+<span id="bpy-ops-uv-select-overlap"></span><h3>Select Overlap</h3>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select All by Trait ‣ Overlap</span></p>
+</dd>
+</dl>
+</div>
+<p>Selects all UV faces that overlap with one another in the UV Editor.
+Selects the entire island when island selection mode is enabled.</p>
+<p>Overlapping UVs share the same or partially intersecting texture space,
+which can cause rendering artifacts, texture bleeding, or incorrect baking results.
+This operator helps identify problematic areas in a UV layout.</p>
+<p>It is commonly used when preparing UVs for texture baking, lightmaps,
+or game engine export, where overlapping UVs are often undesirable.
+Once selected, overlapping faces can be moved, scaled, or repacked
+to resolve the overlap.</p>
+</section>
+<section id="select-by-winding">
+<span id="bpy-ops-uv-select-by-winding"></span><h3>Select by Winding</h3>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Select All by Trait ‣ Winding</span></p>
+</dd>
+</dl>
+</div>
+<p>Selects faces by their winding - positive or negative,
+where a negative winding would mirror the content of an image displayed on the mesh.</p>
+<p>This can be useful to detect problems when flipping the UV mapping isn’t desired.</p>
+</section>
+</section>
+<section id="select-edge-loop">
+<span id="bpy-ops-uv-select-loop"></span><h2>Select Edge Loop</h2>
+<div class="refbox admonition" id="id10">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd>, or <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> for extending the existing selection.</p>
+</dd>
+</dl>
+</div>
+<p>Holding <kbd class="kbd docutils literal notranslate">Alt</kbd> while clicking an edge selects that edge and then expands the selection
+as far as possible in the two directions parallel to it.
+While this works for selecting edge loops that wrap around a mesh,
+it also works for partial loops.</p>
+<p>You can additionally hold <kbd class="kbd docutils literal notranslate">Shift</kbd> to extend the current selection
+rather than replacing it.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Mesh edit <a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-loop-select" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Edge Loops</span></a>.</p>
+</div>
+</section>
+<section id="select-edge-ring">
+<h2>Select Edge Ring</h2>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd>, or <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> for extending the existing selection.</p>
+</dd>
+</dl>
+</div>
+<p>Holding <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd> while clicking an edge selects that edge and then expands the selection
+as far as possible in the two directions perpendicular to it.
+While this works for selecting edge rings that wrap around a mesh,
+it also works when a complete ring does not exist.</p>
+<p>You can additionally hold <kbd class="kbd docutils literal notranslate">Shift</kbd> to extend the current selection
+rather than replacing it.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Mesh edit <a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-select-edge-ring-multi" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Edge Rings</span></a>.</p>
+</div>
+</section>
+</section>

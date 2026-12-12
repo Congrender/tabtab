@@ -1,0 +1,109 @@
+<section id="mesh-analysis">
+<span id="modeling-mesh-analysis"></span><span id="bpy-types-meshstatvis"></span><h1>Mesh Analysis</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Header ‣ Overlays ‣ Mesh Analysis</span></p>
+</dd>
+</dl>
+</div>
+<p>Mesh analysis is useful for displaying attributes of the mesh,
+that may impact certain use cases.</p>
+<p>The mesh analysis works in <em>Edit Mode</em> and <em>Solid</em> Viewport shading.
+It shows areas with a high value in red, and areas with a low value in blue.
+Geometry outside the range is displayed gray.</p>
+<p>Currently the different modes target 3D printing as their primary use.</p>
+<section id="overhang">
+<h2>Overhang</h2>
+<p>Extrusion 3D printers have a physical limit to the overhang that can be printed,
+this display mode shows the overhang with angle range and axis selection.</p>
+<dl class="simple">
+<dt>Minimum/Maximum</dt><dd><p>Minimum/Maximum angle to display.</p>
+</dd>
+<dt>Axis</dt><dd><p>Axis and direction to use as the bases to calculate the angle to visualize.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_overhang.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_overhang.png" style="width: 350px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Overhang.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="thickness">
+<h2>Thickness</h2>
+<p>Printers have a limited <em>wall-thickness</em> where very thin areas cannot be printed,
+this test uses ray casting and a distance range to the thickness of the geometry.</p>
+<dl class="simple">
+<dt>Minimum/Maximum</dt><dd><p>Minimum/Maximum thickness to display.</p>
+</dd>
+<dt>Samples</dt><dd><p>Number of samples to use to calculate the thickness.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_thickness.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_thickness.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Thickness.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="intersections">
+<h2>Intersections</h2>
+<p>Another common cause of problems for printing are intersections between surfaces,
+where the inside/outside of a model cannot be reliably detected.</p>
+<p>Unlike other display modes, intersections have no variance and are either on or off.</p>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_intersections.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_intersections.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Intersecting faces.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="distortion">
+<h2>Distortion</h2>
+<p>Distorted geometry can cause problems since the triangulation of a distorted n-gon is undefined.</p>
+<p>Distortion is measured by faces which are not flat,
+with parts of the face pointing in different directions.</p>
+<dl class="simple">
+<dt>Minimum/Maximum</dt><dd><p>Minimum/Maximum distortion to display.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_distortion.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_distortion.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Distorted Faces.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="sharp-edges">
+<h2>Sharp Edges</h2>
+<p>Similar to wall-thickness, sharp edges can form shapes that are too thin to be able to print.</p>
+<dl class="simple">
+<dt>Minimum/Maximum</dt><dd><p>Minimum/Maximum angle to display.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_sharp-edges.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_mesh-analysis_sharp-edges.png" style="width: 350px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sharp edges.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<p>There are some known limitations with mesh analysis:</p>
+<ul class="simple">
+<li><p>Currently only displayed with Deform Modifiers.</p></li>
+<li><p>For high-poly meshes the performance is low while editing.</p></li>
+</ul>
+</section>
+</section>

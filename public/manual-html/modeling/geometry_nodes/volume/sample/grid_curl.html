@@ -1,0 +1,48 @@
+<section id="grid-curl-node">
+<span id="bpy-types-geometrynodegridcurl"></span><span id="index-0"></span><h1>Grid Curl Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Curl node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridCurl.webp" />
+</figure>
+<p>The <em>Grid Curl</em> node computes the curl of a vector field stored in a voxel grid.
+Curl represents the local amount of rotational motion or circulation within
+a vector field—essentially, how much and in what direction the field “spins”
+around each point.</p>
+<p>In mathematical terms, the curl of a 3D vector field <span class="math notranslate nohighlight">\(F = (Fx, Fy, Fz)\)</span> is a
+vector that describes the infinitesimal rotation of the field, defined as:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\nabla \times \mathbf{F} =
+\left(
+   \frac{\partial F_z}{\partial y} - \frac{\partial F_y}{\partial z}
+\right) \mathbf{\hat{i}}
++
+\left(
+   \frac{\partial F_x}{\partial z} - \frac{\partial F_z}{\partial x}
+\right) \mathbf{\hat{j}}
++
+\left(
+   \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}
+\right) \mathbf{\hat{k}}\]</div>
+</div>
+<p>The resulting vector points along the axis of rotation, and its magnitude
+indicates the strength of that rotation.</p>
+<p>This operation is useful for generating turbulence or analyzing the rotational
+behavior of flow fields in simulations and procedural effects.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input vector grid from which to calculate the curl.
+The grid must store 3D vector values (e.g. velocity or direction fields).</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Curl</dt><dd><p>A vector grid representing the curl (local rotation) of the input field.
+The direction of the output vectors indicates the axis of rotation,
+and their magnitude represents the rotational strength at each voxel.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,228 @@
+<section id="bridge-edge-loops">
+<span id="modeling-meshes-editing-bridge-edge-loops"></span><span id="bpy-ops-mesh-bridge-edge-loops"></span><h1>Bridge Edge Loops</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Edge ‣ Bridge Edge Loops</span></p>
+</dd>
+</dl>
+</div>
+<p>Deletes any selected faces, then creates new faces between two or more selected edge loops.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Blender terminology, an <em>edge loop</em> is any chain of connected edges –
+it doesn’t have to be a closed loop. See <a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-loop-select" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Loops</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<dl>
+<dt>Connect Loops</dt><dd><dl class="simple">
+<dt>Open Loop</dt><dd><p>The last edge loop is not connected back to the first.</p>
+</dd>
+<dt>Closed Loop</dt><dd><p>The last edge loop is connected back to the first.</p>
+</dd>
+<dt>Loop Pairs</dt><dd><p>The first edge loop is connected to the second, the third to the fourth, and so on.</p>
+</dd>
+</dl>
+</dd>
+<dt>Merge</dt><dd><p>Instead of creating faces, merges all the edge loops (or each pair of edge loops if <em>Loop Pairs</em>
+is selected) into a single edge loop.</p>
+</dd>
+<dt>Merge Factor</dt><dd><p>When set to 0, the loops are merged into the first loop. When set to 1, they’re merged into the last.
+Other values result in interpolation.</p>
+</dd>
+<dt>Twist</dt><dd><p>Offsets the choice of target vertex which each source vertex is connected to.
+This makes the generated tube twist along its axis.</p>
+</dd>
+<dt>Number of Cuts</dt><dd><p>The number of intermediate edge loops to create between each pair of existing edge loops.</p>
+</dd>
+<dt>Interpolation</dt><dd><p>How to calculate the new edge loops when <em>Number of Cuts</em> is greater than zero.</p>
+<dl class="simple">
+<dt>Linear</dt><dd><p>Create the new edge loops in a straight line.</p>
+</dd>
+<dt>Blend Path</dt><dd><p>Create the new edge loops along a Bézier spline, disregarding any neighboring surfaces.</p>
+</dd>
+<dt>Blend Surface</dt><dd><p>Create the new edge loop vertices along Bézier splines, taking into account the normals
+of neighboring surfaces.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_interpolation-before.png" />
+<figcaption>
+<p><span class="caption-text">Before bridging</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_interpolation-linear.png" />
+<figcaption>
+<p><span class="caption-text">Linear</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_interpolation-blend-path.png" />
+<figcaption>
+<p><span class="caption-text">Blend Path</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_interpolation-blend-surface.png" />
+<figcaption>
+<p><span class="caption-text">Blend Surface</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Smoothness</dt><dd><p>Smoothness factor for the <em>Blend Path</em> and <em>Blend Surface</em> interpolations. A value of 1 uses full
+Bézier splines, while a value of 0 is essentially the same as using <em>Linear</em>.</p>
+</dd>
+<dt>Profile Factor</dt><dd><p>Strength factor for the <em>Profile Shape</em>. A negative value will shrink each tube segment in the middle,
+while a positive value will inflate it.</p>
+</dd>
+<dt>Profile Shape</dt><dd><p>How to vary the thickness of each tube segment from one original edge loop to the next.
+See the <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html#bpy-types-toolsettings-proportional-edit-falloff" data-mp="editors/3dview/controls/proportional_editing.html"><span class="std std-ref">Proportional Editing</span></a> page
+for a description of each option.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>Bridging two edge loops with the same number of vertices:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_simple-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_simple-before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Input.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_simple-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_simple-after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Bridge result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bridging edge loops with different numbers of vertices:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_uneven-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_uneven-before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Input.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_uneven-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_uneven-after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Bridge result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cutting holes in surfaces and connecting them:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_faces-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_faces-before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Input.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_faces-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_faces-after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Bridge result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Connecting a series of loops in one go:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_multi-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_multi-before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Input.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_multi-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_multi-after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Bridge result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Using <em>Blend Surface</em> interpolation to connect textured surfaces:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_advanced-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_advanced-before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Input.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_advanced-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_bridge-edge-loops_advanced-after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Bridge result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/face/grid_fill.html" data-mp="modeling/meshes/editing/face/grid_fill.html"><span class="doc">Grid Fill</span></a></p>
+</div>
+</section>
+</section>

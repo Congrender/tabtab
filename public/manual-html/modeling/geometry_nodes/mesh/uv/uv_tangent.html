@@ -1,0 +1,48 @@
+<section id="uv-tangent-node">
+<span id="bpy-types-geometrynodeuvtangent"></span><span id="index-0"></span><h1>UV Tangent Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="UV Tangent node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeUVTangent.webp" />
+</figure>
+<p>The <em>UV Tangent</em> node generates tangent direction vectors based on a specified UV map.
+Tangents are unit-length vectors that lie along the surface of the geometry
+and point in the direction of increasing <em>U</em> coordinates in the UV space.
+They are commonly used in shading and texturing workflows, for example in
+normal mapping or anisotropic effects.</p>
+<p>This node allows for either exact or approximate tangent computation, offering
+a balance between precision and performance depending on the use case.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Method</dt><dd><p>The algorithm used to compute the tangents:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exact<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the <em>MikkTSpace</em> algorithm for tangent computation.
+Produces consistent and accurate results that match the tangents used in
+Blender’s shading system and exported geometry.
+This method ensures that tangents align with the normal map space used in rendering.</p>
+</dd>
+<dt class="field-even">Fast<span class="colon">:</span></dt>
+<dd class="field-even"><p>A faster approximate method that interpolates tangents across face corners with matching UVs.
+It provides similar results at a much lower computational cost but may
+produce less consistent results on complex or uneven surfaces.
+For an exact tangent aligned to the surface, the cross product of the
+result with the surface normal can be used.</p>
+</dd>
+</dl>
+</dd>
+<dt>UV</dt><dd><p>The UV map used to calculate the tangent direction.
+The UV coordinates define how the tangent vectors are oriented across the surface.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Tangent</dt><dd><p>The tangent direction vector derived from the input UV map.
+The output is a normalized vector field that lies along the surface and
+indicates the direction of increasing <em>U</em> values in the UV space.
+It can be combined with normals and bitangents for constructing a complete tangent space basis.</p>
+</dd>
+</dl>
+</section>
+</section>

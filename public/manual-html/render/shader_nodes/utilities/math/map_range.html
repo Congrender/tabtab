@@ -1,0 +1,69 @@
+<span class="target" id="bpy-types-shadernodemaprange"></span><section id="map-range-node">
+<h1>Map Range Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Map Range Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeMapRange.webp" />
+</figure>
+<p>The <em>Map Range</em> node remaps a value from a range to a target range.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Value/Vector</dt><dd><p>The input value or vector to be remapped.</p>
+</dd>
+<dt>From Min</dt><dd><p>The lower bound of the range to remap from.</p>
+</dd>
+<dt>From Max</dt><dd><p>The higher bound of the range to remap from.</p>
+</dd>
+<dt>To Min</dt><dd><p>The lower bound of the target range.</p>
+</dd>
+<dt>To Max</dt><dd><p>The higher bound of the target range.</p>
+</dd>
+<dt>Steps</dt><dd><p>The number of values allowed between <em>To Min</em> and <em>To Max</em> when using <em>Stepped Linear</em> interpolation.
+A higher value will give a smoother interpolation while lower values will progressively quantize the input.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>Map Range supports both Float and Vector data types. Changing the data type will
+also update the sockets to reflect the data type chosen.</p>
+</dd>
+<dt>Interpolation Type</dt><dd><p>The mathematical method used to transition between gaps in the numerical inputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear interpolation between From Min and From Max values.</p>
+</dd>
+<dt class="field-even">Stepped Linear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stepped linear interpolation between From Min and From Max values.</p>
+</dd>
+<dt class="field-odd">Smooth Step<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Smooth Hermite edge interpolation between From Min and From Max values.</p>
+</dd>
+<dt class="field-even">Smoother Step<span class="colon">:</span></dt>
+<dd class="field-even"><p>Smoother Hermite edge interpolation between From Min and From Max values.</p>
+</dd>
+</dl>
+</dd>
+<dt>Clamp</dt><dd><p>If enabled, the output is clamped to the target range.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Result/Vector</dt><dd><p>The input value after remapping.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>The <em>Noise Texture</em> node outputs a value in the range [0, 1].
+We can use the <em>Map Range</em> node to remap this value into the range [-1, 1].</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_converter_map-range_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Example of Map Range node.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

@@ -1,0 +1,722 @@
+<section id="stroke-menu">
+<h1>Stroke Menu</h1>
+<p>This page covers many of the tools in the <em>Strokes</em> menu.
+These are tools that work primarily on strokes, however,
+some also work with point selections.</p>
+<section id="subdivide">
+<span id="bpy-ops-grease-pencil-stroke-subdivide"></span><h2>Subdivide</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Subdivide</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Subdivide</em> operator adds new control points to selected curve segments by dividing them into smaller sections.
+This is useful for creating smoother transitions, preparing curves for finer adjustments,
+or adding more detail for animation or modeling.</p>
+<dl class="simple">
+<dt>Number of Cuts</dt><dd><p>Specifies the number of divisions for each selected segment; each cut adds one new control point per segment.</p>
+</dd>
+<dt>Selected Points</dt><dd><p>When enabled, limits the effect to only the selected points within the stroke.</p>
+</dd>
+</dl>
+</section>
+<section id="subdivide-and-smooth">
+<span id="bpy-ops-grease-pencil-stroke-subdivide-smooth"></span><h2>Subdivide and Smooth</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Subdivide and Smooth</span></p>
+</dd>
+</dl>
+</div>
+<p>Subdivides and smooths the strokes by inserting points between the selected points.</p>
+<dl class="simple">
+<dt>Number of Cuts</dt><dd><p>The number of subdivisions to perform.</p>
+</dd>
+<dt>Selected Points</dt><dd><p>When enabled, limits the effect to only the selected points within the stroke.</p>
+</dd>
+<dt>Iterations</dt><dd><p>Number of times to repeat the procedure.</p>
+</dd>
+<dt>Factor</dt><dd><p>The amount of the smoothness on subdivided points.</p>
+</dd>
+<dt>Smooth Endpoints</dt><dd><p>Smooths the stroke’s endpoints.</p>
+</dd>
+<dt>Keep Shape</dt><dd><p>Preserves the strokes shape.</p>
+</dd>
+<dt>Position</dt><dd><p>When enabled, the operator affect the points location.</p>
+</dd>
+<dt>Radius</dt><dd><p>When enabled, the operator affect the points thickness.</p>
+</dd>
+<dt>Opacity</dt><dd><p>When enabled, the operator affect the points strength (alpha).</p>
+</dd>
+</dl>
+</section>
+<section id="simplify">
+<span id="bpy-ops-grease-pencil-stroke-simplify"></span><h2>Simplify</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Simplify</span></p>
+</dd>
+</dl>
+</div>
+<p>Reduces the complexity of Grease Pencil strokes by strategically removing points.
+This is useful for cleaning up strokes, optimizing performance,
+and preparing drawings for further editing or animation.
+There are multiple modes; described below:</p>
+<section id="fixed">
+<h3>Fixed</h3>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Simplify – Fixed</span></p>
+</dd>
+</dl>
+</div>
+<p>Deletes alternated points in the strokes, except the start and end points.</p>
+<dl class="simple">
+<dt>Steps</dt><dd><p>The number of times to repeat the procedure.</p>
+</dd>
+</dl>
+</section>
+<section id="adaptive">
+<h3>Adaptive</h3>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Simplify – Adaptive</span></p>
+</dd>
+</dl>
+</div>
+<p>Uses the RDP algorithm (Ramer-Douglas-Peucker algorithm) for points deletion.
+The algorithm tries to obtain a similar line shape with fewer points.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Controls the amount of recursively simplifications applied by the algorithm.</p>
+</dd>
+</dl>
+</section>
+<section id="sample">
+<h3>Sample</h3>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Simplify – Sample</span></p>
+</dd>
+</dl>
+</div>
+<p>Recreates the stroke geometry with a predefined length between points.</p>
+<dl class="simple">
+<dt>Length</dt><dd><p>The distance between points on the recreated stroke.
+Smaller values will require more points to recreate the stroke,
+while larger values will result in fewer points needed to recreate the curve.</p>
+</dd>
+</dl>
+</section>
+<section id="merge">
+<h3>Merge</h3>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Simplify – Merge</span></p>
+</dd>
+</dl>
+</div>
+<p>Simplifies the stroke by merging points that are closer than the specified distance.</p>
+<dl class="simple">
+<dt>Distance</dt><dd><p>The maximum distance between vertices to determine which ones will be merged.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outline">
+<h2>Outline</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Grease Pencil ‣ Outline</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Outline</em> operator converts selected Grease Pencil strokes into closed perimeter shapes.
+It creates new strokes around the outer boundary of the original stroke,
+effectively generating a filled outline with adjustable thickness.</p>
+<dl class="simple">
+<dt>View</dt><dd><p>Defines the projection method used to generate the outline:</p>
+<dl class="field-list simple">
+<dt class="field-odd">View<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the current viewport perspective as the projection plane.</p>
+</dd>
+<dt class="field-even">Front<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the X-Z axes as the projection plane (front view).</p>
+</dd>
+<dt class="field-odd">Side<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the Y-Z axes as the projection plane (side view).</p>
+</dd>
+<dt class="field-even">Top<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the X-Y axes as the projection plane (top view).</p>
+</dd>
+<dt class="field-odd">Camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the active camera’s perspective as the projection plane.</p>
+</dd>
+</dl>
+</dd>
+<dt>Radius</dt><dd><p>Sets the thickness of the outline on both sides of the original stroke.
+Higher values result in a wider perimeter.</p>
+</dd>
+<dt>Offset Factor</dt><dd><p>Scales the stroke outline inward or outward.
+- Positive values push the perimeter outward.
+- Negative values pull it inward.
+- A value of 0 centers the perimeter on the original stroke.</p>
+</dd>
+<dt>Corner Subdivisions</dt><dd><p>Number of subdivisions used to smooth corners at stroke endpoints and joints.
+Higher values result in smoother corners but increase stroke complexity.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id28">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_outline-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_outline-1.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original stroke.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id29">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_outline-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_outline-2.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Stroke after applying the <em>Outline</em> operator.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="trim">
+<span id="bpy-ops-grease-pencil-stroke-trim"></span><h2>Trim</h2>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Trim</span></p>
+</dd>
+</dl>
+</div>
+<p>Trims selected stroke to first loop or intersection.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id30">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_trim-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_trim-1.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original stroke.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id31">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_trim-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_trim-2.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Result of trim operation.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="join">
+<h2>Join</h2>
+<section id="bpy-ops-grease-pencil-join-selection">
+<span id="id10"></span><h3>Join</h3>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Join ‣ Join,</span></p>
+</dd>
+</dl>
+</div>
+<p>Join two or more strokes into a single one.</p>
+<dl class="simple">
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Join<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">J</kbd>
+Join selected strokes by connecting points.</p>
+</dd>
+<dt class="field-even">Join and Copy<span class="colon">:</span></dt>
+<dd class="field-even"><p>Join selected strokes by connecting points in a new stroke.</p>
+</dd>
+</dl>
+</dd>
+<dt>Leave Gaps</dt><dd><p>When enabled, do not use geometry to connect the strokes.</p>
+</dd>
+</dl>
+</section>
+<section id="join-and-copy">
+<h3>Join and Copy</h3>
+<div class="refbox admonition" id="id12">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Join ‣ Join and Copy</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">J</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Same as <a class="reference internal" href="#bpy-ops-grease-pencil-join-selection"><span class="std std-ref">Join</span></a> but <em>Type</em> defaults to <em>Join and Copy</em>.</p>
+</section>
+</section>
+<section id="move-to-layer">
+<span id="bpy-ops-grease-pencil-move-to-layer"></span><h2>Move to Layer</h2>
+<div class="refbox admonition" id="id13">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Move to Layer</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected strokes to a different layer.</p>
+<p>A pop-up menu lists all layers and layer groups in the active Grease Pencil object.
+Select a target to move the selected strokes.</p>
+<dl>
+<dt>New Layer</dt><dd><p>Creates a new layer and moves the selected strokes to it.</p>
+<p>After selecting this option, a prompt appears to enter the name of the new layer.</p>
+</dd>
+</dl>
+</section>
+<section id="assign-material">
+<span id="bpy-ops-grease-pencil-stroke-material-set"></span><h2>Assign Material</h2>
+<div class="refbox admonition" id="id14">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Assign Material</span></p>
+</dd>
+</dl>
+</div>
+<p>Changes the material linked to the selected stroke.
+You can choose the name of the material to be used by the selected stroke
+from a list of materials of the current Grease Pencil object.</p>
+</section>
+<section id="set-as-active-material">
+<span id="bpy-ops-grease-pencil-set-active-material"></span><h2>Set as Active Material</h2>
+<div class="refbox admonition" id="id15">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Set as Active Material</span></p>
+</dd>
+</dl>
+</div>
+<p>Sets the active object material based on the selected stroke material.</p>
+</section>
+<section id="arrange">
+<span id="bpy-ops-grease-pencil-reorder"></span><h2>Arrange</h2>
+<div class="refbox admonition" id="id16">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Arrange</span></p>
+</dd>
+</dl>
+</div>
+<p>Change the drawing order of the strokes in the 2D layer.</p>
+<dl class="simple">
+<dt>Bring to Front</dt><dd><p>Moves to the top the selected points/strokes.</p>
+</dd>
+<dt>Bring Forward</dt><dd><p>Moves the selected points/strokes upper the next one in the drawing order.</p>
+</dd>
+<dt>Send Backward</dt><dd><p>Moves the selected points/strokes below the previous one in the drawing order.</p>
+</dd>
+<dt>Send to Back</dt><dd><p>Moves to the bottom the selected points/strokes.</p>
+</dd>
+</dl>
+</section>
+<section id="close">
+<span id="bpy-ops-grease-pencil-cyclical-set"></span><h2>Close</h2>
+<div class="refbox admonition" id="id17">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Close</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">F</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Close or open strokes by connecting the last and first point.</p>
+<dl class="simple">
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Close All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Close all open selected strokes.</p>
+</dd>
+<dt class="field-even">Open All<span class="colon">:</span></dt>
+<dd class="field-even"><p>Open all closed selected strokes.</p>
+</dd>
+<dt class="field-odd">Toggle<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Close or Open selected strokes as required.</p>
+</dd>
+</dl>
+</dd>
+<dt>Match Point Density</dt><dd><p>Add point in the new segment to keep the same density.</p>
+</dd>
+</dl>
+</section>
+<section id="toggle-cyclic">
+<h2>Toggle Cyclic</h2>
+<div class="refbox admonition" id="id18">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Toggle Cyclic</span></p>
+</dd>
+</dl>
+</div>
+<p>Toggles between an open stroke and closed stroke (cyclic).</p>
+<dl class="simple">
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Close All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Close all open selected strokes.</p>
+</dd>
+<dt class="field-even">Open All<span class="colon">:</span></dt>
+<dd class="field-even"><p>Open all closed selected strokes.</p>
+</dd>
+<dt class="field-odd">Toggle<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Close or Open selected strokes as required.</p>
+</dd>
+</dl>
+</dd>
+<dt>Match Point Density</dt><dd><p>Add point in the new segment to keep the same density.</p>
+</dd>
+</dl>
+</section>
+<section id="set-caps">
+<span id="bpy-ops-grease-pencil-caps-set"></span><h2>Set Caps</h2>
+<div class="refbox admonition" id="id19">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Set Caps</span></p>
+</dd>
+</dl>
+</div>
+<p>Toggle ending cap styles of the stroke.</p>
+<dl class="simple">
+<dt>Rounded</dt><dd><p>Sets stroke start and end points to rounded (default).</p>
+</dd>
+<dt>Flat</dt><dd><p>Toggle stroke start and end points caps to flat or rounded.</p>
+</dd>
+<dt>Toggle Start</dt><dd><p>Toggle stroke start point cap to flat or rounded.</p>
+</dd>
+<dt>Toggle End</dt><dd><p>Toggle stroke end point cap to flat or rounded.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id32">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_cap-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_cap-1.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Stroke ending with rounded caps.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id33">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_cap-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_cap-2.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Stroke ending with flat caps.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id34">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_cap-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_edit_stroke-menu_cap-3.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Stroke ending with combined caps.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="switch-direction">
+<span id="bpy-ops-grease-pencil-stroke-switch-direction"></span><h2>Switch Direction</h2>
+<div class="refbox admonition" id="id20">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Switch Direction</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Switch Direction</em> operator reverses the direction of the selected Grease Pencil stroke. This means the starting
+point of the stroke becomes the endpoint, and vice versa. While this operation does not alter the visual appearance
+of the stroke, but affects behaviors that rely on the point order, such as the
+<a class="reference internal" href="?p=grease_pencil/modifiers/generate/build.html" data-mp="grease_pencil/modifiers/generate/build.html"><span class="doc">Build Modifier</span></a>.</p>
+</section>
+<section id="set-start-point">
+<span id="bpy-ops-grease-pencil-set-start-point"></span><h2>Set Start Point</h2>
+<div class="refbox admonition" id="id21">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Set Start Point</span></p>
+</dd>
+</dl>
+</div>
+<p>Set the start point for cyclic strokes, determining the point where the stroke begins and ends when it loops.</p>
+</section>
+<section id="set-uniform-thickness">
+<h2><a class="reference internal" href="?p=grease_pencil/modes/stroke_editing.html#bpy-ops-grease-pencil-set-uniform-thickness" data-mp="grease_pencil/modes/stroke_editing.html"><span class="std std-ref">Set Uniform Thickness</span></a></h2>
+</section>
+<section id="set-uniform-opacity">
+<h2><a class="reference internal" href="?p=grease_pencil/modes/stroke_editing.html#bpy-ops-grease-pencil-set-uniform-opacity" data-mp="grease_pencil/modes/stroke_editing.html"><span class="std std-ref">Set Uniform Opacity</span></a></h2>
+</section>
+<section id="scale-thickness">
+<h2><a class="reference internal" href="?p=grease_pencil/modes/stroke_editing.html#bpy-types-gpencilsculptsettings-use-scale-thickness" data-mp="grease_pencil/modes/stroke_editing.html"><span class="std std-ref">Scale Thickness</span></a></h2>
+</section>
+<section id="set-curve-type">
+<span id="bpy-ops-grease-pencil-set-curve-type"></span><h2>Set Curve Type</h2>
+<div class="refbox admonition" id="id22">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Set Curve Type</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Sets the spline type for the splines in the stroke component that are in the selection.</p>
+<dl>
+<dt>Type</dt><dd><p>Specifies the target spline type. For more details on spline types, see the
+<a class="reference internal" href="?p=modeling/curves/structure.html#curve-spline-types" data-mp="modeling/curves/structure.html"><span class="std std-ref">Spline Types</span></a> documentation.</p>
+<dl class="field-list">
+<dt class="field-odd">Bézier<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Converts the spline to a Bézier type.
+- Poly splines are converted with vector handles.
+- NURBS or Catmull Rom splines are converted with automatic handles.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When converting a NURBS spline to Bézier, at least six points are required.
+If the number of points is not a multiple of three, the spline will be truncated.</p>
+</div>
+</dd>
+<dt class="field-even">NURBS<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converts the spline to a NURBS type.</p>
+</dd>
+<dt class="field-odd">Poly<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Converts the spline to a poly type.</p>
+</dd>
+<dt class="field-even">Catmull Rom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converts the spline to a Catmull Rom type.</p>
+</dd>
+</dl>
+</dd>
+<dt>Handles</dt><dd><p>Includes handle information during the conversion process.</p>
+</dd>
+</dl>
+</section>
+<section id="set-resolution">
+<span id="bpy-ops-grease-pencil-set-curve-resolution"></span><h2>Set Resolution</h2>
+<div class="refbox admonition" id="id23">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Set Resolution</span></p>
+</dd>
+</dl>
+</div>
+<p>Sets the number of points generated along each curve segment (between two handles).</p>
+</section>
+<section id="set-stroke-type">
+<span id="bpy-ops-grease-pencil-set-stroke-type"></span><h2>Set Stroke Type</h2>
+<div class="refbox admonition" id="id24">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Set Stroke Type</span></p>
+</dd>
+</dl>
+</div>
+<p>Changes the type of the selected curves.</p>
+<dl class="simple">
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Stroke<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Converts the selected curves to stroke-only.
+Any fill component is removed.</p>
+</dd>
+<dt class="field-even">Fill<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converts the selected curves to fill-only.
+The stroke outline is removed.</p>
+</dd>
+<dt class="field-odd">Both<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Enables both stroke and fill components on the selected curves.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="reset-uvs">
+<span id="bpy-ops-grease-pencil-reset-uvs"></span><h2>Reset UVs</h2>
+<div class="refbox admonition" id="id25">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Reset UVs</span></p>
+</dd>
+</dl>
+</div>
+<p>Resets the UV transformation of the selected curves
+to their default values.</p>
+<p>This restores the stroke and fill UV mapping,
+removing any scaling, rotation, or offset adjustments
+applied to the material coordinates.</p>
+</section>
+<section id="join-fills">
+<span id="bpy-ops-grease-pencil-join-fills"></span><h2>Join Fills</h2>
+<div class="refbox admonition" id="id26">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Join Fills</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">J</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Merges multiple selected fill regions into a single fill.</p>
+<p>This is useful when combining separate enclosed shapes
+into one unified filled region.</p>
+</section>
+<section id="separate-fills">
+<span id="bpy-ops-grease-pencil-separate-fills"></span><h2>Separate Fills</h2>
+<div class="refbox admonition" id="id27">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Stroke ‣ Separate Fills</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Splits a combined fill region into separate fills
+based on their individual boundary curves.</p>
+<p>This allows previously joined fill regions
+to be edited independently again.</p>
+<dl class="simple">
+<dt>Individual</dt><dd><p>Create a separate fill for each individual stroke.</p>
+</dd>
+</dl>
+</section>
+</section>

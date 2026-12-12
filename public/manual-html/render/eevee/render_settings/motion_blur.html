@@ -1,0 +1,128 @@
+<section id="motion-blur">
+<span id="bpy-types-sceneeevee-motion-blur"></span><h1>Motion Blur</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Motion Blur</span></p>
+</dd>
+</dl>
+</div>
+<p>Blender’s animations are by default rendered as a sequence of <em>perfectly still</em> images.
+While great for stop-motion and time-lapses, this is unrealistic, since fast-moving
+objects do appear to be blurred in the direction of motion,
+both in a movie frame and in a photograph from a real-world camera.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Motion blur is only visible in the viewport during animation playback and uses a simpler
+algorithm than final render. Same thing applies to <a class="reference internal" href="?p=editors/3dview/viewport_render.html#bpy-ops-render-opengl" data-mp="editors/3dview/viewport_render.html"><span class="std std-ref">Viewport Renders</span></a>.</p>
+</div>
+<dl>
+<dt>Position</dt><dd><p>Controls at what point the shutter opens in relation to the current frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Start on Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shutter is starting to open at the current frame.</p>
+</dd>
+<dt class="field-even">Center on Frame<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shutter is fully opened at the current frame.</p>
+</dd>
+<dt class="field-odd">End on Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shutter is fully closed at the current frame.</p>
+</dd>
+</dl>
+</dd>
+<dt>Shutter</dt><dd><p>Time (in frames) taken between shutter open and close.</p>
+</dd>
+<dt>Bleeding Bias</dt><dd><p>Used by the post-process blur to avoid blurring the background over the foreground.
+Lower values will reduce background bleeding onto foreground elements.</p>
+</dd>
+<dt>Max Blur</dt><dd><p>Max Blur is intended to act as an optimization tool by
+limiting the number of pixels across which the blur is calculated.</p>
+</dd>
+<dt>Steps</dt><dd><p>This controls the number of steps used by the accumulation blur and thus its accuracy.
+More steps means longer render time.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using multiple time steps, the render sample count is rounded up to the next multiple
+of steps to ensure even distribution of samples across steps.
+This can lower the quality of <a class="reference internal" href="?p=render/eevee/render_settings/depth_of_field.html#bpy-types-sceneeevee-use-bokeh-jittered" data-mp="render/eevee/render_settings/depth_of_field.html"><span class="std std-ref">jitter camera depth of field</span></a>.
+Increasing the number of <a class="reference internal" href="?p=render/eevee/render_settings/sampling.html#bpy-types-sceneeevee-taa-samples" data-mp="render/eevee/render_settings/sampling.html"><span class="std std-ref">viewport or render samples</span></a> will get the
+quality back.</p>
+</div>
+<p>EEVEE splits the render into multiple time steps and accumulates the result
+which is known as Accumulation Motion Blur.
+This technique is precise but requires many steps for clean gradients.
+This is used in combination with the post-process blur to handle the inter-step gaps.
+Each step corresponds to a full scene re-evaluation and can add a lot of overhead to the render time.
+By adding more steps you can also reduce the <em>Max Blur</em> options because the post-process blur
+has to cover a smaller distance.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>High velocity overlapping objects can result in cross pattern if the are not traveling in the same direction.
+Increasing the amount of <em>Steps</em> can be used to reduce these artifacts.</p>
+</div>
+</dd>
+<dt>Shutter Curve</dt><dd><p>Use a custom shutter curve.</p>
+</dd>
+</dl>
+<section id="example">
+<h2>Example</h2>
+<div class="table-wrapper docutils container" id="fig-render-motion-blur-properties-example">
+<table class="docutils align-default" id="fig-render-motion-blur-properties-example">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_1step-nofx.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_1step-nofx.png" style="width: 310px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">No motion blur.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_1step-fx.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_1step-fx.png" style="width: 310px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Only post-process blur.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_4step-nofx.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_4step-nofx.png" style="width: 310px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">4 time steps without post-process blur.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_4step-fx.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_4step-fx.png" style="width: 310px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">4 time steps with post-process blur.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_32step-nofx.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_32step-nofx.png" style="width: 310px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">32 time steps without post-process blur.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_32step-fx.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_eevee_render-settings_motion-blur_32step-fx.png" style="width: 310px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">32 time steps with post-process blur.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

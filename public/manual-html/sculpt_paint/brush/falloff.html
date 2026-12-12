@@ -1,0 +1,125 @@
+<section id="falloff">
+<h1>Falloff</h1>
+<p>The <em>Falloff</em> is a curve that determines how the strength of the brush decreases
+with increasing distance from the center. You can set up a custom curve or choose
+a predefined one.</p>
+<p>See also: <a class="reference internal" href="?p=sculpt_paint/brush/shape.html" data-mp="sculpt_paint/brush/shape.html"><span class="doc">Shape</span></a> for mesh sculpting and painting</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_brush-curve.png" />
+<figcaption>
+<p><span class="caption-text">Brush falloff example.</span></p>
+</figcaption>
+</figure>
+<span id="bpy-ops-brush-curve-distance-falloff-preset"></span><dl id="bpy-types-brush-curve">
+<dt>Curve Preset</dt><dd><dl>
+<dt>Custom</dt><dd><p>Shows a <a class="reference internal" href="?p=interface/controls/templates/curve.html" data-mp="interface/controls/templates/curve.html"><span class="doc">Curve Widget</span></a> for configuring a custom falloff.
+The left side of the curve corresponds to the center of the brush while the right side
+corresponds to the edge.</p>
+</dd>
+<dt>Predefined</dt><dd><p>The predefined falloff curves look as follows:</p>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Built-in falloff curves</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_smooth.png" />
+<figcaption>
+<p><span class="caption-text">Smooth</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_smoother.png" />
+<figcaption>
+<p><span class="caption-text">Smoother</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_sphere.png" />
+<figcaption>
+<p><span class="caption-text">Sphere</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_root.png" />
+<figcaption>
+<p><span class="caption-text">Root</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_sharp.png" />
+<figcaption>
+<p><span class="caption-text">Sharp</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_linear.png" />
+<figcaption>
+<p><span class="caption-text">Linear</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_sharper.png" />
+<figcaption>
+<p><span class="caption-text">Sharper</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_invsquare.png" />
+<figcaption>
+<p><span class="caption-text">Inverse Square</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_falloff_constant.png" />
+<figcaption>
+<p><span class="caption-text">Constant</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-brush-falloff-shape">
+<dt>Falloff Shape</dt><dd><p>Determines how the falloff distance is calculated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Sphere<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The falloff is calculated using a sphere in three-dimensional world space.
+If two points on the mesh appear near each other in the 3D Viewport but are
+far away in the world, painting one will not affect the other.</p>
+</dd>
+<dt class="field-even">Projected<span class="colon">:</span></dt>
+<dd class="field-even"><p>The falloff is calculated using a circle in two-dimensional screen space.
+If two points on the mesh appear near each other in the 3D Viewport, painting
+one will also affect the other, no matter their distance in the world.</p>
+</dd>
+</dl>
+<p>Texture Paint Mode does not have this option – it always uses <em>Projected</em>.</p>
+</dd>
+</dl>
+<dl id="bpy-types-imagepaint-use-normal-falloff">
+<dt>Normal Falloff</dt><dd><p>Weakens the brush strength for faces whose normal points towards the screen edges
+instead of the camera.</p>
+<p>This feature is not available in Texture Paint Mode.</p>
+<dl class="simple" id="bpy-types-imagepaint-normal-angle">
+<dt>Angle</dt><dd><p>The minimum angle between the face normal and the viewing direction for the
+falloff to start.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>

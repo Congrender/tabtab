@@ -1,0 +1,83 @@
+<section id="viewer-node">
+<span id="bpy-types-compositornodeviewer"></span><span id="index-0"></span><h1>Viewer Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Viewer Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeViewer.webp" />
+</figure>
+<p>The <em>Viewer</em> node previews image data or value maps at any point within a compositor node tree.
+It allows intermediate results to be inspected without affecting the final composited image.</p>
+<p>A Viewer node can be quickly connected to another node by pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on that node.
+To switch between multiple Viewer nodes, select one with <kbd class="kbd docutils literal notranslate">LMB</kbd>.
+The active Viewer node is indicated by the <span class="bl-icons-restrict_view_off"></span> icon in its header.</p>
+<p>When using <a class="reference internal" href="?p=compositing/scene_effects.html" data-mp="compositing/scene_effects.html"><span class="doc">Scene Effects</span></a>, only Viewer nodes
+belonging to the active effect can control the preview.
+If the active effect has no active Viewer node, Blender displays the final
+output of the effects stack instead.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Viewer nodes are optional. When no active Viewer node is available,
+Blender uses the output of the node tree for interactive previews.
+This allows the final result to be displayed without adding a Viewer node.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Outputs the result of this input directly to the viewer result.
+If this socket is left unconnected, the output will be a black image.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>This node has no output sockets.</p>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<section id="compositor-backdrop">
+<h3>Compositor Backdrop</h3>
+<p>When a Viewer node is active and <a class="reference internal" href="?p=compositing/sidebar.html#bpy-types-spacenodeeditor-show-backdrop" data-mp="compositing/sidebar.html"><span class="std std-ref">Backdrop</span></a> is enabled,
+its image is displayed behind the node tree as a backdrop. This allows compositing operations
+to be evaluated directly while editing the node graph.</p>
+<p>When the active Viewer node is selected, an interactive gizmo is displayed in the backdrop
+if <a class="reference internal" href="?p=editors/compositor.html#bpy-types-spacenodeeditor-show-gizmo-active-node" data-mp="editors/compositor.html"><span class="std std-ref">Active Node</span></a> is enabled. The gizmo can be used to:</p>
+<ul class="simple">
+<li><p>Move the backdrop image.</p></li>
+<li><p>Scale the backdrop image.</p></li>
+</ul>
+<p>These adjustments only affect how the image is displayed in the Node Editor and do not
+modify the image itself or the compositor output.</p>
+</section>
+<section id="keyboard-shortcuts">
+<span id="bpy-ops-node-viewer-shortcut-get"></span><span id="bpy-ops-node-viewer-shortcut-set"></span><h3>Keyboard Shortcuts</h3>
+<p>Viewer nodes provide a quick way to toggle between different viewer nodes while compositing using keyboard shortcuts,
+improving workflow efficiency when comparing outputs.</p>
+<ul class="simple">
+<li><p><strong>Assign Shortcut</strong> (<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">1</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">2</kbd>, etc.):
+Select a node and press a shortcut to assign it. If no Viewer node is attached, one is created and activated.
+The number will be shown in the upper right part of the node to identify which shortcut is assigned.</p></li>
+<li><p><strong>Activate Node</strong> (<kbd class="kbd docutils literal notranslate">1</kbd>, <kbd class="kbd docutils literal notranslate">2</kbd>, etc.):
+Press the assigned number key to activate the node’s Viewer output.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only number keys (<cite>1-9</cite>) are supported.</p>
+</div>
+</section>
+<section id="using-the-image-editor">
+<h3>Using the Image Editor</h3>
+<p>The Viewer result can be displayed in the Image Editor by selecting
+<em>Viewer Node</em> from the <em>Image</em> data-block menu in its header.</p>
+<p>The Image Editor displays the result of the active Viewer node.
+When no active Viewer node is available, the final compositor output is displayed instead.</p>
+<p>To save the displayed image, use <span class="menuselection">Image ‣ Save As…</span>
+or <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd>.</p>
+<p>The Image Editor also provides controls for displaying the color channels,
+alpha channel, or depth information.
+Clicking and holding <kbd class="kbd docutils literal notranslate">LMB</kbd> over the image allows pixel values to be inspected.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For overlays specific to the Viewer node, such as text information and render guides,
+see <a class="reference internal" href="?p=editors/image/overlays.html#editors-image-overlays-guides" data-mp="editors/image/overlays.html"><span class="std std-ref">Guides Overlays</span></a>.</p>
+</div>
+</section>
+</section>
+</section>

@@ -1,0 +1,119 @@
+<section id="grid-solve-poisson-node">
+<span id="bpy-types-geometrynodegridsolvepoisson"></span><span id="index-0"></span><h1>Grid Solve Poisson Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Solve Poisson node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridSolvePoisson.webp" />
+</figure>
+<p>The <em>Grid Solve Poisson</em> node is an advanced math node for solving a wide range of problems in
+geometry and physics simulation using 3D grids.</p>
+<p>It solves <a class="reference external" href="https://en.wikipedia.org/wiki/Poisson%27s_equation" target="_blank" rel="noopener">Poisson’s equation</a>, which relates
+the value of each grid voxel to its neighbors using the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Laplace_operator" target="_blank" rel="noopener">Laplace operator</a>.</p>
+<p>The Laplace operator computes the difference between a voxel and the average of its neighbors.
+The node solves the <em>inverse</em> problem, reconstructing the original potential where applying the
+Laplace operator produces the input grid again.</p>
+<p>The solution to the Poisson equation is not unique, for example adding a constant to every voxel
+results in the same difference from the neighborhood average (one <em>degree-of-freedom</em>). The solution
+has as many degrees-of-freedom as there are boundary voxels. To fully define the solution the
+<em>boundary conditions</em> at the edge of the solution space must also be specified.</p>
+<p>The default boundary condition enforces a solution value of <em>zero</em> at the
+boundary everywhere. Other modes allow enforcing custom fixed values
+(<a class="reference external" href="https://en.wikipedia.org/wiki/Dirichlet_boundary_condition" target="_blank" rel="noopener">Dirichlet condition</a>),
+or custom gradient values of the resulting function
+(<a class="reference external" href="https://en.wikipedia.org/wiki/Neumann_boundary_condition" target="_blank" rel="noopener">Neumann condition</a>),
+or a combination of both (“Mixed” boundary condition).</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="2D grid slice with input values and resulting Poisson solution." src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_volume_grid-poisson-solve-colors.png" />
+</figure>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Grid</dt><dd><p>“Source” values on the right-hand side of the Poisson equation. The active voxels of the grid
+define the solution space.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The input grid must have a uniform voxel size (all components are the same).</p>
+</div>
+</dd>
+<dt>Max Iterations</dt><dd><p>Maximum number of iterations the solver will use.</p>
+</dd>
+<dt>Error Threshold</dt><dd><p>Threshold below which the solution is considered valid. After each iteration the solver computes
+the maximum absolute residual error of all voxels and compares it to the threshold value.</p>
+</dd>
+<dt>Threshold Mode</dt><dd><p>Defines how the <em>Error Threshold</em> is interpreted:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Relative<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The error threshold is relative to the <a class="reference external" href="https://en.wikipedia.org/wiki/Norm_(mathematics)#Maximum_norm_(special_case_of:_infinity_norm,_uniform_norm,_or_supremum_norm)" target="_blank" rel="noopener">maximum norm</a>
+of the input grid, including boundary conditions. In the case that the norm is zero the
+relative error is used like an absolute error threshold.</p>
+</dd>
+<dt class="field-even">Absolute<span class="colon">:</span></dt>
+<dd class="field-even"><p>The solution error is compared directly to the error threshold value.</p>
+</dd>
+</dl>
+</dd>
+<dt>Boundary</dt><dd><p>Mode that defines what boundary conditions to use for the solution:</p>
+<dl class="field-list">
+<dt class="field-odd">Fixed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The solution must be equal to the specified <em>Boundary Value</em> at the boundary.
+This is equivalent to a Dirichlet boundary condition with a custom value.</p>
+</dd>
+<dt class="field-even">Gradient<span class="colon">:</span></dt>
+<dd class="field-even"><p>The gradient of the solution must be equal to the specified <em>Boundary Gradient</em> at the
+boundary. This is equivalent to a Neumann boundary condition with a custom vector value.</p>
+</dd>
+<dt class="field-odd">Mixed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Enforce both <em>Fixed</em> and <em>Gradient</em> conditions, using the <em>Boundary Factor</em> to mix between both.
+This can be used to apply different types of boundary conditions in different regions of the
+boundary.</p>
+<p>A typical use case is to distinguish between empty (air) cells and obstacles in a fluid
+simulation.</p>
+</dd>
+</dl>
+</dd>
+<dt>Boundary Value <span class="guilabel">Fixed</span> <span class="guilabel">Mixed</span></dt><dd><p>Value of the solution at boundary voxels.</p>
+</dd>
+<dt>Boundary Gradient <span class="guilabel">Gradient</span> <span class="guilabel">Mixed</span></dt><dd><p>Value of the normal components of the solution gradient at boundary voxels.</p>
+</dd>
+<dt>Boundary Factor <span class="guilabel">Mixed</span></dt><dd><p>Factor to mix between <em>Fixed</em> and <em>Gradient</em> boundary conditions. Factor <code class="docutils literal notranslate"><span class="pre">0</span></code> is a pure
+Dirichlet condition while factor <code class="docutils literal notranslate"><span class="pre">1</span></code> is a pure Neumann condition. Values between <code class="docutils literal notranslate"><span class="pre">0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">1</span></code> enforce a mixture of both conditions.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The boundary fields are evaluated only in a thin 1-voxel band around the active solution space.
+Any voxel that is inactive but adjacent to an active voxel is a boundary voxel.</p>
+<p>For <em>Gradient</em> boundary conditions only the component along the boundary face normal is used. The
+vector defined by the boundary field defines +-X/Y/Z components for its active neighbors in
+the respective directions.</p>
+</div>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Solution</dt><dd><p>The solution of the Poisson equation. The grid has the same topology (active voxels) as the input
+grid.</p>
+</dd>
+<dt>Success</dt><dd><p>Single value indicating whether the solver succeeded or not.</p>
+</dd>
+<dt>Iterations</dt><dd><p>Number of iterations used by the solver.</p>
+<p>If this matches the <em>Max Iterations</em> input (and the <em>Success</em> output is <code class="docutils literal notranslate"><span class="pre">false</span></code>) then
+the solver may require more iterations to compute a valid solution.</p>
+</dd>
+<dt>Absolute Error</dt><dd><p>Maximum residual error of any solution voxel.</p>
+</dd>
+<dt>Relative Error</dt><dd><p>Maximum residual error of any solution voxel, relative to the maximum norm of the input grid.</p>
+</dd>
+<dt>Debug</dt><dd><p>Various debug outputs to help investigate potential issues.</p>
+<dl class="simple">
+<dt>Boundary Value</dt><dd><p>Grid values of the evaluated <em>Boundary Value</em> input field.</p>
+</dd>
+<dt>Boundary Gradient</dt><dd><p>Grid values of the evaluated <em>Boundary Gradient</em> input field.</p>
+</dd>
+<dt>Boundary Factor</dt><dd><p>Grid values of the evaluated <em>Boundary Factor</em> input field.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

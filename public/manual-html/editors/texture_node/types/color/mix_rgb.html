@@ -1,0 +1,163 @@
+<section id="mix-node">
+<span id="bpy-types-texturenodemixrgb"></span><h1>Mix Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Mix Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeMixRGB.webp" />
+</figure>
+<p>Blends two images together, much like how an image editing program blends two layers.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The opacity of the foreground image.</p>
+</dd>
+<dt>A</dt><dd><p>The background image. Determines the dimensions of the output.</p>
+</dd>
+<dt>B</dt><dd><p>The foreground image.</p>
+</dd>
+</dl>
+<p>Keep in mind that, unlike image editing programs where the foreground layer is on top,
+the foreground slot in Blender is on the bottom.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Blending Mode</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Color-Blend-Modes" data-mp="glossary/index.html"><span class="xref std std-term">blending mode</span></a> to use.</p>
+<dl class="simple">
+<dt>Mix</dt><dd><p>Regular alpha blending. Typically called <em>Normal</em> in image editing programs.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/darken.html#bm-darken" target="_blank" rel="noopener">Darken</a></dt><dd><p>For each color component, takes the smallest of the two values being blended.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/arithmetic.html#bm-multiply" target="_blank" rel="noopener">Multiply</a></dt><dd><p>Multiplies the colors component by component. Blending with a white pixel
+(value 1.0) has no effect, while blending with a black one (0.0) always
+results in black.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/darken.html#bm-color-burn" target="_blank" rel="noopener">Color Burn</a></dt><dd><p>Inverts the background color, divides it by the foreground color, and inverts the result.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/lighten.html#bm-lighten" target="_blank" rel="noopener">Lighten</a></dt><dd><p>For each color component, takes the largest of the two values being blended.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/lighten.html#bm-screen" target="_blank" rel="noopener">Screen</a></dt><dd><p>Inverts both colors, multiplies them, and inverts the result.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/lighten.html#bm-color-dodge" target="_blank" rel="noopener">Color Dodge</a></dt><dd><p>Divides the background color by the inverted foreground color.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/arithmetic.html#addition" target="_blank" rel="noopener">Add</a></dt><dd><p>Adds the two colors together.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/mix.html#overlay" target="_blank" rel="noopener">Overlay</a></dt><dd><p>Applies Multiply blending if the foreground color’s lightness is below 0.5,
+or Screen blending if it’s above.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/lighten.html#bm-soft-light" target="_blank" rel="noopener">Soft Light</a></dt><dd><p>Like Overlay, but more subtle.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/lighten.html#bm-linear-light" target="_blank" rel="noopener">Linear Light</a></dt><dd><p>Applies Linear Burn blending (background + foreground - 1) if the foreground color’s lightness
+is below 0.5, or Linear Dodge (background + foreground) if it’s above.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/negative.html#bm-difference" target="_blank" rel="noopener">Difference</a></dt><dd><p>For each component, subtracts the lower value from the higher value.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/negative.html#bm-exclusion" target="_blank" rel="noopener">Exclusion</a></dt><dd><p>Adds the two colors, then subtracts their multiple twice.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/arithmetic.html#subtract" target="_blank" rel="noopener">Subtract</a></dt><dd><p>Subtracts the foreground color from the background color.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/arithmetic.html#divide" target="_blank" rel="noopener">Divide</a></dt><dd><p>Divides the background color by the foreground color.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/hsx.html#bm-hue" target="_blank" rel="noopener">Hue</a></dt><dd><p>Combines the saturation and value of the background color with the hue of the foreground color.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/hsx.html#bm-saturation" target="_blank" rel="noopener">Saturation</a></dt><dd><p>Combines the hue and value of the background color with the saturation of the foreground color.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/hsx.html#bm-color" target="_blank" rel="noopener">Color</a></dt><dd><p>Combines the value of the background color with the hue and saturation of the foreground color.</p>
+</dd>
+<dt><a class="reference external" href="https://docs.krita.org/en/reference_manual/blending_modes/hsx.html#bm-luminosity" target="_blank" rel="noopener">Value</a></dt><dd><p>Combines the hue and saturation of the background color with the value of the foreground color.</p>
+</dd>
+<dt>Use Alpha</dt><dd><p>Whether to use the alpha channel of the foreground image during mixing.
+The alpha channel of the background image is always used.</p>
+</dd>
+</dl>
+</dd>
+<dt>Clamp</dt><dd><p>Clamp the output value to the [0.0, 1.0] range.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The result of the mixing operation.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>Below are examples of blending modes, as well as some practical use cases.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_blend-modes.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_blend-modes.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Blending a colored pattern with a flat color (top row) and a circular mask (bottom row).</span></p>
+</figcaption>
+</figure>
+<section id="fixing-overexposure">
+<h3>Fixing overexposure</h3>
+<p>The Compositing setup below shows how to fix an overexposed render by
+darkening it and increasing contrast.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_contrast-enhancement.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_contrast-enhancement.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example node setup showing two RGB Curves nodes and a Mix node for composition.</span></p>
+</figcaption>
+</figure>
+<p>The top <a class="reference internal" href="?p=compositing/types/color/adjust/rgb_curves.html" data-mp="compositing/types/color/adjust/rgb_curves.html"><span class="doc">RGB Curves Node</span></a> darkens the image by linearly scaling each
+color value to a smaller one.</p>
+<p>The bottom curve node increases contrast by making small values smaller and large values larger.</p>
+<p>Finally, the Mix node blends the two together.</p>
+</section>
+<section id="watermark-images">
+<h3>Watermark Images</h3>
+<p>In the old days, a pattern was pressed into the paper mush as it dried,
+creating a mark that identified who made the paper and where it came from.
+The mark was barely perceptible except in just the right light.
+Probably the first form of subliminal advertising.</p>
+<p>Nowadays, people watermark their images to identify them as personal intellectual property,
+for subliminal advertising of the author or hosting service,
+or simply to track their image’s proliferation throughout the web.</p>
+<p>Blender provides a complete set of tools for you to both encode your watermark
+and to tell if an image has your watermark.</p>
+<section id="encoding-your-watermark-in-an-image">
+<h4>Encoding your Watermark in an Image</h4>
+<p>First, construct your own personal watermark.
+You can use your name, a word, or a shape or image not easily replicated.
+While neutral gray works best using the encoding method suggested,
+you are free to use other colors or patterns.
+It can be a single pixel or a whole gradient; it is up to you.</p>
+<p>In the example below, we are encoding the watermark in a specific location
+in the image using the <em>Translate</em> node;
+this helps later because we only have to look at a specific location for the mark.
+We then use the <em>RGB to BW node</em> to convert the color image to grayscale numbers,
+which we then feed into the <em>Map Range</em> node to reduce the mark to one-tenth of
+its original intensity.</p>
+<p>The <em>Add</em> node (<em>Mix</em> node with blending mode <em>Add</em>) adds the corresponding pixels,
+making the ones containing the mark ever-so-slightly brighter.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-encode.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-encode.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Embedding a watermark in an image.</span></p>
+</figcaption>
+</figure>
+<p>Of course, if you <em>want</em> people to notice your mark, do not scale it so much,
+or make it a contrasting color. There are also many other ways,
+using other mix settings and fancier rigs. Feel free to experiment!</p>
+</section>
+<section id="decoding-an-image-for-your-watermark">
+<h4>Decoding an Image for your Watermark</h4>
+<p>When you see an image that you think might be yours,
+use the node tree below to compare it to your stock image (non-watermarked original).
+In this tree, the <em>Mix</em> node is set to Difference,
+and the <em>Map Value</em> node amplifies any difference.
+You can see how the original mark clearly stands out.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-decode.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_mix_watermark-decode.png" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Checking an image for your watermark.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>
+</section>

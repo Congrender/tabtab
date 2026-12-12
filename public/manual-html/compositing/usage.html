@@ -1,0 +1,92 @@
+<section id="using-the-compositor">
+<h1>Using The Compositor</h1>
+<p>The Compositor provides a node-based workflow for processing and combining
+images. Node groups can perform tasks such as color correction, filtering,
+blending, keying, masking, stylization, and other image-processing operations.</p>
+<p>In addition to the standard Compositor editor, compositor node groups can be
+used directly in the Video Sequencer through compositor strips and compositor
+modifiers. This allows node-based effects to be integrated into editing
+workflows without leaving the Sequencer.</p>
+<section id="node-gizmos">
+<span id="compositor-node-gizmos"></span><h2>Node Gizmos</h2>
+<p>Some compositor nodes provide interactive gizmos for adjusting their
+properties directly in the image.</p>
+<p>Node gizmos are available in both:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="?p=compositing/sidebar.html#bpy-types-spacenodeeditor-show-backdrop" data-mp="compositing/sidebar.html"><span class="std std-ref">Compositor backdrop</span></a>
+when <a class="reference internal" href="?p=editors/compositor.html#bpy-types-spacenodeeditor-show-gizmo-active-node" data-mp="editors/compositor.html"><span class="std std-ref">Active Node</span></a>
+is enabled in the Compositor’s gizmo popover.</p></li>
+<li><p>The built-in <em>Viewer Node</em> image in the
+<a class="reference internal" href="?p=editors/image/index.html" data-mp="editors/image/index.html"><span class="doc">Image Editor</span></a> when
+<a class="reference internal" href="?p=editors/image/introduction.html#bpy-types-spaceimageeditor-show-gizmo-active-node" data-mp="editors/image/introduction.html"><span class="std std-ref">Active Node</span></a>
+is enabled.</p></li>
+</ul>
+<p>To use node gizmos:</p>
+<ol class="arabic simple">
+<li><p>Connect the node to a <a class="reference internal" href="?p=compositing/types/output/viewer.html" data-mp="compositing/types/output/viewer.html"><span class="doc">Viewer Node</span></a>
+or make it the active viewer.</p></li>
+<li><p>Display either the compositor backdrop or the built-in <em>Viewer Node</em> image.</p></li>
+<li><p>Enable the <em>Active Node</em> gizmo if it is not already enabled.</p></li>
+<li><p>Drag the displayed gizmos to adjust the node interactively.</p></li>
+</ol>
+<p>Changes made with the gizmos are immediately reflected in the node’s
+properties and the compositor output.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When multiple Compositor editors are open, the Image Editor displays the
+gizmos from the node editor that was used most recently.</p>
+</div>
+</section>
+<section id="video-sequence-strips-modifiers">
+<h2>Video Sequence Strips &amp; Modifiers</h2>
+<p>Compositor functionality can be used in the Sequencer in two ways:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=video_editing/edit/montage/strips/compositor.html#bpy-types-compositorstrip" data-mp="video_editing/edit/montage/strips/compositor.html"><span class="std std-ref">Compositor Strips</span></a> process one or more
+strips through a compositor node group and output the result as a strip.</p></li>
+<li><p><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/compositor.html#bpy-types-sequencercompositormodifierdata" data-mp="video_editing/edit/montage/modifiers/compositor.html"><span class="std std-ref">Compositor Modifiers</span></a> apply compositor
+node groups as modifiers to existing strips.</p></li>
+</ul>
+<p>Both workflows use compositor node groups and support many of the same
+compositor nodes and operations available in the regular Compositor editor.</p>
+<section id="compositor-strips">
+<h3>Compositor Strips</h3>
+<p>Compositor strips create effects directly in the Sequencer timeline.</p>
+<p>They can be used for transitions, stylized effects, color processing,
+image manipulation, blurs, distortions, overlays, and custom workflows.</p>
+<p>Depending on the strip type, compositor strips can process:</p>
+<ul class="simple">
+<li><p>A single strip.</p></li>
+<li><p>Two input strips for transitions and blend effects.</p></li>
+<li><p>No inputs for fully procedural effects.</p></li>
+</ul>
+</section>
+<section id="compositor-modifiers">
+<h3>Compositor Modifiers</h3>
+<p>Compositor modifiers apply a compositor node group directly to an existing strip.</p>
+<p>Unlike compositor strips, modifiers do not create a separate strip in the timeline.
+Instead, the effect is evaluated as part of the strip itself.</p>
+<p>This is useful for reusable effects such as:</p>
+<ul class="simple">
+<li><p>Color correction.</p></li>
+<li><p>Glows and blurs.</p></li>
+<li><p>Stylization effects.</p></li>
+<li><p>Distortion and warping.</p></li>
+<li><p>Overlays and masks.</p></li>
+</ul>
+</section>
+<section id="node-groups">
+<h3>Node Groups</h3>
+<p>Both compositor strips and modifiers use compositor node groups.</p>
+<p>The available inputs depend on the compositor strip or modifier type.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The first node group output socket must use the <code class="docutils literal notranslate"><span class="pre">Color</span></code> type.</p></li>
+<li><p>Some strip types automatically provide image inputs to matching sockets.</p></li>
+<li><p>If a compositor strip does not contain a <code class="docutils literal notranslate"><span class="pre">Float</span></code> input socket,
+the strip Fade control has no effect.</p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>

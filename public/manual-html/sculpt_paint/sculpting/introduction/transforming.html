@@ -1,0 +1,63 @@
+<section id="transforming">
+<h1>Transforming</h1>
+<p>Sculpt Mode supports <a class="reference internal" href="?p=sculpt_paint/sculpting/tools/transforms.html" data-mp="sculpt_paint/sculpting/tools/transforms.html"><span class="doc">Move, Rotate, and Scale</span></a>
+operators for transforming the mesh directly, similar to Object and Edit Modes.
+These transformations can be used to reposition, rotate, or resize parts of a sculpt
+without relying on individual brush strokes.</p>
+<p>Unlike other modes, Sculpt Mode uses a separate <a class="reference internal" href="?p=glossary/index.html#term-Pivot-Point" data-mp="glossary/index.html"><span class="xref std std-term">Pivot Point</span></a>
+that can be positioned independently of the object’s origin.
+The sculpt pivot moves together with the transformed geometry,
+allowing transformations to be centered around specific areas of the sculpt,
+such as joints or other features.</p>
+<section id="sculpt-pivot">
+<h2>Sculpt Pivot</h2>
+<p>The sculpt pivot determines the center of rotation and scaling transformations.
+When entering Sculpt Mode, the pivot is reset to the object’s origin.
+It can then be repositioned independently without changing the object origin or mesh geometry.</p>
+<p>To position the pivot manually, use <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd> to place it on the mesh surface
+under the cursor. Alternatively, the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/sculpt.html#bpy-ops-sculpt-set-pivot-position" data-mp="sculpt_paint/sculpting/editing/sculpt.html"><span class="std std-ref">Set Pivot</span></a>
+menu provides options to position the pivot at the object origin, active vertex,
+average position of unmasked vertices, or mask boundary.</p>
+<p>The pivot can also be positioned automatically using
+<a class="reference internal" href="?p=sculpt_paint/sculpting/editing/expand.html#bpy-ops-sculpt-mask-expand" data-mp="sculpt_paint/sculpting/editing/expand.html"><span class="std std-ref">Mask Expand</span></a>.
+When expanding a mask, the pivot can be positioned at the mask boundary.
+This is particularly useful for rotating or repositioning
+parts of a sculpt, such as limbs.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>Use <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd> to quickly reposition the pivot before applying a transformation.</p></li>
+<li><p>The <a class="reference internal" href="?p=sculpt_paint/sculpting/tool_settings/options.html#sculpt-options-transform-only-origin" data-mp="sculpt_paint/sculpting/tool_settings/options.html"><span class="std std-ref">Transform Only – Pivot</span></a> option
+allows transforming the sculpt pivot independently without affecting the mesh geometry.</p></li>
+</ul>
+</div>
+</section>
+<section id="transform-gizmos">
+<h2>Transform Gizmos</h2>
+<p>The <a class="reference internal" href="?p=editors/3dview/display/gizmo.html" data-mp="editors/3dview/display/gizmo.html"><span class="doc">viewport gizmos</span></a> can be enabled
+to display transform controls without keeping a transform operator active.</p>
+<p>These gizmos provide direct access to translation, rotation, and scaling
+around the sculpt pivot, making it easier to adjust the shape interactively.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Transform gizmos can sometimes obstruct parts of the mesh and prevent sculpting
+on the surface beneath them. Reposition the pivot to move the gizmo out of the way.</p>
+</div>
+</section>
+<section id="sculpt-brushes">
+<h2>Sculpt Brushes</h2>
+<p>In addition to the transform operators, Sculpt Mode provides brushes that
+deform the mesh using more localized or specialized transformations.</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/pose.html" data-mp="sculpt_paint/sculpting/brushes/pose.html"><span class="doc">Pose</span></a></dt><dd><p>Rotates, translates, or scales parts of the mesh using a pose-like deformation.
+Useful for adjusting limbs and other articulated shapes.</p>
+</dd>
+<dt><a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/boundary.html" data-mp="sculpt_paint/sculpting/brushes/boundary.html"><span class="doc">Boundary</span></a></dt><dd><p>Deforms the mesh relative to a boundary, allowing nearby geometry
+to be bent, expanded, or otherwise transformed.</p>
+</dd>
+<dt><a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/elastic_deform.html" data-mp="sculpt_paint/sculpting/brushes/elastic_deform.html"><span class="doc">Elastic Deform</span></a></dt><dd><p>Deforms the mesh with an elastic falloff, producing smooth transformations
+that influence surrounding geometry.</p>
+</dd>
+</dl>
+</section>
+</section>

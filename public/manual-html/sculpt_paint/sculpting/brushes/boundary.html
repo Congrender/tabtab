@@ -1,0 +1,103 @@
+<section id="boundary">
+<h1>Boundary</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Brush<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool ‣ Brush Settings ‣ Advanced ‣ Brush Type</span></p>
+</dd>
+</dl>
+</div>
+<p>Similar to the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/pose.html" data-mp="sculpt_paint/sculpting/brushes/pose.html"><span class="doc">Pose</span></a> brush
+but deforms the open boundaries of a mesh.
+The tool detects the mesh boundary closest to the active vertex and
+propagates the deformation using the brush <a class="reference internal" href="?p=sculpt_paint/brush/falloff.html" data-mp="sculpt_paint/brush/falloff.html"><span class="doc">Falloff</span></a> into the mesh.</p>
+<p>The main use cases of this brush are the <em>Bend</em> and <em>Expand</em> geometry,
+which leads to the best results on evenly distributed quad based topology.
+Use the <em>Inflate</em>, <em>Grab</em>, <em>Twist</em>, and <em>Smooth</em> deformation modes,
+to further adjustments and tweaks to the result
+(which do not depend that much on a clean topology).</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Boundaries to hidden geometry will also be counted as an open boundary.</p>
+</div>
+<p>The boundary origin is displayed via a white line, which indicates the reach of the deformation.
+The targeted boundary that will be deformed is highlighted in the brush cursor color.</p>
+<p>If the <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#bpy-types-brush-deform-target" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Deformation Target</span></a>
+is changed, the brush can also be used for cloth sculpting.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Evenly distributed and quad based topology will lead to much better results.
+Triangles and N-gons are also supported but may lead to unpredictable outcomes.</p>
+</div>
+<section id="brush-settings">
+<h2>Brush Settings</h2>
+<section id="general">
+<h3>General</h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>More info at <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-general" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">General</span></a> brush settings
+and on <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-advanced" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Advanced</span></a> brush settings.</p>
+</div>
+</section>
+<section id="unique">
+<h3>Unique</h3>
+<dl class="simple" id="bpy-types-brush-boundary-deform-type">
+<dt>Deformation</dt><dd><p>Deformation type that is used by the brush.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Bend<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rotates the boundary around the local Y axis.
+Useful for creating folding shapes, like sleeves.</p>
+</dd>
+<dt class="field-even">Expand<span class="colon">:</span></dt>
+<dd class="field-even"><p>Moves/extends the mesh boundary in the local X direction.
+Useful for extending the boundaries along the surface.</p>
+</dd>
+<dt class="field-odd">Inflate<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Works similar to the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/inflate.html" data-mp="sculpt_paint/sculpting/brushes/inflate.html"><span class="doc">Inflate</span></a> tool but,
+the vertices that are inflated are constrained to the mesh boundary.</p>
+</dd>
+<dt class="field-even">Grab<span class="colon">:</span></dt>
+<dd class="field-even"><p>Works similar to the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/grab.html" data-mp="sculpt_paint/sculpting/brushes/grab.html"><span class="doc">Grab</span></a> tool but,
+the vertices that are grabbed are constrained to the mesh boundary.</p>
+</dd>
+<dt class="field-odd">Twist<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rotates the active boundary around the local Z axis.
+Useful for creating folds like on a skirt.</p>
+</dd>
+<dt class="field-even">Smooth<span class="colon">:</span></dt>
+<dd class="field-even"><p>Works similar to the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/smooth.html" data-mp="sculpt_paint/sculpting/brushes/smooth.html"><span class="doc">Grab</span></a> tool but,
+the vertices that are smoothed are constrained to the mesh boundary.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-boundary-falloff-type">
+<dt>Boundary Falloff</dt><dd><p>How the brush <a class="reference internal" href="?p=sculpt_paint/brush/falloff.html" data-mp="sculpt_paint/brush/falloff.html"><span class="doc">Falloff</span></a> is applied across the boundary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Constant<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies the same deformation in the entire boundary.</p>
+</dd>
+<dt class="field-even">Brush Radius<span class="colon">:</span></dt>
+<dd class="field-even"><p>Applies the deformation only within the brush radius.</p>
+</dd>
+<dt class="field-odd">Loop<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies the brush falloff in a loop pattern along the boundary.</p>
+</dd>
+<dt class="field-even">Loop and Invert<span class="colon">:</span></dt>
+<dd class="field-even"><p>Applies the falloff radius in a loop pattern,
+inverting the direction back &amp; forth.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-boundary-offset">
+<dt>Boundary Origin Offset</dt><dd><p>Offset of the boundary origin in relation to the brush radius.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

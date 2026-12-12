@@ -1,0 +1,88 @@
+<section id="interpolate-hair-curves">
+<span id="index-0"></span><h1>Interpolate Hair Curves</h1>
+<p>The <em>Interpolate Hair Curves</em> node generates new hair curves by interpolating existing <em>guide</em> curves
+on a surface mesh.
+The existing guide curves are also included in the resulting geometry with the interpolated hair curves.
+It allows for efficient grooming workflows where a small number of guide curves define the overall
+shape, and the node fills in additional interpolated curves to create a dense, detailed hair system.
+This modifier transfers surface attributes to the curves.</p>
+<p>For simpler duplication-based setups, the
+<a class="reference internal" href="?p=modeling/geometry_nodes/hair/generation/duplicate_hair_curves.html" data-mp="modeling/geometry_nodes/hair/generation/duplicate_hair_curves.html"><span class="doc">Duplicate Hair Curves</span></a>
+node provides a lighter-weight alternative that may perform faster.</p>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/4dt7vp3qmry5MPZC3usxVb?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Geometry</dt><dd><p>The input geometry containing the guide hair curves to interpolate.</p>
+</dd>
+<dt>Resting Surface</dt><dd><p>When enabled, sets the surface mesh to its rest position before attaching curves.
+This ensures consistent root positions when deformation is applied afterward.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When combining this node with <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html" data-mp="modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html"><span class="doc">Deform Curves on Surface</span></a>,
+enable <em>Resting Surface</em> if the deformation node follows this one,
+so that pre-deformed coordinates are used for consistent interpolation.</p>
+</div>
+</dd>
+<dt>Follow Surface Normal</dt><dd><p>When enabled, aligns the interpolated curves with the surface normal at their root attachment point.</p>
+</dd>
+<dt>Part by Mesh Islands</dt><dd><p>When enabled, treats separate mesh islands on the surface as independent regions for interpolation,
+preventing cross-blending of guides between disconnected areas.</p>
+</dd>
+<dt>Interpolation Guides</dt><dd><p>The number of nearest guide curves used to interpolate the shape of each new curve.
+Higher values result in smoother transitions but may slightly reduce performance.</p>
+</dd>
+<dt>Distance to Guides</dt><dd><p>The maximum distance from a guide curve within which interpolation occurs.
+Curves outside this range will not influence the result.</p>
+</dd>
+</dl>
+<section id="distribution">
+<h3>Distribution</h3>
+<dl>
+<dt>Distribution Method</dt><dd><p>Determines how root points for interpolated curves are distributed across the surface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distributes roots randomly across the surface.</p>
+</dd>
+<dt class="field-even">Poisson Disk<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses Poisson disk sampling to maintain a minimum distance between root points,
+producing an even and natural distribution.</p>
+</dd>
+</dl>
+</dd>
+<dt>Density</dt><dd><p>The number of interpolated hair curves generated per unit of surface area.
+Higher values increase the total hair density.</p>
+</dd>
+<dt>Density Mask</dt><dd><p>A scalar factor used to locally scale the curve density across the surface.</p>
+</dd>
+<dt>Mask Texture</dt><dd><p>Uses an image texture to control which areas of the surface generate hair.
+The image is sampled using the <em>Surface UV Map</em> input.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Texture sampling occurs after root points are generated, so accuracy is not limited by mesh resolution.
+The <em>Density Mask</em> input is typically faster; using both together can balance quality and performance.</p>
+</div>
+</dd>
+<dt>Viewport Amount</dt><dd><p>A factor used to reduce curve density in the viewport for performance optimization.
+This does not affect the final render density.</p>
+</dd>
+<dt>Seed</dt><dd><p>Sets the random seed for the interpolation and distribution processes.
+Changing this value generates a different random distribution while maintaining the same parameters.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The resulting geometry containing the interpolated hair curves.</p>
+</dd>
+<dt>Guide Index</dt><dd><p>An integer attribute storing the index of the closest guide curve. The index of a guide curve when
+evaluated after the Interpolate Hair Curves node is always identical to the Guide Index output.</p>
+</dd>
+<dt>Surface Normal</dt><dd><p>The surface normal direction at each curve’s root attachment point.</p>
+</dd>
+</dl>
+</section>
+</section>

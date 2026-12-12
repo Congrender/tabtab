@@ -1,0 +1,70 @@
+<section id="creating-a-dynamic-extensions-repository">
+<span id="extensions-create-repo-dynamic"></span><h1>Creating a Dynamic Extensions Repository</h1>
+<p>A dynamic repository allows you to serve a smaller JSON file with only the latest version
+of the extensions which are compatible with the query parameters.
+This is only relevant for repositories which contain multiple version of multiple extensions.</p>
+<p>For small or personal repositories it is simpler and recommended to use
+<a class="reference internal" href="?p=advanced/extensions/creating_repository/static_repository.html" data-mp="advanced/extensions/creating_repository/static_repository.html"><span class="doc">static repositories</span></a> instead.</p>
+<section id="listing">
+<h2>Listing</h2>
+<p>To setup a dynamic extensions repository, follow the steps for <a class="reference internal" href="?p=advanced/extensions/creating_repository/static_repository.html" data-mp="advanced/extensions/creating_repository/static_repository.html"><span class="doc">static repositories</span></a>,
+since the format and the listing are the same.</p>
+</section>
+<section id="query-parameters">
+<h2>Query Parameters</h2>
+<p>When Blender fetches the extensions listing it passes the following arguments to make sure only
+compatible extensions are listed:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">platform</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blender_version</span></code></p></li>
+</ul>
+<p>These arguments are passed as parameters to the server via a query URL:</p>
+<blockquote>
+<div><dl class="field-list simple">
+<dt class="field-odd">URL<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">https://extensions.blender.org/api/v1/extensions/</span></code></p>
+</dd>
+<dt class="field-even">query URL<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">https://extensions.blender.org/api/v1/extensions/?blender_version=4.2.0&amp;platform=linux-x64</span></code></p>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="access-token">
+<span id="id1"></span><h2>Access Token</h2>
+<p>Some repositories may require authentication. The user can specify an <code class="docutils literal notranslate"><span class="pre">access</span> <span class="pre">token</span></code> for a repository,
+which is passed along with the API request from Blender.</p>
+<p>This is passed to the servers via an Authorization header:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-i<span class="w"> </span>https://extensions.blender.org/api/v1/extensions/<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer abc29832befb92983423abcaef93001&quot;</span>
+</pre></div>
+</div>
+<section id="asset-libraries">
+<h3>Asset Libraries</h3>
+<p>A repository can share its access token with the
+<a class="reference internal" href="?p=advanced/extensions/asset_libraries.html#extensions-asset-libraries" data-mp="advanced/extensions/asset_libraries.html"><span class="std std-ref">asset library extensions</span></a> it lists,
+using the optional <code class="docutils literal notranslate"><span class="pre">assetlib_auth_method</span></code> in the listing:</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">PER_LIBRARY</span></code></dt><dd><p>Each asset library uses its own access token, edited in the
+<a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">Asset Libraries preferences</span></a> (the default, used when omitted).</p>
+<p>Suits asset libraries hosted by different providers.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">FROM_REPOSITORY</span></code></dt><dd><p>Asset libraries use the repository’s access token, edited in the
+<a class="reference internal" href="?p=editors/preferences/extensions.html#prefs-extensions-repositories" data-mp="editors/preferences/extensions.html"><span class="std std-ref">extension repository’s preferences</span></a>.</p>
+<p>Suits asset libraries accessed with the same account.</p>
+</dd>
+</dl>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;v1&quot;</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">&quot;blocklist&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">   </span><span class="nt">&quot;assetlib_auth_method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FROM_REPOSITORY&quot;</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This only applies to asset libraries which support authentication,
+declared by <code class="docutils literal notranslate"><span class="pre">[asset_library.auth]</span></code> in their manifest.</p>
+</section>
+</section>
+</section>

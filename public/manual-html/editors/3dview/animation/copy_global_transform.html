@@ -1,0 +1,126 @@
+<section id="world-space-transform">
+<h1>World Space Transform</h1>
+<p>Copy and paste object and bone <a class="reference internal" href="?p=glossary/index.html#term-World-Space" data-mp="glossary/index.html"><span class="xref std std-term">world space</span></a> transforms with ease.</p>
+<p>When copying, the global (<a class="reference internal" href="?p=glossary/index.html#term-World-Space" data-mp="glossary/index.html"><span class="xref std std-term">World Space</span></a>) transform is placed on the clipboard.
+This can then be pasted onto any object or bone, at the current frame or at another one.</p>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">3D Viewport ‣ Sidebar ‣ Animation ‣ World Space Transform</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/copy_global_transform-main.webp" />
+</figure>
+<p>The figure on the right shows the main functionality of the Copy Global
+Transform panel. The collapsed panels are described each in their own section
+below.</p>
+<dl class="simple" id="bpy-ops-object-copy-global-transform">
+<dt>Copy</dt><dd><p>Inspects the active Object (in Object mode) or Bone (in Pose mode) and places
+its current global transform onto the clipboard as a matrix.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-paste-transform">
+<dt>Paste</dt><dd><p>Takes the copied global transform and applies it to the active Object or Bone.
+This is done by <strong>adjusting its location, rotation, and scale properties</strong>.</p>
+</dd>
+<dt>Mirrored</dt><dd><p>Same as ‘Paste’ above, but then mirrored relative to some other object or
+bone. This can be useful, for example, to copy the foot position of one foot
+to the other. See <a class="reference internal" href="#copy-global-transform-mirror-options"><span class="std std-ref">Mirror</span></a> below.</p>
+</dd>
+<dt>Paste to Selected Keys</dt><dd><p>Paste as described above and additionally use auto-keying to update one or
+more frames. The key selection is used to tell Blender <em>which frames</em> this
+should happen on; it does not influence which parts of the transform are
+keyed. <em>What</em> is keyed is determined by the active keying set.</p>
+</dd>
+<dt>Paste and Bake</dt><dd><p>Almost the same as <em>Paste to Selected Keys</em>. Instead of only pasting on the
+selected keys, <em>Paste and Bake</em> will paste &amp; auto-key on every frame between
+the first and last selected keys.</p>
+</dd>
+</dl>
+<section id="mirror">
+<span id="copy-global-transform-mirror-options"></span><h2>Mirror</h2>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/copy_global_transform-mirror_options.webp" />
+</figure>
+<p>The copied transform can be mirrored relative to an object or a <a class="reference internal" href="?p=glossary/index.html#term-Bone" data-mp="glossary/index.html"><span class="xref std std-term">Bone</span></a>.
+This requires choosing that object or bone first.</p>
+<dl id="bpy-types-toolsettings-anim-mirror-object">
+<dt>Object</dt><dd><p>This will just mirror relative to the chosen object.</p>
+<p>Choosing an <a class="reference internal" href="?p=glossary/index.html#term-Armature" data-mp="glossary/index.html"><span class="xref std std-term">Armature</span></a> object as mirror object will show the bone
+selector. You can use that to pick the bone to use as mirror. This will
+always use the named bone on that specific armature object.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-anim-mirror-bone">
+<dt>Bone</dt><dd><p>When you choose <em>no mirror object</em> at all, you can still choose a <em>bone
+name</em>. This is used for mirroring against a bone in the <em>active armature</em>.
+This can be useful to mirror bone transforms relative to the ‘chest’ bone
+of the active character.</p>
+</dd>
+</dl>
+<p>After pasting with ‘Paste Mirrored’, the mirror axes can be chosen in the
+<a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">redo panel</span></a>.</p>
+</section>
+<section id="relative">
+<span id="bpy-ops-object-copy-relative-transform"></span><h2>Relative</h2>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/copy_global_transform-relative.webp" />
+</figure>
+<p>The “Relative” panel has copy/paste buttons that work relative to a chosen
+object. When copying, the world-space transform is determined, and then adjusted
+to become relative to the world-space transform of the chosen object. When
+pasting, this happens in reverse.</p>
+<p>If no object is chosen, the copy/paste will happen relative to the active scene
+camera. What is the active scene camera is determined for every action, so when
+you paste it can be different from when you copied. This can help to keep an
+object visually in the same place when switching cameras, or when switching
+between scenes.</p>
+</section>
+<section id="fix-to-camera">
+<span id="bpy-types-toolsettings-anim-fix-to-cam"></span><h2>Fix to Camera</h2>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/copy_global_transform-fix_to_camera.webp" />
+</figure>
+<p>Also known as “bake to camera”, this operator will ensure selected objects/bones
+remain static (relative to the camera) on unkeyed frames.</p>
+<p>This is done by generating new keys. These keys will be of <a class="reference internal" href="?p=animation/keyframes/introduction.html#keyframe-type" data-mp="animation/keyframes/introduction.html"><span class="std std-ref">type
+‘Generated’</span></a> so that it remains clear which keys were manually
+created, and which were generated. This way the tool can be re-run to
+re-generate the keys.</p>
+<ol class="arabic simple">
+<li><p>Ensure your animation is keyed using constant interpolation. If this is not
+the case yet, bake your animation (at least the transform channels). This
+tool does _not_ work with the <a class="reference internal" href="?p=editors/graph_editor/fcurves/modifiers.html#bpy-types-fmodifierstepped" data-mp="editors/graph_editor/fcurves/modifiers.html"><span class="std std-ref">“Stepped” F-Curve modifier</span></a></p></li>
+<li><p>Choose which of the Location/Rotation/Scale channels you want to fix to the
+camera. When unsure, make sure they are all checked.</p></li>
+<li><p>Press the “Fix to Camera” button.</p></li>
+</ol>
+<p>To undo the effect of the “Fix to Camera” operator, click on the trash bin
+button. That will remove all the generated keys in either the scene range or the
+frame range.</p>
+<p>The tool operates on the scene frame range, or on the preview range if that is
+active. Keys outside that range are ignored, both when fixing to the camera and
+when removing generated keys.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This tool assumes that <em>all</em> keys with type ‘Generated’ are equal. It will
+overwrite them (or remove them, depending on which button you press).</p>
+</div>
+<section id="limitations">
+<h3>Limitations</h3>
+<p>Pasting a transform adjusts the Object/Bone’s location, rotation, and
+scale. This means that when copying a skewed transform, this skew is lost.</p>
+<p>If there are constraints on the Object/Bone, the resulting visual transformation
+may not be the same as the pasted one. To give a concrete example: if you have a
+constraint that adds a rotation, it will always add that rotation on top of the pasted transform.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a> for a way to manage
+and share entire poses.</p>
+</div>
+</section>
+</section>
+</section>

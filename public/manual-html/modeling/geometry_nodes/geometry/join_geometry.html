@@ -1,0 +1,70 @@
+<section id="join-geometry-node">
+<span id="bpy-types-geometrynodejoingeometry"></span><span id="index-0"></span><h1>Join Geometry Node</h1>
+<p>The <em>Join Geometry</em> node merges separately generated geometries into a single one.
+If the geometry inputs contain different types of data, the output will also contain different data types.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="Join Geometry node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeJoinGeometry.webp" />
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The node cannot handle the case when more than one geometry input has a volume component.</p>
+</div>
+<section id="materials">
+<h2>Materials</h2>
+<p>When multiple mesh inputs contain different materials, the material slots from each mesh geometry
+are merged so that the output mesh will contain all the input materials.</p>
+</section>
+<section id="attributes">
+<h2>Attributes</h2>
+<p>When merging attributes from multiple geometry inputs, the highest complexity data type is chosen
+for the output attribute. For example, if a <code class="docutils literal notranslate"><span class="pre">weight</span></code> attribute is a Boolean on one geometry input
+and a vector on another, the <code class="docutils literal notranslate"><span class="pre">weight</span></code> attribute on the output geometry will use the vector data type.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Vertex groups are preserved when realizing instances or joining geometries.
+If the domain and type propagation rules above result with the vertex domain and float type,
+then an attribute will be a vertex group on the output mesh.</p>
+</div>
+<p>In the case where some geometry inputs contain an attribute that the other geometry inputs don’t,
+that attribute is <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#default-initialization" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">default-intialized</span></a> on all elements of
+the geometry inputs that don’t have that attribute.
+This applies whether that attribute is named or anonymous.</p>
+</section>
+<section id="indices">
+<h2>Indices</h2>
+<p>When merging multiple geometry inputs, the indices of the elements of each geometry input are not
+reordered when merging.</p>
+<p>The indices of the elements of the geometry inputs are merged in the order of the geometry inputs
+of the multi-input socket. For example, if there are 3 geometry inputs going into the multi-input
+socket with indices ranging from 0-9 each, then after merging, the indices of the top geometry
+input range from 0-9, the indices of the middle geometry input range from 10-19 and the indices of
+the bottom geometry input range from 20-29. As the indices of the elements of the geometry inputs
+are not reordered when merging, the indices of the top geometry input are the same as before merging
+while the the indices of the middle and bottom geometry input simply have offsets added to their
+indices when compared to before merging.</p>
+<p>The same behavior applies to material indices.</p>
+<section id="indices-of-instanced-geometries">
+<h3>Indices of Instanced Geometries</h3>
+<p>When merging multiple geometry inputs that contain instances of geometries, The indices of the instanced
+geometries may be reordered when merging. This means that while the order of the indices of the instances
+are guaranteed to be the same as before merging, the order of the indices of the geometries that are
+being instanced may be different than before merging.</p>
+<p>The same behavior applies to material indices.</p>
+</section>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Geometry that will be joined. Multiple inputs are allowed.
+When the node is muted, only the first link will be passed through.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+</section>

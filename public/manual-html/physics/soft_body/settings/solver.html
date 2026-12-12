@@ -1,0 +1,61 @@
+<section id="solver">
+<span id="physics-softbody-settings-solver"></span><h1>Solver</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Soft Body ‣ Solver</span></p>
+</dd>
+</dl>
+</div>
+<p>The settings in the <em>Soft Body Solver</em> panel determine the accuracy of the simulation.</p>
+<dl class="simple" id="bpy-types-softbodysettings-step-min">
+<dt>Step Size Min</dt><dd><p>Minimum simulation steps per frame. Increase this value, if the soft body misses fast-moving collision objects.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-softbodysettings-step-max">
+<dt>Max</dt><dd><p>Maximum simulation steps per frame.
+Normally the number of simulation steps is set dynamically
+(with the <em>Error Limit</em>) but you have probably a good reason to change it.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-softbodysettings-use-auto-step">
+<dt>Auto-Step</dt><dd><p>Use velocities for automatic step sizes.
+Helps the Solver figure out how much work it needs to do based on how fast things are moving.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-softbodysettings-error-threshold">
+<dt>Error Limit</dt><dd><p>Rules the overall quality of the solution delivered.
+The most critical setting that defines how precise the solver should check for collisions.
+Start with a value that is half the average edge length.
+If there are visible errors, jitter, or over-exaggerated responses, decrease the value.
+The solver keeps track of how “bad” it is doing and the <em>Error Limit</em> causes the solver to
+do some “adaptive step sizing”.</p>
+</dd>
+</dl>
+<section id="diagnostics">
+<h2>Diagnostics</h2>
+<dl class="simple" id="bpy-types-softbodysettings-use-diagnose">
+<dt>Print Performance to Console</dt><dd><p>Prints on the console how the solver is doing.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-softbodysettings-use-estimate-matrix">
+<dt>Estimate Transforms</dt><dd><p>Estimate matrix, split to <code class="docutils literal notranslate"><span class="pre">COM</span></code>, <code class="docutils literal notranslate"><span class="pre">ROT</span></code>, <code class="docutils literal notranslate"><span class="pre">SCALE</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="helpers">
+<h2>Helpers</h2>
+<p>These settings control how the soft body will react (deform)
+once it either gets close to or actually intersects (cuts into) another collision object on the same layer.</p>
+<dl class="simple" id="bpy-types-softbodysettings-choke">
+<dt>Choke</dt><dd><p>Calms down (reduces the exit velocity of) a vertex or edge once it penetrates a collision mesh.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-softbodysettings-fuzzy">
+<dt>Fuzzy</dt><dd><p>Fuzziness while on collision, high values make collision handling faster but less stable.
+Simulation is faster, but less accurate.</p>
+</dd>
+</dl>
+</section>
+</section>

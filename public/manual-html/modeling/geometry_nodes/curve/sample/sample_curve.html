@@ -1,0 +1,84 @@
+<section id="sample-curve-node">
+<span id="bpy-types-geometrynodesamplecurve"></span><span id="index-0"></span><h1>Sample Curve Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Sample Curve node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSampleCurve.webp" />
+</figure>
+<p>The <em>Sample Curve</em> calculates a point on a curve at a certain distance from the start of the curve,
+specified by the length or factor inputs. It also outputs data retrieved from that position on the curve.
+The sampled values are linearly interpolated from the values at the evaluated curve points
+at each side of the sampled point.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the curve contains multiple splines, the sample position is found based on the total accumulated length,
+including the lengths of all previous splines. The order of the splines is the same order as
+displayed in the <a class="reference internal" href="?p=editors/spreadsheet.html" data-mp="editors/spreadsheet.html"><span class="doc">Spreadsheet Editor</span></a>.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Curves</dt><dd><p>Standard geometry input with a curve component.</p>
+</dd>
+<dt>Value</dt><dd><p>A field input to evaluate custom attributes.
+The evaluation is outputted through the <em>Value</em> output.</p>
+</dd>
+<dt>Factor <span class="guilabel">Factor mode</span></dt><dd><p>The portion of the total length used to determine the sample position.</p>
+</dd>
+<dt>Length <span class="guilabel">Length mode</span></dt><dd><p>A length in distance units used to determine how far along the curve to travel before sampling.</p>
+</dd>
+<dt>Curve Index</dt><dd><p>An index to only evaluate specific splines, these indices can be specified manually
+or from the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">Index Node</span></a>.
+This input is ignored when the <em>All Curves</em> property is enabled.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> used for the evaluated data.</p>
+</dd>
+<dt>Mode</dt><dd><p>How to find endpoint positions for the trimmed spline.
+The option acts the same as it does in the <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/trim_curve.html" data-mp="modeling/geometry_nodes/curve/operations/trim_curve.html"><span class="doc">Trim Curve Node</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Factor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Find the endpoint positions using a factor of each spline’s length.
+The input values should be between 0 or 1.</p>
+</dd>
+<dt class="field-even">Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>Find the endpoint positions using a length from the start of each spline.
+The input values should be between 0 and the length of the splines.</p>
+</dd>
+</dl>
+</dd>
+<dt>All Curves</dt><dd><p>Sample lengths based on the total length of all curves, rather than using a length inside each selected curve.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Value</dt><dd><p>The value of the input <em>Value</em> at the sample point.</p>
+</dd>
+<dt>Position</dt><dd><p>The position at the sample along the spline.</p>
+</dd>
+<dt>Tangent</dt><dd><p>The normalized <a class="reference internal" href="?p=modeling/geometry_nodes/curve/read/curve_tangent.html" data-mp="modeling/geometry_nodes/curve/read/curve_tangent.html"><span class="doc">curve tangent</span></a> at the sample.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This output can be combined with the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/rotation/align_rotation_to_vector.html" data-mp="modeling/geometry_nodes/utilities/rotation/align_rotation_to_vector.html"><span class="doc">Align Rotation to Vector Node</span></a>
+to create a rotation that lines up with direction of the curve. Including the <em>Normal</em> output
+in a second align node after can align the other rotation axis.</p>
+</div>
+</dd>
+<dt>Normal</dt><dd><p>The normalized <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/normal.html" data-mp="modeling/geometry_nodes/geometry/read/normal.html"><span class="doc">curve normal</span></a> at the sample.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_curve_sample-curve_example.png" />
+</figure>
+<p>Here, the <em>Count</em> mode of the <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/resample_curve.html" data-mp="modeling/geometry_nodes/curve/operations/resample_curve.html"><span class="doc">Resample Curve Node</span></a> is recreated,
+except a mesh is used for the result instead of a curve. The Z axis of the position can be used
+as the sample factor because the position is between zero and one for the entire line.</p>
+</section>
+</section>

@@ -1,0 +1,74 @@
+<section id="node-closures">
+<h1>Node Closures</h1>
+<p>A <em>closure</em> allows passing custom functionality into a node group.
+It acts like a function input, enabling user-defined behavior to be evaluated inside another node tree.</p>
+<p>Closures make node groups more flexible and reusable by letting users inject part of a node network into another.
+This allows building higher-level tools where specific parts of a process can be customized without modifying the
+group itself.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/nodes_closure_example_scatter_functions.png" />
+<figcaption>
+<p><span class="caption-text">Using a closure to customize tree scattering within a terrain generator.</span></p>
+</figcaption>
+</figure>
+<section id="overview">
+<h2>Overview</h2>
+<p>Closures are a socket type that represent callable node graphs.
+They define a set of inputs and outputs that can be evaluated inside another node group through the
+<a class="reference internal" href="?p=interface/controls/nodes/types/utilities/closure/evaluate_closure.html" data-mp="interface/controls/nodes/types/utilities/closure/evaluate_closure.html"><span class="doc">Evaluate Closure</span></a> node.</p>
+<p>When a closure is connected, its internal node graph is <em>injected</em> into the evaluation of the node group where it is
+used. This allows procedural systems to remain flexible while exposing clear, customizable control points.</p>
+<p>Closures can be thought of as function parameters for node groups.
+They let users define operations that can be executed in a controlled environment defined by the parent node tree.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Recursive closures are limited by the geometry nodes stack limit to prevent
+excessive recursion depth and stack overflows.</p>
+<p>The stack limit can be adjusted in the user preferences:
+<a class="reference internal" href="?p=editors/preferences/system.html#bpy-types-preferencessystem-nodes-stack-limit" data-mp="editors/preferences/system.html"><span class="std std-ref">Geometry Nodes Stack Limit</span></a></p>
+</div>
+</section>
+<section id="nodes">
+<h2>Nodes</h2>
+<p>Closures are created and evaluated with the following nodes:</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/closure/closure.html" data-mp="modeling/geometry_nodes/utilities/closure/closure.html">Closure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=modeling/geometry_nodes/utilities/closure/evaluate_closure.html" data-mp="modeling/geometry_nodes/utilities/closure/evaluate_closure.html">Evaluate Closure</a></li>
+</ul>
+</div>
+</section>
+<section id="socket-syncing">
+<h2>Socket Syncing</h2>
+<p>Closure nodes use socket names to match their inputs and outputs.
+If two closure nodes are connected but have mismatched signatures, Blender can offer to sync them automatically.</p>
+<ul class="simple">
+<li><p>Sync happens automatically when a node is connected for the first time.</p></li>
+<li><p>Existing sockets are never changed automatically to avoid overwriting user data.</p></li>
+<li><p>A <span class="bl-icons-file_refresh"></span> button (<em>Sync Sockets</em>) button appears in the node header when a mismatch is detected,
+allowing manual synchronization.</p></li>
+</ul>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>Closures are useful when part of a node group’s logic should be user-defined.
+For example, a terrain generator can use a closure to define tree placement:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="?p=interface/controls/nodes/types/utilities/closure/evaluate_closure.html" data-mp="interface/controls/nodes/types/utilities/closure/evaluate_closure.html"><span class="doc">Evaluate Closure</span></a>
+node is placed where tree instances are distributed.</p></li>
+<li><p>A closure input is exposed on the group’s interface.</p></li>
+<li><p>A <a class="reference internal" href="?p=interface/controls/nodes/types/utilities/closure/closure.html" data-mp="interface/controls/nodes/types/utilities/closure/closure.html"><span class="doc">Closure</span></a>
+node is connected defining any custom placement logic.</p></li>
+</ul>
+<p>When the closure is evaluated, the contents of the connected node graph
+are executed inside the context of the terrain generator.
+This allows the generator to provide stable infrastructure
+(e.g., scattering, masks, attributes) while users supply their own functional behavior.</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/nodes_closure_example.png" />
+<figcaption>
+<p><span class="caption-text">A terrain generator node group using closures for custom tree placement.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

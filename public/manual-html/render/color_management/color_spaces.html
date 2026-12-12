@@ -1,0 +1,229 @@
+<section id="color-spaces">
+<h1>Color Spaces</h1>
+<section id="linear-workflow">
+<span id="color-management-linear-space"></span><h2>Linear Workflow</h2>
+<p>Different <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Spaces</span></a>
+are needed for rendering, display and storage of images.</p>
+<p>Rendering and compositing is best done in a <em>scene linear</em> color space,
+which corresponds more closely to nature, and makes computations more physically accurate.
+Blender primarily works with scene linear colors for materials, lighting, geometry and
+compositing.</p>
+<p>However, these values do not directly correspond to human perception or the way display devices
+work. Image files are also often stored in different color spaces for more efficient compression.</p>
+<p>For a correct linear workflow, it is important to assign the correct color spaces for images
+and displays. Blender will then perform conversion to and from scene linear colors.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_color-management_linear-workflow.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_color-management_linear-workflow.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">An example of a linear workflow.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="working-space">
+<h2>Working Space</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Properties</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Render Properties ‣ Color Management ‣ Working Space</span></p>
+</dd>
+</dl>
+</div>
+<dl id="bpy-types-blendfilecolorspace-working-space">
+<dt>File</dt><dd><p>Color space used for all scene linear colors in this file, and for shader, compositing and geometry
+nodes processing. The default is Linear Rec.709, while Linear Rec.2020 and ACEScg are available for
+working with a wider gamut of colors and compatibility with ACES workflows.</p>
+<p>The working space affects the colors of all data-blocks in a file, and has a significant effect on
+rendering and compositing results. Generally the working space should be chosen at the start of a
+project and used for all blend files.</p>
+<p>Blender can convert between different working spaces, however this is only an approximation and
+manual fix-ups are typically needed. When linking and appending data-blocks, colors are
+automatically converted to match the current file.</p>
+</dd>
+</dl>
+<dl id="bpy-types-colormanagedsequencercolorspacesettings-name">
+<dt>Sequencer</dt><dd><p>The color space that the <a class="reference internal" href="?p=editors/video_sequencer/index.html" data-mp="editors/video_sequencer/index.html"><span class="doc">Sequencer</span></a> operates in.
+By default, the Sequencer operates in sRGB space,
+but it can also be set to work in Linear space like the Compositing nodes, or another color space.
+Different color spaces will give different results for color correction, crossfades, and other operations.</p>
+<p>The default supported color spaces are described in
+<a class="reference internal" href="#ocio-config-default-color-spaces"><span class="std std-ref">Built-in Color Spaces</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="images-and-video">
+<h2>Images and Video</h2>
+<p>When working with image and video files, Blender will automatically try to guess the right color space.
+If this is not correct, the color space of the image file can be configured in the image settings.</p>
+<p>A common situation where manual changes are needed is when working with or baking normal maps and
+displacement maps. Such maps do not actually store colors, just data encoded as colors.
+Those images should be marked as <em>Non-Color Data</em>.</p>
+<p>For intermediate image files in production, it is recommended to use <em>OpenEXR</em> files.
+These are always stored in scene linear color spaces, with high precision to avoid data loss.
+That makes them suitable to store renders that can later be composited, color graded and
+converted to different output formats.</p>
+</section>
+<section id="built-in-color-spaces">
+<span id="ocio-config-default-color-spaces"></span><h2>Built-in Color Spaces</h2>
+<p>Blender’s OCIO configuration file is equipped by default to read/write files in these color spaces</p>
+<section id="display">
+<h3>Display</h3>
+<p>Color spaces for displays and image files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">sRGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Standard RGB display space using Rec. 709 chromaticities and a D65 white point.</p>
+</dd>
+<dt class="field-even">Rec.2020<span class="colon">:</span></dt>
+<dd class="field-even"><p>BT.2020 2.4 Exponent EOTF Display.</p>
+</dd>
+<dt class="field-odd">Rec.1886<span class="colon">:</span></dt>
+<dd class="field-odd"><p>BT.1886 2.4 Exponent EOTF Display, commonly used for TVs.</p>
+</dd>
+<dt class="field-even">Display P3<span class="colon">:</span></dt>
+<dd class="field-even"><p>Apple’s Display P3 with sRGB compound (piece-wise) encoding transfer function, common on Mac devices.</p>
+</dd>
+<dt class="field-odd">Rec.2100 PQ<span class="colon">:</span></dt>
+<dd class="field-odd"><p>For high dynamic range images and video with Rec.2020 wide gamut, up to 10000 nits.</p>
+</dd>
+<dt class="field-even">Rec.2100 HLG<span class="colon">:</span></dt>
+<dd class="field-even"><p>For high dynamic range images and video with Rec.2020 wide gamut, up to 1000 nits.</p>
+</dd>
+<dt class="field-odd">Rec.709-A<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rec.709 1.961 Exponent EOTF Display, matching the interpretation of Rec.709 video on Apple devices.
+Use to match display of video files in e.g. QuickTime exactly.
+Not recommended to be used for any other purpose.</p>
+</dd>
+</dl>
+</section>
+<section id="input">
+<h3>Input</h3>
+<p>Color spaces to read images that are encoded in the native space of film cameras,
+without conversion in external software.</p>
+<p>Includes color spaces for Apple, ARRI, Blackmagic Design, Canon and Sony cameras.</p>
+</section>
+<section id="linear">
+<h3>Linear</h3>
+<p>Color spaces commonly used for OpenEXR files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Working Space<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The linear working space of the current blend file,
+that is used by default in compositing, shader and geometry nodes.</p>
+</dd>
+<dt class="field-even">Linear Rec.709<span class="colon">:</span></dt>
+<dd class="field-even"><p>Linear BT.709 chromaticities with illuminant D65 white point.</p>
+</dd>
+<dt class="field-odd">Linear Rec.2020<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear BT.2020 with illuminant D65 white point.</p>
+</dd>
+<dt class="field-even">Linear Adobe RGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Linear Adobe RGB with illuminant D65 white point.</p>
+</dd>
+<dt class="field-odd">ACEScg<span class="colon">:</span></dt>
+<dd class="field-odd"><p>An ACES color space that is designed to be used for rendering and compositing.
+It uses the AP1 color primaries, a D60 white point, and a linear transfer function.
+The standard working space in ACES workflows.</p>
+</dd>
+<dt class="field-even">ACES2065-1<span class="colon">:</span></dt>
+<dd class="field-even"><p>An ACES color space using the AP0 color primaries, a D60 white point and a linear transfer function.
+This color space is meant to store and transfer data, preserving the most information possible.
+Commonly used for delivery and archival in ACES workflows.</p>
+</dd>
+<dt class="field-odd">Linear FilmLight E-Gamut<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear E-Gamut with illuminant D65 white point.</p>
+</dd>
+<dt class="field-even">Linear DCI-P3 D65<span class="colon">:</span></dt>
+<dd class="field-even"><p>Linear DCI-P3 with illuminant D65 white point.</p>
+</dd>
+<dt class="field-odd">Linear CIE-XYZ E<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1931 CIE XYZ standard with assumed illuminant E white point.</p>
+</dd>
+<dt class="field-even">Linear CIE-XYZ D65<span class="colon">:</span></dt>
+<dd class="field-even"><p>1931 CIE XYZ with adapted illuminant D65 white point.</p>
+</dd>
+</dl>
+</section>
+<section id="log">
+<h3>Log</h3>
+<dl class="field-list simple">
+<dt class="field-odd">ACEScc<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ACES color correction space, using AP1 primaries.</p>
+</dd>
+<dt class="field-even">ACEScct<span class="colon">:</span></dt>
+<dd class="field-even"><p>ACES color correction space with toe, using AP1 primaries.</p>
+</dd>
+<dt class="field-odd">AgX Log<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Intermediate log color space of AgX view transform.</p>
+</dd>
+<dt class="field-even">Filmic Log<span class="colon">:</span></dt>
+<dd class="field-even"><p>Intermediate log color space of Filmic view transform.</p>
+</dd>
+</dl>
+</section>
+<section id="utility">
+<h3>Utility</h3>
+<p>Additional color spaces that images may commonly be stored in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Gamma 1.8 Encoded Rec.709<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.8 gamma-encoded Rec.709 with illuminant D65 white point.</p>
+</dd>
+<dt class="field-even">Gamma 2.2 Encoded AP1<span class="colon">:</span></dt>
+<dd class="field-even"><p>2.2 gamma-encoded AP1 with ACES white point.</p>
+</dd>
+<dt class="field-odd">Gamma 2.2 Encoded AdobeRGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>2.2 gamma-encoded Adobe RGB (1998) with illuminant D65 white point.</p>
+</dd>
+<dt class="field-even">Gamma 2.2 Encoded Rec.709<span class="colon">:</span></dt>
+<dd class="field-even"><p>2.2 gamma-encoded Rec.709 with illuminant D65 white point.</p>
+</dd>
+<dt class="field-odd">Gamma 2.4 Encoded Rec.709<span class="colon">:</span></dt>
+<dd class="field-odd"><p>2.4 gamma-encoded Rec.709 with illuminant D65 white point.</p>
+</dd>
+<dt class="field-even">sRGB Encoded P3-D65<span class="colon">:</span></dt>
+<dd class="field-even"><p>sRGB-encoded P3-D65 with illuminant D65 white point.</p>
+</dd>
+<dt class="field-odd">sRGB Encoded AP1<span class="colon">:</span></dt>
+<dd class="field-odd"><p>sRGB-encoded AP1 with ACES white point.</p>
+</dd>
+</dl>
+</section>
+<section id="view-inverse">
+<h3>View Inverse</h3>
+<p>Color spaces corresponding to view transforms. These color spaces can
+be used for background images that should not be affected by the view
+transform, while everything else in the scene is affected.</p>
+<dl class="field-list simple">
+<dt class="field-odd">ACES 1.3 sRGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ACES 1.3 view transform</p>
+</dd>
+<dt class="field-even">ACES 2.0 sRGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>ACES 2.0 view transform</p>
+</dd>
+<dt class="field-odd">AgX Base sRGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>AgX view transform</p>
+</dd>
+<dt class="field-even">Filmic sRGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Filmic view transform</p>
+</dd>
+<dt class="field-odd">Khronos PBR Neutral sRGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Khronos PBR Neutral view transform</p>
+</dd>
+</dl>
+</section>
+<section id="other">
+<h3>Other</h3>
+<dl class="field-list simple">
+<dt class="field-odd">Non-Color<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Generic data that is not color, will not apply any color transform (e.g. normal maps or displacement maps).</p>
+</dd>
+<dt class="field-even">Working Space<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the <a class="reference internal" href="#bpy-types-blendfilecolorspace-working-space"><span class="std std-ref">File</span></a>
+color space defined in the scene’s color management settings.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

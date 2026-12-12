@@ -1,0 +1,238 @@
+<section id="subdivision-surface-modifier">
+<span id="bpy-types-subsurfmodifier"></span><span id="index-0"></span><h1>Subdivision Surface Modifier</h1>
+<p>The <em>Subdivision Surface</em> modifier (often shortened as slang to “Subdiv” or “Subsurf”)
+is used to split the faces of a mesh into smaller faces, giving it a smooth appearance.
+It enables you to create complex smooth surfaces while modeling simple, low-vertex meshes.
+It avoids the need to save and maintain huge amounts of data,
+and gives a smooth “organic” look to the object.</p>
+<p>As with any modifier, order of execution (position in the <a class="reference internal" href="?p=modeling/modifiers/introduction.html#modifier-stack" data-mp="modeling/modifiers/introduction.html"><span class="std std-ref">modifier stack</span></a>)
+has an important bearing on the results.</p>
+<p>Keep in mind that this is a different operation than its companion,
+<a class="reference internal" href="?p=modeling/meshes/editing/mesh/shading.html#modeling-meshes-editing-normals-shading" data-mp="modeling/meshes/editing/mesh/shading.html"><span class="std std-ref">Smooth Shading</span></a>.
+You can see the difference between the two in the grid image below.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_grid.png" />
+<figcaption>
+<p><span class="caption-text">Subdivision levels 0 to 3, without and with Smooth Shading.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <em>Subdivision Surface</em> modifier does not allow you to edit the new subdivided geometry without applying it,
+but the <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution</span></a> modifier does (in Sculpt Mode).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This modifier uses
+the <a class="reference external" href="https://opensubdiv.org/docs/intro.html" target="_blank" rel="noopener">OpenSubdiv library</a> as a backend.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Subdivision Surface modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Catmull-Clark</dt><dd><p>Subdivides and smooths the surfaces to create a more pleasant looking mesh.
+According to its <a class="reference external" href="https://en.wikipedia.org/wiki/Catmull%E2%80%93Clark_subdivision_surface" target="_blank" rel="noopener">Wikipedia page</a>,
+the “arbitrary-looking formula was chosen by Catmull and Clark based on the aesthetic appearance of
+the resulting surfaces rather than on a mathematical derivation.”</p>
+</dd>
+<dt>Simple</dt><dd><p>Only subdivides the surfaces, this often does not provide any smoothing
+unless the surface is <a class="reference internal" href="?p=glossary/index.html#term-Coplanar" data-mp="glossary/index.html"><span class="xref std std-term">non-coplanar</span></a>
+(the same as the <a class="reference internal" href="?p=modeling/meshes/editing/edge/subdivide.html#bpy-ops-mesh-subdivide" data-mp="modeling/meshes/editing/edge/subdivide.html"><span class="std std-ref">Subdivide</span></a> operator, in Edit Mode).
+To work around this behavior for non-coplanar geometry,
+<a class="reference internal" href="?p=modeling/modifiers/generate/triangulate.html" data-mp="modeling/modifiers/generate/triangulate.html"><span class="doc">triangulate</span></a> to ensure all geometry is coplanar.</p>
+<p>Simple mode can be used, for example, to increase the base mesh resolution when using displacement maps.</p>
+</dd>
+<dt>Levels Viewport, Render</dt><dd><p>The number of subdivision levels shown in the 3D Viewport or the final render.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Higher levels of subdivisions results in more vertices, which means higher memory consumption
+(both system RAM, and video memory for display).
+This can cause Blender to hang or crash if not enough memory is available.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The right combination of these settings will allow you to keep a fast and lightweight approximation of
+your model when interacting with it in the 3D Viewport, but use a higher quality version when rendering.</p>
+<p>Be careful not to set the <em>Viewport</em> subdivisions higher than the <em>Render</em> subdivisions,
+this would mean that the quality in the 3D Viewport will be higher than the rendered.</p>
+</div>
+</dd>
+<dt>Optimal Display</dt><dd><p>When rendering the wireframe of this object, the wires of the new subdivided edges will be skipped
+(only displays the edges of the original geometry).</p>
+</dd>
+</dl>
+<section id="advanced">
+<h3>Advanced</h3>
+<dl>
+<dt>Use Limit Surface</dt><dd><p>Places vertices at the surface that would be produced with infinite
+levels of subdivision (smoothest possible shape).</p>
+</dd>
+<dt>Quality</dt><dd><p>When <em>Use Limit Surface</em> is enabled this property controls
+how precisely vertices are positioned on the limit surface
+(relatively to their theoretical position of an infinitely subdivided mesh).
+It can be lowered to get a better performance.</p>
+<p>Using higher values does not necessarily mean real improvement in quality,
+ideal results might be reached well before the maximum <em>Quality</em> value.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This value can affect the accuracy of <a class="reference internal" href="#modifiers-generate-subsurf-creases"><span class="std std-ref">Edge Creases</span></a>;
+using a higher <em>Quality</em> value will allow for a wider range of crease values to work accurately.</p>
+</div>
+</dd>
+<dt>UV Smooth</dt><dd><p>Controls how subdivision smoothing is applied to UVs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UVs remain unchanged.</p>
+</dd>
+<dt class="field-even">Keep Corners<span class="colon">:</span></dt>
+<dd class="field-even"><p>UV islands are smoothed, but their boundary remain unchanged.</p>
+</dd>
+<dt class="field-odd">Keep Corners, Junctions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UVs are smoothed, corners on discontinuous boundary and junctions of three or more regions are kept sharp.</p>
+</dd>
+<dt class="field-even">Keep Corners, Junctions, Concave<span class="colon">:</span></dt>
+<dd class="field-even"><p>UVs are smoothed, corners on discontinuous boundary,
+junctions of three or more regions and darts and concave corners are kept sharp.</p>
+</dd>
+<dt class="field-odd">Keep Boundaries<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UVs are smoothed, boundaries are kept sharp.</p>
+</dd>
+<dt class="field-even">All<span class="colon">:</span></dt>
+<dd class="field-even"><p>UVs and their boundaries are smoothed.</p>
+</dd>
+</dl>
+</dd>
+<dt>Boundary Smooth</dt><dd><p>Controls how open boundaries (and corners) are smoothed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Smooth boundaries, including corners.</p>
+</dd>
+<dt class="field-even">Keep Corners<span class="colon">:</span></dt>
+<dd class="field-even"><p>Smooth boundaries, but corners are kept sharp.</p>
+</dd>
+</dl>
+</dd>
+<dt>Use Creases</dt><dd><p>Use the <a class="reference internal" href="#modifiers-generate-subsurf-creases"><span class="std std-ref">Weighted Edge Creases</span></a> values stored in edges to control how smooth they are made.</p>
+</dd>
+<dt>Use Custom Normals</dt><dd><p>Interpolates existing <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">Custom Split Normals</span></a> of the resulting mesh.
+Otherwise, new faces will have the overall normal orientation of that original face.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="adaptive-subdivision">
+<span id="modifiers-generate-subsurf-adaptive-subdivision"></span><h2>Adaptive Subdivision</h2>
+<p><span class="guilabel">Cycles Only</span></p>
+<dl class="simple">
+<dt>Adaptive Subdivision</dt><dd><p>Subdivide objects based on their distance to the camera, automatically adding more or less
+detail. Particularly useful for fine displacement detail.</p>
+</dd>
+<dt>Adaptive Space</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Pixel<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Subdivide polygons to reach a specified pixel size on screen.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Subdivide to reach a specified edge length in object space. This is required to use
+adaptive subdivision for instanced meshes.</p>
+</dd>
+</dl>
+</dd>
+<dt>Pixel Size</dt><dd><p>Target polygon pixel size for adaptive subdivision.</p>
+</dd>
+<dt>Edge Length</dt><dd><p>Target object space edge length.</p>
+</dd>
+</dl>
+<section id="limitations">
+<h3>Limitations</h3>
+<ul class="simple">
+<li><p>Multi-view renders can have some inconsistencies between views.</p></li>
+<li><p>Instancing does not work well with Pixel space subdivision. Subdivision will be
+based on the original object position relative to the camera, and it is recommended
+to use Object space instead.</p></li>
+</ul>
+</section>
+</section>
+<section id="keyboard-shortcuts">
+<h2>Keyboard Shortcuts</h2>
+<p>To quickly add a <em>Subdivision Surface</em> modifier to one or more objects, select the object(s) and press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">1</kbd>.
+That will add a Subdivision Surface modifier with <em>Viewport</em> subdivisions set to 1.
+You can use other numbers too, such as <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">2</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">3</kbd>, etc,
+to add a modifier with that number of subdivisions.
+Adding a <em>Subdivision Surface</em> modifier in this fashion will not modify the <em>Render</em> subdivisions.</p>
+<p>If an object already has a <em>Subdivision Surface</em> modifier,
+doing this will simply change its subdivision level instead of adding another modifier.</p>
+</section>
+<section id="control">
+<h2>Control</h2>
+<p>Catmull-Clark subdivision rounds off edges, and often this is not what you want.
+There are several solutions that allow you to control the subdivision.</p>
+<section id="weighted-edge-creases">
+<span id="modifiers-generate-subsurf-creases"></span><h3>Weighted Edge Creases</h3>
+<p>Weighted edge creases for subdivision surfaces allows you to change the way
+the <em>Subdivision Surface</em> modifier subdivides the geometry to give the edges a smooth or sharp appearance.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_withcrease.png" />
+<figcaption>
+<p><span class="caption-text">A subdivided cube with creased edges.</span></p>
+</figcaption>
+</figure>
+<p>The crease weight of selected edges can be changed in the <em>Transform</em> panel, Sidebar of the 3D Viewport.
+The scale-like dedicated tool <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">E</kbd> can also be used to adjust the crease weight.
+A higher value makes the edge “stronger” and more resistant to the smoothing effect of subdivision surfaces.</p>
+</section>
+<section id="edge-loops">
+<h3>Edge Loops</h3>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_cube-with-edge-loops.png" />
+<figcaption>
+<p><span class="caption-text">Subdivision Level 2 cube, the same with an extra Edge Loop, and the same with six extra Edge Loops.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Subdivision Surface</em> modifier demonstrates why good, clean topology is so important.
+As you can see in the figure, it has a drastic effect on a default cube.
+Until you add in additional loops (with e.g. <a class="reference internal" href="?p=modeling/meshes/editing/edge/loopcut_slide.html#bpy-ops-mesh-loopcut-slide" data-mp="modeling/meshes/editing/edge/loopcut_slide.html"><span class="std std-ref">Loop Cut and Slide</span></a>),
+the shape is almost unrecognizable as a cube.</p>
+<p>A mesh with deliberate topology has good placement of edge loops, which allow the placement of more loops
+(or their removal) to control the sharpness/smoothness of the resultant mesh.</p>
+</section>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="non-contiguous-normals">
+<h3>Non-Contiguous Normals</h3>
+<p>Abrupt normal changes will prevent portions of the mesh from producing a smooth subdivision.
+Instead, these portions with non-contiguous normals will be subdivided using the “Simple” subdivision method.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_normal-orientation-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_normal-orientation-1.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Comparison of good normals and bad normals.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_normal-orientation-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_subdivision-surface_normal-orientation-2.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Side view of image on the left.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A quick way to fix this is to <a class="reference internal" href="?p=modeling/meshes/editing/mesh/normals.html" data-mp="modeling/meshes/editing/mesh/normals.html"><span class="doc">Recalculate Normals</span></a>.
+If this does not work you may have to <a class="reference internal" href="?p=modeling/meshes/editing/mesh/normals.html" data-mp="modeling/meshes/editing/mesh/normals.html"><span class="doc">manually flip the normals</span></a>.</p>
+</section>
+</section>
+</section>

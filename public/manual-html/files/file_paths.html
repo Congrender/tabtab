@@ -1,0 +1,154 @@
+<section id="file-paths">
+<h1>File Paths</h1>
+<section id="path-templates">
+<span id="files-path-templates"></span><h2>Path Templates</h2>
+<p>Path templates substitute <em>template expressions</em> (written <code class="docutils literal notranslate"><span class="pre">{abcd}</span></code>, where
+“abcd” is a <em>variable</em> name) in a filepath when the path is used.</p>
+<p>For example, if the currently open blend file is <code class="docutils literal notranslate"><span class="pre">dance.blend</span></code> and the render
+output path is set to this:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>//my_render_dir/{blend_name}.png
+</pre></div>
+</div>
+<p>Then when rendering, Blender will treat the path as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>//my_render_dir/dance.png
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">{blend_name}</span></code> getting replaced by the <code class="docutils literal notranslate"><span class="pre">dance</span></code> from <code class="docutils literal notranslate"><span class="pre">dance.blend</span></code>.</p>
+<p>This substitution happens internally at time of use (e.g. while rendering), so
+the template syntax will remain as-is in the path field.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently path templates are only supported for the <strong>render output path</strong> in
+Scene properties and the output paths in the compositor’s <strong>File Output
+node</strong>. More filepaths will support templates in future releases.</p>
+</div>
+<section id="available-variables">
+<span id="files-built-in-variables"></span><h3>Available Variables</h3>
+<p>The following variables are currently available in template expressions.</p>
+<p>Available in all paths that support template expressions:</p>
+<dl class="field-list simple">
+<dt class="field-odd"><code class="docutils literal notranslate"><span class="pre">blend_name</span></code><span class="colon">:</span></dt>
+<dd class="field-odd"><p>The currently open blend file’s name (without the .blend).</p>
+</dd>
+<dt class="field-even"><code class="docutils literal notranslate"><span class="pre">blend_dir</span></code><span class="colon">:</span></dt>
+<dd class="field-even"><p>Path up to (but not including) the currently open blend file.</p>
+</dd>
+<dt class="field-odd"><code class="docutils literal notranslate"><span class="pre">blend_name_lib</span></code><span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like <code class="docutils literal notranslate"><span class="pre">blend_name</span></code>, except that for path properties on
+library-linked data-blocks it will be the name of the library blend file
+that the data-block comes from.</p>
+</dd>
+<dt class="field-even"><code class="docutils literal notranslate"><span class="pre">blend_dir_lib</span></code><span class="colon">:</span></dt>
+<dd class="field-even"><p>Like <code class="docutils literal notranslate"><span class="pre">blend_dir</span></code>, except that for path properties on
+library-linked data-blocks it will be the path to the library blend file
+that the data-block comes from.</p>
+</dd>
+</dl>
+<p>Available only in render output paths (including in the compositor File Output node):</p>
+<dl class="field-list simple">
+<dt class="field-odd"><code class="docutils literal notranslate"><span class="pre">fps</span></code><span class="colon">:</span></dt>
+<dd class="field-odd"><p>The frames per second of the current scene.</p>
+</dd>
+<dt class="field-even"><code class="docutils literal notranslate"><span class="pre">resolution_x</span> <span class="pre">/</span> <span class="pre">resolution_y</span></code><span class="colon">:</span></dt>
+<dd class="field-even"><p>The x and y resolution of the rendered image.
+This factors in the resolution scale as well, so if the scene resolution is
+1000x600 and the scale is 50%, then <code class="docutils literal notranslate"><span class="pre">resolution_x</span></code> and <code class="docutils literal notranslate"><span class="pre">resolution_y</span></code>
+will be 500 and 300, respectively.</p>
+</dd>
+<dt class="field-odd"><code class="docutils literal notranslate"><span class="pre">scene_name</span></code><span class="colon">:</span></dt>
+<dd class="field-odd"><p>Name of the current scene.</p>
+</dd>
+<dt class="field-even"><code class="docutils literal notranslate"><span class="pre">camera_name</span></code><span class="colon">:</span></dt>
+<dd class="field-even"><p>Name of the current render camera.</p>
+</dd>
+</dl>
+<p>Available only in path properties on a node:</p>
+<dl class="field-list simple">
+<dt class="field-odd"><code class="docutils literal notranslate"><span class="pre">node_name</span></code><span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the node that the path property is on.</p>
+</dd>
+</dl>
+<p>When you’re inside a <a class="reference internal" href="?p=projects/index.html#projects-index" data-mp="projects/index.html"><span class="std std-ref">Blender Project</span></a> you additionally have access to
+<a class="reference internal" href="?p=projects/project_variables.html#projects-variables" data-mp="projects/project_variables.html"><span class="std std-ref">Project Variables</span></a></p>
+</section>
+<section id="syntax">
+<h3>Syntax</h3>
+<p>A basic template expression simply wraps a variable name with curly braces:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dance_{fps}.png
+</pre></div>
+</div>
+<section id="format-specifiers">
+<span id="files-path-templates-specifiers"></span><h4>Format Specifiers</h4>
+<p>Template expressions can also include a format specifier.
+Format specifiers instruct Blender how to format the substituted value.
+They are written after a separating colon, like this:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dance_{fps:FORMAT}.png
+</pre></div>
+</div>
+<p>Format specifiers currently can only be used with variables that represent
+numerical values, not string values. The available format specifiers are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dance_{fps:###}.png</span></code>: format as an integer with at least 3 digits.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dance_{fps:.###}.png</span></code>: format as a floating point number with exactly 3
+digits after the decimal point.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dance_{fps:###.##}.png</span></code>: format as a floating point number with at least 3
+digits for the integer part and exactly 2 digits for the fractional part.</p></li>
+</ul>
+<p>In all cases, the number of hash symbols (<code class="docutils literal notranslate"><span class="pre">#</span></code>) indicates the desired number of
+digits.</p>
+<p>For example, if the fps is 29.97, then:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dance_{fps:###}.png</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">dance_030.png</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dance_{fps:.###}.png</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">dance_29.970.png</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dance_{fps:###.##}.png</span></code> -&gt;  -&gt; <code class="docutils literal notranslate"><span class="pre">dance_029.97.png</span></code></p></li>
+</ul>
+<p>Note that the values are properly rounded for the given number of digits.</p>
+<p>If no format specification is given, default formatting for the named variable
+is used (e.g. floating point for fps, integer for resolution).</p>
+</section>
+</section>
+<section id="escape-sequences">
+<h3>Escape Sequences</h3>
+<p>Because <code class="docutils literal notranslate"><span class="pre">{</span></code> and <code class="docutils literal notranslate"><span class="pre">}</span></code> are used for template expressions in paths that support
+them, when a literal <code class="docutils literal notranslate"><span class="pre">{</span></code> or <code class="docutils literal notranslate"><span class="pre">}</span></code> is desired in such a path they must be
+escaped by writing them double:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">{{</span></code> translates to a single <code class="docutils literal notranslate"><span class="pre">{</span></code> in the final path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">}}</span></code> translates to a single <code class="docutils literal notranslate"><span class="pre">}</span></code> in the final path.</p></li>
+</ul>
+<p>For example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">my_weird}}_{{path.png</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">my_weird}_{path.png</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">//my_render_{{dir}}/{blend_name}.png</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">//my_render_{dir}/dance.png</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">//my_render_dir/{{{blend_name}}}.png</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">//my_render_dir/{dance}.png</span></code></p></li>
+</ul>
+</section>
+<section id="errors">
+<h3>Errors</h3>
+<p>Paths that support templates can have template errors, which prevent the
+path from being processed.</p>
+<p>For example, in the following path:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>//my_render_dir/{blend_name.png
+</pre></div>
+</div>
+<p>The expression <code class="docutils literal notranslate"><span class="pre">{blend_name</span></code> isn’t properly closed, which will result in an
+error.</p>
+<p>When there are template errors in a path, the path field will be highlighted red
+in the UI:</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/files_file_paths-invalid_path_template.png" />
+</figure>
+<p>Hovering over the path field will pop up a tooltip that contains a list of the
+template errors encountered in that path:</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/files_file_paths-invalid_path_template_tooltip.png" />
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the path, template errors may prevent certain actions. For
+example, if there are errors in the render output path, then rendering an
+animation will fail with an error message indicating the path errors.</p>
+</div>
+</section>
+</section>
+</section>

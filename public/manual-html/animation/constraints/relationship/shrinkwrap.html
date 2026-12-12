@@ -1,0 +1,123 @@
+<section id="shrinkwrap-constraint">
+<span id="bpy-types-shrinkwrapconstraint"></span><span id="index-0"></span><h1>Shrinkwrap Constraint</h1>
+<p>The <em>Shrinkwrap</em> constraint snaps an object or bone to the surface of a mesh. It’s similar
+to the <a class="reference internal" href="?p=modeling/modifiers/deform/shrinkwrap.html" data-mp="modeling/modifiers/deform/shrinkwrap.html"><span class="doc">Shrinkwrap Modifier</span></a>, which snaps every vertex of a mesh to
+the surface of another.</p>
+<p>Like other constraints, the <em>Shrinkwrap</em> constraint ignores the geometry of its owner object
+and purely works with its <a class="reference internal" href="?p=scene_layout/object/origin.html" data-mp="scene_layout/object/origin.html"><span class="doc">origin</span></a>. This means that, if the
+origin is at the object’s center, the object will clip into the target mesh instead of sitting
+on its surface. This can be mitigated with the <em>Distance</em> setting.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_shrinkwrap_panel.png" />
+<figcaption>
+<p><span class="caption-text">Shrinkwrap constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The mesh object to snap to.</p>
+</dd>
+<dt>Distance</dt><dd><p>How far to stay away from the surface.</p>
+</dd>
+<dt>Mode</dt><dd><p>How to find the point to snap to.</p>
+<dl class="field-list">
+<dt class="field-odd">Nearest Surface Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to the surface point that’s closest to the constraint owner’s original location.</p>
+</dd>
+<dt class="field-even">Project<span class="colon">:</span></dt>
+<dd class="field-even"><p>Project the owner’s original location along a certain axis and snap to the first
+intersection with the target surface. See <a class="reference internal" href="#project-mode-settings">Project Mode Settings</a>.</p>
+</dd>
+<dt class="field-odd">Nearest Vertex<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to the mesh vertex that’s closest to the owner’s original location.</p>
+</dd>
+<dt class="field-even">Target Normal Project<span class="colon">:</span></dt>
+<dd class="field-even"><p>Snap to the nearest surface point that, if projected along its normal, intersects
+the constraint owner’s original location.</p>
+<p>This mode produces better results than <em>Nearest Surface Point</em> but is also slower to
+calculate. In addition, the surface normal is obtained by interpolating the surrounding
+vertex normals, which may not match the expected normal if the mesh uses flat shading.</p>
+</dd>
+</dl>
+</dd>
+<dt>Snap Mode</dt><dd><p>Determines how the <em>Distance</em> offset is applied.</p>
+<dl class="field-list simple">
+<dt class="field-odd">On Surface<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to the point that’s <em>Distance</em> away from the surface and is on the same side
+as the owner’s original location: if the owner was previously outside the mesh,
+it stays outside, and if it was inside, it stays inside.</p>
+</dd>
+<dt class="field-even">Outside Surface<span class="colon">:</span></dt>
+<dd class="field-even"><p>Snap to the point that’s <em>Distance</em> away from the surface and is on the outside,
+regardless of where the owner was originally.</p>
+</dd>
+<dt class="field-odd">Above Surface<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like <em>Outside Surface</em>, but applies the offset along the interpolated surface normal.
+(The other modes apply it along the line between the constraint owner’s original location
+and the snapping point on the target surface).</p>
+</dd>
+<dt class="field-even">Inside<span class="colon">:</span></dt>
+<dd class="field-even"><p>“Shrinks” the mesh by <em>Distance</em> and traps the owner inside it. (If the owner was already
+inside the shrunk volume, the constraint does nothing.)</p>
+</dd>
+<dt class="field-odd">Outside<span class="colon">:</span></dt>
+<dd class="field-odd"><p>“Inflates” the mesh by <em>Distance</em> and pushes the owner out of it. (If the owner was already
+outside the inflated volume, the constraint does nothing.)</p>
+</dd>
+</dl>
+<p>The <em>Inside</em> and <em>Outside</em> modes can be used for very crude collision detection. Because
+they only check the closest face of the target mesh, they won’t give the expected result
+near sharp corners.</p>
+<p>If <em>Mode</em> is set to <em>Nearest Vertex</em>, this setting is not available and the constraint
+owner is simply snapped to the nearest location that’s <em>Distance</em> away from the nearest
+vertex, regardless of any surface normals.</p>
+</dd>
+<dt>Align To Normal</dt><dd><p>Aligns the specified local axis of the owner to the interpolated surface normal of the target.
+This is done using a <a class="reference internal" href="?p=glossary/index.html#term-Swing" data-mp="glossary/index.html"><span class="xref std std-term">swing</span></a> rotation.</p>
+<p>Not available for the <em>Nearest Vertex</em> mode.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+<section id="project-mode-settings">
+<h3>Project Mode Settings</h3>
+<dl class="simple">
+<dt>Project Axis</dt><dd><p>The axis and direction to project along. If no intersection is found, the owner’s location is left unchanged.</p>
+</dd>
+<dt>Space</dt><dd><p>Coordinate space for the projection axis.</p>
+</dd>
+<dt>Distance</dt><dd><p>Distance cutoff after which projection is assumed to have failed, leaving the location unchanged.
+A value of 0 means there’s no limit.</p>
+</dd>
+<dt>Project Opposite</dt><dd><p>Also project in the opposite direction (along the same axis).</p>
+</dd>
+<dt>Face Cull</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Off<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to the first encountered face regardless of its normal.</p>
+</dd>
+<dt class="field-even">Front<span class="colon">:</span></dt>
+<dd class="field-even"><p>Don’t snap if the projection hit the front side of a face (specifically, if the normal of
+the face points towards the constraint owner). In general, this means the owner will
+get snapped to the surface if it’s inside the target mesh, and keep its original location otherwise.</p>
+</dd>
+<dt class="field-odd">Back<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Don’t snap if the projection hit the back side of a face (specifically, if the normal of
+the face points away from the constraint owner). In general, this means the owner will get
+snapped to the surface if it’s outside the target mesh, and keep its original location otherwise.</p>
+</dd>
+<dt class="field-even">Invert Cull<span class="colon">:</span></dt>
+<dd class="field-even"><p>If <em>Project Opposite</em> is enabled and an intersection is found in this opposite direction,
+use the opposite <em>Face Cull</em> option (so <em>Back</em> if <em>Front</em> was chosen and vice versa).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/41a7d6c3-5bd2-450e-a49e-67edf078fe3a?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

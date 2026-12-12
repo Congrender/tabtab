@@ -1,0 +1,132 @@
+<section id="file-output-node">
+<span id="bpy-types-compositornodeoutputfile"></span><span id="index-0"></span><h1>File Output Node</h1>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeOutputFile.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="File Output Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeOutputFile.webp" style="width: 220px;" />
+</a>
+</figure>
+<p>The <em>File Output</em> node writes one or more images to disk during rendering or compositing.
+Each connected input is saved to the specified directory and filename,
+with the frame number appended to create a sequence.
+For example: <code class="docutils literal notranslate"><span class="pre">{Directory}/{File</span> <span class="pre">Name}{Socket</span> <span class="pre">Name}{frame</span> <span class="pre">number}.{extension}</span></code>.</p>
+<p>This node can be used to:</p>
+<ul class="simple">
+<li><p>Automatically save the final image after a render.</p></li>
+<li><p>Save intermediate results from anywhere in the node tree.</p></li>
+<li><p>Export multiple render passes or processed outputs directly to files.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>Use the <em>File Output</em> node to save raw passes or intermediate steps without overwriting the main render result.</p></li>
+<li><p>Combine with the <a class="reference internal" href="?p=compositing/types/mask/cryptomatte.html" data-mp="compositing/types/mask/cryptomatte.html"><span class="doc">Cryptomatte Node</span></a>
+or other utility passes to export custom data for compositing pipelines.</p></li>
+<li><p>Particularly useful in production pipelines where multiple outputs are needed per render.</p></li>
+<li><p>Both the <code class="docutils literal notranslate"><span class="pre">File</span> <span class="pre">Name</span></code> and the <code class="docutils literal notranslate"><span class="pre">Image</span></code> names (when saving multiple images) can contain <code class="docutils literal notranslate"><span class="pre">####</span></code> to force the
+frame number to appear in a specific place in the filename. This also has the effect that a single render will
+have the frame number embedded. The frame number will be padded with zeros to fill the number of <code class="docutils literal notranslate"><span class="pre">#</span></code>
+characters.</p></li>
+</ul>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>By default, the node has no input sockets.
+Inputs can be added by dragging an output from another node onto the blank socket area,
+or by adding new inputs in the <em>Images/Layers</em> panel.</p>
+<p>Each input corresponds to an image that will be written to disk.</p>
+<p>When the <em>Media Type</em> is set to <em>Image</em>, input names are also used to construct
+subdirectories:</p>
+<ul class="simple">
+<li><p>If an input name contains a slash character (<code class="docutils literal notranslate"><span class="pre">/</span></code> or <code class="docutils literal notranslate"><span class="pre">\</span></code>),
+the path is interpreted as a directory hierarchy.</p></li>
+<li><p>Any missing directories are created automatically during output.</p></li>
+</ul>
+<p>This allows organizing outputs into folders directly from the node setup,
+for example: <code class="docutils literal notranslate"><span class="pre">passes/diffuse</span></code> or <code class="docutils literal notranslate"><span class="pre">masks/object_01</span></code>.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Directory</dt><dd><p>The base output directory.</p>
+</dd>
+<dt>File Name</dt><dd><p>The base name of the file.
+The final filename may also include frame numbers or layer names depending on the settings.</p>
+</dd>
+<dt>Media Type</dt><dd><p>Determines how multiple inputs are stored:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Image<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Saves each input as a separate image file.
+Each input can use its own image format settings.</p>
+</dd>
+<dt class="field-even">Multi-Layer EXR<span class="colon">:</span></dt>
+<dd class="field-even"><p>Saves all inputs together in a single multi-layer OpenEXR file.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="node-format">
+<h3>Node Format</h3>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Node ‣ Properties ‣ Node Format</span></p>
+</dd>
+</dl>
+</div>
+<p>This panel controls file format and encoding options, depending on the <em>Media Type</em>:</p>
+<ul class="simple">
+<li><p><strong>Image</strong>: Controls the default format and encoding for all outputs.
+To override settings for an individual output, enable <em>Override Node Format</em> in the <em>Images/Layers</em> panel.
+See <a class="reference internal" href="?p=files/media/image_formats.html#bpy-types-imageformatsettings" data-mp="files/media/image_formats.html"><span class="std std-ref">Images Settings</span></a> for details on supported formats and options.</p></li>
+<li><p><strong>Multi-Layer EXR</strong>: See <a class="reference internal" href="?p=files/media/image_formats.html#files-images-openexr" data-mp="files/media/image_formats.html"><span class="std std-ref">OpenEXR</span></a> for EXR-specific settings.</p></li>
+</ul>
+</section>
+<section id="images-layers">
+<span id="bpy-ops-node-file-output-item"></span><h3>Images/Layers</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Node ‣ Properties ‣ Images/Layers</span></p>
+</dd>
+</dl>
+</div>
+<p>Lists all input sockets of the node.
+The name of each input socket is used to construct the final file name.</p>
+<p>When saving individual images, each output can be renamed and will be written to disk
+using either the global <em>Node Format</em> settings or its own overridden settings.
+When using <em>Multi-Layer EXR</em>, each input is stored as a separate layer within the file.</p>
+<dl class="simple" id="bpy-types-nodecompositorfileoutputitem-override-node-format">
+<dt>Override Node Format</dt><dd><p>Allows the selected output to use a custom format instead of the global <em>Node Format</em>.</p>
+</dd>
+</dl>
+<section id="item-format">
+<h4>Item Format</h4>
+<p>When <em>Override Node Format</em> is enabled, this panel controls the format and encoding options
+for the selected output image.
+See <a class="reference internal" href="?p=files/media/image_formats.html#bpy-types-imageformatsettings" data-mp="files/media/image_formats.html"><span class="std std-ref">Images Settings</span></a> for details.</p>
+</section>
+</section>
+<section id="output-paths">
+<h3>Output Paths</h3>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Node ‣ Properties ‣ Output Paths</span></p>
+</dd>
+</dl>
+</div>
+<p>Displays the final file path and extension for each input/layer, based on current settings.
+This helps verify that outputs are named and organized correctly.</p>
+<dl class="simple" id="bpy-types-compositornodeoutputfile-use-file-extension">
+<dt>File Extensions</dt><dd><p>Add the file format extensions to the saved file name (eg: filename + .jpg).</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>This node has no output sockets.</p>
+</section>
+</section>

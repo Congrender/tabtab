@@ -1,0 +1,270 @@
+<section id="how-to-create-extensions">
+<span id="index-0"></span><span id="extensions-getting-started"></span><h1>How to Create Extensions</h1>
+<p>Creating an extension takes only a few steps:</p>
+<ol class="arabic simple">
+<li><p>Open the directory containing the add-on code or theme file.</p></li>
+<li><p>Add a <a class="reference external" href="#manifest">blender_manifest.toml</a>  file with all the required meta-data <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">maintainer,</span> <span class="pre">...)</span></code>.</p></li>
+<li><p>Use the <a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extension-build" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">Blender command-line tool</span></a> to build the extension .zip file.</p></li>
+</ol>
+<p>How to publish to the <a class="reference external" href="https://extensions.blender.org" target="_blank" rel="noopener">Blender Extensions Platform</a>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=editors/preferences/extensions.html#prefs-extensions-install" data-mp="editors/preferences/extensions.html"><span class="std std-ref">Install from Disk</span></a> to test if everything is working well.</p></li>
+<li><p><a class="reference external" href="https://extensions.blender.org/submit/" target="_blank" rel="noopener">Upload the .zip file</a> (this step requires Blender ID).</p></li>
+</ul>
+<p>The extension will be held for <a class="reference external" href="https://extensions.blender.org/approval-queue/" target="_blank" rel="noopener">review</a>,
+and published once the moderation team approves it.</p>
+<section id="extension-files">
+<h2>Extension files</h2>
+<p>An extension is shared as a <code class="docutils literal notranslate"><span class="pre">.zip</span></code> archive containing a manifest file and other files.
+The expected files depend on the extension type.</p>
+<section id="add-on-extension">
+<h3>Add-on extension</h3>
+<p><a class="reference internal" href="?p=advanced/extensions/addons.html#extensions-addons" data-mp="advanced/extensions/addons.html"><span class="std std-ref">Add-ons</span></a> need at least the manifest and an <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file,
+while more complex add-ons have a few different .py files or wheels together.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_extension-0.0.1.zip
+├─ __init__.py
+├─ blender_manifest.toml
+└─ (...)
+</pre></div>
+</div>
+</section>
+<section id="theme-extension">
+<h3>Theme extension</h3>
+<p>A theme extension only needs the manifest and the .xml theme file.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_extension-0.0.1.zip
+├─ blender_manifest.toml
+└─ theme.xml
+</pre></div>
+</div>
+</section>
+<section id="asset-library-extension">
+<h3>Asset library extension</h3>
+<p>An <a class="reference internal" href="?p=advanced/extensions/asset_libraries.html#extensions-asset-libraries" data-mp="advanced/extensions/asset_libraries.html"><span class="std std-ref">asset library</span></a> extension only needs the manifest,
+the assets are hosted online.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_extension-0.0.1.zip
+└─ blender_manifest.toml
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Extensions can optionally have all its files inside a folder (inside the archive).
+This is a common behavior when saving a repository as ZIP from version-control platforms.</p>
+</div>
+</section>
+</section>
+<section id="manifest">
+<span id="extensions-manifest"></span><h2>Manifest</h2>
+<p>A manifest is a file with all the meta-data required for an extension to be processed.
+This example is a good starting point to the <code class="docutils literal notranslate"><span class="pre">blender_manifest.toml</span></code> that should be inside the <code class="docutils literal notranslate"><span class="pre">.zip</span></code>.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">schema_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span>
+<span class="c1"># Example of manifest file for a Blender extension</span>
+<span class="c1"># Change the values according to your extension</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;my_example_extension&quot;</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;My Example Extension&quot;</span>
+<span class="n">tagline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;This is another extension&quot;</span>
+<span class="n">maintainer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Developer name&quot;</span>
+<span class="c1"># Supported types: &quot;add-on&quot;, &quot;asset-library&quot;, &quot;theme&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;add-on&quot;</span>
+<span class="c1"># # Optional: link to documentation, support (public bug tracker), source files, etc.</span>
+<span class="c1"># website = &quot;https://extensions.blender.org/add-ons/my-example-package/&quot;</span>
+<span class="c1"># support = &quot;https://projects.blender.org/user/my-example-package/issues&quot;</span>
+<span class="c1"># # Optional: tag list defined by Blender and server, see:</span>
+<span class="c1"># # https://docs.blender.org/manual/en/latest/advanced/extensions/tags.html</span>
+<span class="c1"># tags = [&quot;Animation&quot;, &quot;Sequencer&quot;]</span>
+<span class="n">blender_version_min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;4.2.0&quot;</span>
+<span class="c1"># # Optional: Blender version that the extension does not support, earlier versions are supported.</span>
+<span class="c1"># # This can be omitted and defined later on the extensions platform if an issue is found.</span>
+<span class="c1"># blender_version_max = &quot;5.1.0&quot;</span>
+<span class="c1"># License conforming to https://spdx.org/licenses/ (use &quot;SPDX: prefix)</span>
+<span class="c1"># https://docs.blender.org/manual/en/latest/advanced/extensions/licenses.html</span>
+<span class="n">license</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">&quot;SPDX:GPL-3.0-or-later&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="c1"># # Optional: required by some licenses.</span>
+<span class="c1"># copyright = [</span>
+<span class="c1">#   &quot;2002-2024 Developer Name&quot;,</span>
+<span class="c1">#   &quot;1998 Company Name&quot;,</span>
+<span class="c1"># ]</span>
+<span class="c1"># # Optional: list of supported platforms. If omitted, the extension will be available in all operating systems.</span>
+<span class="c1"># platforms = [&quot;windows-x64&quot;, &quot;macos-arm64&quot;, &quot;linux-x64&quot;]</span>
+<span class="c1"># # Other supported platforms: &quot;windows-arm64&quot;, &quot;macos-x64&quot;</span>
+<span class="c1"># # Optional: bundle 3rd party Python modules.</span>
+<span class="c1"># # https://docs.blender.org/manual/en/latest/advanced/extensions/python_wheels.html</span>
+<span class="c1"># wheels = [</span>
+<span class="c1">#   &quot;./wheels/hexdump-3.3-py3-none-any.whl&quot;,</span>
+<span class="c1">#   &quot;./wheels/jsmin-3.0.1-py3-none-any.whl&quot;,</span>
+<span class="c1"># ]</span>
+<span class="c1"># # Required when `type = &quot;asset-library&quot;`, not allowed otherwise.</span>
+<span class="c1"># # Asset library extensions need `blender_version_min = &quot;5.3.0&quot;` or newer.</span>
+<span class="c1"># # https://docs.blender.org/manual/en/latest/advanced/extensions/asset_libraries.html</span>
+<span class="c1"># [asset_library]</span>
+<span class="c1"># remote_url = &quot;https://example.com/my-assets/&quot;</span>
+<span class="c1"># # Optional: add-ons can list which resources they will require:</span>
+<span class="c1"># # * files (for access of any filesystem operations)</span>
+<span class="c1"># # * network (for internet access)</span>
+<span class="c1"># # * clipboard (to read and/or write the system clipboard)</span>
+<span class="c1"># # * camera (to capture photos and videos)</span>
+<span class="c1"># # * microphone (to capture audio)</span>
+<span class="c1"># #</span>
+<span class="c1"># # If using network, remember to also check `bpy.app.online_access`</span>
+<span class="c1"># # https://docs.blender.org/manual/en/latest/advanced/extensions/addons.html#internet-access</span>
+<span class="c1"># #</span>
+<span class="c1"># # For each permission it is important to also specify the reason why it is required.</span>
+<span class="c1"># # Keep this a single short sentence without a period (.) at the end.</span>
+<span class="c1"># # For longer explanations use the documentation or detail page.</span>
+<span class="c1">#</span>
+<span class="c1"># [permissions]</span>
+<span class="c1"># network = &quot;Need to sync motion-capture data to server&quot;</span>
+<span class="c1"># files = &quot;Import/export FBX from/to disk&quot;</span>
+<span class="c1"># clipboard = &quot;Copy and paste bone transforms&quot;</span>
+<span class="c1"># # Optional: advanced build settings.</span>
+<span class="c1"># # https://docs.blender.org/manual/en/latest/advanced/command_line/extension_arguments.html#command-line-args-extension-build</span>
+<span class="c1"># [build]</span>
+<span class="c1"># # These are the default build excluded patterns.</span>
+<span class="c1"># # You only need to edit them if you want different options.</span>
+<span class="c1"># paths_exclude_pattern = [</span>
+<span class="c1">#   &quot;__pycache__/&quot;,</span>
+<span class="c1">#   &quot;/.git/&quot;,</span>
+<span class="c1">#   &quot;/*.zip&quot;,</span>
+<span class="c1"># ]</span>
+</pre></div>
+</div>
+<dl>
+<dt>Required values:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">blender_version_min<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Minimum supported Blender version - use at least <code class="docutils literal notranslate"><span class="pre">4.2.0</span></code>.</p>
+</dd>
+<dt class="field-even">id<span class="colon">:</span></dt>
+<dd class="field-even"><p>Unique identifier for the extension.</p>
+</dd>
+<dt class="field-odd">license<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of <a class="reference internal" href="?p=advanced/extensions/licenses.html#extensions-licenses" data-mp="advanced/extensions/licenses.html"><span class="std std-ref">licenses</span></a>,
+use <a class="reference external" href="https://spdx.org/licenses/" target="_blank" rel="noopener">SPDX license identifier</a>.</p>
+</dd>
+<dt class="field-even">maintainer<span class="colon">:</span></dt>
+<dd class="field-even"><p>Maintainer of the extension.</p>
+</dd>
+<dt class="field-odd">name<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Complete name of the extension.</p>
+</dd>
+<dt class="field-even">schema_version<span class="colon">:</span></dt>
+<dd class="field-even"><p>Internal version of the file format - use <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>.</p>
+</dd>
+<dt class="field-odd">tagline<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One-line short description, up to 64 characters - cannot end with punctuation.</p>
+</dd>
+<dt class="field-even">type<span class="colon">:</span></dt>
+<dd class="field-even"><p>“add-on”, “asset-library”, “theme”.</p>
+</dd>
+<dt class="field-odd">version<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Version of the extension - must follow <a class="reference external" href="https://semver.org/" target="_blank" rel="noopener">semantic versioning</a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Optional values:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">blender_version_max<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Blender version that the extension does not support, earlier versions are supported.</p>
+</dd>
+<dt class="field-even">website<span class="colon">:</span></dt>
+<dd class="field-even"><p>Website for the extension.</p>
+</dd>
+<dt class="field-odd">copyright<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Some licenses require a copyright, copyrights must be “Year Name” or “Year-Year Name”.</p>
+</dd>
+<dt class="field-even">tags<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of tags. See the <a class="reference internal" href="?p=advanced/extensions/tags.html#extensions-tags" data-mp="advanced/extensions/tags.html"><span class="std std-ref">list of available tags</span></a>.</p>
+</dd>
+<dt class="field-odd">platforms<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of supported platforms. If omitted, the extension will be available in all operating systems.
+The available options are
+[“windows-x64”, “windows-arm64”, “macos-x64”, “macos-arm64”, “linux-x64”]</p>
+</dd>
+<dt class="field-even">wheels<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of relative file-paths <a class="reference internal" href="?p=advanced/extensions/python_wheels.html#extensions-python-wheels" data-mp="advanced/extensions/python_wheels.html"><span class="std std-ref">Python Wheels</span></a>.</p>
+</dd>
+<dt class="field-odd">permissions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Add-ons can list which resources they require. The available options are
+<em>files</em>, <em>network</em>, <em>clipboard</em>, <em>camera</em>, <em>microphone</em>.
+Each permission should be followed by an explanation (short single-sentence, up to 64 characters, with no end
+punctuation).</p>
+</dd>
+</dl>
+</dd>
+<dt>Required values for “asset-library”:</dt><dd><dl class="field-list simple">
+<dt class="field-odd">asset_library<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Table with the <code class="docutils literal notranslate"><span class="pre">remote_url</span></code> of the library, see <a class="reference internal" href="?p=advanced/extensions/asset_libraries.html#extensions-asset-libraries" data-mp="advanced/extensions/asset_libraries.html"><span class="std std-ref">Asset Libraries</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Optional values for “build”:</dt><dd><p>These values are only used by the <a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extension-build" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">build</span></a> sub-command.</p>
+<dl class="field-list">
+<dt class="field-odd">paths<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A list of file-paths relative to the manifest to include when building the package.</p>
+</dd>
+<dt class="field-even">paths_exclude_pattern<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of file-path patterns to exclude include when building the package.</p>
+<p>The pattern matching is compatible with <a class="reference external" href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener">gitignore</a>.</p>
+<p>Note that setting this value isn’t supported when <code class="docutils literal notranslate"><span class="pre">paths</span></code> is also declared.</p>
+</dd>
+</dl>
+<p>If the <code class="docutils literal notranslate"><span class="pre">[build]</span></code> table isn’t declared the following default is used:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[build]</span>
+<span class="n">paths_exclude_pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">&quot;__pycache__/&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;.git&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">&quot;*.zip&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</dd>
+<dt>Reserved:</dt><dd><p>These values <strong>must not</strong> be declared in a TOML and are reserved for internal use.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[build.generated]</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All the values present in the manifest file must be filled
+(i.e., cannot be empty, nor text <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, nor list <code class="docutils literal notranslate"><span class="pre">[]</span></code>).</p>
+<p>If you don’t want to set one of the optional values just exclude it from the manifest altogether.</p>
+</div>
+</section>
+<section id="command-line">
+<h2>Command-line</h2>
+<p>Extensions can be built, validated &amp; installed via command-line.</p>
+<section id="build">
+<h3>Build</h3>
+<p>To build the package defined in the current directory use the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>--command<span class="w"> </span>extension<span class="w"> </span>build
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extension-build" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">build</span></a> docs.</p>
+</section>
+<section id="validate">
+<h3>Validate</h3>
+<p>To validate the manifest without building the package:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>--command<span class="w"> </span>extension<span class="w"> </span>validate
+</pre></div>
+</div>
+<p>You may also validate a package without having to extract it first.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>--command<span class="w"> </span>extension<span class="w"> </span>validate<span class="w"> </span>add-on-package.zip
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extension-validate" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">validate</span></a> docs.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extensions" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">Extensions Command Line Arguments</span></a>.</p>
+</div>
+</section>
+<section id="publish">
+<h3>Publish</h3>
+<p>To automate the publishing of updates on the Extension Platform check the <a class="reference external" href="https://developer.blender.org/docs/features/extensions/ci_cd/" target="_blank" rel="noopener">CI/CD documentation</a>.</p>
+</section>
+</section>
+<section id="third-party-extension-sites">
+<h2>Third party extension sites</h2>
+<p>If you want to host the extensions yourself, see the <a class="reference internal" href="?p=advanced/extensions/creating_repository/index.html#extensions-create-repo-index" data-mp="advanced/extensions/creating_repository/index.html"><span class="std std-ref">Creating an Extensions Repository</span></a> docs.</p>
+</section>
+</section>

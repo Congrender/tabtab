@@ -1,0 +1,136 @@
+<section id="accumulate-field-node">
+<span id="bpy-types-geometrynodeaccumulatefield"></span><span id="index-0"></span><h1>Accumulate Field Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Accumulate Field Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeAccumulateField.webp" />
+</figure>
+<p>The <em>Accumulate Field</em> node counts a running total of its input values, in the order defined
+by the geometry’s <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">indices</span></a>. The node’s essential
+operation is just addition, but instead of only outputting the final total, it outputs the current
+value at every element.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Value</dt><dd><p>The values to be accumulated.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>When accumulating integer values, be careful to make sure that there are not
+too many large values. The maximum integer that Blender stores internally is
+around 2 billion. After that, values may wrap around and become negative.
+See <a class="reference external" href="https://en.wikipedia.org/wiki/Integer_%28computer_science%29" target="_blank" rel="noopener">Wikipedia</a>
+for more information.</p>
+</div>
+</dd>
+<dt>Group Index</dt><dd><p>An index used to group values together for multiple separate accumulations.
+This can be thought of as a choice of the “bin” in which to place each value.
+This input has no effect when it is only a single value.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The node will accumulate a <em>Float</em> field.</p>
+</dd>
+<dt class="field-even">Integer<span class="colon">:</span></dt>
+<dd class="field-even"><p>The node will accumulate an <em>Integer</em> field.</p>
+</dd>
+<dt class="field-odd">Vector<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The node will accumulate a <em>Vector</em> field.</p>
+</dd>
+<dt class="field-even">Transform<span class="colon">:</span></dt>
+<dd class="field-even"><p>The node will accumulate a <em>Matrix</em> field.</p>
+</dd>
+</dl>
+</dd>
+<dt>Domain</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute domain</span></a> used for accumulation
+and for evaluation of the <em>Value</em> input.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Leading</dt><dd><p>The running total of values in the corresponding group, starting at the first value.</p>
+</dd>
+<dt>Trailing</dt><dd><p>The running total of values in the corresponding group, starting at zero.</p>
+</dd>
+<dt>Total</dt><dd><p>The total of all the values in the corresponding group.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="table">
+<h3>Table</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Group Index</p></th>
+<th class="head"><p>Leading</p></th>
+<th class="head"><p>Trailing</p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>7</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>7</p></td>
+<td><p>4</p></td>
+<td><p>1</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>7</p></td>
+<td><p>6</p></td>
+<td><p>4</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>3</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+<td><p>3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A few examples of input values and the node’s results. One important take-away from this table
+is that the specific values for the <em>Group Input</em> do not matter; it only matters that the
+values are shared between elements.</p>
+</section>
+<section id="stacking-boxes">
+<h3>Stacking Boxes</h3>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_utilities_accumulate-field_box-stack.png" />
+</figure>
+<p>Here, the node is used in combination with the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/random_value.html" data-mp="modeling/geometry_nodes/utilities/random_value.html"><span class="doc">Random Value Node</span></a>
+to create a stack of randomly scaled boxes. The <em>Group Index</em> input is not used, because all boxes
+are meant to be in the same stack.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_utilities_accumulate-field_box-stack-2.png" />
+</figure>
+<p>A slightly more complicated version of the previous example,
+using the <em>Group Index</em> input to create three separate stacks.</p>
+</section>
+</section>
+</section>

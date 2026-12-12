@@ -1,0 +1,118 @@
+<section id="viewer-node">
+<span id="bpy-types-geometrynodeviewer"></span><span id="index-0"></span><h1>Viewer Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="The Viewer node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeViewer.webp" />
+</figure>
+<p>The <em>Viewer</em> node allows viewing data from inside a geometry node group in both the
+<a class="reference internal" href="?p=editors/spreadsheet.html" data-mp="editors/spreadsheet.html"><span class="doc">Spreadsheet Editor</span></a> and the 3D Viewport.</p>
+<p>Any geometry or attribute connected to the viewer can be visualized in the viewport,
+and its evaluated attribute values can be inspected in the spreadsheet.
+Other data can also be viewed and inspected such as scalar values and grids by showing them in the spreadsheet.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Viewer</em> node cannot be used in the <a class="reference internal" href="?p=modeling/geometry_nodes/tools.html#tool-context" data-mp="modeling/geometry_nodes/tools.html"><span class="std std-ref">Tool context</span></a>—only in the <em>Modifier</em> context.</p>
+</div>
+<section id="usage">
+<h2>Usage</h2>
+<section id="activation-and-deactivation">
+<h3>Activation and Deactivation</h3>
+<p>Use <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on any node or socket to connect it to the active viewer.</p>
+<p id="bpy-types-spaceview3d-show-viewer">In the viewport <em>View</em> menu, the <em>Viewer Node</em> option can toggle the visibility of
+all viewer visualizations, allowing you to compare the evaluated result with the final object output.</p>
+</section>
+<section id="keyboard-shortcuts">
+<h3>Keyboard Shortcuts</h3>
+<p>The Viewer node system provides shortcuts to quickly assign and activate viewers:</p>
+<ul class="simple">
+<li><p><strong>Assign Shortcut</strong> (<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">1</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">2</kbd>, etc.):
+Select a viewer node and press a shortcut to assign it to that number.
+The assigned number appears in the upper-right corner of the node.</p></li>
+<li><p><strong>Activate Viewer</strong> (<kbd class="kbd docutils literal notranslate">1</kbd>, <kbd class="kbd docutils literal notranslate">2</kbd>, etc.):
+Press the assigned number key to activate the corresponding viewer node.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only number keys (<kbd class="kbd docutils literal notranslate">1</kbd> - <kbd class="kbd docutils literal notranslate">9</kbd>) are supported.</p>
+</div>
+</section>
+<section id="viewing-single-socket-values">
+<h3>Viewing Single Socket Values</h3>
+<p>In addition to using the Viewer node, single-value sockets can display their evaluated values
+directly within the node editor.
+When enabled, the current evaluated value is shown beside the socket input, making it easy
+to inspect and debug data flow without connecting a Viewer node.</p>
+<p>This feature is available for scalar and small data types, such as <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, or <em>Vector</em> sockets.</p>
+<p>When viewing data-block values, the Viewer node displays the data-block’s name along with its
+icon, making it easy to identify the referenced data-block.</p>
+<p>For <a class="reference internal" href="?p=scene_layout/collections/index.html" data-mp="scene_layout/collections/index.html"><span class="doc">Collections</span></a>, the assigned
+<a class="reference internal" href="?p=scene_layout/collections/introduction.html#scene-layout-collections-color-tagging" data-mp="scene_layout/collections/introduction.html"><span class="std std-ref">color tag</span></a> is also displayed.</p>
+<p>The displayed values update interactively as the node tree evaluates or parameters change.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Complex data types such as geometry or grids cannot be previewed this way and must be visualized
+using the Viewer node or the Spreadsheet Editor.</p>
+</div>
+</section>
+<section id="attribute-field-visualization">
+<h3>Attribute Field Visualization</h3>
+<p>When the Viewer node has both a <em>Geometry</em> and a field input connected,
+the values can be visualized directly in the 3D Viewport via the
+<a class="reference internal" href="?p=editors/3dview/display/overlays.html#dview-overlays-view-node" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Viewer Overlay</span></a>.</p>
+<p>The attribute’s <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">domain</span></a> is determined automatically when possible.
+Otherwise, the Viewer defaults to the <em>Face Corner</em> domain for meshes and the <em>Point</em> domain for curves.
+The domain can also be set manually from the node’s properties.</p>
+<p>In the Spreadsheet Editor, only the columns for attributes corresponding to the currently selected domain are shown.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <em>Geometry</em> socket must be first.</p>
+</div>
+</section>
+<section id="pinning">
+<h3>Pinning</h3>
+<p>The Viewer node can be <em>pinned</em> in the Spreadsheet Editor to keep its data visible even when it becomes inactive.
+When pinned, the Spreadsheet continues showing the data from the pinned Viewer node,
+regardless of changes to the active object or node selection.</p>
+</section>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>Inputs can be added by dragging a socket into the blank socket
+or from the <a class="reference internal" href="#bpy-types-nodegeometryvieweritem"><span class="std std-ref">Viewer Items</span></a> properties.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Domain</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute domain</span></a> used to evaluate the <em>Value</em> input.
+The <em>Auto</em> option chooses the domain automatically based on the connected nodes.</p>
+</dd>
+</dl>
+<section id="viewer-items">
+<span id="bpy-types-nodegeometryvieweritem"></span><h3>Viewer Items</h3>
+<dl class="simple">
+<dt>Socket Type</dt><dd><p>The data type used to evaluate the input.</p>
+</dd>
+<dt>Auto Remove</dt><dd><p>Remove the item automatically when it is unlinked.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>This node has no outputs.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_viewer_example-1.jpg" />
+<figcaption>
+<p><span class="caption-text">Visualizing the Noise Texture Factor on the default cube.</span></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_viewer_example-2.jpg" />
+<figcaption>
+<p><span class="caption-text">Visualizing the Index Attribute as text on the default cube.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

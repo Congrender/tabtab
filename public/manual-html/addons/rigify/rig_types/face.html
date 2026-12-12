@@ -1,0 +1,56 @@
+<section id="face">
+<h1>Face</h1>
+<p>These rig types implement components of a modular face.</p>
+<section id="face-basic-tongue">
+<span id="rigify-rigs-face-basic-tongue"></span><h2>face.basic_tongue</h2>
+<p>Generates a simple tongue, extracted from the original PitchiPoy <a class="reference internal" href="?p=addons/rigify/rig_types/faces.html#rigify-rigs-faces-super-face" data-mp="addons/rigify/rig_types/faces.html"><span class="std std-ref">super_face</span></a> rig.</p>
+<dl class="simple">
+<dt>B-Bone Segments (integer)</dt><dd><p>Defines the number of b-bone segments each tweak control will be split into.</p>
+</dd>
+<dt>Primary Control Layers</dt><dd><p>Optionally specifies bone collections for the main control.</p>
+</dd>
+</dl>
+</section>
+<section id="face-skin-eye">
+<span id="rigify-rigs-face-skin-eye"></span><h2>face.skin_eye</h2>
+<p>Implements a skin system <a class="reference internal" href="?p=addons/rigify/rig_types/skin.html#rigify-rigs-skin-skin-parents" data-mp="addons/rigify/rig_types/skin.html"><span class="std std-ref">parent controller</span></a> that manages
+two skin chains for the top and bottom eyelids in addition to generating the eye rotation mechanism.</p>
+<p>The rig must have two child skin chains with names tagged with <code class="docutils literal notranslate"><span class="pre">.T</span></code> and <code class="docutils literal notranslate"><span class="pre">.B</span></code> symmetry
+to mark the top and bottom eyelid, which are connected at their ends forming eye corners.
+The chains are rigged to follow the surface of the eye and twist to its normal.</p>
+<p>In addition, it creates target controls for aiming the eye, including a master control shared by
+all eyes under the same parent rig. The eyelids are rigged to follow the movement of the eyeball
+with adjustable influence.</p>
+<dl class="simple">
+<dt>Eyeball and Iris Deforms</dt><dd><p>Generates deform bones for the eyeball and the iris, the latter copying XZ scale from
+the eye target control. The iris is located at the tail of the ORG bone.</p>
+</dd>
+<dt>Eyelid Detach Option</dt><dd><p>Generates a slider to disable the mechanism that keeps eyelid controls stuck to the surface of the eye.</p>
+</dd>
+<dt>Split Eyelid Follow Slider</dt><dd><p>Generates two separate sliders for controlling the influence of the eye rotation on X and Z eyelid motion.</p>
+</dd>
+<dt>Eyelids Follow Default</dt><dd><p>Depending on <em>Split Eyelid Follow Slider</em>, specifies the default values for the split follow sliders,
+or fixed factors to be multiplied with the single common follow influence slider value.</p>
+</dd>
+</dl>
+</section>
+<section id="face-skin-jaw">
+<span id="rigify-rigs-face-skin-jaw"></span><h2>face.skin_jaw</h2>
+<p>Implements a skin system <a class="reference internal" href="?p=addons/rigify/rig_types/skin.html#rigify-rigs-skin-skin-parents" data-mp="addons/rigify/rig_types/skin.html"><span class="std std-ref">parent controller</span></a> that manages
+one or more loops of mouth skin chains in response to the movement of jaw and mouth controls.</p>
+<p>The rig must have one or more child chain loops, each formed by four skin chains tagged
+with <code class="docutils literal notranslate"><span class="pre">.T</span></code>/<code class="docutils literal notranslate"><span class="pre">.B</span></code> and <code class="docutils literal notranslate"><span class="pre">.L</span></code>/<code class="docutils literal notranslate"><span class="pre">.R</span></code> symmetrical names.</p>
+<p>The lip loops are sorted into layers based on the distance from corners to the common
+center and rigged with blended influence of the jaw and the master mouth control.
+Other child rigs become children of the jaw.</p>
+<dl class="simple">
+<dt>Bottom Lip Influence</dt><dd><p>Specifies the influence of the jaw on the inner bottom lip with mouth lock disabled.</p>
+</dd>
+<dt>Locked Influence</dt><dd><p>Specifies the influence of the jaw on both lips of locked mouth.</p>
+</dd>
+<dt>Secondary Influence Falloff</dt><dd><p>Specifies the factor by which influence fades away with each successive lip loop
+(for bottom lip loops the blend moves away from inner bottom lip to full jaw influence).</p>
+</dd>
+</dl>
+</section>
+</section>

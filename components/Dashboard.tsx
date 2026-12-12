@@ -221,7 +221,9 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
         </H2>
         {recent.length ? (
           <ul className="grid gap-1.5">
-            {recent.slice(0, 6).map((r) => {
+            {recent.slice(0, 6).map((v) => {
+              // Manual pages used to open on docs.blender.org; they now open in the in-app reader.
+              const r = v.kind === "manual" && v.href.startsWith("http") ? { ...v, href: `/manual/read/?p=${v.id}` } : v;
               const external = r.href.startsWith("http");
               const cls = "flex items-center gap-3 rounded-md border border-line bg-raised px-3 py-2.5 text-sm hover:border-line-strong";
               const body = (

@@ -1,0 +1,68 @@
+<section id="duplicate-elements-node">
+<span id="bpy-types-geometrynodeduplicateelements"></span><span id="index-0"></span><h1>Duplicate Elements Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Duplicate Elements node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeDuplicateElements.webp" />
+</figure>
+<p>The <em>Duplicate Elements</em> node creates a new geometry with the specified elements
+from the input duplicated an arbitrary number of times. The positions of elements
+are not changed, so all of the duplicates will be at the exact same location.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Selection</dt><dd><p>Boolean field that is true for parts of the geometry to be deleted.</p>
+</dd>
+<dt>Amount</dt><dd><p>Field indicating how many times each input element should be duplicated.
+If the value is zero for an element, it will not be included in the output at all.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Domain</dt><dd><p>The type of geometry element to duplicate</p>
+<dl class="field-list simple">
+<dt class="field-odd">Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Duplicate the points of meshes, curves, or point clouds.
+Any other elements will not be included in the output.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>Duplicate mesh edges. Faces will not be included in the output.</p>
+</dd>
+<dt class="field-odd">Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Duplicate mesh faces. Each duplicated face will be separate,
+in other words they will not share edges with other faces.</p>
+</dd>
+<dt class="field-even">Spline<span class="colon">:</span></dt>
+<dd class="field-even"><p>Individual curves from the input curves component will be duplicated.</p>
+</dd>
+<dt class="field-odd">Instances<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Input top-level instances will be duplicated.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output.</p>
+</dd>
+<dt>Duplicate Index</dt><dd><p>An attribute field with a value for every output element describing which
+duplicate of the corresponding input. The value for every input element will
+start at 0 and increase to <code class="docutils literal notranslate"><span class="pre">Amount</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_geometry_duplicate-elements_instance.png" />
+</figure>
+<p>Combined with the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/geometry_to_instance.html" data-mp="modeling/geometry_nodes/geometry/geometry_to_instance.html"><span class="doc">Geometry to Instance Node</span></a>,
+this can be used to create a basic efficient “Array” operation. This should be more efficient
+because the duplicates are <a class="reference internal" href="?p=modeling/geometry_nodes/instances.html" data-mp="modeling/geometry_nodes/instances.html"><span class="doc">instances</span></a>.</p>
+<p>The “Duplicate Index” is used to move each instance in the result a different amount.</p>
+</section>
+</section>

@@ -1,0 +1,65 @@
+<section id="cylinder-node">
+<span id="bpy-types-geometrynodemeshcylinder"></span><span id="index-0"></span><h1>Cylinder Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Cylinder node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMeshCylinder.webp" />
+</figure>
+<p>The <em>Cylinder</em> node generates a cylinder mesh.
+It is similar to the Cone node but always uses the same radius for the circles at the top and bottom.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Vertices</dt><dd><p>Number of vertices on the circle at the top and bottom.
+No geometry is generated if the number is below three.</p>
+</dd>
+<dt>Side Segments</dt><dd><p>Number of edges running vertically along the side of the cone.
+No geometry is generated if the number is below one.</p>
+</dd>
+<dt>Fill Segments</dt><dd><p>Number of concentric rings used to fill the round faces at the top and bottom.
+No geometry is generated if the number is below one.</p>
+</dd>
+<dt>Radius</dt><dd><p>Distance of the vertices from the Z axis.
+If this is zero, the output will be a single line.</p>
+</dd>
+<dt>Depth</dt><dd><p>Height of the cylinder.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Fill Type</dt><dd><p>How the circles at the top and bottom are filled with faces when their radius is larger than zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Do not fill the circles.</p>
+</dd>
+<dt class="field-even">N-Gon<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fill the innermost segment of the circles with a single face.</p>
+</dd>
+<dt class="field-odd">Triangles<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fill the innermost segment of the circles with triangles connected to a new vertex on the Z axis.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>Standard geometry output.</p>
+</dd>
+<dt>Top</dt><dd><p>A boolean attribute field with a selection of the faces on the top of the cylinder. If the <em>Fill Type</em>
+property is <em>None</em>, then this will be a selection of the top edges instead. If the <em>Radius</em> is
+zero, this will be a selection of the top point.</p>
+</dd>
+<dt>Side</dt><dd><p>A boolean attribute field with a selection of the faces on the side of the cylinder.</p>
+</dd>
+<dt>Bottom</dt><dd><p>This is the same as the <em>Top</em> selection output, but on the bottom side of the geometry instead.</p>
+</dd>
+<dt>UV Map</dt><dd><p>A 2D vector representing the default X/Y coordinates of the <a class="reference internal" href="?p=glossary/index.html#term-UV-Map" data-mp="glossary/index.html"><span class="xref std std-term">UV Map</span></a> for the primitive’s shape.
+This can be connected to the <a class="reference internal" href="?p=modeling/geometry_nodes/attribute/store_named_attribute.html" data-mp="modeling/geometry_nodes/attribute/store_named_attribute.html"><span class="doc">Store Named Attribute Node</span></a>,
+to be used once the Geometry Nodes Modifier get applied.
+The UV map must be stored on the face corner in order to be accessed.</p>
+</dd>
+</dl>
+</section>
+</section>

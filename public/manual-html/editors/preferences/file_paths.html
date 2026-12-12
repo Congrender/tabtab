@@ -1,0 +1,140 @@
+<section id="file-paths">
+<span id="prefs-file-paths"></span><span id="bpy-types-preferencesfilepaths"></span><h1>File Paths</h1>
+<p>The <em>File</em> section in <em>Preferences</em> allows you to configure auto-save preferences
+and set default file paths for blend-files, rendered images, and more.</p>
+<p>Locations for various external files can be set for the following options:</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_preferences_section_file-paths.webp" />
+<figcaption>
+<p><span class="caption-text">Preferences File Paths section.</span></p>
+</figcaption>
+</figure>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The default path <code class="docutils literal notranslate"><span class="pre">//</span></code> refers to the folder of the currently open blend-file
+(see <a class="reference internal" href="?p=files/blend/open_save.html#files-blend-relative-paths" data-mp="files/blend/open_save.html"><span class="std std-ref">Relative Paths</span></a> for details).</p>
+</div>
+<section id="data">
+<h2>Data</h2>
+<dl class="simple" id="bpy-types-preferencesfilepaths-font-directory">
+<dt>Fonts</dt><dd><p>Default location to browse for <a class="reference internal" href="?p=modeling/texts/index.html" data-mp="modeling/texts/index.html"><span class="doc">text object</span></a> font files.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesfilepaths-texture-directory">
+<dt>Textures</dt><dd><p>Default location to browse for image textures.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesfilepaths-sound-directory">
+<dt>Sounds</dt><dd><p>Default location to browse for sound files.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesfilepaths-temporary-directory">
+<dt>Temporary Files</dt><dd><p>The directory for storing temporary save files. The path must reference an existing directory
+or it will be ignored and the systems temporary directory will be used instead.
+When left blank, the systems temporary directory will be used (see <a class="reference internal" href="?p=advanced/blender_directory_layout.html#temp-dir" data-mp="advanced/blender_directory_layout.html"><span class="std std-ref">Temporary Directory</span></a> for details).</p>
+</dd>
+</dl>
+<section id="render">
+<h3>Render</h3>
+<dl class="simple" id="bpy-types-preferencesfilepaths-render-output-directory">
+<dt>Render Output</dt><dd><p>Where rendered images/videos are saved.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesfilepaths-render-cache-directory">
+<dt>Render Cache</dt><dd><p>The location where cached render images are stored.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesfilepaths-texture-cache-directory">
+<dt>Texture Cache</dt><dd><p>Directory to store <code class="docutils literal notranslate"><span class="pre">.tx</span></code> texture cache files, relative to the
+source image file or as an absolute path.
+Used by the Cycles <a class="reference internal" href="?p=render/cycles/render_settings/performance.html#bpy-types-rendersettings-use-texture-cache" data-mp="render/cycles/render_settings/performance.html"><span class="std std-ref">Texture Cache</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="script-directories">
+<span id="bpy-types-scriptdirectory"></span><span id="bpy-ops-preferences-script-directory-remove"></span><span id="bpy-ops-preferences-script-directory-add"></span><h2>Script Directories</h2>
+<p>Additional locations to search for Python scripts.</p>
+<p>Each path can be given a <em>Name</em> to signify to purpose of that script directory.</p>
+<p>By default, Blender looks in several directories (platform dependent) for scripts.
+By adding a user script path in the preferences an additional directory is used.
+This can be used to store your own scripts and add-ons independently of the current Blender version.</p>
+<p>You will need to create specific subfolders in this path which match the structure of the <code class="docutils literal notranslate"><span class="pre">scripts</span></code>
+folder found in Blender’s installation directory.</p>
+<p>The following subdirectories will be used when present:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">startup/</span></code></dt><dd><p>Modules in this folder will be imported on startup.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">addons/</span></code></dt><dd><p>Legacy add-ons located here will be listed in the add-ons preferences.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">modules/</span></code></dt><dd><p>Modules in this folder can be imported by other scripts.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">presets/</span></code></dt><dd><p>Presets in this folder will be added to existing presets.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>For add-ons it is now recommended to use a local extension repository if you wish
+to define additional locations to install and manage them.</p>
+<p>To make use of these you will need to define them as <a class="reference internal" href="?p=advanced/extensions/index.html#extensions-index" data-mp="advanced/extensions/index.html"><span class="std std-ref">extensions</span></a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You have to restart Blender for all changes to the users scripts to take effect.</p>
+</div>
+</section>
+<section id="applications">
+<h2>Applications</h2>
+<dl class="simple" id="bpy-types-preferencesfilepaths-image-editor">
+<dt>Image Editor</dt><dd><p>The path to an external program to use for image editing.</p>
+</dd>
+</dl>
+<dl id="bpy-types-preferencesfilepaths-animation-player-preset">
+<dt>Animation Player</dt><dd><p>The program used for playing back rendered animations via
+<a class="reference internal" href="?p=interface/window_system/topbar.html#topbar-render-view-animation" data-mp="interface/window_system/topbar.html"><span class="std std-ref">View Animation</span></a>.</p>
+<p>By default this is set to <em>Internal</em> which uses Blender’s built-in
+<a class="reference internal" href="?p=render/output/animation_player.html#bpy-ops-render-play-rendered-anim" data-mp="render/output/animation_player.html"><span class="std std-ref">animation player</span></a>.</p>
+<p>This has the advantage that all image formats supported by Blender can be played back
+and no 3rd party application needs to be installed.</p>
+</dd>
+</dl>
+<section id="text-editor">
+<span id="prefs-file-paths-text-editor"></span><h3>Text Editor</h3>
+<dl class="simple" id="bpy-types-preferencesfilepaths-text-editor">
+<dt>Program</dt><dd><p>Command to launch the text editor when using <a class="reference internal" href="?p=editors/text_editor.html#bpy-ops-text-jump-to-file-at-point" data-mp="editors/text_editor.html"><span class="std std-ref">Edit Externally</span></a>,
+either a full path or a command in <code class="docutils literal notranslate"><span class="pre">$PATH</span></code>. Use the internal editor when left blank.</p>
+</dd>
+</dl>
+<dl id="bpy-types-preferencesfilepaths-text-editor-args">
+<dt>Arguments</dt><dd><p>Defines the specific format of the arguments with which the text editor opens files.</p>
+<p>The supported expansions are as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">$filepath</span></code>: The absolute path of the file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$line</span></code>: The line to open at (Optional).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$column</span></code>: The column to open from the beginning of the line (Optional).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$line0</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">$column0</span></code> similar to the above but they start at zero.</p></li>
+</ul>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">$filepath</span> <span class="pre">-l</span> <span class="pre">$line</span> <span class="pre">-c</span> <span class="pre">$column</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="development">
+<h2>Development</h2>
+<p>Only visible when <a class="reference internal" href="?p=editors/preferences/interface.html#bpy-types-preferencesview-show-developer-ui" data-mp="editors/preferences/interface.html"><span class="std std-ref">Developer Extras</span></a> are enabled.</p>
+<dl class="simple" id="bpy-types-preferencesfilepaths-i18n-branches-directory">
+<dt>I18n Branches</dt><dd><p>The path to the <code class="docutils literal notranslate"><span class="pre">/branches</span></code> directory of your local SVN translation copy, to allow translating from the UI.</p>
+</dd>
+</dl>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="permissions-on-windows">
+<h3>Permissions on Windows</h3>
+<p>Be sure that you have the right privileges for running the executable accessing the path defined.
+On Windows for instance, if the option “Run this program as an administrator” is enabled for the executable,
+it will lead to a failure to open the editor due to a limitation within the OS User Account Control.
+Running a program with elevated privileges is potentially dangerous!</p>
+</section>
+</section>
+</section>

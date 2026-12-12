@@ -1,0 +1,98 @@
+<section id="ray-portal-bsdf">
+<span id="bpy-types-shadernodebsdfrayportal"></span><h1>Ray Portal BSDF</h1>
+<p><span class="guilabel">Cycles Only</span></p>
+<p>The <em>Ray Portal BSDF</em> node transports rays that enter to another location
+in the scene. It can be used to render portals for visual effects, and
+other production rendering tricks.</p>
+<p>It acts much like a <a class="reference internal" href="?p=render/shader_nodes/shader/transparent.html" data-mp="render/shader_nodes/shader/transparent.html"><span class="doc">Transparent BSDF</span></a>:
+render passes are passed through,
+and it is affected by light path max transparent bounces.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The <em>Ray Portal BSDF</em> only allows rays to pass through it in one direction. Add a
+second portal at the target location to make rays go in the other direction as well.</p></li>
+<li><p>Light sampling does not work efficiently through portals. This can lead to increased
+noise from lights on the other side of portals. Particularly small lights may be very
+noisy, or not pass through at all.</p></li>
+</ul>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Tint rays passing through the portal.</p>
+</dd>
+<dt>Position</dt><dd><p>Ray start position at new location. Defaults to the current position,
+matching the Position output of the
+<a class="reference internal" href="?p=render/shader_nodes/input/geometry.html" data-mp="render/shader_nodes/input/geometry.html"><span class="doc">Geometry node</span></a>.</p>
+</dd>
+<dt>Direction</dt><dd><p>Ray direction at the new location. Defaults to the current view direction,
+which is the same as the negation of the Incoming output of the
+<a class="reference internal" href="?p=render/shader_nodes/input/geometry.html" data-mp="render/shader_nodes/input/geometry.html"><span class="doc">Geometry node</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>This node has no properties.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>BSDF</dt><dd><p>Standard shader output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>One use case for the <em>Ray Portal BSDF</em> is to connect two spaces together to
+create effects like a portal to an alternative dimension, or “impossible spaces”
+where something is bigger or smaller on the inside than expected.</p>
+<p>To set up a <em>Ray Portal BSDF</em> for a technique like this, augment the
+<em>Position</em> and <em>Incoming</em> outputs of the
+<a class="reference internal" href="?p=render/shader_nodes/input/geometry.html" data-mp="render/shader_nodes/input/geometry.html"><span class="doc">Geometry node</span></a> to set the exit point
+and direction of the ray through the portal. Here are some examples:</p>
+<section id="simple-offset">
+<h3>Simple Offset</h3>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_ray-portal-bsdf_simple-ray-offset-nodes.jpg" />
+<figcaption>
+<p><span class="caption-text">This simple node setup offsets the ray position.
+In this example, the ray is offset 0 units along the X axis,
+4 units along the Y axis, and 5 units along the Z axis.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="portal">
+<h3>Portal</h3>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_ray-portal-bsdf_gateway-example.jpg" />
+</figure>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_ray-portal-bsdf_ray-augmentation-nodes.jpg" />
+<figcaption>
+<p><span class="caption-text">In this example, the <em>Location of Portal Target</em> and <em>Rotation of Portal Target</em>
+vectors are obtained from a target portal object using
+<a class="reference internal" href="?p=animation/drivers/introduction.html" data-mp="animation/drivers/introduction.html"><span class="doc">Drivers</span></a>.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="camera-feed">
+<h3>Camera Feed</h3>
+<p>Along with augmenting rays, the ray position and ray direction can be replaced,
+for effects like a camera feed on a screen.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_ray-portal-bsdf_portal-to-screen-example.jpg" />
+<figcaption>
+<p><span class="caption-text">Using the Ray Portal BSDF to replicate the effect of a camera feed on a screen.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_ray-portal-bsdf_portal-to-screen-nodes.jpg" />
+<figcaption>
+<p><span class="caption-text">Node setup for replicating a camera feed like effect on a screen.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>

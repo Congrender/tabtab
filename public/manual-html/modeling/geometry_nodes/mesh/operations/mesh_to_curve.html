@@ -1,0 +1,54 @@
+<section id="mesh-to-curve-node">
+<span id="bpy-types-geometrynodemeshtocurve"></span><span id="index-0"></span><h1>Mesh to Curve Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Mesh to Curve node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMeshToCurve.webp" />
+</figure>
+<p>The <em>Mesh to Curve</em> node converts a mesh into one or more curve splines.</p>
+<p>Two different conversion modes are supported, depending on the desired output:</p>
+<ul class="simple">
+<li><p><strong>Edges</strong>: Turns each string of connected mesh edges into a poly spline.
+Whenever two or more edge strings intersect, they will be split into separate splines.</p></li>
+<li><p><strong>Faces</strong>: Creates a cyclic spline from each mesh face. This mode is generally much faster than <em>Edges</em>,
+as it parallelizes easily and can share face and corner attributes without needing to copy them.</p></li>
+</ul>
+<p>Loose vertices are ignored – they will not be turned into single-point splines.</p>
+<p>Attributes, both named and unnamed ones, are transferred to the resulting splines.
+If there is a <code class="docutils literal notranslate"><span class="pre">radius</span></code> attribute, it will be applied as such,
+although you may find it more convenient to use the
+<a class="reference internal" href="?p=modeling/geometry_nodes/curve/write/set_curve_radius.html" data-mp="modeling/geometry_nodes/curve/write/set_curve_radius.html"><span class="doc">Set Curve Radius Node</span></a> for this.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Mesh</dt><dd><p>Standard mesh input.</p>
+</dd>
+<dt>Selection</dt><dd><p>A field input evaluated on the edge domain to determine whether each edge will be included in the result.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Using this input is more efficient than deleting parts of the geometry before or after the conversion.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Mode</dt><dd><p>Determines how the mesh is converted to curves:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Edges<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Converts connected edge chains into poly splines.</p>
+</dd>
+<dt class="field-even">Faces<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converts each face into a cyclic spline.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Curve</dt><dd><p>Generated curve.</p>
+</dd>
+</dl>
+</section>
+</section>

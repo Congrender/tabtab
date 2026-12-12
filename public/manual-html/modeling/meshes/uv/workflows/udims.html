@@ -1,0 +1,107 @@
+<section id="udims">
+<h1>UDIMs</h1>
+<p>Using UV maps can have one disadvantage, they consist of one texture for the entire mesh.
+Most of the time this is sufficient but the disadvantage is that the texture is one resolution for the entire mesh.
+This causes issues if you have a very large mesh with geometry of different importance.
+When using a singular texture, the resolution might be too low to cover larger UV islands
+while being inefficient for smaller, less important islands.</p>
+<p>UDIM offers a solution to this by being able to spread UV islands across several different textures.
+UDIM which stands for U DIMension is based on a tile system
+where each tile is a different texture in the overall UDIM texture array.
+Basically each tile consists of its own UV space (0-1, 1-2, 2-3) and has its own image assigned to that tile.
+Tiles are managed in the <a class="reference internal" href="#udim-tiles">UDIM Tiles</a> panel where they can have a generated image assigned to them.
+Generally, you create several textures of different resolutions;
+for example, you may have a 4k resolution texture for the major details,
+and 2k and/or 1k textures for less important details.</p>
+<p>The UDIM array consists of one main tile, this tile is given the index number of <code class="docutils literal notranslate"><span class="pre">1001</span></code>.
+The next tile that gets added will be <code class="docutils literal notranslate"><span class="pre">1002</span></code> and will be placed to the right of the main tile.
+The overall UDIM array is ten tiles wide, so tiles <code class="docutils literal notranslate"><span class="pre">1001</span></code> through <code class="docutils literal notranslate"><span class="pre">1010</span></code> are created on the first row.
+After ten tiles a new row of tiles is started above the main tile; so <code class="docutils literal notranslate"><span class="pre">1011</span></code> will be placed directly above <code class="docutils literal notranslate"><span class="pre">1001</span></code>.</p>
+<section id="workflow">
+<h2>Workflow</h2>
+<p>To start using a UDIM workflow, you should unwrap a mesh as you would for any other UV map.
+After that you should decide how many textures you want to split your UV map into.
+This will be different for every mesh and workflow but a good minimum is 3: one 4k, one 2k, and one 1k image.
+Then create the desired textures to match how many textures you want.</p>
+<p>After this it is the same process of moving UVs to the appropriate tile
+and scaling and managing them like any other UV map.
+See <a class="reference internal" href="?p=modeling/meshes/uv/workflows/layout.html" data-mp="modeling/meshes/uv/workflows/layout.html"><span class="doc">Layout Workflow</span></a> for information on laying out UVs.</p>
+<p>When the UVs are correctly set up across the multiple UV islands it is time to add proper textures to the UDIM array.
+Currently, existing textures cannot be added to a tile,
+to fill a tile with an existing texture you first must:</p>
+<ol class="arabic simple">
+<li><p>Create the desired tiles.</p></li>
+<li><p>Save the image.</p></li>
+<li><p>Replace the saved image file with the desired texture by deleting the file
+and replacing it with a new image file, keeping the old file name.
+Or by opening the image in another application and modifying the contents of the image.</p></li>
+</ol>
+<p>Other than using a third-party application to edit the UDIM texture it is possible to paint on UDIM textures.
+This works for either 2D Painting or <a class="reference internal" href="?p=sculpt_paint/texture_paint/index.html" data-mp="sculpt_paint/texture_paint/index.html"><span class="doc">3D Painting</span></a>.</p>
+</section>
+<section id="file-substitution-tokens">
+<h2>File Substitution Tokens</h2>
+<p>Substitution tokens are special sequences of characters in a filename
+that can be replaced with more meaningful and context aware information.
+In this case, tokens are identified by being text wrapped in angle bracket characters.</p>
+<p>This substitution is used while loading or saving an image
+to automatically identify the tile associated with a particular texture in the UDIM array.</p>
+<p>The following tokens are supported:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;UDIM&gt;</span></code>: A 4-digit notation calculated as <code class="docutils literal notranslate"><span class="pre">1001</span> <span class="pre">+</span> <span class="pre">u-tile</span> <span class="pre">+</span> <span class="pre">v-tile</span> <span class="pre">*</span> <span class="pre">10</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;UVTILE&gt;</span></code>: A notation defined as <code class="docutils literal notranslate"><span class="pre">u(u-tile</span> <span class="pre">+</span> <span class="pre">1)_v(v-tile</span> <span class="pre">+</span> <span class="pre">1)</span></code>.</p></li>
+</ul>
+<p>Examples:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">monster-basecolor.&lt;UDIM&gt;.png</span></code> will load/save files like <code class="docutils literal notranslate"><span class="pre">monster-basecolor.1021.png</span></code> etc.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">monster-basecolor.&lt;UVTILE&gt;.png</span></code> will load/save files like <code class="docutils literal notranslate"><span class="pre">monster-basecolor.u1_v3.png</span></code> etc.</p></li>
+</ul>
+</section>
+<section id="udim-tiles">
+<span id="bpy-types-udimtiles"></span><span id="bpy-ops-image-tile"></span><h2>UDIM Tiles</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Image Editor, UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>All Modes</p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Image ‣ UDIM Tiles</span></p>
+</dd>
+</dl>
+</div>
+<p>In this panel UDIM tiles are managed;
+new tiles can be added, tiles can be removed, or tiles can be filled with a generated texture.</p>
+<dl>
+<dt>UDIM Tile List</dt><dd><p>List all UDIM tiles associated with the main index (<code class="docutils literal notranslate"><span class="pre">1000</span></code> tile).
+Double clicking on the tile name allows you to alter the tiles <em>Label</em>.</p>
+</dd>
+<dt><span class="bl-icons-add"></span> Add Tile</dt><dd><p>Adds new UDIM tiles to the group.</p>
+<dl class="simple">
+<dt>Number</dt><dd><p>The starting tile index number.
+UDIMs must start with the <code class="docutils literal notranslate"><span class="pre">1001</span></code> tile and typically increase in incremental order.</p>
+</dd>
+<dt>Count</dt><dd><p>The number of tiles to add.</p>
+</dd>
+<dt>Label</dt><dd><p>An optional label can be used instead of the index number.
+These labels are shown in the 2D Viewport.</p>
+</dd>
+<dt>Fill</dt><dd><p>Occupy the UDIM tile with a generated image; see <em>Fill Tile</em> below.</p>
+</dd>
+</dl>
+</dd>
+<dt><span class="bl-icons-remove"></span> Remove Tile</dt><dd><p>Deletes the selected UDIM tile from the group.
+If this tile is not saved and contains data, that data will be lost.</p>
+</dd>
+<dt>Fill Tile</dt><dd><p>Occupy the UDIM tile with a <a class="reference internal" href="?p=editors/image/image_settings.html#image-generated" data-mp="editors/image/image_settings.html"><span class="std std-ref">Generated Image</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If a tile is not filled, it will not be saved with the image.</p>
+</div>
+</dd>
+</dl>
+</section>
+</section>

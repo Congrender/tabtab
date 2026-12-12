@@ -1,0 +1,145 @@
+<section id="raytracing">
+<span id="bpy-types-sceneeevee-use-raytracing"></span><span id="bpy-types-raytraceeevee"></span><h1>Raytracing</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Raytracing</span></p>
+</dd>
+</dl>
+</div>
+<p>The ray-tracing pipeline goal is to increase the accuracy of surface indirect lighting.
+This is done by generating ray from each <abbr title="Bidirectional Scattering Distribution Function">BSDF</abbr>
+and finding their intersection with the scene individually.</p>
+<p>When disabled, it is replaced by a faster pipeline that uses pre-filtered light-probes.
+This fallback mode offers a more visually stable and optimized alternative when visual
+fidelity is not the primary goal.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-raytracing" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Limitations</span></a> and
+<a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-panoramic" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Panoramic Camera Limitations</span></a>.</p>
+</div>
+<dl class="simple">
+<dt>Method</dt><dd><p>Determine the tracing method used to find scene-ray intersections and indirect lighting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Light Probe<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use light-probe spheres and planes to find scene intersection.
+This option has the lowest tracing cost but relies on manually placed light-probes.</p>
+</dd>
+<dt class="field-even">Screen-Trace<span class="colon">:</span></dt>
+<dd class="field-even"><p>Trace ray against the screen depth buffer. Fallback to light-probes if ray exits the view.</p>
+</dd>
+</dl>
+</dd>
+<dt>Resolution</dt><dd><p>Resolution at which the ray-tracing is performed.
+Lower options will be faster and use less memory but will produce blurrier results.</p>
+</dd>
+</dl>
+<section id="screen-tracing">
+<h2>Screen Tracing</h2>
+<p>These settings control the behavior of screen space ray tracing.
+They are only available when <em>Screen-Trace</em> is the active tracing <em>Method</em>.</p>
+<dl id="bpy-types-raytraceeevee-screen-trace-quality">
+<dt>Precision</dt><dd><p>Controls the precision of screen space ray tracing.</p>
+<p>Higher values improve intersection accuracy and reduce artifacts,
+but decrease the maximum tracing distance and increase the
+performance cost.</p>
+</dd>
+</dl>
+<dl id="bpy-types-raytraceeevee-screen-trace-thickness">
+<dt>Thickness</dt><dd><p>Controls how much thickness is assumed for surfaces represented by
+the depth buffer during ray tracing.</p>
+<p>Higher values can reduce missed intersections, but may stretch
+reflections and increase flickering. Lower values provide more
+accurate intersections but may cause rays to miss thin surfaces.</p>
+</dd>
+</dl>
+<span id="bpy-types-raytraceeevee-use-backface-hit"></span><dl id="bpy-types-raytraceeevee-backface-radiance-scale">
+<dt>Backface</dt><dd><p>Controls how rays that intersect the back side of visible geometry
+are handled.</p>
+<p>When enabled, backface intersections are treated as valid hits
+instead of misses. This can reduce light leaking when using
+screen-space global illumination.</p>
+<dl>
+<dt>Radiance Scale</dt><dd><p>Controls how much of the front-face lighting is reused to
+approximate indirect lighting on backface hits.</p>
+<p>Lower values reduce the contribution from backface hits, while
+higher values increase their influence.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="denoising">
+<span id="bpy-types-raytraceeevee-use-denoise"></span><h2>Denoising</h2>
+<p>Denoising can be enabled to reduce the amount of noise from the raw ray-traced output.
+This can help image stability but will also over-blur the final ray-traced output.</p>
+<dl class="simple">
+<dt>Spatial Reuse</dt><dd><p>Reuse the rays from neighbor pixels.
+Can introduce some light leaks across surfaces.</p>
+</dd>
+<dt>Temporal Accumulation</dt><dd><p>Accumulate samples by re-projecting the last ray tracing results.
+This removes <a class="reference internal" href="?p=glossary/index.html#term-Fireflies" data-mp="glossary/index.html"><span class="xref std std-term">Fireflies</span></a> but also introduces color bias.
+Useful for viewport temporal stability or making renders converge faster.</p>
+</dd>
+<dt>Bilateral Filter</dt><dd><p>Blur the resolved ray-traced output using a bilateral filter.</p>
+</dd>
+</dl>
+</section>
+<section id="fast-gi-approximation">
+<span id="bpy-types-sceneeevee-use-fast-gi"></span><span id="bpy-types-sceneeevee-fast-gi"></span><h2>Fast GI Approximation</h2>
+<p>Fast GI Approximation is a fallback to the ray-tracing pipeline for
+<abbr title="Bidirectional Scattering Distribution Function">BSDF</abbr> with high roughness.
+It produces a less noisy output and captures bounce lighting more efficiently than individually traced rays.</p>
+<p>This is currently implemented as a screen space effect and will inherit all associated
+<a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-screenspace" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">limitations</span></a>.</p>
+<dl id="bpy-types-raytraceeevee-trace-max-roughness">
+<dt>Threshold</dt><dd><p>Maximum roughness a <abbr title="Bidirectional Scattering Distribution Function">BSDF</abbr> can have to use ray-tracing.
+BSDFs with higher roughness will progressively use the <em>Fast GI Approximation</em>.
+A value of 1 will raytrace every surfaces and disable the Fast GI.</p>
+</dd>
+<dt>Method</dt><dd><p>Determine the method used to compute the fast GI approximation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Ambient Occlusion<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use scene intersections to shadow the distant lighting from light-probes.
+This is the fastest option.</p>
+</dd>
+<dt class="field-even">Global Illumination<span class="colon">:</span></dt>
+<dd class="field-even"><p>Compute global illumination taking into account light bouncing off surrounding objects.</p>
+</dd>
+</dl>
+</dd>
+<dt>Resolution</dt><dd><p>Resolution at which the fast GI is computed.
+Lower options will be faster and use less memory but will produce blurrier results.</p>
+</dd>
+<dt>Rays</dt><dd><p>Number of GI rays per pixel at the specified <em>Resolution</em>.
+Higher values will reduce noise.</p>
+</dd>
+<dt>Steps</dt><dd><p>Number of screen samples per GI ray.
+Higher values will reduce the noise amount and increase the quality.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>With a higher step count, there is less chance to miss other surfaces that could reflect or block the light.
+This means that the Fast GI <em>Thickness</em> parameters can be tweaked to lower values without losing too much light
+bounce energy.</p>
+</div>
+</dd>
+<dt>Precision</dt><dd><p>Higher values increase the precision of the scene intersections with the GI rays.
+Increased precision also increases performance cost.</p>
+</dd>
+<dt>Distance</dt><dd><p>If non-zero, the maximum distance at which other surfaces will contribute to the fast GI approximation.</p>
+</dd>
+<dt>Thickness Near</dt><dd><p>Geometric thickness of the surfaces when computing fast GI and ambient occlusion.
+Reduces light leaking and missing contact occlusion.
+The effectiveness decreases proportionally to the distance from the shading point,
+following the inverse square law.</p>
+</dd>
+<dt>Far</dt><dd><p>Angular thickness of the surfaces when computing fast GI and ambient occlusion.
+Reduces energy loss and missing occlusion of far geometry.
+Higher values will make the very thin objects block or reflect too much light.</p>
+</dd>
+<dt>Bias</dt><dd><p>Bias the shading normal to reduce self intersection artifacts.</p>
+</dd>
+</dl>
+</section>
+</section>

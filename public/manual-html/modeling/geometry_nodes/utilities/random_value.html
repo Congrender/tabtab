@@ -1,0 +1,71 @@
+<span class="target" id="bpy-types-functionnoderandomvalue"><span id="index-0"></span></span><section id="random-value-node">
+<h1>Random Value Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Random Value node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_FunctionNodeRandomValue.webp" />
+</figure>
+<p>The <em>Random Value</em> node outputs a white noise like value as a <em>Float</em>, <em>Integer</em>, <em>Vector</em>, or <em>Boolean</em> field.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Min</dt><dd><p>The minimum value of the range where random values are sampled from.
+This input is only available for <em>Float</em>, <em>Integer</em>, and <em>Vector</em> types.</p>
+</dd>
+<dt>Max</dt><dd><p>The maximum value of the range where random values are sampled from.
+This input is only available for <em>Float</em>, <em>Integer</em>, and <em>Vector</em> types.</p>
+</dd>
+<dt>Probability</dt><dd><p>The probability ratio for the random <em>Boolean</em> output to be <em>True</em>.
+This input is only available for <em>Boolean</em> types.</p>
+</dd>
+<dt>ID</dt><dd><p>An ID to drive the random number generator seed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For geometry nodes, by default, this input uses the same value
+as of the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/id.html" data-mp="modeling/geometry_nodes/geometry/read/id.html"><span class="doc">ID Node</span></a>, which is the <code class="docutils literal notranslate"><span class="pre">id</span></code> attribute of the context
+geometry if it exists, and otherwise the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">index</span></a>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Single Random Value</p>
+<p>By default, the random value node generates a value for each unique index.
+If a single random value is desired, connect a single value
+(such as an <a class="reference internal" href="?p=modeling/geometry_nodes/input/constant/integer.html" data-mp="modeling/geometry_nodes/input/constant/integer.html"><span class="doc">Integer Node</span></a> ) to the ID input.</p>
+</div>
+</dd>
+<dt>Seed</dt><dd><p>A field to <a class="reference internal" href="?p=glossary/index.html#term-Seed" data-mp="glossary/index.html"><span class="xref std std-term">Seed</span></a> the random number generator. This can be used to generate
+a different set of random values, even for two nodes with the same <em>ID</em> input.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output will be a <em>Float</em> field.</p>
+</dd>
+<dt class="field-even">Integer<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output will be an <em>Integer</em> field.</p>
+</dd>
+<dt class="field-odd">Vector<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output will be a <em>Vector</em> field.</p>
+</dd>
+<dt class="field-even">Boolean<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output will be a <em>Boolean</em> field.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>Random values as a field.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The random values of the Value output are not guaranteed to be unique. This means that two different
+ID and/or Seed input values may result in the same random value being generated.</p>
+</div>
+</section>
+</section>

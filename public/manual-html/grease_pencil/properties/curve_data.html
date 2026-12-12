@@ -1,0 +1,139 @@
+<section id="curve-data">
+<h1>Curve Data</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Item ‣ Curve Data</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Curve Data</em> panel in Edit Mode provides settings that affect the
+currently active Grease Pencil curve.
+These options control how the stroke is evaluated, displayed, and rendered.</p>
+<dl>
+<dt>Cyclic</dt><dd><p>Closes the active spline by connecting the last control point back to the first.</p>
+<p>When enabled, the curve forms a continuous loop.
+When disabled, the spline remains open.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-default.png" />
+<figcaption>
+<p><span class="caption-text">Default NURBS curve.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-cyclic.png" />
+<figcaption>
+<p><span class="caption-text">A NURBS curve with Cyclic enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Knot Mode <span class="guilabel">NURBS</span></dt><dd><p>Controls how knots are generated along the NURBS spline,
+which affects parametrization and shape behavior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses evenly spaced knots.
+Produces a smooth curve influenced uniformly by control points.</p>
+</dd>
+<dt class="field-even">Endpoint<span class="colon">:</span></dt>
+<dd class="field-even"><p>Clamps the curve so it passes through the first and last control points.</p>
+</dd>
+<dt class="field-odd">Bezier<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Makes the NURBS curve behave similarly to a Bézier curve.
+The NURBS control points act like <em>Free</em> Bézier handles.</p>
+</dd>
+<dt class="field-even">Endpoint Bezier<span class="colon">:</span></dt>
+<dd class="field-even"><p>Combines endpoint clamping with Bézier-like behavior.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allows manual control of knot values.</p>
+</dd>
+</dl>
+</dd>
+<dt>Order <span class="guilabel">NURBS</span></dt><dd><p>Defines the mathematical order of the NURBS curve.
+The order determines how many control points influence
+each evaluated segment of the curve.</p>
+<p>Higher values mean that each control point influences
+a larger portion of the curve, resulting in smoother transitions.
+Lower values reduce influence and create sharper transitions.</p>
+<p>The valid range for <em>Order</em> is typically 2-6,
+depending on the number of control points present.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-default.png" />
+<figcaption>
+<p><span class="caption-text">NURBS curve with order 4.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-order.png" />
+<figcaption>
+<p><span class="caption-text">NURBS curve with order 2.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Resolution <span class="guilabel">NURBS</span> <span class="guilabel">Bézier</span> <span class="guilabel">Catmull Rom</span></dt><dd><p>Adjusts the resolution of each segment by changing
+the number of subdivisions used when evaluating the spline.</p>
+<p>Higher resolution values produce smoother curves but increase computational cost.
+Lower values reduce detail but improve performance.</p>
+</dd>
+<dt>Fill Opacity</dt><dd><p>Controls the opacity of the fill area of the stroke.
+A value of 0 makes the fill fully transparent,
+while higher values increase its visibility.</p>
+</dd>
+<dt>Start Cap</dt><dd><p>Defines the shape of the beginning of the stroke.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Round<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adds a rounded cap at the start of the stroke.</p>
+</dd>
+<dt class="field-even">Flat<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ends the stroke with a flat edge.</p>
+</dd>
+</dl>
+</dd>
+<dt>End Cap</dt><dd><p>Defines the shape of the end of the stroke.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Round<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adds a rounded cap at the end of the stroke.</p>
+</dd>
+<dt class="field-even">Flat<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ends the stroke with a flat edge.</p>
+</dd>
+</dl>
+</dd>
+<dt>Softness</dt><dd><p>Controls how smoothly the fill transitions toward the stroke boundary.
+Higher values create a softer falloff near the edges.</p>
+</dd>
+<dt>U Scale</dt><dd><p>Scales the stroke’s texture coordinates along its length.
+Useful for controlling how materials or texture patterns repeat
+along the stroke.</p>
+</dd>
+<dt>Aspect Ratio</dt><dd><p>Controls the scaling relationship between the stroke’s width and height
+when using certain material or texture effects.
+Adjusting this value can stretch or compress fill and stroke patterns.</p>
+</dd>
+</dl>
+</section>

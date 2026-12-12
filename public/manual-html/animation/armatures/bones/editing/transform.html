@@ -1,0 +1,187 @@
+<section id="transform">
+<h1>Transform</h1>
+<figure class="align-right" id="id4" style="width: 165px">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_panel.png" style="width: 165px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Transform panel for armatures in Edit Mode.</span></p>
+</figcaption>
+</figure>
+<p>We will not detail here the various transformations of bones, nor things like axis locking, pivot points, and so on,
+as they are common to most object editing, and already described in
+the <a class="reference internal" href="?p=scene_layout/object/editing/transform/control/index.html" data-mp="scene_layout/object/editing/transform/control/index.html"><span class="doc">mesh section</span></a>.
+The same goes for mirroring,
+as it is nearly the same as with <a class="reference internal" href="?p=modeling/meshes/editing/mesh/mirror.html" data-mp="modeling/meshes/editing/mesh/mirror.html"><span class="doc">mesh editing</span></a>.
+Just keep in mind that bones’ roots and tips behave more or less like meshes’ vertices,
+and bones themselves act like edges in a mesh.</p>
+<p>As you know, bones can have two types of relationships: They can be parented,
+and in addition connected. Parented bones behave in <em>Edit Mode</em> exactly as if they
+had no relations. They can be moved, rotated, scaled, etc. without affecting their descendants.
+However, connected bones must always have parent’s tips connected to child’s roots,
+so by transforming a bone, you will affect all its connected parent/children/siblings.</p>
+<p>While with other transform tools, the “local axes” means the object’s axes,
+here they are the bone’s own axes (when you lock to a local axis,
+by pressing the relevant key twice, the constraint is applied along the selected bone’s local axis,
+not the armature object’s axis).</p>
+<p>Finally, you can edit in the <em>Transform</em> panel in the Sidebar region
+the positions and radius of both joints of the active selected bone,
+as well as its <a class="reference internal" href="?p=animation/armatures/bones/editing/bone_roll.html#armature-bone-roll" data-mp="animation/armatures/bones/editing/bone_roll.html"><span class="std std-ref">roll rotation</span></a>.</p>
+<section id="scale-radius">
+<h2>Scale Radius</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Transform ‣ Scale Radius</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<p>You can alter the radius that a bone has by selecting the head, body or tail of a bone,
+and then press <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd> and move the mouse left or right.
+If the body is selected the mean radius will be scaled.
+And as usual, with connected bones, you scale at the same time the radius
+of the parent’s tip and of the children’s roots.</p>
+<p>You can also alter the bone radius by selecting the tail or head of the bone you wish to alter,
+then navigate to <span class="menuselection">Properties ‣ Bone ‣ Deform ‣ Radius Section</span>
+and entering new values for the <em>Tail</em> and <em>Head</em> number fields.</p>
+<div class="table-wrapper docutils container" id="id5">
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Bone Scale and Scale Radius comparison.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_selecting_single-bone.png" />
+<figcaption>
+<p><span class="caption-text">A single selected bone in Octahedron visualization.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-radius-2.png" />
+<figcaption>
+<p><span class="caption-text">After normal scale.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-radius-3.png" />
+<figcaption>
+<p><span class="caption-text">A single selected bone in Envelope visualization.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-radius-4.png" />
+<figcaption>
+<p><span class="caption-text">After Scaled Radius. Its length remains the same, but its joints’ radius are bigger.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note that, when you resize a bone (either by directly scaling it, or by moving one of its joints),
+Blender automatically adjusts the end-radii of its envelope proportionally to the size of the modification.
+Therefore, it is advisable to place all the bones first, and only then edit their properties.</p>
+</section>
+<section id="scale-envelope-distance">
+<h2>Scale Envelope Distance</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode and Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Transform ‣ Scale Envelope Distance</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<p>You can alter the size of the Bone Envelope volume by clicking on the body of the bone you want to alter,
+<kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd> then drag your mouse left or right and the Bone Envelope volume will alter accordingly.</p>
+<p>You can also alter the Bone Envelope volume by selecting the Bone you wish to alter and
+then navigate to <span class="menuselection">Properties ‣ Bone ‣ Deform ‣ Envelope ‣ Distance</span>
+then enter a new value into it.</p>
+<p>Altering the Bone Envelope volume does not alter the size of the bone just the range
+within which it can influence vertices of child objects.</p>
+<div class="table-wrapper docutils container" id="id10">
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-text">Envelope scaling example.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-radius-3.png" />
+<figcaption>
+<p><span class="caption-text">A single bone selected in Envelope visualization.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-radius-5.png" />
+<figcaption>
+<p><span class="caption-text">Its envelope distance scaled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container" id="id13">
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-text">“Bone size” scaling example.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-size-1.png" />
+<figcaption>
+<p><span class="caption-text">A single “default size” bone selected in B-Bone visualization.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-size-2.png" />
+<figcaption>
+<p><span class="caption-text">Its envelope distance scaled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_transform_scaling-bone-size-3.png" />
+<figcaption>
+<p><span class="caption-text">The same armature in Object Mode and B-Bone visualization, with Bone.004’s size scaled up.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="align-to-active-bone-or-parent">
+<span id="bpy-ops-armature-align"></span><h2>Align to Active Bone or Parent</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Transform ‣ Align to Active Bone or Parent</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Rotates the selected bones to achieve the same orientation as the active one.</p>
+</section>
+</section>

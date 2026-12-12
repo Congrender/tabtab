@@ -1,0 +1,45 @@
+<section id="convex-hull">
+<span id="bpy-ops-mesh-convex-hull"></span><h1>Convex Hull</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Convex Hull</span></p>
+</dd>
+</dl>
+</div>
+<p>Creates a convex hull surrounding the selected vertices.
+Original edges and faces that lie on this hull may be reused.</p>
+<p>This operator can also serve as an alternative for
+<a class="reference internal" href="?p=modeling/meshes/editing/edge/bridge_edge_loops.html" data-mp="modeling/meshes/editing/edge/bridge_edge_loops.html"><span class="doc">Bridge Edge Loops</span></a>.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_convex-hull_example.png" />
+<figcaption>
+<p><span class="caption-text">Input mesh, loose vertices, and Convex Hull result for both.</span></p>
+</figcaption>
+</figure>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Delete Unused</dt><dd><p>Removes vertices, edges, and faces that were selected, but not used as part of the hull.
+Note that vertices and edges that are used
+by other edges and faces not part of the selection will not be deleted.</p>
+</dd>
+<dt>Use Existing Faces</dt><dd><p>Where possible, use existing faces that lie on the hull.
+This allows the hull to contain n-gons rather than just triangles and quads.</p>
+</dd>
+<dt>Make Holes</dt><dd><p>Delete edges and faces that were reused.
+Useful in cases like bridging to delete faces between the existing mesh and the convex hull.</p>
+</dd>
+<dt>Join Triangles</dt><dd><p>The hull is initially generated using only triangles; this option tries to join them into quads.
+Has all the same properties as the <a class="reference internal" href="?p=modeling/meshes/editing/face/triangles_quads.html#bpy-ops-mesh-tris-convert-to-quads" data-mp="modeling/meshes/editing/face/triangles_quads.html"><span class="std std-ref">Triangles to Quads</span></a>
+operator (angle limit, compare UVs, etc.).</p>
+</dd>
+<dt>Max Face Angle, Max Shape Angle, Compare</dt><dd><p>See <a class="reference internal" href="?p=modeling/meshes/editing/face/triangles_quads.html#bpy-ops-mesh-tris-convert-to-quads" data-mp="modeling/meshes/editing/face/triangles_quads.html"><span class="std std-ref">Triangles to Quads</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,64 @@
+<section id="create-guide-index-map">
+<span id="index-0"></span><h1>Create Guide Index Map</h1>
+<p>The <em>Create Guide Index Map</em> node generates an integer attribute named
+<code class="docutils literal notranslate"><span class="pre">guide_curve_index</span></code> that maps every hair curve to its nearest <em>guide</em> curve.
+Each non-guide curve is assigned the index of the guide curve it should follow.</p>
+<p>This guide map is used by other hair grooming nodes (for example,
+<a class="reference internal" href="?p=modeling/geometry_nodes/hair/guides/braid_hair_curves.html" data-mp="modeling/geometry_nodes/hair/guides/braid_hair_curves.html"><span class="doc">Braid Hair Curves</span></a>,
+<a class="reference internal" href="?p=modeling/geometry_nodes/hair/guides/clump_hair_curves.html" data-mp="modeling/geometry_nodes/hair/guides/clump_hair_curves.html"><span class="doc">Clump Hair Curves</span></a>)
+to organize curves into logical groups around shared guides and apply
+effects consistently.</p>
+<p>Other nodes in the <a class="reference internal" href="?p=modeling/geometry_nodes/hair/guides/index.html" data-mp="modeling/geometry_nodes/hair/guides/index.html"><span class="doc">Hair Guides Nodes</span></a>
+category can generate a guide map internally for convenience, but the
+resulting attribute is equivalent to what this node produces.</p>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/cPLeMHSnPYidQmJezdhcyL?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The input geometry containing the hair curves to be grouped and,
+optionally, existing guide curves.</p>
+</dd>
+<dt>Guides</dt><dd><p>The curves or points that can act as guides.
+These are the candidates that other curves will be assigned to.</p>
+</dd>
+<dt>Guide Distance</dt><dd><p>The minimum spacing between chosen guides.
+This prevents guides from being selected too close together and helps control
+how large each guide’s influence region will be.</p>
+</dd>
+<dt>Guide Mask</dt><dd><p>A mask that restricts which curves are allowed to become guides.
+Curves with a mask value of 0 cannot be selected as guides.</p>
+</dd>
+<dt>Group ID</dt><dd><p>An ID used to divide the curves into independent groups for guide assignment.
+A curve will only select a guide that has the same <em>Group ID</em> value.
+This is useful for ensuring that different regions (for example, left vs. right side of a groom)
+do not mix.</p>
+</dd>
+<dt>Seed</dt><dd><p>Random seed for the guide map.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The input geometry with two additions:</p>
+<ul class="simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">guide_curve_index</span></code> attribute that stores, for every curve,
+the index of its assigned guide curve.</p></li>
+<li><p>A <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#anonymous-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">anonymous attribute</span></a> representing the guide
+selection.
+The resulting geometry still contains both normal curves and the chosen guide curves.</p></li>
+</ul>
+</dd>
+<dt>Guide Curves</dt><dd><p>A geometry output that includes only the curves selected as guides.</p>
+</dd>
+<dt>Guide Index</dt><dd><p>An integer attribute giving, for each curve, the index of the closest guide curve
+with the same <em>Group ID</em>.</p>
+</dd>
+<dt>Guide Selection</dt><dd><p>A boolean selection attribute that is true only for curves that were chosen
+as guides.
+This can be used to isolate, visualize, or further process the guide curves.</p>
+</dd>
+</dl>
+</section>
+</section>

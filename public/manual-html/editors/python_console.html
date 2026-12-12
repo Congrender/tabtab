@@ -1,0 +1,181 @@
+<section id="python-console">
+<span id="bpy-ops-console"></span><span id="bpy-types-spaceconsole"></span><span id="bpy-types-consoleline"></span><span id="index-0"></span><h1>Python Console</h1>
+<p>The Python Console offers a quick way to test code snippets and explore Blender’s API.
+It executes whatever you type on its <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code> prompt and has command history and auto-complete.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_python-console_default.png" />
+<figcaption>
+<p><span class="caption-text">Python Console.</span></p>
+</figcaption>
+</figure>
+<section id="interface">
+<h2>Interface</h2>
+<section id="header-menus">
+<h3>Header Menus</h3>
+<section id="view-menu">
+<h4>View Menu</h4>
+<dl>
+<dt>Zoom In / Zoom Out</dt><dd><p>Increases/decreases the font size.</p>
+</dd>
+<dt>Move to Previous Word <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd></dt><dd><p>Moves the cursor to the beginning of the previous word.
+If the cursor is in the middle of a word, the cursor is moved to the beginning of the current word.</p>
+</dd>
+<dt>Move to Next Word <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd></dt><dd><p>Moves the cursor to the end of the next word.
+If the cursor is in the middle of a word, the cursor is moved to the end of the current word.</p>
+</dd>
+<dt>Move to Line Begin <kbd class="kbd docutils literal notranslate">Home</kbd></dt><dd><p>Moves the cursor to the start of the current line.</p>
+<p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Home</kbd>: Selects all text between the cursor and the start of the current line.</p>
+</dd>
+<dt>Move to Line End <kbd class="kbd docutils literal notranslate">End</kbd></dt><dd><p>Moves the cursor to the end of the current line.</p>
+<p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">End</kbd>: Selects all text between the cursor and the end of the current line.</p>
+</dd>
+</dl>
+</section>
+<section id="console-menu">
+<h4>Console Menu</h4>
+<dl class="simple">
+<dt>Clear All</dt><dd><p>Refreshes the console, giving the view a fresh start.
+Note that command history is not cleared.</p>
+</dd>
+<dt>Clear Line <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Return</kbd>.</dt><dd><p>Removes everything from the prompt line.</p>
+</dd>
+<dt>Delete Previous Word <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Backspace</kbd></dt><dd><p>Deletes everything between the cursor and the beginning of the previous word (separated by periods).
+If the cursor is in the middle of a word, deletes everything to the beginning of the current word.</p>
+</dd>
+<dt>Delete Next Word <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Delete</kbd></dt><dd><p>Deletes everything between the cursor and the end of the next word.
+If the cursor is in the middle of a word, deletes everything to the end of the current word.</p>
+</dd>
+<dt>Copy as Script <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Copies the full history buffer to the clipboard.
+This can be pasted into a text file to be used as a Python script.</p>
+</dd>
+<dt>Cut <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">X</kbd></dt><dd><p>Copies the selected text into the clipboard and deletes it.</p>
+</dd>
+<dt>Copy <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Copies the selected text into the clipboard.</p>
+</dd>
+<dt>Paste <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></dt><dd><p>Pastes into the command line.</p>
+</dd>
+<dt>Indent <kbd class="kbd docutils literal notranslate">Tab</kbd></dt><dd><p>Inserts a tab character at the cursor.</p>
+</dd>
+<dt>Unindent <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Tab</kbd></dt><dd><p>Unindents the selection.</p>
+</dd>
+<dt>Backward in History <kbd class="kbd docutils literal notranslate">Up</kbd></dt><dd><p>Changes the current command to the previous one from the command history.</p>
+</dd>
+<dt>Forward in History <kbd class="kbd docutils literal notranslate">Down</kbd></dt><dd><p>Changes the current command to the next one from the command history.</p>
+</dd>
+<dt>Autocomplete <kbd class="kbd docutils literal notranslate">Tab</kbd></dt><dd><p>See <a class="reference internal" href="#auto-completion">Auto Completion</a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="main-view">
+<h3>Main View</h3>
+<p class="rubric">Key Bindings</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">LMB</kbd> – Moves the cursor along the input line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Left</kbd> / <kbd class="kbd docutils literal notranslate">Right</kbd> – Moves the cursor by one character.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> / <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd> – Moves the cursor by one word.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> / <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd> – Selects characters to the left/right.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> / <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd> – Selects words to the left/right.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd> Selects all text and text history.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Backspace</kbd> / <kbd class="kbd docutils literal notranslate">Delete</kbd> – Erase characters.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Backspace</kbd> / <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Delete</kbd> – Erase words.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Return</kbd> – Execute command.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Return</kbd> – Add to command history without executing.</p></li>
+</ul>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<section id="aliases">
+<h3>Aliases</h3>
+<p>Some variables and modules are available for convenience:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">C</span></code>: Quick access to <code class="docutils literal notranslate"><span class="pre">bpy.context</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">D</span></code>: Quick access to <code class="docutils literal notranslate"><span class="pre">bpy.data</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bpy</span></code>: Top level Blender Python API module.</p></li>
+</ul>
+</section>
+<section id="first-look-at-the-console-environment">
+<h3>First Look at the Console Environment</h3>
+<p>To see the list of global functions and variables,
+type <code class="docutils literal notranslate"><span class="pre">dir()</span></code> and press <kbd class="kbd docutils literal notranslate">Return</kbd> to execute it.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_python-console_dir.png" />
+</figure>
+</section>
+<section id="auto-completion">
+<span id="bpy-ops-console-autocomplete"></span><h3>Auto Completion</h3>
+<p>The Console can preview the available members of a module or variable.
+As an example, type <code class="docutils literal notranslate"><span class="pre">bpy.</span></code> and press <kbd class="kbd docutils literal notranslate">Tab</kbd>:</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_python-console_completion.png" />
+</figure>
+<p>The submodules are listed in green. Attributes and methods will be listed
+in the same way, with methods being indicated by a trailing <code class="docutils literal notranslate"><span class="pre">(</span></code>.</p>
+</section>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="bpy-context">
+<h3>bpy.context</h3>
+<p>This module gives you access to the current scene,
+the currently selected objects, the current object mode, and so on.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For the commands below to show the proper output,
+make sure you have selected object(s) in the 3D Viewport.</p>
+</div>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_python-console_bpy-context.png" />
+</figure>
+<p>Get the current 3D Viewport mode (Object, Edit, Sculpt, etc.):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">mode</span>
+</pre></div>
+</div>
+<p>Get the active object:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span>
+<span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">active_object</span>
+</pre></div>
+</div>
+<p>Change the active object’s X coordinate to 1:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>Move the active object by 0.5 along the X axis:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">x</span> <span class="o">+=</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>Change all three location coordinates in one go:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">location</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Change only the X and Y coordinates:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="o">.</span><span class="n">location</span><span class="o">.</span><span class="n">xy</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the selected objects:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">selected_objects</span>
+</pre></div>
+</div>
+<p>Get the selected objects excluding the active one:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">obj</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">selected_objects</span> <span class="k">if</span> <span class="n">obj</span> <span class="o">!=</span> <span class="n">bpy</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">object</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="bpy-data">
+<h3>bpy.data</h3>
+<p>Gives you access to all the data in the blend-file,
+regardless of whether it’s currently active or selected.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_python-console_bpy-data.png" />
+</figure>
+</section>
+<section id="bpy-ops">
+<h3>bpy.ops</h3>
+<p>“Operators” are actions that are normally triggered from a button or menu item
+but can also be called programmatically. See the
+<a class="reference external" href="https://docs.blender.org/api/current/bpy.ops.html" target="_blank" rel="noopener">bpy.ops</a>
+API documentation for a list of all operators.</p>
+</section>
+</section>
+</section>

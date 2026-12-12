@@ -1,0 +1,73 @@
+<section id="triangles-to-quads">
+<span id="bpy-ops-mesh-tris-convert-to-quads"></span><h1>Triangles to Quads</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Face ‣ Triangles to Quads</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">J</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Merges adjacent triangles in the selection into quads. This is essentially the opposite of
+<a class="reference internal" href="?p=modeling/meshes/editing/face/triangulate_faces.html" data-mp="modeling/meshes/editing/face/triangulate_faces.html"><span class="doc">Triangulate Faces</span></a> and can be run on a complete mesh in one go.</p>
+<p>The operator uses angle thresholds to prevent creating malformed quads,
+meaning that some triangles may remain.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_triangles-quads_before.png" />
+<figcaption>
+<p><span class="caption-text">Before converting triangles to quads.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_triangles-quads_after.png" />
+<figcaption>
+<p><span class="caption-text">After converting.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="options">
+<h2>Options</h2>
+<dl>
+<dt>Max Face Angle</dt><dd><p>The maximum allowed angle between triangle normals (that is, coplanar triangles are considered to have an
+angle of 0°, not 180°). Triangle pairs that exceed this limit will not be merged.</p>
+</dd>
+<dt>Max Shape Angle</dt><dd><p>The maximum tolerance for non-rectangular quads. If this is set to 0°, only triangles that form a quad
+with perfect 90° corners will be merged. If set to 40°, corners between 50° and 130° are allowed, and so on.</p>
+</dd>
+<dt>Topology Influence</dt><dd><p>How much to prefer creating new quads that match the topology of existing quads.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For best results, set Topology Influence between 100-130% and Max Angle to 180°.
+Lower values may leave behind parallelograms and triangles, while higher values may cause errors.</p>
+</div>
+</dd>
+<dt>Compare UVs</dt><dd><p>Don’t merge triangles that are disjoint in any UV map.</p>
+</dd>
+<dt>Compare Color Attributes</dt><dd><p>Don’t merge triangles that, for any <a class="reference internal" href="?p=modeling/meshes/properties/object_data.html#modeling-meshes-properties-object-data-color-attributes" data-mp="modeling/meshes/properties/object_data.html"><span class="std std-ref">Color Attribute</span></a>, have different colors at their shared edge.</p>
+</dd>
+<dt>Compare Seam</dt><dd><p>Don’t dissolve edges that are marked as <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/seams.html" data-mp="modeling/meshes/uv/unwrapping/seams.html"><span class="doc">UV Seams</span></a>.</p>
+</dd>
+<dt>Compare Sharp</dt><dd><p>Don’t dissolve edges that are marked as <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a>.</p>
+</dd>
+<dt>Compare Materials</dt><dd><p>Don’t merge triangles that have different materials.</p>
+</dd>
+<dt>Deselect Joined</dt><dd><p>Deselect the triangles that were successfully merged into quads.
+Useful for identifying the remaining triangles that still need to be converted.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,46 @@
+<section id="deform-curves-on-surface-node">
+<span id="bpy-types-geometrynodedeformcurvesonsurface"></span><span id="index-0"></span><h1>Deform Curves on Surface Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Deform Curves on Surface node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeDeformCurvesOnSurface.webp" />
+</figure>
+<p>The <em>Deform Curves on Surface</em> node translates and rotates each curve based on the
+difference in its root position. The root position is defined by UV coordinates stored
+on each curve and the <a class="reference internal" href="?p=glossary/index.html#term-UV-Map" data-mp="glossary/index.html"><span class="xref std std-term">UV Map</span></a> selected for the purpose in the
+<a class="reference internal" href="?p=modeling/curves_new/properties.html#bpy-types-curves-surface" data-mp="modeling/curves_new/properties.html"><span class="std std-ref">Curves surface settings</span></a>.</p>
+<p>The transformation is calculated based on the difference of the original mesh
+(before shape keys and modifiers are evaluated), and the final mesh.</p>
+<p>Unlike other geometry nodes, this node has quite a few implicit inputs:</p>
+<ul class="simple">
+<li><p>The original and evaluated mesh are retrieved from the modifier object’s <a class="reference internal" href="?p=modeling/curves_new/properties.html#bpy-types-curves-surface" data-mp="modeling/curves_new/properties.html"><span class="std std-ref">surface</span></a>
+property. This means the node only works for curves objects.</p></li>
+<li><p>The original and evaluated UV map are also retrieved from the object’s surface property.</p></li>
+<li><p>A 3D vector attribute named <code class="docutils literal notranslate"><span class="pre">rest_position</span></code>, used for calculating tangents for rotating
+curves that are consistent with the tangents calculated on the original mesh (the rotation
+needs to be calculated from the normal and tangent of the original and evaluated meshes).</p></li>
+<li><p>A 2D vector attribute on the curve domain named <code class="docutils literal notranslate"><span class="pre">surface_uv_coordinate</span></code> to store the
+location of the root positions on the surface mesh’s UV map.</p></li>
+</ul>
+<p>In future development, this node will be generalized so the setup is more flexible.</p>
+<p>Parts of the internal operation are similar to the <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/sample/sample_uv_surface.html" data-mp="modeling/geometry_nodes/mesh/sample/sample_uv_surface.html"><span class="doc">Sample UV Surface Node</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In order to achieve consistent deformation after the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>,
+the <em>UV Smooth</em> option of the modifier should be set to <em>None</em>. Otherwise the surface UV map will
+be subdivided in a way that may invalidate the curve UV attachment points stored in the
+<code class="docutils literal notranslate"><span class="pre">surface_uv_coordinate</span></code> attribute.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Curves</dt><dd><p>Standard curves input.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Curves</dt><dd><p>Standard curves output.</p>
+</dd>
+</dl>
+</section>
+</section>

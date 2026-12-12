@@ -1,0 +1,150 @@
+<section id="introduction">
+<span id="index-0"></span><h1>Introduction</h1>
+<p>The Image Editor lets you create, view, and edit images,
+as well as see render results and intermediate
+<a class="reference internal" href="?p=compositing/introduction.html" data-mp="compositing/introduction.html"><span class="doc">Compositor</span></a> output.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_image_introduction_main.png" />
+<figcaption>
+<p><span class="caption-text">Image Editor with a test grid texture.</span></p>
+</figcaption>
+</figure>
+<section id="toolbar">
+<h2>Toolbar</h2>
+<dl>
+<dt>Sample</dt><dd><p>Used to sample the color of one or more pixels in the image.
+As long as you hold <kbd class="kbd docutils literal notranslate">LMB</kbd>, the footer will show the following:</p>
+<ul class="simple">
+<li><p>X and Y coordinates of the mouse cursor.</p></li>
+<li><p>Color in RGBA.</p></li>
+<li><p>Color in RGB after <a class="reference internal" href="?p=render/color_management/index.html" data-mp="render/color_management/index.html"><span class="doc">Color Management</span></a>.</p></li>
+<li><p>Color in HSV.</p></li>
+<li><p>Luminance.</p></li>
+</ul>
+<dl class="simple">
+<dt>Sample Size</dt><dd><p>The dimensions of the square used to sample underlying pixels.
+If larger than 1, the resulting sample is an average of all underlying pixels.</p>
+</dd>
+</dl>
+</dd>
+<dt>Annotate</dt><dd><p>See <a class="reference internal" href="?p=interface/annotate_tool.html" data-mp="interface/annotate_tool.html"><span class="doc">Annotations</span></a> for more information.</p>
+</dd>
+</dl>
+</section>
+<section id="header">
+<h2>Header</h2>
+<dl>
+<dt>Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">View<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays images.</p>
+</dd>
+<dt class="field-even">Paint<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="?p=sculpt_paint/texture_paint/index.html" data-mp="sculpt_paint/texture_paint/index.html"><span class="doc">Texture Paint</span></a>.</p>
+</dd>
+<dt class="field-odd">Mask<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="?p=movie_clip/masking/index.html" data-mp="movie_clip/masking/index.html"><span class="doc">Masking</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>View</dt><dd><p>Tools for controlling how the content is displayed in the editor.
+See <a class="reference internal" href="?p=editors/image/navigating.html" data-mp="editors/image/navigating.html"><span class="doc">Navigating</span></a>.</p>
+</dd>
+<dt>Image</dt><dd><p>Tools for opening and manipulating images. Shows an asterisk if the image
+has unsaved changes. See <a class="reference internal" href="?p=editors/image/editing.html" data-mp="editors/image/editing.html"><span class="doc">Editing Images</span></a>.</p>
+</dd>
+<dt>Image</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">data-block menu</span></a> used for selecting images.
+Once an image is selected, the <a class="reference internal" href="?p=editors/image/image_settings.html" data-mp="editors/image/image_settings.html"><span class="doc">Image tab</span></a>
+appears in the Sidebar region.</p>
+<p>Apart from loading existing images, you can also create new ones:</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_image_image-settings_generated-new-image.png" />
+<figcaption>
+<p><span class="caption-text">The pop-over that’s displayed when clicking “New Image” in the header.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Tiled</em> option creates an image with support for
+<a class="reference internal" href="?p=modeling/meshes/uv/workflows/udims.html" data-mp="modeling/meshes/uv/workflows/udims.html"><span class="doc">UDIMs</span></a>. For the other options, see
+<a class="reference internal" href="?p=editors/image/image_settings.html#image-generated" data-mp="editors/image/image_settings.html"><span class="std std-ref">Generated Images</span></a>.</p>
+<p>In addition to images, the data-block selector includes the following items:</p>
+<ul class="simple">
+<li><p>Render Result: displays renders. When this item is selected, the <em>Slot</em>,
+<em>View Layer</em>, and <em>Render Pass</em> selectors become available (see below).</p></li>
+<li><p>Viewer Node: displays the image that’s fed into the
+<a class="reference internal" href="?p=compositing/types/output/viewer.html" data-mp="compositing/types/output/viewer.html"><span class="doc">Viewer Node</span></a> in the Compositor.</p></li>
+</ul>
+</dd>
+<dt>Image Pin</dt><dd><p>Prevents the Image Editor from automatically switching to the texture of
+the selected object. (This switching only happens if the 3D Viewport is
+in <a class="reference internal" href="?p=sculpt_paint/texture_paint/introduction.html" data-mp="sculpt_paint/texture_paint/introduction.html"><span class="doc">Texture Paint</span></a> mode).</p>
+</dd>
+</dl>
+<dl id="bpy-types-spaceimageeditor-show-sequencer-scene">
+<dt>Show Sequencer Scene</dt><dd><p>This toggle is only visible on the Render Result if a <a class="reference internal" href="?p=video_editing/sequencer_scene.html" data-mp="video_editing/sequencer_scene.html"><span class="doc">Sequencer Scene</span></a>
+exists, and it differs from the active scene in the window. After rendering, its state is chosen automatically from
+the render type.</p>
+</dd>
+<dt>Slot</dt><dd><p>The render slot to view (and render to). You can create new renders without
+losing previous ones by selecting an empty slot before rendering. Afterwards,
+you compare them by pressing <kbd class="kbd docutils literal notranslate">J</kbd> and <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">J</kbd> to cycle forwards and backwards.
+Alternatively, you can use the number keys <kbd class="kbd docutils literal notranslate">1</kbd>, <kbd class="kbd docutils literal notranslate">2</kbd>, <kbd class="kbd docutils literal notranslate">3</kbd> etc.
+to select the slot with the corresponding number.</p>
+<p>Slots can be renamed by double clicking their name in the Image panel in the Sidebar.</p>
+</dd>
+<dt>View Layer</dt><dd><p>The <a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">View Layer</span></a> to display.</p>
+</dd>
+<dt>Render Pass</dt><dd><p>The <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Render Pass</span></a> to display.</p>
+</dd>
+</dl>
+<dl id="bpy-types-spaceimageeditor-show-gizmo">
+<dt>Viewport Gizmos</dt><dd><p>Lets you show/hide all gizmos using the toggle button, or specific gizmos using
+the drop-down arrow.</p>
+<dl class="simple" id="bpy-types-spaceimageeditor-show-gizmo-navigate">
+<dt>Navigate</dt><dd><p>Enable/disable the gizmos used to pan or zoom the 2D viewport.
+See <a class="reference internal" href="?p=editors/image/navigating.html#editors-image-navigate-gizmos" data-mp="editors/image/navigating.html"><span class="std std-ref">Navigation Gizmos</span></a> for more information.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-spaceimageeditor-show-gizmo-active-node">
+<dt>Active Node</dt><dd><p>Display interactive gizmos for the active compositing node, allowing
+supported node properties to be adjusted directly in the Image Editor.</p>
+<p>Available only for the built-in <em>Viewer Node</em> image. See
+<a class="reference internal" href="?p=compositing/usage.html#compositor-node-gizmos" data-mp="compositing/usage.html"><span class="std std-ref">Node Gizmos</span></a> for more information.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceimageeditor-display-channels">
+<dt>Display Channels</dt><dd><p>Select which color channels are displayed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Color &amp; Alpha<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Enables transparency and shows a checkerboard behind the image.</p>
+</dd>
+<dt class="field-even">Color<span class="colon">:</span></dt>
+<dd class="field-even"><p>Disables transparency.</p>
+</dd>
+<dt class="field-odd">Alpha<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays the alpha channel as a grayscale image. White areas are opaque,
+black areas are transparent.</p>
+</dd>
+<dt class="field-even">Z-Buffer<span class="colon">:</span></dt>
+<dd class="field-even"><p>Displays the depth from the camera, from Clip Start to Clip End,
+as specified in the <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera settings</span></a>.</p>
+</dd>
+<dt class="field-odd">Red, Green, Blue<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Single color channel visualized as a grayscale image.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="asset-shelf-region">
+<h2>Asset Shelf Region</h2>
+<p>Depending on the current mode, the asset shelf may be available, providing quick access to assets
+for this specific mode (for example brush assets in <em>Paint</em> mode).</p>
+<p>See <a class="reference internal" href="?p=interface/window_system/regions.html#ui-region-asset-shelf" data-mp="interface/window_system/regions.html"><span class="std std-ref">Asset Shelf</span></a> for more information.</p>
+</section>
+<section id="main-view">
+<h2>Main View</h2>
+<p>Holding <kbd class="kbd docutils literal notranslate">RMB</kbd> will sample the image just like the Sample tool,
+except it will always sample only one pixel.</p>
+</section>
+</section>

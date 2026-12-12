@@ -1,0 +1,179 @@
+<section id="glare-node">
+<span id="bpy-types-compositornodeglare"></span><span id="index-0"></span><h1>Glare Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Glare Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeGlare.webp" />
+</figure>
+<p>The <em>Glare Node</em> enhances bright areas of an image by adding effects such as lens flares, bloom, and fog glow.
+It simulates the way light interacts with lenses, creating realistic or artistic highlights and reflections.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Glare Type</dt><dd><p>Defines the type of glare effect applied to the image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Bloom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Simulates the soft glow around bright areas due to light scattering in eyes and camera lenses.</p>
+</dd>
+<dt class="field-even">Ghosts<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates multiple overlapping glare artifacts resembling lens reflections or a hazy glow.</p>
+</dd>
+<dt class="field-odd">Streaks<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Produces bright streaks radiating from highlights, commonly used to simulate lens flares.</p>
+</dd>
+<dt class="field-even">Fog Glow<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simulates the soft glow around bright areas due to light scattering in eyes and camera lenses.
+This glare is a more physically accurate version of <em>Bloom</em>, creating a softer,
+more realistic glow at the cost of increased computation time.</p>
+</dd>
+<dt class="field-odd">Simple Star<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Similar to <em>Streaks</em>, but produces a simpler star-shaped glare effect.</p>
+</dd>
+<dt class="field-even">Sun Beams<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simulates the effect of bright light getting scattered in a medium
+<a class="reference external" href="https://en.wikipedia.org/wiki/Crepuscular_rays" target="_blank" rel="noopener">(Crepuscular Rays)</a>.
+This phenomenon can be created by renderers, but full volumetric lighting is
+a rather arduous approach and takes a long time to render.</p>
+</dd>
+<dt class="field-odd">Kernel<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Applies a custom convolution filter using a <a class="reference internal" href="?p=compositing/image_kernels.html" data-mp="compositing/image_kernels.html"><span class="doc">kernel</span></a>
+defined either numerically or from an image.
+This mode allows the creation of user-defined glare or diffusion effects
+by specifying the shape and intensity distribution of the kernel.</p>
+</dd>
+</dl>
+</dd>
+<dt>Quality</dt><dd><p>Controls the resolution at which the glare effect is processed.
+This can be helpful to save render times while only doing preview renders.</p>
+<dl class="field-list simple">
+<dt class="field-odd">High<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Full-resolution processing for best quality.</p>
+</dd>
+<dt class="field-even">Medium<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a lower resolution to reduce computation time.</p>
+</dd>
+<dt class="field-odd">Low<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Fastest processing but with lower detail.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="highlights">
+<h3>Highlights</h3>
+<dl class="simple">
+<dt>Threshold</dt><dd><p>Defines the minimum luminance required for an area to contribute to the glare effect.
+Lower values include more areas, while higher values restrict glare to the brightest regions.</p>
+</dd>
+<dt>Smoothness</dt><dd><p>Controls how gradually pixels transition into the glare effect.
+Higher values create a smoother highlight extraction.</p>
+</dd>
+</dl>
+<section id="clamp">
+<h4>Clamp</h4>
+<p>Clamp bright highlights defined by the <em>Maximum</em> input.</p>
+<p>This can help create a more consistent looking bloom effect when there is a large variations in luminance.</p>
+<dl class="simple">
+<dt>Maximum</dt><dd><p>Clamps the intensity of the highlights to this value.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="adjust">
+<h3>Adjust</h3>
+<dl class="simple">
+<dt>Strength</dt><dd><p>Adjusts the overall intensity of the glare effect.
+Values greater than 1 boost the luminance of the glare,
+while values less than 1 blend the glare with the original image.</p>
+</dd>
+<dt>Saturation</dt><dd><p>Modifies the color saturation of the glare effect.</p>
+</dd>
+<dt>Tint</dt><dd><p>Tints the glare effect, allowing for colored highlights.</p>
+</dd>
+</dl>
+</section>
+<section id="glare">
+<h3>Glare</h3>
+<dl class="simple">
+<dt>Size <span class="guilabel">Bloom</span> <span class="guilabel">Fog Glow</span> <span class="guilabel">Sun Beams</span></dt><dd><p>Defines the relative spread of the effect across the image.
+A value of 1 makes the effect cover the full image, while 0.5 restricts it to half, and so on.</p>
+</dd>
+<dt>Streaks <span class="guilabel">Streaks</span></dt><dd><p>The number of streaks radiating from highlights.</p>
+</dd>
+<dt>Streaks Angle <span class="guilabel">Streaks</span></dt><dd><p>The angle that the first streak makes with the horizontal axis.</p>
+</dd>
+<dt>Iterations <span class="guilabel">Ghosts</span> <span class="guilabel">Streaks</span> <span class="guilabel">Simple Star</span></dt><dd><p>The number of ghosts for <em>Ghost</em> glare or the quality and
+spread of glare for <em>Streaks</em> and <em>Simple Star</em> glare types.</p>
+</dd>
+<dt>Color Modulation <span class="guilabel">Ghosts</span> <span class="guilabel">Streaks</span></dt><dd><p>Introduces subtle color variations, simulating chromatic dispersion effects.</p>
+</dd>
+<dt>Fade <span class="guilabel">Streaks</span> <span class="guilabel">Simple Star</span></dt><dd><p>The fade-out intensity of the streaks.</p>
+</dd>
+<dt>Diagonal <span class="guilabel">Simple Star</span></dt><dd><p>Rotates the <em>Simple Star</em> streaks by 45° for an alternate pattern.</p>
+</dd>
+<dt>Sun Position <span class="guilabel">Sun Beams</span></dt><dd><p>Source point of the rays as a factor of the image dimensions.</p>
+</dd>
+<dt>Jitter <span class="guilabel">Sun Beams</span></dt><dd><p>The amount of jitter to introduce while computing rays,
+higher jitter can be faster but can produce grainy or noisy results.</p>
+</dd>
+<dt>Kernel Data Type <span class="guilabel">Kernel</span></dt><dd><p>Determines how the kernel is defined:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A numeric kernel defined by the <em>Kernel</em> input socket.</p>
+</dd>
+<dt class="field-even">Color<span class="colon">:</span></dt>
+<dd class="field-even"><p>A full color image used as the kernel, allowing for more complex filtering patterns</p>
+</dd>
+</dl>
+</dd>
+<dt>Kernel <span class="guilabel">Kernel</span></dt><dd><p>When the <em>Float</em> type is selected, this input defines the numeric
+<a class="reference internal" href="?p=compositing/image_kernels.html" data-mp="compositing/image_kernels.html"><span class="doc">kernel</span></a> values.
+When the <em>Color</em> type is selected, an image input can be connected
+to provide a grayscale or color-based convolution kernel.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The final image with the generated glare added.</p>
+</dd>
+<dt>Glare</dt><dd><p>The generated glare effect isolated from the input image.
+Useful for further compositing or adjustments.</p>
+</dd>
+<dt>Highlights</dt><dd><p>The extracted bright areas used to generate the glare effect.
+Can be used to fine-tune the glare or as a base for custom effects.</p>
+</dd>
+</dl>
+</section>
+<section id="gizmos">
+<h2>Gizmos</h2>
+<p>The <em>Glare</em> node provides an interactive gizmo in the Node Editor.
+To use it, enable <a class="reference internal" href="?p=editors/compositor.html#bpy-types-spacenodeeditor-show-gizmo-active-node" data-mp="editors/compositor.html"><span class="std std-ref">Active Node Gizmo</span></a> and
+select the <em>Glare</em> node.</p>
+<p>For the <em>Sun Beams</em> type, a cross-shaped gizmo appears in the image preview to set the <em>Sun Position</em>.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="sun-beams">
+<h3>Sun Beams</h3>
+<p>Usually, the first step is to define the area from which rays are cast.
+Any diffuse reflected light from surfaces is not going to contribute to such scattering in the real world,
+so should be excluded from the input data.
+Possible ways to achieve this are:</p>
+<ul class="simple">
+<li><p>Entirely separate image as a light source.</p></li>
+<li><p>Brightness/contrast tweaking to leave only the brightest areas.</p></li>
+<li><p>Muting shadow and midtone colors, which is a bit more flexible.</p></li>
+<li><p>Masking for ultimate control.</p></li>
+</ul>
+<p>After generating the sun beams from such a light source image they can then be overlaid on the original image.
+Usually, a simple “Add” Mix node is sufficient,
+and physically correct because the scattered light adds to the final result.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_sun-beams_example.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_sun-beams_example.jpg" style="width: 400px;" />
+</a>
+</figure>
+</section>
+</section>
+</section>

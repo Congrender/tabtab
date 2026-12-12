@@ -1,0 +1,48 @@
+<section id="get-named-grid-node">
+<span id="bpy-types-geometrynodegetnamedgrid"></span><span id="index-0"></span><h1>Get Named Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Get Named Grid node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGetNamedGrid.webp" />
+</figure>
+<p>The <em>Get Named Grid</em> node retrieves a specific voxel grid from a volume geometry by its name.
+Each volume object can contain multiple grids (for example, <em>density</em>, <em>color</em>,
+<em>temperature</em>, or <em>velocity</em>), and this node allows accessing one of them for
+further processing in the node tree.</p>
+<p>The retrieved grid can then be sampled, modified, or converted to geometry
+using other grid or SDF nodes.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>The input volume geometry that contains one or more named grids.</p>
+</dd>
+<dt>Name</dt><dd><p>The name of the grid to retrieve from the volume.
+The name must match an existing grid stored in the volume data block.</p>
+</dd>
+<dt>Remove</dt><dd><p>When enabled, removes the grid from the volume after it has been retrieved.
+This can be useful when restructuring volume data to avoid duplication or
+manage memory more efficiently.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, or <em>Vector</em>).
+Determines both the expected data type of the <em>Grid</em> output and how it can
+be used in subsequent nodes.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>The resulting volume geometry after optionally removing the retrieved grid.</p>
+</dd>
+<dt>Grid</dt><dd><p>The extracted grid corresponding to the given <em>Name</em> and <em>Data Type</em>.
+This grid can be passed to other nodes such as
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid.html"><span class="doc">Sample Grid</span></a> or
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/grid_to_mesh.html" data-mp="modeling/geometry_nodes/volume/operations/grid_to_mesh.html"><span class="doc">Grid to Mesh</span></a>
+for further manipulation or conversion.</p>
+</dd>
+</dl>
+</section>
+</section>

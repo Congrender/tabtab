@@ -1,0 +1,64 @@
+<section id="apply">
+<span id="bpy-ops-pose-armature-apply"></span><h1>Apply</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Pose ‣ Apply</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The Apply menu contains operators for converting the current pose,
+constraint results, or custom property values into a new default state.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Applying a pose from a pose Library can still work correctly
+even when the bone’s <a class="reference internal" href="?p=advanced/appendices/rotations.html" data-mp="advanced/appendices/rotations.html"><span class="doc">rotation mode</span></a>
+mode has changed since the pose was created.</p>
+<p>Blender determines the stored rotation representation from the pose data’s
+RNA paths and converts the rotation internally before applying it to the
+current bone rotation mode.</p>
+<p>However, poses stored using Euler rotations may lose the original rotation
+order information. In these cases Blender falls back to <code class="docutils literal notranslate"><span class="pre">XYZ</span></code> order,
+which can result in slightly different rotations when applying the pose.</p>
+</div>
+<section id="pose-as-rest-pose">
+<h2>Pose as Rest Pose</h2>
+<p>Defines the current pose as the new armature rest pose by applying the current
+bone transforms to the armature in <em>Edit Mode</em>.</p>
+<p>After applying the pose, the armature’s undeformed state changes to match the
+current pose. Meshes and other geometry deformed by the armature are also reset
+to their undeformed state relative to the new rest pose.</p>
+<p>This operation permanently changes the armature structure and can require
+re-binding or adjusting existing skinning, constraints, drivers, animations,
+and exported assets.</p>
+</section>
+<section id="pose-selected-as-rest-pose">
+<h2>Pose Selected as Rest Pose</h2>
+<p>Similar to <em>Pose as Rest Pose</em>, but only applies the selected bones.</p>
+<p>Unselected bones retain their original rest pose transforms.</p>
+</section>
+<section id="visual-transform-to-pose">
+<span id="bpy-ops-pose-visual-transform-apply"></span><h2>Visual Transform to Pose</h2>
+<p>Applies the evaluated visual transforms of bones after constraints are evaluated.</p>
+<p>This converts the final constrained position, rotation, and scale into regular
+pose transforms, allowing constraints to be removed while preserving the
+current visual result.</p>
+<p>This is useful for baking constrained poses, preparing rigs for export,
+or simplifying complex constraint setups.</p>
+</section>
+<section id="assign-custom-property-values-as-default">
+<span id="bpy-ops-object-assign-property-defaults"></span><h2>Assign Custom Property Values as Default</h2>
+<p>Stores the current values of custom properties as their default values.</p>
+<p>These defaults are used as part of the armature’s rest state for
+<a class="reference internal" href="?p=editors/nla/index.html" data-mp="editors/nla/index.html"><span class="doc">NLA</span></a> track blending and animation evaluation.</p>
+<p>This is useful when rigs rely on custom properties to control rig behavior,
+IK/FK switching, corrective shapes, or driver-based systems.</p>
+</section>
+</section>

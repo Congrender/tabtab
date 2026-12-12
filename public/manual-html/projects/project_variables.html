@@ -1,0 +1,88 @@
+<section id="project-variables">
+<span id="projects-variables"></span><h1>Project Variables</h1>
+<p>Project Variables are name-value pairs that can be used just like <a class="reference internal" href="?p=files/file_paths.html#files-built-in-variables" data-mp="files/file_paths.html"><span class="std std-ref">built-in
+Blender Variables</span></a> within any blend file in the
+project.  Like built-in Blender Variables, at the moment they can only be used
+within <a class="reference internal" href="?p=files/file_paths.html#files-path-templates" data-mp="files/file_paths.html"><span class="std std-ref">Path Templates</span></a>.</p>
+<section id="built-in-project-variables">
+<h2>Built-In Project Variables</h2>
+<p>Whenever you’re within a project, the following built-in project variables are
+automatically available:</p>
+<dl class="field-list simple">
+<dt class="field-odd"><code class="docutils literal notranslate"><span class="pre">project_name</span></code><span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name of the current project.</p>
+</dd>
+<dt class="field-even"><code class="docutils literal notranslate"><span class="pre">project_root</span></code><span class="colon">:</span></dt>
+<dd class="field-even"><p>The absolute filepath of the project’s root directory.</p>
+</dd>
+</dl>
+</section>
+<section id="custom-project-variables">
+<h2>Custom Project Variables</h2>
+<p>You can also create your own custom project variables within a project.</p>
+<p>Go to <span class="menuselection">Project ‣ Settings… ‣ Variables</span>:</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/projects_project_settings_variables.png" />
+</figure>
+<p>Here you can add and remove variables, and edit their names, values, etc.</p>
+<section id="type">
+<h3>Type</h3>
+<p>Variables have three main types:</p>
+<dl class="field-list simple">
+<dt class="field-odd">String<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A variable for string values.</p>
+</dd>
+<dt class="field-even">Integer<span class="colon">:</span></dt>
+<dd class="field-even"><p>A variable integer number values.</p>
+</dd>
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A variable for number values with fractional components.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A variable’s type is fixed at creation time, and cannot be changed
+afterwards.  If you wish to change a variable’s type you must delete it and
+create a new variable of the desired type to replace it.</p>
+</div>
+</section>
+<section id="subtype">
+<h3>Subtype</h3>
+<p>String variables additionally have a subtype:</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A normal string.</p>
+</dd>
+<dt class="field-even">Filepath<span class="colon">:</span></dt>
+<dd class="field-even"><p>A filepath, whose value is passed through as-is in a filepath context
+(such as in path templates).</p>
+</dd>
+</dl>
+<p>For example, if the String variable’s value is “Left/Right”, then in a path
+template the slash will be left as-is if the variable’s subtype is Filepath, but
+will be replaced so it won’t be interpreted as a filepath separator if the
+subtype is None.</p>
+</section>
+<section id="name">
+<h3>Name</h3>
+<p>A variable’s name is how the variable is referenced elsewhere in Blender. For
+example, if a variable’s name is <code class="docutils literal notranslate"><span class="pre">foo</span></code>, then inside a path template you would
+write <code class="docutils literal notranslate"><span class="pre">{foo}</span></code> to use it.</p>
+<p>Variable names are restricted to alphanumeric characters and underscores, and
+must not start with a numeric character.</p>
+<p>Variable names must be unique within the list of Project Variables.</p>
+</section>
+<section id="value">
+<h3>Value</h3>
+<p>The value of the variable, which is used wherever the variable is referenced.</p>
+<p>For example, if you have a variable named <code class="docutils literal notranslate"><span class="pre">foo</span></code> with the value “Suzanne is
+great”, then a path template “hi-{foo}-bye” will become “hi-Suzanne is
+great-bye”.</p>
+</section>
+<section id="description">
+<h3>Description</h3>
+<p>An optional description of the variable’s purpose or meaning. This has no
+functional impact, but is useful for documenting a project’s custom variables.</p>
+</section>
+</section>
+</section>

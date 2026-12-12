@@ -1,0 +1,98 @@
+<section id="sky-texture-node">
+<span id="bpy-types-shadernodetexsky"></span><h1>Sky Texture Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Sky Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexSky.webp" />
+</figure>
+<p>The <em>Sky Texture</em> node generates a procedural sky. It’s typically used in combination
+with the <a class="reference internal" href="?p=render/shader_nodes/output/world.html" data-mp="render/shader_nodes/output/world.html"><span class="doc">World Output Node</span></a>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Vector</dt><dd><p>Texture coordinate to sample texture at;
+defaults to Generated texture coordinates if the socket is left unconnected.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Sky Type</dt><dd><p>Sky model to use.</p>
+<dl class="simple">
+<dt>Single Scattering</dt><dd><p>Improved version of the 1993
+<a class="reference external" href="https://www.scratchapixel.com/lessons/procedural-generation-virtual-worlds/simulating-sky/simulating-colors-of-the-sky.html" target="_blank" rel="noopener">model</a>
+by Nishita et al, accounts for single bounces in the atmosphere.
+This is legacy and may be removed in a future version.</p>
+</dd>
+<dt>Multiple Scattering</dt><dd><p>Based on <a class="reference external" href="https://fgarlin.com/blog/spectral-sky/" target="_blank" rel="noopener">this</a> work by Fernando García Liñán, it is the most
+accurate model as it accounts for multiple bounces of light in the atmosphere.</p>
+</dd>
+<dt>Preetham</dt><dd><p>Based on the 1999 <a class="reference external" href="https://doi.org/10.1145/311535.311545" target="_blank" rel="noopener">paper</a> by Preetham et al.
+This is legacy and will be removed in a future version.</p>
+</dd>
+<dt>Hosek/Wilkie</dt><dd><p>Based on the 2012 <a class="reference external" href="https://cgg.mff.cuni.cz/projects/SkylightModelling/" target="_blank" rel="noopener">paper</a> by Hosek and Wilkie.
+This is legacy and will be removed in a future version.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Single and Multiple Scattering skies are very bright by default (hence accurate).
+You can lower the Exposure of the scene in <span class="menuselection">Properties ‣ Color Management ‣ Exposure</span> to fix
+this.</p>
+</div>
+<dl class="simple">
+<dt>Sun Direction</dt><dd><p>Sun direction vector.</p>
+</dd>
+<dt>Turbidity</dt><dd><p>Atmospheric turbidity.</p>
+<ul class="simple">
+<li><p>2: Arctic like</p></li>
+<li><p>3: clear sky</p></li>
+<li><p>6: warm/moist day</p></li>
+<li><p>10: hazy day</p></li>
+</ul>
+</dd>
+<dt>Ground Albedo</dt><dd><p>Amount of light reflected from the planet surface back into the atmosphere.</p>
+</dd>
+<dt>Sun Disc</dt><dd><p>Enable/Disable sun disc lighting.</p>
+</dd>
+<dt>Sun Size</dt><dd><p>Angular diameter of the sun disc (in degrees).</p>
+</dd>
+<dt>Sun Intensity</dt><dd><p>Multiplier for sun disc lighting.</p>
+</dd>
+<dt>Sun Elevation</dt><dd><p>Rotation of the sun from the horizon (in degrees).</p>
+</dd>
+<dt>Sun Rotation</dt><dd><p>Rotation of the sun around the zenith (in degrees).</p>
+</dd>
+<dt>Altitude</dt><dd><p>The distance from sea level to the location of the camera.
+For example, if the camera is placed on a beach then a value of 0 should be used.
+However, if the camera is in the cockpit of a flying airplane then a value of 10 km will be more suitable.</p>
+</dd>
+<dt>Air</dt><dd><p>Density of air molecules.
+A value of 1 corresponds roughly to urban city air, while 0 is no air.</p>
+</dd>
+<dt>Aerosols</dt><dd><p>Density of aerosol particles (water droplets).
+A value of 1 corresponds roughly to urban city aerosols, while 0 is no aerosols.</p>
+</dd>
+<dt>Ozone</dt><dd><p>Density of ozone molecules; useful to make the sky appear bluer.
+A value of 1 corresponds roughly to urban city ozone, while 0 is no ozone.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Texture color output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_sky_example.webp" />
+<figcaption>
+<p><span class="caption-text">Example of lighting with Sky Texture.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

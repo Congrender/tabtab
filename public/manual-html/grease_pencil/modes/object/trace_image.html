@@ -1,0 +1,79 @@
+<section id="trace-image-to-grease-pencil">
+<span id="bpy-ops-grease-pencil-trace-image"></span><h1>Trace Image to Grease Pencil</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Convert ‣ Trace Image to Grease Pencil</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Trace Image to Grease Pencil</em> tool traces a black and white image and generates Grease Pencil strokes.
+If the image is not black and white, it will be internally converted.
+For better results, convert the images manually to black and white.
+Also try to keep the resolution of the image small; high resolutions can produce very dense strokes.</p>
+<section id="usage">
+<h2>Usage</h2>
+<ol class="arabic simple">
+<li><p>Add an <a class="reference internal" href="?p=modeling/empties.html#bpy-types-object-empty-image" data-mp="modeling/empties.html"><span class="std std-ref">Image Empty</span></a> to the scene.</p></li>
+<li><p>Run <em>Trace Image to Grease Pencil</em>.</p></li>
+</ol>
+</section>
+<section id="options">
+<h2>Options</h2>
+<dl>
+<dt>Target Object</dt><dd><p>Determines if the image empty is kept or replaced.</p>
+<p>New Object: Creates a new Grease Pencil object and keeps the image empty
+Selected Object: Replaces the image empty with the Grease Pencil object.</p>
+</dd>
+<dt>Radius</dt><dd><p>The thickness of the generated Grease Pencil strokes.</p>
+</dd>
+<dt>Color Threshold</dt><dd><p>Determine the <a class="reference internal" href="?p=glossary/index.html#term-Luminance" data-mp="glossary/index.html"><span class="xref std std-term">Luminance</span></a> threshold above which strokes are generated.</p>
+</dd>
+<dt>Turn Policy</dt><dd><p>Determines how to resolve ambiguities during decomposition of an image into paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Black<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prioritizes to connect black (foreground) components.</p>
+</dd>
+<dt class="field-even">White<span class="colon">:</span></dt>
+<dd class="field-even"><p>Prioritizes to connect white (background) components.</p>
+</dd>
+<dt class="field-odd">Left<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Always take a left turn.</p>
+</dd>
+<dt class="field-even">Right<span class="colon">:</span></dt>
+<dd class="field-even"><p>Always take a right turn.</p>
+</dd>
+<dt class="field-odd">Minority<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prioritizes to connect the color (black or white) that occurs
+least frequently in the local neighborhood of the current position.</p>
+</dd>
+<dt class="field-even">Majority<span class="colon">:</span></dt>
+<dd class="field-even"><p>Prioritizes to connect the color (black or white) that occurs
+most frequently in the local neighborhood of the current position.</p>
+</dd>
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Choose pseudo-randomly.</p>
+</dd>
+</dl>
+</dd>
+<dt>Mode</dt><dd><p>Determines if the image being traced is a single image or image sequence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Single<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The image empty is a single image or the current frame of an image sequence.</p>
+</dd>
+<dt class="field-even">Sequence<span class="colon">:</span></dt>
+<dd class="field-even"><p>The image empty is an <a class="reference internal" href="?p=editors/image/image_settings.html#image-sequence" data-mp="editors/image/image_settings.html"><span class="std std-ref">Image Sequence</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Start at Current Frame</dt><dd><p>When enabled, start the tracing process at the current image frame.</p>
+</dd>
+<dt>Trace Frame</dt><dd><p>Used to trace only one frame of the image sequence, set to zero to trace all.</p>
+</dd>
+</dl>
+</section>
+</section>

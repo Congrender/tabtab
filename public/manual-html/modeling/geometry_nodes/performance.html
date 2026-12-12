@@ -1,0 +1,132 @@
+<section id="geometry-nodes-performance">
+<span id="id1"></span><h1>Geometry Nodes Performance</h1>
+<p>Geometry Nodes can process large amounts of data efficiently, but performance depends heavily
+on how node trees are structured and how much geometry is evaluated.</p>
+<p>This page outlines common considerations and techniques for improving performance.</p>
+<section id="general-principles">
+<h2>General Principles</h2>
+<ul class="simple">
+<li><p>Minimize the amount of geometry processed.</p></li>
+<li><p>Avoid unnecessary evaluations or repeated calculations.</p></li>
+<li><p>Prefer simple operations over complex ones when possible.</p></li>
+<li><p>Use fields efficiently to delay computation until needed.</p></li>
+</ul>
+</section>
+<section id="reduce-geometry-complexity">
+<h2>Reduce Geometry Complexity</h2>
+<p>High geometry counts are one of the most common causes of slow performance.</p>
+<ul class="simple">
+<li><p>Use lower-resolution meshes where possible.</p></li>
+<li><p>Reduce subdivision levels.</p></li>
+<li><p>Limit the number of instances or points generated.</p></li>
+<li><p>Use <a class="reference internal" href="?p=modeling/geometry_nodes/instances/realize_instances.html#bpy-types-geometrynoderealizeinstances" data-mp="modeling/geometry_nodes/instances/realize_instances.html"><span class="std std-ref">Realize Instances Node</span></a> only when necessary.</p></li>
+</ul>
+<p>Keeping geometry lightweight ensures faster evaluation across the node tree.</p>
+</section>
+<section id="use-instances-instead-of-real-geometry">
+<h2>Use Instances Instead of Real Geometry</h2>
+<p>Instancing is significantly more efficient than duplicating geometry.</p>
+<ul class="simple">
+<li><p>Use <a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html#bpy-types-geometrynodeinstanceonpoints" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="std std-ref">Instance on Points Node</span></a> to place repeated geometry.</p></li>
+<li><p>Avoid converting instances to real geometry unless required.</p></li>
+<li><p>Perform operations on instances before realizing them.</p></li>
+</ul>
+<p>Instances reduce memory usage and improve evaluation speed.</p>
+</section>
+<section id="limit-expensive-operations">
+<h2>Limit Expensive Operations</h2>
+<p>Some nodes are more computationally expensive than others.</p>
+<ul class="simple">
+<li><p>Boolean operations can be slow on dense meshes.</p></li>
+<li><p>Proximity and raycast nodes may be costly depending on input size.</p></li>
+<li><p>Simulation zones evaluate every frame and can add overhead.</p></li>
+</ul>
+<p>Use these nodes carefully and limit their input size where possible.</p>
+</section>
+<section id="control-field-evaluation">
+<h2>Control Field Evaluation</h2>
+<p>Fields are evaluated lazily, but inefficient usage can still impact performance.</p>
+<ul class="simple">
+<li><p>Avoid recalculating the same field multiple times.</p></li>
+<li><p>Store intermediate results when reused.</p></li>
+<li><p>Use <em>Capture Attribute</em> to cache values.</p></li>
+</ul>
+<p>Efficient field usage reduces redundant computation.</p>
+</section>
+<section id="use-selection-to-limit-work">
+<h2>Use Selection to Limit Work</h2>
+<p>Restrict operations to only the necessary elements.</p>
+<ul class="simple">
+<li><p>Use the <em>Selection</em> input on nodes whenever possible.</p></li>
+<li><p>Avoid applying operations to entire geometry if only part needs modification.</p></li>
+</ul>
+<p>This reduces the number of elements processed.</p>
+</section>
+<section id="optimize-node-tree-structure">
+<h2>Optimize Node Tree Structure</h2>
+<p>Well-structured node trees are easier to evaluate efficiently.</p>
+<ul class="simple">
+<li><p>Group related operations into node groups.</p></li>
+<li><p>Avoid unnecessary node chains.</p></li>
+<li><p>Remove unused nodes and connections.</p></li>
+<li><p>Keep data flow simple and direct.</p></li>
+</ul>
+<p>Simpler graphs generally perform better.</p>
+</section>
+<section id="baking">
+<h2>Baking</h2>
+<p><a class="reference internal" href="?p=modeling/geometry_nodes/baking.html" data-mp="modeling/geometry_nodes/baking.html"><span class="doc">Baking</span></a> can significantly improve performance
+by storing the result of expensive computations.</p>
+<ul class="simple">
+<li><p>Use simulation baking to cache results over time.</p></li>
+<li><p>Bake geometry that does not need to update every frame.</p></li>
+<li><p>Avoid recalculating complex node trees when results can be reused.</p></li>
+</ul>
+<p>Baking trades flexibility for performance, so it is most useful once a setup is finalized.</p>
+</section>
+<section id="geometry-nodes-stack-limit">
+<h2>Geometry Nodes Stack Limit</h2>
+<p>Geometry Nodes evaluation is subject to a stack limit.
+This stack limit can be adjusted in the User Preferences if more resources are available.</p>
+<ul class="simple">
+<li><p>Deep or highly nested node trees may hit this limit.</p></li>
+<li><p>Recursive-like setups or excessive node group nesting can increase stack usage.</p></li>
+</ul>
+<p>If the stack limit is reached, evaluation may fail or produce incomplete results.</p>
+<p>To avoid this:</p>
+<ul class="simple">
+<li><p>Reduce node group nesting depth.</p></li>
+<li><p>Simplify overly complex node chains.</p></li>
+<li><p>Break large setups into smaller, separate systems when possible.</p></li>
+</ul>
+</section>
+<section id="viewport-and-evaluation-settings">
+<h2>Viewport and Evaluation Settings</h2>
+<p>Performance can also be affected by viewport settings.</p>
+<ul class="simple">
+<li><p>Lower viewport subdivision levels.</p></li>
+<li><p>Use simpler shading modes while working.</p></li>
+<li><p>Disable unnecessary modifiers during editing.</p></li>
+</ul>
+<p>Reducing viewport load improves interactivity.</p>
+</section>
+<section id="profiling-and-debugging">
+<h2>Profiling and Debugging</h2>
+<p>To identify bottlenecks:</p>
+<ul class="simple">
+<li><p>Use <a class="reference internal" href="?p=interface/controls/nodes/node_editors.html#bpy-types-spacenodeoverlay-show-timing" data-mp="interface/controls/nodes/node_editors.html"><span class="std std-ref">Timings</span></a> overlay to find slow nodes.</p></li>
+<li><p>Temporarily mute nodes to isolate slow operations.</p></li>
+<li><p>Reduce input sizes to test performance impact.</p></li>
+<li><p>Use simpler geometry to compare results.</p></li>
+</ul>
+<p>Iterative testing helps pinpoint performance issues.</p>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<ul class="simple">
+<li><p>Performance depends on hardware, especially CPU and memory bandwidth.</p></li>
+<li><p>Complex procedural setups may require trade-offs between quality and speed.</p></li>
+<li><p>Optimizing early can help avoid costly redesigns later.</p></li>
+</ul>
+</section>
+</section>

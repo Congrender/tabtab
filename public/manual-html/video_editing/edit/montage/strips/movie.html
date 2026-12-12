@@ -1,0 +1,96 @@
+<section id="movie-strip">
+<span id="bpy-types-moviestrip"></span><h1>Movie Strip</h1>
+<p>A Movie strip displays video from a movie file in the Sequencer.
+Optionally, one or more <a class="reference internal" href="?p=video_editing/edit/montage/strips/sound.html" data-mp="video_editing/edit/montage/strips/sound.html"><span class="doc">Sound Strips</span></a>
+can also be created from the movie’s audio streams.</p>
+<p>Movie strips reference the original media file rather than embedding it in the
+blend-file, allowing changes made in external editing or encoding software to
+be reflected by simply reloading the file.</p>
+<p>To add a Movie strip, choose <span class="menuselection">Add ‣ Movie</span> and select one or
+more movie files in the File Browser.</p>
+<p>If a movie contains multiple video or audio streams, Blender imports each
+stream as a separate strip. The strips are automatically synchronized to match
+the timing stored in the movie file, including any delays between streams.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Clips can be Huge</p>
+<p>A three minute QuickTime <code class="docutils literal notranslate"><span class="pre">.mov</span></code> file can be 140MB.
+Loading it, even over a high-speed LAN can take some time.
+Do not assume your computer or Blender has locked up if nothing happens for awhile.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Movie strips can display thumbnails in the Sequencer overlaid on their strips
+by enabling the <a class="reference internal" href="?p=editors/video_sequencer/sequencer/display.html#bpy-types-sequencertimelineoverlay-thumbnail-display-style" data-mp="editors/video_sequencer/sequencer/display.html"><span class="std std-ref">Thumbnails</span></a> overlay.</p>
+</div>
+<section id="add-movie-strip">
+<span id="bpy-ops-sequencer-movie-strip-add"></span><h2>Add Movie Strip</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Add ‣ Movie</span></p>
+</dd>
+</dl>
+</div>
+<dl>
+<dt>Move Strips</dt><dd><p>Use mouse to position strip in timeline immediately after adding. If this option is enabled, Start Frame and
+Channel properties are not displayed.</p>
+</dd>
+<dt>Start Frame</dt><dd><p>The <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-strip-frame-start" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Start Frame</span></a> to place the left handle of the strip.</p>
+</dd>
+<dt>Channel</dt><dd><p>The <a class="reference internal" href="?p=editors/video_sequencer/sequencer/channels.html" data-mp="editors/video_sequencer/sequencer/channels.html"><span class="doc">Channel</span></a> to place the strip.</p>
+</dd>
+<dt>Relative Path</dt><dd><p>Store the location of the image file relative to the blend-file.</p>
+</dd>
+<dt>Replace Selection</dt><dd><p>Replaces the currently selected strips with the new strip.</p>
+</dd>
+<dt>Fit Method</dt><dd><p>Determines how images with an aspect ratio different than the scene’s
+<a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a> are scaled to fit inside the render area.</p>
+<dl class="field-list">
+<dt class="field-odd">Scale to Fit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the strips <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-striptransform-scale" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Scale Transforms</span></a> so the visual contents of
+the strip to fit exactly within the project’s <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a>
+while maintaining the original aspect ratio.</p>
+<p>This may mean that the transparent areas may be added
+along the content’s border to fit the content in the rendered area.</p>
+</dd>
+<dt class="field-even">Scale to Fill<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts the strips <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-striptransform-scale" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Scale Transforms</span></a>
+so the visual contents of the strip to span the project’s
+<a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a> while maintaining the original aspect ratio.</p>
+<p>This may mean that portions of the original image no longer fit the content inside the rendered area.</p>
+</dd>
+<dt class="field-odd">Stretch to Fill<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the strips <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-striptransform-scale" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Scale Transforms</span></a> so the visual contents of
+the strip to fill the project’s <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a>. Note, unlike
+the other two methods described above, <em>Stretch to Fill</em> does not maintaining the original aspect ratio.</p>
+<p>This may mean that the original image becomes distorted to fit the content inside the rendered area.</p>
+</dd>
+</dl>
+</dd>
+<dt>Set View Transform</dt><dd><p>Automatically sets an appropriate <a class="reference internal" href="?p=render/color_management/displays_views.html#bpy-types-colormanagedviewsettings-view-transform" data-mp="render/color_management/displays_views.html"><span class="std std-ref">View Transform</span></a>
+based on the <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a> of the imported media. In most cases, the <em>Standard</em> should be used;
+using the wrong transform could result in inaccurate colors or degraded rendering performance.</p>
+</dd>
+<dt>Adjust Playback Rate</dt><dd><p>Automatically adjusts the video’s speed to playback at the original speed regardless of the scene’s frame rate.</p>
+</dd>
+<dt>Sound</dt><dd><p>Import the movie’s audio streams as
+<a class="reference internal" href="?p=video_editing/edit/montage/strips/sound.html" data-mp="video_editing/edit/montage/strips/sound.html"><span class="doc">Sound Strips</span></a>.</p>
+<p>When the movie contains multiple audio streams, a sound strip is created for each stream.</p>
+</dd>
+<dt>Set Scene Frame Rate</dt><dd><p>Sets the <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-fps" data-mp="render/output/properties/format.html"><span class="std std-ref">Scene Frame Rate</span></a> to the frame rate encoded in the movie file.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strips_movie-image_example.png" />
+<figcaption>
+<p><span class="caption-text">Imported Movie strip with audio track underneath.</span></p>
+</figcaption>
+</figure>
+<p>In the strip itself, you can see strip name, path to source file, and strip length.</p>
+</section>
+</section>

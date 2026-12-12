@@ -1,0 +1,173 @@
+<section id="remeshing">
+<h1>Remeshing</h1>
+<p>Blender offers several tools for regenerating a mesh so that it has (approximately) the same
+shape but fewer faces, more faces, or better topology.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_retopology_example.png" />
+<figcaption>
+<p><span class="caption-text">Remeshing to clean up messy geometry.</span></p>
+</figcaption>
+</figure>
+<section id="bpy-ops-object-voxel-remesh">
+<span id="bpy-types-mesh-remesh"></span><span id="id1"></span><h2>Remeshing</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode, Sculpt Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Data ‣ Remesh</span></p>
+</dd>
+</dl>
+</div>
+<p>Remeshing automatically rebuilds the mesh with a uniform topology.
+You can run it with a high resolution to make a simple mesh denser, making it
+more suitable for <a class="reference internal" href="?p=sculpt_paint/sculpting/index.html" data-mp="sculpt_paint/sculpting/index.html"><span class="doc">sculpting</span></a>.
+Alternatively, you can run it with a low resolution to simplify and clean up
+overly dense or messy geometry, such as from a sculpt or a 3D scan.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>Remeshing only works on the original mesh data – it ignores
+<a class="reference internal" href="?p=modeling/modifiers/introduction.html" data-mp="modeling/modifiers/introduction.html"><span class="doc">modifiers</span></a>,
+<a class="reference internal" href="?p=animation/shape_keys/introduction.html" data-mp="animation/shape_keys/introduction.html"><span class="doc">shape keys</span></a> and so on.</p></li>
+<li><p>Remeshing is not possible on objects with a
+<a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution Modifier</span></a>.</p></li>
+</ul>
+</div>
+<p>The <em>Remesh</em> panel lets you choose between two different modes:</p>
+<section id="voxel">
+<h3>Voxel</h3>
+<p>The <a class="reference internal" href="?p=glossary/index.html#term-Voxel" data-mp="glossary/index.html"><span class="xref std std-term">Voxel</span></a> remesher works by placing the mesh in a virtual 3D grid,
+seeing which points of the grid are closest to the mesh’s outer
+surface, and generating a new mesh with vertices at those points.
+This means the resulting mesh has uniform topology and has no inner
+(self-intersecting) geometry.</p>
+<p>It’s useful for the following cases:</p>
+<ul class="simple">
+<li><p>Changing the resolution of, or generally cleaning up, a mesh that you
+want to sculpt. Notably, by setting up the resolution before sculpting,
+you can leave <a class="reference internal" href="?p=sculpt_paint/sculpting/introduction/adaptive.html#dyntopo-introduction" data-mp="sculpt_paint/sculpting/introduction/adaptive.html"><span class="std std-ref">Dyntopo</span></a> disabled and avoid
+its performance impact.</p></li>
+<li><p>Cleaning up a mesh for 3D printing.</p></li>
+<li><p>Generating a simplified standin mesh for use with physics simulation.</p></li>
+</ul>
+<p>However, because the topology is just a simple grid, the Voxel remesher
+should <em>not</em> be used for the following:</p>
+<ul class="simple">
+<li><p>Creating topology for a mesh that will be deformed (e.g. a character
+that will be animated). Such topology has to follow the flow of the
+geometry, and no perfect automatic tools exist for this right now;
+it has to be done manually. See <a class="reference internal" href="#retopology">Retopology</a>.</p></li>
+<li><p>Generating a mesh for applying the
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>
+or the <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution Modifier</span></a>.
+It’s better to use the <a class="reference internal" href="#bpy-ops-object-quadriflow-remesh"><span class="std std-ref">Quad</span></a> mode for this.</p></li>
+<li><p>Reducing the face count of a mesh that otherwise has no problems with
+its geometry. It’s better to use <a class="reference internal" href="?p=modeling/meshes/editing/mesh/cleanup.html#bpy-ops-mesh-decimate" data-mp="modeling/meshes/editing/mesh/cleanup.html"><span class="std std-ref">Decimate Geometry</span></a> for this.</p></li>
+</ul>
+<p>Voxel remesh has the following settings:</p>
+<dl class="simple">
+<dt>Voxel Size</dt><dd><p>The size of each voxel (3D grid cell). Use a low value to get a detailed
+but dense mesh, or a high value for a light but coarse one.</p>
+</dd>
+<dt>Adaptivity</dt><dd><p>Reduces the final face count by simplifying geometry where detail is not needed.
+A value greater than zero disables <em>Fix Poles</em> and can introduce triangulation.</p>
+</dd>
+<dt>Fix Poles</dt><dd><p>Tries to reduce the number of <a class="reference internal" href="?p=glossary/index.html#term-Pole" data-mp="glossary/index.html"><span class="xref std std-term">Poles</span></a> at the cost of some performance,
+to produce a better topological flow.</p>
+</dd>
+<dt>Preserve</dt><dd><dl class="simple">
+<dt>Volume</dt><dd><p>Try to preserve the original volume of the mesh.
+Enabling this could make the operator slower depending on the complexity of the mesh.</p>
+</dd>
+<dt>Attributes</dt><dd><p>Transfer attributes to the new mesh: the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#sculpt-mask-menu" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">paint mask</span></a>,
+any <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/face_sets.html#sculpting-editing-facesets" data-mp="sculpt_paint/sculpting/editing/face_sets.html"><span class="std std-ref">face sets</span></a>,
+<a class="reference internal" href="?p=modeling/meshes/properties/object_data.html#modeling-meshes-properties-object-data-color-attributes" data-mp="modeling/meshes/properties/object_data.html"><span class="std std-ref">color attributes</span></a>,
+and so on.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/generate/remesh.html" data-mp="modeling/modifiers/generate/remesh.html"><span class="doc">Remesh Modifier</span></a> can perform this operation non-destructively
+and offers more remeshing methods.</p>
+</div>
+</section>
+<section id="quad">
+<span id="bpy-ops-object-quadriflow-remesh"></span><h3>Quad</h3>
+<p>The <a class="reference internal" href="?p=glossary/index.html#term-Quad" data-mp="glossary/index.html"><span class="xref std std-term">Quad</span></a> remesher uses the Quadriflow algorithm, which can produce better results
+but is also slower. It’s not a replacement for the Voxel remesher, however, because it
+doesn’t clean up intersecting geometry.</p>
+<p>It’s useful for the following cases:</p>
+<ul class="simple">
+<li><p>Generating a mesh for applying the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>
+or the <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution Modifier</span></a>.</p></li>
+</ul>
+<p>However, it’s not recommended for the following:</p>
+<ul class="simple">
+<li><p>Cleaning up a mesh for sculpting or 3D printing. The Voxel remesher is more suited for this.</p></li>
+<li><p>Creating final topology for a mesh that will be deformed (e.g. a character
+that will be animated). Such topology has to follow the flow of the
+geometry, and no perfect automatic tools exist for this right now;
+it has to be done manually. See <a class="reference internal" href="#retopology">Retopology</a>.</p></li>
+<li><p>Reducing the face count of a mesh that otherwise has no problems with
+its geometry. It’s better to use <a class="reference internal" href="?p=modeling/meshes/editing/mesh/cleanup.html#bpy-ops-mesh-decimate" data-mp="modeling/meshes/editing/mesh/cleanup.html"><span class="std std-ref">Decimate Geometry</span></a> for this.</p></li>
+</ul>
+<dl class="simple">
+<dt>Quadriflow Remesh</dt><dd><p>Opens a pop-up to set parameters for the remesh operation.</p>
+</dd>
+<dt>Use Mesh Symmetry</dt><dd><p>Generates a symmetrical mesh using the <a class="reference internal" href="?p=modeling/meshes/tools/tool_settings.html#modeling-meshes-tools-settings-mirror" data-mp="modeling/meshes/tools/tool_settings.html"><span class="std std-ref">Mesh Symmetry</span></a> options.</p>
+</dd>
+<dt>Preserve Sharp</dt><dd><p>Try to preserve sharp features of the mesh.
+Enabling this could make the operator slower depending on the complexity of the mesh.</p>
+</dd>
+<dt>Preserve Mesh Boundary</dt><dd><p>Try to preserve the original volume of the mesh.
+Enabling this could make the operator slower depending on the complexity of the mesh.</p>
+</dd>
+<dt>Preserve Attributes</dt><dd><p>Transfer attributes to the new mesh: the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#sculpt-mask-menu" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">paint mask</span></a>,
+any <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/face_sets.html#sculpting-editing-facesets" data-mp="sculpt_paint/sculpting/editing/face_sets.html"><span class="std std-ref">face sets</span></a>,
+<a class="reference internal" href="?p=modeling/meshes/properties/object_data.html#modeling-meshes-properties-object-data-color-attributes" data-mp="modeling/meshes/properties/object_data.html"><span class="std std-ref">color attributes</span></a>,
+and so on.</p>
+</dd>
+<dt>Smooth Normals</dt><dd><p>Apply <a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">Shade Smooth</span></a> to the new mesh.</p>
+</dd>
+<dt>Mode</dt><dd><p>How to specify the amount of detail for the new mesh.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Ratio<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Specify target number of faces relative to the current mesh.</p>
+</dd>
+<dt class="field-even">Edge Length<span class="colon">:</span></dt>
+<dd class="field-even"><p>Specify target edge length in the new mesh.</p>
+</dd>
+<dt class="field-odd">Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Specify target number of faces in the new mesh.</p>
+</dd>
+</dl>
+</dd>
+<dt>Seed</dt><dd><p>Random <a class="reference internal" href="?p=glossary/index.html#term-Seed" data-mp="glossary/index.html"><span class="xref std std-term">Seed</span></a> to use with the solver;
+different seeds will cause the remesher to generate different quad layouts on the mesh.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="retopology">
+<span id="modeling-meshes-remesh-retopology"></span><h2>Retopology</h2>
+<p>The automatic remesh tools generally don’t result in topology that lends itself to deformation.
+Therefore, if you have sculpted a character and want to simplify it for animation,
+you’ll typically have to do this manually in a process known as retopologizing.</p>
+<p>To do this, you typically create a new mesh that overlaps the original one,
+then adjust it until it fully covers the original mesh and matches its shape.</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-view3doverlay-show-retopology" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Retopology</span></a> overlay of the 3D Viewport is useful here,
+as it lets you see the original mesh through the retopologized one and vice versa –
+without getting distracted by geometry on the other side as would be the case with
+<a class="reference internal" href="?p=editors/3dview/display/shading.html#bpy-types-view3dshading-show-xray" data-mp="editors/3dview/display/shading.html"><span class="std std-ref">X-Ray</span></a>.</p></li>
+<li><p>You can use the <a class="reference internal" href="?p=modeling/meshes/tools/poly_build.html" data-mp="modeling/meshes/tools/poly_build.html"><span class="doc">Poly Build</span></a> tool to quickly add, change,
+and remove faces.</p></li>
+<li><p>Use <a class="reference internal" href="?p=editors/3dview/controls/snapping.html" data-mp="editors/3dview/controls/snapping.html"><span class="doc">Snapping</span></a> to align new vertices to the original mesh.</p></li>
+</ul>
+</section>
+</section>

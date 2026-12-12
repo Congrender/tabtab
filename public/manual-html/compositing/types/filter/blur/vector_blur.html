@@ -1,0 +1,71 @@
+<section id="vector-blur-node">
+<span id="bpy-types-compositornodevecblur"></span><span id="index-0"></span><h1>Vector Blur Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Vector Blur Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeVecBlur.webp" />
+</figure>
+<p>The Vector Blur node is a fast method for simulating <a class="reference internal" href="?p=glossary/index.html#term-Motion-Blur" data-mp="glossary/index.html"><span class="xref std std-term">Motion Blur</span></a> in compositing.
+It uses the vector speed render pass to blur the image pixels in 2D.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Image input, to be linked to the “Combined” render pass.</p>
+</dd>
+<dt>Speed</dt><dd><p>Input for the “Vector” render pass.
+See <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Cycles render passes</span></a>.</p>
+</dd>
+<dt>Z</dt><dd><p>Z depth, to be linked to the “Depth” render pass.</p>
+</dd>
+<dt>Samples</dt><dd><p>Quality factor.</p>
+</dd>
+<dt>Shutter</dt><dd><p>Duration of the motion blur in seconds, corresponding to the exposure time simulated for each frame.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Motion blurred image output.</p>
+</dd>
+</dl>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>Even with a correct compositing setup with Image, Z and Speed nodes all linked to the appropriate passes,
+there may still be artifacts. The 2D render passes do not contain 3D information,
+and so the information what is behind a moving object or outside the camera view is lost.</p>
+<p>Better results can be achieved by rendering the scene into multiple render layers,
+applying vector blur to each render layer, and then compositing the results together.
+Typically an animated character would be rendered in a separate render layer than the background set.
+Especially if hair or transparency is involved this is important.</p>
+<p>For other artifacts it can help to slightly blur the Speed pass or to set a Maximum Speed limit.
+This helps to smoothen out the motion, but too much blurring leads to its own problems.</p>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>The <em>speed vector</em> in this example was created by animating the patterned sphere horizontally and
+using a frame at the mid-point of the sequence.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_vector-blur_example-base.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_vector-blur_example-base.jpg" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Render result, no post-processing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_vector-blur_example-1.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_vector-blur_example-1.jpg" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Composite, with Samples set to 32 and Blur set to 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

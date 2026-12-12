@@ -1,0 +1,117 @@
+<section id="naming">
+<span id="armature-editing-naming-bones"></span><h1>Naming</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Bone Properties</span></p>
+</dd>
+</dl>
+</div>
+<p>You can rename your bones, either using the <em>Name</em> field in the <em>Bones Properties</em>.
+It is also possible to rename by double-clicking bones in the Outliner.</p>
+<p>Blender also provides you some tools that take advantage of bones named in a left/right
+symmetry fashion, and others that automatically name the bones of an armature.</p>
+<section id="naming-conventions">
+<span id="armature-editing-naming-conventions"></span><h2>Naming Conventions</h2>
+<p>Naming conventions in Blender are not only useful for you in finding the right bone,
+but also to tell Blender when any two of them are counterparts.</p>
+<p>In case your armature can be mirrored in half (i.e. it is bilaterally symmetrical),
+it is worthwhile to stick to a left/right naming convention.
+This will enable you to use some tools that will probably save you time and effort
+(like the <em>X-Axis Mirror</em> editing tool).</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_naming_example.png" />
+<figcaption>
+<p><span class="caption-text">An example of left/right bone naming in a simple rig.</span></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><p>First you should give your bones meaningful base-names,
+like “leg”, “arm”, “finger”, “back”, “foot”, etc.</p></li>
+<li><p>If you have a bone that has a copy on the other side (a pair),
+like an arm, give it one of the following separators:</p>
+<ul class="simple">
+<li><p>Left/right separators can be either the second position
+“L<strong>_</strong>calf_bone” or last-but-one “calf_bone<strong>.</strong>R”.</p></li>
+<li><p>If there is a lower or upper case “L”, “R”, “left” or “right”, Blender handles the counterpart correctly.
+See below for a list of valid separators.
+Pick one and stick to it as close as possible when rigging; it will pay off.</p></li>
+</ul>
+<p>Examples of valid separators:</p>
+<ul class="simple">
+<li><p>(nothing): handLeft –&gt; handRight</p></li>
+<li><p>“_” (underscore): hand<strong>_</strong>L –&gt; hand<strong>_</strong>R</p></li>
+<li><p>“.” (dot): hand<strong>.</strong>l –&gt; hand<strong>.</strong>r</p></li>
+<li><p>“-” (dash): hand<strong>-</strong>l –&gt; hand<strong>-</strong>r</p></li>
+<li><p>“ “ (space): hand LEFT –&gt; hand RIGHT</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that all examples above are also valid with the left/right part placed before the name.
+You can only use the short “L”/ “R” code if you use a separator (e.g. “handL”/ “handR” will not work!).</p>
+</div>
+</li>
+<li><p>Before Blender handles an armature for mirroring or flipping,
+it first removes the number extension, e.g. “.001”.</p></li>
+<li><p>You can copy a bone named “blah.L” and flip it over using <a class="reference internal" href="#bpy-ops-armature-flip-names"><span class="std std-ref">Flip Names</span></a>.
+Blender will name the copy “blah.L.001” and flipping the name will give you “blah.R”.</p></li>
+</ol>
+</section>
+<section id="auto-name">
+<span id="bpy-ops-armature-autoside-names"></span><h2>Auto-Name</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Names ‣ Auto-Name Left/Right, Front/Back, Top/Bottom</span></p>
+</dd>
+</dl>
+</div>
+<p>The three <em>AutoName</em> entries of the <span class="menuselection">Armature ‣ Names</span> menu allow you to
+automatically add a suffix to all selected bones, based on the position of their root
+relative to the armature’s origin and its local coordinates:</p>
+<dl class="simple">
+<dt>AutoName Left/Right</dt><dd><p>Will add the “.L” suffix to all bones with a <em>positive</em> X coordinate root,
+and the “.R” suffix to all bones with a <em>negative</em> X coordinate root.
+If the root is exactly at 0.0 on the X axis, the X coordinate of the tip is used.
+If both joints are at 0.0 on the X axis, the bone will just get a period suffix, with no “L”/ “R”
+(as Blender cannot decide whether it is a left or right bone…).</p>
+</dd>
+<dt>AutoName Front/Back</dt><dd><p>Will add the “.Bk” suffix to all bones with a <em>positive</em> Y coordinate root,
+and the “.Fr” suffix to all bones with a <em>negative</em> Y coordinate root.
+The same as with <em>AutoName Left-Right</em> goes for 0.0 Y coordinate bones…</p>
+</dd>
+<dt>AutoName Top/Bottom</dt><dd><p>Will add the “.Top” suffix to all bones with a <em>positive</em> Z coordinate root,
+and the “.Bot” suffix to all bones with a <em>negative</em> Z coordinate root.
+The same as with <em>AutoName Left-Right</em> goes for 0.0 Z coordinate bones…</p>
+</dd>
+</dl>
+</section>
+<section id="flip-names">
+<span id="bpy-ops-armature-flip-names"></span><h2>Flip Names</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Names ‣ Flip Names</span></p>
+</dd>
+</dl>
+</div>
+<p>You can flip left/right markers (see above) in selected bone names.
+This can be useful if you have constructed half of a symmetrical rig
+(marked for a left or right side) and duplicated and mirrored it,
+and want to update the names for the new side.
+Blender will swap text in bone names according to the above naming conventions,
+and remove number extensions if possible.</p>
+</section>
+</section>

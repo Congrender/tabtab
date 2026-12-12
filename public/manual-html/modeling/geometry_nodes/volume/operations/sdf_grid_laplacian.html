@@ -1,0 +1,35 @@
+<section id="sdf-grid-laplacian-node">
+<span id="bpy-types-geometrynodesdfgridlaplacian"></span><span id="index-0"></span><h1>SDF Grid Laplacian Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="SDF Grid Laplacian node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSDFGridLaplacian.webp" />
+</figure>
+<p>The <em>SDF Grid Laplacian</em> node applies Laplacian flow smoothing to a Signed Distance Field (SDF) grid.
+This process gradually smooths the surface of the SDF by diffusing fine
+details and noise across neighboring voxels, resulting in a cleaner, more uniform field.</p>
+<p>Laplacian flow is a computationally efficient alternative to
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/sdf_grid_mean_curvature.html" data-mp="modeling/geometry_nodes/volume/operations/sdf_grid_mean_curvature.html"><span class="doc">mean curvature flow</span></a>
+smoothing. It is particularly useful for refining SDFs generated from
+meshes or boolean operations, where sharp transitions or voxel artifacts may occur.
+The operation helps improve the quality of surfaces before converting the SDF back into a mesh.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input signed distance field to be smoothed.</p>
+</dd>
+<dt>Iterations</dt><dd><p>The number of Laplacian smoothing iterations to apply.
+Each iteration progressively diffuses high-frequency surface variations,
+reducing surface noise.
+Higher values increase smoothness but may cause slight surface shrinkage.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting SDF grid after Laplacian flow smoothing.
+The output surface is smoother and more continuous, while preserving
+the main shape features of the original field.</p>
+</dd>
+</dl>
+</section>
+</section>

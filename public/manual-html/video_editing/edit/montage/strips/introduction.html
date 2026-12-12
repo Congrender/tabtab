@@ -1,0 +1,98 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>A strip is a container which carries frames provided by one or more sources (input).
+It is defined by a <em>Start Frame</em> and a <em>Length</em>, and is displayed as a colored horizontal rectangle.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strips_introduction_strip-graphic.svg" />
+<figcaption>
+<p><span class="caption-text">Strip schematic.</span></p>
+</figcaption>
+</figure>
+<section id="adding-strips">
+<h2>Adding Strips</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Add</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strips_introduction_add-menu.png" />
+<figcaption>
+<p><span class="caption-text">The Add Menu.</span></p>
+</figcaption>
+</figure>
+<p>The Add menu is the primary way to add content to the Video Sequencer.
+It can be accessed from the Sequencer header or by hovering the mouse cursor
+over the Sequence workspace and pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd>.</p>
+<p>In general, you load media strips, add effect and transition strips,
+and build your edit by arranging and animating these strips over time.
+When adding items that require external data, the editor will switch
+to a File Browser to select the files to add. Supported file types are
+filtered by default.</p>
+<p>The Add menu also includes a <em>Search…</em> entry, which allows quickly finding
+and adding strips by name, similar to add menus in other editors.</p>
+<p>The start frame of newly created strips is placed at the current position
+of the Playhead.
+When loading multiple files (such as movies and sounds) at the same time,
+each strip is added sequentially.</p>
+<p>The duration of strips without an inherent length, such as images and colors,
+is determined by the <a class="reference internal" href="?p=editors/preferences/editing.html#bpy-types-preferencesedit-default-strip-length" data-mp="editors/preferences/editing.html"><span class="std std-ref">Strip Length</span></a>
+preference.</p>
+<p>When adding movies containing both video and audio,
+the corresponding strips can be connected automatically using the
+<a class="reference internal" href="?p=editors/preferences/editing.html#bpy-types-preferencesedit-connect-strips-by-default" data-mp="editors/preferences/editing.html"><span class="std std-ref">Connect Movie Strips</span></a>
+preference.</p>
+<section id="adding-effects-transitions">
+<h3>Adding Effects &amp; Transitions</h3>
+<p>Blender offers a set of effects that can be added to your sequence.</p>
+<p>To add an effect strip, select one base strip (image, movie, or scene) by <kbd class="kbd docutils literal notranslate">LMB</kbd> clicking on it.
+For some effects, like the Cross transition effect,
+you will need to <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> a second overlapping strip (it depends on the effect you want).
+From Add menu pick the effect you want.
+When you do, the Effect strip will be shown above the source strips. If it is an independent effect,
+like the <a class="reference internal" href="?p=video_editing/edit/montage/strips/color.html" data-mp="video_editing/edit/montage/strips/color.html"><span class="doc">Color Generator</span></a>,
+it will be placed at the position of the frame indicator.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since most Effects strips depend on one or two source strips,
+their frame location and duration depends on their source strips. Thus,
+you may not be able to move it; you have to move the source strips in order to affect the effect strip.</p>
+</div>
+<p>With some effects, like the
+<a class="reference internal" href="?p=video_editing/edit/montage/strips/effects/alpha_over_under.html" data-mp="video_editing/edit/montage/strips/effects/alpha_over_under.html"><span class="doc">Alpha Over</span></a>,
+the order in which you select the strips is important.
+You can also use one effect strip as the input or source strip with another strip,
+thus layering effects on top of one another.</p>
+<p>If you picked the wrong effect from the menu,
+you can always exchange it using <a class="reference internal" href="?p=video_editing/edit/montage/editing.html#sequencer-edit-change" data-mp="video_editing/edit/montage/editing.html"><span class="std std-ref">Effect Strip</span></a>.</p>
+<p>Some effects such as Brightness/Contrast and Hue/Saturation
+can be applied using <a class="reference internal" href="?p=video_editing/edit/montage/modifiers/index.html#bpy-types-stripmodifier" data-mp="video_editing/edit/montage/modifiers/index.html"><span class="std std-ref">Strip Modifiers</span></a>.</p>
+</section>
+</section>
+<section id="visualization">
+<span id="sequencer-strip-colors"></span><h2>Visualization</h2>
+<p>They all become a color-coded strip in the Video Sequencer:</p>
+<ul class="simple">
+<li><p>Scene strip: Light green.</p></li>
+<li><p>Clip strip: Dark blue.</p></li>
+<li><p>Mask strip: Red.</p></li>
+<li><p>Movie strip: Aquamarine.</p></li>
+<li><p>Image strip: Purple.</p></li>
+<li><p>Sound strip: Turquoise.</p></li>
+</ul>
+<p>Each of the effect strips has its own color.</p>
+<p>Besides each of these default colors you can also assign individual strips an alternative color in
+the <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-ops-sequencer-strip-color-tag-set" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Strip Properties</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These colors are dependent on the user interface <a class="reference internal" href="?p=editors/preferences/themes.html" data-mp="editors/preferences/themes.html"><span class="doc">Theme</span></a>.
+The colors described above are in reference to Blender’s default theme.</p>
+</div>
+</section>
+</section>

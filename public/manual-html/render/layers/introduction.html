@@ -1,0 +1,93 @@
+<section id="introduction">
+<span id="bpy-types-viewlayer"></span><span id="bpy-ops-scene-view-layer"></span><h1>Introduction</h1>
+<p>View Layers allow you to separate a render into multiple layers, which can then be composited together.
+This is useful for rendering scene elements independently—such as characters, lighting variations, or background
+elements—without duplicating the entire scene or re-rendering everything after each change.</p>
+<p>For example, you can:</p>
+<ul class="simple">
+<li><p>Apply different compositing effects to foreground and background elements.</p></li>
+<li><p>Render characters separately from the environment for post-processing.</p></li>
+<li><p>Generate multiple lighting passes without modifying the original scene setup.</p></li>
+</ul>
+<p>View Layers also improve performance and flexibility during iteration by letting you re-render only the layers
+that have changed.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/scene-layout_view-layers_introduction_collections.png" />
+<figcaption>
+<p><span class="caption-text">View Layers and collections.</span></p>
+</figcaption>
+</figure>
+<p>Each View Layer references a combination of <a class="reference internal" href="?p=scene_layout/collections/introduction.html" data-mp="scene_layout/collections/introduction.html"><span class="doc">Collections</span></a>,
+which define the visibility, selectability, and contribution of scene objects in the final render.
+Multiple View Layers can use the same or different collections, allowing for tailored layer setups.</p>
+<section id="selecting-view-layers">
+<h2>Selecting View Layers</h2>
+<p>At the top of the <em>View Layer Properties</em> tab is a list of all View Layers in the active scene.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_layers_introduction_list.png" />
+<figcaption>
+<p><span class="caption-text">View Layers list.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-viewlayer-name">
+<dt>Name</dt><dd><p>The name of the active View Layer. Click to edit.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-scene-view-layer-add">
+<dt>Add View Layer</dt><dd><p>Adds a new View Layer to the scene.</p>
+<ul class="simple">
+<li><p><strong>New</strong>: Adds an empty View Layer.</p></li>
+<li><p><strong>Copy Settings</strong>: Duplicates the current View Layer, including collection visibility and overrides.</p></li>
+<li><p><strong>Blank</strong>: Adds a new View Layer with all collections disabled.</p></li>
+</ul>
+</dd>
+</dl>
+<dl id="bpy-ops-scene-view-layer-remove">
+<dt>Remove View Layer</dt><dd><p>Deletes the selected View Layer from the scene.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each scene must contain at least one View Layer.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<section id="visibility-management">
+<h3>Visibility Management</h3>
+<p>Each <a class="reference internal" href="?p=scene_layout/scene/introduction.html" data-mp="scene_layout/scene/introduction.html"><span class="doc">Scene</span></a> consists of one or more
+<a class="reference internal" href="?p=scene_layout/collections/collections.html" data-mp="scene_layout/collections/collections.html"><span class="doc">Collections</span></a>.
+Collections can be enabled or disabled per View Layer, allowing you to control what appears in each layer’s render.</p>
+<p>This makes it easy to separate lighting, characters, props, or effects into their own passes.</p>
+<p>Collection visibility for each View Layer can be adjusted in the <a class="reference internal" href="?p=editors/outliner/editing.html#editors-outliner-editing-collections" data-mp="editors/outliner/editing.html"><span class="std std-ref">Outliner</span></a> or <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-layercollection" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Collection View Layer Properties</span></a>.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/scene-layout_view-layers_introduction_outliner.png" />
+<figcaption>
+<p><span class="caption-text">View Layer collections in the Outliner.</span></p>
+</figcaption>
+</figure>
+<p>From the Outliner, you can:</p>
+<ul class="simple">
+<li><p>Enable or disable collections per View Layer.</p></li>
+<li><p>Set holdout and indirect-only options (Cycles only).</p></li>
+<li><p>Manage what objects contribute to the render or compositing.</p></li>
+</ul>
+</section>
+<section id="rendering-compositing">
+<h3>Rendering &amp; Compositing</h3>
+<p>When a scene is rendered, each View Layer is available in the
+<a class="reference internal" href="?p=compositing/introduction.html" data-mp="compositing/introduction.html"><span class="doc">Compositor</span></a> using they <a class="reference internal" href="?p=compositing/types/input/scene/render_layers.html" data-mp="compositing/types/input/scene/render_layers.html"><span class="doc">Render Layers Node</span></a>.
+This allows you to process each layer independently, combining or adjusting them to create the final output.</p>
+<p>Each View Layer can output multiple <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Render Passes</span></a> including:</p>
+<ul class="simple">
+<li><p>Combined (final image)</p></li>
+<li><p>Diffuse, Glossy, Transmission components</p></li>
+<li><p>Shadow, Mist, Ambient Occlusion</p></li>
+<li><p>Cryptomatte and Object/Material/ID Masks</p></li>
+<li><p>Data passes like Normal, UV, and Depth</p></li>
+</ul>
+<p>These passes make it possible to perform detailed color grading,
+masking, relighting, and other post-processing operations in a non-destructive workflow.</p>
+</section>
+</section>
+</section>

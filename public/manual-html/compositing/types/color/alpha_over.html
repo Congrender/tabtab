@@ -1,0 +1,76 @@
+<section id="alpha-over-node">
+<span id="bpy-types-compositornodealphaover"></span><span id="index-0"></span><h1>Alpha Over Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Alpha Over Node" src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeAlphaOver.webp" />
+</figure>
+<p>The <em>Alpha Over</em> node composites two images by layering the <em>Foreground</em> image over the <em>Background</em>,
+using standard alpha blending operations.</p>
+<p>This node is commonly used to combine rendered elements, overlays, or visual effects in a single image,
+such as placing text, logos, or transparent effects over footage.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Background</dt><dd><p>The background image.</p>
+</dd>
+<dt>Foreground</dt><dd><p>The foreground image to be placed over the background.</p>
+</dd>
+<dt>Factor</dt><dd><p>Controls the opacity of the foreground image, from 0 (fully transparent) to 1 (fully opaque).</p>
+</dd>
+<dt>Type</dt><dd><p>Determines the alpha compositing method:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Over<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The standard alpha-over operation.
+The foreground is placed over the background based on its alpha channel.</p>
+</dd>
+<dt class="field-even">Disjoint Over<span class="colon">:</span></dt>
+<dd class="field-even"><p>Similar to <em>Over</em>, but assumes the background has been held out by the foreground,
+resulting in cleaner edges when compositing multiple layers.</p>
+</dd>
+<dt class="field-odd">Conjoint Over<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Similar to <em>Over</em>, but assumes the foreground overlaps or extends into the background.
+Useful when the foreground is more opaque but not fully opaque.</p>
+</dd>
+</dl>
+</dd>
+<dt>Straight Alpha</dt><dd><p>Specifies whether the foreground uses <em>straight</em> alpha (non-premultiplied) instead of <em>premultiplied</em> alpha.
+Most images in the compositor are premultiplied, so this should remain disabled in most cases.
+Enable it only if the foreground has been explicitly converted to straight alpha form.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The combined image after alpha compositing.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="disjoint-conjoint-over">
+<h3>Disjoint / Conjoint / Over</h3>
+<p>The example below shows how different alpha compositing types affect the blending of multiple layers.
+Four image layers are assembled using the <em>Disjoint</em>, <em>Conjoint</em>, and <em>Over</em> methods
+to create depth between overlapping elements.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_alpha-over_example2.webp" />
+<figcaption>
+<p><span class="caption-text">Assembling a composite image using Alpha Over.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="fade-in">
+<h3>Fade In</h3>
+<p>This example uses a <a class="reference internal" href="?p=compositing/types/input/scene/time_curve.html" data-mp="compositing/types/input/scene/time_curve.html"><span class="doc">Time Curve Node</span></a>
+to gradually animate the <em>Factor</em> input of the <em>Alpha Over</em> node from 0 to 1 over 30 frames.
+The result is a smooth fade-in of text over a background image.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_alpha-over_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_alpha-over_example.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Animated fade-in effect using Alpha Over.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>

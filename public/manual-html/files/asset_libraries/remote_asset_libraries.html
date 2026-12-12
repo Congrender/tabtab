@@ -1,0 +1,152 @@
+<section id="remote-asset-libraries">
+<span id="asset-libraries-remote"></span><h1>Remote Asset Libraries</h1>
+<p>A <em>Remote Asset Library</em> is an <a class="reference internal" href="?p=files/asset_libraries/introduction.html#what-is-asset-library" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Asset Library</span></a> with a few extra files,
+stored on a server so that it can be accessed remotely.</p>
+<p>In this case, “Remote” means “reached through a network connection”.
+It can be served from your own computer, it doesn’t have to be far away.</p>
+<p>A few examples:</p>
+<ul class="simple">
+<li><p>The online part of Blender’s <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#essentials-library" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">Essentials</span></a> asset library.</p></li>
+<li><p>A set of Geometry Nodes assets published by an independent creator for their supporters.</p></li>
+<li><p>The inventory of a furniture store, for kit-bashing or trying out in a 3D scan of your living room.</p></li>
+</ul>
+<section id="downloading-assets">
+<h2>Downloading Assets</h2>
+<p>Assets can be downloaded from wherever they are shown, for example:</p>
+<ul class="simple">
+<li><p>Asset Browser: right-click and choose “Download Asset”.</p></li>
+<li><p>Asset Shelf: click the download button shown when you hover the mouse over the asset.</p></li>
+<li><p>‘Add’ menu for Compositor Nodes: right-click the menu item for the asset, and choose ‘Download Asset’.</p></li>
+</ul>
+<p>Assets are downloaded to the <a class="reference internal" href="?p=advanced/blender_directory_layout.html#local-cache-dir" data-mp="advanced/blender_directory_layout.html"><span class="std std-ref">local cache directory</span></a>. They are typically not meant for editing,
+as they are typically stripped down of all niceties to make the download as small as possible.
+To browse the asset cache, for example to remove asset files you once downloaded but no longer want,
+right-click on an asset in the Asset Browser and choose ‘Open File Location’.</p>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<p>The following limitations apply to remote asset libraries:</p>
+<ul class="simple">
+<li><p>Each <code class="docutils literal notranslate"><span class="pre">.blend</span></code> file should be <strong>independent</strong>. Any external dependency,
+such as <code class="docutils literal notranslate"><span class="pre">.png</span></code> files for textures, must be <a class="reference internal" href="?p=files/blend/packed_data.html#pack-unpack-data" data-mp="files/blend/packed_data.html"><span class="std std-ref">packed</span></a> into the blend file.
+It is fine if the <code class="docutils literal notranslate"><span class="pre">.blend</span></code> file contains multiple assets.
+The important thing is that <em>when the</em> <code class="docutils literal notranslate"><span class="pre">.blend</span></code> <em>file is downloaded,
+the assets in it should be usable without needing to download any other file</em>.</p></li>
+<li><p>Blender does not have the concept of <strong>asset versions</strong>. This means that after downloading an asset,
+Blender can only detect whether the remote library has the same or a different file.
+It could be an updated version, or they may have rolled back to an older version.
+It’s also possible that the <code class="docutils literal notranslate"><span class="pre">.blend</span></code> file was somehow modified after downloading it.
+The only thing Blender knows is whether they are the same or not.</p></li>
+</ul>
+</section>
+<section id="ingredients-of-a-remote-asset-library">
+<h2>Ingredients of a Remote Asset Library</h2>
+<p>A Remote Asset Library consists of the following ingredients:</p>
+<ol class="arabic simple">
+<li><p><strong>The assets.</strong> These are <code class="docutils literal notranslate"><span class="pre">.blend</span></code> files with one or more <a class="reference internal" href="?p=files/asset_libraries/introduction.html#what-is-asset" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">assets</span></a> in each file.
+Each <code class="docutils literal notranslate"><span class="pre">.blend</span></code> file needs to be independent of any other file,
+so no linking between files, and pack textures and other external files.
+Basically: to get an asset, it should be enough to only download the <code class="docutils literal notranslate"><span class="pre">.blend</span></code> file.</p></li>
+<li><p><strong>The Listing.</strong> These are <code class="docutils literal notranslate"><span class="pre">.json</span></code> files that Blender can create,
+describing which assets are available in the library. This listing also contains the catalogs.</p></li>
+<li><p><strong>Preview Images.</strong> These are the optional preview images shown to users in the asset browser and asset shelves.
+Should be at least 256x256 pixels and must use a WebP (preferred) or PNG format.
+While generating the listing, Blender will export the preview images to WebP files.</p></li>
+</ol>
+</section>
+<section id="creating-a-remote-asset-library">
+<span id="asset-library-creating"></span><h2>Creating a Remote Asset Library</h2>
+<p>A <em>remote</em> library can be any directory containing <code class="docutils literal notranslate"><span class="pre">.blend</span></code> files with assets,
+like a regular <a class="reference internal" href="?p=files/asset_libraries/introduction.html#what-is-asset-library" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">asset library</span></a>.
+It just needs a set of files called the <strong>asset listing</strong>, which Blender can generate.</p>
+<p>From the asset library directory, run this command in a <a class="reference internal" href="?p=advanced/command_line/launch/index.html#command-line-launch-index" data-mp="advanced/command_line/launch/index.html"><span class="std std-ref">terminal</span></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/path/to/asset-library
+$<span class="w"> </span>blender<span class="w"> </span>-b<span class="w"> </span>-c<span class="w"> </span>asset_listing<span class="w"> </span>generate<span class="w"> </span>.
+</pre></div>
+</div>
+<p>These can also be combined into one command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>blender<span class="w"> </span>-b<span class="w"> </span>-c<span class="w"> </span>asset_listing<span class="w"> </span>generate<span class="w"> </span>/path/to/asset-library
+</pre></div>
+</div>
+<p>This command should be run any time an asset or asset catalog changes.
+This includes edits (even re-saving the file), removing assets, or creating new assets.</p>
+<p>After the listing generator has run, edit the <code class="docutils literal notranslate"><span class="pre">_asset-library-meta.json</span></code> file (any plain text editor will do),
+to update the asset library’s name &amp; contact information:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">&quot;api_versions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;v1&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;_v1/asset-index.json&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SHA256:5ba68debdc34ece8ddb1ca6ea4c7acf3287b657c72da47277e09bd30e2c7d02e&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;My amazing Assets&quot;</span><span class="p">,</span><span class="w">       </span><span class="c1">// &lt;-- Edit this</span>
+<span class="w">   </span><span class="nt">&quot;contact&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Your Name&quot;</span><span class="p">,</span><span class="w">            </span><span class="c1">// &lt;-- Edit this</span>
+<span class="w">      </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://example.org/&quot;</span><span class="p">,</span><span class="w">  </span><span class="c1">// &lt;-- Edit this</span>
+<span class="w">      </span><span class="nt">&quot;email&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example@example.org&quot;</span><span class="w">  </span><span class="c1">// &lt;-- Edit this</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Re-running the listing generator will retain this information, so you should only need to edit this once.</p>
+</section>
+<section id="serving-a-remote-asset-library">
+<span id="asset-library-serving"></span><h2>Serving a Remote Asset Library</h2>
+<p>For testing, run any of these commands from the asset library directory:</p>
+<ul class="simple">
+<li><p><strong>Blender:</strong>
+<code class="docutils literal notranslate"><span class="pre">blender</span> <span class="pre">-q</span> <span class="pre">-b</span> <span class="pre">--python-expr</span> <span class="pre">&quot;import</span> <span class="pre">runpy,</span> <span class="pre">sys;</span> <span class="pre">sys.argv=[sys.argv[0],</span> <span class="pre">'-b',</span> <span class="pre">'127.0.0.1'];</span> <span class="pre">runpy.run_module('http.server',</span> <span class="pre">run_name='__main__')&quot;</span></code></p></li>
+<li><p><strong>Python:</strong>
+<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">http.server</span></code></p></li>
+<li><p><strong>PicoHTTP:</strong>
+Download <a class="reference external" href="https://gitlab.com/dr.sybren/picohttp/-/releases" target="_blank" rel="noopener">picohttp</a> and run <code class="docutils literal notranslate"><span class="pre">picohttp</span></code>.</p></li>
+</ul>
+<p>For actually serving the files, any static web server (<a class="reference external" href="https://nginx.org/" target="_blank" rel="noopener">nginx</a>, <a class="reference external" href="https://httpd.apache.org/" target="_blank" rel="noopener">Apache</a>) will do.</p>
+</section>
+<section id="creating-assets-for-specific-versions-of-blender">
+<h2>Creating Assets for Specific Versions of Blender</h2>
+<p>Assets in online libraries can target Blender versions, as long as they are stored in different
+files. For example, an asset originally made for Blender 5.2 can sit next to one for Blender 5.3.
+This works by saving the new version in another blend file, with <code class="docutils literal notranslate"><span class="pre">&#64;b5_3</span></code> added to its name:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">my_asset.blend</span></code>: the original asset for Blender 5.2.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">my_asset&#64;b5_3.blend</span></code>: its replacement for Blender 5.3.</p></li>
+</ul>
+<p>When the library listing is generated (see above), it will mark the assets from <code class="docutils literal notranslate"><span class="pre">my_asset.blend</span></code>
+to be used until (but not including) Blender 5.3, and the assets in <code class="docutils literal notranslate"><span class="pre">my_asset&#64;b5_3.blend</span></code> for 5.3
+onwards.</p>
+<p>This can be extended indefinitely: a third file <code class="docutils literal notranslate"><span class="pre">my_asset&#64;b47_0.blend</span></code> will become available in
+Blender 47.0, and the assets in <code class="docutils literal notranslate"><span class="pre">my_asset&#64;b5_3.blend</span></code> will then be used before that version.</p>
+</section>
+<section id="requirements-to-the-web-server">
+<span id="asset-library-server-requirements"></span><h2>Requirements to the Web Server</h2>
+<p>Whatever web server is used, it MUST provide the following:</p>
+<ul class="simple">
+<li><p>Indicate the size of each file in the <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> response header.</p></li>
+<li><p>Ignore query string parameters when serving static files.
+So <code class="docutils literal notranslate"><span class="pre">some_file.blend?hash=abcdef</span></code> should just serve the file <code class="docutils literal notranslate"><span class="pre">some_file.blend</span></code>
+(without <code class="docutils literal notranslate"><span class="pre">?hash=abcdef</span></code> in the filename).</p></li>
+</ul>
+<p>It is highly recommended, but not required,
+to support <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests" target="_blank" rel="noopener">conditional requests</a> via either the <code class="docutils literal notranslate"><span class="pre">Last-Modified</span></code> / <code class="docutils literal notranslate"><span class="pre">If-Modified-Since</span></code> headers,
+and/or the <code class="docutils literal notranslate"><span class="pre">ETag</span></code>/<code class="docutils literal notranslate"><span class="pre">If-None-Match</span></code> headers.</p>
+<p>This will greatly reduce the bandwidth used by Blender’s periodic syncing of the asset listing.
+When that listing did not change, the server will just return <code class="docutils literal notranslate"><span class="pre">304</span> <span class="pre">Not</span> <span class="pre">Modified</span></code>
+instead of re-transferring the files.</p>
+</section>
+<section id="access-token">
+<span id="asset-library-access-token"></span><h2>Access Token</h2>
+<p>Similarly to <a class="reference internal" href="?p=advanced/extensions/creating_repository/dynamic_repository.html#access-token" data-mp="advanced/extensions/creating_repository/dynamic_repository.html"><span class="std std-ref">Extensions repositories</span></a>, some remote asset libraries may require authentication.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/remote_asset_library-token.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" height="321" src="https://docs.blender.org/manual/en/5.3/_images/remote_asset_library-token.png" width="523" />
+</a>
+<figcaption>
+<p><span class="caption-text">The user can specify an <code class="docutils literal notranslate"><span class="pre">access</span> <span class="pre">token</span></code> for an asset library as part of its advanced settings.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="distributing-as-an-extension">
+<h2>Distributing as an Extension</h2>
+<p>An asset library hosted online can also be distributed as an <a class="reference internal" href="?p=advanced/extensions/asset_libraries.html#extensions-asset-libraries" data-mp="advanced/extensions/asset_libraries.html"><span class="std std-ref">extension</span></a>.</p>
+</section>
+</section>

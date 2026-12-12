@@ -1,0 +1,173 @@
+<section id="spin">
+<span id="tool-mesh-spin"></span><span id="bpy-ops-mesh-spin"></span><h1>Spin</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Extrude ‣ Spin</span></p>
+</dd>
+<dt class="field-odd">Tool<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Toolbar ‣ Spin</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Spin</em> tool extrudes (or duplicates it if the selection is manifold) the selected elements,
+rotating around a specific point and axis.</p>
+<p>Use the tool to create the sort of objects that you would produce on a lathe
+(this tool is often called “lathe” tool or “sweep” tool in the literature, for this reason).
+In fact, it does a sort of circular extrusion of your selected elements,
+centered on the 3D cursor, and around the axis perpendicular to the working view…</p>
+<ul class="simple">
+<li><p>The point of view will determine around which axis the extrusion spins…</p></li>
+<li><p>The position of the 3D cursor will be the center of the rotation.</p></li>
+</ul>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<dl class="simple">
+<dt>Steps</dt><dd><p>Specifies how many copies will be extruded along the “sweep”.</p>
+</dd>
+<dt>Use Duplicates</dt><dd><p>When enabled, will keep the original selected elements as separated islands in the mesh
+(i.e. unlinked to the result of the spin extrusion).</p>
+</dd>
+<dt>Axis</dt><dd><p>Specifies the axis to use as the pivot of the spin operation.</p>
+</dd>
+</dl>
+</section>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Steps</dt><dd><p>Specifies how many copies will be extruded along the “sweep”.</p>
+</dd>
+<dt>Angle</dt><dd><p>Specifies the angle “swept” by this tool, in degrees (e.g. set it to 180 for half a turn).</p>
+</dd>
+<dt>Auto Merge</dt><dd><p>Automatically merges the first and last duplicates,
+if they make a full revolution which results in overlapping geometry.</p>
+</dd>
+<dt>Flip Normals</dt><dd><p>Reverses the <a class="reference internal" href="?p=glossary/index.html#term-Normal" data-mp="glossary/index.html"><span class="xref std std-term">Normal’s</span></a> direction for any resulting geometry.</p>
+</dd>
+<dt>Center X, Y, Z</dt><dd><p>Specifies the center of the spin. By default it uses the cursor position.</p>
+</dd>
+<dt>Axis X, Y, Z</dt><dd><p>Specify the spin axis as a vector. By default it uses the view axis (viewport).</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<span id="fig-mesh-spin-glass"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_glass-profile.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_glass-profile.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Glass profile.</span></p>
+</figcaption>
+</figure>
+<p>First, create a mesh representing the profile of your object.
+If you are modeling a hollow object, it is a good idea to thicken the outline.
+Fig. <a class="reference internal" href="#fig-mesh-spin-glass"><span class="std std-ref">Glass profile.</span></a> shows the profile for a wine glass we will model as a demonstration.</p>
+<p>We will be rotating the object around the cursor in the top view,
+so switch to the top view with <kbd class="kbd docutils literal notranslate">Numpad7</kbd>.</p>
+<figure class="align-default" id="id3">
+<span id="fig-mesh-spin-glass-top"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_glass-profile-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_glass-profile-before.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Glass profile, top view in Edit Mode, just before spinning.</span></p>
+</figcaption>
+</figure>
+<p>Place the cursor along the center of the profile by entering Edit Mode
+and selecting one of the vertices along the center, and snapping the 3D cursor to
+that location with <span class="menuselection">Mesh ‣ Snap ‣ Cursor to Selection</span>.
+(Fig. <a class="reference internal" href="#fig-mesh-spin-glass-top"><span class="std std-ref">Glass profile, top view in Edit Mode, just before spinning.</span></a>) shows the wine glass profile from
+top view, with the cursor correctly positioned.</p>
+<p>Select all the vertices with <kbd class="kbd docutils literal notranslate">A</kbd> and select the <em>Spin</em> tool from the Toolbar
+and use the Gizmo to spin the vertices. Fig. <a class="reference internal" href="#fig-mesh-spin-profile"><span class="std std-ref">Spun profile.</span></a> shows the result of a successful spin.</p>
+<section id="angle">
+<h3>Angle</h3>
+<div class="table-wrapper docutils container" id="id4">
+<span id="fig-mesh-spin-profile"></span><span id="fig-mesh-spin-profile"></span><table class="docutils align-default" id="id4">
+<caption><span class="caption-text">Spun profile.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_spun-profile360.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_spun-profile360.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Spun profile using an angle of 360.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_spun-profile120.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_spun-profile120.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Spun profile using an angle of 120.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="duplicate">
+<h3>Duplicate</h3>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_result.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_result.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Result of spin operation.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_dubli.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_dubli.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Result of <em>Duplicate</em> enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="merge-duplicates">
+<h3>Merge Duplicates</h3>
+<figure class="align-default" id="id9">
+<span id="fig-mesh-screw-duplicate"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_dublicate-vertices.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_spin_dublicate-vertices.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Duplicate vertices.</span></p>
+</figcaption>
+</figure>
+<p>The spin operation leaves duplicate vertices along the profile.
+You can select all vertices at the seam with Box select <kbd class="kbd docutils literal notranslate">B</kbd>
+(shown in Fig. <a class="reference internal" href="#fig-mesh-screw-duplicate"><span class="std std-ref">Duplicate vertices.</span></a>) and perform a <em>Merge by Distance</em> operation.</p>
+<p>Notice the selected vertex count before and after the <em>Merge by Distance</em> operation
+<code class="docutils literal notranslate"><span class="pre">Vertex</span> <span class="pre">count</span> <span class="pre">after</span> <span class="pre">removing</span> <span class="pre">doubles</span></code>. If all goes well, the final vertex count
+(38 in this example) should match the number of the original profile noted in
+<span class="menuselection">Mesh data ‣ Vertex and face numbers</span>.
+If not, some vertices were missed and you will need to weld them manually.
+Or, worse, too many vertices will have been merged.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Merging Two Vertices into One</p>
+<p>To merge (weld) two vertices together, select both of them by <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd>
+clicking on them. Press <kbd class="kbd docutils literal notranslate">S</kbd> to start scaling and hold down <kbd class="kbd docutils literal notranslate">Ctrl</kbd>
+while scaling to scale the points down to 0 units in the X, Y and Z axis. <kbd class="kbd docutils literal notranslate">LMB</kbd>
+to complete the scaling operation and click <span class="menuselection">Mesh ‣ Merge ‣ By Distance</span>
+to merge the vertices. Alternatively, you can use <span class="menuselection">Context Menu ‣ Merge Vertices</span> (or <kbd class="kbd docutils literal notranslate">M</kbd>).
+Then, in the new pop-up menu, choose to merge <em>By Distance</em>.</p>
+</div>
+</section>
+<section id="recalculate-normals">
+<h3>Recalculate Normals</h3>
+<p>All that remains now is to recalculate the normals to the outside by selecting all vertices,
+pressing <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">N</kbd> and validating <em>Recalculate Normals Outside</em> in the pop-up menu.</p>
+</section>
+</section>
+</section>

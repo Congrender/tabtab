@@ -1,0 +1,93 @@
+<section id="simulation-zone">
+<span id="bpy-types-geometrynodesimulationoutput"></span><span id="bpy-types-geometrynodesimulationinput"></span><span id="index-0"></span><h1>Simulation Zone</h1>
+<p>Simulation zones allow the result of one frame to influence the next one.
+That way even a set of simple rules can lead to complex results, with the passing of time.
+The most common type of them is physics simulation, with specific solvers for physical phenomena.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_simulation_zone.png" />
+<figcaption>
+<p><span class="caption-text">Initial simulation nodes and simulation zone.</span></p>
+</figcaption>
+</figure>
+<p>When adding a simulation, two nodes are added, defining between them a “Simulation Zone”.</p>
+<p>The inputs that are connected to the Simulation Input node are evaluated only once,
+at the beginning of the simulation, passed to the next simulation state and eventually outputted.
+Other nodes can be linked inside the simulation region from the outside.
+Those are re-evaluated every step based on their value at the given frame.</p>
+<p>It is not possible to have any link going towards outside.
+The result of the simulation can only be accessed via the Simulation Output node.
+This also allows sub-frame interpolation for motion blur.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node cannot be used in the <a class="reference internal" href="?p=modeling/geometry_nodes/tools.html#tool-context" data-mp="modeling/geometry_nodes/tools.html"><span class="std std-ref">Tool context</span></a>—only in the <em>Modifier</em> context.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Anonymous attributes are not propagated by the simulation nodes unless they are explicitly stored in the simulation
+state. This is because detecting which anonymous attributes will be required for the simulation and afterwards
+would require looking into the future to see what data is necessary.</p>
+</div>
+<section id="clock">
+<h2>Clock</h2>
+<p>The simulation is tied to the animation system.
+It will only be evaluated while the animation frame changes, and is cached like
+the existing physics simulations in Blender.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>In the Node Editor the inputs can be renamed, shuffled and removed.</p>
+<section id="inputs">
+<h3>Inputs</h3>
+<dl>
+<dt>Geometry</dt><dd><p>Standard geometry input, which is available by default to input geometry into the simulation zone.
+More bake items can be added by dragging sockets into the blank socket or in the <em>Simulation State</em> panel.
+Items can be renamed by <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on the socket name or in the nodes <em>Properties</em> panel.</p>
+</dd>
+<dt>Delta Time</dt><dd><p>The time in seconds between frames.
+Essentially this is the inverse of the render <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-fps" data-mp="render/output/properties/format.html"><span class="std std-ref">Frame Rate</span></a>.</p>
+<p>This delta is used to drive the simulation by connecting it node setups that depend on a rate.
+This will keep the simulation playback consistent when the frame rate changes.</p>
+</dd>
+<dt>Skip</dt><dd><p>Forward the output of the simulation input node directly
+to the output node and ignore the nodes in the simulation zone.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="baking">
+<span id="geometry-nodes-simulation-baking"></span><h2>Baking</h2>
+<p>The simulation is automatically cached during playback.
+The valid cache can be seen as a strong purple line in the timeline editor.
+This allows for animators to quickly inspect all the previous frames of a simulation.</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_simulation_baking_timeline.png" />
+<figcaption>
+<p><span class="caption-text">Cached frames in the Timeline.</span></p>
+</figcaption>
+</figure>
+<p>For the cases where the current frame is the only one relevant, users can opt-out of “Cache” to save memory.</p>
+<p>When the result is ready to be sent to a render-farm, it can be baked to disk.
+This allows for the simulation to be rendered in a non-sequential order.</p>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_simulation_baking.png" />
+<figcaption>
+<p><span class="caption-text">Simulation and Physics, Simulation Nodes user interface.</span></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Baking the simulation will bake all the simulations in all modifiers for the selected objects.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>Combined with the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/sample/index_of_nearest.html" data-mp="modeling/geometry_nodes/geometry/sample/index_of_nearest.html"><span class="doc">Index of Nearest</span></a>,
+this can be used for a number of sphere-based simulations.</p>
+<figure class="align-center" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_simulation_example.png" />
+<figcaption>
+<p><span class="caption-text">Index of Nearest sample file CC-BY Sean Christofferson.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

@@ -1,0 +1,61 @@
+<section id="raycast-node">
+<span id="bpy-types-geometrynoderaycast"></span><span id="index-0"></span><h1>Raycast Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Raycast node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeRaycast.webp" />
+</figure>
+<p>The <em>Raycast</em> node intersects rays from one geometry onto another. The source geometry is defined by
+the context of the node that the <em>Raycast</em> node is connected to.
+Each ray computes hit points on the target mesh and outputs normals, distances
+and any surface attribute specified.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Target Geometry</dt><dd><p>Geometry that rays are tested against.</p>
+</dd>
+<dt>Attribute</dt><dd><p>An optional field input evaluated on the <em>Target Geometry</em> that will be interpolated at the hit points.
+The resulting values are outputted with the <em>Attribute</em> output.</p>
+</dd>
+<dt>Interpolation</dt><dd><p>How attributes of the target mesh are mapped to the attribute values on the result geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Interpolated<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertex and corner attributes are interpolated smoothly, with a barycentric function.</p>
+</dd>
+<dt class="field-even">Nearest<span class="colon">:</span></dt>
+<dd class="field-even"><p>Choose the value of the closest vertex without interpolating.</p>
+</dd>
+</dl>
+</dd>
+<dt>Source Position</dt><dd><p>The position from where to start each ray. By default, this is the same as
+if the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/position.html" data-mp="modeling/geometry_nodes/geometry/read/position.html"><span class="doc">Position Node</span></a> was connected.</p>
+</dd>
+<dt>Ray Direction</dt><dd><p>Direction of each ray from the starting position.
+The field is evaluated on the geometry from the context of the field evaluation, not the <em>Target Geometry</em>.</p>
+</dd>
+<dt>Ray Length</dt><dd><p>Maximum distance a ray can travel before being considered “no hit”.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> used for the evaluated data.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Is Hit</dt><dd><p>Boolean output that is true for each ray which has hit the <em>Target Geometry</em>.</p>
+</dd>
+<dt>Hit Position</dt><dd><p>The location of the intersection point with the target mesh.</p>
+</dd>
+<dt>Hit Normal</dt><dd><p>The surface <a class="reference internal" href="?p=glossary/index.html#term-Normal" data-mp="glossary/index.html"><span class="xref std std-term">Normal</span></a> vector at the hit location.</p>
+</dd>
+<dt>Hit Distance</dt><dd><p>The distance from the <em>Source Position</em> to the <em>Hit Position</em>.
+If the ray does not hit, the <em>Ray Length</em> is returned.</p>
+</dd>
+<dt>Attribute</dt><dd><p>Interpolated values of the <em>Attribute</em> input sampled at the <em>Hit Position</em>.</p>
+</dd>
+</dl>
+</section>
+</section>

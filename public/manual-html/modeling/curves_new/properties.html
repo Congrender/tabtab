@@ -1,0 +1,141 @@
+<section id="curve-properties">
+<h1>Curve Properties</h1>
+<p>Hair Curves have different properties than regular Curve objects;
+these properties are documented below.</p>
+<section id="attributes">
+<h2>Attributes</h2>
+<p>The <em>Attributes</em> panel contains different hair characteristics such as the position and color of hair strands.</p>
+<p>Use the <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">List View</span></a> to manage attributes.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>See the <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">Attribute Reference</span></a> for details on attributes.</p>
+</div>
+</section>
+<section id="surface">
+<h2>Surface</h2>
+<dl id="bpy-types-curves-surface">
+<dt>Surface</dt><dd><p>The curve surface is an optional mesh that is used to anchor the curves, and behave as a scalp for hair grooming.
+When adding a new Curves object via the <strong>Add Menu</strong> the active object is automatically set as the surface.</p>
+</dd>
+<dt>active spline</dt><dd><p>To set a new surface press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd> and select <em>Object (Attach Curves to Surface)</em>
+in the <em>Set Parent To</em> pop-up menu. This option can be seen as part of the Curves settings in the Properties
+Editor.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_sculpting_curves-surface.png" />
+</figure>
+</dd>
+</dl>
+<dl id="bpy-types-curves-surface-uv-map">
+<dt>Surface UV Map</dt><dd><p>The name of the attribute on the surface mesh used to define the attachment of each curve.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the UV from the surface changed,
+run <a class="reference internal" href="?p=sculpt_paint/curves_sculpting/introduction.html#bpy-ops-curves-snap-curves-to-surface" data-mp="sculpt_paint/curves_sculpting/introduction.html"><span class="std std-ref">Snap to Nearest Surfaces</span></a> to re-attach the curves.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="curve-data">
+<h2>Curve Data</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Item ‣ Curve Data</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Curve Data</em> panel in Edit Mode provides settings that affect the currently active spline.
+These options control how the spline is evaluated, displayed, and mathematically constructed.</p>
+<dl>
+<dt>Cyclic</dt><dd><p>Closes the active spline by connecting the last control point back to the first.</p>
+<p>When enabled, the curve forms a continuous loop.
+When disabled, the spline remains open.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-default.png" />
+<figcaption>
+<p><span class="caption-text">Default NURBS curve.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-cyclic.png" />
+<figcaption>
+<p><span class="caption-text">A NURBS curve with Cyclic enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Knot Mode <span class="guilabel">NURBS</span></dt><dd><p>Controls how knots are generated along the NURBS spline,
+which affects parametrization and shape behavior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses evenly spaced knots.
+Produces a smooth curve influenced uniformly by control points.</p>
+</dd>
+<dt class="field-even">Endpoint<span class="colon">:</span></dt>
+<dd class="field-even"><p>Clamps the curve so it passes through the first and last control points.</p>
+</dd>
+<dt class="field-odd">Bezier<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Makes the NURBS curve behave similarly to a Bézier curve.
+The NURBS control points act like <em>Free</em> Bézier handles.</p>
+</dd>
+<dt class="field-even">Endpoint Bezier<span class="colon">:</span></dt>
+<dd class="field-even"><p>Combines endpoint clamping with Bézier-like behavior.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allows manual control of knot values.</p>
+</dd>
+</dl>
+</dd>
+<dt>Order <span class="guilabel">NURBS</span></dt><dd><p>Defines the mathematical order of the NURBS curve.
+The order determines how many control points influence
+each evaluated segment of the curve.</p>
+<p>Higher values mean that each control point influences
+a larger portion of the curve, resulting in smoother transitions.
+Lower values reduce influence and create sharper transitions.</p>
+<p>The valid range for <em>Order</em> is typically 2-6,
+depending on the number of control points present.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-default.png" />
+<figcaption>
+<p><span class="caption-text">NURBS curve with order 4.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_curves_properties_active-spline_nurbs-order.png" />
+<figcaption>
+<p><span class="caption-text">NURBS curve with order 2.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Resolution <span class="guilabel">NURBS</span> <span class="guilabel">Bézier</span> <span class="guilabel">Catmull Rom</span></dt><dd><p>Adjusts the resolution of each segment by changing
+the number of subdivisions used when evaluating the spline.</p>
+<p>Higher resolution values produce smoother curves but increase computational cost.
+Lower values reduce detail but improve performance.</p>
+</dd>
+</dl>
+</section>
+</section>

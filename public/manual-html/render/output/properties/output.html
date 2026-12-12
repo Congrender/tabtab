@@ -1,0 +1,372 @@
+<section id="output">
+<span id="bpy-types-rendersettings-save-output"></span><h1>Output</h1>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_output_properties_output_panel.png" />
+<figcaption>
+<p><span class="caption-text">Output panel.</span></p>
+</figcaption>
+</figure>
+<p>This panel defines where rendered images and animations are saved, along with
+their output format and quality settings.</p>
+<p>By default, animation renders are saved automatically, while still renders are
+not. Still images must be saved manually from the <a class="reference internal" href="?p=editors/image/index.html" data-mp="editors/image/index.html"><span class="doc">Image Editor</span></a>
+or written using a <a class="reference internal" href="?p=compositing/types/output/file_output.html" data-mp="compositing/types/output/file_output.html"><span class="doc">File Output Node</span></a>.</p>
+<p>The automatic saving of renders can be toggled using the checkbox in the panel header.</p>
+<p>When enabled, Blender behaves in the standard way: still renders (<kbd class="kbd docutils literal notranslate">F12</kbd>)
+are not saved automatically, while animation renders (<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">F12</kbd>) are
+written to the configured output path.</p>
+<p>When disabled, Blender does not write render output from this panel and instead
+relies on other systems. For animation renders, if the
+<a class="reference internal" href="?p=editors/video_sequencer/index.html" data-mp="editors/video_sequencer/index.html"><span class="doc">Video Sequencer</span></a> is active and no alternative output is
+available, an error is raised. Otherwise, if compositing is enabled, active
+<a class="reference internal" href="?p=compositing/types/output/file_output.html" data-mp="compositing/types/output/file_output.html"><span class="doc">File Output Node</span></a> nodes are used to save the result.
+If no such nodes exist, an error is reported.</p>
+<p>Playblast operations also require an active output method. Both <em>Render
+Playblast</em> and <em>Render Playblast on Keyframes</em> will raise an error when render
+output is disabled in this panel.</p>
+<dl id="bpy-types-rendersettings-filepath">
+<dt>File Path</dt><dd><p>Choose the location to save rendered frames.</p>
+<p>When rendering an animation,
+the frame number is appended at the end of the file name with four padded zeros (e.g. <code class="docutils literal notranslate"><span class="pre">image0001.png</span></code>).
+You can set a custom padding size by adding the appropriate number of <code class="docutils literal notranslate"><span class="pre">#</span></code> anywhere in the file name
+(e.g. <code class="docutils literal notranslate"><span class="pre">image_##_test.png</span></code> translates to <code class="docutils literal notranslate"><span class="pre">image_01_test.png</span></code>).</p>
+<p>This setting expands <a class="reference internal" href="?p=files/blend/open_save.html#files-blend-relative-paths" data-mp="files/blend/open_save.html"><span class="std std-ref">Relative Paths</span></a>
+where a <code class="docutils literal notranslate"><span class="pre">//</span></code> prefix represents the directory of the current blend-file.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rendersettings-use-file-extension">
+<dt>Saving – File Extensions</dt><dd><p>Adds the correct file extensions per file type to the output files.</p>
+</dd>
+</dl>
+<dl id="bpy-types-rendersettings-use-render-cache">
+<dt>Saving – Cache Result</dt><dd><p>Saves the rendered view layers and their <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">passes</span></a> to a multi-layer OpenEXR image.
+The Compositor can then use this file to improve performance, especially for heavy compositing.</p>
+<p>The image is stored in the <em>Render Cache</em> folder as specified in the
+<a class="reference internal" href="?p=editors/preferences/file_paths.html" data-mp="editors/preferences/file_paths.html"><span class="doc">File Paths Preferences</span></a>.
+You can also load it back into the Image Editor’s Render Result, even after closing
+and reopening Blender; see <a class="reference internal" href="?p=editors/image/editing.html#bpy-ops-image-read-viewlayers" data-mp="editors/image/editing.html"><span class="std std-ref">Open Cached Render</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-imageformatsettings-media-type">
+<dt>Media Type</dt><dd><p>The type of media to save.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Image<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Saves each input as a separate image file.
+Each input can use its own image format settings.</p>
+</dd>
+<dt class="field-even">Multi-Layer EXR<span class="colon">:</span></dt>
+<dd class="field-even"><p>Saves all inputs together in a single multi-layer OpenEXR file.</p>
+</dd>
+<dt class="field-odd">Video<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Encodes each frame into a video container.
+Encoding options can be found in the <a class="reference internal" href="#encoding">Encoding</a> panel.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-imageformatsettings-file-format">
+<dt>File Format <span class="guilabel">Image</span></dt><dd><p>Choose the image file format to save to. Based on which format is used,
+other options such as channels, bit depth and compression level are available.
+See <a class="reference internal" href="?p=files/media/image_formats.html#bpy-types-imageformatsettings" data-mp="files/media/image_formats.html"><span class="std std-ref">saving images</span></a> for list of image encoding options.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-imageformatsettings-color-mode">
+<dt>Color <span class="guilabel">Image</span> <span class="guilabel">Multi-Layer EXR</span></dt><dd><p>The color format to save the image or video to.
+This setting is used by some formats to optimize how much data is written to the file.
+Note, <em>RGBA</em> is not available for all image formats, check the list above for details.</p>
+<dl class="field-list simple">
+<dt class="field-odd">BW<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Saves the image using grayscale colors.</p>
+</dd>
+<dt class="field-even">RGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Saves red, green and blue channels</p>
+</dd>
+<dt class="field-odd">RGBA<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Saves red, green, blue and alpha channels.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rendersettings-use-overwrite">
+<dt>Image Sequence – Overwrite <span class="guilabel">Image</span> <span class="guilabel">Multi-Layer EXR</span></dt><dd><p>Overwrite existing files when rendering.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rendersettings-use-placeholder">
+<dt>Image Sequence – Overwrite <span class="guilabel">Image</span> <span class="guilabel">Multi-Layer EXR</span></dt><dd><p>Create empty placeholder frames while rendering.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Primitive Render Farm</p>
+<p>An easy way to get multiple machines to share the rendering workload is to:</p>
+<ul class="simple">
+<li><p>Set up a shared directory over a network file system.</p></li>
+<li><p>Disable <em>Overwrite</em>, enable <em>Placeholders</em> in the Render <em>Output</em> panel.</p></li>
+<li><p>Start as many machines as you wish rendering to that directory.</p></li>
+</ul>
+</div>
+<section id="color-management">
+<span id="render-output-color-management-panel"></span><h2>Color Management</h2>
+<p>This panel controls how <a class="reference internal" href="?p=render/color_management/index.html" data-mp="render/color_management/index.html"><span class="doc">Color Management</span></a> is applied when saving images.</p>
+<dl class="field-list simple" id="bpy-types-imageformatsettings-color-management">
+<dt class="field-odd">Follow Scene<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the same color management settings defined by the active Scene.
+These properties are defined in the Render Settings</p>
+</dd>
+<dt class="field-even">Override<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses custom color management settings defined by the properties below in the panel;
+disregarding any color management settings set at the Scene level.</p>
+</dd>
+</dl>
+<p>For a detailed description of color management properties,
+see the <a class="reference internal" href="?p=render/color_management/displays_views.html#render-post-color-management" data-mp="render/color_management/displays_views.html"><span class="std std-ref">Color Management</span></a> page.</p>
+</section>
+<section id="pixel-density">
+<span id="bpy-types-rendersettings-ppm-factor"></span><span id="bpy-types-rendersettings-ppm-base"></span><span id="render-output-pixel-density-panel"></span><h2>Pixel Density</h2>
+<p>The pixel density (often called <a class="reference internal" href="?p=glossary/index.html#term-PPI" data-mp="glossary/index.html"><span class="xref std std-term">PPI</span></a> or <a class="reference internal" href="?p=glossary/index.html#term-DPI" data-mp="glossary/index.html"><span class="xref std std-term">DPI</span></a>) controls the intended physical size for an image.
+This is often used for printing or the physical size when loaded into desktop publishing software.</p>
+<p>The X/Y density is calculated using the render X/Y aspect,
+making these values useful for storing the aspect ratio of non-square pixels.</p>
+<p>The pixel-density is meta-data which doesn’t impact the quality of the image.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=files/media/image_formats.html#files-media-image-formats" data-mp="files/media/image_formats.html"><span class="std std-ref">Pixel Density support for image formats</span></a></p>
+</div>
+</section>
+<section id="encoding">
+<span id="bpy-types-ffmpegsettings"></span><span id="render-output-video-encoding-panel"></span><h2>Encoding</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Output ‣ Encoding</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_output_properties_output_video-encoding-panel.png" />
+<figcaption>
+<p><span class="caption-text">Encoding panel.</span></p>
+</figcaption>
+</figure>
+<p>Here you choose which video container, codec, and compression settings you want to use.
+With all of these compression choices, there is a trade-off between file size,
+compatibility across platforms, and playback quality.
+In the header, you can use the presets, which choose optimum settings for you for that type of output.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When you view the <a class="reference internal" href="?p=advanced/command_line/index.html" data-mp="advanced/command_line/index.html"><span class="doc">System Console</span></a>,
+you can see some of the output of the encoding process.
+You will see even more output if you execute Blender as <code class="docutils literal notranslate"><span class="pre">blender</span> <span class="pre">-d</span></code>.</p>
+</div>
+<dl class="simple" id="bpy-types-ffmpegsettings-format">
+<dt>Container</dt><dd><p>Video container or file type. For a list of all available options, see
+<a class="reference internal" href="?p=files/media/video_formats.html" data-mp="files/media/video_formats.html"><span class="doc">video formats</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-use-autosplit">
+<dt>Autosplit Output</dt><dd><p>If your video is huge and exceeds 2GiB, enable Autosplit Output.
+This will automatically split the output into multiple files after the first file is 2GiB in size.</p>
+</dd>
+</dl>
+<section id="video">
+<h3>Video</h3>
+<dl id="bpy-types-ffmpegsettings-codec">
+<dt>Video Codec</dt><dd><p>Chooses the method of compression and encoding.
+For a list of all available options see <a class="reference internal" href="?p=files/media/video_formats.html" data-mp="files/media/video_formats.html"><span class="doc">video formats</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Standards</p>
+<p>Some containers and codecs are not compatible with each other,
+so if you are getting errors check that your container and codec are compatible.
+Like containers and codecs are sometimes not compatible with each other, some codecs
+do not work with arbitrary dimensions. So, try to stick with common dimensions
+or research the limitations of the codec you are trying to use.</p>
+</div>
+</dd>
+<dt>Color Depth</dt><dd><p>The exponent value (with base two) for how many colors can be represented within a single color channel.
+A higher bit depth will allow more possible colors, reducing banding, and increasing precision.
+Yet a higher bit depth will increase memory usage exponentially.</p>
+<p>Note, not all file formats support every color depth configuration.</p>
+<dl class="field-list">
+<dt class="field-odd">8<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allows 256 levels per channel, resulting in approximately 16.7 million total colors (RGB).
+This is the most common format for on-screen graphics and standard video.</p>
+</dd>
+<dt class="field-even">10<span class="colon">:</span></dt>
+<dd class="field-even"><p>Allows 1,024 levels per channel, resulting in over 1 billion total colors (RGB).</p>
+<p><em>Available for H.264, H.265, and AV1 codecs.</em></p>
+</dd>
+<dt class="field-odd">12<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allows 4,096 levels per channel, resulting in over 68 billion total colors (RGB).</p>
+<p><em>Available for H.265 and AV1 codecs.</em></p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-ffmpeg-prores-profile">
+<dt>Profile <span class="guilabel">ProRes</span></dt><dd><p>Determines the quality, compression, and data rate of the encoded video.</p>
+<dl class="field-list simple">
+<dt class="field-odd">ProRes 422 Proxy<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lowest data rate and quality.
+Useful for offline editing or situations where storage and speed are critical.</p>
+</dd>
+<dt class="field-even">ProRes 422 LT<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lower data rate than standard ProRes 422 with reasonable quality.
+Suitable for editing and draft reviews.</p>
+</dd>
+<dt class="field-odd">ProRes 422<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Standard quality with good balance between image fidelity and file size.
+Recommended for general workflows.</p>
+</dd>
+<dt class="field-even">ProRes 422 HQ<span class="colon">:</span></dt>
+<dd class="field-even"><p>Higher quality and data rate than standard ProRes 422.
+Preferred for broadcast and high-end post-production.</p>
+</dd>
+<dt class="field-odd">ProRes 4444<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Supports full-resolution RGB and alpha channels.
+Suitable for compositing and visual effects pipelines.</p>
+</dd>
+<dt class="field-even">ProRes 4444 XQ<span class="colon">:</span></dt>
+<dd class="field-even"><p>Highest quality ProRes format.
+Maintains maximum color detail and dynamic range, ideal for color grading and VFX.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-constant-rate-factor">
+<dt>Output Quality</dt><dd><p>These are preset <a class="reference internal" href="#rate">Rate</a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-custom-constant-rate-factor">
+<dt>CRF <span class="guilabel">Custom Quality</span></dt><dd><p>Constant Rate Factor (CRF). A smaller CRF results in better video quality but larger file size.
+The range of allowed CRF values is dependent on the codec.
+They are: 0-51 for AV1, H.264 and H.265/HEVC; 0-63 for WebP/VP9 and 1-31 for MPEG-4/DivX.
+CRF values outside the allowed range are clamped to the nearest allowed value.
+A CRF value of 0 results in lossless encoding.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-ffmpeg-preset">
+<dt>Encoding Speed</dt><dd><p>Presets to change between a fast encode (bigger file size) and more compression (smaller file size).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-gopsize">
+<dt>Keyframe Interval</dt><dd><p>The number of pictures per <a class="reference external" href="https://en.wikipedia.org/wiki/Group_of_pictures" target="_blank" rel="noopener">Group of Pictures</a>.
+Set to 0 for “intra_only”, which disables <a class="reference external" href="https://en.wikipedia.org/wiki/Inter-frame" target="_blank" rel="noopener">inter-frame</a> video.
+A higher number generally leads to a smaller file but needs a higher-powered device to replay it.</p>
+</dd>
+</dl>
+<dl id="bpy-types-ffmpegsettings-use-max-b-frames">
+<dt>Max B-frames</dt><dd><p>Enables the use of <a class="reference internal" href="?p=glossary/index.html#term-Frame-Types" data-mp="glossary/index.html"><span class="xref std std-term">B-frames</span></a>.</p>
+<dl class="simple" id="bpy-types-ffmpegsettings-max-b-frames">
+<dt>Interval</dt><dd><p>The maximum number of <a class="reference internal" href="?p=glossary/index.html#term-Frame-Types" data-mp="glossary/index.html"><span class="xref std std-term">B-frames</span></a> between non-B-frames.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="rate">
+<h4>Rate</h4>
+<dl class="simple" id="bpy-types-ffmpegsettings-video-bitrate">
+<dt>Bitrate</dt><dd><p>Sets the average <a class="reference external" href="https://en.wikipedia.org/wiki/Bit_rate" target="_blank" rel="noopener">bit rate</a> (quality),
+which is the count of binary digits per frame.
+See also: <a class="reference external" href="https://ffmpeg.org/ffmpeg.html#Description" target="_blank" rel="noopener">FFmpeg -b:v</a>.</p>
+</dd>
+</dl>
+<span id="bpy-types-ffmpegsettings-minrate"></span><dl class="simple" id="bpy-types-ffmpegsettings-maxrate">
+<dt>Minimum / Maximum</dt><dd><p>Video files can use what is called variable bit rate (VBR).
+This is used to give some segments of the video less compressing to frames that need more data
+and less to frames with less data. This can be controlled by the <em>Minimum</em> and <em>Maximum</em> values.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-buffersize">
+<dt>Buffer</dt><dd><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Video_buffering_verifier" target="_blank" rel="noopener">decoder bitstream buffer</a> size.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-muxrate">
+<dt>Mux Rate</dt><dd><p>Maximum bit rate of the multiplexed stream.
+<a class="reference external" href="https://www.afterdawn.com/glossary/term.cfm/multiplexing" target="_blank" rel="noopener">Multiplexing</a>
+is the process of combining separate video and audio streams into a single file,
+similar to packing a video file and MP3 audio file in a zip-file.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-packetsize">
+<dt>Mux Packet Size</dt><dd><p>Reduces data fragmentation or muxer overhead depending on the source.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="audio">
+<span id="render-output-video-encoding-audio"></span><h3>Audio</h3>
+<p>These settings change how sound is exported while rendering.
+To control how sound is played back from within Blender, see the audio settings
+in the <a class="reference internal" href="?p=editors/preferences/system.html#prefs-system-sound" data-mp="editors/preferences/system.html"><span class="std std-ref">Preferences</span></a>.</p>
+<dl class="simple" id="bpy-types-ffmpegsettings-audio-codec">
+<dt>Audio Codec</dt><dd><p>Audio format to use. For a list of all available options, see
+<a class="reference internal" href="?p=files/media/video_formats.html" data-mp="files/media/video_formats.html"><span class="doc">video formats</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-audio-channels">
+<dt>Audio Channels</dt><dd><p>The number of audio source “locations” to encode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mono<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output a single audio channel.</p>
+</dd>
+<dt class="field-even">Stereo<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output two audio channels; typically a left and right channel.</p>
+</dd>
+<dt class="field-odd">4 Channels<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output a four audio channels.</p>
+</dd>
+<dt class="field-even">5.1 Surround<span class="colon">:</span></dt>
+<dd class="field-even"><p>Output a five audio channels with one <abbr title="low-frequency effects">LFE</abbr> channel.</p>
+</dd>
+<dt class="field-odd">7.1 Surround<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Output a seven audio channels with one <abbr title="low-frequency effects">LFE</abbr> channel.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-audio-mixrate">
+<dt>Sample Rate</dt><dd><p>Sets the audio <a class="reference external" href="https://en.wikipedia.org/wiki/Sampling_(signal_processing)#Sampling_rate" target="_blank" rel="noopener">sampling rate</a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-audio-bitrate">
+<dt>Bitrate</dt><dd><p>For each codec, you can control the bit rate (quality) of the sound in the movie.
+Higher bit rates are bigger files that stream worse but sound better.
+Use powers of 2 for compatibility.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-ffmpegsettings-audio-volume">
+<dt>Volume</dt><dd><p>Sets the output volume of the audio.</p>
+</dd>
+</dl>
+</section>
+<section id="tips">
+<h3>Tips</h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The choice of video format depends on what you are planning to do.</p>
+<p>It’s not recommended to render directly to a video format in the first instance.
+If a problem occurs while rendering, the file might become unplayable and you will
+have to re-render all frames from the beginning. If you first render out a set
+of static images such as the default PNG format or the higher-quality OpenEXR
+(which can retain HDR pixel data), you can combine them as
+an <a class="reference internal" href="?p=video_editing/edit/montage/strips/image.html" data-mp="video_editing/edit/montage/strips/image.html"><span class="doc">Image Strip</span></a>
+in the Video Sequencer. This way, you can easily:</p>
+<ul class="simple">
+<li><p>Restart the rendering from the place (the frame) where any problem occurred.</p></li>
+<li><p>Try out different video encoding options in seconds,
+rather than minutes or hours as encoding is usually much faster than rendering the 3D scene.</p></li>
+<li><p>Enjoy the rest of the features of the Video Sequencer, such as adding
+<a class="reference internal" href="?p=video_editing/edit/montage/strips/image.html" data-mp="video_editing/edit/montage/strips/image.html"><span class="doc">Image Strips</span></a>
+from previous renders, audio, video clips, etc.</p></li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You shouldn’t post-process a lossy-compressed file as the compression artifacts may become visible.
+Lossy compression should be reserved as a final ‘delivery format’.</p>
+</div>
+</section>
+</section>
+</section>

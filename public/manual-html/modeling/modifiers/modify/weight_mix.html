@@ -1,0 +1,183 @@
+<section id="vertex-weight-mix-modifier">
+<span id="bpy-types-vertexweightmixmodifier"></span><span id="index-0"></span><h1>Vertex Weight Mix Modifier</h1>
+<p>This modifier mixes a second vertex group (or a simple value) into the affected vertex group,
+using different operations.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This modifier does implicit clamping of weight values in the standard (0.0 to 1.0) range.
+All values below 0.0 will be set to 0.0, and all values above 1.0 will be set to 1.0.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can view the modified weights in Weight Paint Mode.
+This also implies that you will have to disable the <em>Vertex Weight Mix</em> modifier
+if you want to see the original weights of the vertex group you are editing.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Vertex Weight Mix modifier panel.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Vertex Group A, B</dt><dd><ul class="simple">
+<li><p><strong>A</strong>: The vertex group to affect.</p></li>
+<li><p><strong>B</strong>: The second vertex group to mix into the affected one.
+Leave it empty if you only want to mix in a simple value.</p></li>
+</ul>
+<dl class="simple">
+<dt>Invert Weights A/B</dt><dd><p>Invert the influence of the vertex group.</p>
+</dd>
+</dl>
+</dd>
+<dt>Default Weight A, B</dt><dd><ul class="simple">
+<li><p><strong>A</strong>: The default weight to assign to all vertices not in the given vertex group.</p></li>
+<li><p><strong>B</strong>: The default weight to assign to all vertices not in the given second vertex group.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="lead docutils container">
+</div>
+<dl>
+<dt>Vertex Set</dt><dd><p>Choose which vertices will be affected.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Affects all vertices, disregarding the vertex groups content.</p>
+</dd>
+<dt class="field-even">Vertex Group A<span class="colon">:</span></dt>
+<dd class="field-even"><p>Affects only vertices belonging to the affected vertex group.</p>
+</dd>
+<dt class="field-odd">Vertex Group B<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Affects only vertices belonging to the second vertex group.</p>
+</dd>
+<dt class="field-even">Vertex Group A or B<span class="colon">:</span></dt>
+<dd class="field-even"><p>Affects only vertices belonging to at least one of the vertex groups.</p>
+</dd>
+<dt class="field-odd">Vertex Group A and B<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Affects only vertices belonging to both vertex groups.</p>
+</dd>
+</dl>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>When using <em>All vertices</em>, <em>Vertices from group B</em> or <em>Vertices from one group</em>,
+vertices might be added to the affected vertex group.</p>
+</div>
+</dd>
+<dt>Mix Mode</dt><dd><p>How the vertex group weights are affected by the other vertex group’s weights.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Replace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Replaces affected weights with the second group’s weights.</p>
+</dd>
+<dt class="field-even">Add<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adds the values of <em>Group B</em> to <em>Group A</em>.</p>
+</dd>
+<dt class="field-odd">Subtract<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Subtracts the values of <em>Group B</em> from <em>Group A</em>.</p>
+</dd>
+<dt class="field-even">Multiply<span class="colon">:</span></dt>
+<dd class="field-even"><p>Multiplies the values of <em>Group B</em> with <em>Group A</em>.</p>
+</dd>
+<dt class="field-odd">Divide<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Divides the values of <em>Group A</em> by <em>Group B</em>.</p>
+</dd>
+<dt class="field-even">Difference<span class="colon">:</span></dt>
+<dd class="field-even"><p>Subtracts the smaller of the two values from the larger.</p>
+</dd>
+<dt class="field-odd">Average<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adds the values together, then divides by 2.</p>
+</dd>
+<dt class="field-even">Minimum<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the smallest weight value of VGroup A’s or VGroup B’s weights.</p>
+</dd>
+<dt class="field-odd">Maximum<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the largest weight value of VGroup A’s or VGroup B’s weights.</p>
+</dd>
+</dl>
+</dd>
+<dt>Normalize Weights</dt><dd><p>Scale the weights in the vertex group to keep the relative weight
+but the lowest and highest values follow the full 0 - 1 range.</p>
+</dd>
+</dl>
+<section id="influence">
+<h3>Influence</h3>
+<p>Those settings are the same for the three <em>Vertex Weight</em> modifiers,
+see the <a class="reference internal" href="?p=modeling/modifiers/modify/weight_edit.html#modeling-modifiers-weight-edit-influence-mask-options" data-mp="modeling/modifiers/modify/weight_edit.html"><span class="std std-ref">Vertex Weight Edit modifier</span></a> page.</p>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>Here is an example of using a texture and the mapping curve to generate weights used by
+the <a class="reference internal" href="?p=modeling/modifiers/deform/wave.html" data-mp="modeling/modifiers/deform/wave.html"><span class="doc">Wave</span></a> modifier.</p>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Texture channel variations.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_intensity.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_intensity.jpg" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Using intensity.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_red.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_red.jpg" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Using Red.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_saturation.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_saturation.jpg" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Using Saturation.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container" id="id6">
+<span id="fig-modifier-vertex-weight-custom"></span><span id="fig-modifier-vertex-weight-custom"></span><table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Custom mapping curve with a Vertex Weight Edit modifier.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_map-curve.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_map-curve.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A customized mapping curve.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_red.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_red.jpg" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Custom Mapping disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_red-map.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_weight-mix_red-map.jpg" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Custom Mapping enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/40378a39-cd90-404a-89bf-64ee9a39310a?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><p><a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:ManModifiersWeightVGroupEx.blend" target="_blank" rel="noopener">The blend-file</a>,
+TEST_4 scene.</p>
+</section>
+</section>

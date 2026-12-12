@@ -1,0 +1,88 @@
+<section id="camera">
+<span id="bpy-types-movietrackingcamera"></span><h1>Camera</h1>
+<p>This panel contains all settings of the camera used for filming the movie
+which is currently being edited in the Clip editor.
+Different predefined settings can be used here and can be chosen from the panel header.
+But such settings as distortion coefficients and principal point are not included in the presets and
+should be filled in even if camera presets are used.</p>
+<dl class="simple" id="bpy-types-movietrackingcamera-sensor-width">
+<dt>Sensor Width</dt><dd><p>Is the width of the CCD sensor in the camera. This value can be found in camera specifications.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-movietrackingcamera-pixel-aspect">
+<dt>Pixel Aspect</dt><dd><p>Is the pixel aspect of the CCD sensor. This value can be found in camera specifications,
+but can also be guessed. For example, you know that the footage should be 1920×1080,
+but the images themselves are 1280×1080. In this case, the pixel aspect is: 1920 / 1280 = 1.5.</p>
+</dd>
+</dl>
+<section id="lens">
+<span id="motion-tracking-camera-lens"></span><h2>Lens</h2>
+<dl class="simple" id="bpy-types-movietrackingcamera-focal-length">
+<dt>Focal Length</dt><dd><p>The focal length with which the movie was shot.
+It can be set in millimeters or pixels.</p>
+</dd>
+</dl>
+<dl id="bpy-types-movietrackingcamera-principal-point">
+<dt>Optical Center</dt><dd><p>Defines the optical center (also known as the <em>principal point</em>) of the lens used by the camera.
+In most cases this coincides with the center of the image, but certain lenses may have
+an offset optical center. Refer to the specifications of camera or lens used if needed.</p>
+<p>The values are given in normalized image coordinates.</p>
+</dd>
+</dl>
+<dl id="bpy-types-movietrackingcamera-distortion-model">
+<dt>Lens Distortion</dt><dd><p>Mathematical function to convert distorted to undistorted coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Polynomial<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Polynomial radial distortion. Uses three distortion coefficients: K1, K2, and K3.</p>
+</dd>
+<dt class="field-even">Division<span class="colon">:</span></dt>
+<dd class="field-even"><p>It defines high distortions, which makes this model suitable much better for cameras with fisheye lenses.
+Use two distortion coefficients: K1, K2.</p>
+</dd>
+<dt class="field-odd">Nuke<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distortion model used by the Nuke compositor. Use two distortion coefficients K1, K2.</p>
+</dd>
+<dt class="field-even">Brown<span class="colon">:</span></dt>
+<dd class="field-even"><p>Brown-Conrady is one of most advanced mathematical lens distortion models.
+Used to model both radial and tangential distortion. Can use up to four
+radial distortion coefficients: K1 - K4 and up to two tangential distortion coefficients: P1 and P2.</p>
+</dd>
+</dl>
+</dd>
+<dt>Coefficients</dt><dd><p>Coefficients are used to compensate for lens distortion when the movie was shot.
+Currently these values can be tweaked by hand only (there are no calibration tools yet)
+using tools available in Distortion mode. To do this tweak K1 until the solving is the closest to
+the known focal length (but also take grid and annotations into account
+to prevent “impossible” distortion).</p>
+<span id="bpy-types-movietrackingcamera-nuke-k"></span><span id="bpy-types-movietrackingcamera-division-k"></span><span id="bpy-types-movietrackingcamera-k"></span><dl id="bpy-types-movietrackingcamera-brown-k">
+<dt>Radial Distortion Coefficients (K1 - K4)</dt><dd><p>The coefficients in lens distortion models work independent from each other.
+Positive values will give a barrel distortion while negative values give a pincushion distortion.
+With a mixture of both negative and positive coefficients you can define more complicated
+mustache distortions or other complex distortions, that are less common but not rare.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/movie-clip_tracking_clip_sidebar_track_camera_lens-distortion-k.png" />
+<figcaption>
+<p><span class="caption-text">Example of radial distortion for positive and negative K coefficients.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<span id="bpy-types-movietrackingcamera-brown-p"></span><dl id="bpy-types-movietrackingcamera-nuke-p">
+<dt>Tangential Distortion Coefficients (P1, P2)</dt><dd><p>Works independent and allow to compensate for situations when the sensor is not
+perpendicular to a group of lens. The optical center (also called principal point)
+will be shifted (distorted) from the center of the sensor.
+P1 is used to compensate for sensor rotation in Z (vertical) axes,
+while P2 is for compensating sensor rotation in X (horizontal) axes.
+Such distortions can be found in sources from cameras with a sensor stabilization system.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/movie-clip_tracking_clip_sidebar_track_camera_lens-distortions-p.png" />
+<figcaption>
+<p><span class="caption-text">Example of tangential distortion for P coefficients.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

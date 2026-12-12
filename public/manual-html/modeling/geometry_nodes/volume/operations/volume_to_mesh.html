@@ -1,0 +1,55 @@
+<section id="volume-to-mesh-node">
+<span id="bpy-types-geometrynodevolumetomesh"></span><span id="index-0"></span><h1>Volume to Mesh Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="The Volume to Mesh node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeVolumeToMesh.webp" />
+</figure>
+<p>The <em>Volume to Mesh</em> node generates a mesh on the “surface” of a volume.
+The surface is defined by a threshold value.
+All voxels with a larger value than the threshold are considered to be inside.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Volume</dt><dd><p>The volume geometry to convert.</p>
+</dd>
+<dt>Resolution Mode</dt><dd><p>Mode for how the resolution of the final mesh is controlled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Grid<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This makes the resolution dependent on the resolution of the grid that is converted.
+Higher resolution grids result in a higher resolution mesh.
+In many cases, that is the most efficient mode.</p>
+</dd>
+<dt class="field-even">Voxel Amount<span class="colon">:</span></dt>
+<dd class="field-even"><p>Specifies the approximate resolution of the final mesh.
+The voxel size is adapted to the size of the entire volume.</p>
+</dd>
+<dt class="field-odd">Voxel Size<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use a fixed resolution that does not change when the volume changes.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option applies individually for every grid in the input geometry.</p>
+</div>
+</dd>
+<dt>Voxel Amount</dt><dd><p>Specifies the approximate resolution of the final mesh.
+The voxel size is adapted to the size of the entire volume.</p>
+</dd>
+<dt>Voxel Size</dt><dd><p>Use a fixed resolution that does not change when the volume changes.</p>
+</dd>
+<dt>Threshold</dt><dd><p>Voxels with a larger value are considered to be inside the mesh.
+The mesh will be generated on the boundary of inside and outside voxels.
+This is also called “iso value”.</p>
+</dd>
+<dt>Adaptivity</dt><dd><p>Reduces the final face count by simplifying geometry where detail is not needed.
+This is similar to decimating the final to reduce resolution where it is not needed.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>The generated mesh geometry.</p>
+</dd>
+</dl>
+</section>
+</section>
