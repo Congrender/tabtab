@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import Fuse from "fuse.js";
 import type { Lang, SearchDoc } from "@/lib/types";
 import { t } from "@/lib/i18n";
-import { useManual, manualHref } from "@/lib/manual-data";
+import { useManual, useCatalogIndex, useSearchDocs, manualHref } from "@/lib/manual-data";
+import { catalogTypes } from "@/lib/catalog-shared";
 import { useStore } from "@/lib/store";
 import groups from "@/content/reference-groups.json";
 
@@ -16,7 +17,9 @@ const CHAPTER: Record<string, { vi: string; en: string }> = Object.fromEntries(g
 // Lets "dieu huong" match "điều hướng".
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
 
-export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lang; docs: SearchDoc[]; kinds: Record<SearchDoc["kind"], string>; onClose: () => void }) {
+export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kinds: Record<SearchDoc["kind"], string>; onClose: () => void }) {
+  const loaded = useSearchDocs(lang);
+  const docs = useMemo(() => loaded ?? [], [loaded]);
   const router = useRouter();
   const visit = useStore((s) => s.visit);
   const manual = useManual();
@@ -33,6 +36,22 @@ export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lan
     () => new Fuse(manualDocs.map((d) => ({ ...d, _t: fold(d.title), _s: fold(d.sub) })), { keys: [{ name: "_t", weight: 3 }, { name: "_s", weight: 1 }], threshold: 0.3, ignoreLocation: true }),
     [manualDocs]
   );
+  const catalog = useCatalogIndex();
+  const catalogFuse = useMemo(() => {
+    const typeTitle = Object.fromEntries(catalogTypes.map((x) => [x.id, x.title[lang]]));
+    const rows: SearchDoc[] = (catalog ?? []).map(([type, id, name, vi]) => ({
+      kind: "catalog",
+      id: `${type}/${id}`,
+      title: name,
+      sub: [typeTitle[type], lang === "vi" ? vi : ""].filter(Boolean).join(" · "),
+      href: `/${lang}/catalog/${type}/${id}/`,
+    }));
+    // Search on the name first, the Vietnamese note second (so "vát cạnh" finds Bevel).
+    return new Fuse(
+      rows.map((d, i) => ({ ...d, _t: fold(d.title), _s: fold((catalog ?? [])[i][3]) })),
+      { keys: [{ name: "_t", weight: 3 }, { name: "_s", weight: 1 }], threshold: 0.3, ignoreLocation: true }
+    );
+  }, [catalog, lang]);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -47,9 +66,13 @@ export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lan
   const results = useMemo(() => {
     const k = fold(q.trim());
     if (!k) return docs.filter((d) => d.kind === "help").slice(0, 6);
-    // App content first, then manual pages, so 2,400 manual titles never bury a lesson.
-    return [...fuse.search(k, { limit: 8 }).map((r) => r.item), ...manualFuse.search(k, { limit: 8 }).map((r) => r.item)];
-  }, [q, fuse, manualFuse, docs]);
+    // App content first, then catalog entries, then manual pages, so 2,400 manual titles never bury a lesson.
+    return [
+      ...fuse.search(k, { limit: 6 }).map((r) => r.item),
+      ...catalogFuse.search(k, { limit: 6 }).map((r) => r.item),
+      ...manualFuse.search(k, { limit: 6 }).map((r) => r.item),
+    ];
+  }, [q, fuse, catalogFuse, manualFuse, docs]);
 
   useEffect(() => {
     input.current?.focus();

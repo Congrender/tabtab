@@ -1,11 +1,11 @@
 import {
   Aperture, Atom, BookOpen, Box, Boxes, Brush, Compass, Film, GraduationCap, Keyboard, LayoutDashboard,
-  LayoutPanelLeft, Library, LifeBuoy, PersonStanding, Rocket, Route, Shapes, Sparkles, type LucideProps,
+  LayoutPanelLeft, Library, LifeBuoy, PersonStanding, Rocket, Route, Shapes, Sparkles, Wrench, Hammer, Link2, Palette, PenTool, Network, Layers, type LucideProps,
 } from "lucide-react";
 
 const ICONS = {
   Aperture, Atom, BookOpen, Box, Boxes, Brush, Compass, Film, GraduationCap, Keyboard, LayoutDashboard,
-  LayoutPanelLeft, Library, LifeBuoy, PersonStanding, Rocket, Route, Shapes, Sparkles,
+  LayoutPanelLeft, Library, LifeBuoy, PersonStanding, Rocket, Route, Shapes, Sparkles, Wrench, Hammer, Link2, Palette, PenTool, Network, Layers,
 };
 
 /** Icon by name, so content JSON and the hub config can name icons. */

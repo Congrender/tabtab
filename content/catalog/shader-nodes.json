@@ -1,0 +1,1963 @@
+[
+{
+"id": "input-constant-boolean",
+"name": "Boolean Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/boolean.html",
+"desc": "The Boolean node provides a Boolean value.",
+"options": [
+"Boolean"
+]
+},
+{
+"id": "input-constant-color",
+"name": "Color Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/color.html",
+"desc": "The Color node outputs the color value chosen with the color picker widget.",
+"options": [
+"Color"
+]
+},
+{
+"id": "input-constant-integer",
+"name": "Integer Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/integer.html",
+"desc": "The Integer node provides an integer value.",
+"options": [
+"Integer"
+]
+},
+{
+"id": "input-constant-menu",
+"name": "Menu Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/menu.html",
+"desc": "The Menu node outputs a menu value that can be used to control nodes that support menu sockets.",
+"options": [
+"Menu"
+]
+},
+{
+"id": "input-constant-string",
+"name": "String Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/string.html",
+"desc": "The String input node creates a single string. It can be connected to attribute name sockets to make using the same attribute name in multiple places more convenient.",
+"options": [
+"String"
+]
+},
+{
+"id": "input-constant-value",
+"name": "Value Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/value.html",
+"desc": "The Value Node is a simple node to input numerical values to other nodes in the tree.",
+"options": [
+"Value"
+]
+},
+{
+"id": "input-constant-vector",
+"name": "Vector Node",
+"cat": "input",
+"path": "render/shader_nodes/input/constant/vector.html",
+"desc": "The Vector node outputs a constant vector value with 2, 3, or 4 components. This node is commonly used to provide fixed directions, coordinates, or offsets to other nodes.",
+"options": [
+"Dimensions",
+"X, Y, Z, W",
+"Vector"
+]
+},
+{
+"id": "input-ao",
+"name": "Ambient Occlusion Node",
+"cat": "input",
+"path": "render/shader_nodes/input/ao.html",
+"desc": "The Ambient Occlusion node computes how much the hemisphere above the shading point is occluded. This can be used for procedural texturing, for example to add weathering effects to corners only.",
+"options": [
+"Color",
+"Distance",
+"Normal",
+"Samples",
+"Inside",
+"Only Local Cycles Only",
+"AO"
+]
+},
+{
+"id": "input-attribute",
+"name": "Attribute Node",
+"cat": "input",
+"path": "render/shader_nodes/input/attribute.html",
+"desc": "The Attribute node allows you to retrieve attributes attached to an object or mesh.",
+"options": [
+"Attribute Type",
+"Name",
+"Color",
+"Vector",
+"Factor",
+"Alpha"
+]
+},
+{
+"id": "input-bevel",
+"name": "Bevel Node",
+"cat": "input",
+"path": "render/shader_nodes/input/bevel.html",
+"desc": "Cycles Only",
+"options": [
+"The object is either a Caustic caster",
+"Radius",
+"Normal",
+"Samples"
+]
+},
+{
+"id": "input-camera-data",
+"name": "Camera Data Node",
+"cat": "input",
+"path": "render/shader_nodes/input/camera_data.html",
+"desc": "The Camera Data node returns information about the shading point relative to the camera. This could be used for example to change the shading of objects further away from the camera, or make custom fog effects.",
+"options": [
+"View Vector",
+"View Z Depth",
+"View Distance"
+]
+},
+{
+"id": "input-fresnel",
+"name": "Fresnel Node",
+"cat": "input",
+"path": "render/shader_nodes/input/fresnel.html",
+"desc": "The Fresnel (or Dielectric Fresnel) node computes the proportion of light reflected off a surface at a given viewing angle, based on the index of refraction (IOR). At grazing angles, more light is reflected than at a direct view — matching real-world behavior where windows and water appear more reflective at the edges. The output weight ranges from 0.0 to 1.0 and is used as a blend factor in a Mix Shader node.",
+"options": [
+"IOR",
+"Normal",
+"Factor"
+]
+},
+{
+"id": "input-geometry",
+"name": "Geometry Node",
+"cat": "input",
+"path": "render/shader_nodes/input/geometry.html",
+"desc": "The Geometry node gives geometric information about the current shading point. All vector coordinates are in World Space. For volume shaders, only the position and incoming vector are available.",
+"options": [
+"Position",
+"Normal",
+"Tangent",
+"True Normal",
+"Incoming",
+"Parametric",
+"Backfacing",
+"Pointiness Cycles Only",
+"Random per Island Cycles Only"
+]
+},
+{
+"id": "input-hair-info",
+"name": "Curves Info Node",
+"cat": "input",
+"path": "render/shader_nodes/input/hair_info.html",
+"desc": "The Curves Info node gives access to Hair information.",
+"options": [
+"Is Strand",
+"Intercept",
+"Length",
+"Thickness",
+"Tangent Normal",
+"Random"
+]
+},
+{
+"id": "input-layer-weight",
+"name": "Layer Weight Node",
+"cat": "input",
+"path": "render/shader_nodes/input/layer_weight.html",
+"desc": "The Layer Weight node outputs weight values used for blending between two shaders via the Mix Shader node. It provides two types of angle-dependent weights that control how much of each shader is visible at different viewing angles.",
+"options": [
+"Blend",
+"Normal",
+"Fresnel",
+"Facing"
+]
+},
+{
+"id": "input-light-evaluation",
+"name": "Light Evaluation Node",
+"cat": "input",
+"path": "render/shader_nodes/input/light_evaluation.html",
+"desc": "EEVEE Only",
+"options": [
+"Position",
+"Normal",
+"Roughness",
+"Mode",
+"Factor",
+"Mask",
+"Direction",
+"Distance"
+]
+},
+{
+"id": "input-light-info",
+"name": "Light Info Node",
+"cat": "input",
+"path": "render/shader_nodes/input/light_info.html",
+"desc": "EEVEE Only",
+"options": [
+"Color",
+"Power",
+"Position"
+]
+},
+{
+"id": "input-light-path",
+"name": "Light Path Node",
+"cat": "input",
+"path": "render/shader_nodes/input/light_path.html",
+"desc": "The Light Path node is used to find out for which kind of incoming ray the shader is being executed; particularly useful for non-physically-based tricks. More information about the meaning of each type is in the Light Paths documentation.",
+"options": [
+"Is Camera Ray",
+"Is Shadow Ray",
+"Is Diffuse Ray",
+"Is Glossy Ray",
+"Is Singular Ray Cycles Only",
+"Is Reflection Ray Cycles Only",
+"Is Transmission Ray Cycles Only",
+"Is Volume Scatter Ray Cycles Only",
+"Ray Length Cycles Only",
+"Ray Depth",
+"Diffuse Depth Cycles Only",
+"Glossy Depth Cycles Only",
+"Transparent Depth Cycles Only",
+"Transmission Depth Cycles Only",
+"Portal Depth: Cycles Only"
+]
+},
+{
+"id": "input-object-info",
+"name": "Object Info Node",
+"cat": "input",
+"path": "render/shader_nodes/input/object_info.html",
+"desc": "The Object Info node gives information about the object instance. This can be useful to give some variation to a single material assigned to multiple instances, either manually controlled through the object index, based on the object location, or randomized for each instance. For example a Noise texture can give random colors or a Color Ramp can give a range of colors to be randomly picked from.",
+"options": [
+"Location",
+"Color",
+"Alpha",
+"Object Index",
+"Material Index",
+"Random"
+]
+},
+{
+"id": "input-particle-info",
+"name": "Particle Info Node",
+"cat": "input",
+"path": "render/shader_nodes/input/particle_info.html",
+"desc": "Cycles Only",
+"options": [
+"Index",
+"Random",
+"Age",
+"Lifetime",
+"Location",
+"Size",
+"Velocity",
+"Angular Velocity"
+]
+},
+{
+"id": "input-point-info",
+"name": "Point Info",
+"cat": "input",
+"path": "render/shader_nodes/input/point_info.html",
+"desc": "Cycles Only",
+"options": [
+"Location",
+"Radius",
+"Random"
+]
+},
+{
+"id": "input-raycast",
+"name": "Raycast Node",
+"cat": "input",
+"path": "render/shader_nodes/input/raycast.html",
+"desc": "The Raycast node traces a ray in the Scene and reports information from the first surface it hits (if any).",
+"options": [
+"Position",
+"Direction",
+"Length",
+"Only Local",
+"Is Hit",
+"Self Hit",
+"Hit Distance",
+"Hit Position",
+"Hit Normal"
+]
+},
+{
+"id": "input-scene-time",
+"name": "Scene Time Node",
+"cat": "input",
+"path": "render/shader_nodes/input/scene_time.html",
+"desc": "The Scene Time node outputs the current time in the scene’s animation in units of seconds or frames.",
+"options": [
+"Seconds",
+"Frames"
+]
+},
+{
+"id": "input-shadow-raycast",
+"name": "Shadow Raycast Node",
+"cat": "input",
+"path": "render/shader_nodes/input/shadow_raycast.html",
+"desc": "EEVEE Only",
+"options": [
+"Position",
+"Softness",
+"Color"
+]
+},
+{
+"id": "input-tangent",
+"name": "Tangent Node",
+"cat": "input",
+"path": "render/shader_nodes/input/tangent.html",
+"desc": "The Tangent node generates a tangent direction for the Anisotropic BSDF.",
+"options": [
+"Direction Type",
+"Tangent"
+]
+},
+{
+"id": "input-texture-coordinate",
+"name": "Texture Coordinate Node",
+"cat": "input",
+"path": "render/shader_nodes/input/texture_coordinate.html",
+"desc": "The Texture Coordinate node outputs various coordinate systems that can be used for procedural textures, image textures, and other vector-based texture inputs.",
+"options": [
+"Object",
+"From Instancer Cycles Only",
+"Generated",
+"Normal",
+"UV",
+"Camera",
+"Window",
+"Reflection"
+]
+},
+{
+"id": "input-uv-map",
+"name": "UV Map Node",
+"cat": "input",
+"path": "render/shader_nodes/input/uv_map.html",
+"desc": "The UV Map node outputs texture coordinates from a specific UV map. It is especially useful when working with multiple UV layouts in the same material. The node is most commonly connected to the Vector input of texture nodes, allowing textures to be placed or manipulated.",
+"options": [
+"From Instancer Cycles Only",
+"UV Map",
+"UV"
+]
+},
+{
+"id": "input-vertex-color",
+"name": "Color Attribute Node",
+"cat": "input",
+"path": "render/shader_nodes/input/vertex_color.html",
+"desc": "The Color Attribute node provides access to Color Attributes as well as their alpha value.",
+"options": [
+"Color Attribute",
+"Color",
+"Alpha"
+]
+},
+{
+"id": "input-volume-info",
+"name": "Volume Info Node",
+"cat": "input",
+"path": "render/shader_nodes/input/volume_info.html",
+"desc": "The Volume Info node provides information about Smoke Domains.",
+"options": [
+"Color",
+"Density",
+"Flame",
+"Temperature"
+]
+},
+{
+"id": "input-wireframe",
+"name": "Wireframe Node",
+"cat": "input",
+"path": "render/shader_nodes/input/wireframe.html",
+"desc": "The Wireframe node is used to retrieve the edges of an object as it appears to Cycles. As meshes are triangulated before being processed by Cycles, topology will always appear triangulated when viewed with the Wireframe node.",
+"options": [
+"Pixel Size",
+"Size",
+"Factor"
+]
+},
+{
+"id": "output-aov",
+"name": "AOV Output Node",
+"cat": "output",
+"path": "render/shader_nodes/output/aov.html",
+"desc": "Shader AOVs (Arbitrary Output Variables) provide custom render passes for arbitrary shader node components. As an artist this can be a good way to debug or tweak very fine details of a scene in post-processing. To use shader AOVs create the pass in the Shader AOV panel then reference that pass with the AOV Output shading node. Shader AOVs can be added or removed in the Shader AOV panel.",
+"options": [
+"Color",
+"Value",
+"Name"
+]
+},
+{
+"id": "output-material",
+"name": "Material Output Node",
+"cat": "output",
+"path": "render/shader_nodes/output/material.html",
+"desc": "The Material Output node is used to output surface material information to a surface object.",
+"options": [
+"Surface",
+"Volume",
+"Displacement",
+"Thickness EEVEE",
+"Target"
+]
+},
+{
+"id": "output-light",
+"name": "Light Output Node",
+"cat": "output",
+"path": "render/shader_nodes/output/light.html",
+"desc": "The Light Output node defines the final shader used by a Light object.",
+"options": [
+"Surface",
+"Target"
+]
+},
+{
+"id": "output-world",
+"name": "World Output Node",
+"cat": "output",
+"path": "render/shader_nodes/output/world.html",
+"desc": "The World Output node is used to output color information to the scene’s World.",
+"options": [
+"Surface",
+"Volume",
+"Target"
+]
+},
+{
+"id": "output-enable-output",
+"name": "Enable Output Node",
+"cat": "output",
+"path": "render/shader_nodes/output/enable_output.html",
+"desc": "The Enable Output node toggles the visibility and value of a socket for a Node Group outputs. It can be used to conditionally show or hide outputs from a node group depending on an input value or condition.",
+"options": [
+"Enable",
+"Value",
+"Data Type"
+]
+},
+{
+"id": "output-warning",
+"name": "Warning Node",
+"cat": "output",
+"path": "render/shader_nodes/output/warning.html",
+"desc": "The Warning node outputs a custom message that is displayed when the node tree is evaluated.",
+"options": [
+"Show",
+"Message",
+"Warning Type"
+]
+},
+{
+"id": "shader-add",
+"name": "Add Shader",
+"cat": "shader",
+"path": "render/shader_nodes/shader/add.html",
+"desc": "The Add node is used to add two Shaders together.",
+"options": [
+"Shaders",
+"Shader"
+]
+},
+{
+"id": "shader-background",
+"name": "Background",
+"cat": "shader",
+"path": "render/shader_nodes/shader/background.html",
+"desc": "The Background shader node is used to add background light emission. This node should only be used for the World Output Node.",
+"options": [
+"Color",
+"Strength",
+"Background"
+]
+},
+{
+"id": "shader-diffuse",
+"name": "Diffuse BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/diffuse.html",
+"desc": "The Diffuse BSDF node is used to add Lambertian and Oren-Nayar diffuse reflection.",
+"options": [
+"Color",
+"Roughness Cycles Only",
+"Normal",
+"BSDF"
+]
+},
+{
+"id": "shader-emission",
+"name": "Emission",
+"cat": "shader",
+"path": "render/shader_nodes/shader/emission.html",
+"desc": "The Emission node is used to add Lambertian emission shader. This can for example, be used for material and light surface outputs.",
+"options": [
+"Color",
+"Strength",
+"Emission"
+]
+},
+{
+"id": "shader-glass",
+"name": "Glass BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/glass.html",
+"desc": "The Glass BSDF is used to add a Glass-like shader mixing refraction and reflection at grazing angles. Like the transparent shader, only pure white will make it transparent. The glass shader tends to cause noise due to caustics. Since the Cycles path tracing integrator is not very good at rendering caustics, it helps to combine this with a transparent shader for shadows; for more details see here.",
+"options": [
+"Color",
+"Roughness",
+"Anisotropy Cycles Only",
+"Rotation Cycles Only",
+"IOR",
+"Normal",
+"Tangent",
+"Thickness",
+"Distribution",
+"BSDF"
+]
+},
+{
+"id": "shader-glossy",
+"name": "Glossy BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/glossy.html",
+"desc": "The Glossy BSDF node is used to add reflection with microfacet distribution, used for materials such as metal or mirrors.",
+"options": [
+"Color",
+"Roughness",
+"Anisotropy Cycles Only",
+"Rotation",
+"Normal",
+"Tangent",
+"Distribution",
+"BSDF"
+]
+},
+{
+"id": "shader-hair",
+"name": "Hair BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/hair.html",
+"desc": "Cycles Only",
+"options": [
+"Color",
+"Offset",
+"Roughness U/V",
+"Tangent",
+"Component",
+"BSDF"
+]
+},
+{
+"id": "shader-holdout",
+"name": "Holdout",
+"cat": "shader",
+"path": "render/shader_nodes/shader/holdout.html",
+"desc": "The Holdout shader node is used to create a “hole” in the image with zero alpha transparency, which is useful for compositing (see Alpha Channel).",
+"options": [
+"Holdout"
+]
+},
+{
+"id": "shader-light-accumulation",
+"name": "Light Accumulation",
+"cat": "shader",
+"path": "render/shader_nodes/shader/light_accumulation.html",
+"desc": "EEVEE Only",
+"options": [
+"Diffuse Light",
+"Diffuse Color",
+"Glossy Light",
+"Glossy Color",
+"Transmission Light",
+"Transmission Color",
+"Shader"
+]
+},
+{
+"id": "shader-mix",
+"name": "Mix Shader",
+"cat": "shader",
+"path": "render/shader_nodes/shader/mix.html",
+"desc": "The Mix Shader node blends between two shaders based on a Factor value. When Factor is 0.0, only the first shader is visible; at 1.0, only the second. Values between produce a blend of both.",
+"options": [
+"Shader",
+"Factor"
+]
+},
+{
+"id": "shader-metallic",
+"name": "Metallic BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/metallic.html",
+"desc": "The Metallic BSDF node is used to recreate the appearance of metals.",
+"options": [
+"Base Color",
+"Edge Tint",
+"IOR",
+"Extinction",
+"Roughness",
+"Anisotropy Cycles Only",
+"Rotation Cycles Only",
+"Normal",
+"Tangent",
+"Distribution",
+"Fresnel Type",
+"BSDF"
+]
+},
+{
+"id": "shader-principled",
+"name": "Principled BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/principled.html",
+"desc": "The Principled BSDF that combines multiple layers into a single easy to use node. It can model a wide variety of materials.",
+"options": [
+"Base Color",
+"Roughness",
+"Metallic",
+"IOR",
+"Alpha",
+"Thin Wall",
+"Normal",
+"Roughness Cycles Only",
+"Method",
+"Weight",
+"Radius",
+"Scale",
+"IOR Cycles Only",
+"Anisotropy Cycles Only",
+"Distribution",
+"IOR Level",
+"Tint",
+"Anisotropic Rotation Cycles Only",
+"Tangent",
+"Dispersion Scale Cycles Only",
+"Dispersion Abbe Number Cycles Only",
+"Color",
+"Strength",
+"Thickness",
+"BSDF"
+]
+},
+{
+"id": "shader-hair-principled",
+"name": "Principled Hair BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/hair_principled.html",
+"desc": "Cycles Only",
+"options": [
+"Color",
+"Melanin",
+"Melanin Redness",
+"Tint",
+"Absorption Coefficient",
+"IOR",
+"Offset",
+"Random Color",
+"Random Roughness",
+"Random",
+"Roughness",
+"Radial Roughness",
+"Coat",
+"Aspect Ratio",
+"Reflection",
+"Transmission",
+"Secondary Reflection",
+"Color Parametrization",
+"BSDF"
+]
+},
+{
+"id": "shader-volume-principled",
+"name": "Principled Volume",
+"cat": "shader",
+"path": "render/shader_nodes/shader/volume_principled.html",
+"desc": "The Principled Volume shader combines all volume shading components into a single easy to use node. Volumes like smoke and fire can be rendered with a single shader node, which includes scattering, absorption and blackbody emission.",
+"options": [
+"Color",
+"Color Attribute",
+"Density",
+"Density Attribute",
+"Anisotropy",
+"Absorption Color",
+"Emission Strength",
+"Emission Color",
+"Blackbody Intensity",
+"Blackbody Tint",
+"Temperature",
+"Temperature Attribute",
+"Volume"
+]
+},
+{
+"id": "shader-ray-portal",
+"name": "Ray Portal BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/ray_portal.html",
+"desc": "Cycles Only",
+"options": [
+"Color",
+"Position",
+"Direction",
+"BSDF"
+]
+},
+{
+"id": "shader-refraction",
+"name": "Refraction BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/refraction.html",
+"desc": "The Refraction BSDF is used to add glossy refraction with sharp or microfacet distribution, used for materials that transmit light. For best results this node should be considered as a building block and not be used on its own, but rather mixed with a glossy node using a Fresnel factor. Otherwise it will give quite dark results at the edges for glossy refraction.",
+"options": [
+"Color",
+"Roughness",
+"Normal",
+"Distribution",
+"BSDF"
+]
+},
+{
+"id": "shader-specular-bsdf",
+"name": "Specular BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/specular_bsdf.html",
+"desc": "EEVEE Only",
+"options": [
+"Base Color",
+"Specular",
+"Roughness",
+"Emissive Color",
+"Transparency",
+"Normal",
+"Clear Coat",
+"Clear Coat Roughness",
+"Clear Coat Normal",
+"Ambient Occlusion",
+"BSDF"
+]
+},
+{
+"id": "shader-sss",
+"name": "Subsurface Scattering",
+"cat": "shader",
+"path": "render/shader_nodes/shader/sss.html",
+"desc": "The Subsurface Scattering node is used to add simple subsurface multiple scattering, for materials such as skin, wax, marble, milk and others. For these materials, rather than light being reflect directly off the surface, it will penetrate the surface and bounce around internally before getting absorbed or leaving the surface at a nearby point.",
+"options": [
+"Color",
+"Scale",
+"Radius",
+"IOR Cycles Only",
+"Anisotropy Cycles Only",
+"Roughness Cycles Only",
+"Normal",
+"Subsurface Method",
+"BSSRDF"
+]
+},
+{
+"id": "shader-toon",
+"name": "Toon BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/toon.html",
+"desc": "Cycles Only",
+"options": [
+"Color",
+"Size",
+"Smooth",
+"Normal",
+"Component",
+"BSDF"
+]
+},
+{
+"id": "shader-translucent",
+"name": "Translucent BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/translucent.html",
+"desc": "The Translucent BSDF is used to add Lambertian diffuse transmission.",
+"options": [
+"Color",
+"Normal",
+"BSDF"
+]
+},
+{
+"id": "shader-transparent",
+"name": "Transparent BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/transparent.html",
+"desc": "The Transparent BSDF is used to add transparency without refraction, passing straight through the surface, as if there were no geometry there. Useful with alpha maps, for example. This shader affects light paths somewhat differently than other BSDFs. Note that only pure white transparent shaders are completely transparent.",
+"options": [
+"Color",
+"BSDF"
+]
+},
+{
+"id": "shader-sheen",
+"name": "Sheen BSDF",
+"cat": "shader",
+"path": "render/shader_nodes/shader/sheen.html",
+"desc": "Cycles Only",
+"options": [
+"Color",
+"Roughness",
+"Normal",
+"Distribution",
+"BSDF"
+]
+},
+{
+"id": "shader-volume-absorption",
+"name": "Volume Absorption",
+"cat": "shader",
+"path": "render/shader_nodes/shader/volume_absorption.html",
+"desc": "The Volume Absorption node allows light to be absorbed as it passes through the volume. Typical usage for this node would be water and colored glass.",
+"options": [
+"Color",
+"Density",
+"Volume"
+]
+},
+{
+"id": "shader-volume-scatter",
+"name": "Volume Scatter",
+"cat": "shader",
+"path": "render/shader_nodes/shader/volume_scatter.html",
+"desc": "The Volume Scatter node allows light to be scattered as it passes through the volume. Typical usage would be to add fog to a scene. It can also be used with the Volume Absorption node to create smoke.",
+"options": [
+"Color",
+"Density",
+"Anisotropy Henyey-Greenstein Draine",
+"IOR Fournier-Forand",
+"Backscatter Fournier-Forand",
+"Alpha Draine",
+"Diameter Mie",
+"Phase",
+"Volume"
+]
+},
+{
+"id": "shader-volume-coefficients",
+"name": "Volume Coefficients",
+"cat": "shader",
+"path": "render/shader_nodes/shader/volume_coefficients.html",
+"desc": "The Volume Coefficients node models three physical processes in a volume: Absorption, Scattering and Emission, represented by their coefficients. Typical usage is to plug in values from real-world measurements.",
+"options": [
+"Coefficients",
+"Anisotropy Henyey-Greenstein Draine",
+"IOR Fournier-Forand",
+"Backscatter Fournier-Forand",
+"Alpha Draine",
+"Diameter Mie",
+"Phase",
+"Volume"
+]
+},
+{
+"id": "displacement-bump",
+"name": "Bump Node",
+"cat": "displacement",
+"path": "render/shader_nodes/displacement/bump.html",
+"desc": "The Bump node generates a perturbed normal from a height texture, for bump mapping. The height value will be sampled at the shading point and two nearby points on the surface to determine the local direction of the normal.",
+"options": [
+"Strength",
+"Distance",
+"Filter Width",
+"Height",
+"Normal",
+"Invert"
+]
+},
+{
+"id": "displacement-displacement",
+"name": "Displacement Node",
+"cat": "displacement",
+"path": "render/shader_nodes/displacement/displacement.html",
+"desc": "The Displacement node is used to displace the surface along the surface normal, to add more detail to the geometry. Both procedural textures and baked displacement maps can be used.",
+"options": [
+"Height",
+"Midlevel",
+"Scale",
+"Normal",
+"Space",
+"Displacement"
+]
+},
+{
+"id": "displacement-normal-map",
+"name": "Normal Map Node",
+"cat": "displacement",
+"path": "render/shader_nodes/displacement/normal_map.html",
+"desc": "The Normal Map node generates a perturbed normal from an RGB normal map image. This is usually chained with an Image Texture node in the color input, to specify the normal map image. For tangent space normal maps, the UV coordinates for the image must match, and the image texture should be set to Non-Color mode to give correct results.",
+"options": [
+"Strength",
+"Color",
+"Space",
+"Convention",
+"Base",
+"UV Map",
+"Normal"
+]
+},
+{
+"id": "displacement-vector-displacement",
+"name": "Vector Displacement Node",
+"cat": "displacement",
+"path": "render/shader_nodes/displacement/vector_displacement.html",
+"desc": "The Vector Displacement node is used to displace the surface along arbitrary directions, unlike the regular Displacement node which only displaces along the surface normal.",
+"options": [
+"Vector",
+"Midlevel",
+"Scale",
+"Space",
+"Displacement"
+]
+},
+{
+"id": "textures-brick",
+"name": "Brick Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/brick.html",
+"desc": "The Brick Texture is used to add a procedural texture producing bricks.",
+"options": [
+"Color 1/2",
+"Mortar",
+"Scale",
+"Mortar Size",
+"Mortar Smooth",
+"Bias",
+"Brick Width",
+"Row Height",
+"Offset",
+"Frequency",
+"Squash",
+"Color",
+"Factor"
+]
+},
+{
+"id": "textures-checker",
+"name": "Checker Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/checker.html",
+"desc": "The Checker Texture is used to add a checkerboard texture.",
+"options": [
+"Vector",
+"Color1, Color 2",
+"Scale",
+"Color",
+"Factor"
+]
+},
+{
+"id": "textures-environment",
+"name": "Environment Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/environment.html",
+"desc": "The Node Environmental Texture is used to light your scene using an environment map image file as a texture.",
+"options": [
+"Vector",
+"Image",
+"Color Space",
+"Texture Interpolation",
+"Projection Method",
+"Color"
+]
+},
+{
+"id": "textures-gabor",
+"name": "Gabor Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/gabor.html",
+"desc": "The Gabor Texture node evaluates a Gabor noise at the input texture coordinates. Gabor noise is visually characterized by random interleaved bands whose direction and width can be controlled. Additionally, it can be used to create omnidirectional noise like the standard Noise Texture node, but since it is more expensive to compute, using the Noise Texture node is probably the better option in those cases. See the examples for more information.",
+"options": [
+"Vector",
+"Scale",
+"Frequency",
+"Anisotropy",
+"Orientation",
+"Type",
+"Value",
+"Phase",
+"Intensity"
+]
+},
+{
+"id": "textures-gradient",
+"name": "Gradient Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/gradient.html",
+"desc": "The Gradient Texture node generates interpolated color and intensity values based on the input vector.",
+"options": [
+"Vector",
+"Gradient Type",
+"Color",
+"Factor"
+]
+},
+{
+"id": "textures-ies",
+"name": "IES Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/ies.html",
+"desc": "The IES Texture is used to match real world lights based on IES files (IES). IES files store the directional intensity distribution of light sources.",
+"options": [
+"Vector",
+"Strength",
+"Mode",
+"Factor"
+]
+},
+{
+"id": "textures-image",
+"name": "Image Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/image.html",
+"desc": "Used for applying an image as a texture.",
+"options": [
+"Vector",
+"Image",
+"Interpolation",
+"Projection",
+"Extension",
+"Source",
+"Frames",
+"Start Frame",
+"Offset",
+"Cyclic",
+"Auto Refresh",
+"Color Space",
+"Alpha",
+"Color"
+]
+},
+{
+"id": "textures-magic",
+"name": "Magic Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/magic.html",
+"desc": "The Magic Texture node is used to add a psychedelic color texture. It can be used for “Thin Film Interference” if you assign a Reflection Texture Coordinate to the Vector input and use a relatively high Turbulence. The RGB components are generated independently with a sine formula.",
+"options": [
+"Vector",
+"Scale",
+"Distortion",
+"Depth",
+"Color",
+"Factor"
+]
+},
+{
+"id": "textures-noise",
+"name": "Noise Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/noise.html",
+"desc": "The Noise Texture node evaluates a fractal Perlin noise at the input texture coordinates. It can be used for a single Perlin noise evaluation, or for combining multiple octaves (layers) with increasingly finer detail.",
+"options": [
+"Vector",
+"W",
+"Scale",
+"Detail",
+"Roughness",
+"Lacunarity",
+"Offset",
+"Gain",
+"Distortion",
+"Dimensions",
+"Type",
+"Normalize fBM",
+"Factor",
+"Color"
+]
+},
+{
+"id": "textures-sky",
+"name": "Sky Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/sky.html",
+"desc": "The Sky Texture node generates a procedural sky. It’s typically used in combination with the World Output Node.",
+"options": [
+"Vector",
+"Sky Type",
+"Sun Direction",
+"Turbidity",
+"Ground Albedo",
+"Sun Disc",
+"Sun Size",
+"Sun Intensity",
+"Sun Elevation",
+"Sun Rotation",
+"Altitude",
+"Air",
+"Aerosols",
+"Ozone",
+"Color"
+]
+},
+{
+"id": "textures-voronoi",
+"name": "Voronoi Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/voronoi.html",
+"desc": "The Voronoi Texture node evaluates a Worley Noise at the input texture coordinates.",
+"options": [
+"Vector",
+"W",
+"Scale",
+"Detail",
+"Roughness",
+"Lacunarity",
+"Smoothness",
+"Exponent",
+"Randomness",
+"Dimensions",
+"Feature",
+"Distance Metric",
+"Normalize",
+"Distance",
+"Color",
+"Position",
+"Radius"
+]
+},
+{
+"id": "textures-wave",
+"name": "Wave Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/wave.html",
+"desc": "The Wave Texture node adds procedural bands or rings with noise distortion.",
+"options": [
+"Vector",
+"Scale",
+"Distortion",
+"Detail",
+"Detail Scale",
+"Roughness",
+"Phase Offset",
+"Type",
+"Bands/Rings Direction",
+"Wave Profile",
+"Color",
+"Factor"
+]
+},
+{
+"id": "textures-white-noise",
+"name": "White Noise Texture Node",
+"cat": "textures",
+"path": "render/shader_nodes/textures/white_noise.html",
+"desc": "The White Noise Texture node returns a random number based on an input Seed. The seed can be a number, a 2D vector, a 3D vector, or a 4D vector; depending on the Dimensions property. The output number ranges between zero and one.",
+"options": [
+"Vector",
+"W",
+"Dimensions",
+"Value",
+"Color"
+]
+},
+{
+"id": "color-blackbody",
+"name": "Blackbody Node",
+"cat": "color",
+"path": "render/shader_nodes/color/blackbody.html",
+"desc": "The Blackbody node converts a blackbody temperature to RGB value. This can be useful for materials that emit light at natural occurring frequencies.",
+"options": [
+"Temperature",
+"Color"
+]
+},
+{
+"id": "color-bright-contrast",
+"name": "Brightness/Contrast Node",
+"cat": "color",
+"path": "render/shader_nodes/color/bright_contrast.html",
+"desc": "Standard color input.",
+"options": [
+"Image",
+"Brightness",
+"Contrast"
+]
+},
+{
+"id": "color-color-ramp",
+"name": "Color Ramp Node",
+"cat": "color",
+"path": "render/shader_nodes/color/color_ramp.html",
+"desc": "The Color Ramp Node is used for mapping values to colors using a gradient.",
+"options": [
+"Factor",
+"Color Ramp",
+"Image/Color",
+"Alpha"
+]
+},
+{
+"id": "color-gamma",
+"name": "Gamma Node",
+"cat": "color",
+"path": "render/shader_nodes/color/gamma.html",
+"desc": "Use this node to apply a gamma correction. The node is typically used to convert from gamma encoded to linear color space, or in the reverse direction with 1/gamma.",
+"options": [
+"Color",
+"Gamma"
+]
+},
+{
+"id": "color-hue-saturation",
+"name": "Hue/Saturation/Value Node",
+"cat": "color",
+"path": "render/shader_nodes/color/hue_saturation.html",
+"desc": "The Hue/Saturation/Value Node applies a color transformation in the HSV Color Model.",
+"options": [
+"Image/Color",
+"Hue",
+"Saturation",
+"Value",
+"Factor",
+"Hues are laid out on a circle",
+"Grayscale images have no hue",
+"Changing the effect over time"
+]
+},
+{
+"id": "color-invert-color",
+"name": "Invert Color Node",
+"cat": "color",
+"path": "render/shader_nodes/color/invert_color.html",
+"desc": "Inverts the colors in the input image, producing a negative.",
+"options": [
+"Factor",
+"Color"
+]
+},
+{
+"id": "color-light-falloff",
+"name": "Light Falloff Node",
+"cat": "color",
+"path": "render/shader_nodes/color/light_falloff.html",
+"desc": "Cycles Only",
+"options": [
+"Strength",
+"Smooth",
+"Quadratic",
+"Linear",
+"Constant"
+]
+},
+{
+"id": "color-mix",
+"name": "Mix Color Node",
+"cat": "color",
+"path": "render/shader_nodes/color/mix.html",
+"desc": "The Mix Node mixes values, colors and vectors inputs using a factor to control the amount of interpolation. The Color mode has additional blending modes.",
+"options": [
+"Factor",
+"A/B",
+"Data Type",
+"Factor Mode (Vector only)",
+"Mix (Color only)",
+"Clamp Factor",
+"Clamp Result (Color only)",
+"Result"
+]
+},
+{
+"id": "color-rgb-curves",
+"name": "RGB Curves Node",
+"cat": "color",
+"path": "render/shader_nodes/color/rgb_curves.html",
+"desc": "The RGB Curves Node performs level adjustments on each color channel.",
+"options": [
+"Image/Color",
+"Factor",
+"Black Level Compositor Only",
+"White Level Compositor Only",
+"Tone Compositor Only",
+"Channel",
+"Curve"
+]
+},
+{
+"id": "color-wavelength",
+"name": "Wavelength Node",
+"cat": "color",
+"path": "render/shader_nodes/color/wavelength.html",
+"desc": "The Wavelength node converts a wavelength value to an RGB value. This can be used to achieve a specific color on the light spectrum.",
+"options": [
+"Wavelength",
+"Color"
+]
+},
+{
+"id": "color-combine-color",
+"name": "Combine Color Node",
+"cat": "color",
+"path": "render/shader_nodes/color/combine_color.html",
+"desc": "Combines three color channels into one color, based on a particular Color Model.",
+"options": [
+"Mode",
+"Color"
+]
+},
+{
+"id": "color-separate-color",
+"name": "Separate Color Node",
+"cat": "color",
+"path": "render/shader_nodes/color/separate_color.html",
+"desc": "Splits a color into its channels, based on a particular Color Model.",
+"options": [
+"Color",
+"Mode"
+]
+},
+{
+"id": "color-rgb-to-bw",
+"name": "RGB to BW Node",
+"cat": "color",
+"path": "render/shader_nodes/color/rgb_to_bw.html",
+"desc": "The RGB to BW Node makes a color image black-and-white by outputting its luminance.",
+"options": [
+"Image",
+"Value"
+]
+},
+{
+"id": "color-shader-to-rgb",
+"name": "Shader To RGB Node",
+"cat": "color",
+"path": "render/shader_nodes/color/shader_to_rgb.html",
+"desc": "EEVEE Only",
+"options": [
+"Shader",
+"Color",
+"Alpha"
+]
+},
+{
+"id": "utilities-math-boolean-math",
+"name": "Boolean Math Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/boolean_math.html",
+"desc": "The Boolean Math node performs a basic logical operation on its inputs.",
+"options": [
+"Boolean",
+"Mode"
+]
+},
+{
+"id": "utilities-math-clamp",
+"name": "Clamp Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/clamp.html",
+"desc": "The Clamp node clamps a value between a minimum and a maximum.",
+"options": [
+"Value",
+"Min",
+"Max",
+"Clamp Type",
+"Result"
+]
+},
+{
+"id": "utilities-math-float-curve",
+"name": "Float Curve",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/float_curve.html",
+"desc": "The Float Curve node maps an input float to a curve and outputs a float value.",
+"options": [
+"Factor",
+"Value",
+"Curve",
+"Float"
+]
+},
+{
+"id": "utilities-math-map-range",
+"name": "Map Range Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/map_range.html",
+"desc": "The Map Range node remaps a value from a range to a target range.",
+"options": [
+"Value/Vector",
+"From Min",
+"From Max",
+"To Min",
+"To Max",
+"Steps",
+"Data Type",
+"Interpolation Type",
+"Clamp",
+"Result/Vector"
+]
+},
+{
+"id": "utilities-math-integer-math",
+"name": "Integer Math Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/integer_math.html",
+"desc": "The Integer Math node performs math operations.",
+"options": [
+"Value",
+"Operation"
+]
+},
+{
+"id": "utilities-math-math",
+"name": "Math Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/math.html",
+"desc": "The Math Node performs one of over 40 math operations on its inputs. It is one of the most frequently used utility nodes in shader, compositing, and geometry node setups — used for everything from adjusting texture brightness to creating procedural masks and patterns.",
+"options": [
+"Value",
+"Multiplier",
+"Addend",
+"Base",
+"Exponent",
+"Threshold",
+"Epsilon",
+"Distance",
+"Min",
+"Max",
+"Increment",
+"Scale",
+"Degrees",
+"Radians",
+"Operation",
+"Clamp"
+]
+},
+{
+"id": "utilities-math-mix",
+"name": "Mix Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/math/mix.html",
+"desc": "The Mix Node mixes values, colors and vectors inputs using a factor to control the amount of interpolation. The Color mode has additional blending modes.",
+"options": [
+"Factor",
+"A/B",
+"Data Type",
+"Factor Mode (Vector only)",
+"Mix (Color only)",
+"Clamp Factor",
+"Clamp Result (Color only)",
+"Result"
+]
+},
+{
+"id": "utilities-text-format-string",
+"name": "Format String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/format_string.html",
+"desc": "The Format String node inserts values into a string using either a Python compatible string format syntax or Blender’s format specifier syntax.",
+"options": [
+"Format",
+"Socket Type",
+"String"
+]
+},
+{
+"id": "utilities-text-match-string",
+"name": "Match String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/match_string.html",
+"desc": "The Match String node compares two string values and outputs a Boolean result based on the selected operation. It is useful for conditional logic involving string comparisons, such as matching object names or attribute values.",
+"options": [
+"String",
+"Operation",
+"Key",
+"Result"
+]
+},
+{
+"id": "utilities-text-replace-string",
+"name": "Replace String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/replace_string.html",
+"desc": "The Replace String node replaces a string segment with another.",
+"options": [
+"String",
+"Find",
+"Replace"
+]
+},
+{
+"id": "utilities-text-reverse-string",
+"name": "Reverse String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/reverse_string.html",
+"desc": "The Reverse String node reverses the order of characters in a string.",
+"options": [
+"String"
+]
+},
+{
+"id": "utilities-text-set-string-case",
+"name": "Set String Case Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/set_string_case.html",
+"desc": "The Set String Case node converts the characters in a string to uppercase or lowercase.",
+"options": [
+"String",
+"Case"
+]
+},
+{
+"id": "utilities-text-slice-string",
+"name": "Slice String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/slice_string.html",
+"desc": "The Slice String node extracts a string segment from a larger string.",
+"options": [
+"String",
+"Position",
+"Length"
+]
+},
+{
+"id": "utilities-text-trim-string",
+"name": "Trim String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/trim_string.html",
+"desc": "The Trim String node removes specified characters from the beginning and/or end of a string. It does not affect characters in the middle of the string.",
+"options": [
+"String",
+"Characters",
+"Whitespace",
+"Start",
+"End"
+]
+},
+{
+"id": "utilities-text-find-in-string",
+"name": "Find in String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/find_in_string.html",
+"desc": "The Find in String node searches for a substring within a string and outputs the position of the first match as well as the total number of matches.",
+"options": [
+"String",
+"Search",
+"Mode",
+"First Found",
+"Count"
+]
+},
+{
+"id": "utilities-text-string-length",
+"name": "String Length Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/string_length.html",
+"desc": "The String Length node outputs the number of characters in the input string.",
+"options": [
+"String",
+"Length"
+]
+},
+{
+"id": "utilities-text-string-to-value",
+"name": "String to Value Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/string_to_value.html",
+"desc": "The String to Value node converts a text string into a numerical value. This is useful for parsing numbers from text input, file data, or dynamically generated strings.",
+"options": [
+"String",
+"Base Integer Data Type",
+"Data Type",
+"Value",
+"Length"
+]
+},
+{
+"id": "utilities-text-value-to-string",
+"name": "Value to String Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/value_to_string.html",
+"desc": "The Value to String node generates string representation of the input value.",
+"options": [
+"Value",
+"Decimals Float Data Type",
+"Base Integer Data Type",
+"Padding Integer Data Type",
+"Data Type",
+"String"
+]
+},
+{
+"id": "utilities-text-special-characters",
+"name": "Special Characters Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/text/special_characters.html",
+"desc": "The Special Characters node is used to output string characters that can’t be typed directly with the keyboard.",
+"options": [
+"Line Break",
+"Tab"
+]
+},
+{
+"id": "utilities-vector-combine-xyz",
+"name": "Combine XYZ Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/combine_xyz.html",
+"desc": "The Combine XYZ Node combines a vector from its individual components.",
+"options": [
+"Vector"
+]
+},
+{
+"id": "utilities-vector-get-vector-component",
+"name": "Get Vector Component Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/get_vector_component.html",
+"desc": "The Get Vector Component node retrieves an individual component of a vector using its index.",
+"options": [
+"Vector",
+"Index",
+"Value"
+]
+},
+{
+"id": "utilities-vector-mix-vector",
+"name": "Mix Vector Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/mix_vector.html",
+"desc": "The Mix Node mixes values, colors and vectors inputs using a factor to control the amount of interpolation. The Color mode has additional blending modes.",
+"options": [
+"Factor",
+"A/B",
+"Data Type",
+"Factor Mode (Vector only)",
+"Mix (Color only)",
+"Clamp Factor",
+"Clamp Result (Color only)",
+"Result"
+]
+},
+{
+"id": "utilities-vector-separate-xyz",
+"name": "Separate XYZ Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/separate_xyz.html",
+"desc": "The Separate XYZ Node splits a vector into its individual components.",
+"options": [
+"Vector"
+]
+},
+{
+"id": "utilities-vector-mapping",
+"name": "Mapping Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/mapping.html",
+"desc": "The Mapping node transforms the input vector by applying translation, rotation, and scaling.",
+"options": [
+"Vector",
+"Location",
+"Rotation",
+"Scale",
+"Vector Type"
+]
+},
+{
+"id": "utilities-vector-normal",
+"name": "Normal Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/normal.html",
+"desc": "The Normal node generates a normal vector and a dot product.",
+"options": [
+"Normal",
+"Normal Direction",
+"Dot"
+]
+},
+{
+"id": "utilities-vector-curves",
+"name": "Vector Curves Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/curves.html",
+"desc": "The Vector Curves node maps an input vector components to a curve.",
+"options": [
+"Factor",
+"Vector",
+"Channel",
+"Curve"
+]
+},
+{
+"id": "utilities-vector-radial-tiling",
+"name": "Radial Tiling Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/radial_tiling.html",
+"desc": "The Radial Tiling Node provides the ability to divide a 2D cartesian input coordinate system into as many radial segments as specified by the Sides input. Each segment has its own affinely transformed segment coordinate system, which can be used to tile textures in a radially symmetric manner.",
+"options": [
+"Vector",
+"Sides",
+"Roundness",
+"Normalize",
+"Segment Coordinates",
+"Segment ID",
+"Segment Width",
+"Segment Rotation"
+]
+},
+{
+"id": "utilities-vector-vector-math",
+"name": "Vector Math Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/vector_math.html",
+"desc": "The Vector Math node performs the selected math operation on vectors. It is widely used for transforming normals, computing directional relationships, manipulating texture coordinates, and building procedural effects in shader and geometry node setups.",
+"options": [
+"Vector",
+"Scale / IOR",
+"Operation",
+"Value"
+]
+},
+{
+"id": "utilities-vector-vector-rotate",
+"name": "Vector Rotate Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/vector_rotate.html",
+"desc": "The Vector Rotate Node provides the ability to rotate a vector around a pivot point (Center).",
+"options": [
+"Vector",
+"Center",
+"Axis",
+"Angle",
+"Rotation",
+"Type",
+"Invert"
+]
+},
+{
+"id": "utilities-vector-transform",
+"name": "Vector Transform Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/transform.html",
+"desc": "The Vector Transform node allows converting a vector, point, or normal between world, camera, object, and light coordinate spaces.",
+"options": [
+"Vector Input",
+"Type",
+"Convert From",
+"Convert To",
+"Vector Output"
+]
+},
+{
+"id": "utilities-vector-combine-cylindrical",
+"name": "Combine Cylindrical Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/combine_cylindrical.html",
+"desc": "The Combine Cylindrical node converts cylindrical coordinates (R, Φ, Z) into a Cartesian vector (X, Y, Z). It is the inverse of the Separate Cylindrical node.",
+"options": [
+"R",
+"Phi",
+"Z",
+"Vector"
+]
+},
+{
+"id": "utilities-vector-combine-spherical",
+"name": "Combine Spherical Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/combine_spherical.html",
+"desc": "The Combine Spherical node converts spherical coordinates (R, Φ, Θ) into a Cartesian vector (X, Y, Z). It is the inverse of the Separate Spherical node.",
+"options": [
+"R",
+"Phi",
+"Theta",
+"Vector"
+]
+},
+{
+"id": "utilities-vector-separate-cylindrical",
+"name": "Separate Cylindrical Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/separate_cylindrical.html",
+"desc": "The Separate Cylindrical node converts a vector from Cartesian coordinates (X, Y, Z) into cylindrical coordinates (R, Φ, Z) and outputs each component separately. It is the inverse of the Combine Cylindrical node.",
+"options": [
+"Vector",
+"R",
+"Phi",
+"Z"
+]
+},
+{
+"id": "utilities-vector-separate-spherical",
+"name": "Separate Spherical Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/vector/separate_spherical.html",
+"desc": "The Separate Spherical node converts a vector from Cartesian coordinates (X, Y, Z) into spherical coordinates (R, Φ, Θ) and outputs each component separately. It is the inverse of the Combine Spherical node.",
+"options": [
+"Vector",
+"R",
+"Phi",
+"Theta"
+]
+},
+{
+"id": "utilities-implicit-conversion",
+"name": "Implicit Conversion",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/implicit_conversion.html",
+"desc": "The Implicit Conversion node converts an input value to another socket type.",
+"options": [
+"Value",
+"Data Type"
+]
+},
+{
+"id": "utilities-repeat",
+"name": "Repeat Zone",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/repeat.html",
+"desc": "List View for adding, removing, reordering, and renaming the inputs of the zone.",
+"menu": "Sidebar ‣ Node ‣ Properties",
+"options": [
+"Repeat Items",
+"Inspection Index"
+]
+},
+{
+"id": "utilities-closure",
+"name": "Closure",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/closure.html",
+"desc": "The Closure node defines a zone that encapsulates a reusable section of nodes behaving like a function. It specifies inputs, outputs, and internal logic that can be executed elsewhere in the node tree using an Evaluate Closure node.",
+"options": [
+"Sync Sockets",
+"Define Signature",
+"List of input sockets",
+"Add Item",
+"Remove Item",
+"Type",
+"Shape",
+"List of output sockets"
+]
+},
+{
+"id": "utilities-evaluate-closure",
+"name": "Evaluate Closure",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/evaluate_closure.html",
+"desc": "The Evaluate Closure node executes a connected Closure Zone. It acts as the call site of the closure, running its internal node graph and returning the resulting values.",
+"options": [
+"Closure",
+"Sync Sockets",
+"Define Signature",
+"List of input sockets",
+"Add Item",
+"Remove Item",
+"Type",
+"Shape",
+"List of output sockets"
+]
+},
+{
+"id": "utilities-bundle-combine-bundle",
+"name": "Combine Bundle Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/bundle/combine_bundle.html",
+"desc": "The Combine Bundle node creates a new Bundle from multiple input values. Each input becomes an element of the bundle, identified by its socket name. Values can be accessed in other parts of the node tree using the Separate Bundle",
+"options": [
+"Sync Sockets",
+"Define Signature",
+"List of bundle items",
+"Type",
+"Bundle"
+]
+},
+{
+"id": "utilities-bundle-join-bundle",
+"name": "Join Bundle Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/bundle/join_bundle.html",
+"desc": "The Join Bundle node combines multiple bundles into a single output bundle. Each connected input bundle is merged together, producing one bundle that contains all items from the inputs.",
+"options": [
+"Bundle"
+]
+},
+{
+"id": "utilities-bundle-separate-bundle",
+"name": "Separate Bundle Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/bundle/separate_bundle.html",
+"desc": "The Separate Bundle node extracts individual values from a Bundle. Each output corresponds to an element in the bundle, identified by its socket name.",
+"options": [
+"Bundle",
+"Sync Sockets",
+"Define Signature",
+"List of bundle items",
+"Type"
+]
+},
+{
+"id": "utilities-index-switch",
+"name": "Index Switch Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/index_switch.html",
+"desc": "The Index Switch node outputs one of its inputs based on an integer Index value. Only the selected input is evaluated, making this node useful for switching between multiple data inputs efficiently.",
+"options": [
+"Index",
+"Type",
+"Output"
+]
+},
+{
+"id": "utilities-menu-switch",
+"name": "Menu Switch Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/menu_switch.html",
+"desc": "The Menu Switch node outputs one of its inputs based on a selected menu item. Only the active input is evaluated, allowing efficient switching between multiple options.",
+"options": [
+"Menu",
+"Type",
+"Output"
+]
+},
+{
+"id": "utilities-switch",
+"name": "Switch Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/switch.html",
+"desc": "The Switch node outputs one of two inputs depending on a condition.",
+"options": [
+"Switch",
+"False",
+"True",
+"Type",
+"Output"
+]
+},
+{
+"id": "utilities-script",
+"name": "Script Node",
+"cat": "utilities",
+"path": "render/shader_nodes/utilities/script.html",
+"desc": "Cycles Only",
+"options": [
+"Mode"
+]
+}
+]

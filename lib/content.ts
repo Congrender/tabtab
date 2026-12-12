@@ -85,4 +85,5 @@ export const kindLabel = (lang: Lang) => ({
   help: t(lang, "nav_help"),
   manual: "Manual",
   topic: t(lang, "topics_eyebrow"),
+  catalog: t(lang, "cat_eyebrow"),
 });
