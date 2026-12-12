@@ -146,6 +146,7 @@ const dict = {
     en: "{n} topics rewritten in plain language, sorted into the 9 groups of the Blender Manual. Each has concepts, a workflow, common pitfalls, related lessons and the original manual pages.",
   },
   topics_soon: { vi: "Chủ đề cho nhóm này đang được biên soạn. Trong lúc chờ, bạn tra trong Tài liệu gốc.", en: "Topics for this group are being written. Meanwhile, browse the Manual section." },
+  topics_manual_link: { vi: "{n} trang manual", en: "{n} manual pages" },
   topic_concepts: { vi: "Khái niệm chính", en: "Key concepts" },
   topic_workflow: { vi: "Quy trình", en: "Workflow" },
   topic_pitfalls: { vi: "Lỗi hay gặp", en: "Common pitfalls" },

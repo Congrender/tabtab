@@ -1,0 +1,129 @@
+[
+ {
+  "id": "compositing",
+  "title": { "vi": "Compositing", "en": "Compositing" },
+  "summary": { "vi": "Chỉnh ảnh sau render bằng node: màu, glare, làm mờ, ghép pass, keying phông xanh.", "en": "Post-process renders with nodes: color, glare, blur, combining passes, green-screen keying." },
+  "intro": {
+   "vi": [
+    "Compositor là mạng node xử lý ảnh sau khi render, mở ở workspace Compositing. Node Render Layers đưa ảnh và các pass vào, Group Output (hoặc Composite) là ảnh cuối, Viewer để xem giữa chừng. Ở giữa là các node màu, lọc, biến đổi, mask, keying.",
+    "Compositor chạy được cả trên GPU và hiện thẳng trong 3D Viewport (Viewport Compositor), nên bạn thấy kết quả gần như ngay. Việc hay làm: chỉnh màu bằng Color Balance và Curves, thêm Glare cho vùng sáng, Lens Distortion, và Keying để tách phông xanh."
+   ],
+   "en": [
+    "The Compositor is a node network that processes images after rendering, in the Compositing workspace. The Render Layers node brings in the image and passes, Group Output (or Composite) is the final image, Viewer previews along the way. In between sit color, filter, transform, mask and keying nodes.",
+    "The compositor can run on the GPU and directly in the 3D Viewport (Viewport Compositor), so results show almost instantly. Common jobs: color grading with Color Balance and Curves, Glare on highlights, Lens Distortion, and Keying for green screens."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Render Pass", "en": "Render passes" }, "d": { "vi": "Bật pass trong View Layer Properties để có thêm ổ cắm trên Render Layers.", "en": "Enable passes in View Layer Properties to get more sockets on Render Layers." } },
+   { "t": { "vi": "Viewer", "en": "Viewer" }, "d": { "vi": "Ctrl + Shift + chuột trái lên node (Node Wrangler) để xem nhanh đầu ra của nó.", "en": "Ctrl + Shift-click a node (Node Wrangler) to preview its output." } },
+   { "t": { "vi": "Nhóm node", "en": "Node groups" }, "d": { "vi": "Manual chia node compositor thành Input, Output, Color, Creative, Filter, Keying, Mask, Tracking, Texture, Transform, Utilities, Camera & Lens Effects.", "en": "The manual groups compositor nodes into Input, Output, Color, Creative, Filter, Keying, Mask, Tracking, Texture, Transform, Utilities, Camera & Lens Effects." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Bắt đầu", "en": "Start" }, "d": { "vi": "Workspace Compositing, bấm New để tạo cây node compositing, render một ảnh (F12).", "en": "Compositing workspace, click New to create a compositing node tree, render a frame (F12)." } },
+   { "t": { "vi": "Chỉnh màu", "en": "Grade" }, "d": { "vi": "Chèn Color Balance giữa Render Layers và đầu ra.", "en": "Insert Color Balance between Render Layers and the output." } },
+   { "t": { "vi": "Thêm Glare", "en": "Add glare" }, "d": { "vi": "Node Glare kiểu Bloom hoặc Streaks cho vùng sáng.", "en": "A Glare node set to Bloom or Streaks on highlights." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Chỉnh node mà ảnh render không đổi?", "en": "Node edits don't change the render?" }, "a": { "vi": "Kiểm tra cảnh đã có cây node compositing, tùy chọn Compositing trong Output ‣ Post Processing đang bật, và chuỗi node nối tới Group Output.", "en": "Check the scene has a compositing node tree, Compositing is enabled in Output ‣ Post Processing, and the chain reaches Group Output." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["compositing/index.html", "compositing/introduction.html", "compositing/compositing_workspace.html", "compositing/usage.html", "compositing/types/index.html", "compositing/types/keying/index.html", "editors/compositor.html"],
+  "related": ["xuat-anh-mau", "tracking-mask"]
+ },
+ {
+  "id": "dung-video",
+  "title": { "vi": "Dựng video với Video Sequencer", "en": "Editing video in the Video Sequencer" },
+  "summary": { "vi": "Cắt ghép clip, âm thanh, chuyển cảnh, chữ và xuất video ngay trong Blender.", "en": "Cut clips, audio, transitions and text, and export video right inside Blender." },
+  "intro": {
+   "vi": [
+    "Video Sequencer (VSE) là phần mềm dựng phim nằm trong Blender. Tạo dự án bằng File ‣ New ‣ Video Editing; kéo thả video, ảnh, âm thanh vào các kênh (channel). Cắt bằng K (hoặc Blade tool), dời bằng G, thêm chữ và hiệu ứng từ menu Add.",
+    "Từ các bản 5.x, Sequencer làm việc với một Sequencer Scene riêng, và có thể đưa cả cảnh 3D vào timeline như một clip. Xuất bằng Output Properties với định dạng FFmpeg Video (MP4/H.264) rồi Ctrl + F12."
+   ],
+   "en": [
+    "The Video Sequencer (VSE) is a video editor inside Blender. Start with File ‣ New ‣ Video Editing; drag video, images and sound into channels. Cut with K (or the Blade tool), move with G, add text and effects from the Add menu.",
+    "In the 5.x series the sequencer works with its own Sequencer Scene and can bring 3D scenes into the timeline as strips. Export with Output Properties set to FFmpeg Video (MP4/H.264), then Ctrl + F12."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Strip và Channel", "en": "Strips and channels" }, "d": { "vi": "Mỗi đoạn là một strip; kênh cao hơn đè lên kênh thấp hơn.", "en": "Each piece is a strip; higher channels sit on top of lower ones." } },
+   { "t": { "vi": "Proxy", "en": "Proxies" }, "d": { "vi": "Bản sao độ phân giải thấp giúp phát mượt video nặng.", "en": "Low-resolution copies that make heavy footage play smoothly." } },
+   { "t": { "vi": "Khớp fps", "en": "Match frame rate" }, "d": { "vi": "Đặt fps dự án bằng fps của clip trước khi dựng để tiếng hình khớp.", "en": "Set the project fps to the footage's fps before editing so audio stays in sync." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Nhập tư liệu", "en": "Import footage" }, "d": { "vi": "Kéo tệp vào Sequencer hoặc Add ‣ Movie.", "en": "Drag files into the sequencer or Add ‣ Movie." } },
+   { "t": { "vi": "Cắt ghép", "en": "Cut and arrange" }, "d": { "vi": "K cắt tại playhead, X xóa, G dời, Shift + D nhân đôi.", "en": "K cuts at the playhead, X deletes, G moves, Shift + D duplicates." } },
+   { "t": { "vi": "Xuất", "en": "Export" }, "d": { "vi": "Output ‣ FFmpeg Video, Container MPEG-4, Codec H.264, Audio AAC; Ctrl + F12.", "en": "Output ‣ FFmpeg Video, MPEG-4 container, H.264, AAC audio; Ctrl + F12." } }
+  ],
+  "keys": [
+   { "keys": "K", "action": { "vi": "Cắt strip", "en": "Split strip" } },
+   { "keys": "Ctrl + F12", "action": { "vi": "Xuất video", "en": "Render video" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Tiếng và hình lệch nhau?", "en": "Audio and video out of sync?" }, "a": { "vi": "Fps dự án khác fps clip. Chỉnh fps rồi nhập lại, hoặc dùng Set Render Size/FPS từ clip.", "en": "Project fps differs from the clip. Fix the fps and re-import, or use the clip's settings." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["video_editing/index.html", "video_editing/workspaces.html", "video_editing/sequencer_scene.html", "video_editing/edit/index.html", "editors/video_sequencer/index.html", "editors/video_sequencer/introduction.html"],
+  "related": ["xuat-anh-mau", "compositing"]
+ },
+ {
+  "id": "tracking-mask",
+  "title": { "vi": "Motion Tracking và Mask", "en": "Motion tracking and masking" },
+  "summary": { "vi": "Bám điểm trên video quay thật, giải chuyển động camera để ghép vật 3D vào cảnh thật, và vẽ mask động.", "en": "Track points in real footage, solve the camera motion to put 3D objects into live action, and draw animated masks." },
+  "intro": {
+   "vi": [
+    "Motion Tracking trong Movie Clip Editor đặt các điểm bám (marker) lên chi tiết tương phản của video, theo dõi chúng qua từng khung, rồi Solve Camera Motion để tính ra camera 3D khớp với máy quay thật. Sau đó dựng cảnh (Setup Tracking Scene) để đặt vật 3D đứng yên trong cảnh quay.",
+    "Mask vẽ bằng đường cong S-Curve trong Movie Clip hoặc Image Editor, có thể đặt khóa hoặc gắn theo track để tự di chuyển. Mask dùng trong Compositor để tách hoặc che vùng ảnh."
+   ],
+   "en": [
+    "Motion tracking in the Movie Clip Editor places markers on high-contrast details, follows them frame by frame, then Solve Camera Motion computes a 3D camera matching the real one. Setup Tracking Scene then lets you place 3D objects that stay locked into the footage.",
+    "Masks are drawn with S-curves in the Movie Clip or Image Editor, keyed or parented to tracks so they move on their own. Masks are used in the Compositor to isolate or hide parts of an image."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Ít nhất 8 track", "en": "At least 8 tracks" }, "d": { "vi": "Cần đủ điểm bám rải khắp khung hình và chiều sâu để giải camera.", "en": "Enough markers spread across the frame and depth are needed to solve a camera." } },
+   { "t": { "vi": "Solve Error", "en": "Solve error" }, "d": { "vi": "Sai số sau khi giải; dưới 0.5 pixel là tốt.", "en": "The error after solving; below 0.5 px is good." } },
+   { "t": { "vi": "Thông số ống kính", "en": "Lens data" }, "d": { "vi": "Nhập đúng tiêu cự và cảm biến giúp giải chính xác hơn.", "en": "Entering the real focal length and sensor improves the solve." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Mở clip", "en": "Open the clip" }, "d": { "vi": "Workspace Motion Tracking, Open, Prefetch, Set Scene Frames.", "en": "Motion Tracking workspace, Open, Prefetch, Set Scene Frames." } },
+   { "t": { "vi": "Bám và giải", "en": "Track and solve" }, "d": { "vi": "Ctrl + chuột trái đặt marker, Ctrl + T theo dõi tới cuối; Solve Camera Motion.", "en": "Ctrl-click to add markers, Ctrl + T to track forward; Solve Camera Motion." } },
+   { "t": { "vi": "Dựng cảnh", "en": "Build the scene" }, "d": { "vi": "Set Floor, Set Origin rồi Setup Tracking Scene.", "en": "Set Floor, Set Origin, then Setup Tracking Scene." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Vật 3D trượt so với cảnh quay?", "en": "3D objects slide against the footage?" }, "a": { "vi": "Solve Error cao hoặc track ít. Xóa track xấu, thêm track ở vùng xa gần khác nhau, giải lại.", "en": "High solve error or too few tracks. Remove bad ones, add tracks at different depths, solve again." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["movie_clip/index.html", "movie_clip/tracking/index.html", "movie_clip/tracking/introduction.html", "movie_clip/masking/index.html", "movie_clip/masking/introduction.html", "editors/clip/index.html"],
+  "related": ["compositing"]
+ },
+ {
+  "id": "addon-scripting",
+  "title": { "vi": "Add-on, Extension và Python", "en": "Add-ons, extensions and Python" },
+  "summary": { "vi": "Cài thêm tính năng từ extensions.blender.org, các add-on có sẵn (Node Wrangler, Rigify, glTF), và tự động hóa bằng Python.", "en": "Install features from extensions.blender.org, the bundled add-ons (Node Wrangler, Rigify, glTF), and automate with Python." },
+  "intro": {
+   "vi": [
+    "Từ bản 4.2, add-on và theme được phân phối dưới dạng Extension: Preferences ‣ Get Extensions cho tìm và cài trực tiếp từ extensions.blender.org, tự cập nhật. Blender 5.3 vẫn kèm sẵn một số add-on như Node Wrangler, Rigify, glTF 2.0, VR Scene Inspection và Manage UI Translations.",
+    "Mọi nút trong Blender đều gọi Python. Workspace Scripting có Python Console để thử lệnh và Text Editor để viết script; bật Python Tooltips để xem tên lệnh. Chạy Blender từ dòng lệnh cho phép render hàng loạt trên máy không có màn hình."
+   ],
+   "en": [
+    "Since 4.2, add-ons and themes are distributed as extensions: Preferences ‣ Get Extensions searches and installs from extensions.blender.org, with updates. Blender 5.3 still bundles some add-ons such as Node Wrangler, Rigify, glTF 2.0, VR Scene Inspection and Manage UI Translations.",
+    "Every button in Blender calls Python. The Scripting workspace has a Python Console to try commands and a Text Editor for scripts; enable Python Tooltips to see command names. Running Blender from the command line enables batch rendering on headless machines."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Extension và Legacy add-on", "en": "Extensions vs legacy add-ons" }, "d": { "vi": "Add-on cũ dạng .zip vẫn cài được qua Install from Disk.", "en": "Old .zip add-ons can still be installed via Install from Disk." } },
+   { "t": { "vi": "Auto Run Scripts", "en": "Auto Run Scripts" }, "d": { "vi": "Mặc định tắt vì an toàn; tệp có script hoặc driver Python sẽ hỏi trước khi chạy.", "en": "Off by default for safety; files with scripts or Python drivers ask before running." } },
+   { "t": { "vi": "Dòng lệnh", "en": "Command line" }, "d": { "vi": "blender -b file.blend -a render cả hoạt hình không mở giao diện.", "en": "blender -b file.blend -a renders the whole animation without the UI." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Cài extension", "en": "Install an extension" }, "d": { "vi": "Preferences ‣ Get Extensions, bật Allow Online Access, tìm và Install.", "en": "Preferences ‣ Get Extensions, Allow Online Access, search and Install." } },
+   { "t": { "vi": "Thử Python", "en": "Try Python" }, "d": { "vi": "Workspace Scripting, gõ bpy.context.object.name trong Console.", "en": "Scripting workspace, type bpy.context.object.name in the console." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Không thấy Get Extensions tìm được gì?", "en": "Get Extensions finds nothing?" }, "a": { "vi": "Allow Online Access đang tắt (Preferences ‣ System ‣ Network).", "en": "Online access is off (Preferences ‣ System ‣ Network)." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["addons/index.html", "addons/node_wrangler.html", "addons/rigify/index.html", "addons/scene_gltf2.html", "editors/preferences/extensions.html", "editors/preferences/addons.html", "advanced/scripting/index.html", "advanced/scripting/introduction.html", "advanced/scripting/security.html", "advanced/command_line/index.html", "advanced/extensions/index.html"],
+  "related": ["tro-giup", "armature-rig"]
+ }
+]

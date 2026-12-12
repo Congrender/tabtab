@@ -1,0 +1,123 @@
+[
+ {
+  "id": "mo-phong-tong-quan",
+  "title": { "vi": "Mô phỏng: tổng quan và bake", "en": "Simulation basics and baking" },
+  "summary": { "vi": "Các loại mô phỏng của Blender, Collision, Force Field, cache và bake để phát lại ổn định.", "en": "Blender's simulation types, collision, force fields, caches and baking for reliable playback." },
+  "intro": {
+   "vi": [
+    "Blender có nhiều hệ mô phỏng, mỗi hệ bật trong tab Physics của đối tượng: Rigid Body (vật rắn va chạm), Cloth (vải), Soft Body (vật mềm), Fluid (chất lỏng, khói, lửa), Particles (hạt và tóc kiểu cũ), Dynamic Paint, cộng với Simulation Nodes trong Geometry Nodes cho mô phỏng tự dựng.",
+    "Mô phỏng tính từng khung từ đầu, nên luôn phát lại từ khung đầu tiên. Kết quả được lưu vào cache; Bake ghi cố định ra bộ nhớ hoặc đĩa để tua tới lui và render ổn định. Collision cho vật khác biết đây là vật cản; Force Field (gió, xoáy, nhiễu…) đẩy các mô phỏng."
+   ],
+   "en": [
+    "Blender has several simulation systems, each enabled in an object's Physics tab: Rigid Body, Cloth, Soft Body, Fluid (liquid, smoke, fire), Particles (including legacy hair), Dynamic Paint, plus Simulation Nodes in Geometry Nodes for custom simulations.",
+    "Simulations compute frame by frame from the start, so always play from the first frame. Results go to a cache; Bake writes them to memory or disk so you can scrub and render reliably. Collision tells other simulations this object is an obstacle; force fields (wind, vortex, turbulence…) push simulations around."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Cache và Bake", "en": "Cache and bake" }, "d": { "vi": "Đổi thông số thì cache bị xóa. Bake khi đã ưng để không phải tính lại.", "en": "Changing settings clears the cache. Bake once you're happy so it doesn't recompute." } },
+   { "t": { "vi": "Tỉ lệ thật", "en": "Real-world scale" }, "d": { "vi": "Mô phỏng tính theo mét và kg. Cốc cao 100 m sẽ đổ chậm như tòa nhà. Apply Scale và dựng đúng cỡ.", "en": "Simulations use meters and kilograms. A 100 m cup falls like a building. Apply scale and model at real size." } },
+   { "t": { "vi": "Force Field", "en": "Force fields" }, "d": { "vi": "Shift + A ‣ Force Field, hoặc gắn vào đối tượng trong tab Physics.", "en": "Shift + A ‣ Force Field, or add one to an object in the Physics tab." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Bật mô phỏng", "en": "Enable a simulation" }, "d": { "vi": "Chọn vật, Properties ‣ Physics, chọn loại.", "en": "Select the object, Properties ‣ Physics, pick a type." } },
+   { "t": { "vi": "Thêm vật cản", "en": "Add obstacles" }, "d": { "vi": "Chọn sàn hoặc vật khác, Physics ‣ Collision.", "en": "Select the floor or other objects, Physics ‣ Collision." } },
+   { "t": { "vi": "Thử rồi bake", "en": "Test then bake" }, "d": { "vi": "Shift + ← về đầu, Space phát; ưng thì Bake trong panel Cache.", "en": "Shift + ← to the start, Space to play; when happy, Bake in the Cache panel." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Tua giữa chừng thì mô phỏng sai hoặc đứng yên?", "en": "Scrubbing mid-way gives wrong or frozen results?" }, "a": { "vi": "Mô phỏng cần tính từ khung đầu. Về khung đầu rồi phát, hoặc bake.", "en": "Simulations must run from the first frame. Go to the start and play, or bake." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["physics/index.html", "physics/introduction.html", "physics/collision.html", "physics/forces/index.html", "physics/forces/force_fields/index.html", "physics/baking.html", "physics/simulation_nodes.html"],
+  "related": ["vat-ran-vai", "chat-long-khoi", "hat-va-toc"]
+ },
+ {
+  "id": "vat-ran-vai",
+  "title": { "vi": "Vật rắn, vải và vật mềm", "en": "Rigid bodies, cloth and soft bodies" },
+  "summary": { "vi": "Rigid Body cho đổ vỡ va chạm, Cloth cho vải rủ và bay, Soft Body cho vật đàn hồi.", "en": "Rigid Body for falling and colliding, Cloth for draping and flapping fabric, Soft Body for squishy objects." },
+  "intro": {
+   "vi": [
+    "Rigid Body mô phỏng vật cứng: Active rơi và va chạm, Passive đứng yên làm sàn tường. Collision Shape (Box, Convex Hull, Mesh) quyết định độ chính xác và tốc độ. Rigid Body Constraint nối các vật như bản lề, lò xo, hoặc dính rồi gãy.",
+    "Cloth biến lưới thành vải: cần đủ chia mịn để nếp gấp đẹp, ghim vùng cố định bằng Pin Group (vertex group), và bật Self Collision để vải không xuyên chính nó. Soft Body dùng cho vật đàn hồi như thạch hoặc bóng cao su."
+   ],
+   "en": [
+    "Rigid Body simulates hard objects: Active ones fall and collide, Passive ones stay put as floors and walls. The collision shape (Box, Convex Hull, Mesh) trades accuracy for speed. Rigid body constraints link objects as hinges, springs or breakable bonds.",
+    "Cloth turns a mesh into fabric: it needs enough subdivisions for nice folds, a pin group (vertex group) to hold fixed areas, and Self Collision so it doesn't pass through itself. Soft Body is for elastic things like jelly or rubber balls."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Active và Passive", "en": "Active vs passive" }, "d": { "vi": "Passive có thể Animated để đẩy vật khác theo keyframe.", "en": "A passive body can be Animated to push others along with keyframes." } },
+   { "t": { "vi": "Quick Effects", "en": "Quick Effects" }, "d": { "vi": "Object ‣ Quick Effects dựng nhanh cảnh vỡ, khói, chất lỏng, lông.", "en": "Object ‣ Quick Effects sets up explode, smoke, liquid and fur quickly." } },
+   { "t": { "vi": "Pin Group", "en": "Pin group" }, "d": { "vi": "Vertex group giữ cố định phần vải, ví dụ mép rèm treo.", "en": "A vertex group that holds fabric in place, e.g. a curtain's top edge." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Đổ chồng hộp", "en": "Topple a stack" }, "d": { "vi": "Chọn các hộp, Object ‣ Rigid Body ‣ Add Active; sàn Add Passive; phát.", "en": "Select the boxes, Object ‣ Rigid Body ‣ Add Active; floor Add Passive; play." } },
+   { "t": { "vi": "Khăn phủ bàn", "en": "Tablecloth" }, "d": { "vi": "Plane chia mịn đặt trên bàn, Physics ‣ Cloth; bàn ‣ Collision; bật Self Collision.", "en": "A subdivided plane above the table, Physics ‣ Cloth; table ‣ Collision; enable Self Collision." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Vải xuyên qua vật?", "en": "Cloth passes through objects?" }, "a": { "vi": "Tăng Quality Steps của Cloth và Thickness Outer của Collision; kiểm tra Scale đã Apply.", "en": "Raise Cloth quality steps and the collision's outer thickness; make sure scale is applied." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["physics/rigid_body/index.html", "physics/rigid_body/introduction.html", "physics/rigid_body/constraints/index.html", "physics/cloth/index.html", "physics/cloth/introduction.html", "physics/cloth/settings/index.html", "physics/soft_body/index.html"],
+  "related": ["mo-phong-tong-quan"]
+ },
+ {
+  "id": "chat-long-khoi",
+  "title": { "vi": "Chất lỏng, khói và lửa", "en": "Liquid, smoke and fire" },
+  "summary": { "vi": "Hệ Fluid (Mantaflow): Domain chứa mô phỏng, Flow phát chất, Effector làm vật cản, độ phân giải và bake.", "en": "The Fluid system (Mantaflow): a domain holds the sim, flows emit, effectors block, plus resolution and baking." },
+  "intro": {
+   "vi": [
+    "Mọi mô phỏng chất lỏng và khí trong Blender cần ba vai: Domain (hộp bao, chỉ trong đó mới có mô phỏng), Flow (vật phát hoặc hút chất: nước, khói, lửa) và Effector (vật cản hoặc dẫn hướng). Domain chọn kiểu Gas cho khói lửa hay Liquid cho nước.",
+    "Resolution Divisions quyết định độ chi tiết và thời gian tính. Thử ở độ phân giải thấp, rồi tăng khi đã ưng chuyển động. Khói và lửa render bằng shader thể tích (Principled Volume) mà Quick Smoke đã dựng sẵn."
+   ],
+   "en": [
+    "Every liquid and gas simulation needs three roles: a Domain (the bounding box where the sim lives), Flows (emitters or drains of liquid, smoke, fire) and Effectors (obstacles or guides). The domain is set to Gas for smoke and fire or Liquid for water.",
+    "Resolution Divisions decides detail and compute time. Test at low resolution, then raise it once the motion looks right. Smoke and fire render with a volume shader (Principled Volume), which Quick Smoke sets up for you."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Domain", "en": "Domain" }, "d": { "vi": "Hộp phải bao trọn vùng chất di chuyển; chất ra khỏi hộp sẽ biến mất.", "en": "The box must enclose where the fluid goes; anything leaving it vanishes." } },
+   { "t": { "vi": "Mesh cho chất lỏng", "en": "Liquid mesh" }, "d": { "vi": "Bật Mesh trong Domain để có bề mặt nước render được.", "en": "Enable Mesh in the domain to get a renderable water surface." } },
+   { "t": { "vi": "Adaptive Domain", "en": "Adaptive domain" }, "d": { "vi": "Với khói, Domain tự co theo vùng có khói để tính nhanh hơn.", "en": "For smoke, the domain shrinks to where smoke exists to compute faster." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Khói nhanh", "en": "Quick smoke" }, "d": { "vi": "Chọn vật, Object ‣ Quick Effects ‣ Quick Smoke, phát từ khung đầu.", "en": "Select an object, Object ‣ Quick Effects ‣ Quick Smoke, play from frame 1." } },
+   { "t": { "vi": "Tăng chi tiết", "en": "Add detail" }, "d": { "vi": "Tăng Resolution Divisions, bật Noise; bake Data rồi bake Noise.", "en": "Raise Resolution Divisions, enable Noise; bake Data then Noise." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Khói bị cắt phẳng ở một phía?", "en": "Smoke clipped flat on one side?" }, "a": { "vi": "Khói chạm biên Domain. Phóng to Domain hoặc bật Adaptive Domain.", "en": "It hit the domain boundary. Enlarge the domain or enable Adaptive Domain." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["physics/fluid/index.html", "physics/fluid/introduction.html", "physics/fluid/type/index.html", "physics/fluid/type/domain/index.html", "physics/fluid/type/domain/gas/adaptive_domain.html", "physics/fluid/material.html"],
+  "related": ["mo-phong-tong-quan", "vat-lieu-shader"]
+ },
+ {
+  "id": "hat-va-toc",
+  "title": { "vi": "Hạt và tóc", "en": "Particles and hair" },
+  "summary": { "vi": "Particle System để phát hạt và rải vật, và hệ tóc mới bằng đối tượng Curves với Curves Sculpting và các node tóc.", "en": "Particle systems for emitting and scattering, and the newer Curves-based hair with curves sculpting and hair nodes." },
+  "intro": {
+   "vi": [
+    "Particle System (tab Particles) có hai kiểu: Emitter phát hạt bay theo thời gian (tia lửa, bụi, mưa) và Hair tạo sợi tĩnh trên bề mặt. Hạt có thể hiển thị thành đối tượng hay Collection để rải cỏ, đá, cây.",
+    "Từ các bản 3.x, tóc nên làm bằng đối tượng Curves (Shift + A ‣ Curve ‣ Empty Hair): chải trong Curves Sculpt Mode và thêm các node tóc dựng sẵn như Frizz, Clump, Noise. Hệ tóc kiểu Particle vẫn còn nhưng được coi là cách cũ."
+   ],
+   "en": [
+    "A particle system (Particles tab) has two kinds: Emitter shoots particles over time (sparks, dust, rain) and Hair grows static strands on a surface. Particles can render as an object or collection to scatter grass, rocks or trees.",
+    "Since the 3.x series, hair is best made with the Curves object (Shift + A ‣ Curve ‣ Empty Hair): groom it in Curves Sculpt Mode and add ready-made hair nodes such as Frizz, Clump and Noise. Particle hair still exists but is the legacy route."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Emitter", "en": "Emitter" }, "d": { "vi": "Số lượng, khung bắt đầu/kết thúc, tuổi thọ, vận tốc ban đầu.", "en": "Count, start/end frame, lifetime, initial velocity." } },
+   { "t": { "vi": "Render As Object/Collection", "en": "Render as object/collection" }, "d": { "vi": "Mỗi hạt hiện thành một bản sao vật, xoay và cỡ ngẫu nhiên được.", "en": "Each particle becomes an instance with random rotation and size." } },
+   { "t": { "vi": "Hair Curves", "en": "Hair curves" }, "d": { "vi": "Tóc là các đường cong gắn lên bề mặt (Surface), dùng Geometry Nodes để biến đổi.", "en": "Hair is curves attached to a surface, shaped with Geometry Nodes." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Rải cỏ", "en": "Scatter grass" }, "d": { "vi": "Plane ‣ Particles ‣ Hair, Render As Collection chứa các ngọn cỏ.", "en": "Plane ‣ Particles ‣ Hair, Render As Collection with grass blades." } },
+   { "t": { "vi": "Tóc nhân vật", "en": "Character hair" }, "d": { "vi": "Chọn đầu, Shift + A ‣ Curve ‣ Empty Hair, vào Sculpt Mode của Curves và dùng cọ Add, Comb.", "en": "Select the head, Shift + A ‣ Curve ‣ Empty Hair, enter its Sculpt Mode and use Add and Comb." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Viewport ì ạch khi có nhiều hạt?", "en": "Viewport sluggish with many particles?" }, "a": { "vi": "Giảm Viewport Display Amount trong Particle System; giữ số đầy đủ cho render.", "en": "Lower the viewport display amount in the particle system; keep the full count for renders." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["physics/particles/index.html", "physics/particles/introduction.html", "physics/particles/emitter/index.html", "physics/particles/hair/index.html", "sculpt_paint/curves_sculpting/index.html", "modeling/geometry_nodes/hair/index.html", "modeling/curves_new/index.html"],
+  "related": ["mo-phong-tong-quan", "dieu-khac-co-ban"]
+ }
+]

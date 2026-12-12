@@ -40,7 +40,7 @@ export default async function TopicsPage({ params }: PageProps<"/[lang]/topics">
                   {g.title[lang]}
                 </h2>
                 <Link href={`/${lang}/manual/#${g.id}`} className="text-sm text-link">
-                  {st.pages.toLocaleString(lang === "vi" ? "vi-VN" : "en-US")} {t(lang, "ov_pages")} manual →
+                  {t(lang, "topics_manual_link", { n: st.pages.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") })} →
                 </Link>
               </div>
               {list.length ? (

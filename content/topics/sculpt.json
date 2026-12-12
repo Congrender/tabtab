@@ -1,0 +1,104 @@
+[
+ {
+  "id": "dieu-khac-co-ban",
+  "title": { "vi": "Điêu khắc (Sculpt Mode)", "en": "Sculpting (Sculpt Mode)" },
+  "summary": { "vi": "Nặn mesh bằng cọ như đất sét: các cọ chính, đối xứng, mask, Face Set và ba cách tăng độ chi tiết (Remesh, Dyntopo, Multires).", "en": "Shape a mesh with brushes like clay: core brushes, symmetry, masks, face sets and three ways to add detail (Remesh, Dyntopo, Multires)." },
+  "intro": {
+   "vi": [
+    "Sculpt Mode biến mesh thành đất sét số: thay vì kéo từng đỉnh, bạn quẹt cọ lên bề mặt để đắp, khoét, làm mượt, kéo nặn. Cách này hợp với hình hữu cơ như nhân vật, sinh vật, đá, vải, nơi dựng hình hộp sẽ rất chậm.",
+    "Điêu khắc cần nhiều đỉnh. Blender có ba cách: Voxel Remesh (Ctrl + R) dựng lại lưới đều theo kích thước voxel; Dyntopo thêm bớt tam giác ngay dưới cọ; Multiresolution Modifier chia mịn nhiều cấp để vừa nặn khối lớn vừa khắc chi tiết nhỏ. Người mới nên bắt đầu với Remesh."
+   ],
+   "en": [
+    "Sculpt Mode turns a mesh into digital clay: instead of moving vertices one by one, you stroke a brush across the surface to build up, carve, smooth and pull. It suits organic forms such as characters, creatures, rocks and cloth, where box modeling would be slow.",
+    "Sculpting needs lots of vertices. Blender offers three ways: Voxel Remesh (Ctrl + R) rebuilds an even mesh at a voxel size; Dyntopo adds and removes triangles under the brush; the Multiresolution modifier subdivides into levels so you can shape big forms and carve fine detail. Start with Remesh."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Cọ cơ bản", "en": "Core brushes" }, "d": { "vi": "Draw đắp/khoét, Clay Strips đắp lớp phẳng, Grab kéo khối, Smooth làm mượt (giữ Shift với mọi cọ), Crease tạo nếp, Inflate phồng.", "en": "Draw adds/carves, Clay Strips builds flat layers, Grab pulls volume, Smooth relaxes (hold Shift with any brush), Crease makes folds, Inflate puffs up." } },
+   { "t": { "vi": "Ctrl để đảo chiều", "en": "Ctrl inverts" }, "d": { "vi": "Giữ Ctrl khi quẹt để đổi đắp thành khoét và ngược lại.", "en": "Hold Ctrl while stroking to switch add and subtract." } },
+   { "t": { "vi": "Mask và Face Set", "en": "Masks and face sets" }, "d": { "vi": "Mask (M để vẽ) che vùng không cho cọ tác động. Face Set chia lưới thành vùng màu để ẩn hiện, chọn nhanh.", "en": "A mask protects areas from brushes. Face sets split the mesh into colored regions to hide and isolate quickly." } },
+   { "t": { "vi": "Đối xứng", "en": "Symmetry" }, "d": { "vi": "Nút X/Y/Z trên header Sculpt; mặc định đối xứng theo X quanh Origin.", "en": "X/Y/Z buttons in the Sculpt header; X mirror around the origin is on by default." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Chuẩn bị lưới", "en": "Prepare the mesh" }, "d": { "vi": "Bắt đầu từ khối thô, Apply Scale, vào Sculpt Mode, Ctrl + R với Voxel Size nhỏ.", "en": "Start from a rough block, apply scale, enter Sculpt Mode, Ctrl + R with a small voxel size." } },
+   { "t": { "vi": "Khối lớn trước", "en": "Big shapes first" }, "d": { "vi": "Dùng Grab và Clay Strips với cọ to (F để đổi cỡ, Shift + F đổi lực).", "en": "Use Grab and Clay Strips with a large brush (F for size, Shift + F for strength)." } },
+   { "t": { "vi": "Tăng độ chi tiết", "en": "Increase resolution" }, "d": { "vi": "Remesh nhỏ hơn hoặc thêm Multires rồi Subdivide.", "en": "Remesh smaller or add Multires and Subdivide." } },
+   { "t": { "vi": "Chi tiết nhỏ", "en": "Fine detail" }, "d": { "vi": "Crease, Draw Sharp, cọ nhỏ và lực thấp.", "en": "Crease, Draw Sharp, a small brush and low strength." } }
+  ],
+  "keys": [
+   { "keys": "F / Shift + F", "action": { "vi": "Cỡ cọ / lực cọ", "en": "Brush size / strength" } },
+   { "keys": "Shift", "action": { "vi": "Làm mượt tạm thời", "en": "Temporary smooth" } },
+   { "keys": "Ctrl + R", "action": { "vi": "Voxel Remesh", "en": "Voxel Remesh" } },
+   { "keys": "Alt + M", "action": { "vi": "Xóa mask", "en": "Clear mask" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Quẹt cọ mà bề mặt lởm chởm, gãy góc?", "en": "Strokes look jagged and faceted?" }, "a": { "vi": "Lưới quá thưa. Remesh với Voxel Size nhỏ hơn hoặc thêm Multires.", "en": "The mesh is too sparse. Remesh with a smaller voxel size or add Multires." } },
+   { "q": { "vi": "Một bên nặn được, bên kia không đối xứng?", "en": "Symmetry doesn't match on the other side?" }, "a": { "vi": "Origin lệch khỏi tâm. Đặt lại Origin hoặc dùng Symmetrize trong menu Sculpt.", "en": "The origin is off-center. Reset it or use Symmetrize in the Sculpt menu." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["sculpt_paint/sculpting/index.html", "sculpt_paint/sculpting/introduction/index.html", "sculpt_paint/sculpting/introduction/brush.html", "sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html", "sculpt_paint/sculpting/tool_settings/remesh.html", "sculpt_paint/sculpting/tool_settings/dyntopo.html", "sculpt_paint/sculpting/tool_settings/symmetry.html", "modeling/modifiers/generate/multiresolution.html", "sculpt_paint/brush/index.html"],
+  "related": ["ve-texture-vertex-weight", "topology"]
+ },
+ {
+  "id": "ve-texture-vertex-weight",
+  "title": { "vi": "Vẽ Texture, Vertex và Weight", "en": "Texture, vertex and weight painting" },
+  "summary": { "vi": "Ba chế độ vẽ lên mesh: vẽ màu vào ảnh texture, tô màu lên đỉnh, và tô trọng số cho vertex group khi rig.", "en": "Three ways to paint on a mesh: color into an image texture, color onto vertices, and weights for vertex groups when rigging." },
+  "intro": {
+   "vi": [
+    "Texture Paint vẽ trực tiếp lên ảnh được trải bằng UV, giống vẽ trên mô hình 3D; cần mesh có UV và một ảnh để vẽ vào. Vertex Paint tô màu lên từng đỉnh, nhẹ và không cần UV, hợp với phong cách low-poly hoặc làm mask cho shader.",
+    "Weight Paint tô giá trị 0 tới 1 (xanh dương tới đỏ) cho một vertex group. Trọng số quyết định xương nào kéo phần nào của lưới khi rig, hoặc vùng nào được modifier và hạt tác động."
+   ],
+   "en": [
+    "Texture Paint paints straight into a UV-mapped image, like painting on the 3D model; it needs UVs and an image to paint into. Vertex Paint colors individual vertices, light and UV-free, good for low-poly styles or as shader masks.",
+    "Weight Paint paints values from 0 to 1 (blue to red) into a vertex group. Weights decide which bone moves which part of the mesh when rigging, or where modifiers and particles apply."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "UV và ảnh đích", "en": "UVs and a target image" }, "d": { "vi": "Texture Paint cần UV map và ảnh (Image Texture node). Lưu ảnh riêng bằng Image ‣ Save vì ảnh vẽ không tự lưu cùng tệp.", "en": "Texture Paint needs a UV map and an image (Image Texture node). Save the image itself with Image ‣ Save; it isn't saved with the file automatically." } },
+   { "t": { "vi": "Color Attribute", "en": "Color attributes" }, "d": { "vi": "Vertex Paint ghi vào Color Attribute của mesh, đọc trong shader bằng node Color Attribute.", "en": "Vertex Paint writes to a mesh color attribute, read in shaders with the Color Attribute node." } },
+   { "t": { "vi": "Vertex Group", "en": "Vertex groups" }, "d": { "vi": "Tên nhóm phải trùng tên xương để Armature dùng được.", "en": "Group names must match bone names for the Armature modifier to use them." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Vẽ texture", "en": "Paint a texture" }, "d": { "vi": "UV unwrap, vào Texture Paint, bấm + để tạo ảnh mới, vẽ, rồi lưu ảnh.", "en": "UV unwrap, enter Texture Paint, click + for a new image, paint, then save the image." } },
+   { "t": { "vi": "Sửa trọng số", "en": "Fix weights" }, "d": { "vi": "Chọn armature rồi mesh, vào Weight Paint, Ctrl + click chọn xương, tô lại vùng sai.", "en": "Select the armature then the mesh, enter Weight Paint, Ctrl-click a bone, repaint the bad areas." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Vẽ xong đóng tệp thì mất hết?", "en": "Painting gone after closing the file?" }, "a": { "vi": "Ảnh chưa được lưu. Image ‣ Save (Alt + S) hoặc Pack trước khi đóng.", "en": "The image wasn't saved. Image ‣ Save (Alt + S) or pack it before closing." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["sculpt_paint/texture_paint/index.html", "sculpt_paint/texture_paint/introduction.html", "sculpt_paint/vertex_paint/introduction.html", "sculpt_paint/weight_paint/introduction.html", "sculpt_paint/weight_paint/usage.html"],
+  "related": ["dieu-khac-co-ban", "armature-rig", "vat-lieu-shader"]
+ },
+ {
+  "id": "grease-pencil",
+  "title": { "vi": "Grease Pencil: vẽ và hoạt hình 2D", "en": "Grease Pencil: 2D drawing and animation" },
+  "summary": { "vi": "Đối tượng nét vẽ trong không gian 3D: Draw Mode, layer, vật liệu nét, onion skin, modifier và hiệu ứng.", "en": "Stroke objects in 3D space: Draw Mode, layers, stroke materials, onion skinning, modifiers and effects." },
+  "intro": {
+   "vi": [
+    "Grease Pencil là loại đối tượng gồm các nét vẽ thay vì mặt. Bạn vẽ bằng bút hoặc chuột trong Draw Mode, nét nằm trong không gian 3D nên xoay camera được, trộn được với vật 3D. Workspace 2D Animation (File ‣ New) dựng sẵn mọi thứ để bắt đầu.",
+    "Mỗi đối tượng có các layer như phần mềm vẽ, vật liệu riêng cho nét (Stroke) và mảng tô (Fill). Hoạt hình 2D làm theo kiểu từng khung hình với onion skin để thấy khung trước sau, cộng với modifier (Line Art, Noise, Build…) và Visual Effects (Glow, Blur, Shadow…)."
+   ],
+   "en": [
+    "Grease Pencil is an object type made of strokes rather than faces. Draw with a pen or mouse in Draw Mode; strokes live in 3D space, so you can orbit and mix them with 3D objects. The 2D Animation template (File ‣ New) sets everything up.",
+    "Each object has layers like a painting app, and materials for strokes and fills. 2D animation is frame by frame with onion skinning to see neighboring frames, plus modifiers (Line Art, Noise, Build…) and visual effects (Glow, Blur, Shadow…)."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Stroke và Fill", "en": "Stroke and fill" }, "d": { "vi": "Vật liệu Grease Pencil bật riêng phần nét và phần tô.", "en": "Grease Pencil materials toggle the stroke and the fill separately." } },
+   { "t": { "vi": "Drawing Plane", "en": "Drawing plane" }, "d": { "vi": "Placement và Orientation trên header quyết định nét nằm trên mặt nào: theo view, theo trục, hay bám bề mặt.", "en": "Placement and orientation in the header decide where strokes land: the view, an axis plane, or a surface." } },
+   { "t": { "vi": "Onion Skinning", "en": "Onion skinning" }, "d": { "vi": "Hiện mờ các khung trước và sau để vẽ chuyển động.", "en": "Shows neighboring frames faintly so you can draw motion." } },
+   { "t": { "vi": "Line Art", "en": "Line Art" }, "d": { "vi": "Modifier tự sinh nét viền từ cảnh 3D, hợp với phong cách truyện tranh.", "en": "A modifier that generates outlines from 3D scenes, great for a comic look." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Bắt đầu", "en": "Start" }, "d": { "vi": "File ‣ New ‣ 2D Animation.", "en": "File ‣ New ‣ 2D Animation." } },
+   { "t": { "vi": "Vẽ và tô", "en": "Draw and fill" }, "d": { "vi": "Vẽ nét bằng Draw, tô bằng Fill trên layer riêng.", "en": "Draw lines with Draw, fill with Fill on its own layer." } },
+   { "t": { "vi": "Hoạt hình", "en": "Animate" }, "d": { "vi": "Sang khung mới và vẽ tiếp; bật onion skin; chỉnh thời gian trong Dope Sheet ‣ Grease Pencil.", "en": "Move to a new frame and draw; turn on onion skin; retime in Dope Sheet ‣ Grease Pencil." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Nét vẽ bị lệch sâu khi xoay camera?", "en": "Strokes end up at odd depths when orbiting?" }, "a": { "vi": "Kiểm tra Stroke Placement; dùng Origin hoặc Surface thay vì View cho cảnh 3D.", "en": "Check Stroke Placement; use Origin or Surface instead of View in 3D scenes." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["grease_pencil/index.html", "grease_pencil/introduction.html", "grease_pencil/structure.html", "grease_pencil/modes/draw/index.html", "grease_pencil/properties/layers.html", "grease_pencil/properties/onion_skinning.html", "grease_pencil/materials/index.html", "grease_pencil/modifiers/index.html", "grease_pencil/visual_effects/index.html", "grease_pencil/animation/index.html"],
+  "related": ["keyframe-timeline"]
+ }
+]
