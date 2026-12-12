@@ -1,0 +1,146 @@
+[
+ {
+  "id": "keyframe-timeline",
+  "title": { "vi": "Keyframe và Timeline", "en": "Keyframes and the Timeline" },
+  "summary": { "vi": "Đặt khóa bằng I, Auto Keying, khoảng khung hình, tốc độ khung hình và phát lại cảnh.", "en": "Insert keys with I, auto keying, frame range, frame rate and playback." },
+  "intro": {
+   "vi": [
+    "Hoạt hình trong Blender dựa trên keyframe: tại một khung hình, bạn ghi lại giá trị của một thuộc tính (vị trí, góc xoay, màu…). Blender tự nội suy các khung ở giữa. Rê chuột lên trường số và bấm I để đặt khóa cho riêng thuộc tính đó; trong viewport, I mở menu khóa nhanh cho Location, Rotation, Scale.",
+    "Timeline ở dưới cùng workspace Layout cho biết khung hiện tại, khoảng Start/End và các khóa (hình thoi) của đối tượng đang chọn. Bật nút ghi tròn (Auto Keying) thì mọi thay đổi sẽ tự thành khóa. Space phát lại, Shift + ← về đầu."
+   ],
+   "en": [
+    "Blender animation is built on keyframes: at a given frame you record a property's value (location, rotation, color…) and Blender interpolates between keys. Hover any field and press I to key just that property; in the viewport, I opens a quick menu for location, rotation and scale.",
+    "The Timeline at the bottom of the Layout workspace shows the current frame, the start/end range and the keys (diamonds) of the selected objects. Turn on the record button (Auto Keying) and every change becomes a key. Space plays back, Shift + ← jumps to the start."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Trường có khóa đổi màu", "en": "Keyed fields change color" }, "d": { "vi": "Vàng: có khóa tại khung này. Xanh lá: có hoạt hình nhưng không khóa tại đây. Cam: đã đổi mà chưa khóa.", "en": "Yellow: keyed on this frame. Green: animated but not keyed here. Orange: changed but not keyed." } },
+   { "t": { "vi": "Frame Rate", "en": "Frame rate" }, "d": { "vi": "Output Properties ‣ Format: 24 fps cho phim, 25/30 cho video. Đặt trước khi làm hoạt hình.", "en": "Output Properties ‣ Format: 24 fps for film, 25/30 for video. Set it before animating." } },
+   { "t": { "vi": "Keying Set", "en": "Keying sets" }, "d": { "vi": "Bộ thuộc tính được khóa cùng lúc, chọn trong Timeline ‣ Keying.", "en": "A set of properties keyed together, chosen in Timeline ‣ Keying." } },
+   { "t": { "vi": "Action", "en": "Actions" }, "d": { "vi": "Toàn bộ khóa của một đối tượng được lưu trong một Action, có thể dùng lại cho đối tượng khác.", "en": "All of an object's keys live in an action, which can be reused on other objects." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Khóa vị trí đầu", "en": "Key the start" }, "d": { "vi": "Khung 1, đặt vật, I ‣ Location.", "en": "Frame 1, place the object, I ‣ Location." } },
+   { "t": { "vi": "Khóa vị trí cuối", "en": "Key the end" }, "d": { "vi": "Khung 48, di chuyển vật, I lần nữa.", "en": "Frame 48, move the object, I again." } },
+   { "t": { "vi": "Xem lại", "en": "Play it" }, "d": { "vi": "Space để phát; chỉnh nhịp điệu trong Graph Editor.", "en": "Space to play; refine timing in the Graph Editor." } }
+  ],
+  "keys": [
+   { "keys": "I", "action": { "vi": "Đặt keyframe", "en": "Insert keyframe" } },
+   { "keys": "Alt + I", "action": { "vi": "Xóa keyframe", "en": "Delete keyframe" } },
+   { "keys": "Space", "action": { "vi": "Phát/dừng", "en": "Play/pause" } },
+   { "keys": "← / →", "action": { "vi": "Lùi/tiến một khung", "en": "Previous/next frame" } },
+   { "keys": "↑ / ↓", "action": { "vi": "Nhảy tới khóa kế", "en": "Jump to next key" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Đổi vị trí xong chuyển khung thì vật nhảy về chỗ cũ?", "en": "Changed a value and it snaps back on frame change?" }, "a": { "vi": "Thuộc tính đã có hoạt hình mà bạn chưa đặt khóa mới. Bấm I sau khi chỉnh, hoặc bật Auto Keying.", "en": "The property is animated and you didn't key the change. Press I after editing, or turn on Auto Keying." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["animation/introduction.html", "animation/keyframes/index.html", "animation/keyframes/introduction.html", "animation/keyframes/editing.html", "animation/keyframes/keying_sets.html", "editors/timeline.html", "animation/actions.html"],
+  "related": ["graph-dope-sheet", "armature-rig"]
+ },
+ {
+  "id": "graph-dope-sheet",
+  "title": { "vi": "Dope Sheet, Graph Editor và NLA", "en": "Dope Sheet, Graph Editor and NLA" },
+  "summary": { "vi": "Dope Sheet để chỉnh thời gian, Graph Editor để chỉnh đường cong chuyển động, NLA để ghép các đoạn hoạt hình.", "en": "Dope Sheet for timing, Graph Editor for motion curves, NLA to layer animation clips." },
+  "intro": {
+   "vi": [
+    "Dope Sheet hiện mọi keyframe theo hàng, dễ chọn, dời, co giãn cả nhóm khóa để đổi nhịp. Đây là nơi chỉnh thời gian (timing). Graph Editor hiện mỗi thuộc tính thành một đường F-Curve; độ dốc của đường là tốc độ, nên chỉnh tay cầm Bézier để có ease in/out, nảy, vọt.",
+    "Mặc định Blender nội suy kiểu Bézier nên chuyển động tự chậm đầu chậm cuối. T đổi kiểu nội suy (Constant, Linear, Bézier), V đổi kiểu tay cầm. Nonlinear Animation (NLA) xếp các Action thành dải để lặp, trộn và tái sử dụng, ví dụ đi bộ rồi chạy."
+   ],
+   "en": [
+    "The Dope Sheet shows every keyframe in rows, easy to select, move and scale in groups to change rhythm. That's where you fix timing. The Graph Editor shows each property as an F-curve; its slope is speed, so editing Bézier handles gives ease in/out, bounces and snaps.",
+    "Blender interpolates with Bézier by default, so motion eases in and out. T changes interpolation (Constant, Linear, Bézier), V changes handle types. Nonlinear Animation (NLA) arranges actions as strips to loop, blend and reuse them, such as a walk followed by a run."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "F-Curve", "en": "F-curves" }, "d": { "vi": "Đường giá trị theo thời gian của một thuộc tính, ví dụ X Location.", "en": "The value-over-time curve of one property, e.g. X Location." } },
+   { "t": { "vi": "Nội suy và Easing", "en": "Interpolation and easing" }, "d": { "vi": "Constant cho hoạt hình giật kiểu stop-motion, Linear cho chuyển động đều máy móc.", "en": "Constant for stepped stop-motion looks, Linear for even mechanical motion." } },
+   { "t": { "vi": "F-Curve Modifier", "en": "F-curve modifiers" }, "d": { "vi": "Cycles để lặp, Noise để rung tự nhiên, áp lên đường cong mà không thêm khóa.", "en": "Cycles to loop, Noise for natural shake, applied to the curve without extra keys." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Chỉnh nhịp", "en": "Fix timing" }, "d": { "vi": "Dope Sheet: chọn khóa, G để dời, S để giãn quanh khung hiện tại.", "en": "Dope Sheet: select keys, G to move, S to scale around the current frame." } },
+   { "t": { "vi": "Chỉnh độ mượt", "en": "Polish the motion" }, "d": { "vi": "Graph Editor: Home để thấy hết, kéo tay cầm, T đổi nội suy.", "en": "Graph Editor: Home to frame all, drag handles, T for interpolation." } },
+   { "t": { "vi": "Lặp vô hạn", "en": "Loop forever" }, "d": { "vi": "Thêm F-Curve Modifier ‣ Cycles cho đường cong.", "en": "Add an F-curve modifier ‣ Cycles to the curve." } }
+  ],
+  "keys": [
+   { "keys": "T", "action": { "vi": "Kiểu nội suy", "en": "Interpolation mode" } },
+   { "keys": "V", "action": { "vi": "Kiểu tay cầm", "en": "Handle type" } },
+   { "keys": "Ctrl + Tab", "action": { "vi": "Đổi Dope Sheet ↔ Graph Editor", "en": "Toggle Dope Sheet ↔ Graph Editor" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Vật trôi quá đích rồi quay lại?", "en": "Object overshoots then comes back?" }, "a": { "vi": "Tay cầm Bézier vọt quá. Đặt tay cầm Auto Clamped (V) hoặc chỉnh tay.", "en": "Bézier handles overshoot. Set handles to Auto Clamped (V) or adjust by hand." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["animation/animation_editors.html", "editors/dope_sheet/index.html", "editors/dope_sheet/introduction.html", "editors/graph_editor/index.html", "editors/graph_editor/fcurves/introduction.html", "editors/graph_editor/fcurves/editing.html", "editors/graph_editor/fcurves/modifiers.html", "editors/nla/index.html"],
+  "related": ["keyframe-timeline"]
+ },
+ {
+  "id": "armature-rig",
+  "title": { "vi": "Armature, Pose và Skinning", "en": "Armatures, posing and skinning" },
+  "summary": { "vi": "Xương điều khiển lưới: dựng armature, gắn lưới bằng Automatic Weights, tạo dáng trong Pose Mode, và Rigify để có rig hoàn chỉnh.", "en": "Bones drive the mesh: build an armature, bind with automatic weights, pose in Pose Mode, and use Rigify for a full rig." },
+  "intro": {
+   "vi": [
+    "Armature là đối tượng gồm các xương (bone). Trong Edit Mode của armature bạn dựng và đặt xương vào trong lưới; trong Pose Mode bạn xoay xương để tạo dáng và đặt khóa. Lưới đi theo xương nhờ Armature Modifier và các vertex group mang tên xương.",
+    "Cách nhanh nhất để gắn: chọn lưới, rồi Shift chọn armature, Ctrl + P ‣ With Automatic Weights. Blender tự tính trọng số; vùng khớp thường cần chỉnh thêm bằng Weight Paint. Với người, Rigify (add-on có sẵn) sinh rig đầy đủ với điều khiển IK/FK từ một bộ xương mẫu."
+   ],
+   "en": [
+    "An armature is an object made of bones. In the armature's Edit Mode you build bones and place them inside the mesh; in Pose Mode you rotate bones to pose and key them. The mesh follows through the Armature modifier and vertex groups named after the bones.",
+    "Fastest binding: select the mesh, then Shift-select the armature, Ctrl + P ‣ With Automatic Weights. Blender computes the weights; joints usually need touch-ups in Weight Paint. For humans, Rigify (a bundled add-on) generates a full rig with IK/FK controls from a template skeleton."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Head, Tail, Roll", "en": "Head, tail, roll" }, "d": { "vi": "Đầu, đuôi và góc xoay quanh trục dọc của xương. Roll sai làm xương xoay lệch hướng.", "en": "A bone's start, end and twist around its length. Wrong roll makes bones rotate oddly." } },
+   { "t": { "vi": "Bone Parent và Chain", "en": "Bone parents and chains" }, "d": { "vi": "E trong Edit Mode đùn xương con nối tiếp; xương con đi theo xương cha.", "en": "E in Edit Mode extrudes a connected child; children follow their parent." } },
+   { "t": { "vi": "Rest Pose", "en": "Rest pose" }, "d": { "vi": "Tư thế gốc khi gắn lưới. Alt + G/R/S trong Pose Mode đưa xương về rest pose.", "en": "The pose at binding time. Alt + G/R/S in Pose Mode returns bones to rest." } },
+   { "t": { "vi": "IK", "en": "Inverse kinematics" }, "d": { "vi": "Constraint IK cho phép kéo bàn tay/chân và cả chuỗi xương tự xoay theo.", "en": "An IK constraint lets you move a hand or foot and the chain bends to follow." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Dựng xương", "en": "Build bones" }, "d": { "vi": "Shift + A ‣ Armature, Tab, E đùn các xương theo tay chân; bật In Front để thấy xuyên lưới.", "en": "Shift + A ‣ Armature, Tab, E to extrude along the limbs; enable In Front to see through the mesh." } },
+   { "t": { "vi": "Gắn lưới", "en": "Bind" }, "d": { "vi": "Lưới, rồi armature, Ctrl + P ‣ With Automatic Weights.", "en": "Mesh, then armature, Ctrl + P ‣ With Automatic Weights." } },
+   { "t": { "vi": "Tạo dáng", "en": "Pose" }, "d": { "vi": "Chọn armature, Ctrl + Tab vào Pose Mode, R xoay xương, I đặt khóa.", "en": "Select the armature, Ctrl + Tab into Pose Mode, R to rotate, I to key." } }
+  ],
+  "keys": [
+   { "keys": "Ctrl + Tab", "action": { "vi": "Pose Mode (khi chọn armature)", "en": "Pose Mode (armature selected)" } },
+   { "keys": "E", "action": { "vi": "Đùn xương", "en": "Extrude bone" } },
+   { "keys": "Ctrl + R", "action": { "vi": "Chỉnh Roll trong Edit Mode", "en": "Roll in Edit Mode" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Automatic Weights báo lỗi “Bone Heat Weighting failed”?", "en": "“Bone Heat Weighting failed” error?" }, "a": { "vi": "Lưới có phần chồng, hở hoặc quá nhỏ. Merge by Distance, Apply Scale, hoặc tạm phóng to cả lưới và xương.", "en": "The mesh has overlaps, holes or is tiny. Merge by Distance, apply scale, or temporarily scale both up." } },
+   { "q": { "vi": "Xoay xương mà một phần lưới không theo?", "en": "Part of the mesh ignores a bone?" }, "a": { "vi": "Vùng đó chưa có trọng số cho xương ấy. Sửa trong Weight Paint.", "en": "That area has no weight for that bone. Fix it in Weight Paint." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["animation/armatures/index.html", "animation/armatures/introduction.html", "animation/armatures/structure.html", "animation/armatures/bones/index.html", "animation/armatures/posing/index.html", "animation/armatures/skinning/index.html", "addons/rigify/index.html", "addons/rigify/basics.html"],
+  "related": ["constraint-driver", "ve-texture-vertex-weight", "keyframe-timeline"]
+ },
+ {
+  "id": "constraint-driver",
+  "title": { "vi": "Constraint, Driver và Shape Key", "en": "Constraints, drivers and shape keys" },
+  "summary": { "vi": "Ba cách tự động hóa chuyển động: ràng buộc vật theo vật khác, cho một giá trị điều khiển giá trị khác, và biến dạng lưu sẵn.", "en": "Three ways to automate motion: tie objects to others, let one value drive another, and stored deformations." },
+  "intro": {
+   "vi": [
+    "Constraint giới hạn hoặc điều khiển biến đổi của đối tượng hay xương: Track To (luôn nhìn về một vật, hợp với camera), Copy Location/Rotation, Child Of (cầm nắm đổi tay), Limit Rotation, IK… Chúng xếp chồng trong tab Constraints và chạy từ trên xuống như modifier.",
+    "Driver nối một thuộc tính với thuộc tính khác bằng biểu thức: xoay núm thì cửa mở, bánh xe tự quay theo quãng đường. Shape Key lưu các dạng biến đổi của lưới (cười, nháy mắt, phồng) và trộn bằng giá trị 0–1, thường được driver hoặc keyframe điều khiển."
+   ],
+   "en": [
+    "Constraints limit or drive an object's or bone's transforms: Track To (always look at something, great for cameras), Copy Location/Rotation, Child Of (hand-offs), Limit Rotation, IK… They stack in the Constraints tab and evaluate top to bottom like modifiers.",
+    "Drivers link one property to another with an expression: turn a knob and a door opens, wheels spin with distance traveled. Shape keys store mesh deformations (smile, blink, bulge) and mix them with 0–1 values, often controlled by drivers or keyframes."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Nhóm Constraint", "en": "Constraint groups" }, "d": { "vi": "Motion Tracking, Transform, Tracking, Relationship, theo cách chia của manual.", "en": "Motion Tracking, Transform, Tracking, Relationship, as the manual groups them." } },
+   { "t": { "vi": "Influence", "en": "Influence" }, "d": { "vi": "Mỗi constraint có thanh Influence 0–1, đặt khóa được để bật tắt mượt.", "en": "Each constraint has a 0–1 influence you can keyframe to blend it on and off." } },
+   { "t": { "vi": "Basis", "en": "Basis" }, "d": { "vi": "Shape Key đầu tiên là dạng gốc; các key khác là chênh lệch so với Basis.", "en": "The first shape key is the rest shape; others are offsets from Basis." } },
+   { "t": { "vi": "Thêm driver nhanh", "en": "Quick drivers" }, "d": { "vi": "Chuột phải lên trường ‣ Copy as New Driver ở nguồn, rồi Paste Driver ở đích.", "en": "Right-click the source field ‣ Copy as New Driver, then Paste Driver on the target." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Camera bám mục tiêu", "en": "Camera follows a target" }, "d": { "vi": "Thêm Empty, chọn camera, Object Constraint ‣ Track To ‣ Target = Empty.", "en": "Add an Empty, select the camera, Object Constraint ‣ Track To ‣ Target = Empty." } },
+   { "t": { "vi": "Biểu cảm khuôn mặt", "en": "Facial expression" }, "d": { "vi": "Object Data ‣ Shape Keys: + Basis, + Smile; Edit Mode chỉnh dạng Smile; kéo Value để trộn.", "en": "Object Data ‣ Shape Keys: + Basis, + Smile; shape it in Edit Mode; drag Value to mix." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Driver ngừng chạy, ô chuyển màu đỏ?", "en": "Driver stopped, field turned red?" }, "a": { "vi": "Biểu thức Python bị chặn vì Auto Run Scripts tắt, hoặc đường dẫn biến sai. Xem trang Troubleshooting của Drivers.", "en": "Python expressions are blocked because Auto Run Scripts is off, or a variable path is wrong. See the Drivers troubleshooting page." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["animation/constraints/index.html", "animation/constraints/introduction.html", "animation/constraints/interface/index.html", "animation/drivers/index.html", "animation/drivers/introduction.html", "animation/drivers/troubleshooting.html", "animation/shape_keys/index.html", "animation/shape_keys/introduction.html", "animation/shape_keys/workflow.html"],
+  "related": ["armature-rig", "keyframe-timeline"]
+ }
+]

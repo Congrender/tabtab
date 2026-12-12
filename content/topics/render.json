@@ -1,0 +1,141 @@
+[
+ {
+  "id": "eevee-cycles",
+  "title": { "vi": "EEVEE, Cycles và Workbench", "en": "EEVEE, Cycles and Workbench" },
+  "summary": { "vi": "Ba engine render của Blender, khi nào dùng cái nào, và các thiết lập chính: sampling, khử nhiễu, GPU.", "en": "Blender's three render engines, when to use each, and the key settings: sampling, denoising, GPU." },
+  "intro": {
+   "vi": [
+    "EEVEE là engine thời gian thực: nhanh, hợp xem trước, motion graphics và phong cách stylized; từ bản 4.2 (EEVEE Next) có raytracing và đổ bóng tốt hơn nhiều. Cycles là engine path tracing: ánh sáng tính vật lý nên đẹp và chính xác hơn nhưng chậm hơn và có nhiễu. Workbench chỉ để xem lưới, dựng bố cục.",
+    "Chọn engine ở Properties ‣ Render. Với Cycles, bật GPU trong Preferences ‣ System và chọn Device: GPU Compute. Số Samples và Denoise quyết định chất lượng và thời gian; Noise Threshold cho phép dừng sớm ở vùng đã sạch."
+   ],
+   "en": [
+    "EEVEE is the real-time engine: fast, great for previews, motion graphics and stylized looks; since 4.2 (EEVEE Next) it has raytracing and much better shadows. Cycles is the path tracer: physically based light, more accurate and beautiful but slower and noisy. Workbench is only for viewing geometry and layout.",
+    "Choose the engine in Properties ‣ Render. For Cycles, enable your GPU in Preferences ‣ System and set Device to GPU Compute. Samples and Denoise decide quality and time; Noise Threshold stops early where the image is already clean."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Samples", "en": "Samples" }, "d": { "vi": "Số lần lấy mẫu mỗi điểm ảnh. Viewport để thấp, Render để cao hơn.", "en": "Samples per pixel. Keep the viewport low and the render higher." } },
+   { "t": { "vi": "Denoise", "en": "Denoising" }, "d": { "vi": "OpenImageDenoise hoặc OptiX khử nhiễu, cho phép dùng ít samples hơn.", "en": "OpenImageDenoise or OptiX removes noise so you can use fewer samples." } },
+   { "t": { "vi": "Light Paths", "en": "Light paths" }, "d": { "vi": "Số lần ánh sáng nảy (bounces). Kính, nước cần Transmission bounces cao.", "en": "How many times light bounces. Glass and water need more transmission bounces." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Xem trước", "en": "Preview" }, "d": { "vi": "Dùng EEVEE hoặc Rendered viewport với Cycles samples thấp.", "en": "Use EEVEE, or a Rendered viewport with low Cycles samples." } },
+   { "t": { "vi": "Render ảnh", "en": "Render a still" }, "d": { "vi": "F12. Cửa sổ Image hiện kết quả; Image ‣ Save As để lưu.", "en": "F12. The image window shows it; Image ‣ Save As to save." } }
+  ],
+  "keys": [
+   { "keys": "F12", "action": { "vi": "Render ảnh", "en": "Render image" } },
+   { "keys": "Ctrl + F12", "action": { "vi": "Render hoạt hình", "en": "Render animation" } },
+   { "keys": "F11", "action": { "vi": "Xem lại kết quả render", "en": "Show last render" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Cycles chỉ chạy CPU dù có card đồ họa?", "en": "Cycles uses only the CPU despite a GPU?" }, "a": { "vi": "Bật CUDA/OptiX/HIP/Metal trong Preferences ‣ System, rồi đặt Device = GPU Compute ở tab Render.", "en": "Enable CUDA/OptiX/HIP/Metal in Preferences ‣ System, then set Device to GPU Compute in Render." } },
+   { "q": { "vi": "Ảnh render đen?", "en": "Render is black?" }, "a": { "vi": "Không có camera active, đèn quá yếu, hoặc vật bị tắt render (biểu tượng máy ảnh trong Outliner).", "en": "No active camera, lights too weak, or objects disabled for render (camera icon in the Outliner)." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["render/introduction.html", "render/render_engines.html", "render/eevee/index.html", "render/cycles/index.html", "render/cycles/render_settings/index.html", "render/cycles/gpu_rendering.html", "render/cycles/optimizations/reducing_noise.html", "render/workbench/index.html"],
+  "related": ["vat-lieu-shader", "anh-sang-camera", "xuat-anh-mau"]
+ },
+ {
+  "id": "vat-lieu-shader",
+  "title": { "vi": "Vật liệu, Shader node và UV", "en": "Materials, shader nodes and UVs" },
+  "summary": { "vi": "Principled BSDF, Shader Editor, texture ảnh và UV unwrap, Node Wrangler để làm nhanh.", "en": "Principled BSDF, the Shader Editor, image textures and UV unwrapping, Node Wrangler for speed." },
+  "intro": {
+   "vi": [
+    "Vật liệu quyết định bề mặt trông thế nào: màu, độ nhám, kim loại, trong suốt. Trong Blender vật liệu là một mạng node trong Shader Editor (workspace Shading). Hầu hết bắt đầu từ Principled BSDF, một shader “tất cả trong một” theo chuẩn PBR, nối vào Material Output.",
+    "Để dán ảnh texture lên mesh cần UV: trải bề mặt 3D phẳng ra 2D như mở hộp giấy. Đánh dấu seam (đường cắt), U ‣ Unwrap, chỉnh trong UV Editor. Add-on Node Wrangler có sẵn giúp nối node nhanh, ví dụ Ctrl + Shift + T nạp một bộ texture PBR."
+   ],
+   "en": [
+    "Materials decide how a surface looks: color, roughness, metal, transparency. In Blender a material is a node network in the Shader Editor (Shading workspace). Most start from Principled BSDF, an all-in-one PBR shader, connected to Material Output.",
+    "Putting an image on a mesh needs UVs: flattening the 3D surface into 2D like unfolding a box. Mark seams, U ‣ Unwrap, refine in the UV Editor. The bundled Node Wrangler add-on speeds up wiring, e.g. Ctrl + Shift + T loads a PBR texture set."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Principled BSDF", "en": "Principled BSDF" }, "d": { "vi": "Base Color, Metallic, Roughness, IOR, Transmission, Emission… đủ cho phần lớn vật liệu thực tế.", "en": "Base Color, Metallic, Roughness, IOR, Transmission, Emission… covers most real materials." } },
+   { "t": { "vi": "Color Space", "en": "Color space" }, "d": { "vi": "Ảnh màu để sRGB; bản đồ Roughness, Normal, Metallic để Non-Color.", "en": "Color images use sRGB; roughness, normal and metallic maps use Non-Color." } },
+   { "t": { "vi": "Material Slot", "en": "Material slots" }, "d": { "vi": "Một mesh có nhiều vật liệu; trong Edit Mode chọn mặt rồi Assign.", "en": "A mesh can hold several materials; in Edit Mode select faces and Assign." } },
+   { "t": { "vi": "Seam", "en": "Seams" }, "d": { "vi": "Đặt seam ở chỗ khuất; Smart UV Project cho vật cứng khi cần nhanh.", "en": "Hide seams in unseen places; Smart UV Project is a quick option for hard-surface objects." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Tạo vật liệu", "en": "Create a material" }, "d": { "vi": "Workspace Shading, chọn vật, New. Chỉnh Base Color và Roughness.", "en": "Shading workspace, select the object, New. Adjust Base Color and Roughness." } },
+   { "t": { "vi": "Trải UV", "en": "Unwrap" }, "d": { "vi": "Edit Mode, chọn cạnh, Ctrl + E ‣ Mark Seam, A, U ‣ Unwrap.", "en": "Edit Mode, select edges, Ctrl + E ‣ Mark Seam, A, U ‣ Unwrap." } },
+   { "t": { "vi": "Thêm texture", "en": "Add a texture" }, "d": { "vi": "Shift + A ‣ Texture ‣ Image Texture, mở ảnh, nối Color vào Base Color.", "en": "Shift + A ‣ Texture ‣ Image Texture, open the image, connect Color to Base Color." } }
+  ],
+  "keys": [
+   { "keys": "U", "action": { "vi": "Menu UV", "en": "UV menu" } },
+   { "keys": "Ctrl + Shift + T", "action": { "vi": "Node Wrangler: nạp bộ texture PBR", "en": "Node Wrangler: add PBR texture set" } },
+   { "keys": "Ctrl + T", "action": { "vi": "Node Wrangler: thêm Mapping + Coordinate", "en": "Node Wrangler: add mapping + coordinates" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Vật liệu màu hồng tím?", "en": "Material is bright pink?" }, "a": { "vi": "Ảnh texture bị mất đường dẫn. File ‣ External Data ‣ Find Missing Files.", "en": "A texture image is missing. File ‣ External Data ‣ Find Missing Files." } },
+   { "q": { "vi": "Texture bị kéo giãn?", "en": "Texture stretched?" }, "a": { "vi": "UV chưa trải hoặc sai tỉ lệ. Apply Scale rồi Unwrap lại; xem lưới UV bằng ảnh checker.", "en": "UVs are missing or skewed. Apply scale and unwrap again; check with a checker image." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["render/materials/index.html", "render/materials/introduction.html", "render/materials/assignment.html", "render/shader_nodes/index.html", "render/shader_nodes/introduction.html", "render/shader_nodes/shader/principled.html", "render/shader_nodes/textures/image.html", "modeling/meshes/uv/index.html", "modeling/meshes/uv/unwrapping/index.html", "modeling/meshes/uv/unwrapping/seams.html", "addons/node_wrangler.html"],
+  "related": ["eevee-cycles", "ve-texture-vertex-weight"]
+ },
+ {
+  "id": "anh-sang-camera",
+  "title": { "vi": "Ánh sáng, World và Camera", "en": "Lights, world and cameras" },
+  "summary": { "vi": "Bốn loại đèn, ánh sáng môi trường HDRI, Light Linking, camera, tiêu cự và độ sâu trường ảnh.", "en": "The four light types, HDRI world lighting, light linking, cameras, focal length and depth of field." },
+  "intro": {
+   "vi": [
+    "Blender có bốn loại đèn: Point (bóng đèn), Sun (mặt trời, chỉ hướng quan trọng), Spot (đèn rọi) và Area (đèn tấm mềm, hợp chụp sản phẩm). Đèn đo bằng Watt; Sun đo bằng độ rọi. Ngoài ra vật có Emission cũng phát sáng. World là nền và ánh sáng môi trường, dùng ảnh HDRI cho phản chiếu chân thực.",
+    "Camera là con mắt của ảnh render; Numpad 0 nhìn qua camera, Ctrl + Alt + Numpad 0 đưa camera về góc nhìn hiện tại. Focal Length nhỏ cho góc rộng, lớn cho chân dung; bật Depth of Field và chọn Focus Object để làm mờ hậu cảnh."
+   ],
+   "en": [
+    "Blender has four light types: Point (a bulb), Sun (only direction matters), Spot and Area (soft panels, great for product shots). Lights use watts; the sun uses irradiance. Emissive materials also light the scene. The World is the background and ambient light; HDRI images give realistic reflections.",
+    "The camera is your render's eye; Numpad 0 looks through it, Ctrl + Alt + Numpad 0 snaps it to your current view. Short focal lengths give wide shots, long ones portraits; enable Depth of Field with a focus object to blur the background."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Bố cục ba điểm sáng", "en": "Three-point lighting" }, "d": { "vi": "Key (chính), Fill (lấp bóng), Rim (viền tách nền). Bắt đầu với hai đèn Area.", "en": "Key, fill, rim. Start with two area lights." } },
+   { "t": { "vi": "Light Linking", "en": "Light linking" }, "d": { "vi": "Cho đèn chỉ chiếu (hoặc chỉ đổ bóng) lên một số vật.", "en": "Make a light illuminate, or cast shadows on, only certain objects." } },
+   { "t": { "vi": "Lock Camera to View", "en": "Lock Camera to View" }, "d": { "vi": "Sidebar (N) ‣ View: điều hướng viewport sẽ di chuyển camera theo.", "en": "Sidebar (N) ‣ View: navigating the viewport moves the camera." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Đặt camera", "en": "Frame the shot" }, "d": { "vi": "Điều hướng tới góc đẹp, Ctrl + Alt + Numpad 0.", "en": "Navigate to a nice view, Ctrl + Alt + Numpad 0." } },
+   { "t": { "vi": "Ánh sáng môi trường", "en": "World light" }, "d": { "vi": "World ‣ Color ‣ Environment Texture, mở ảnh .hdr/.exr.", "en": "World ‣ Color ‣ Environment Texture, open an .hdr/.exr." } },
+   { "t": { "vi": "Thêm đèn chính", "en": "Add a key light" }, "d": { "vi": "Shift + A ‣ Light ‣ Area, xoay hướng vào vật, tăng Power.", "en": "Shift + A ‣ Light ‣ Area, aim it at the subject, raise Power." } }
+  ],
+  "keys": [
+   { "keys": "Numpad 0", "action": { "vi": "Nhìn qua camera", "en": "Camera view" } },
+   { "keys": "Ctrl + Alt + Numpad 0", "action": { "vi": "Camera theo góc nhìn hiện tại", "en": "Align camera to view" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Cảnh quá tối dù đã thêm đèn?", "en": "Scene too dark despite lights?" }, "a": { "vi": "Watt quá thấp so với kích thước cảnh; vật lớn cần đèn mạnh hơn. Kiểm tra cả Exposure trong Color Management.", "en": "Wattage is too low for the scene's scale. Check Exposure in Color Management too." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["render/lights/index.html", "render/lights/light_object.html", "render/lights/light_linking.html", "render/lights/world.html", "render/cameras.html", "editors/3dview/navigate/camera_view.html"],
+  "related": ["eevee-cycles", "xuat-anh-mau"]
+ },
+ {
+  "id": "xuat-anh-mau",
+  "title": { "vi": "Xuất ảnh, video và quản lý màu", "en": "Output, video and color management" },
+  "summary": { "vi": "Độ phân giải, định dạng tệp, render hoạt hình thành chuỗi ảnh, View Transform AgX và Look, View Layer và Pass.", "en": "Resolution, file formats, rendering animation to image sequences, the AgX view transform and looks, view layers and passes." },
+  "intro": {
+   "vi": [
+    "Output Properties đặt độ phân giải, khoảng khung hình, fps, thư mục xuất và định dạng. Với hoạt hình nên xuất chuỗi ảnh PNG hoặc OpenEXR rồi ghép video sau: nếu máy dừng giữa chừng, bạn không mất các khung đã xong.",
+    "Color Management (tab Render) quyết định cách màu tuyến tính trong cảnh được hiển thị. View Transform mặc định AgX xử lý vùng sáng mạnh mềm mại hơn Standard; Look chỉnh tương phản. View Layer và Render Pass tách ảnh thành nhiều lớp (bóng, phản chiếu, mask…) để chỉnh trong Compositor."
+   ],
+   "en": [
+    "Output Properties set resolution, frame range, fps, output folder and file format. For animation, render image sequences (PNG or OpenEXR) and assemble video afterwards: if rendering stops midway, finished frames aren't lost.",
+    "Color Management (Render tab) decides how the scene's linear colors are displayed. The default AgX view transform handles bright highlights more gracefully than Standard; Looks adjust contrast. View layers and render passes split the image into layers (shadows, reflections, masks…) to adjust in the Compositor."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Resolution %", "en": "Resolution %" }, "d": { "vi": "Thanh phần trăm dưới độ phân giải giúp render thử nhanh ở 50%.", "en": "The percentage slider under resolution makes quick 50% test renders." } },
+   { "t": { "vi": "OpenEXR", "en": "OpenEXR" }, "d": { "vi": "Định dạng giữ dải sáng rộng và nhiều pass, dùng cho hậu kỳ.", "en": "A format that keeps high dynamic range and multiple passes for post." } },
+   { "t": { "vi": "Standard và AgX", "en": "Standard vs AgX" }, "d": { "vi": "Dùng Standard khi cần màu đúng tuyệt đối (giao diện, đồ họa phẳng); AgX cho ảnh chân thực.", "en": "Use Standard for exact colors (UI, flat graphics); AgX for photoreal images." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Thiết lập xuất", "en": "Set up output" }, "d": { "vi": "Output Properties: độ phân giải, fps, thư mục, PNG.", "en": "Output Properties: resolution, fps, folder, PNG." } },
+   { "t": { "vi": "Render hoạt hình", "en": "Render the animation" }, "d": { "vi": "Ctrl + F12. Ghép chuỗi ảnh trong Video Sequencer hoặc phần mềm dựng.", "en": "Ctrl + F12. Assemble the sequence in the Video Sequencer or an editor." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Màu ảnh xuất ra khác trong Blender?", "en": "Exported colors differ from Blender?" }, "a": { "vi": "Phần mềm xem ảnh không áp View Transform. Với PNG, Blender đã áp sẵn; với EXR thì không, cần áp trong phần mềm hậu kỳ.", "en": "Viewers don't apply the view transform. PNG output has it baked in; EXR doesn't, so apply it in your compositing app." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["render/output/index.html", "render/output/properties/index.html", "render/output/properties/format.html", "render/output/properties/output.html", "render/output/animation.html", "render/color_management/index.html", "render/color_management/displays_views.html", "render/layers/index.html", "render/layers/passes.html"],
+  "related": ["eevee-cycles", "compositing"]
+ }
+]
