@@ -4,12 +4,35 @@ import { useRouter } from "next/navigation";
 import Fuse from "fuse.js";
 import type { Lang, SearchDoc } from "@/lib/types";
 import { t } from "@/lib/i18n";
+import { useManual, manualHref } from "@/lib/manual-data";
+import { useStore } from "@/lib/store";
+import groups from "@/content/reference-groups.json";
+
+/** window event that opens the search dialog (e.g. from the Overview search box) */
+export const openSearch = "tabtab:search";
+
+const CHAPTER: Record<string, { vi: string; en: string }> = Object.fromEntries(groups.flatMap((g) => g.chapters.map((c) => [c.id, c.title])));
 
 // Lets "dieu huong" match "điều hướng".
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
 
 export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lang; docs: SearchDoc[]; kinds: Record<SearchDoc["kind"], string>; onClose: () => void }) {
   const router = useRouter();
+  const visit = useStore((s) => s.visit);
+  const manual = useManual();
+  const manualDocs = useMemo<SearchDoc[]>(
+    () =>
+      (manual ?? []).map(([path, title, , parent]) => {
+        const ch = path.split("/")[0];
+        const crumbs = [CHAPTER[ch]?.[lang] ?? ch, parent >= 0 && manual![parent][3] >= 0 ? manual![parent][1] : ""].filter(Boolean).join(" › ");
+        return { kind: "manual", id: path, title, sub: `${crumbs} · ${path}`, href: manualHref(path) };
+      }),
+    [manual, lang]
+  );
+  const manualFuse = useMemo(
+    () => new Fuse(manualDocs.map((d) => ({ ...d, _t: fold(d.title), _s: fold(d.sub) })), { keys: [{ name: "_t", weight: 3 }, { name: "_s", weight: 1 }], threshold: 0.3, ignoreLocation: true }),
+    [manualDocs]
+  );
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -21,7 +44,12 @@ export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lan
       ),
     [docs]
   );
-  const results = useMemo(() => (q.trim() ? fuse.search(fold(q.trim()), { limit: 12 }).map((r) => r.item) : docs.filter((d) => d.kind === "help").slice(0, 6)), [q, fuse, docs]);
+  const results = useMemo(() => {
+    const k = fold(q.trim());
+    if (!k) return docs.filter((d) => d.kind === "help").slice(0, 6);
+    // App content first, then manual pages, so 2,400 manual titles never bury a lesson.
+    return [...fuse.search(k, { limit: 8 }).map((r) => r.item), ...manualFuse.search(k, { limit: 8 }).map((r) => r.item)];
+  }, [q, fuse, manualFuse, docs]);
 
   useEffect(() => {
     input.current?.focus();
@@ -35,6 +63,13 @@ export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lan
 
   const go = (d: SearchDoc) => {
     onClose();
+    if (d.kind === "manual") {
+      visit({ kind: "manual", id: d.id, title: d.title, href: d.href });
+      if (d.href.startsWith("http")) {
+        window.open(d.href, "_blank", "noopener");
+        return;
+      }
+    }
     router.push(d.href);
   };
 
@@ -69,7 +104,7 @@ export default function SearchDialog({ lang, docs, kinds, onClose }: { lang: Lan
           {q.trim() && results.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{t(lang, "search_empty")}</li>}
           {results.map((d, i) => (
             <li
-              key={d.kind + d.id}
+              key={d.kind + d.id + i}
               id={`sr-${i}`}
               role="option"
               aria-selected={i === sel}

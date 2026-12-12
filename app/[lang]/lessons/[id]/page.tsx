@@ -15,6 +15,7 @@ import Callout from "@/components/mdx/Callout";
 import Demo from "@/components/mdx/Demo";
 import { Quiz, Question, Option } from "@/components/mdx/Quiz";
 import LessonActions from "@/components/LessonActions";
+import TrackVisit from "@/components/TrackVisit";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -71,6 +72,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
   return (
     <article className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
       <div className="min-w-0">
+        <TrackVisit kind="lesson" id={lesson.id} title={`${lesson.id} · ${lesson.title[lang]}`} href={`/lessons/${lesson.id}/`} />
         <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link className="hover:text-ink" href={`/${lang}/path/#${mod.id}`}>
             {mod.id} · {mod.title[lang]}

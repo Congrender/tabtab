@@ -1,32 +1,36 @@
 "use client";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Moon, Search, Sun, Languages } from "lucide-react";
+import { Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
 import type { Lang, SearchDoc } from "@/lib/types";
 import { t } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
-import SearchDialog from "./SearchDialog";
-import ProgressBar from "./ProgressBar";
+import SearchDialog, { openSearch } from "./SearchDialog";
+import Sidebar from "./Sidebar";
 
 interface Props {
   lang: Lang;
   docs: SearchDoc[];
   kinds: Record<SearchDoc["kind"], string>;
-  totalLessons: number;
   lessonIds: string[];
+  children: React.ReactNode;
+  footer: React.ReactNode;
 }
 
-export default function Header({ lang, docs, kinds, totalLessons, lessonIds }: Props) {
+/** Hub shell: left sidebar (collapsible to icons), top bar with search, language and theme. */
+export default function Header({ lang, docs, kinds, lessonIds, children, footer }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const hydrated = useHydrated();
-  const completed = useStore((s) => s.completed);
+  const storedCollapsed = useStore((s) => s.navCollapsed);
   const setLang = useStore((s) => s.setLang);
+  const collapsed = hydrated && storedCollapsed;
   const [open, setOpen] = useState(false);
+  const [drawer, setDrawer] = useState(false);
   const [dark, setDark] = useState(true);
 
   useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  useEffect(() => setDrawer(false), [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -34,8 +38,13 @@ export default function Header({ lang, docs, kinds, totalLessons, lessonIds }: P
         setOpen((o) => !o);
       }
     };
+    const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(openSearch, onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(openSearch, onOpen);
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -53,69 +62,55 @@ export default function Header({ lang, docs, kinds, totalLessons, lessonIds }: P
     router.push(pathname.replace(/^\/(vi|en)(?=\/|$)/, `/${other}`) + (typeof window !== "undefined" ? window.location.hash : ""));
   };
 
-  const done = hydrated ? completed.filter((id) => lessonIds.includes(id)).length : 0;
-  const nav = [
-    { href: `/${lang}/`, label: t(lang, "nav_home") },
-    { href: `/${lang}/path/`, label: t(lang, "nav_path") },
-    { href: `/${lang}/modes/`, label: t(lang, "nav_modes") },
-    { href: `/${lang}/help/`, label: t(lang, "nav_help") },
-  ];
-
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <Link href={`/${lang}/`} className="flex shrink-0 items-center gap-2 font-bold" aria-label="TabTab">
-          <span className="kbd kbd-accent !h-7 !text-[13px]">Tab</span>
-          <span className="hidden text-lg sm:inline">TabTab</span>
-        </Link>
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-1 md:flex">
-          {nav.map((n) => {
-            const active = n.href === `/${lang}/` ? pathname === n.href || pathname === `/${lang}` : pathname.startsWith(n.href);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium ${active ? "bg-accent-soft text-accent-ink" : "text-muted hover:bg-hover hover:text-ink"}`}
-              >
-                {n.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            onClick={() => setOpen(true)}
-            className="flex h-9 items-center gap-2 rounded-md border border-line bg-raised px-3 text-sm text-muted hover:border-line-strong"
-            aria-label={t(lang, "search")}
-          >
-            <Search size={16} aria-hidden />
-            <span className="hidden lg:inline">{t(lang, "search")}</span>
-            <span className="hidden font-mono text-xs sm:inline">Ctrl K</span>
-          </button>
-          <div className="hidden w-28 flex-col gap-1 sm:flex" title={`${done}/${totalLessons} ${t(lang, "lessons_done")}`}>
-            <span className="text-[12px] font-semibold leading-[18px] text-muted">
-              {done}/{totalLessons} {t(lang, "lessons_done")}
-            </span>
-            <ProgressBar value={done} max={totalLessons} label={t(lang, "progress")} />
+    <div className={`min-h-dvh lg:grid ${collapsed ? "lg:grid-cols-[64px_minmax(0,1fr)]" : "lg:grid-cols-[248px_minmax(0,1fr)]"}`}>
+      <div className="hidden border-r border-line bg-raised lg:block">
+        <aside className="sticky top-0 h-dvh">
+          <Sidebar lang={lang} lessonIds={lessonIds} collapsed={collapsed} />
+        </aside>
+      </div>
+      {drawer && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div className="h-full w-[280px] max-w-[85vw] border-r border-line bg-raised">
+            <Sidebar lang={lang} lessonIds={lessonIds} collapsed={false} onNav={() => setDrawer(false)} />
           </div>
-          <button onClick={switchLang} className="flex h-9 items-center gap-1 rounded-md px-2 text-sm font-semibold text-muted hover:bg-hover hover:text-ink" aria-label={t(lang, "lang_switch")}>
-            <Languages size={16} aria-hidden />
-            {other.toUpperCase()}
-          </button>
-          <button onClick={toggleTheme} className="grid h-9 w-9 place-items-center rounded-md text-muted hover:bg-hover hover:text-ink" aria-label={t(lang, dark ? "theme_dark" : "theme_light")}>
-            {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
+          <button className="flex-1 bg-black/50" aria-label={t(lang, "nav_close")} onClick={() => setDrawer(false)}>
+            <X className="ml-auto mr-4 mt-4 text-white" aria-hidden />
           </button>
         </div>
+      )}
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+          <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:px-6">
+            <button className="-ml-2 grid h-10 w-10 place-items-center rounded-md hover:bg-hover lg:hidden" onClick={() => setDrawer(true)} aria-label={t(lang, "nav_open")}>
+              <Menu size={20} aria-hidden />
+            </button>
+            <button
+              onClick={() => setOpen(true)}
+              className="flex h-10 max-w-xl flex-1 items-center gap-2 rounded-md border border-line bg-raised px-3 text-sm text-muted hover:border-line-strong"
+              aria-label={t(lang, "search")}
+            >
+              <Search size={16} aria-hidden />
+              <span className="flex-1 truncate text-left">{t(lang, "search")}</span>
+              <span className="hidden font-mono text-xs sm:inline">Ctrl K</span>
+            </button>
+            <div className="ml-auto flex items-center gap-1">
+              <button onClick={switchLang} className="flex h-10 items-center gap-1 rounded-md px-2 text-sm font-semibold text-muted hover:bg-hover hover:text-ink" aria-label={t(lang, "lang_switch")}>
+                <Languages size={16} aria-hidden />
+                {other.toUpperCase()}
+              </button>
+              <button onClick={toggleTheme} className="grid h-10 w-10 place-items-center rounded-md text-muted hover:bg-hover hover:text-ink" aria-label={t(lang, dark ? "theme_dark" : "theme_light")}>
+                {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
+              </button>
+            </div>
+          </div>
+        </header>
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-6 sm:px-6">
+          {children}
+        </main>
+        {footer}
       </div>
-      <nav aria-label="Main mobile" className="flex gap-1 overflow-x-auto border-t border-line px-4 py-1 md:hidden">
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} className="shrink-0 rounded-md px-3 py-1 text-sm text-muted hover:bg-hover">
-            {n.label}
-          </Link>
-        ))}
-      </nav>
       {open && <SearchDialog lang={lang} docs={docs} kinds={kinds} onClose={() => setOpen(false)} />}
-    </header>
+    </div>
   );
 }

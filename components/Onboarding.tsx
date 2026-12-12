@@ -89,9 +89,14 @@ export default function Onboarding({ lang, tracks }: { lang: Lang; tracks: Track
         >
           {t(lang, last ? "ob_finish" : "ob_next")}
         </button>
-        <button type="button" onClick={skip} className="ml-auto text-sm text-link underline">
-          {t(lang, "ob_skip")}
-        </button>
+        <span className="ml-auto flex flex-wrap gap-x-4 gap-y-1">
+          <button type="button" onClick={() => skip(true)} className="text-sm text-link underline">
+            {t(lang, "ob_ref_only")}
+          </button>
+          <button type="button" onClick={() => skip()} className="text-sm text-link underline">
+            {t(lang, "ob_skip")}
+          </button>
+        </span>
       </div>
     </section>
   );
