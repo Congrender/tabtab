@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ManualIndex from "@/components/ManualIndex";
 import { getLessons } from "@/lib/content";
 import { groupStats, lessonsByPage, refGroups } from "@/lib/manual";
+import { getTopics, topicsByPage } from "@/lib/topics";
 import type { Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
 
@@ -12,5 +13,5 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/manual">):
 export default async function ManualPage({ params }: PageProps<"/[lang]/manual">) {
   const lang = (await params).lang as Lang;
   const lessonTitles = Object.fromEntries(getLessons(lang).map((l) => [l.id, l.title[lang]]));
-  return <ManualIndex lang={lang} groups={refGroups} stats={groupStats()} byPage={lessonsByPage()} lessonTitles={lessonTitles} />;
+  return <ManualIndex lang={lang} groups={refGroups} stats={groupStats()} byPage={lessonsByPage()} lessonTitles={lessonTitles} topicsByPage={topicsByPage()} topicTitles={Object.fromEntries(getTopics().map((x) => [x.id, x.title[lang]]))} />;
 }

@@ -8,6 +8,10 @@ import modesJson from "@/content/modes.json";
 import troubleJson from "@/content/troubleshooting.json";
 import type { Lang, LessonMeta, Module, SearchDoc, Track, Trouble } from "./types";
 import { t } from "./i18n";
+import { getTopics } from "./topics";
+
+/** The Mode & Editor map now lives inside this Topics page. */
+export const MODES_TOPIC = "che-do-editor";
 
 export { MANUAL_BASE } from "./manual-shared";
 const LESSON_DIR = path.join(process.cwd(), "content", "lessons");
@@ -57,10 +61,18 @@ export function searchDocs(lang: Lang): SearchDoc[] {
   for (const m of modules)
     docs.push({ kind: "module", id: m.id, title: `${m.id} · ${m.title[lang]}`, sub: `${m.blurb[lang]} · ${m.title[other]}`, href: `/${lang}/path/#${m.id}` });
   for (const m of modes.modes)
-    docs.push({ kind: "mode", id: m.id, title: m.name, sub: `${m.what[lang]} ${m.keys.join(" ")}`, href: `/${lang}/modes/#${m.id}` });
+    docs.push({ kind: "mode", id: m.id, title: m.name, sub: `${m.what[lang]} ${m.keys.join(" ")}`, href: `/${lang}/topics/${MODES_TOPIC}/` });
   for (const g of modes.editorGroups)
     for (const e of g.editors)
-      docs.push({ kind: "mode", id: e.name, title: e.name, sub: e.what[lang], href: `/${lang}/modes/#editors` });
+      docs.push({ kind: "mode", id: e.name, title: e.name, sub: e.what[lang], href: `/${lang}/topics/${MODES_TOPIC}/` });
+  for (const x of getTopics())
+    docs.push({
+      kind: "topic",
+      id: x.id,
+      title: x.title[lang],
+      sub: [x.summary[lang], x.title[other], x.concepts.map((c) => c.t[lang]).join(", "), (x.keys ?? []).map((k) => k.keys).join(" ")].join(" · "),
+      href: `/${lang}/topics/${x.id}/`,
+    });
   for (const h of troubles)
     docs.push({ kind: "help", id: h.id, title: h.q[lang], sub: `${h.a[lang]} ${h.keys.join(" ")} · ${h.q[other]}`, href: `/${lang}/help/#${h.id}` });
   return docs;
@@ -72,4 +84,5 @@ export const kindLabel = (lang: Lang) => ({
   mode: lang === "vi" ? "Mode/Editor" : "Mode/Editor",
   help: t(lang, "nav_help"),
   manual: "Manual",
+  topic: t(lang, "topics_eyebrow"),
 });

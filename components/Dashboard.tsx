@@ -46,7 +46,7 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
   const upcoming = next ? mine.slice(mine.indexOf(next) + 1, mine.indexOf(next) + 3) : [];
   const statOf = (id: string) => stats.find((s) => s.id === id)!;
   const totalPages = stats.reduce((s, x) => s + x.pages, 0);
-  const totalTaught = stats.reduce((s, x) => s + x.taught, 0);
+  const totalTaught = stats.reduce((s, x) => s + x.taught + x.explained, 0);
 
   const learn = (
     <section aria-labelledby="ov-learn" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -138,13 +138,14 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
         {groups.map((g) => {
           const s = statOf(g.id);
           return (
-            <Link key={g.id} href={`/${lang}/manual/#${g.id}`} className="group flex flex-col rounded-lg border border-line bg-raised p-4 hover:border-line-strong">
+            <Link key={g.id} href={s.topics ? `/${lang}/topics/#${g.id}` : `/${lang}/manual/#${g.id}`} className="group flex flex-col rounded-lg border border-line bg-raised p-4 hover:border-line-strong">
               <span className="flex items-center gap-2 font-semibold group-hover:text-accent-ink">
                 <Icon name={g.icon} size={18} className="shrink-0 text-accent-ink" />
                 {g.title[lang]}
               </span>
               <span className="mt-1 flex-1 text-sm leading-[22px] text-muted">{g.blurb[lang]}</span>
-              <span className="mt-3 flex gap-3 text-[12px] text-muted">
+              <span className="mt-3 flex flex-wrap gap-x-3 text-[12px] text-muted">
+                {s.topics > 0 && <span className="text-link">{s.topics} {t(lang, "ov_topics")}</span>}
                 <span>{nf(s.pages)} {t(lang, "ov_pages")}</span>
                 {s.lessons > 0 && (
                   <span className="flex items-center gap-1 text-accent-ink">
@@ -169,15 +170,17 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
         {groups.map((g) => {
           const s = statOf(g.id);
           const pct = s.pages ? (s.taught / s.pages) * 100 : 0;
+          const pctX = s.pages ? (s.explained / s.pages) * 100 : 0;
           return (
             <li key={g.id}>
               <Link href={`/${lang}/manual/#${g.id}`} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm hover:text-accent-ink sm:grid-cols-[12rem_1fr_6rem]">
                 <span className="truncate">{g.title[lang]}</span>
-                <span className="h-2.5 overflow-hidden rounded-full bg-sunken" role="img" aria-label={`${s.taught}/${s.pages}`}>
-                  <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.max(pct, s.taught ? 1.5 : 0)}%` }} />
+                <span className="flex h-2.5 overflow-hidden rounded-full bg-sunken" role="img" aria-label={`${s.taught} + ${s.explained} / ${s.pages}`}>
+                  <span className="block h-full bg-accent" style={{ width: `${Math.max(pct, s.taught ? 1.5 : 0)}%` }} />
+                  <span className="block h-full bg-select" style={{ width: `${Math.max(pctX, s.explained ? 1.5 : 0)}%` }} />
                 </span>
                 <span className="text-right font-mono text-[12px] text-muted">
-                  {s.taught}/{nf(s.pages)}
+                  {nf(s.taught + s.explained)}/{nf(s.pages)}
                 </span>
               </Link>
             </li>
@@ -186,6 +189,7 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
       </ul>
       <p className="mt-4 flex flex-wrap gap-4 text-[12px] text-muted">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-accent" />{t(lang, "ov_cover_taught")}</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-select" />{t(lang, "ov_cover_explained")}</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-sunken ring-1 ring-line" />{t(lang, "ov_cover_manual")}</span>
       </p>
     </section>
@@ -204,7 +208,7 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
               const cls = "flex items-center gap-3 rounded-md border border-line bg-raised px-3 py-2.5 text-sm hover:border-line-strong";
               const body = (
                 <>
-                  <span className="rounded-sm bg-sunken px-1.5 text-[11px] font-semibold leading-[18px] text-muted">{r.kind === "lesson" ? t(lang, "ov_lessons") : "Manual"}</span>
+                  <span className="rounded-sm bg-sunken px-1.5 text-[11px] font-semibold leading-[18px] text-muted">{r.kind === "lesson" ? t(lang, "ov_lessons") : r.kind === "page" ? t(lang, "topics_eyebrow") : "Manual"}</span>
                   <span className="flex-1 truncate">{r.title}</span>
                   {external && <ExternalLink size={14} className="text-muted" aria-hidden />}
                 </>

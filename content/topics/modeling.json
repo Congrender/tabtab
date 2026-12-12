@@ -1,0 +1,253 @@
+[
+ {
+  "id": "mesh-edit-mode",
+  "title": { "vi": "Mesh, Edit Mode và cách chọn", "en": "Meshes, Edit Mode and selection" },
+  "summary": { "vi": "Vào Edit Mode, chuyển giữa chọn đỉnh, cạnh, mặt và các cách chọn nhanh: loop, ring, linked, more/less.", "en": "Entering Edit Mode, switching vertex/edge/face select and quick selections: loops, rings, linked, more/less." },
+  "intro": {
+   "vi": [
+    "Mesh là loại đối tượng dựng hình chính của Blender, gồm đỉnh, cạnh và mặt. Tab vào Edit Mode để sửa trực tiếp các thành phần này; mọi công cụ dựng hình như Extrude, Bevel, Loop Cut đều làm việc ở đây.",
+    "Phím 1, 2, 3 trên hàng số đổi chế độ chọn Vertex, Edge, Face. Chọn đúng thứ mới làm nhanh được: Alt + chuột trái chọn cả vòng cạnh (loop), Ctrl + Alt + chuột trái chọn vòng ngang (ring), L chọn cả khối liền dưới chuột, Ctrl + Numpad +/− nới rộng hay thu hẹp vùng chọn."
+   ],
+   "en": [
+    "A mesh is Blender's main modeling object, made of vertices, edges and faces. Tab into Edit Mode to edit them directly; every modeling tool such as Extrude, Bevel and Loop Cut works here.",
+    "Keys 1, 2, 3 on the number row switch vertex, edge and face select. Selecting well is half the job: Alt-click selects an edge loop, Ctrl + Alt-click an edge ring, L the connected piece under the mouse, Ctrl + Numpad +/− grows or shrinks the selection."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Ba chế độ chọn", "en": "Three select modes" }, "d": { "vi": "Shift + 1/2/3 bật nhiều chế độ cùng lúc.", "en": "Shift + 1/2/3 enables several at once." } },
+   { "t": { "vi": "Edge Loop và Edge Ring", "en": "Edge loops and rings" }, "d": { "vi": "Loop chạy dọc theo các cạnh nối tiếp; Ring là các cạnh song song cắt ngang. Lưới toàn quad thì loop chạy trọn vòng.", "en": "A loop follows connected edges; a ring is the parallel edges across. Clean quads make loops go all the way round." } },
+   { "t": { "vi": "Ẩn để làm việc", "en": "Hide to work" }, "d": { "vi": "H ẩn phần chọn, Shift + H ẩn phần còn lại, Alt + H hiện lại tất cả.", "en": "H hides the selection, Shift + H hides the rest, Alt + H reveals all." } },
+   { "t": { "vi": "Select Similar và Checker", "en": "Select Similar and Checker" }, "d": { "vi": "Shift + G chọn các phần giống nhau (cùng độ dài, cùng hướng…). Select ‣ Checker Deselect bỏ chọn xen kẽ.", "en": "Shift + G selects similar elements (same length, direction…). Select ‣ Checker Deselect alternates." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Vào Edit Mode", "en": "Enter Edit Mode" }, "d": { "vi": "Chọn đối tượng, Tab. Alt + A bỏ chọn tất cả trước khi bắt đầu.", "en": "Select the object, Tab. Alt + A clears the selection before you start." } },
+   { "t": { "vi": "Chọn đúng chế độ", "en": "Pick the select mode" }, "d": { "vi": "Định kéo mặt thì bấm 3, định vát cạnh thì bấm 2.", "en": "About to pull faces? Press 3. About to bevel edges? Press 2." } },
+   { "t": { "vi": "Chọn nhanh", "en": "Select quickly" }, "d": { "vi": "Alt + chuột trái cho loop, L cho khối liền, Ctrl + Numpad + để nới.", "en": "Alt-click for loops, L for linked, Ctrl + Numpad + to grow." } }
+  ],
+  "keys": [
+   { "keys": "Tab", "action": { "vi": "Vào/ra Edit Mode", "en": "Toggle Edit Mode" } },
+   { "keys": "1 / 2 / 3", "action": { "vi": "Chọn Vertex / Edge / Face", "en": "Vertex / edge / face select" } },
+   { "keys": "Alt + LMB", "action": { "vi": "Chọn edge loop", "en": "Select edge loop" } },
+   { "keys": "L", "action": { "vi": "Chọn phần liền dưới chuột", "en": "Select linked under mouse" } },
+   { "keys": "Ctrl + Numpad +", "action": { "vi": "Nới vùng chọn", "en": "Grow selection" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Alt + chuột trái không chọn loop mà xoay màn hình?", "en": "Alt-click orbits instead of selecting a loop?" }, "a": { "vi": "Emulate 3 Button Mouse đang bật nên Alt bị dùng cho điều hướng. Dùng Shift + Alt hoặc menu Select ‣ Select Loops.", "en": "Emulate 3 Button Mouse is on, so Alt navigates. Use Select ‣ Select Loops instead." } },
+   { "q": { "vi": "Không chọn được đỉnh phía sau?", "en": "Can't select vertices behind?" }, "a": { "vi": "Bật X-Ray (Alt + Z) để chọn xuyên qua.", "en": "Turn on X-Ray (Alt + Z) to select through." } }
+  ],
+  "lessons": ["L3.1", "L3.2"],
+  "manualRefs": ["modeling/meshes/introduction.html", "modeling/meshes/editing/introduction.html", "modeling/meshes/selecting/index.html", "modeling/meshes/selecting/introduction.html", "modeling/meshes/selecting/loops.html", "modeling/meshes/selecting/linked.html"],
+  "related": ["khai-niem-3d", "cong-cu-dung-hinh"]
+ },
+ {
+  "id": "cong-cu-dung-hinh",
+  "title": { "vi": "Extrude, Inset, Loop Cut, Bevel", "en": "Extrude, inset, loop cut, bevel" },
+  "summary": { "vi": "Bốn công cụ làm nên phần lớn việc dựng hình hộp (box modeling): kéo khối, tạo viền, thêm vòng cạnh và vát cạnh.", "en": "The four tools behind most box modeling: pulling out volume, insetting, adding loops and rounding edges." },
+  "intro": {
+   "vi": [
+    "Dựng hình hộp là đi từ khối đơn giản và thêm chi tiết dần. Extrude (E) kéo mặt, cạnh hay đỉnh ra tạo hình mới; Inset (I) tạo một mặt nhỏ hơn bên trong mặt đang chọn; Loop Cut (Ctrl + R) chèn một vòng cạnh mới để có thêm chỗ chỉnh hoặc để giữ cạnh sắc khi chia mịn.",
+    "Bevel (Ctrl + B cho cạnh, Ctrl + Shift + B cho đỉnh) vát tròn cạnh để bắt sáng như vật thật. Lăn chuột trong lúc bevel để thêm đoạn, sau đó chỉnh Width, Segments, Profile trong Adjust Last Operation. Muốn bevel không phá hủy, dùng Bevel Modifier."
+   ],
+   "en": [
+    "Box modeling starts from a simple block and adds detail step by step. Extrude (E) pulls faces, edges or vertices out into new geometry; Inset (I) makes a smaller face inside the selected ones; Loop Cut (Ctrl + R) adds a new edge loop for more control or to hold sharp edges under subdivision.",
+    "Bevel (Ctrl + B for edges, Ctrl + Shift + B for vertices) rounds edges so they catch light like real objects. Scroll while beveling to add segments, then tune Width, Segments and Profile in Adjust Last Operation. For a non-destructive bevel, use the Bevel modifier."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Extrude theo pháp tuyến", "en": "Extrude along normals" }, "d": { "vi": "E kéo vùng theo hướng trung bình; Alt + E có thêm Extrude Faces Along Normals và Individual Faces.", "en": "E extrudes along the average direction; Alt + E adds Along Normals and Individual Faces." } },
+   { "t": { "vi": "Inset riêng từng mặt", "en": "Inset individually" }, "d": { "vi": "Bấm I hai lần để inset từng mặt riêng thay vì cả vùng.", "en": "Press I twice to inset each face separately instead of the region." } },
+   { "t": { "vi": "Edge Slide", "en": "Edge slide" }, "d": { "vi": "Sau Loop Cut, kéo chuột để trượt vòng cạnh; G G trượt bất kỳ cạnh nào dọc theo bề mặt.", "en": "After a loop cut, move the mouse to slide it; G G slides any edge along the surface." } },
+   { "t": { "vi": "Bevel cần Scale = 1", "en": "Bevel needs scale 1" }, "d": { "vi": "Nếu đối tượng bị co giãn ở Object Mode, bevel sẽ dày mỏng không đều. Apply Scale trước.", "en": "If the object was scaled in Object Mode, bevels come out uneven. Apply scale first." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Tạo chân bàn", "en": "Make table legs" }, "d": { "vi": "Chọn 4 mặt góc dưới, I hai lần để inset riêng, rồi E kéo xuống.", "en": "Select the four bottom corner faces, I twice to inset individually, then E down." } },
+   { "t": { "vi": "Thêm vòng cạnh", "en": "Add a loop" }, "d": { "vi": "Ctrl + R rê lên cạnh, lăn chuột để tăng số vòng, chuột trái rồi kéo để trượt.", "en": "Ctrl + R over an edge, scroll for more cuts, click and move to slide." } },
+   { "t": { "vi": "Vát cạnh", "en": "Round the edges" }, "d": { "vi": "Chọn cạnh, Ctrl + B, kéo độ rộng, lăn chuột thêm đoạn. Chỉnh lại ở F9.", "en": "Select edges, Ctrl + B, drag the width, scroll for segments. Fine-tune with F9." } }
+  ],
+  "keys": [
+   { "keys": "E", "action": { "vi": "Extrude", "en": "Extrude" } },
+   { "keys": "I", "action": { "vi": "Inset", "en": "Inset" } },
+   { "keys": "Ctrl + R", "action": { "vi": "Loop Cut", "en": "Loop Cut" } },
+   { "keys": "Ctrl + B", "action": { "vi": "Bevel cạnh", "en": "Bevel edges" } },
+   { "keys": "G G", "action": { "vi": "Edge/Vertex Slide", "en": "Edge/vertex slide" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Extrude rồi hủy bằng chuột phải mà lưới vẫn có mặt thừa?", "en": "Cancelled an extrude but extra faces remain?" }, "a": { "vi": "Chuột phải chỉ hủy phần di chuyển, phần hình học mới vẫn nằm chồng tại chỗ. Ctrl + Z, hoặc M ‣ By Distance để gộp đỉnh trùng.", "en": "Right-click only cancels the move; the new geometry stays on top. Ctrl + Z, or M ‣ By Distance to merge duplicates." } },
+   { "q": { "vi": "Bevel méo hoặc chồng lên nhau?", "en": "Bevel distorted or overlapping?" }, "a": { "vi": "Apply Scale, và bật Clamp Overlap trong Adjust Last Operation.", "en": "Apply scale, and enable Clamp Overlap in Adjust Last Operation." } }
+  ],
+  "lessons": ["L3.3", "L3.4", "L3.5", "L3.6"],
+  "manualRefs": ["modeling/meshes/tools/extrude_region.html", "modeling/meshes/editing/face/inset_faces.html", "modeling/meshes/editing/edge/loopcut_slide.html", "modeling/meshes/editing/edge/edge_slide.html", "modeling/meshes/editing/edge/bevel.html", "modeling/meshes/editing/vertex/bevel_vertices.html"],
+  "related": ["mesh-edit-mode", "cat-noi-lap-mat", "modifier-tong-quan"]
+ },
+ {
+  "id": "cat-noi-lap-mat",
+  "title": { "vi": "Cắt, gộp, xóa và lấp mặt", "en": "Cutting, merging, deleting and filling" },
+  "summary": { "vi": "Knife, Bisect, Merge, Delete và Dissolve, Fill, Grid Fill, Bridge Edge Loops, Separate và Subdivide.", "en": "Knife, Bisect, Merge, Delete vs Dissolve, Fill, Grid Fill, Bridge Edge Loops, Separate and Subdivide." },
+  "intro": {
+   "vi": [
+    "Ngoài kéo khối, dựng hình còn cần cắt, gộp và vá. Knife (K) vẽ đường cắt tự do; Bisect cắt đôi lưới bằng một mặt phẳng. Merge (M) gộp các đỉnh về một điểm; M ‣ By Distance dọn đỉnh trùng sau khi nhân bản hay extrude lỡ.",
+    "X mở menu xóa: Delete xóa hẳn và để lại lỗ, còn Dissolve bỏ đỉnh/cạnh/mặt nhưng giữ bề mặt liền. Để lấp lỗ, F tạo mặt từ đỉnh/cạnh chọn, Grid Fill lấp lỗ tròn bằng lưới quad sạch, Bridge Edge Loops nối hai vòng cạnh thành ống."
+   ],
+   "en": [
+    "Beyond extruding, modeling means cutting, merging and patching. Knife (K) draws free cuts; Bisect slices the mesh with a plane. Merge (M) collapses vertices to one point; M ‣ By Distance cleans up duplicates after a stray duplicate or extrude.",
+    "X opens the delete menu: Delete removes and leaves a hole, while Dissolve removes vertices/edges/faces but keeps the surface closed. To fill holes, F makes a face from the selection, Grid Fill caps round holes with clean quads, Bridge Edge Loops joins two loops into a tube."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Delete và Dissolve", "en": "Delete vs dissolve" }, "d": { "vi": "Muốn bỏ một vòng cạnh thừa mà không thủng lưới: chọn loop rồi X ‣ Dissolve Edges.", "en": "To remove an extra loop without a hole: select the loop, X ‣ Dissolve Edges." } },
+   { "t": { "vi": "Merge by Distance", "en": "Merge by distance" }, "d": { "vi": "Gộp các đỉnh nằm gần nhau hơn ngưỡng. Nên chạy khi lưới có shading lạ.", "en": "Merges vertices closer than a threshold. Run it when shading looks odd." } },
+   { "t": { "vi": "Knife Project", "en": "Knife Project" }, "d": { "vi": "Chiếu hình dạng của đối tượng khác (như chữ, logo) lên lưới để cắt theo, từ góc nhìn hiện tại.", "en": "Projects another object's outline (text, a logo) onto the mesh from the current view and cuts it." } },
+   { "t": { "vi": "Separate", "en": "Separate" }, "d": { "vi": "P tách phần chọn thành đối tượng riêng; theo Material hoặc theo phần rời cũng được.", "en": "P splits the selection into its own object; by material or loose parts too." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Cắt chi tiết", "en": "Cut in detail" }, "d": { "vi": "K, nhấp các điểm cắt, Enter. Giữ C để cắt xuyên mặt sau, giữ Ctrl để bám giữa cạnh.", "en": "K, click the cut points, Enter. C cuts through, Ctrl snaps to edge midpoints." } },
+   { "t": { "vi": "Vá lỗ tròn", "en": "Cap a round hole" }, "d": { "vi": "Chọn vòng cạnh biên (số cạnh chẵn), Face ‣ Grid Fill, chỉnh Span và Offset.", "en": "Select the boundary loop (even edge count), Face ‣ Grid Fill, adjust Span and Offset." } },
+   { "t": { "vi": "Nối hai ống", "en": "Bridge two tubes" }, "d": { "vi": "Chọn hai vòng cạnh có cùng số cạnh, Edge ‣ Bridge Edge Loops.", "en": "Select two loops with matching edge counts, Edge ‣ Bridge Edge Loops." } }
+  ],
+  "keys": [
+   { "keys": "K", "action": { "vi": "Knife", "en": "Knife" } },
+   { "keys": "M", "action": { "vi": "Merge", "en": "Merge" } },
+   { "keys": "X", "action": { "vi": "Menu Delete/Dissolve", "en": "Delete/dissolve menu" } },
+   { "keys": "F", "action": { "vi": "Tạo cạnh/mặt", "en": "Make edge/face" } },
+   { "keys": "P", "action": { "vi": "Separate", "en": "Separate" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Grid Fill báo lỗi?", "en": "Grid Fill fails?" }, "a": { "vi": "Vòng cạnh phải kín và có số cạnh chẵn. Thêm hoặc bớt một đỉnh trên viền.", "en": "The loop must be closed with an even edge count. Add or remove a vertex on the border." } }
+  ],
+  "lessons": ["L3.7", "L3.8", "L3.9", "L3.13"],
+  "manualRefs": ["modeling/meshes/editing/mesh/knife_topology_tool.html", "modeling/meshes/editing/mesh/bisect.html", "modeling/meshes/editing/mesh/knife_project.html", "modeling/meshes/editing/mesh/merge.html", "modeling/meshes/editing/mesh/delete.html", "modeling/meshes/editing/face/grid_fill.html", "modeling/meshes/editing/edge/bridge_edge_loops.html", "modeling/meshes/editing/mesh/separate.html", "modeling/meshes/editing/edge/subdivide.html"],
+  "related": ["cong-cu-dung-hinh", "topology"]
+ },
+ {
+  "id": "normals-shading",
+  "title": { "vi": "Normal và Shade Smooth/Flat", "en": "Normals and smooth/flat shading" },
+  "summary": { "vi": "Hướng mặt quyết định ánh sáng; Shade Smooth, Shade Auto Smooth và cách sửa normal ngược.", "en": "Face direction drives lighting; shade smooth, shade auto smooth and fixing flipped normals." },
+  "intro": {
+   "vi": [
+    "Mỗi mặt có một normal chỉ ra phía ngoài. Normal quyết định ánh sáng phản chiếu thế nào; normal ngược làm mặt tối bất thường, modifier như Solidify đẩy sai phía, và khi xuất sang game engine mặt có thể biến mất.",
+    "Shade Flat hiện từng mặt phẳng rõ ràng; Shade Smooth làm bề mặt trông mượt mà không thêm hình học. Với vật vừa có mặt cong vừa có góc sắc, dùng Shade Auto Smooth (Object ‣ Shade Auto Smooth) để chỉ làm mượt các cạnh có góc nhỏ hơn ngưỡng."
+   ],
+   "en": [
+    "Each face has a normal pointing outward. Normals drive how light reflects; flipped normals make faces oddly dark, push modifiers like Solidify the wrong way and can vanish in game engines.",
+    "Shade Flat shows every face as a facet; Shade Smooth makes the surface look smooth without adding geometry. For objects with both curves and sharp corners, use Shade Auto Smooth (Object ‣ Shade Auto Smooth) to smooth only edges below an angle."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Xem normal", "en": "See normals" }, "d": { "vi": "Overlays ‣ Face Orientation: xanh là mặt ngoài, đỏ là mặt trong.", "en": "Overlays ‣ Face Orientation: blue is the outside, red the inside." } },
+   { "t": { "vi": "Recalculate Outside", "en": "Recalculate outside" }, "d": { "vi": "Shift + N trong Edit Mode tính lại normal hướng ra ngoài cho phần chọn.", "en": "Shift + N in Edit Mode recalculates normals to point outward." } },
+   { "t": { "vi": "Sharp Edges", "en": "Sharp edges" }, "d": { "vi": "Đánh dấu cạnh sắc (Edge ‣ Mark Sharp) để giữ góc khi dùng Shade Smooth.", "en": "Mark edges sharp (Edge ‣ Mark Sharp) to keep corners under Shade Smooth." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Kiểm tra", "en": "Check" }, "d": { "vi": "Bật Face Orientation, tìm mặt đỏ.", "en": "Turn on Face Orientation and look for red." } },
+   { "t": { "vi": "Sửa", "en": "Fix" }, "d": { "vi": "Edit Mode, A chọn hết, Shift + N.", "en": "Edit Mode, A to select all, Shift + N." } },
+   { "t": { "vi": "Làm mượt", "en": "Smooth it" }, "d": { "vi": "Object Mode, chuột phải ‣ Shade Auto Smooth, chỉnh góc.", "en": "Object Mode, right-click ‣ Shade Auto Smooth, adjust the angle." } }
+  ],
+  "keys": [
+   { "keys": "Shift + N", "action": { "vi": "Tính lại normal", "en": "Recalculate normals" } },
+   { "keys": "Alt + N", "action": { "vi": "Menu Normals", "en": "Normals menu" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Shade Smooth làm mặt phẳng bị loang vệt tối?", "en": "Shade Smooth gives dark smudges on flat areas?" }, "a": { "vi": "Thiếu cạnh đỡ hoặc có n-gon. Dùng Shade Auto Smooth, thêm Loop Cut gần góc, hoặc thêm Weighted Normal modifier.", "en": "Missing support edges or n-gons. Use Shade Auto Smooth, add loop cuts near corners, or a Weighted Normal modifier." } }
+  ],
+  "lessons": ["L3.10"],
+  "manualRefs": ["modeling/meshes/editing/mesh/normals.html", "modeling/meshes/editing/mesh/shading.html", "modeling/meshes/editing/face/shading.html"],
+  "related": ["hien-thi-viewport", "topology"]
+ },
+ {
+  "id": "doi-xung-vong-canh",
+  "title": { "vi": "Đối xứng và công cụ vòng cạnh (5.3)", "en": "Symmetry and edge-loop tools (5.3)" },
+  "summary": { "vi": "Mirror, Symmetrize, đối xứng trong Edit Mode, và các công cụ vòng cạnh có sẵn trong 5.3 thay cho add-on LoopTools.", "en": "Mirror, Symmetrize, Edit Mode symmetry, and the edge-loop tools built into 5.3 that replace the LoopTools add-on." },
+  "intro": {
+   "vi": [
+    "Vật đối xứng chỉ cần làm một nửa. Trong Edit Mode, bật nút đối xứng X/Y/Z ở header để chỉnh một bên thì bên kia đổi theo. Mesh ‣ Symmetrize chép nửa này sang nửa kia khi hai bên đã lệch. Cách không phá hủy là Mirror Modifier.",
+    "Blender 5.3 đưa vào Mesh ‣ Transform các công cụ trước đây của add-on LoopTools: To Circle (uốn vòng thành tròn), Relax Edge Loops (làm mượt), Space Edge Loops Evenly (giãn đều), Curve Edge Loops Between Selected và Fit Edge Loops To Annotation. Trên 5.2 LTS vẫn cần bật extension LoopTools."
+   ],
+   "en": [
+    "Symmetric objects only need one half. In Edit Mode, turn on the X/Y/Z mirror buttons in the header so editing one side updates the other. Mesh ‣ Symmetrize copies one half onto the other once they drift. The non-destructive way is the Mirror modifier.",
+    "Blender 5.3 brings the old LoopTools tools into Mesh ‣ Transform: To Circle, Relax Edge Loops, Space Edge Loops Evenly, Curve Edge Loops Between Selected and Fit Edge Loops To Annotation. On 5.2 LTS you still enable the LoopTools extension."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Mesh Symmetry", "en": "Mesh symmetry" }, "d": { "vi": "Đối xứng theo trục Local của đối tượng, quanh Origin. Origin lệch thì đối xứng lệch.", "en": "Mirrors across the object's local axes around its origin. A misplaced origin breaks it." } },
+   { "t": { "vi": "Snap to Symmetry", "en": "Snap to Symmetry" }, "d": { "vi": "Đưa các đỉnh gần đối xứng về đúng đối xứng, dùng sau khi lưới bị lệch nhẹ.", "en": "Snaps near-symmetric vertices back into symmetry after small drift." } },
+   { "t": { "vi": "To Circle", "en": "To Circle" }, "d": { "vi": "Biến một vòng cạnh thành hình tròn đều, rất hợp để khoét lỗ tròn trên mặt phẳng.", "en": "Turns an edge loop into an even circle, perfect for round holes in flat surfaces." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Làm nửa vật", "en": "Model half" }, "d": { "vi": "Xóa nửa trái, thêm Mirror Modifier bật Clipping, dựng nửa phải.", "en": "Delete the left half, add a Mirror modifier with Clipping, model the right half." } },
+   { "t": { "vi": "Khoét lỗ tròn", "en": "Cut a round hole" }, "d": { "vi": "Inset một nhóm mặt, chọn viền, Mesh ‣ Transform ‣ To Circle, rồi xóa mặt bên trong.", "en": "Inset a patch of faces, select its border, Mesh ‣ Transform ‣ To Circle, delete the inner faces." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Không thấy To Circle trong menu?", "en": "Can't find To Circle?" }, "a": { "vi": "Bạn đang dùng bản trước 5.3. Bật extension LoopTools trong Preferences ‣ Get Extensions.", "en": "You're on a version before 5.3. Enable the LoopTools extension in Preferences ‣ Get Extensions." } }
+  ],
+  "lessons": ["L3.11", "L3.12"],
+  "manualRefs": ["modeling/meshes/editing/mesh/mirror.html", "modeling/meshes/editing/mesh/symmetrize.html", "modeling/meshes/editing/mesh/snap_symmetry.html", "modeling/meshes/editing/mesh/transform/index.html", "modeling/meshes/editing/mesh/transform/to_circle.html", "modeling/meshes/editing/mesh/transform/relax_edge_loops.html", "modeling/meshes/editing/mesh/transform/space_edge_loops_evenly.html"],
+  "related": ["modifier-tong-quan", "cong-cu-dung-hinh"]
+ },
+ {
+  "id": "topology",
+  "title": { "vi": "Topology tốt", "en": "Good topology" },
+  "summary": { "vi": "Vì sao nên dùng quad, tránh n-gon và đỉnh nhiều nhánh ở chỗ cong, và cách kiểm tra lưới.", "en": "Why quads, why to avoid n-gons and poles on curved areas, and how to check a mesh." },
+  "intro": {
+   "vi": [
+    "Topology là cách các mặt được sắp xếp. Lưới toàn quad với các vòng cạnh chạy theo hình dạng thì dễ chọn loop, dễ chia mịn bằng Subdivision Surface, và biến dạng đẹp khi rig. N-gon (mặt hơn 4 cạnh) chấp nhận được trên mặt phẳng, nhưng gây lỗi shading khi bị uốn cong.",
+    "Mesh Analysis (trong Overlays ở Edit Mode) tô màu các vùng có vấn đề như mặt quá nghiêng, quá mỏng hay tự giao nhau. Face ‣ Triangles to Quads (Alt + J) gộp tam giác thành quad khi nhận lưới từ phần mềm khác."
+   ],
+   "en": [
+    "Topology is how faces are laid out. An all-quad mesh whose loops follow the form is easy to loop-select, subdivides cleanly with Subdivision Surface and deforms well when rigged. N-gons (faces with more than four sides) are fine on flat areas but cause shading artifacts when curved.",
+    "Mesh Analysis (Overlays in Edit Mode) colors problem areas such as overhangs, thin walls or intersections. Face ‣ Triangles to Quads (Alt + J) rebuilds quads from triangulated meshes imported from other apps."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Quad, Tri, N-gon", "en": "Quads, tris, n-gons" }, "d": { "vi": "Quad cho dòng chảy; tam giác chấp nhận ở chỗ phẳng; n-gon chỉ nên dùng trên bề mặt phẳng không biến dạng.", "en": "Quads give flow; tris are fine on flat areas; keep n-gons to flat, non-deforming surfaces." } },
+   { "t": { "vi": "Pole", "en": "Poles" }, "d": { "vi": "Đỉnh nối 3 hoặc 5+ cạnh. Không tránh được, nhưng nên đặt ở vùng phẳng.", "en": "Vertices with 3 or 5+ edges. Unavoidable, but place them on flat areas." } },
+   { "t": { "vi": "Cạnh đỡ", "en": "Support loops" }, "d": { "vi": "Vòng cạnh đặt gần góc để giữ độ sắc khi chia mịn.", "en": "Loops placed near corners to keep them crisp under subdivision." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Bật thống kê", "en": "Turn on statistics" }, "d": { "vi": "Overlays ‣ Statistics để theo dõi số mặt và tam giác.", "en": "Overlays ‣ Statistics to track faces and triangles." } },
+   { "t": { "vi": "Tìm n-gon", "en": "Find n-gons" }, "d": { "vi": "Select ‣ Select All by Trait ‣ Faces by Sides, đặt Greater Than 4.", "en": "Select ‣ Select All by Trait ‣ Faces by Sides, Greater Than 4." } },
+   { "t": { "vi": "Thử chia mịn", "en": "Test with subdivision" }, "d": { "vi": "Ctrl + 2 thêm Subdivision Surface để xem lưới có méo ở đâu.", "en": "Ctrl + 2 adds Subdivision Surface to reveal where the mesh pinches." } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Chia mịn thì góc bị lõm, bóng loang?", "en": "Subdivision dents corners and smears shading?" }, "a": { "vi": "Thiếu cạnh đỡ hoặc có n-gon ở chỗ cong. Thêm Loop Cut gần góc hoặc cắt lại thành quad.", "en": "Missing support loops or curved n-gons. Add loop cuts near corners or re-cut into quads." } }
+  ],
+  "lessons": ["L3.14"],
+  "manualRefs": ["modeling/meshes/retopology.html", "modeling/meshes/mesh_analysis.html", "modeling/meshes/editing/face/triangles_quads.html"],
+  "related": ["normals-shading", "modifier-tong-quan"]
+ },
+ {
+  "id": "modifier-tong-quan",
+  "title": { "vi": "Modifier: dựng hình không phá hủy", "en": "Modifiers: non-destructive modeling" },
+  "summary": { "vi": "Modifier xếp chồng lên mesh gốc mà không sửa nó: Subdivision, Mirror, Array, Bevel, Boolean, Solidify…", "en": "Modifiers stack on top of the original mesh without changing it: Subdivision, Mirror, Array, Bevel, Boolean, Solidify…" },
+  "intro": {
+   "vi": [
+    "Modifier là các bước xử lý tự động áp lên đối tượng, xếp thành chồng (stack) trong Properties ‣ Modifiers và chạy từ trên xuống. Mesh gốc không đổi, nên bạn có thể chỉnh thông số, tắt bật hay đổi thứ tự bất cứ lúc nào. Khi đã ưng, Apply (Ctrl + A trên modifier) để biến kết quả thành hình học thật.",
+    "Manual chia modifier thành bốn nhóm: Edit (sửa dữ liệu như UV, weight), Generate (tạo hình học như Array, Bevel, Boolean, Mirror, Subdivision Surface), Deform (uốn như Curve, Lattice, Armature) và Normals, cùng các modifier vật lý. Blender 5.3 có Array Modifier mới dựa trên Geometry Nodes; bản cũ vẫn còn dưới tên Array (Legacy). Danh mục Modifier đầy đủ sẽ có ở mục Danh mục."
+   ],
+   "en": [
+    "Modifiers are automatic operations applied to an object, stacked in Properties ‣ Modifiers and evaluated top to bottom. The original mesh stays untouched, so you can tweak, toggle or reorder at any time. When you're happy, Apply (Ctrl + A over the modifier) turns the result into real geometry.",
+    "The manual groups modifiers into Edit (data such as UVs and weights), Generate (geometry such as Array, Bevel, Boolean, Mirror, Subdivision Surface), Deform (Curve, Lattice, Armature) and Normals, plus physics modifiers. Blender 5.3 has a new Geometry Nodes based Array modifier; the old one remains as Array (Legacy). A full modifier catalog is coming in the Catalog section."
+   ]
+  },
+  "concepts": [
+   { "t": { "vi": "Thứ tự trong stack", "en": "Stack order" }, "d": { "vi": "Mirror trước Subdivision khác với Subdivision trước Mirror. Kéo tay cầm để đổi thứ tự.", "en": "Mirror then Subdivision differs from Subdivision then Mirror. Drag the handle to reorder." } },
+   { "t": { "vi": "Hiển thị", "en": "Visibility" }, "d": { "vi": "Mỗi modifier có nút bật trong Edit Mode, Viewport và Render, để viewport nhẹ mà render vẫn đẹp.", "en": "Each modifier has toggles for Edit Mode, viewport and render, so the viewport stays light while renders stay detailed." } },
+   { "t": { "vi": "Subdivision Surface", "en": "Subdivision Surface" }, "d": { "vi": "Ctrl + 1/2/3 thêm nhanh với mức chia tương ứng. Nền tảng của dựng hình bề mặt mượt.", "en": "Ctrl + 1/2/3 adds it with that level. The basis of smooth surface modeling." } }
+  ],
+  "workflow": [
+   { "t": { "vi": "Thêm modifier", "en": "Add a modifier" }, "d": { "vi": "Properties ‣ Modifiers ‣ Add Modifier, chọn nhóm và loại.", "en": "Properties ‣ Modifiers ‣ Add Modifier, pick a group and type." } },
+   { "t": { "vi": "Chỉnh và thử", "en": "Tweak and test" }, "d": { "vi": "Đổi thông số, tắt bật để so sánh, đổi thứ tự.", "en": "Change values, toggle to compare, reorder." } },
+   { "t": { "vi": "Apply khi cần", "en": "Apply when needed" }, "d": { "vi": "Chỉ Apply khi cần sửa tay kết quả hoặc xuất sang phần mềm khác.", "en": "Apply only when you need to hand-edit the result or export." } }
+  ],
+  "keys": [
+   { "keys": "Ctrl + 1 / Ctrl + 2", "action": { "vi": "Thêm Subdivision Surface", "en": "Add Subdivision Surface" } },
+   { "keys": "Ctrl + A", "action": { "vi": "Apply modifier dưới chuột", "en": "Apply modifier under mouse" } }
+  ],
+  "pitfalls": [
+   { "q": { "vi": "Mirror tạo khe hở hoặc chồng ở giữa?", "en": "Mirror leaves a gap or overlap in the middle?" }, "a": { "vi": "Bật Clipping và Merge trong Mirror Modifier, và kiểm tra Origin nằm đúng giữa.", "en": "Enable Clipping and Merge in the Mirror modifier, and check the origin is centered." } },
+   { "q": { "vi": "Boolean ra kết quả lỗi?", "en": "Boolean gives broken results?" }, "a": { "vi": "Cả hai lưới cần kín (manifold) và normal đúng. Thử solver Exact.", "en": "Both meshes should be closed (manifold) with correct normals. Try the Exact solver." } }
+  ],
+  "lessons": [],
+  "manualRefs": ["modeling/modifiers/index.html", "modeling/modifiers/introduction.html", "modeling/modifiers/common_options.html", "modeling/modifiers/generate/index.html"],
+  "related": ["cong-cu-dung-hinh", "doi-xung-vong-canh", "topology"]
+ }
+]

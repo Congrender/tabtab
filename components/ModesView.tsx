@@ -9,7 +9,7 @@ interface Mode { id: string; name: string; objects: string[]; keys: string[]; le
 interface Editor { name: string; module: string; what: L10n }
 interface Data { modes: Mode[]; objectTypes: Record<string, L10n>; editorGroups: { id: string; title: L10n; editors: Editor[] }[] }
 
-export default function ModesView({ lang, data, modules, lessonsWithPage }: { lang: Lang; data: Data; modules: Module[]; lessonsWithPage: string[] }) {
+export default function ModesView({ lang, data, modules, lessonsWithPage, embedded }: { lang: Lang; data: Data; modules: Module[]; lessonsWithPage: string[]; embedded?: boolean }) {
   const [filter, setFilter] = useState<string>("any");
   const types = Object.keys(data.objectTypes).filter((k) => k !== "all");
   const shown = data.modes.filter((m) => filter === "any" || m.objects.includes(filter) || m.objects.includes("all"));
@@ -28,7 +28,11 @@ export default function ModesView({ lang, data, modules, lessonsWithPage }: { la
 
   return (
     <div>
-      <h1 className="text-[28px] font-bold leading-9">{t(lang, "modes_title")}</h1>
+      {embedded ? (
+        <h2 className="text-[22px] font-bold leading-[30px]">{t(lang, "modes_title")}</h2>
+      ) : (
+        <h1 className="text-[28px] font-bold leading-9">{t(lang, "modes_title")}</h1>
+      )}
       <p className="mt-2 max-w-2xl text-muted">{t(lang, "modes_sub")}</p>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
         <Keys combo="Tab" /> Edit Mode · <Keys combo="Ctrl+Tab" /> Pie menu

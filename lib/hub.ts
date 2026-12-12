@@ -19,7 +19,7 @@ export interface HubItem {
 export const HUB_MAIN: HubItem[] = [
   { id: "overview", path: "/", icon: "LayoutDashboard", label: { vi: "Tổng quan", en: "Overview" }, ready: true },
   { id: "path", path: "/path/", icon: "Route", label: { vi: "Lộ trình", en: "Learning path" }, ready: true, match: ["/lessons/"] },
-  { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: false },
+  { id: "topics", path: "/topics/", icon: "GraduationCap", label: { vi: "Kiến thức", en: "Topics" }, ready: true },
   // Catalog: Houdini calls this "Node"; Blender's entities are modifiers, tools and nodes.
   { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: false },
   { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: false },
@@ -28,7 +28,5 @@ export const HUB_MAIN: HubItem[] = [
 
 export const HUB_SUPPORT: HubItem[] = [
   { id: "whats-new", path: "/whats-new/", icon: "Sparkles", label: { vi: "Mới trong 5.3", en: "New in 5.3" }, ready: false },
-  // Moves into Topics (Interface group) in step B.
-  { id: "modes", path: "/modes/", icon: "Compass", label: { vi: "Mode & Editor", en: "Modes & editors" }, ready: true },
   { id: "help", path: "/help/", icon: "LifeBuoy", label: { vi: "Gỡ rối", en: "Fix it" }, ready: true },
 ];

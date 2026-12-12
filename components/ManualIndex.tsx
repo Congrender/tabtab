@@ -14,12 +14,14 @@ const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const STEP = 200;
 
 /** Manual index: every page of the Blender 5.3 Manual, in manual order, filtered by the 9 reference groups. */
-export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles }: {
+export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles, topicsByPage, topicTitles }: {
   lang: Lang;
   groups: RefGroup[];
   stats: GroupStats[];
   byPage: Record<string, string[]>;
   lessonTitles: Record<string, string>;
+  topicsByPage: Record<string, string[]>;
+  topicTitles: Record<string, string>;
 }) {
   const rows = useManual();
   const visit = useStore((s) => s.visit);
@@ -116,6 +118,7 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles 
           <ul className="space-y-1">
             {list.slice(0, limit).map(({ r: [path, title, depth] }) => {
               const ls = byPage[path] ?? [];
+              const tp = topicsByPage[path] ?? [];
               const indent = filtering ? 0 : Math.min(depth, 4) * 16;
               return (
                 <li key={path} style={{ marginLeft: indent }} className={`rounded-md border bg-raised ${depth === 0 && !filtering ? "border-line-strong" : "border-line"}`}>
@@ -132,8 +135,13 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles 
                     </a>
                     <ExternalLink size={14} className="mt-1.5 shrink-0 text-muted" aria-hidden />
                   </div>
-                  {ls.length > 0 && (
+                  {(ls.length > 0 || tp.length > 0) && (
                     <div className="flex flex-wrap gap-1.5 border-t border-line px-3 py-1.5">
+                      {tp.map((id) => (
+                        <Link key={id} href={`/${lang}/topics/${id}/`} className="rounded-sm bg-info-soft px-1.5 text-[12px] font-semibold leading-[20px] text-link hover:underline">
+                          {topicTitles[id]}
+                        </Link>
+                      ))}
                       {ls.map((id) => (
                         <Link key={id} href={`/${lang}/lessons/${id}/`} className="rounded-sm bg-accent-soft px-1.5 text-[12px] font-semibold leading-[20px] text-accent-ink hover:underline">
                           {id} · {lessonTitles[id]}

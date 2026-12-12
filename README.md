@@ -41,7 +41,13 @@ Mục lục manual (`public/data/manual-pages.json`, 2.419 trang, giữ thứ t�
 python3 -I scripts/build-manual-index.py <thư mục blender_manual_v530_en.html> public/data/manual-pages.json
 ```
 
-Khóa nối học ↔ tra cứu là đường dẫn trang manual: `sources` của mỗi bài trong `content/lessons.json`.
+Khóa nối học ↔ tra cứu là đường dẫn trang manual: `sources` của mỗi bài trong `content/lessons.json`
+và `manualRefs` của mỗi chủ đề.
+
+**Kiến thức** (`/topics/`): mỗi nhóm tra cứu có một tệp `content/topics/<nhóm>.json`, mỗi chủ đề song ngữ gồm
+`intro`, `concepts`, `workflow`, `keys`, `pitfalls`, `lessons`, `manualRefs`, `related` (kiểu `Topic` trong `lib/types.ts`).
+Bài học hiện “Kiến thức liên quan”; chủ đề hiện “Học qua bài”; mục lục manual gắn nhãn chủ đề lên trang được tóm tắt.
+Bản đồ Mode & Editor nằm trong chủ đề `che-do-editor` (`/modes/` tự chuyển tới đó).
 
 ## Viết một bài mới
 
