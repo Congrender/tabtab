@@ -41,7 +41,13 @@ interface State {
   setLang: (l: Lang) => void;
   toggleNav: () => void;
   visit: (v: Visit) => void;
+  /** change one answer of the profile (creates a default profile if the learner skipped onboarding) */
+  updateProfile: (patch: Partial<Profile>) => void;
+  importProgress: (data: { completed?: string[]; quiz?: Record<string, number> }) => void;
+  clearProgress: () => void;
 }
+
+export const DEFAULT_PROFILE: Profile = { experience: "none", track: "modeling", minutesPerDay: 20, device: "mouse" };
 
 export const useStore = create<State>()(
   persist(
@@ -64,6 +70,9 @@ export const useStore = create<State>()(
       setQuiz: (id, score) => set((s) => ({ quiz: { ...s.quiz, [id]: Math.max(score, s.quiz[id] ?? 0) } })),
       setLang: (lang) => set({ lang }),
       toggleNav: () => set((s) => ({ navCollapsed: !s.navCollapsed })),
+      updateProfile: (patch) => set((s) => ({ profile: { ...(s.profile ?? DEFAULT_PROFILE), ...patch }, skippedOnboarding: false, refFirst: false })),
+      importProgress: ({ completed, quiz }) => set((s) => ({ completed: Array.isArray(completed) ? completed.filter((x) => typeof x === "string") : s.completed, quiz: quiz && typeof quiz === "object" ? quiz : s.quiz })),
+      clearProgress: () => set({ completed: [], quiz: {}, recent: [] }),
       visit: (v) => set((s) => ({ recent: [v, ...s.recent.filter((r) => !(r.kind === v.kind && r.id === v.id))].slice(0, 12) })),
     }),
     { name: "tabtab-progress", version: 1 }
