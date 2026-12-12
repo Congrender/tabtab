@@ -1,0 +1,78 @@
+<section id="introduction">
+<span id="index-1"></span><span id="index-0"></span><h1>Introduction</h1>
+<p>Constraints are a way of automatically controlling the location, rotation,
+and scale of an <a class="reference internal" href="?p=glossary/index.html#term-Object" data-mp="glossary/index.html"><span class="xref std std-term">object</span></a> or <a class="reference internal" href="?p=glossary/index.html#term-Bone" data-mp="glossary/index.html"><span class="xref std std-term">bone</span></a>. For example, they can
+<a class="reference internal" href="?p=animation/constraints/relationship/child_of.html" data-mp="animation/constraints/relationship/child_of.html"><span class="doc">attach</span></a>
+a sword to a knight’s hand, or make a tennis player’s eyes
+<a class="reference internal" href="?p=animation/constraints/tracking/damped_track.html" data-mp="animation/constraints/tracking/damped_track.html"><span class="doc">point towards</span></a> the ball.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/introduction.html" data-mp="animation/armatures/posing/bone_constraints/introduction.html"><span class="doc">Bone Constraints</span></a></p>
+</div>
+<p>Each object or bone can have a <em>stack</em> of constraints that’s evaluated from top to bottom.
+In addition, each constraint has an <a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a> factor
+for weakening it or mixing it with other constraints. What’s more, this Influence can be
+keyframed, which makes it possible to turn constraints on and off over the course of an animation.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14.3%" />
+<col style="width: 14.3%" />
+<col style="width: 71.4%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_introduction_tab-object.png" />
+<figcaption>
+<p><span class="caption-text">Object</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_introduction_tab-bone.png" />
+<figcaption>
+<p><span class="caption-text">Bone</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_stack_example.png" />
+<figcaption>
+<p><span class="caption-text">Constraint Stack</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="adding-removing-constraints">
+<h2>Adding &amp; Removing Constraints</h2>
+<p>To add a constraint, click on <em>Add Object/Bone Constraint</em> in the <a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Properties Editor</span></a>
+and choose a constraint type.</p>
+<p>To remove a constraint, click its <span class="bl-icons-x"></span> button.</p>
+<p>To move a constraint to a different position in the stack, drag its handle <span class="bl-icons-grip"></span>.</p>
+<p>The <a class="reference internal" href="?p=scene_layout/object/editing/constraints.html" data-mp="scene_layout/object/editing/constraints.html"><span class="doc">Constraints</span></a> menu in the 3D Viewport offers further options
+such as copying constraints and deleting all constraints in one go.
+The <a class="reference internal" href="?p=scene_layout/object/editing/track.html" data-mp="scene_layout/object/editing/track.html"><span class="doc">Track</span></a> menu allows quickly adding a “track” (point at)
+constraint.</p>
+</section>
+<section id="visual-transform">
+<span id="constraint-visual-transform"></span><h2>Visual Transform</h2>
+<p>Constraints give their owning object or bone a new location, rotation, and/or scale which together
+are called the <em>visual transform</em>. This transform is separate from the “base” transform found
+in the <em>Transform</em> panel of the Properties Editor,
+and as its name implies, it determines where the owner <em>really</em> appears in the world.</p>
+<p>For example, even when an object’s <em>Transform</em> panel still shows the original <em>Location</em> of (0, 0, 0),
+a constraint could have placed it somewhere else entirely. What’s more, attempting to move or even
+animate that object won’t work: its <em>Location</em> numbers will change, but visually,
+it will remain stuck in place. The only way to “free” the object is to disable or delete the constraint,
+or to set its <a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a> to zero.</p>
+<p>Of course, transform properties that are not constrained can still be changed as usual.</p>
+<p>While the visual transform is not shown in the UI, it can be copied to the base transform:</p>
+<ul class="simple">
+<li><p>By running <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-visual-transform-apply" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Apply Visual Transform</span></a>.</p></li>
+<li><p>By <a class="reference internal" href="?p=animation/constraints/interface/header.html#bpy-ops-constraint-apply" data-mp="animation/constraints/interface/header.html"><span class="std std-ref">applying</span></a> the constraint. This also deletes the constraint.</p></li>
+</ul>
+</section>
+</section>

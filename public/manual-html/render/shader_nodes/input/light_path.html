@@ -1,0 +1,86 @@
+<section id="light-path-node">
+<span id="bpy-types-shadernodelightpath"></span><h1>Light Path Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Light Path Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeLightPath.webp" />
+</figure>
+<p>The <em>Light Path</em> node is used to find out for which kind of incoming ray the shader is being executed;
+particularly useful for non-physically-based tricks. More information about the meaning of each type
+is in the <a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html" data-mp="render/cycles/render_settings/light_paths.html"><span class="doc">Light Paths</span></a> documentation.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no inputs.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>This node has no properties.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Is Camera Ray</dt><dd><p>1.0 if shading is executed for a camera ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Shadow Ray</dt><dd><p>1.0 if shading is executed for a shadow ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Diffuse Ray</dt><dd><p>1.0 if shading is executed for a diffuse ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Glossy Ray</dt><dd><p>1.0 if shading is executed for a glossy ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Singular Ray <span class="guilabel">Cycles Only</span></dt><dd><p>1.0 if shading is executed for a singular ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Reflection Ray <span class="guilabel">Cycles Only</span></dt><dd><p>1.0 if shading is executed for a reflection ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Transmission Ray <span class="guilabel">Cycles Only</span></dt><dd><p>1.0 if shading is executed for a transmission ray, otherwise 0.0.</p>
+</dd>
+<dt>Is Volume Scatter Ray <span class="guilabel">Cycles Only</span></dt><dd><p>1.0 if shading is executed for a volume scatter ray, otherwise 0.0.</p>
+</dd>
+<dt>Ray Length <span class="guilabel">Cycles Only</span></dt><dd><p>Distance traveled by the light ray from the last bounce or camera.</p>
+</dd>
+<dt>Ray Depth</dt><dd><p>Number of times the ray has been reflected or transmitted on interaction with a surface.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Passing through a
+<a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html#render-cycles-light-paths-transparency" data-mp="render/cycles/render_settings/light_paths.html"><span class="std std-ref">transparent</span></a>
+shader does not count as a normal “bounce”.</p>
+</div>
+</dd>
+<dt>Diffuse Depth <span class="guilabel">Cycles Only</span></dt><dd><p>Number of times the ray has gone through diffuse reflection or transmission.</p>
+</dd>
+<dt>Glossy Depth <span class="guilabel">Cycles Only</span></dt><dd><p>Number of times the ray has gone through glossy reflection or transmission.</p>
+</dd>
+<dt>Transparent Depth <span class="guilabel">Cycles Only</span></dt><dd><p>Number of times the ray has gone through a transparent surface.</p>
+</dd>
+<dt>Transmission Depth <span class="guilabel">Cycles Only</span></dt><dd><p>Number of times the ray has gone through a transmissive surface.
+A typical use case is to avoid black spots in the render (caused by rays hitting
+the bounce limit) by switching from a transmissive to a diffuse shader past a
+certain point. See <a class="reference internal" href="?p=render/shader_nodes/shader/mix.html" data-mp="render/shader_nodes/shader/mix.html"><span class="doc">Mix Shader</span></a>.</p>
+</dd>
+<dt>Portal Depth: <span class="guilabel">Cycles Only</span></dt><dd><p>Number of times the ray has passed through a <a class="reference internal" href="?p=render/shader_nodes/shader/ray_portal.html" data-mp="render/shader_nodes/shader/ray_portal.html"><span class="doc">Ray Portal BSDF</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="eevee-support">
+<h2>EEVEE Support</h2>
+<p>EEVEE has no real concept of rays, but in order to ease the workflow between Cycles and EEVEE,
+some of the outputs are supported in particular cases.</p>
+<ul class="simple">
+<li><p><em>Is Camera</em>: Supported.</p></li>
+<li><p><em>Is Shadow</em>: Supported.</p></li>
+<li><p><em>Is Diffuse</em>: Supported.</p></li>
+<li><p><em>Is Glossy</em>: Supported.</p></li>
+<li><p><em>Is Singular</em>: Not supported. Same as <em>Is Glossy</em>.</p></li>
+<li><p><em>Is Reflection</em>: Not supported. Same as <em>Is Glossy</em>.</p></li>
+<li><p><em>Is Transmission</em>: Not supported. Same as <em>Is Glossy</em>.</p></li>
+<li><p><em>Ray Length</em>: Distance from the camera to the shading point.</p></li>
+<li><p><em>Ray Depth</em>: Indicates the current bounce when baking the light cache.</p></li>
+<li><p><em>Diffuse Depth</em>: Same as Ray Depth but only when baking diffuse light.</p></li>
+<li><p><em>Glossy Depth</em>: Same as Ray Depth but only when baking specular light.</p></li>
+<li><p><em>Transparent Depth</em>: Not supported. Defaults to 0.</p></li>
+<li><p><em>Transmission Depth</em>: Not supported. Same as <em>Glossy Depth</em>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em>Is Glossy</em> does not work with Screen Space Reflections/Refractions
+but does work with reflection planes (whether used with SSR or not).</p>
+</div>
+</section>
+</section>

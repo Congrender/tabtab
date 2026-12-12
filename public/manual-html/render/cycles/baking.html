@@ -1,0 +1,286 @@
+<section id="render-baking">
+<span id="bpy-types-bakesettings"></span><h1>Render Baking</h1>
+<p>Cycles shaders and lighting can be baked to image textures.
+This has a few different purposes, most commonly:</p>
+<ul class="simple">
+<li><p>Baking textures like base color or normal maps for export to game engines.</p></li>
+<li><p>Baking ambient occlusion or procedural textures,
+as a base for texture painting or further edits.</p></li>
+<li><p>Creating light maps to provide global illumination or speed up rendering in games.</p></li>
+</ul>
+<section id="setup">
+<h2>Setup</h2>
+<p>Baking requires a mesh to have a UV map, and either a Color Attribute
+or an Image Texture node with an image to be baked to.
+The <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">Active</span></a> <a class="reference internal" href="?p=render/shader_nodes/textures/image.html" data-mp="render/shader_nodes/textures/image.html"><span class="doc">Image Texture</span></a>
+node or <a class="reference internal" href="?p=sculpt_paint/vertex_paint/index.html" data-mp="sculpt_paint/vertex_paint/index.html"><span class="doc">Color Attribute</span></a> is used as the baking target.</p>
+<p>Use Render Bake in intensive light/shadow solutions,
+such as AO or soft shadows from area lights. If you bake AO for the main objects,
+you will not have to enable it for the full render, saving render time.
+Cycles uses the render settings (samples, bounces, …) for baking.
+This way the quality of the baked textures should match the result you get from the rendered scene.</p>
+</section>
+<section id="settings">
+<h2>Settings</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Bake</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-ops-object-bake">
+<dt>Bake</dt><dd><p>Executes the bake operation using the current settings.</p>
+</dd>
+</dl>
+<dl id="bpy-types-rendersettings-use-bake-multires">
+<dt>Bake from Multires</dt><dd><p>Bakes a <em>Normal</em> or <em>Displacement</em> map directly from a mesh that has a
+<a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution Modifier</span></a>.</p>
+<p>This method compares two resolution levels of the modifier:</p>
+<ul class="simple">
+<li><p><em>Viewport Levels</em> Used as the <em>low-resolution</em> base mesh.</p></li>
+<li><p><em>Render Levels</em> Used as the <em>high-resolution</em> detailed mesh.</p></li>
+</ul>
+<p>The resulting bake represents the difference between these two levels, allowing detailed sculpted
+information to be captured as a texture map.</p>
+<dl class="simple" id="bpy-types-bakesettings-type">
+<dt>Bake Type</dt><dd><p>Determines what kind of surface information is extracted from the Multiresolution modifier.
+See <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html#multrires-bake-types" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="std std-ref">Bake Types</span></a> for more information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Normals<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes surface normal direction differences between the two levels.</p>
+</dd>
+<dt class="field-even">Displacement<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes height differences as a grayscale displacement map.</p>
+</dd>
+<dt class="field-odd">Vector Displacement<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes full 3D positional offsets as a vector displacement map.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-bake-type">
+<dt>Bake Type</dt><dd><p>Type of pass to bake.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Combined<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes all materials, textures, and lighting except specularity.
+The passes that contribute to the combined pass can be toggled individually to form the final map.</p>
+</dd>
+<dt class="field-even">Ambient Occlusion<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes ambient occlusion as specified in the World panels. Ignores all lights in the scene.</p>
+</dd>
+<dt class="field-odd">Shadow<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes shadows and lighting.</p>
+</dd>
+<dt class="field-even">Position<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes world-space position data into RGB channels.
+Each pixel encodes the XYZ position of the surface point in the scene, relative to the scene origin.</p>
+</dd>
+<dt class="field-odd">Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes normals to an RGB image.</p>
+</dd>
+<dt class="field-even">UV<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mapped UV coordinates, used to represent where on a mesh a texture gets mapped to.
+This is represented through the red and green channels of the image,
+the blue channel is encoded with a constant value of 1 but does not hold any information.</p>
+</dd>
+<dt class="field-odd">Roughness<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes the roughness pass of a material.</p>
+</dd>
+<dt class="field-even">Emit<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes Emission, or the Glow color of a material.</p>
+</dd>
+<dt class="field-odd">Environment<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes the environment (i.e. the world surface shader defined for the scene) onto
+the selected object(s) as seen by rays cast from the world origin.</p>
+</dd>
+<dt class="field-even">Diffuse<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes the diffuse pass of a material.</p>
+</dd>
+<dt class="field-odd">Glossy<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes the glossiness pass of a material.</p>
+</dd>
+<dt class="field-even">Transmission<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes the transmission pass of a material.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-view-from">
+<dt>View From</dt><dd><p>Source of reflection ray directions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Above Surface<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cast rays from above the surface.</p>
+</dd>
+<dt class="field-even">Active Camera<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the active camera’s position to cast rays.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="influence">
+<h3>Influence</h3>
+<p class="rubric">Combined</p>
+<dl id="bpy-types-bakesettings-use-pass-direct">
+<dt>Lighting</dt><dd><dl class="simple">
+<dt>Direct</dt><dd><p>Add direct lighting contribution.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-use-pass-indirect">
+<dt>Indirect</dt><dd><p>Add indirect lighting contribution.</p>
+</dd>
+</dl>
+</dd>
+<dt>Contributions</dt><dd><dl class="simple" id="py-types-bakesettings-use-pass-diffuse">
+<dt>Diffuse</dt><dd><p>Add diffuse contribution.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-use-pass-glossy">
+<dt>Glossy</dt><dd><p>Add glossy contribution.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-use-pass-transmission">
+<dt>Transmission</dt><dd><p>Add transmission contribution.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-use-pass-emit">
+<dt>Emit</dt><dd><p>Add emission contribution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Diffuse, Glossy, Transmission</p>
+<dl>
+<dt>Contributions</dt><dd><dl class="simple">
+<dt>Direct</dt><dd><p>See <a class="reference internal" href="#bpy-types-bakesettings-use-pass-direct"><span class="std std-ref">above</span></a>.</p>
+</dd>
+<dt>Indirect</dt><dd><p>See <a class="reference internal" href="#bpy-types-bakesettings-use-pass-indirect"><span class="std std-ref">above</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-use-pass-color">
+<dt>Color</dt><dd><p>Colorize the pass.</p>
+<ul class="simple">
+<li><p>If only <em>Color</em> is selected you get the pass color,
+which is a property of the surface and independent of sampling refinement.</p></li>
+<li><p>If <em>Color</em> is not selected, you get the direct and/or indirect contributions in gray-scale.</p></li>
+<li><p>If <em>Color</em> and either <em>Direct</em> or <em>Indirect</em> are selected,
+you get the direct and/or indirect contributions colored.</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Normal</p>
+<dl id="bpy-types-bakesettings-normal-space">
+<dt>Space</dt><dd><p>Normals can be baked in different spaces:</p>
+<p>For materials, the same spaces can be chosen in the image texture options
+next to the existing <em>Normal Map</em> setting. For correct results,
+the setting here should match the setting used for baking.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Normals in object coordinates, independent of object transformation, but dependent on deformation.</p>
+</dd>
+<dt class="field-even">Tangent<span class="colon">:</span></dt>
+<dd class="field-even"><p>Normals in tangent space coordinates, independent of object transformation and deformation.
+This is the default, and the right choice in most cases, since then the normal map can be used for
+animated objects too.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-bakesettings-normal-g"></span><span id="bpy-types-bakesettings-normal-r"></span><dl class="simple" id="bpy-types-bakesettings-normal-b">
+<dt>Swizzle R, G, B</dt><dd><p>Axis to bake into the red, green and blue channel.</p>
+</dd>
+</dl>
+</section>
+<section id="selected-to-active">
+<span id="bpy-types-bakesettings-use-selected-to-active"></span><h3>Selected to Active</h3>
+<p>Bake shading on the surface of selected objects to the active object.
+The rays are cast from the low-poly object inwards towards the high-poly object.
+If the high-poly object is not entirely involved by the low-poly object, you can tweak the rays start point with
+<em>Max Ray Distance</em> or <em>Extrusion</em> (depending on whether or not you are using cage).
+For even more control you can use a <em>Cage Object</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is a CPU fixed memory footprint for every object used to bake from.
+In order to avoid crashes due to lack of memory, the high-poly objects can be joined before the baking process.</p>
+</div>
+<dl id="bpy-types-bakesettings-use-cage">
+<dt>Cage</dt><dd><p>Cast rays to active object from a cage.
+A cage is a ballooned-out version of the low-poly mesh created either automatically
+(by adjusting the ray distance) or manually (by specifying an object to use).
+When not using a cage the rays will conform to the mesh normals. This produces glitches on the edges,
+but it is a preferable method when baking into planes to avoid the need of adding extra loops around the edges.</p>
+<dl class="simple" id="bpy-types-bakesettings-cage-object">
+<dt>Cage Object</dt><dd><p>Object to use as cage instead of calculating the cage from the active object with the <em>Cage Extrusion</em>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-bakesettings-cage-extrusion">
+<dt>Cage Extrusion</dt><dd><p>Distance to use for the inward ray cast when using <em>Selected to Active</em> and <em>Cage</em>.
+The inward rays are cast from a version of the active object with disabled Edge Split Modifiers.
+Hard splits (e.g. when the Edge Split Modifier is applied) should be avoided because they will lead to non-smooth
+normals around the edges.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the base mesh extruded does not give good results,
+you can create a copy of the base mesh and modify it to use as a <em>Cage</em>.
+Both meshes need to have the same <a class="reference internal" href="?p=glossary/index.html#term-Topology" data-mp="glossary/index.html"><span class="xref std std-term">Topology</span></a> (number of faces and face order).</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-max-ray-distance">
+<dt>Max Ray Distance</dt><dd><p>Distance to use for the inward ray cast when using <em>Selected to Active</em>.
+Ray distance is only available when not using <em>Cage</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h3>Output</h3>
+<dl id="bpy-types-bakesettings-target">
+<dt>Target</dt><dd><p>Where to output the baked map.</p>
+<dl class="field-list">
+<dt class="field-odd">Image Textures<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bake to the image data-block associated with the active and selected
+<a class="reference internal" href="?p=render/shader_nodes/textures/image.html" data-mp="render/shader_nodes/textures/image.html"><span class="doc">Image Texture</span></a> node. If a material does not contain an active and
+selected image texture node, nothing will be baked for this material.</p>
+<dl class="simple" id="bpy-types-bakesettings-use-clear">
+<dt>Clear Image</dt><dd><p>If selected, clears the image before baking render.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Active Color Attribute<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bake to the <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">Active</span></a> <a class="reference internal" href="?p=sculpt_paint/vertex_paint/index.html" data-mp="sculpt_paint/vertex_paint/index.html"><span class="doc">Color Attributes</span></a> layer on the active mesh.
+Note, the active object must be a mesh as other object types do not have Color Attributes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="margin">
+<h3>Margin</h3>
+<p>When baking to images, by default a margin is generated around UV “islands”.
+This is important to avoid discontinuities at UV seams, due to texture filtering and mip-mapping.</p>
+<dl class="simple" id="bpy-types-bakesettings-margin-type">
+<dt>Type</dt><dd><p>Method to generate the margin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Extend<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Extend border pixels outwards.</p>
+</dd>
+<dt class="field-even">Adjacent Faces<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fill margin using pixels from adjacent faces across UV seams.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bakesettings-margin">
+<dt>Size</dt><dd><p>Size of the margin in pixels.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

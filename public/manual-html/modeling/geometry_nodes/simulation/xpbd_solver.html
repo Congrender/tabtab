@@ -1,0 +1,74 @@
+<section id="xpbd-solver">
+<span id="index-0"></span><h1>XPBD Solver</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="XPBD Solver node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeXPBDSolver.webp" />
+</figure>
+<p>The <em>XPBD Solver</em> node provides a physics simulation system for hair, cloth, and particles.
+It implements the “extended position-based dynamics” (XPBD) procedure.</p>
+<p>This node is used in the
+<a class="reference internal" href="?p=modeling/geometry_nodes/simulation/hair_dynamics.html" data-mp="modeling/geometry_nodes/simulation/hair_dynamics.html"><span class="doc">Hair Dynamics</span></a> and
+<a class="reference internal" href="?p=modeling/geometry_nodes/simulation/cloth_dynamics.html" data-mp="modeling/geometry_nodes/simulation/cloth_dynamics.html"><span class="doc">Cloth Dynamics</span></a> experimental node assets.</p>
+<p>The node expects data to be provided in the form of <em>Typed Bundles</em> through its <em>World</em> input.
+This includes both the simulated geometry components, structural constraint declarations targeting
+the geometry, and external effectors such as damping and collision.</p>
+<p>The <em>XPBD Solver</em> node is complex and intended to used inside more user-friendly assets. Full
+documentation of its behavior and supported components of the <em>World</em> input can be found in the
+<a class="reference external" href="https://developer.blender.org/docs/features/nodes/xpbd_solver/" target="_blank" rel="noopener">developer documentation</a>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>World</dt><dd><p>Bundle of geometry, behaviors, and effectors making up the simulation. Bundles can be nested
+inside each other; the world data does not have to follow any particular structure.
+Geometry and effectors can be grouped into logical sub-bundles, or kept in a flat bundle.</p>
+</dd>
+<dt>Delta Time</dt><dd><p>Size of the overall time step in seconds. The step size is subdivided if a <em>Substeps</em> value
+greater than 1 is used.</p>
+</dd>
+<dt>Filter</dt><dd><p>Comma-separated list of filter tags to limit which geometries are being simulated. Each geometry
+may be associated with list of tags, and the solver node will only simulate geometries that have
+at least one matching filter tag.</p>
+</dd>
+<dt>Simulation to World</dt><dd><p>Optional transform from object space into simulation space. This defines the space in which all
+physical simulation takes place. All geometry attributes, forces, and other properties should be
+transformed accordingly beforehand. Collider geometry is converted to simulation space
+internally.</p>
+</dd>
+</dl>
+<section id="solver">
+<h3>Solver</h3>
+<dl class="simple">
+<dt>Substeps</dt><dd><p>Number of substeps used by the simulation. Increasing substeps can help improve stability in some
+cases, but also increases cost due to repeated collision detection.</p>
+</dd>
+<dt>Constraint Iterations</dt><dd><p>Number of iterations performed by the constraint solver to ensure all constraints are satisfied.
+If the residual error is larger than 1 then increasing the constraint iterations is recommended.</p>
+</dd>
+<dt>Path</dt><dd><p>Optional output path for solver result data. If the path is not empty a new bundle is added to
+the <em>World</em> output with the results of the solver step.</p>
+</dd>
+</dl>
+</section>
+<section id="interpolation-range">
+<h3>Interpolation Range</h3>
+<dl class="simple">
+<dt>Begin</dt><dd><p>Fractional start of the substep interval. This can be used for executing an external substep
+loop.</p>
+</dd>
+<dt>End</dt><dd><p>Fractional end of the substep interval. This can be used for executing an external substep
+loop.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>World</dt><dd><p>Modified simulation data after a single time step has been applied. Geometry attributes for
+positions and rotations are updated according to physical motion, external forces, and
+constraints.</p>
+<p>Additional information about the simulation result may be stored in a bundle by setting the
+<em>Path</em> input. This includes a residual error value which describes the quality of the solution.</p>
+</dd>
+</dl>
+</section>
+</section>

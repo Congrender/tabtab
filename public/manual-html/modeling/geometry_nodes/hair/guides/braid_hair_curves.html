@@ -1,0 +1,124 @@
+<section id="braid-hair-curves">
+<span id="index-0"></span><h1>Braid Hair Curves</h1>
+<p>The <em>Braid Hair Curves</em> node deforms existing hair curves into braided strands by
+grouping nearby curves around guide curves. The deformation creates a multi-strand
+braid pattern, with options for radius, twist frequency, strand thickness, and an
+optional flare or tied ending.</p>
+<p>This node is designed for grooming workflows where a few curves act as braid guides,
+and surrounding curves are wrapped around them to form a structured braid.</p>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/wqJoqfqsWvT6msnD75RV2Q?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The input geometry containing the hair curves to deform into braids.</p>
+</dd>
+<dt>Factor</dt><dd><p>Controls how strongly the braiding effect is applied.
+A value of 0.0 leaves the hair unchanged, while 1.0 applies the full braid deformation.</p>
+</dd>
+<dt>Subdivision</dt><dd><p>The number of subdivisions applied to curves before deformation.
+Higher values allow smoother braids at the cost of performance.</p>
+</dd>
+<dt>Braid Start</dt><dd><p>Controls where along each curve the braid effect begins, measured from the root.
+Lower values start the braid closer to the root, higher values leave more unbraided length.</p>
+</dd>
+<dt>Radius</dt><dd><p>The overall radius of the braid.
+Larger values create a thicker braid by moving the strands farther from the braid center.</p>
+</dd>
+<dt>Shape</dt><dd><p>Adjusts the radius profile along each curve.
+This can be used to taper or vary the braid width from root to tip.</p>
+</dd>
+<dt>Frequency</dt><dd><p>Controls how quickly the curves twist around the center of the braid.
+Higher values create tighter, more frequent wrapping.
+This input can vary per point along a curve, allowing twists to tighten or loosen along the length.</p>
+</dd>
+</dl>
+<section id="shape-parameters">
+<h3>Shape Parameters</h3>
+<dl class="simple">
+<dt>Factor Min</dt><dd><p>Minimum radius factor for the braid cross-section.
+This determines how close strands can get to the braid center.</p>
+</dd>
+<dt>Factor Max</dt><dd><p>Maximum radius factor for the braid cross-section.
+This determines how far strands can move outward from the center.</p>
+</dd>
+<dt>Thickness</dt><dd><p>The thickness of each strand of hair within the braid.</p>
+</dd>
+<dt>Thickness Shape</dt><dd><p>Adjusts how strand thickness changes along the length of the braid.</p>
+</dd>
+<dt>Shape Asymmetry</dt><dd><p>Introduces asymmetry in the strand shaping.
+This breaks perfect radial uniformity, helping the braid feel more organic.</p>
+</dd>
+<dt>Flare Length</dt><dd><p>The length of the flare at the end of the braid, where the strands loosen or fan out.</p>
+</dd>
+<dt>Flare Opening</dt><dd><p>The radius of that flare at the tip of the braid.
+Higher values create a wider, more open flare.</p>
+</dd>
+</dl>
+</section>
+<section id="hair-tie">
+<h3>Hair Tie</h3>
+<dl class="simple">
+<dt>Hair Tie Input Type</dt><dd><p>Defines how the hair tie object (e.g. a band or wrap) is provided for instancing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use an object reference for the hair tie instance.</p>
+</dd>
+<dt class="field-even">Geometry<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use a geometry input directly.</p>
+</dd>
+</dl>
+</dd>
+<dt>Hair Tie</dt><dd><p>The object or geometry used as the hair tie to cap or bind the end of the braid.</p>
+</dd>
+<dt>Scale</dt><dd><p>The scale of the hair tie instance.</p>
+</dd>
+</dl>
+</section>
+<section id="guide-map">
+<h3>Guide Map</h3>
+<dl class="simple">
+<dt>Guide Index</dt><dd><p>A map that specifies which curve should act as the central “guide” for each braid group.
+If provided, this overrides any existing <code class="docutils literal notranslate"><span class="pre">guide_curve_index</span></code> attribute,
+and the <em>Guide Distance</em> and <em>Guide Mask</em> inputs are ignored.</p>
+</dd>
+<dt>Guide Distance</dt><dd><p>The minimum spacing between selected guides when automatically generating a guide map.
+Larger values result in fewer guides, forming larger braid groups.</p>
+</dd>
+<dt>Guide Mask</dt><dd><p>A mask that determines which curves are allowed to be considered as guides.</p>
+</dd>
+<dt>Seed</dt><dd><p>Random seed for the guide map.</p>
+</dd>
+<dt>Existing Guide Map</dt><dd><p>When enabled, use an existing guide map attribute (for example,
+<code class="docutils literal notranslate"><span class="pre">guide_curve_index</span></code>) if it is already present.
+If this is disabled and <em>Guide Index</em> is not provided, a new
+<a class="reference internal" href="?p=modeling/geometry_nodes/hair/guides/create_guide_index_map.html" data-mp="modeling/geometry_nodes/hair/guides/create_guide_index_map.html"><span class="doc">guide map</span></a>
+is generated using <em>Guide Distance</em> and <em>Guide Mask</em>.
+Creating the guide map ahead of time, in a separate node or modifier,
+gives more precise control over which curves act as braid guides.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The resulting geometry with braided deformation applied.</p>
+</dd>
+<dt>Flare Parameter</dt><dd><p>A value from 0 to 1 indicating the position along the braid flare region.
+This can be used for shading or for adding effects (such as tying, binding, or loosening
+near the braid tip).</p>
+</dd>
+<dt>Strand Index</dt><dd><p>An index identifying which strand of the braid each curve belongs to within its braid group.</p>
+</dd>
+</dl>
+<section id="id1">
+<h3>Guide Map</h3>
+<dl class="simple">
+<dt>Guide Index</dt><dd><p>The guide index map actually used to generate the braid.
+If a new guide map was created by this node, it is provided here for reuse downstream.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

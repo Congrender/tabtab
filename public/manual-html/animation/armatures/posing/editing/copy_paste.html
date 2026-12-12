@@ -1,0 +1,171 @@
+<section id="copy-paste-pose">
+<h1>Copy/Paste Pose</h1>
+<p>Blender allows poses to be copied between armatures using a temporary pose buffer.
+Poses can be pasted normally or mirrored across the X axis.</p>
+<section id="copy-pose">
+<span id="bpy-ops-pose-copy"></span><h2>Copy Pose</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Pose ‣ Copy Pose</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Copies the pose of the selected bones to the pose buffer.
+Only selected bones are included, allowing individual parts of a pose to be copied.</p>
+</section>
+<section id="paste-pose">
+<span id="bpy-ops-pose-paste"></span><h2>Paste Pose</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Pose ‣ Paste Pose</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Applies the transforms stored in the pose buffer to bones in the active armature.
+Bones are matched by name, so only bones with corresponding names are affected.</p>
+<dl class="simple">
+<dt>Flipped on X-Axis</dt><dd><p>Mirrors the pasted pose across the X axis.
+This is useful for transferring poses between opposite sides of an armature,
+such as from the left arm to the right arm.</p>
+</dd>
+<dt>On Selected Only</dt><dd><p>Applies the stored pose only to selected bones.
+When disabled, all bones with matching names can be affected, regardless of selection.</p>
+</dd>
+<dt>Factor</dt><dd><p>Blends between the current pose and the pasted pose.
+A value of 0 leaves the current pose unchanged, while a value of 1 fully applies the pasted pose.
+Values in between produce a blend of the two poses.</p>
+</dd>
+</dl>
+</section>
+<section id="paste-pose-flipped">
+<h2>Paste Pose Flipped</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Pose ‣ Paste Pose Flipped</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Pastes the buffered pose with the <em>Flipped on X-Axis</em> option enabled,
+mirroring the pose across the X axis.</p>
+</section>
+<section id="how-copy-paste-works">
+<h2>How Copy/Paste Works</h2>
+<p>The pose buffer has the following characteristics:</p>
+<ul class="simple">
+<li><p>The buffer is shared across the entire <a class="reference internal" href="?p=glossary/index.html#term-Blender-Session" data-mp="glossary/index.html"><span class="xref std std-term">Blender session</span></a>,
+allowing poses to be copied between armatures, scenes, and blend-files.
+However, the buffer is not saved and is cleared when Blender closes.</p></li>
+<li><p>Only one pose can be stored in the buffer at a time.
+Copying another pose replaces the previous contents.</p></li>
+<li><p>Only selected bones are copied, but bone selection is ignored when pasting.
+Instead, the copied transforms are applied to bones with matching names.</p></li>
+<li><p>The copied transforms include each bone’s location, rotation, and scale
+relative to its own space.</p></li>
+</ul>
+<p>Because transforms are stored in each bone’s local space, the resulting pose
+may differ from the original depending on:</p>
+<ul class="simple">
+<li><p>The rest position of the bones.</p></li>
+<li><p>The current pose of their parent bones.</p></li>
+</ul>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-1.png" />
+<figcaption>
+<p><span class="caption-text">The rest position of the original armature.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-2.png" />
+<figcaption>
+<p><span class="caption-text">The rest position of the destination armature.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container" id="id6">
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">Examples of pose copy/paste.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-3.png" />
+<figcaption>
+<p><span class="caption-text">The first copied pose (only two bones are selected and copied).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-4.png" />
+<figcaption>
+<p><span class="caption-text">The pose pasted onto the destination armature.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-5.png" />
+<figcaption>
+<p><span class="caption-text">The mirrored pose pasted onto the destination armature.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-6.png" />
+<figcaption>
+<p><span class="caption-text">The same pose is copied, this time with all bones selected.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-7.png" />
+<figcaption>
+<p><span class="caption-text">The pose pasted onto the destination armature.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_posing_editing_copy-paste_examples-8.png" />
+<figcaption>
+<p><span class="caption-text">The mirrored pose pasted onto the destination armature.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

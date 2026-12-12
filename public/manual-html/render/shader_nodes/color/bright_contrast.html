@@ -1,0 +1,57 @@
+<span class="target" id="bpy-types-shadernodebrightcontrast"></span><section id="brightness-contrast-node">
+<h1>Brightness/Contrast Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Brightness/Contrast Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeBrightContrast.webp" />
+</figure>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Brightness</dt><dd><p>An additive-type factor by which to increase the overall brightness
+of the image. Use a negative number to darken an image.</p>
+</dd>
+<dt>Contrast</dt><dd><p>A scaling type factor by which to make brighter pixels brighter, but keeping the darker pixels dark.
+Higher values make details stand out. Use a negative number to decrease the overall contrast in the image.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output.</p>
+</dd>
+</dl>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<p>It is possible that this node will put out a value set that has values beyond the normal range,
+i.e. values greater than one and less than zero.
+If you will be using the output to mix with other images in the normal range,
+you should clamp the values using the Map Value node (with the Min and Max enabled),
+or put through a Color Ramp node (with all normal defaults).</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_bright-contrast_clamp-values.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_bright-contrast_clamp-values.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Clamp the values to normal range.</span></p>
+</figcaption>
+</figure>
+<p>Either of these nodes will scale the values back to normal range.
+In the example image, we want to intensify the specular pass.
+The bottom thread shows what happens if we do not clamp the values;
+the specular pass has a value much less than one in the dark areas;
+when added to the medium gray, it makes black. Passing the brightened image through either
+the Map Value or the Color Ramp node produces the desired effect.</p>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_bright-contrast_basic-example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_bright-contrast_basic-example.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A basic example.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

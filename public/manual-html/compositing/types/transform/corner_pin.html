@@ -1,0 +1,73 @@
+<section id="corner-pin-node">
+<span id="bpy-types-compositornodecornerpin"></span><span id="index-0"></span><h1>Corner Pin Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Corner Pin Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeCornerPin.webp" />
+</figure>
+<p>The Corner Pin node uses explicit corner values for a plane warp transformation.
+It works like the <a class="reference internal" href="?p=compositing/types/tracking/plane_track_deform.html" data-mp="compositing/types/tracking/plane_track_deform.html"><span class="doc">Plane Track Deform</span></a> node,
+but without using “plane track” data from the Movie Clip Editor.</p>
+<p>The transformation of the input Image is applied before distortion, this consequently means that
+translations will introduce clipping.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Corners</dt><dd><p>Four vector inputs to define the plane warping.</p>
+</dd>
+</dl>
+<section id="sampling">
+<h3>Sampling</h3>
+<dl class="simple">
+<dt>Interpolation</dt><dd><p>Determines how pixel values are interpolated when scaling or transforming images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nearest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the value of the closest pixel with no smoothing.
+This is the fastest method and is well-suited for pixel art or low-resolution images
+where sharp, blocky edges are desirable.
+In animations, motion appears in single-pixel steps, which can cause visible jittering.</p>
+</dd>
+<dt class="field-even">Bilinear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Averages the values of surrounding pixels to create a smoother result than <em>Nearest</em>.
+Provides a good balance between performance and visual quality.</p>
+</dd>
+<dt class="field-odd">Bicubic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Computes a weighted average of a larger neighborhood of pixels for even smoother results.
+Ideal for photographic images or gradients where preserving fine detail is important.</p>
+</dd>
+<dt class="field-even">Anisotropic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts interpolation based on the direction and scale of the transformation.
+Helps reduce blurring or aliasing when scaling at steep angles or uneven resolutions,
+especially useful in textures viewed at oblique angles or in detailed 3D projections.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output. (The image after distorting.)</p>
+</dd>
+<dt>Plane</dt><dd><p>A black-and-white alpha mask of the plane.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_corner-pin_example.png" />
+<figcaption>
+<p><span class="caption-text">An example of the Corner Pin node.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_corner-pin_example-result.jpg" />
+<figcaption>
+<p><span class="caption-text">An example of the distorted image.</span></p>
+</figcaption>
+</figure>
+<p>In the example above, the image of the bird is distorted by the vectors specified by the Corner Pin node.</p>
+</section>
+</section>

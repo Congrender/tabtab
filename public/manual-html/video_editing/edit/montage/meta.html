@@ -1,0 +1,65 @@
+<section id="meta-strips">
+<span id="bpy-types-metastrip"></span><h1>Meta Strips</h1>
+<p>A <em>Meta Strip</em> is a container strip that groups multiple strips and treats them as a single strip.
+This helps reduce visual clutter in the Sequencer and makes complex edits easier to manage.
+Once created, a Meta strip behaves like any other strip and can be moved, trimmed, muted,
+or have effects applied to it.</p>
+<p>Meta strips are primarily an organizational tool.
+For example, if your edit uses many overlapping strips or complex layer arrangements,
+you can group related strips into a Meta strip to simplify the timeline.</p>
+<dl class="simple">
+<dt>Make Meta Strip <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Select all strips you want to group, then press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd>.
+The resulting Meta strip spans from the start of the earliest strip
+to the end of the latest strip, collapsing all contained channels
+into a single strip.</p>
+</dd>
+<dt>UnMeta Strip <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></dt><dd><p>Ungroup a Meta strip and restore the contained strips to their original
+relative positions and channels.
+This is useful if you want to remove the Meta strip while keeping its contents.</p>
+</dd>
+</dl>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_meta_example.png" />
+<figcaption>
+<p><span class="caption-text">Example of Meta strips.</span></p>
+</figcaption>
+</figure>
+<section id="editing-meta-strips">
+<h2>Editing Meta Strips</h2>
+<p>To edit the contents of a Meta strip, select it and press <kbd class="kbd docutils literal notranslate">Tab</kbd>.
+The Sequencer view switches to show only the contents of the Meta strip,
+hiding all other strips.</p>
+<p>Press <kbd class="kbd docutils literal notranslate">Tab</kbd> again to exit and return to the parent timeline.</p>
+<p>Meta strips can be nested inside other Meta strips.
+When working with nested Meta strips, pressing <kbd class="kbd docutils literal notranslate">Tab</kbd> exits only one level at a time.
+To exit to a higher level, ensure no Meta strip is selected before pressing <kbd class="kbd docutils literal notranslate">Tab</kbd>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default blend mode for a Meta strip is <em>Replace</em>.
+Depending on the contents, this may change the visual result compared to
+the original strips. If the output looks incorrect, adjust the blend mode
+of the Meta strip as needed.</p>
+</div>
+</section>
+<section id="use-cases">
+<h2>Use Cases</h2>
+<p>A common use for Meta strips is applying the same effect to multiple strips.
+For example, if a shot is split across several video files,
+you can group them into a Meta strip and apply effect strips to the Meta strip
+instead of duplicating the effects for each individual strip.</p>
+<p>Meta strips are also useful for organizing sections of an edit,
+such as grouping an intro, montage, or lower-third graphics into a single strip.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Similar workflows can be achieved using an
+<a class="reference internal" href="?p=video_editing/edit/montage/strips/adjustment.html" data-mp="video_editing/edit/montage/strips/adjustment.html"><span class="doc">Adjustment Layer</span></a> effect strip,
+which applies effects to all strips below it without grouping them.</p>
+</div>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>Meta strips share the same properties as other strip types.
+Property changes act as a group master, affecting all strips contained
+within the Meta strip.</p>
+</section>
+</section>

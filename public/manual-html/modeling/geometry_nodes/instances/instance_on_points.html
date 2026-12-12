@@ -1,0 +1,70 @@
+<section id="instance-on-points-node">
+<span id="bpy-types-geometrynodeinstanceonpoints"></span><span id="index-0"></span><h1>Instance on Points Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Instance on Points node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeInstanceOnPoints.webp" />
+</figure>
+<p>The <em>Instance on Points</em> node adds a reference to a geometry to each of the points present
+in the input geometry. Instances are a fast way to add the same geometry to a scene many times
+without duplicating the underlying data. The node works on any geometry type
+with a <em>Point</em> domain, including meshes, point clouds, and curve control points.</p>
+<p>Any attributes on the points from the <em>Geometry</em> input will be available on the instance
+domain of the generated instances.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-duplicates-make-real" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Make Instances Real</span></a> operator can be used to create objects
+from instances generated with this node.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To instance object types that do not contain geometry, like a light object, the
+<a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/object_info.html" data-mp="modeling/geometry_nodes/input/scene/object_info.html"><span class="doc">Object Info Node</span></a> can be used. Other objects like
+<a class="reference internal" href="?p=modeling/metas/introduction.html" data-mp="modeling/metas/introduction.html"><span class="doc">Metaball</span></a> objects are not supported for instancing.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Points</dt><dd><p>Standard geometry input. The position of the points of this geometry affect the transforms of
+each instance output.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the input geometry contains instances, the node will create more instances on
+the points inside the instances, creating <a class="reference internal" href="?p=modeling/geometry_nodes/instances.html#geometry-nodes-nested-instancing" data-mp="modeling/geometry_nodes/instances.html"><span class="std std-ref">nested instancing</span></a>.
+In this case, each new instance will have the transform created by the node from the <em>Rotation</em>
+and <em>Scale</em> inputs, but it will <em>also</em> be transformed based on the parent instances.</p>
+</div>
+</dd>
+<dt>Selection</dt><dd><p>Whether to instance on each point. True values mean an instance will be generated on the point,
+false values mean the point will be skipped.</p>
+</dd>
+<dt>Instance</dt><dd><p>The geometry to instance on each selected point. This can contain real geometry, or multiple instances,
+which can be useful when combined with the <em>Pick Instance</em> option.</p>
+</dd>
+<dt>Pick Instances</dt><dd><p>If enabled, instead of adding the entire geometry from the <em>Instance</em> input on every point,
+choose an instance from the instance list of the geometry based on the <em>Instance Index</em> input.
+This option is intended to be used with the <a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/collection_info.html" data-mp="modeling/geometry_nodes/input/scene/collection_info.html"><span class="doc">Collection Info Node</span></a>.</p>
+</dd>
+<dt>Instance Index</dt><dd><p>The selection of index for every selected point, only used when <em>Pick Instances</em> is true.
+By default the point <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/id.html" data-mp="modeling/geometry_nodes/geometry/read/id.html"><span class="doc">ID</span></a> is used,
+or the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">index</span></a> if that doesn’t exist.
+Negative values or values that are too large are wrapped around to the other end of
+the instance list.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> rotation for every instance. This can use the rotation output of nodes like
+<a class="reference internal" href="?p=modeling/geometry_nodes/point/distribute_points_on_faces.html" data-mp="modeling/geometry_nodes/point/distribute_points_on_faces.html"><span class="doc">Distribute Points on Faces</span></a>
+and <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/curve_to_points.html" data-mp="modeling/geometry_nodes/curve/operations/curve_to_points.html"><span class="doc">Curve to Points</span></a>. An Euler rotation
+can also be created from a direction vector like the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/normal.html" data-mp="modeling/geometry_nodes/geometry/read/normal.html"><span class="doc">normal</span></a>
+with the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/rotation/align_rotation_to_vector.html" data-mp="modeling/geometry_nodes/utilities/rotation/align_rotation_to_vector.html"><span class="doc">Align Rotation to Vector Node</span></a>.</p>
+</dd>
+<dt>Scale</dt><dd><p>The size of each generated instance.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Instances</dt><dd><p>Standard geometry output. If the <code class="docutils literal notranslate"><span class="pre">id</span></code> attribute exists on the input geometry,
+it will be copied to the result instances.</p>
+</dd>
+</dl>
+</section>
+</section>

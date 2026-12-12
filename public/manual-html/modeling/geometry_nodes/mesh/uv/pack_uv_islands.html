@@ -1,0 +1,58 @@
+<section id="pack-uv-islands-node">
+<span id="bpy-types-geometrynodeuvpackislands"></span><span id="index-0"></span><h1>Pack UV Islands Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Pack UV Islands node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeUVPackIslands.webp" />
+</figure>
+<p>The <em>Pack UV Islands</em> node rearranges UV islands so they efficiently fill a given UV space.
+It scales, translates, and optionally rotates islands while keeping a defined margin between them.
+This is useful for procedurally optimizing UV layouts inside Geometry Nodes workflows,
+such as generating texture atlases or preparing geometry for baking.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Unlike the <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-ops-uv-pack-islands" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">UV Editor operator</span></a>, this node works non-destructively and can be driven
+by procedural inputs, making it suitable for automated or parametric UV generation.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>UV</dt><dd><p>The UV map to pack. The topology of UV islands is determined from this input.</p>
+</dd>
+<dt>Selection</dt><dd><p>Faces to consider when packing islands.
+Only UV islands that include at least one selected face are affected.
+UVs belonging exclusively to unselected faces remain unchanged.</p>
+</dd>
+<dt>Margin</dt><dd><p>The distance to leave between UV islands, expressed in UV space units.</p>
+</dd>
+<dt>Rotate</dt><dd><p>Allow rotating islands to achieve a more efficient packing result.</p>
+</dd>
+<dt>Method</dt><dd><p>Determines how the shape of each island is evaluated during packing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Bounding Box<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the axis-aligned bounding box of each island.
+This is the fastest method but may be less space-efficient.</p>
+</dd>
+<dt class="field-even">Convex Hull<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the convex hull of each island.
+This method will not place islands inside holes and provides a balance
+between accuracy and performance.</p>
+</dd>
+<dt class="field-odd">Exact Shape<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the full island shape, including concave regions and holes.
+This produces the tightest packing but is the slowest option.</p>
+</dd>
+</dl>
+</dd>
+<dt>Bottom Left</dt><dd><p>The bottom-left corner of the region into which islands are packed.</p>
+</dd>
+<dt>Top Right</dt><dd><p>The top-right corner of the region into which islands are packed.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>UV</dt><dd><p>The packed UVs, with islands repositioned and scaled according to the node settings.</p>
+</dd>
+</dl>
+</section>
+</section>

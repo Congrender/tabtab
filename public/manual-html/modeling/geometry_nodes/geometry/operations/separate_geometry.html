@@ -1,0 +1,63 @@
+<section id="separate-geometry-node">
+<span id="bpy-types-geometrynodeseparategeometry"></span><span id="index-0"></span><h1>Separate Geometry Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Separate Geometry node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSeparateGeometry.webp" />
+</figure>
+<p>The <em>Separate Geometry</em> node produces two geometry outputs. Based on the <em>Selection</em> input,
+the input geometry is split between the two outputs.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This node can be combined with the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/math/compare.html" data-mp="modeling/geometry_nodes/utilities/math/compare.html"><span class="doc">Compare Node</span></a>
+for a more precise control of which parts are separated to a given output geometry.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard Geometry input.</p>
+</dd>
+<dt>Selection</dt><dd><p>Boolean field used to calculate which output each part of the geometry will go to.
+Parts in the selection will move to the <em>Selection</em> output.
+Parts not in the selection will move to the <em>Inverted</em> output.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Domain</dt><dd><p>The domain on which the selection field is evaluated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The selection is on the points, control points, and vertices of the geometry.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>The selection is on the edges of the mesh component. The other components
+are not modified.</p>
+</dd>
+<dt class="field-odd">Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The selection is on the faces of the mesh component. The other components
+are not modified.</p>
+</dd>
+<dt class="field-even">Spline<span class="colon">:</span></dt>
+<dd class="field-even"><p>The selection is on the splines in the curve component. For each spline, it
+is either entirely in the selection or not at all. The other components are not
+modified.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When selecting a domain that doesn’t modify all components, the unmodified
+components will appear in both outputs.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Selection</dt><dd><p>The parts of the geometry in the selection.</p>
+</dd>
+<dt>Inverted</dt><dd><p>The parts of the geometry not in the selection.</p>
+</dd>
+</dl>
+</section>
+</section>

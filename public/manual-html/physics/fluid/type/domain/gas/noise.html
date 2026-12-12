@@ -1,0 +1,124 @@
+<section id="noise">
+<span id="bpy-types-fluiddomainsettings-use-noise"></span><h1>Noise</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Domain</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Physics ‣ Fluid ‣ Noise</span></p>
+</dd>
+</dl>
+</div>
+<p>Adding noise to the gas simulation creates a finer detailed looking simulation on top of the base.
+This makes it possible to add more details to gases (i.e. fire or smoke or both) without changing
+the overall fluid motion.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Fluid noise is an implementation of <a class="reference external" href="https://www.cs.cornell.edu/~tedkim/WTURB/" target="_blank" rel="noopener">Wavelet Turbulence for Fluid Simulation</a>.</p>
+</div>
+<p>Besides enabling parts of the interface, checking <em>Noise</em> lets the cache know
+which simulation data to read. If, for example, <em>Noise</em> is enabled but
+there is no noise simulation data to read it will show an empty domain.
+The checkbox does not reset the cache and can be used to switch
+the view between base resolution and noise view.</p>
+<dl class="simple" id="bpy-types-fluiddomainsettings-noise-scale">
+<dt>Upres Factor</dt><dd><p>Factor by which to enhance the resolution of the noise. The scaling factor is coupled
+to the <a class="reference internal" href="?p=physics/fluid/type/domain/settings.html#bpy-types-fluiddomainsettings-resolution-max" data-mp="physics/fluid/type/domain/settings.html"><span class="std std-ref">Resolution Divisions</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-noise-strength">
+<dt>Strength</dt><dd><p>Strength of the noise. Higher values result in more turbulent vortices.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-noise-pos-scale">
+<dt>Scale</dt><dd><p>Scale of the noise. Greater values result in larger vortices.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-noise-time-anim">
+<dt>Time</dt><dd><p>Animation time of the noise. This value has an influence on where the noise field is evaluated.
+It can be used as a seed to give wavelet noise a slightly different look in two domains that are
+otherwise the same.</p>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Smoke plume with varying animation time. While the fluid motion of all four smoke
+plumes are alike each example has a unique look.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_timeanim-0-1.png" />
+<figcaption>
+<p><span class="caption-text">Animation Time: 0.1</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_timeanim-1-0.png" />
+<figcaption>
+<p><span class="caption-text">Animation Time: 1.0</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_timeanim-2-5.png" />
+<figcaption>
+<p><span class="caption-text">Animation Time: 2.5</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_timeanim-10-0.png" />
+<figcaption>
+<p><span class="caption-text">Animation Time: 10.0</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em>Resolution Divisions</em> and <em>Upres Factor</em> are not equivalent.
+By using different combinations of these resolution settings,
+you can obtain a variety of different styles of smoke.</p>
+</div>
+<div class="table-wrapper docutils container" id="id7">
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Comparison of fire simulations with and without noise at the same grid
+resolution.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_base-res-1.png" />
+<figcaption>
+<p><span class="caption-text">Resolution Divisions: 200, without noise</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_base-res-2.png" />
+<figcaption>
+<p><span class="caption-text">Resolution Divisions: 100, Noise scale: 2.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Low division simulations with lots of <em>Upres Factor</em> divisions generally appear smaller in
+real-world scale and can be used to achieve pyroclastic plumes such as in the following image:</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_noise_note-resolution.jpg" />
+</figure>
+</dd>
+</dl>
+<span id="bpy-ops-fluid-bake-noise"></span><dl id="bpy-ops-fluid-free-noise">
+<dt>Bake Noise, Free Noise</dt><dd><p>This option is only available when using the <a class="reference internal" href="?p=physics/fluid/type/domain/cache.html#bpy-types-fluiddomainsettings-cache-type" data-mp="physics/fluid/type/domain/cache.html"><span class="std std-ref">Modular</span></a> cache type.</p>
+<p>The progress will be displayed in the status bar. Pressing <kbd class="kbd docutils literal notranslate">Esc</kbd> will pause the simulation.</p>
+<p>Once the simulation has been baked, the cache can be deleted by pressing <em>Free Noise</em>.
+It is possible to pause or resume a <em>Bake Noise</em> process.</p>
+</dd>
+</dl>
+</section>

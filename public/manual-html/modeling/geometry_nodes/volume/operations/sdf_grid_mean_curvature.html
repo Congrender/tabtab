@@ -1,0 +1,38 @@
+<section id="sdf-grid-mean-curvature-node">
+<span id="bpy-types-geometrynodesdfgridmeancurvature"></span><span id="index-0"></span><h1>SDF Grid Mean Curvature Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="SDF Grid Mean Curvature node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSDFGridMeanCurvature.webp" />
+</figure>
+<p>The <em>SDF Grid Mean Curvature</em> node applies mean curvature flow smoothing to a Signed Distance Field (SDF) grid.
+This operation evolves the surface of the field over time based on its mean curvature,
+causing high-curvature (sharp or noisy) regions to smooth out more rapidly than flatter areas.</p>
+<p>Unlike simple averaging or Laplacian smoothing, mean curvature flow adapts to
+the geometric features of the surface, providing a more natural, shape-preserving
+smoothing process. It can be used to refine complex SDF surfaces, remove small
+artifacts, and create organically blended transitions between features.</p>
+<p>This node is particularly effective after boolean operations or mesh-to-SDF
+conversion, where the resulting fields may contain high-frequency noise.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input signed distance field to smooth.
+Typically, the grid represents a surface or volume generated from a mesh or procedural operation.</p>
+</dd>
+<dt>Iterations</dt><dd><p>The number of mean curvature flow iterations to apply.
+Each iteration progressively smooths the surface, with higher values
+resulting in a more pronounced smoothing effect.
+A small number of iterations will gently polish the surface, while
+larger values can significantly alter its shape.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting SDF grid after mean curvature flow smoothing.
+The output surface has reduced high-curvature noise and smoother transitions,
+while retaining major structural features of the original shape.</p>
+</dd>
+</dl>
+</section>
+</section>

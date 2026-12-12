@@ -1,0 +1,102 @@
+<section id="proxy">
+<h1>Proxy</h1>
+<p>As projects involve increasingly high-resolution footage,
+the performance of the video preview can decrease drastically.
+To combat this, Blender can generate proxies – copies of the original footage stored at a
+lower quality and/or resolution – to maintain a smooth editing experience without
+compromising visual fidelity in the end result.</p>
+<p>The quickest way to set up proxies for videos is to simply select a
+<a class="reference internal" href="?p=editors/video_sequencer/preview/sidebar.html#bpy-types-spacesequenceeditor-proxy-render-size" data-mp="editors/video_sequencer/preview/sidebar.html"><span class="std std-ref">Proxy Render Size</span></a>
+in the <em>View</em> tab (visible when the editor is in <em>Preview</em> or
+<em>Sequencer &amp; Preview</em> mode). This will automatically enable the selected
+proxy resolution in all the strips and start generating the downscaled video files.</p>
+<p>You can use the <em>Proxy</em> tab if you want to configure proxies in more detail
+(or create proxies for image sequences).</p>
+<section id="proxy-settings">
+<h2>Proxy Settings</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar region ‣ Proxy ‣ Proxy Settings</span></p>
+</dd>
+</dl>
+</div>
+<p>Contains scene-wide proxy settings.</p>
+<dl id="bpy-types-sequenceeditor-proxy-storage">
+<dt>Storage</dt><dd><p>How proxies are stored for the project.</p>
+<dl class="field-list">
+<dt class="field-odd">Per Strip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Each strip can specify where to store its proxies (see below).</p>
+</dd>
+<dt class="field-even">Project<span class="colon">:</span></dt>
+<dd class="field-even"><p>All proxies are stored in one directory.</p>
+<dl class="simple" id="bpy-types-sequenceeditor-proxy-dir">
+<dt>Proxy Directory</dt><dd><p>The location to store the proxies for the project.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-ops-sequencer-enable-proxies">
+<dt>Set Selected Strip Proxies</dt><dd><p>Shows a pop-over that lets you choose the resolution(s) to generate
+and whether to overwrite existing proxy files. Once you confirm with the <em>Set</em> button,
+your choices are applied to the selected strips. You can view and tweak the
+settings for individual strips in the <em>Strip Proxy &amp; Timecode</em> panel (see below).</p>
+<p>In the <em>Preview</em> mode, where the <em>Proxy</em> tab is not available,
+this is instead done through the menu <span class="menuselection">View ‣ Proxy ‣ Setup</span>.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-sequencer-rebuild-proxy">
+<dt>Rebuild Proxy and Timecode Indices</dt><dd><p>Generates proxies and time indices for the selected strips.</p>
+<p>In the <em>Preview</em> mode, where the <em>Proxy</em> tab is not available,
+this is instead done through the menu <span class="menuselection">View ‣ Proxy ‣ Rebuild</span>.</p>
+</dd>
+</dl>
+</section>
+<section id="strip-proxy-timecode">
+<span id="bpy-types-moviestrip-use-proxy"></span><span id="bpy-types-stripproxy"></span><h2>Strip Proxy &amp; Timecode</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar region ‣ Proxy &amp; Timecode ‣ Strip Proxy &amp; Timecode</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_video-sequencer_sequencer_sidebar_proxy-panel.png" />
+</figure>
+<p>Contains strip-specific proxy settings. The checkbox in the header can be used to
+enable/disable proxy generation.</p>
+<dl class="simple">
+<dt>Custom Proxy</dt><dd><dl class="simple">
+<dt>Directory</dt><dd><p>By default, all generated proxy videos are stored to
+the folder <code class="docutils literal notranslate"><span class="pre">&lt;path</span> <span class="pre">of</span> <span class="pre">original</span> <span class="pre">footage&gt;/BL_proxy/&lt;clip</span> <span class="pre">name&gt;</span></code>,
+but this can be changed to a custom directory using this option.</p>
+</dd>
+<dt>File</dt><dd><p>Allows you to use preexisting proxies.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-stripproxy-build">
+<dt>Resolutions</dt><dd><p>The resolution(s) of the proxy videos to generate; multiple sizes can be selected.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-stripproxy-use-overwrite">
+<dt>Overwrite</dt><dd><p>Whether to overwrite existing proxy files or keep them.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-stripproxy-quality">
+<dt>Quality</dt><dd><p>Controls the level of lossy compression applied to the image, expressed as a percentage.
+Lossy compression reduces file size by discarding some image data, which may result in a loss of detail.</p>
+<ul class="simple">
+<li><p><strong>0%</strong>: Maximum compression, producing the smallest file size but the most noticeable quality loss.</p></li>
+<li><p><strong>100%</strong>: No compression, preserving full image quality at the cost of a larger file size.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>

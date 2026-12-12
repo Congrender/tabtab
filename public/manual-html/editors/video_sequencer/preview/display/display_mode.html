@@ -1,0 +1,117 @@
+<section id="display-mode">
+<span id="bpy-types-spacesequenceeditor-display-mode"></span><h1>Display Mode</h1>
+<p>Using this pop-up, you can choose between displaying the preview image
+or a scope that visualizes its color distribution.</p>
+<section id="image-preview">
+<h2>Image Preview</h2>
+<p>Previews what the final video will look like,
+and lets you change the image layout using various
+<a class="reference internal" href="?p=editors/video_sequencer/preview/toolbar.html" data-mp="editors/video_sequencer/preview/toolbar.html"><span class="doc">tools</span></a>.</p>
+</section>
+<section id="luma-waveform">
+<h2>Luma Waveform</h2>
+<p>This scope visualizes the luminosity (brightness) distribution of the image,
+letting you see at a glance if there’s enough contrast and if any areas are
+under- or overexposed.</p>
+<p>The scope works by plotting a curve for each scanline in the current video frame.
+Another way of saying this is that each pixel column in the luma waveform
+is a brightness histogram of the corresponding pixel column in the frame.
+Specifically:</p>
+<ul class="simple">
+<li><p>The horizontal position of a pixel in the waveform refers to a pixel column in the frame.</p></li>
+<li><p>The vertical position of a pixel in the waveform refers to a brightness value,
+going from 0 at the bottom to 1 at the top.</p></li>
+<li><p>The brightness of a pixel in the waveform indicates how many pixels in the above frame column
+have the above brightness. If no pixels in the frame column have this brightness, the
+waveform pixel is black. If at least three pixels in the frame column have this brightness,
+the waveform pixel is white.</p></li>
+</ul>
+<p>The examples below show two images and their corresponding luma waveforms.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_preview_display-mode_luma-waveform-example-1.png" />
+<figcaption>
+<p><span class="caption-text">The various horizontal lines in the luma waveform
+match the uniform-colored lines of the picture. Note that the ‘gray 20%’
+one-pixel width line (inside the yellow strip) is represented in the Luma waveform by a gray line.
+The two lines drawing an “X” are from the two monochrome gradients.
+Finally, the broken line matches the colored gradient at the bottom.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_preview_display-mode_luma-waveform-example-2.png" />
+<figcaption>
+<p><span class="caption-text">The curves are quite visible. We found a luma of 80-100% for the sky,
+a luma around 40% for the sea, and a luma of 10-20% for the mountains,
+growing around 40% for the sunny part.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="rgb-parade">
+<h2>RGB Parade</h2>
+<p>Shows three waveforms – for the red, green, and blue color channels – instead of just one
+for the overall image brightness.</p>
+</section>
+<section id="chroma-vectorscope">
+<h2>Chroma Vectorscope</h2>
+<p>This scope visualizes the color distribution of the image. Each point has:</p>
+<ul class="simple">
+<li><p>An angle indicating its hue.</p></li>
+<li><p>A distance-from-center indicating its saturation.</p></li>
+<li><p>A brightness indicating how many pixels in the video frame have the
+above hue and saturation.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_preview_display-mode_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Example image.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_preview_display-mode_vectorscope.png" />
+<figcaption>
+<p><span class="caption-text">Corresponding Chroma Vectorscope.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="histogram">
+<h2>Histogram</h2>
+<p>Shows three overlapping graphs, one for each color channel. Within each graph:</p>
+<ul class="simple">
+<li><p>The X axis corresponds to color intensity, going from 0 on the left (black)
+to 1 on the right (fully red/green/blue).</p></li>
+<li><p>The Y axis corresponds to number of pixels.</p></li>
+</ul>
+<p>Use this mode to balance out the tonal range in an image.
+A well-balanced image should have nice and smooth distribution of color values.</p>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_preview_display-mode_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Example image.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_preview_display-mode_histogram.png" />
+<figcaption>
+<p><span class="caption-text">Corresponding Histogram.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

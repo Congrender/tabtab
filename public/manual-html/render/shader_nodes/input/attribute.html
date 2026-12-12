@@ -1,0 +1,126 @@
+<section id="attribute-node">
+<span id="bpy-types-shadernodeattribute"></span><h1>Attribute Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Attribute Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeAttribute.webp" />
+</figure>
+<p>The <em>Attribute</em> node allows you to retrieve attributes attached to an object or mesh.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no inputs.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Attribute Type</dt><dd><p>Specifies the type of the attribute.
+The property value must be an integer, float, boolean, or a vector of 1 to 4 floats or ints; properties of other
+types are ignored. If a suitable property is not found, all sockets of the node, including <em>Alpha</em>, output 0.</p>
+<dl class="field-list">
+<dt class="field-odd">Geometry<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The attribute is associated with the geometry of the object, and its value varies from
+vertex to vertex, or within the volume of the object.</p>
+<p>Most geometry attributes are directly accessible through the various input nodes, except for these:</p>
+<dl class="simple">
+<dt>Ocean Foam</dt><dd><p>Gives a scalar defining where foam might appear when using
+an <a class="reference internal" href="?p=modeling/modifiers/physics/ocean.html" data-mp="modeling/modifiers/physics/ocean.html"><span class="doc">Ocean Modifier</span></a>.
+This depends on the name you give this property.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For a full list of options see <a class="reference external" href="https://blender.stackexchange.com/questions/14262#14267" target="_blank" rel="noopener">This Thread</a>
+on the Blender Stack Exchange.</p>
+</div>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>The attribute name specifies a <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">custom property</span></a> name,
+or an RNA path to a built-in property (like the single property <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-variables" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">driver variables</span></a>).</p>
+<p>The values of attributes of this type are defined once per object. The name or path is looked up
+first in the object data-block, followed by the mesh data-block if not found.
+Custom properties have priority over built-in ones.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">color</span></code> attribute will output the value of the Color field in
+the <a class="reference internal" href="?p=render/workbench/display_settings.html#properties-object-viewport-display" data-mp="render/workbench/display_settings.html"><span class="std std-ref">Viewport Display</span></a> panel of
+the object, unless overridden by a custom property.</p>
+</div>
+</dd>
+<dt class="field-odd">Instancer<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Similar to <em>Object</em>, but the attribute is looked up in the instancer particle system settings,
+followed by <a class="reference internal" href="?p=modeling/geometry_nodes/instances.html" data-mp="modeling/geometry_nodes/instances.html"><span class="doc">Geometry Node instance</span></a> attributes
+(searching from the innermost instancing layer to outer ones), and finally in the instancer object.
+If the current object is not instanced, or the property is not found, it falls back to the <em>Object</em> mode.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Currently only up to 4 layers of Geometry Node instancing are searched.</p>
+</div>
+</dd>
+<dt class="field-even">View Layer<span class="colon">:</span></dt>
+<dd class="field-even"><p>The attribute is looked up in the current <a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">View Layer</span></a>,
+<a class="reference internal" href="?p=scene_layout/scene/introduction.html" data-mp="scene_layout/scene/introduction.html"><span class="doc">Scene</span></a> and <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a>, using the same lookup
+logic as <em>Object</em>, and likewise producing all zero outputs including <em>Alpha</em> if not found. Attributes of this
+type have the same uniform value throughout the whole Render Layer.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This gives access to a number of useful built-in properties, for example:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">color</span></code> or <code class="docutils literal notranslate"><span class="pre">world.color</span></code></dt><dd><p>Outputs the value of the <a class="reference internal" href="?p=render/lights/world.html#bpy-types-world-color" data-mp="render/lights/world.html"><span class="std std-ref">Color</span></a> field in the Viewport Display
+panel of the World properties.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">render.resolution_x</span></code>, <code class="docutils literal notranslate"><span class="pre">render.resolution_y</span></code></dt><dd><p>Outputs the current <a class="reference internal" href="?p=render/output/properties/format.html" data-mp="render/output/properties/format.html"><span class="doc">rendering resolution</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">camera.data.angle_x</span></code>, <code class="docutils literal notranslate"><span class="pre">camera.data.angle_y</span></code>,</dt><dd><p>Outputs the effective field of view of the active <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera</span></a>.</p>
+</dd>
+</dl>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>An alternative method to access the same set of properties is to use driver
+<a class="reference internal" href="?p=animation/drivers/drivers_panel.html#bpy-types-drivervariable-type" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Context Properties</span></a>,
+possibly with a <a class="reference internal" href="?p=animation/drivers/workflow_examples.html#driver-attribute-node-emulation" data-mp="animation/drivers/workflow_examples.html"><span class="std std-ref">manually emulated</span></a> lookup fallback chain.</p>
+</div>
+</dd>
+<dt class="field-odd">Light<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">EEVEE Only</span>
+The attribute name specifies a <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">custom property</span></a>
+name from the evaluated <em>Light</em>.</p>
+<p>The name or path is looked up first in the object data-block, followed by the light data-block if not found.</p>
+<dl class="simple">
+<dt>These built-ins are also available:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">is_sun</span></code>, <code class="docutils literal notranslate"><span class="pre">is_area</span></code>, <code class="docutils literal notranslate"><span class="pre">is_point</span></code>, <code class="docutils literal notranslate"><span class="pre">is_spot</span></code>:
+Boolean flags (1.0 or 0.0) indicating the Light <a class="reference internal" href="?p=render/lights/light_object.html#bpy-types-light-type" data-mp="render/lights/light_object.html"><span class="std std-ref">type</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cutoff_distance</span></code>: The distance at which light attenuation reaches 0,
+respecting the light’s <a class="reference internal" href="?p=render/eevee/light_settings.html#bpy-types-light-use-custom-distance" data-mp="render/eevee/light_settings.html"><span class="std std-ref">Custom Distance</span></a> setting.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When reading Light attributes, this node must be used alongside
+<a class="reference internal" href="?p=render/shader_nodes/shader/light_accumulation.html#bpy-types-shadernodelightaccumulation" data-mp="render/shader_nodes/shader/light_accumulation.html"><span class="std std-ref">Light Accumulation</span></a>.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt>Name</dt><dd><p>The name of the attribute to retrieve.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>RGB color interpolated from the attribute.</p>
+</dd>
+<dt>Vector</dt><dd><p>XYZ vector interpolated from the attribute.</p>
+</dd>
+<dt>Factor</dt><dd><p>Scalar value interpolated from the attribute.</p>
+</dd>
+<dt>Alpha</dt><dd><p>Alpha channel of the attribute, when available. If the attribute has no alpha channel, generally defaults to 1.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Currently, only <em>View Layer</em> attributes are supported in shaders used for the <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a>
+or <a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Light Objects</span></a>.</p>
+</div>
+</section>
+</section>

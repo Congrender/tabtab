@@ -1,0 +1,117 @@
+<span class="target" id="bpy-types-shadernodetexwhitenoise"></span><section id="white-noise-texture-node">
+<h1>White Noise Texture Node</h1>
+<p>The <em>White Noise Texture</em> node returns a random number based on an input <a class="reference internal" href="?p=glossary/index.html#term-Seed" data-mp="glossary/index.html"><span class="xref std std-term">Seed</span></a>.
+The seed can be a number, a 2D vector, a 3D vector, or a 4D vector; depending on the <em>Dimensions</em> property.
+The output number ranges between zero and one.</p>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="White Noise Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexWhiteNoise.webp" />
+</figure>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>The inputs are dynamic, they become available if needed depending on the node properties.</p>
+<dl class="simple">
+<dt>Vector</dt><dd><p>Vector used as seed in 2D, 3D, and 4D dimensions.</p>
+</dd>
+<dt>W</dt><dd><p>Value used as seed in 1D and 4D dimensions.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Dimensions</dt><dd><p>The dimensions of the space to evaluate the noise in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">1D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <em>W</em> input is used as seed.</p>
+</dd>
+<dt class="field-even">2D<span class="colon">:</span></dt>
+<dd class="field-even"><p>The X and Y components of the <em>Vector</em> input are used as seed.</p>
+</dd>
+<dt class="field-odd">3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <em>Vector</em> input is used as seed.</p>
+</dd>
+<dt class="field-even">4D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Both the <em>Vector</em> input and the <em>W</em> input are used as seed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>Output random value.</p>
+</dd>
+<dt>Color</dt><dd><p>Output random color.</p>
+</dd>
+</dl>
+</section>
+<section id="notes">
+<span id="shader-white-noise-notes"></span><h2>Notes</h2>
+<section id="precision">
+<h3>Precision</h3>
+<p>The slightest difference in seed values would result in completely different outputs.
+Consequently, bad precision may have significant impact on the output.
+Usually, we can mitigate this issue by:</p>
+<ul class="simple">
+<li><p>Eliminating the problematic seed value. If the problematic seed value is constant,
+it should be eliminated by choosing a lower dimension or multiplying it by zero.</p></li>
+<li><p>Adding an arbitrary value to the seed. The issue might only happen at certain boundaries,
+like unit boundaries, so simply adding an arbitrary value might solve the issue.</p></li>
+<li><p>Taking the absolute value of the seed. In computing, zero may be positive or negative,
+so taking the absolute values unifies the zero into a single value.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_white-noise_issue.png" />
+<figcaption>
+<p><span class="caption-text">Precision issue due to signed zeros on the Z axis.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_white-noise_solution1.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by eliminating the Z axis.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_white-noise_solution2.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by adding an arbitrary value.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_white-noise_solution3.png" />
+<figcaption>
+<p><span class="caption-text">Mitigating the issue by taking the absolute value.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="uniqueness">
+<h3>Uniqueness</h3>
+<p>The random values of the Value output and the random colors of the Color output are not
+guaranteed to be unique. This means that two different input seeds may result in the same
+random value and/or the same random color being generated.</p>
+</section>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_white-noise_solution1.png" />
+<figcaption>
+<p><span class="caption-text">Generating cell noise using the <em>Snap</em> vector operation and the <em>White Noise</em> node.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

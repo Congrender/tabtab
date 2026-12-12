@@ -1,0 +1,46 @@
+<section id="field-to-grid-node">
+<span id="bpy-types-geometrynodefieldtogrid"></span><span id="index-0"></span><h1>Field to Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Field to Grid node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeFieldToGrid.webp" />
+</figure>
+<p>The <em>Field to Grid</em> node creates one or more new voxel grids by evaluating
+geometry fields on the topology of an existing grid.
+This allows generating new volumetric data (such as density, temperature,
+velocity, or distance fields) directly from field inputs defined in the node
+tree.</p>
+<p>Each input field is sampled at the voxel positions of the provided topology
+grid, producing a corresponding output grid that matches the same resolution,
+transform, and domain.
+This enables consistent evaluation of multiple attributes or procedural
+quantities across the same volume structure.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Topology</dt><dd><p>The reference grid whose voxel layout, resolution, and transform define
+where the input fields will be evaluated.</p>
+</dd>
+</dl>
+<p>Additional input sockets can be added for each field to be evaluated.
+Each field defines a scalar or vector value to sample on the topology grid.</p>
+<p>Fields can be added by dragging them into the blank socket area.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When a color field is connected, it will be evaluated as a <em>Vector</em> data
+type, since color grids are not currently supported.</p>
+</div>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>In the properties panel, each field input can be configured individually.
+This includes setting its <strong>data type</strong> (such as <em>Float</em>, <em>Vector</em>, or <em>Boolean</em>)
+and managing the order of evaluation.
+Each field input produces a corresponding output grid.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>For each field input, a separate grid output is created that contains the
+evaluated voxel data.
+All output grids share the same topology as the input grid, ensuring that
+they are aligned and compatible for further processing or combination.</p>
+</section>
+</section>

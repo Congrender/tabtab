@@ -1,0 +1,96 @@
+<section id="plane-track-deform-node">
+<span id="bpy-types-compositornodeplanetrackdeform"></span><span id="index-0"></span><h1>Plane Track Deform Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Plane Track Deform Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodePlaneTrackDeform.webp" />
+</figure>
+<p>The Plane Track Deform Node is used to replace flat planes in footage by another image,
+using plane tracks from motion tracking.</p>
+<section id="plane-track">
+<h2>Plane Track</h2>
+<p>Before using this node, <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#clip-tracking-plane" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">plane track</span></a> for the footage
+should be made in the <em>Movie Clip Editor</em>.</p>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Image to put in place of the plane track, and thus, override that area in the movie clip.</p>
+</dd>
+</dl>
+<section id="motion-blur">
+<h3>Motion Blur</h3>
+<p>Specify whether to use blur caused by motion of the plane track or not.</p>
+<dl>
+<dt>Samples</dt><dd><p>Set the number of samples to take for each frame.
+The higher this number, the smoother the blur effect,
+but the longer the render, as each virtual intermediate frame has to be rendered.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Samples are taken only from the <em>next</em> frame, not the previous one.
+Therefore the blurred object will appear to be slightly ahead of how it would look without motion blur.</p>
+</div>
+</dd>
+<dt>Shutter</dt><dd><p>Time (in frames) the shutter is open.
+If you are rendering at 24 fps, and the Shutter is set to 0.5,
+the time in between frames is 41.67 ms,
+so the shutter is open for half that, 20.83 ms.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Movie Clip</dt><dd><p>Used to select the movie clip whose plane track to use.
+For controls see <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a>.</p>
+</dd>
+<dt>Object</dt><dd><p>Used to select the object to which the plane track is linked.</p>
+</dd>
+<dt>Track</dt><dd><p>Used to select the plane track to use.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The output by perspective wrapping the image to that plane track.</p>
+</dd>
+<dt>Plane</dt><dd><p>Produces a black-and-white mask of the plane track.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="using-image-output">
+<h3>Using Image Output</h3>
+<p>This can simply be achieved by using the Alpha Over node.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_plane-track-deform_example-image-output.png" />
+<figcaption>
+<p><span class="caption-text">Image output.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="using-plane-output">
+<h3>Using Plane Output</h3>
+<p>This can be achieved by mixing the movie clip and the image by using the plane output as the factor.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_plane-track-deform_example-plane-output.png" />
+<figcaption>
+<p><span class="caption-text">Plane output.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="using-image-output-vs-using-original-image">
+<h2>Using Image Output vs Using Original Image</h2>
+<p>Using Image output scales, moves, and skews the input image according to the track
+while using the original image and mixing it with the movie clip using Plane output as factor
+will display the part of the image that lies inside that mask. This image shows the difference:</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_plane-track-deform_output-comparison.png" />
+<figcaption>
+<p><span class="caption-text">Comparison between image output and original image (see Viewer nodes carefully).</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

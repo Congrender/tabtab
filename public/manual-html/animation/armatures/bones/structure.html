@@ -1,0 +1,55 @@
+<section id="bone-structure">
+<h1>Bone Structure</h1>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_structure_bones-elements.png" />
+<figcaption>
+<p><span class="caption-text">The elements of a bone.</span></p>
+</figcaption>
+</figure>
+<p>They have three elements:</p>
+<ol class="arabic simple">
+<li><p>The “start joint” named <em>root</em> or <em>head</em>.</p></li>
+<li><p>The “body” itself.</p></li>
+<li><p>And the “end joint” named <em>tip</em> or <em>tail</em>.</p></li>
+</ol>
+<p>With the default armature in Edit Mode,
+you can select the root and the tip, and move them as you do with mesh vertices.</p>
+<p>Both root and tip (the “joints”) define the bone by their respective position.</p>
+<p>They also have a radius property, only useful for the envelope deformation method (see below).</p>
+<section id="roll">
+<h2>Roll</h2>
+<p>Activating the <a class="reference internal" href="?p=animation/armatures/properties/display.html#bpy-types-armature-show-axes" data-mp="animation/armatures/properties/display.html"><span class="std std-ref">Axes</span></a>
+checkbox will show local axes for each bone’s tip. The Y axis is always aligned along the bone,
+oriented from root to tip, this is the “roll” axis of the bones.</p>
+</section>
+<section id="bones-influence">
+<span id="armature-bone-influence"></span><h2>Bones Influence</h2>
+<figure class="align-right" id="id2" style="width: 180px">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_structure_envelope-edit-mode.png" />
+<figcaption>
+<p><span class="caption-text">A bone in Envelope visualization, in Edit Mode.</span></p>
+</figcaption>
+</figure>
+<p>Basically, a bone controls a geometry when vertices “follow” the bone. This is like how
+the muscles and skin of your finger follow your finger-bone when you move a finger.</p>
+<p>To do this, you have to define the strength of <em>influences</em> a bone has on a certain vertex.</p>
+<p>The simplest way is to have each bone affecting those parts of the geometry that are within
+a given range from it. This is called the <em>envelope technique</em>,
+because each bone can control only the geometry “enveloped” by its own influence area.</p>
+<p>If a bone is visualized as <em>Envelope</em>, in <em>Edit Mode</em> and in <em>Pose Mode</em>
+you can see the area of influence, which depends on:</p>
+<ul class="simple">
+<li><p>The <em>distance</em> property and</p></li>
+<li><p>the root’s radius and the tip’s radius.</p></li>
+</ul>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_structure_envelope-pose-mode.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_structure_envelope-pose-mode.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Our armature in Envelope visualization, in Pose Mode.</span></p>
+</figcaption>
+</figure>
+<p>All these influence parameters are further detailed
+in the <a class="reference internal" href="?p=animation/armatures/skinning/index.html" data-mp="animation/armatures/skinning/index.html"><span class="doc">skinning pages</span></a>.</p>
+</section>
+</section>

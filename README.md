@@ -69,6 +69,17 @@ từng tổ hợp với các thẻ `<kbd>` trong manual 5.3). Trang có bàn ph�
 
 **Mới trong 5.3** (`/whats-new/`): `content/whats-new.json`, mỗi mục dẫn tới trang manual mô tả tính năng.
 
+**Đọc manual trong app** (`/manual/read/?p=<đường dẫn trang>`): nội dung từng trang manual nằm ở
+`public/manual-html/<đường dẫn>` (giữ nguyên văn, chỉ đổi markup: liên kết nội bộ thành `?p=…`, ảnh và tệp tải về trỏ tới
+`docs.blender.org/manual/en/5.3/`, bỏ script và mốc ¶). Sinh lại bằng:
+
+```bash
+python3 -I scripts/build-manual-pages.py <thư mục blender_manual_v530_en.html> public/data/manual-pages.json public/manual-html
+```
+
+Mọi liên kết manual trong app (Ctrl K, Mục lục, Kiến thức, Danh mục, Phím tắt, Mới trong 5.3) mở trang đọc này;
+bài học có nút **Tra manual** mở các trang nguồn trong ngăn bên phải, đọc ngay cạnh bài.
+
 Chỉ mục tìm kiếm của app (`/data/search-<lang>.json`) và của danh mục được tải khi mở Ctrl K lần đầu,
 nên không nằm trong HTML của từng trang.
 

@@ -1,0 +1,46 @@
+<section id="set-grid-background-node">
+<span id="bpy-types-geometrynodesetgridbackground"></span><span id="index-0"></span><h1>Set Grid Background Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Set Grid Background node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSetGridBackground.webp" />
+</figure>
+<p>The <em>Set Grid Background</em> node defines the background value for a voxel grid.
+This value is used when sampling regions of the grid that do not contain any
+explicitly stored voxels, such as inactive areas or tiles that have not been
+initialized.</p>
+<p>By default, empty voxels in a grid evaluate to zero or another implicit value.
+This node allows customizing that behavior, which can be useful when
+constructing grids procedurally or when combining multiple grids.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Grid</dt><dd><p>The input grid whose background value will be modified.</p>
+</dd>
+<dt>Background</dt><dd><p>The value to assign to inactive or uninitialized voxels and tiles.</p>
+<p>When sampling outside the defined region of the grid, this value will be
+returned instead of zero.</p>
+</dd>
+<dt>Update Inactive</dt><dd><p>Override all values stored for inactive voxels as well.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid.
+Determines the expected type of the <em>Background</em> input and the values the
+grid can hold (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, Vector).</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Grid</dt><dd><p>The resulting grid with the updated background value applied.</p>
+<p>This grid can be passed to other nodes such as
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid_index.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid_index.html"><span class="doc">Sample Grid Index</span></a>
+or <a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid.html"><span class="doc">Sample Grid</span></a>
+to ensure consistent results in areas where the grid has no stored voxels.</p>
+</dd>
+</dl>
+</section>
+</section>

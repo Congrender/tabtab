@@ -1,0 +1,73 @@
+<section id="ellipse-mask-node">
+<span id="bpy-types-compositornodeellipsemask"></span><span id="index-0"></span><h1>Ellipse Mask Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Ellipse Mask Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeEllipseMask.webp" />
+</figure>
+<p>The <em>Ellipse Mask</em> node creates an image suitable for use as a simple matte or vignette mask.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Operation</dt><dd><p>Operation to use against the input mask.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This yields the <em>union</em> of the input mask and the generated mask:
+Areas covered by the generated mask are set to the specified <em>Value</em>.
+Other parts of the input masked are passed through unchanged, or set to black if there is no input mask.</p>
+</dd>
+<dt class="field-even">Subtract<span class="colon">:</span></dt>
+<dd class="field-even"><p>Values of the input mask have the specified <em>Value</em> subtracted from them.</p>
+</dd>
+<dt class="field-odd">Multiply<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This yields the <em>intersection</em> of this generated mask and the input mask:
+Values of the input mask are multiplied by the specified <em>Value</em> for the area covered by the generated mask.
+All other areas become black.</p>
+</dd>
+<dt class="field-even">Not<span class="colon">:</span></dt>
+<dd class="field-even"><p>Any area covered by both the input mask and the generated mask becomes black.
+Areas covered by the generated mask that are black on the input mask become the specified <em>Value</em>.
+Areas uncovered by the generated mask remain unchanged.</p>
+</dd>
+</dl>
+</dd>
+<dt>Mask</dt><dd><p>An optional mask to use as the base for mask operations.</p>
+</dd>
+<dt>Value</dt><dd><p>Intensity of the generated mask.</p>
+</dd>
+<dt>Position</dt><dd><p>Position of the center of the ellipse as a fraction of the total width or height.
+(0.5, 0.5 creates a centered ellipse; 0.0, 0.0 creates an ellipse with its center in the lower left.)</p>
+</dd>
+<dt>Size</dt><dd><p>Width/Height of the ellipse as a fraction of the total image <em>width</em>, not height.
+Equal <em>Width</em> and <em>Height</em> values with produce a circle.</p>
+</dd>
+<dt>Rotation</dt><dd><p>Rotation of the ellipse around its center point.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mask</dt><dd><p>A generated elliptical mask merged with the input mask.
+The created mask is the size of the current scene render dimensions.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For soft edges, pass the output mask through a slight <a class="reference internal" href="?p=compositing/types/filter/blur/blur.html" data-mp="compositing/types/filter/blur/blur.html"><span class="doc">Blur node</span></a>.
+For a vignette, pass the output of this through a heavy blur.</p>
+</div>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>The Ellipse Mask node supports an interactive gizmo in the node editor.
+To enable it, make sure <a class="reference internal" href="?p=editors/compositor.html#bpy-types-spacenodeeditor-show-gizmo-active-node" data-mp="editors/compositor.html"><span class="std std-ref">Active Node</span></a>  gizmo is enabled,
+and select the Ellipse Mask node in the Compositor.</p>
+<p>The gizmo allows direct manipulation of the mask shape:</p>
+<ul class="simple">
+<li><p>Drag edges to adjust the width or height individually.</p></li>
+<li><p>Drag corners to adjust width and height simultaneously.</p></li>
+<li><p>Drag the center cross (X) to move the mask’s position.</p></li>
+<li><p>Drag the center dot to rotate the mask.</p></li>
+<li><p>Hold <kbd class="kbd docutils literal notranslate">Shift</kbd> while dragging edges or corners to preserve the current aspect ratio.</p></li>
+</ul>
+</section>
+</section>

@@ -1,0 +1,116 @@
+<section id="color-ramp-widget">
+<span id="bpy-types-colorramp"></span><span id="ui-color-ramp-widget"></span><h1>Color Ramp Widget</h1>
+<p><em>Color Ramps</em> specify a color gradient based on color stops. Each stop has a position and a color.
+The gradient is then calculated as the interpolation between these stops using the chosen
+interpolation method.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-ramp_ui.png" />
+<figcaption>
+<p><span class="caption-text">Color ramp.</span></p>
+</figcaption>
+</figure>
+<section id="controls">
+<h2>Controls</h2>
+<dl>
+<dt><span class="bl-icons-add"></span></dt><dd><p>Adds a new stop between the selected stop and the one before it.</p>
+</dd>
+<dt><span class="bl-icons-remove"></span></dt><dd><p>Deletes the selected color stop.</p>
+</dd>
+<dt><span class="bl-icons-downarrow_hlt"></span> Tools</dt><dd><p>Contains more operators for the color ramp.</p>
+<dl class="simple">
+<dt>Flip Color Ramp</dt><dd><p>Flips the gradient, mirroring the positions of the stops.</p>
+</dd>
+<dt>Distribute Stops from Left</dt><dd><p>Distribute the stops so that every step has the same space to the right.
+This is mostly useful when used with Constant interpolation mode.</p>
+</dd>
+<dt>Distribute Stops Evenly</dt><dd><p>Distribute the stops so that all neighbors have the same space between them.</p>
+</dd>
+<dt>Eyedropper <kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>An <a class="reference internal" href="?p=interface/controls/buttons/eyedropper.html#ui-eyedropper" data-mp="interface/controls/buttons/eyedropper.html"><span class="std std-ref">Eyedropper</span></a> to sample a color or gradient from the interface to be used in the color ramp.</p>
+</dd>
+<dt>Reset Color Ramp</dt><dd><p>Resets the color ramp to its default state.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-colorramp-color-mode">
+<dt>Color Mode</dt><dd><p>Selection of the <a class="reference internal" href="?p=glossary/index.html#term-Color-Model" data-mp="glossary/index.html"><span class="xref std std-term">Color Model</span></a> used for interpolation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">RGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Blends color by mixing each color channel and combining.</p>
+</dd>
+<dt class="field-even">HSV/HSL<span class="colon">:</span></dt>
+<dd class="field-even"><p>Blends colors by first converting to HSV or HSL, mixing, then combining again.
+This has the advantage of maintaining saturation between different hues,
+where RGB would de-saturate. This allows for a richer gradient.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-colorramp-hue-interpolation"></span><dl id="bpy-types-colorramp-interpolation">
+<dt>Color Interpolation</dt><dd><p>The interpolation method to use across the ramp.</p>
+<dl>
+<dt>RGB</dt><dd><dl class="field-list simple">
+<dt class="field-odd">B-Spline<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a B-spline interpolation for the color stops.</p>
+</dd>
+<dt class="field-even">Cardinal<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a cardinal interpolation for the color stops.</p>
+</dd>
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a linear interpolation for the color stops.</p>
+</dd>
+<dt class="field-even">Ease<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses an ease interpolation for the color stops.</p>
+</dd>
+<dt class="field-odd">Constant<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a constant interpolation for the color stops.</p>
+</dd>
+</dl>
+</dd>
+<dt>HSV/HSL</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Clockwise<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Clockwise interpolation around the HSV/HSL wheel.</p>
+</dd>
+<dt class="field-even">Counter-Clockwise<span class="colon">:</span></dt>
+<dd class="field-even"><p>Counterclockwise around the HSV/HSL wheel.</p>
+</dd>
+<dt class="field-odd">Near<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Nearest route around the wheel.</p>
+</dd>
+<dt class="field-even">Far<span class="colon">:</span></dt>
+<dd class="field-even"><p>Furthest route around the wheel.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-ramp_interpolation.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_color-ramp_interpolation.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">HSV and HSL interpolation options.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+</dd>
+<dt>Active Color Stop</dt><dd><p>Index of the active color stop (shown as a dashed line).
+Offers an alternative way of selecting a stop in case it’s so close to others
+that it’s hard to select it directly.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-colorrampelement-position">
+<dt>Position</dt><dd><p>This slider controls the position of the selected color stop in the range.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-colorrampelement-color">
+<dt>Color</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/buttons/fields.html" data-mp="interface/controls/buttons/fields.html"><span class="doc">color field</span></a> where you can
+specify the color and alpha of the selected stop.</p>
+</dd>
+</dl>
+<section id="shortcuts">
+<h3>Shortcuts</h3>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">LMB</kbd> (drag) moves color stops.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> (click) adds a new color stop.</p></li>
+</ul>
+</section>
+</section>
+</section>

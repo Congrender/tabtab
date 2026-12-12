@@ -1,0 +1,111 @@
+<section id="manage-brushes">
+<h1>Manage Brushes</h1>
+<p>Brush assets are stored in <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-libraries-introduction" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">asset libraries</span></a> to make them accessible from
+any Blender session. There are two ways of managing brush assets:</p>
+<ul class="simple">
+<li><p>Using <a class="reference internal" href="#brush-management-utility-operators"><span class="std std-ref">asset operators</span></a>: Create and update brush assets
+using utility operators from any Blender file. Storage is managed by Blender. Convenient for
+simple “on the fly” management of personal brush
+asset libraries.</p></li>
+<li><p>Using <a class="reference internal" href="#brush-management-manual"><span class="std std-ref">manual storage</span></a>: Create and update brush assets by opening
+blend files within asset libraries, and managing brush asset data-blocks in there. Useful for
+careful curation of asset libraries, especially to prepare them for sharing with others.</p></li>
+</ul>
+<section id="asset-operators">
+<span id="brush-management-utility-operators"></span><h2>Asset Operators</h2>
+<p>Brushes can be managed through a few operators that let Blender handle the act of saving and
+updating the brushes in asset libraries for you. Assets managed this way will be saved in special
+<a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-system-files" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">asset system files</span></a> using a <cite>.asset.blend</cite> file extension.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that only brush assets created via <a class="reference internal" href="#bpy-ops-brush-asset-save-as"><span class="std std-ref">Duplicate Asset</span></a>
+can be edited further using these asset operators. For others, these operations will be grayed
+out, and <a class="reference internal" href="#brush-management-manual"><span class="std std-ref">manual management</span></a> is necessary.</p>
+<p>Brushes from the <em>Essentials</em> asset library cannot be edited.</p>
+</div>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Paint Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool ‣ Brush Asset</span>
+<span class="menuselection">Properties ‣ Tool ‣ Brush Asset</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Asset Shelf ‣ Context Menu</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_brush-management_asset-operators.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_brush-management_asset-operators.png" width="300" />
+</a>
+<figcaption>
+<p><span class="caption-text">Brush Asset panel in the Sidebar showing asset operators.</span></p>
+</figcaption>
+</figure>
+<dl id="bpy-ops-brush-asset-save-as">
+<dt><span class="bl-icons-duplicate"></span> Duplicate Asset…</dt><dd><p>Creates a copy of the currently active brush as asset, and activates it. A popup is spawned to input some settings
+to use:</p>
+<dl class="simple">
+<dt>Name</dt><dd><p>A custom name to use for the new brush.</p>
+</dd>
+<dt>Library</dt><dd><p>Choose an Asset Library to store the new brush asset in. The available asset libraries are configured
+<a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">in the Preferences</span></a>.</p>
+</dd>
+<dt>Catalog</dt><dd><p>Choose an <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalog</span></a> to assign the brush asset to. Entering a
+non-existent name/path will create a new catalog accordingly.</p>
+</dd>
+</dl>
+</dd>
+<dt>Delete Asset</dt><dd><p>Permanently remove this brush asset from the Asset Library it is stored in. This cannot be undone, so a popup will
+ask for confirmation.</p>
+</dd>
+<dt>Edit Metadata…</dt><dd><p>Spawns a popup to change some of the available <a class="reference internal" href="?p=editors/asset_browser.html#editing-asset-metadata" data-mp="editors/asset_browser.html"><span class="std std-ref">asset metadata</span></a> fields:</p>
+<dl class="simple">
+<dt>Catalog</dt><dd><p>Choose an <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalog</span></a> to assign the brush asset to. Entering a
+non-existent name/path will create a new catalog accordingly.</p>
+</dd>
+<dt>Author</dt><dd><p>See <a class="reference internal" href="?p=editors/asset_browser.html#bpy-types-assetmetadata-description" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Author</span></a>.</p>
+</dd>
+<dt>Description</dt><dd><p>See <a class="reference internal" href="?p=editors/asset_browser.html#bpy-types-assetmetadata-description" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Description</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Edit Preview Image…</dt><dd><p>Opens a window with the File Browser to select an image for the asset preview.</p>
+</dd>
+<dt>Save Changes to Asset</dt><dd><p>Saves any changes made to the active brush to the asset library.</p>
+</dd>
+<dt>Revert to Asset</dt><dd><p>Discards any unsaved changes made to the brush asset.</p>
+</dd>
+</dl>
+</section>
+<section id="manual-storage">
+<span id="brush-management-manual"></span><h2>Manual Storage</h2>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-life-cycle" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Life Cycle of an Asset</span></a></dt><dd><p>Complete description of the manual asset create, edit, share and use workflow.</p>
+</dd>
+</dl>
+</div>
+<p>It is also possible to manually manage brushes in blend-files like any other asset data-block. By
+marking brushes as assets and saving the file in an asset library, they become available from any
+Blender session. This gives full control over how assets are stored, and is particularly useful for
+curating asset libraries that can be shared with others.</p>
+<figure class="align-right" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_brush-management_mark-as-asset.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_brush-management_mark-as-asset.png" width="350" />
+</a>
+<figcaption>
+<p><span class="caption-text">The <em>Mark as Asset</em> operator used on a brush in the Outliner.</span></p>
+</figcaption>
+</figure>
+<p>Brushes can be imported as normal data-blocks from other files (including from <cite>.asset.blend</cite> files
+from an asset library) through <a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-append" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">appending</span></a>. In the
+<a class="reference internal" href="?p=editors/outliner/interface.html#outliner-blender-file-mode" data-mp="editors/outliner/interface.html"><span class="std std-ref">Blender File</span></a> mode of the Outliner, the brush will be listed
+under <em>Brushes</em>. Right-click the brush and select <em>Mark as Asset</em>. By saving the file inside of
+an asset library directory, the asset becomes available from all Blender sessions. If necessary,
+configure an asset library directory in the Preferences.</p>
+</section>
+</section>

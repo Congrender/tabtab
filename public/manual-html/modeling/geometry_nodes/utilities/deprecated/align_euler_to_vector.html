@@ -1,0 +1,56 @@
+<section id="align-euler-to-vector-node">
+<span id="bpy-types-functionnodealigneulertovector"></span><span id="index-0"></span><h1>Align Euler to Vector Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Align Euler to Vector node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_FunctionNodeAlignEulerToVector.webp" />
+</figure>
+<p>The <em>Align Euler to Vector</em> node rotates an Euler rotation into the given direction.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This node is deprecated, use the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/rotation/align_rotation_to_vector.html" data-mp="modeling/geometry_nodes/utilities/rotation/align_rotation_to_vector.html"><span class="doc">Align Rotation to Vector Node</span></a>
+instead.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Rotation</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> rotation to align.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This input has to be a rotation input. Be careful not to connect a direction vector
+like the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/normal.html" data-mp="modeling/geometry_nodes/geometry/read/normal.html"><span class="doc">normal</span></a>.</p>
+</div>
+</dd>
+<dt>Factor</dt><dd><p>Determines how much the points are rotated towards the vector.
+Zero effectively disables the node and one means that the points are aligned with the vector perfectly.</p>
+</dd>
+<dt>Vector</dt><dd><p>The direction vector that points should be rotated to.
+The vector is in the local space of the object that is being modified.
+When it is all zeros for a point, it is not rotated at all.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Axis</dt><dd><p>Local axis of the object that is to be rotated towards the vector input.</p>
+</dd>
+<dt>Pivot</dt><dd><p>The local axis to rotate around.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Auto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The best rotation angle is computed automatically.
+This minimizes the angle of rotation.</p>
+</dd>
+<dt class="field-even">X, Y, Z<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rotate around a specific local axis.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Rotation</dt><dd><p>The rotated Euler rotation.</p>
+</dd>
+</dl>
+</section>
+</section>

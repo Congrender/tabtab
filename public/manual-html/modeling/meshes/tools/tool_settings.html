@@ -1,0 +1,113 @@
+<section id="tool-settings">
+<h1>Tool Settings</h1>
+<section id="options">
+<h2>Options</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool tab ‣ Options panel</span></p>
+</dd>
+</dl>
+</div>
+<section id="transform">
+<h3>Transform</h3>
+<dl class="simple" id="bpy-types-toolsettings-use-transform-correct-face-attributes">
+<dt>Correct Face Attributes</dt><dd><p>Adjust geometry attributes like <a class="reference internal" href="?p=modeling/meshes/uv/index.html" data-mp="modeling/meshes/uv/index.html"><span class="doc">UVs</span></a>
+and <a class="reference internal" href="?p=sculpt_paint/vertex_paint/index.html" data-mp="sculpt_paint/vertex_paint/index.html"><span class="doc">Color Attributes</span></a> while transforming.</p>
+</dd>
+</dl>
+<dl id="bpy-types-toolsettings-use-transform-correct-keep-connected">
+<dt>Keep Connected</dt><dd><p>Merge attributes connected to the same vertex while using <em>Correct Face Attributes</em>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Keeping UVs connected is useful for organic modeling, but not for architectural modeling.</p>
+</div>
+</dd>
+</dl>
+<section id="mirror">
+<span id="modeling-meshes-tools-settings-mirror"></span><span id="bpy-types-mesh-use-mirror-z"></span><span id="bpy-types-mesh-use-mirror-y"></span><span id="bpy-types-mesh-use-mirror-x"></span><h4>Mirror</h4>
+<p>The <em>Mirror</em> options enable symmetric transformations
+of mesh elements (vertices, edges, or faces) along the selected axis.
+When an element is transformed, its exact mirrored counterpart (in local space),
+if present, is transformed correspondingly to maintain symmetry.</p>
+<p>For the <em>Mirror</em> tool to function correctly, mirrored vertices must be precisely aligned with their counterparts.
+If vertices are not accurately positioned at their mirror locations,
+the <em>Mirror Axis</em> will not recognize them as mirrored.
+For meshes with visual symmetry but differing topology,
+enabling <a class="reference internal" href="#bpy-types-mesh-use-mirror-topology"><span class="std std-ref">Topology Mirror</span></a> can address this limitation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Strict alignment requirements can make <em>Mirror</em> challenging to use.
+The <a class="reference internal" href="?p=modeling/modifiers/generate/mirror.html" data-mp="modeling/modifiers/generate/mirror.html"><span class="doc">Mirror Modifier</span></a> offers an alternative,
+automatically handling symmetry.</p>
+</div>
+</section>
+<section id="topology-mirror">
+<span id="bpy-types-mesh-use-mirror-topology"></span><h4>Topology Mirror</h4>
+<p><em>Topology Mirror</em> determines mirrored vertices by analyzing their relationships with other vertices in the mesh,
+rather than relying solely on vertex positions.
+By evaluating the overall topology, this feature allows non-symmetrical vertices to be treated as mirrored.</p>
+<p><em>Topology Mirror</em> requires at least one <em>Mirror Axis</em> to be enabled.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><em>Topology Mirror</em> is most effective with detailed geometry.
+Simple meshes, such as cubes or UV spheres, may produce inconsistent results.</p>
+</div>
+<p class="rubric">Example</p>
+<p>This example demonstrates how to use <em>Topology Mirror</em> effectively:</p>
+<ol class="arabic simple">
+<li><p>Open a new Blender scene. Delete the default cube and add a Monkey object in the 3D Viewport.</p></li>
+<li><p>Press <kbd class="kbd docutils literal notranslate">Tab</kbd> to switch to <em>Edit Mode</em>.</p></li>
+<li><p>Disable all <em>Mirror</em> axes and move one of the Monkey object’s vertices slightly.</p></li>
+<li><p>Enable the <em>X Axis Mirror</em> option but leave <em>Topology Mirror</em> disabled.
+Move the same vertex again. The <em>X Axis Mirror</em> will not affect the mirrored vertices, as they are not perfectly
+aligned.</p></li>
+<li><p>Enable <em>Topology Mirror</em> and move the same vertex once more.
+The <em>X Axis Mirror</em> will now mirror the other vertex, even though they are not perfectly positioned.</p></li>
+</ol>
+</section>
+<section id="auto-merge">
+<span id="bpy-types-toolsettings-use-mesh-automerge"></span><h4>Auto Merge</h4>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool ‣ Options ‣ Auto Merge</span></p>
+</dd>
+</dl>
+</div>
+<p>When enabled, as soon as a vertex moves closer to another one
+than the <em>Threshold</em> setting, they are automatically merged.
+This option affects interactive operations only
+(tweaks made in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel are considered interactive too).
+If the exact spot where a vertex is moved contains more than one vertex,
+then the merge will be performed between the moved vertex and one of those.</p>
+<dl class="simple" id="bpy-types-toolsettings-use-mesh-automerge-and-split">
+<dt>Split Edges &amp; Faces</dt><dd><p>Detects the intersection of each transformed edge, creating a new vertex in place
+and sectioning the edge and the face if any.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-double-threshold">
+<dt>Threshold</dt><dd><p>Defines the maximum distance between vertices that are merged.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="uvs">
+<h3>UVs</h3>
+<dl class="simple" id="bpy-types-toolsettings-use-edge-path-live-unwrap">
+<dt>Live Unwrap</dt><dd><p>Automatically recalculates the UV unwrapping every time an edge has its seam property changed.
+Note, this is different than the <a class="reference internal" href="?p=modeling/meshes/uv/editing.html#bpy-types-spaceuveditor-use-live-unwrap" data-mp="modeling/meshes/uv/editing.html"><span class="std std-ref">Live Unwrap</span></a>
+option in the UV Editor.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

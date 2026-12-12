@@ -1,0 +1,151 @@
+<section id="cache">
+<h1>Cache</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Fluid ‣ Cache</span></p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Domain</p>
+</dd>
+</dl>
+</div>
+<p>The <em>Cache</em> panel is used to <a class="reference internal" href="?p=glossary/index.html#term-Baking" data-mp="glossary/index.html"><span class="xref std std-term">Bake</span></a> the fluid simulation and stores the outcome of
+a simulation so it does not need to be recalculated.</p>
+<p>Baking takes a <strong>lot</strong> of compute power (hence time). Depending on the scene, it is recommended
+to allocate enough time for the baking process.</p>
+<p>If the mesh has modifiers, the rendering settings are used for exporting the mesh to the fluid solver.
+Depending on the setting, calculation times and memory use might exponentially increase. For example,
+when using a moving mesh with <em>Subdivision Surface</em> as an obstacle, it might help to decrease simulation
+time by switching it off, or to a low subdivision level. When the setup/rig is correct, you can always
+increase settings to yield a more realistic result.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Fluid simulations use their own cache. All other physics simulations make use of
+the <a class="reference internal" href="?p=physics/baking.html" data-mp="physics/baking.html"><span class="doc">General Baking</span></a> operators.</p>
+</div>
+<dl class="simple" id="bpy-types-fluiddomainsettings-cache-directory">
+<dt>Cache Directory</dt><dd><p>Directory to store baked simulation files in. Inside this directory each simulation type
+(i.e. mesh, particles, noise) will have its own directory containing the simulation data.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-cache-frame-start">
+<dt>Frame Start</dt><dd><p>The simulation starts on this frame, and this is the first one that is baked.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-cache-frame-end">
+<dt>End</dt><dd><p>The simulation ends on this frame, and this is the last one to be baked.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The simulation is only calculated for positive frames between the <em>Start</em> and <em>End</em> frames
+of the <em>Cache</em> panel. So if you want a simulation that is longer than the default frame range
+you have to change the <em>End</em> frame.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-cache-frame-offset">
+<dt>Offset</dt><dd><p>Frame offset that is used when loading the simulation from the cache.
+It is not considered when baking the simulation, only when loading it.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-cache-type">
+<dt>Type</dt><dd><p>The type of the cache determines how the cache can be baked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Replay<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The cache will be baked as the simulation is being played in the viewport.</p>
+</dd>
+<dt class="field-even">Modular<span class="colon">:</span></dt>
+<dd class="field-even"><p>The cache will be baked step by step: The bake operators for this type are spread across various panels within
+the domain settings (e.g. the bake tool for the mesh can be found in the Mesh panel).</p>
+</dd>
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The cache will be baked with a single tool. All selected settings will be considered during this bake.
+The bake tool for this type can be found in the Cache panel.</p>
+</dd>
+</dl>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>“Replay” only works when the <a class="reference internal" href="?p=animation/animation_editors.html#bpy-types-scene-sync-mode" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback Sync mode</span></a> is set to “Play Every Frame”.
+If you need to use “Frame Dropping” or “Sync to Audio”, consider using the “Modular” or “All” options below.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-cache-resumable">
+<dt>Resumable</dt><dd><p>Extra data will be saved so that you can resumed baking after pausing. Since more data will be written
+to drive it is recommended to avoid enabling this option when baking at high resolutions.</p>
+</dd>
+</dl>
+<span id="bpy-ops-fluid-bake-all"></span><dl id="bpy-ops-fluid-free-all">
+<dt>Bake All, Free All</dt><dd><p>This option is only available when using the <a class="reference internal" href="#bpy-types-fluiddomainsettings-cache-type"><span class="std std-ref">Final</span></a> cache type.
+<em>Bake All</em> will run the simulation considering all parameters from
+the settings (i.e. it will bake all steps that can be baked individually with
+the <a class="reference internal" href="#bpy-types-fluiddomainsettings-cache-type"><span class="std std-ref">Modular</span></a> cache type at once).</p>
+<p>The progress will be displayed in the status bar. Pressing <kbd class="kbd docutils literal notranslate">Esc</kbd> will abort the simulation.</p>
+<p>Once the simulation has been baked, the cache can be deleted by pressing <em>Free All</em>.
+It is not possible to pause or resume a <em>Bake All</em> process as
+only the most essential cache files are stored on drive.</p>
+</dd>
+</dl>
+<section id="volumetric-data">
+<h2>Volumetric Data</h2>
+<dl class="simple" id="bpy-types-fluiddomainsettings-cache-data-format">
+<dt>Format</dt><dd><p>File format for volume based simulation data (i.e. grids and particles).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Uni Cache<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Blender’s own caching format with some compression.
+Each simulation object is stored in its own <code class="docutils literal notranslate"><span class="pre">.uni</span></code> cache file.</p>
+</dd>
+<dt class="field-even">OpenVDB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Advanced and efficient storage format.
+All simulation objects (i.e. grids and particles) are stored in a single <code class="docutils literal notranslate"><span class="pre">.vdb</span></code> file per frame.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-openvdb-cache-compress-type">
+<dt>Compression <span class="guilabel">OpenVDB Only</span></dt><dd><p>Compression method that is used when writing OpenVDB cache files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Zip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cache files will be written with <code class="docutils literal notranslate"><span class="pre">Zip</span></code> compression. Effective but slower than <code class="docutils literal notranslate"><span class="pre">Blosc</span></code>.</p>
+</dd>
+<dt class="field-even">Blosc<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cache files will be written with <code class="docutils literal notranslate"><span class="pre">Blosc</span></code> compression. Multi-threaded compression,
+similar in size and quality to <code class="docutils literal notranslate"><span class="pre">Zip</span></code> compression.</p>
+</dd>
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Cache files will be written without any compression.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-openvdb-data-depth">
+<dt>Precision <span class="guilabel">OpenVDB Only</span></dt><dd><p>Precision level that is used when writing OpenVDB cache files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Full<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Volumetric data (e.g. grids, particles) will be written with full precision (32-bit).</p>
+</dd>
+<dt class="field-even">Half<span class="colon">:</span></dt>
+<dd class="field-even"><p>Volumetric data (e.g. grids, particles) will be written with half precision (16-bit).</p>
+</dd>
+<dt class="field-odd">Mini<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Volumetric data (e.g. grids, particles) will be written with mini float precision (8-bit) where possible.
+For cache data where this is not possible, 16-bit floats will be used instead.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-cache-mesh-format">
+<dt>Meshes <span class="guilabel">Liquids Only</span></dt><dd><p>File format for the mesh cache files.</p>
+<p>Binary Object: Mesh data files with some compression.
+Object: Simple, standard data format for mesh data.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-export-manta-script">
+<dt>Export Mantaflow Script</dt><dd><p>Export the simulation as a standalone Mantaflow script when baking the scene (exported on “Bake Data”).
+Usually, only developers and advanced users who know how to use the Mantaflow GUI will
+make use of this functionality. Use a <a class="reference internal" href="?p=advanced/operators.html#bpy-ops-wm-debug-menu" data-mp="advanced/operators.html"><span class="std std-ref">Debug Value</span></a> of <code class="docutils literal notranslate"><span class="pre">3001</span></code> to enable.</p>
+</dd>
+</dl>
+</section>
+</section>

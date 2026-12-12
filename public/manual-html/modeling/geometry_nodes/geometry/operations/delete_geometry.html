@@ -1,0 +1,69 @@
+<section id="delete-geometry-node">
+<span id="bpy-types-geometrynodedeletegeometry"></span><span id="index-0"></span><h1>Delete Geometry Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Delete Geometry node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeDeleteGeometry.webp" />
+</figure>
+<p>The <em>Delete Geometry</em> node removes the selected part of a geometry.
+It behaves similarly to the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/delete.html#bpy-ops-mesh-delete" data-mp="modeling/meshes/editing/mesh/delete.html"><span class="std std-ref">Delete</span></a> tool in Edit Mode.
+The type of elements to be deleted can be specified with the domain and mode properties.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Selection</dt><dd><p>Boolean field that is true for parts of the geometry to be deleted.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Domain</dt><dd><p>The domain on which the selection field is evaluated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The selection is on the points, control points, and vertices of the geometry.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>The selection is on the edges of the mesh component. The other components
+are not modified.</p>
+</dd>
+<dt class="field-odd">Face<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The selection is on the faces of the mesh component. The other components
+are not modified.</p>
+</dd>
+<dt class="field-even">Spline<span class="colon">:</span></dt>
+<dd class="field-even"><p>The selection is on the splines in the curve component. For each spline, it
+will either be deleted entirely or not at all. The other components are not
+modified.</p>
+</dd>
+<dt class="field-odd">Instance<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The selection is on the top-level instances, and the entire instance is
+removed if it is selected. If the input also contains realized geometry,
+that will be unaffected.</p>
+</dd>
+</dl>
+</dd>
+<dt>Mode</dt><dd><p>The type of elements to be affected.
+This only applies to the mesh component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertices, edges, and faces in the selection will be deleted.</p>
+</dd>
+<dt class="field-even">Only Edges &amp; Faces<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vertices won’t be deleted, even if they are in the selection.</p>
+</dd>
+<dt class="field-odd">Only Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only faces in the selection will be deleted.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+</section>

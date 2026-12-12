@@ -1,0 +1,353 @@
+<section id="editing-normals">
+<span id="modeling-meshes-editing-normals-editing"></span><span id="bpy-ops-mesh-normals-tools"></span><h1>Editing Normals</h1>
+<p>The <em>Normals</em> menu can be accessed as a popover by pressing <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">N</kbd>.</p>
+<p>Most of the operators in this menu work with <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom split normals</span></a>,
+which are normal vectors that belong to face corners (not vertices). Selecting these corners can be done in
+multiple ways:</p>
+<ul class="simple">
+<li><p>If the <a class="reference internal" href="?p=modeling/meshes/selecting/introduction.html#bpy-ops-mesh-select-mode" data-mp="modeling/meshes/selecting/introduction.html"><span class="std std-ref">selection mode</span></a> is set to <em>Vertex</em> or <em>Edge</em>, selecting a
+vertex or edge also selects the nearest corners of the faces it’s part of.</p></li>
+<li><p>If the selection mode is <em>Face</em>, selecting a face also selects its corners.</p></li>
+<li><p>If both the <em>Vertex</em> and <em>Face</em> modes are enabled, selecting a vertex and then adding a face
+will select just the matching face corner.</p></li>
+<li><p>Similar to the above, if both the <em>Edge</em> and <em>Face</em> modes are enabled, selecting an edge and
+then adding a face will select just the two matching face corners.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p>The 3D Viewport <a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-view3doverlay-show-split-normals" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">overlay</span></a> for visualizing normals.</p></li>
+<li><p>The <a class="reference internal" href="?p=modeling/meshes/properties/custom_data.html" data-mp="modeling/meshes/properties/custom_data.html"><span class="doc">Geometry Data</span></a> panel of the mesh properties for
+clearing custom normals.</p></li>
+<li><p>Mesh Data Transfer (<a class="reference internal" href="?p=scene_layout/object/editing/link_transfer/transfer_mesh_data.html" data-mp="scene_layout/object/editing/link_transfer/transfer_mesh_data.html"><span class="doc">operator</span></a>
+or <a class="reference internal" href="?p=modeling/modifiers/modify/data_transfer.html" data-mp="modeling/modifiers/modify/data_transfer.html"><span class="doc">modifier</span></a>) for copying normals from
+another mesh.</p></li>
+<li><p>The <a class="reference internal" href="?p=modeling/modifiers/normals/normal_edit.html" data-mp="modeling/modifiers/normals/normal_edit.html"><span class="doc">Normal Edit Modifier</span></a> and the
+<a class="reference internal" href="?p=modeling/modifiers/normals/weighted_normal.html" data-mp="modeling/modifiers/normals/weighted_normal.html"><span class="doc">Weighted Normal Modifier</span></a> for calculating or changing normals
+based on certain criteria.</p></li>
+</ul>
+</div>
+<section id="flip">
+<span id="bpy-ops-mesh-flip-normals"></span><h2>Flip</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Flip</span></p>
+</dd>
+</dl>
+</div>
+<p>Changes the orientation of the selected faces, turning their “front side” into their
+“back side” and vice versa. This does not affect custom split normals.</p>
+<p>The 3D Viewport’s <a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-view3doverlay-show-face-orientation" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Face Orientation</span></a> overlay is useful for quickly
+spotting faces that are oriented the wrong way.</p>
+</section>
+<section id="recalculate">
+<span id="bpy-ops-mesh-normals-make-consistent"></span><h2>Recalculate</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Recalculate Outside</span> and
+<span class="menuselection">Mesh ‣ Normals ‣ Recalculate Inside</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">N</kbd> and <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">N</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Flips the orientation of the selected faces where necessary, making them all point outward (or inward).
+The mesh does not need to be a closed volume for this.</p>
+<p>As with <a class="reference internal" href="#flip">Flip</a>, this operation does not affect custom split normals.</p>
+</section>
+<section id="set-from-faces">
+<span id="bpy-ops-mesh-set-normals-from-faces"></span><h2>Set from Faces</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Set from Faces</span></p>
+</dd>
+</dl>
+</div>
+<p>Sets the custom split normals of each selected vertex to the average normal of its surrounding
+selected faces.</p>
+<dl class="simple">
+<dt>Keep Sharp Edges</dt><dd><p>When checked, face corners that are part of a <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a> edge will
+keep their original custom normal.</p>
+</dd>
+</dl>
+</section>
+<section id="rotate">
+<span id="bpy-ops-transform-rotate-normal"></span><h2>Rotate</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Rotate</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">R</kbd> followed by <kbd class="kbd docutils literal notranslate">N</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Tool for rotating the custom split normals of the selected face corners by moving the mouse.
+Click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel.</p>
+</section>
+<section id="point-to-target">
+<span id="bpy-ops-mesh-point-normals"></span><h2>Point to Target</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Point to Target</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Makes the custom split normals of the selected face corners point at a certain target.
+After clicking the menu item or pressing the keyboard shortcut, choose the target by
+pressing one of the following keys (also shown in the <a class="reference internal" href="?p=interface/window_system/status_bar.html" data-mp="interface/window_system/status_bar.html"><span class="doc">status bar</span></a>):</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">M</kbd> for the mouse cursor.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">L</kbd> for the <a class="reference internal" href="?p=editors/3dview/controls/pivot_point/index.html" data-mp="editors/3dview/controls/pivot_point/index.html"><span class="doc">Pivot Point</span></a>.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">O</kbd> for the <a class="reference internal" href="?p=scene_layout/object/origin.html" data-mp="scene_layout/object/origin.html"><span class="doc">object origin</span></a>.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> for the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a>. This also changes the location of the Cursor.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd> for a certain vertex, edge, or face. Make sure not to click a space where there’s no geometry,
+as doing so will <a class="reference internal" href="?p=modeling/meshes/editing/vertex/extrude_cursor.html" data-mp="modeling/meshes/editing/vertex/extrude_cursor.html"><span class="doc">extrude</span></a> the selection instead.</p></li>
+</ul>
+<p>In addition, the following options are available:</p>
+<dl class="simple">
+<dt>Invert <kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Make the normals point away from the target instead.</p>
+</dd>
+<dt>Align <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>All normals will point in the same direction: from the average position of the selected vertices
+to the target.</p>
+</dd>
+<dt>Spherize <kbd class="kbd docutils literal notranslate">S</kbd></dt><dd><p>Interpolate between each normal’s original and new orientation. The interpolation value can be set
+in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel after confirming the operator.</p>
+</dd>
+<dt>Reset <kbd class="kbd docutils literal notranslate">R</kbd></dt><dd><p>Reset the custom normals to what they were when the operation started.</p>
+</dd>
+</dl>
+<p>After configuring the normals, press <kbd class="kbd docutils literal notranslate">LMB</kbd> or <kbd class="kbd docutils literal notranslate">Return</kbd> to confirm. The above options can
+then still be changed in the Adjust Last Operation panel.</p>
+</section>
+<section id="merge">
+<span id="bpy-ops-mesh-merge-normals"></span><h2>Merge</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Merge</span></p>
+</dd>
+</dl>
+</div>
+<p>Applies <a class="reference internal" href="?p=modeling/meshes/editing/face/shading.html#bpy-ops-mesh-faces-shade-smooth" data-mp="modeling/meshes/editing/face/shading.html"><span class="std std-ref">smooth shading</span></a> to the selected faces and clears the
+<a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a> mark for the selected edges. Then, at each selected vertex,
+sets the custom normals that are part of a smooth-shaded face to their average orientation.
+(Custom normals that are part of a flat-shaded face are left unchanged.)</p>
+<p>To average the custom normals regardless of face selection, use the <a class="reference internal" href="#bpy-ops-mesh-average-normals"><span class="std std-ref">Average</span></a>
+operator.</p>
+</section>
+<section id="split">
+<span id="bpy-ops-mesh-split-normals"></span><h2>Split</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Split</span></p>
+</dd>
+</dl>
+</div>
+<p>Applies <a class="reference internal" href="?p=modeling/meshes/editing/face/shading.html#bpy-ops-mesh-faces-shade-flat" data-mp="modeling/meshes/editing/face/shading.html"><span class="std std-ref">flat shading</span></a> to the selected faces and marks the selected
+edges as <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a>. Then, at each selected vertex, sets each custom normal
+that’s part of a flat-shaded face to the normal of that face. (Custom normals that are part of a
+smooth-shaded face are set to the average of the normals of those faces.)</p>
+</section>
+<section id="average">
+<span id="bpy-ops-mesh-average-normals"></span><h2>Average</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Average</span></p>
+</dd>
+</dl>
+</div>
+<p>For each selected vertex, divides the connected face corners into groups based on <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a> edges, then sets the custom normals of the face corners in each group to a certain average.
+The <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel has the following options:</p>
+<dl class="simple">
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Custom Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Set the custom normals of the face corners in each group to their average.</p>
+</dd>
+<dt class="field-even">Face Area<span class="colon">:</span></dt>
+<dd class="field-even"><p>Set the custom normals of the face corners in each group to a weighted average of their
+face normals. The weights are determined by face area: larger faces have more influence on the final normal.</p>
+</dd>
+<dt class="field-odd">Corner Angle<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like <em>Face Area</em>, except the weights are determined by the face corner angles.</p>
+</dd>
+</dl>
+</dd>
+<dt>Weight</dt><dd><p>If the <em>Type</em> is set to <em>Face Area</em> or <em>Corner Angle</em>, the <em>Weight</em> influences which face normals the
+averaged normal leans towards. If it’s 50, a simple weighted average is used. If it’s 100, the averaged normal
+is based solely on the faces with the largest area (or corners with the largest angle).
+If it’s 1, the normal is based solely on the faces with the smallest area (or corners with the smallest angle).</p>
+</dd>
+<dt>Threshold</dt><dd><p>Tolerance value for treating face areas (or corner angles) as equal.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_normals_average.png" />
+<figcaption>
+<p><span class="caption-text">Averaging the custom normals for two vertices. The top vertex has two groups of faces separated by Sharp edges,
+so two separate averages are calculated. The bottom vertex has no Sharp edges, so only one average is calculated.</span></p>
+</figcaption>
+</figure>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/normals/weighted_normal.html" data-mp="modeling/modifiers/normals/weighted_normal.html"><span class="doc">Weighted Normal Modifier</span></a> does this non-destructively.</p>
+</div>
+</section>
+<section id="copy-vector">
+<h2>Copy Vector</h2>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Copy Vector</span></p>
+</dd>
+</dl>
+</div>
+<p>Copies a single normal vector to an internal clipboard:</p>
+<ul class="simple">
+<li><p>If a face is selected, its normal is copied.</p></li>
+<li><p>If a vertex is selected, its normal is copied, but only if all its custom split normals are the same.</p></li>
+<li><p>If a face corner is selected, its custom split normal is copied.</p></li>
+</ul>
+</section>
+<section id="paste-vector">
+<h2>Paste Vector</h2>
+<div class="refbox admonition" id="id10">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Paste Vector</span></p>
+</dd>
+</dl>
+</div>
+<p>Pastes the previously copied normal vector onto the selected face corners.
+The <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel has the following option:</p>
+<dl class="simple">
+<dt>Absolute Coordinates</dt><dd><p>When enabled, sets the custom split normals of the selected face corners to the
+pasted normal. When disabled, adds the pasted normal as an offset.</p>
+</dd>
+</dl>
+</section>
+<section id="smooth-vectors">
+<span id="bpy-ops-mesh-smooth-normals"></span><h2>Smooth Vectors</h2>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Smooth Vectors</span></p>
+</dd>
+</dl>
+</div>
+<p>Smooths out the custom normals of each selected vertex by averaging with
+the normals at neighboring vertices. The <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a>
+panel has the following option:</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Smoothing strength. Specifically, this is the interpolation value between
+the original normals and the averaged ones.</p>
+</dd>
+</dl>
+</section>
+<section id="reset-vectors">
+<h2>Reset Vectors</h2>
+<div class="refbox admonition" id="id12">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Reset Vectors</span></p>
+</dd>
+</dl>
+</div>
+<p>Resets the custom normals of the selected face corners to their default.</p>
+</section>
+<section id="select-by-face-strength">
+<span id="bpy-ops-mesh-mod-weighted-strength"></span><h2>Select by Face Strength</h2>
+<div class="refbox admonition" id="id13">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Select by Face Strength</span></p>
+</dd>
+</dl>
+</div>
+<p>Selects the faces that have a specific <em>Strength</em> (Weak, Medium, or Strong)
+and deselects the others.</p>
+<p>This property is used by the <a class="reference internal" href="?p=modeling/modifiers/normals/weighted_normal.html" data-mp="modeling/modifiers/normals/weighted_normal.html"><span class="doc">Weighted Normal Modifier</span></a>
+if its <em>Face Influence</em> setting is enabled.</p>
+</section>
+<section id="set-face-strength">
+<h2>Set Face Strength</h2>
+<div class="refbox admonition" id="id14">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Normals ‣ Set Face Strength</span></p>
+</dd>
+</dl>
+</div>
+<p>Sets the <em>Strength</em> of the selected faces to Weak, Medium, or Strong.
+By default, all faces have a strength of Medium.</p>
+<p>This property is used by the <a class="reference internal" href="?p=modeling/modifiers/normals/weighted_normal.html" data-mp="modeling/modifiers/normals/weighted_normal.html"><span class="doc">Weighted Normal Modifier</span></a>
+if its <em>Face Influence</em> setting is enabled.</p>
+</section>
+</section>

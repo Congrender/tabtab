@@ -1,0 +1,36 @@
+<section id="sdf-fillet-node">
+<span id="bpy-types-geometrynodesdfgridfillet"></span><span id="index-0"></span><h1>SDF Fillet Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="SDF Fillet node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSDFGridFillet.webp" />
+</figure>
+<p>The <em>SDF Fillet</em> node smooths or rounds off concave internal corners in a Signed Distance Field (SDF) grid.
+It modifies the field to produce softer transitions between surfaces that meet
+at sharp inward angles, similar to adding a <em>fillet</em> or <em>bevel</em> in mesh modeling.</p>
+<p>This operation only affects regions with <strong>negative principal curvature</strong>
+(concave corners) and preserves overall volume. The result is a more organic
+and continuous surface, useful for soft blending of intersecting shapes or
+removing hard transitions after boolean operations.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input SDF grid to be smoothed.
+Typically generated from another SDF operation such as a boolean or mesh conversion.</p>
+</dd>
+<dt>Iterations</dt><dd><p>The number of smoothing iterations to apply.
+Higher values produce a larger, smoother fillet radius but also increase computation time.
+A single iteration results in a subtle rounding, while multiple iterations
+create progressively softer surfaces.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting SDF grid with concave corners rounded off.
+The output can be visualized by converting it to a mesh with
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/grid_to_mesh.html" data-mp="modeling/geometry_nodes/volume/operations/grid_to_mesh.html"><span class="doc">Grid to Mesh</span></a> or
+used in further volumetric operations.</p>
+</dd>
+</dl>
+</section>
+</section>

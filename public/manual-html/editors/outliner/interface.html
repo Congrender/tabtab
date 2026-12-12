@@ -1,0 +1,324 @@
+<section id="interface">
+<h1>Interface</h1>
+<section id="header">
+<h2>Header</h2>
+<section id="display-mode">
+<span id="bpy-types-spaceoutliner-display-mode"></span><h3>Display Mode</h3>
+<p>This header dropdown lets you choose what the Outliner should show.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Scenes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows the <a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">view layers</span></a>,
+<a class="reference internal" href="?p=scene_layout/collections/introduction.html" data-mp="scene_layout/collections/introduction.html"><span class="doc">collections</span></a>,
+and objects across all scenes.</p>
+</dd>
+<dt class="field-even">View Layer<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shows the collections and objects in the current view layer of the current scene.</p>
+</dd>
+<dt class="field-odd">Video Sequencer<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows the images and videos that are used in the <a class="reference internal" href="?p=video_editing/index.html" data-mp="video_editing/index.html"><span class="doc">Video Sequencer</span></a>.</p>
+</dd>
+</dl>
+<dl class="field-list" id="outliner-blender-file-mode">
+<dt class="field-odd">Blender File<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lists all data in the current blend-file. On the right side of the list, a shield icon shows the number
+of users – clicking it adds or removes a <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-fake-user" data-mp="files/data_blocks.html"><span class="std std-ref">fake user</span></a>.</p>
+</dd>
+<dt class="field-even">Data API<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lists every <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">data-block</span></a> in the file along with any properties that it might have.</p>
+</dd>
+<dt class="field-odd">Library Overrides<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows the <a class="reference internal" href="?p=files/linked_libraries/library_overrides.html" data-mp="files/linked_libraries/library_overrides.html"><span class="doc">library overrides</span></a>.
+Separated further into two view modes:</p>
+<dl class="field-list" id="bpy-types-spaceoutliner-lib-override-view-mode">
+<dt class="field-odd">Properties<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows the data-blocks that have overridden properties in a list grouped by type.
+You can expand each data-block to see and change these properties.</p>
+</dd>
+<dt class="field-even">Hierarchies<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shows the overridden data-blocks in a tree that visualizes their hierarchy.
+This includes parent data-blocks that were overridden implicitly.
+For example, if you created an override for a material,
+this tree would show the hierarchy object &gt; mesh &gt; material.</p>
+<p id="bpy-ops-ed-lib-id-override-editable-toggle">This view also shows a column of icons on the right that let you toggle whether
+each override is editable.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Unused Data<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lists the data-blocks that are unused or only have a <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-fake-user" data-mp="files/data_blocks.html"><span class="std std-ref">fake user</span></a>.
+You can add/remove a fake user by clicking the shield icon on the right.</p>
+<p>Unused data-blocks are automatically deleted when saving and reloading the file.
+You can also delete them manually by clicking <em>Purge</em> in the header.</p>
+</dd>
+</dl>
+</section>
+<section id="search">
+<span id="bpy-types-spaceoutliner-filter-text"></span><h3>Search</h3>
+<p>The textbox lets you filter the tree by typing a substring. You can focus it using <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd>
+or clear it using <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd>.</p>
+</section>
+<section id="options">
+<span id="editors-outliner-interface-filter"></span><h3>Options</h3>
+<p>The funnel icon in the header offers further control over what is displayed in the editor.
+Depending on the <em>Display Mode</em>, some options are not available.</p>
+<dl class="simple" id="bpy-types-spaceoutliner-show-restrict-column">
+<dt>Restriction Toggles</dt><dd><p>Set which <a class="reference internal" href="#restriction-toggles">Restriction Toggles</a> should be visible.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-sort-method">
+<dt>Sort</dt><dd><p>Select how the entries in the Outliner are ordered:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Alphabetical<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sort the entries alphabetically.</p>
+</dd>
+<dt class="field-even">Custom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Order the entries manually by dragging them to a new position.
+Objects and collections can be interleaved in the custom order.</p>
+</dd>
+<dt class="field-odd">No Sorting<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show the entries in the order in which they are stored internally.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-use-sync-select">
+<dt>Sync Selection</dt><dd><p>Whether to synchronize the Outliner selection to and from the
+<a class="reference internal" href="?p=editors/3dview/index.html" data-mp="editors/3dview/index.html"><span class="doc">3D Viewport</span></a> and
+<a class="reference internal" href="?p=video_editing/index.html" data-mp="video_editing/index.html"><span class="doc">Video Sequencer</span></a> editors.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-scroll-to-active">
+<dt>Scroll to Active</dt><dd><p>Scroll the active item into view when it changes outside of the outliner.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-expand-on-focus">
+<dt>Expand on Focus</dt><dd><p>Uncollapse the active item when scrolling it into view.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-show-mode-column">
+<dt>Show Mode Column</dt><dd><p>Show the column for toggling the <a class="reference internal" href="?p=editors/3dview/modes.html" data-mp="editors/3dview/modes.html"><span class="doc">object interaction mode</span></a>.</p>
+</dd>
+</dl>
+<dl id="bpy-types-spaceoutliner-use-filter-lib-override-system">
+<dt>System Overrides</dt><dd><blockquote>
+<div><p>Shows the data-block properties that are defined/controlled automatically</p>
+</div></blockquote>
+<p>(e.g. to make data-blocks point to overridden data instead of the original).</p>
+<p>Only available in the <em>Library Overrides</em> <a class="reference internal" href="#display-mode">Display Mode</a>.</p>
+</dd>
+</dl>
+<section id="id1">
+<h4>Search</h4>
+<dl class="simple" id="bpy-types-spaceoutliner-use-filter-complete">
+<dt>Exact Match</dt><dd><p>Only show the items whose name fully matches the <a class="reference internal" href="#bpy-types-spaceoutliner-filter-text"><span class="std std-ref">search text</span></a>
+rather than only containing it as a substring.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-use-filter-case-sensitive">
+<dt>Case Sensitive</dt><dd><p>Take lower/upper case into account when comparing the search text to the item names.</p>
+</dd>
+</dl>
+</section>
+<section id="filter">
+<h4>Filter</h4>
+<dl class="simple" id="bpy-types-spaceoutliner-use-filter-view-layers">
+<dt>All View Layers</dt><dd><p>Show all the <a class="reference internal" href="?p=render/layers/index.html" data-mp="render/layers/index.html"><span class="doc">view layers</span></a> in the scene instead of only the active one.
+Combined with disabling the <em>Objects</em> filter, this gives a compact overview of all the collections in relation
+to the view layers.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-use-filter-collection">
+<dt>Collections</dt><dd><p>Show the collections in the scene hierarchy. Only the collections themselves are hidden when this option
+is disabled; the objects within them remain visible.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-use-filter-object">
+<dt>Objects</dt><dd><p>Show the objects in the scene hierarchy. Disabling this gives you an overview of just the collections.</p>
+</dd>
+</dl>
+<span id="bpy-types-spaceoutliner-filter-invert"></span><dl class="simple" id="bpy-types-spaceoutliner-filter-state">
+<dt>Object State</dt><dd><p>List the objects based on their state or restrictions.
+The results can be inverted using the <em>Invert</em> toggle button.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show all objects.</p>
+</dd>
+<dt class="field-even">Visible<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only show the objects that are visible in the 3D Viewport.
+This takes both the <em>Hide in Viewports</em> and <em>Disable in Viewports</em> settings into account;
+see <a class="reference internal" href="#editors-outliner-interface-restriction-columns"><span class="std std-ref">Restriction Toggles</span></a>.</p>
+</dd>
+<dt class="field-odd">Selected<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only show the object(s) that are currently <a class="reference internal" href="?p=scene_layout/object/selecting.html" data-mp="scene_layout/object/selecting.html"><span class="doc">selected</span></a>
+in the 3D Viewport.</p>
+</dd>
+<dt class="field-even">Active<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only show the active object (typically the one that was selected last).</p>
+</dd>
+<dt class="field-odd">Selectable<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only show the objects that can be selected in the 3D Viewport;
+see <a class="reference internal" href="#editors-outliner-interface-restriction-columns"><span class="std std-ref">Restriction Toggles</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-spaceoutliner-use-filter-object-empty"></span><span id="bpy-types-spaceoutliner-use-filter-object-grease-pencil"></span><span id="bpy-types-spaceoutliner-use-filter-object-camera"></span><span id="bpy-types-spaceoutliner-use-filter-object-light"></span><span id="bpy-types-spaceoutliner-use-filter-object-mesh"></span><dl class="simple" id="bpy-types-spaceoutliner-use-filter-object-others">
+<dt>Meshes, Lights, Cameras, Grease Pencil, Empties, Others</dt><dd><p>Filter objects by type. Only types present in the Blend-file are listed.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceoutliner-use-filter-children">
+<dt>Object Children</dt><dd><p>Show <a class="reference internal" href="?p=scene_layout/object/editing/parent.html" data-mp="scene_layout/object/editing/parent.html"><span class="doc">child objects</span></a> as child nodes in the Outliner tree.
+When disabled, child objects are shown as sibling nodes instead (unless they’re in a different collection
+than their parent, in which case they’re not shown in the parent’s collection at all).</p>
+</dd>
+</dl>
+<section id="object-contents">
+<span id="bpy-types-spaceoutliner-use-filter-object-materials"></span><span id="bpy-types-spaceoutliner-use-filter-pose-bones"></span><span id="bpy-types-spaceoutliner-use-filter-grease-pencil-effects"></span><span id="bpy-types-spaceoutliner-use-filter-bone-collections"></span><span id="bpy-types-spaceoutliner-use-filter-object-modifiers"></span><span id="bpy-types-spaceoutliner-use-filter-object-constraints"></span><span id="bpy-types-spaceoutliner-use-filter-object-animation"></span><span id="bpy-types-spaceoutliner-use-filter-object-shape-keys"></span><span id="bpy-types-spaceoutliner-use-filter-object-vertex-groups"></span><span id="bpy-types-spaceoutliner-use-filter-object-data"></span><span id="bpy-types-spaceoutliner-use-filter-object-content"></span><h5>Object Contents</h5>
+<p>List relevant data-blocks and other contents as children of each object.
+When enabled, the following options can be used to control which contents are shown:</p>
+<ul class="simple">
+<li><p><strong>Object Data</strong> – Show the data-block associated with the object, such as a mesh, light, camera,
+or Grease Pencil data-block.</p></li>
+<li><p><strong>Vertex Groups</strong> – Show the object’s vertex groups.</p></li>
+<li><p><strong>Shape Keys</strong> – Show the object’s shape keys.</p></li>
+<li><p><strong>Animation Data</strong> – Show the object’s animation data.</p></li>
+<li><p><strong>Constraints</strong> – Show the object’s constraints.</p></li>
+<li><p><strong>Modifiers</strong> – Show the object’s modifiers.</p></li>
+<li><p><strong>Bone Collections</strong> – Show the armature’s bone collections.</p></li>
+<li><p><strong>Grease Pencil Effects</strong> – Show the object’s Grease Pencil effects.</p></li>
+<li><p><strong>Pose Bones</strong> – Show the armature’s pose bones.</p></li>
+<li><p><strong>Materials</strong> – Show the object’s materials.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="miscellaneous">
+<h3>Miscellaneous</h3>
+<p>Some options in the header will only show if compatible with the active <a class="reference internal" href="#display-mode">Display Mode</a>.</p>
+<dl class="simple">
+<dt>New Collection <span class="guilabel">View Layer</span></dt><dd><p>Add a new collection inside the selected one.</p>
+</dd>
+<dt>Filter by Type <span class="guilabel">Blender File</span> <span class="guilabel">Unused Data</span></dt><dd><p>Restrict the type of the data-blocks shown in the Outliner.</p>
+</dd>
+<dt>Keying Sets (Data API) <span class="guilabel">Data API</span></dt><dd><p>Add/Remove the selected property to/from the active <a class="reference internal" href="?p=animation/keyframes/keying_sets.html" data-mp="animation/keyframes/keying_sets.html"><span class="doc">Keying Set</span></a>.</p>
+</dd>
+<dt>Drivers</dt><dd><p>Add/Remove <a class="reference internal" href="?p=animation/drivers/index.html" data-mp="animation/drivers/index.html"><span class="doc">Drivers</span></a> to the selected item.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-outliner-orphans-purge">
+<dt>Purge (Orphan Data) <span class="guilabel">Unused Data</span></dt><dd><p>Opens a dialog to remove unused data-blocks from both the current blend-file or any
+<a class="reference internal" href="?p=files/linked_libraries/link_append.html" data-mp="files/linked_libraries/link_append.html"><span class="doc">Linked Data</span></a> (cannot be undone).</p>
+<dl class="simple">
+<dt>Local Data-Blocks</dt><dd><p>Removes unused data-blocks from the current blend-file.</p>
+</dd>
+<dt>Linked Data-Blocks</dt><dd><p>Removes unused data-blocks from <a class="reference internal" href="?p=files/linked_libraries/link_append.html" data-mp="files/linked_libraries/link_append.html"><span class="doc">Linked Data</span></a>.</p>
+</dd>
+<dt>Recursive Delete</dt><dd><p>Removes data-blocks only used by unused data-blocks,
+ensuring that no orphaned data-blocks remain after execution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="main-region">
+<h2>Main Region</h2>
+<section id="object-interaction-mode">
+<h3>Object Interaction Mode</h3>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_outliner_interface_mode-icons.png" />
+<figcaption>
+<p><span class="caption-text">Mode icons. Two objects are currently in Edit Mode; a third could be added.</span></p>
+</figcaption>
+</figure>
+<p>If a selected object is in an <a class="reference internal" href="?p=editors/3dview/modes.html" data-mp="editors/3dview/modes.html"><span class="doc">interaction mode</span></a>
+other than the default Object Mode, the Outliner shows an icon representing
+this mode on the left.</p>
+<p>If the active object has such an icon, the Outliner also shows a dot next to
+objects of the same type. You can click such a dot to switch over to a different
+object while staying in the same mode.</p>
+<p>If the mode supports <a class="reference internal" href="?p=editors/3dview/modes.html#dview-multi-object-mode" data-mp="editors/3dview/modes.html"><span class="std std-ref">Multi-Object Editing</span></a>, you can also click a
+dot with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> to <em>add</em> an object to the mode.</p>
+<p>You can click the mode icon of the active object to switch it (and any other objects
+in case of Multi-Object Editing) back to Object Mode. You can also <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd>
+the mode icon of a selected – but not active – object to switch only that object
+back to Object Mode.</p>
+</section>
+<section id="restriction-toggles">
+<span id="editors-outliner-interface-restriction-columns"></span><h3>Restriction Toggles</h3>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_outliner_interface_restriction-toggles.png" />
+<figcaption>
+<p><span class="caption-text">Restriction toggles.</span></p>
+</figcaption>
+</figure>
+<p>The right side of the Outliner shows a series of toggle icons for every collection,
+object, bone, modifier, and constraint. These can be used to make the item invisible,
+unselectable, and so on.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only a few icons are shown by default. You can use the <a class="reference internal" href="#filter">Filter</a> pop-over to
+show additional ones.</p>
+</div>
+<p>Clicking an icon with <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> toggles it for the item and all its children.</p>
+<p>Clicking a collection’s icon with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> enables it for the collection (and its
+parent/child collections) and disables it for all others. Clicking again enables it for the others again.</p>
+<dl class="simple">
+<dt><span class="bl-icons-checkbox_hlt"></span> Exclude from View Layer <span class="guilabel">Collections</span></dt><dd><p>Toggles the collection’s inclusion in the current <a class="reference internal" href="?p=render/layers/index.html" data-mp="render/layers/index.html"><span class="doc">View Layer</span></a>.
+When excluded, contents will be hidden in the 3D Viewport, the render, and the Outliner.
+See <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-layercollection-exclude" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Include</span></a> for more information.</p>
+</dd>
+</dl>
+<dl id="bpy-types-objectbase-select">
+<dt><span class="bl-icons-restrict_select_off"></span> Disable Selection</dt><dd><p>Toggles whether the object or collection can be selected in the 3D Viewport.
+This can be useful for, say, reference images that you only want to display and never select/move.</p>
+<p>See more information for:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-collection-hide-select" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Collections</span></a></p></li>
+<li><p><a class="reference internal" href="?p=scene_layout/object/properties/visibility.html#bpy-types-object-hide-select" data-mp="scene_layout/object/properties/visibility.html"><span class="std std-ref">Objects</span></a></p></li>
+</ul>
+</dd>
+</dl>
+<span id="bpy-types-objectbase-hide-viewport"></span><span id="bpy-ops-outliner-hide"></span><dl id="bpy-types-layercollection-hide-viewport">
+<dt><span class="bl-icons-hide_off"></span> Hide in Viewports</dt><dd><p>Toggles the visibility of the object or collection in (only) the 3D Viewport, for the current view layer.
+The render is not affected.</p>
+<p>As an alternative to clicking this icon, you can press <kbd class="kbd docutils literal notranslate">H</kbd> while hovering over the
+3D Viewport to hide the selected objects or <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd> to hide all unselected objects;
+use <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd> to unhide all objects.</p>
+<p>This setting only applies within the current blend-file: when you
+<a class="reference internal" href="?p=files/linked_libraries/link_append.html" data-mp="files/linked_libraries/link_append.html"><span class="doc">Link or Append</span></a> it to another
+blend-file, all collections and objects will be visible there.</p>
+<p>Objects hidden this way are still part of the view layer,
+so they still get evaluated and affect playback performance.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Collections can be hidden for individual 3D Viewports;
+see <a class="reference internal" href="?p=editors/3dview/sidebar.html#bpy-types-spaceview3d-use-local-collections" data-mp="editors/3dview/sidebar.html"><span class="std std-ref">Local Collections</span></a> in the Sidebar.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-collection-hide-viewport">
+<dt><span class="bl-icons-restrict_view_off"></span> Disable in Viewports</dt><dd><p>Toggles the visibility of the object or collection in (only) the 3D Viewport, for all view layers.
+The render is not affected.</p>
+<p>This setting is separate from <em>Hide in Viewports</em>. An object needs to have both settings
+enabled to be visible. You can use this one for “long-term invisibility,”
+keeping an object invisible even after pressing <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd>.</p>
+<p>This setting carries over to other blend-files when linking or appending.</p>
+<p>Objects hidden this way are no longer part of the view layer,
+so they no longer get evaluated and don’t affect playback performance.</p>
+</dd>
+<dt><span class="bl-icons-restrict_render_off"></span> Disable in Renders</dt><dd><p>Toggles the visibility of the object or collection in (only) the render,
+for all view layers. The 3D Viewport is not affected.</p>
+<p>This is typically used for supporting objects that help modeling and animation
+yet don’t belong in the final image.</p>
+</dd>
+<dt><span class="bl-icons-holdout_off"></span> Holdout <span class="guilabel">Collections</span></dt><dd><p>Toggles the collection’s <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-layercollection-holdout" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Holdout</span></a> property,
+which makes the objects in the collection cut a fully transparent hole into the render output of the view layer.</p>
+</dd>
+<dt><span class="bl-icons-indirect_only_off"></span> Indirect Only <span class="guilabel">Collections</span> <span class="guilabel">Cycles</span></dt><dd><p>Toggles the collection’s <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-layercollection-indirect-only" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Indirect Only</span></a> property.
+Objects inside this collection will only contribute to the final image indirectly through shadows and reflections.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

@@ -1,0 +1,59 @@
+<section id="displace-geometry-node">
+<span id="bpy-types-geometrynodedisplacegeometry"></span><span id="index-0"></span><h1>Displace Geometry Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Displace Geometry node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeDisplaceGeometry.webp" />
+</figure>
+<p>The <em>Displace Geometry</em> node moves geometry elements along a specified direction or vector,
+offsetting their positions to create deformations or surface displacements.
+It can be used to apply procedural surface detail, simulate wave-like motion, or modify
+shapes based on fields such as textures or vertex attributes.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Geometry</dt><dd><p>The input geometry to displace.</p>
+</dd>
+<dt>Selection</dt><dd><p>Determines which elements of the geometry are affected by the displacement.
+Unselected elements remain unchanged.</p>
+</dd>
+<dt>Strength</dt><dd><p>The distance to move each element along the chosen offset direction or vector.</p>
+</dd>
+<dt>Offset Method</dt><dd><p>Determines how the displacement direction is defined.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Offsets elements along their surface normal direction.</p>
+</dd>
+<dt class="field-even">Vector<span class="colon">:</span></dt>
+<dd class="field-even"><p>Offsets elements according to a custom input vector.</p>
+</dd>
+</dl>
+</dd>
+<dt>Offset Distance <span class="guilabel">Normal</span></dt><dd><p>The displacement distance when using <em>Normal</em> mode.</p>
+</dd>
+<dt>Offset Vector <span class="guilabel">Vector</span></dt><dd><p>The displacement vector when using <em>Vector</em> mode.
+The vector is normalized internally unless otherwise specified.</p>
+</dd>
+<dt>Substeps</dt><dd><p>The number of intermediate steps to divide the displacement into.
+Fields, including normal and position, are re-evaluated at each substep for more stable
+or accurate iterative results.</p>
+</dd>
+<dt>Post Substep Process</dt><dd><p>A <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/closure/index.html" data-mp="modeling/geometry_nodes/utilities/closure/index.html"><span class="doc">Node Closures</span></a>
+that defines a geometry operation to apply after each substep of the displacement.
+This allows additional geometry processing to be performed during the iterative displacement.</p>
+<p>The closure has the following parameters:</p>
+<ul class="simple">
+<li><p><strong>Geometry</strong> – The geometry at the current substep.</p></li>
+<li><p><strong>Selection</strong> – The selected elements at that stage.</p></li>
+<li><p><strong>Strength</strong> – The displacement strength for the substep.</p></li>
+<li><p><strong>Substep Index</strong> – The current substep iteration number.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The displaced geometry after applying the offset according to the specified method and parameters.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,74 @@
+<section id="remesh">
+<h1>Remesh</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Header<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Tool Settings ‣ Remesh</span></p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar ‣ Tool ‣ Remesh</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd></p>
+</dd>
+</dl>
+</div>
+<p>For a general explanation to remeshing, visit the <a class="reference internal" href="?p=sculpt_paint/sculpting/introduction/adaptive.html" data-mp="sculpt_paint/sculpting/introduction/adaptive.html"><span class="doc">Introduction</span></a>.</p>
+<dl>
+<dt>Voxel Size <kbd class="kbd docutils literal notranslate">R</kbd></dt><dd><p>The resolution or the amount of detail the remeshed mesh will have.
+The value is used to define the size, in object space, of the <a class="reference internal" href="?p=glossary/index.html#term-Voxel" data-mp="glossary/index.html"><span class="xref std std-term">Voxel</span></a>.
+These voxels are assembled around the mesh and are used to determine the new geometry.
+For example a value of 0.5m will create topological patches that are about 0.5m
+(assuming <em>Preserve Volume</em> is enabled).
+Lower values preserve finer details but will result in a mesh with a much more dense topology.</p>
+<p>The voxel size also be adjusted from the 3D Viewport using <kbd class="kbd docutils literal notranslate">R</kbd>.
+Using the shortcut displays an interactive grid overlay showing the resulting voxel size.
+Moving the mouse closer to center of the grid decreases the voxel size
+while moving away from the center increase the voxel size.
+Holding <kbd class="kbd docutils literal notranslate">Shift</kbd> increases the precision; adjusting the voxel size in small increments.</p>
+<dl class="simple">
+<dt>Sample Voxel Size</dt><dd><p>Used to adjust the <em>Voxel Size</em> by picking an area of the mesh
+to match the denseness of polygons after the remesh operation.</p>
+</dd>
+</dl>
+</dd>
+<dt>Adaptivity</dt><dd><p>Reduces the final face count by simplifying geometry where detail is not needed.
+This introduce triangulation to faces that do not need as much detail.
+Note, an <em>Adaptivity</em> value greater than zero disables <em>Fix Poles</em>.</p>
+</dd>
+<dt>Fix Poles</dt><dd><p>Tries to produce less <a class="reference internal" href="?p=glossary/index.html#term-Pole" data-mp="glossary/index.html"><span class="xref std std-term">poles</span></a> at the cost of some performance to produce a better topological flow.</p>
+</dd>
+<dt>Preserve</dt><dd><dl class="simple">
+<dt>Volume</dt><dd><p>Tells the algorithm to try to preserve the original volume of the mesh.
+Enabling this could make the operator slower depending on the complexity of the mesh.</p>
+</dd>
+<dt>Paint Mask</dt><dd><p>Reprojects the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#sculpt-mask-menu" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">paint mask</span></a> onto the new mesh.</p>
+</dd>
+<dt>Face Sets</dt><dd><p>Reprojects <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/face_sets.html#sculpting-editing-facesets" data-mp="sculpt_paint/sculpting/editing/face_sets.html"><span class="std std-ref">Face Sets</span></a> onto the new mesh.</p>
+</dd>
+<dt>Color Attributes</dt><dd><p>Reprojects the <a class="reference internal" href="?p=modeling/meshes/properties/object_data.html#modeling-meshes-properties-object-data-color-attributes" data-mp="modeling/meshes/properties/object_data.html"><span class="std std-ref">Color Attributes</span></a> onto the
+new mesh.</p>
+</dd>
+</dl>
+</dd>
+<dt>Voxel Remesh</dt><dd><p>Performs the remeshing operation to create a new manifold mesh based on the volume of the current mesh.
+Performing this will lose all mesh object data layers associated with the original mesh.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/modifiers/generate/remesh.html" data-mp="modeling/modifiers/generate/remesh.html"><span class="doc">Remesh modifier</span></a></p>
+</div>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<ul class="simple">
+<li><p>Remeshing only works on the original mesh data and
+ignores generated geometry from modifiers, shape keys, rigging, etc.</p></li>
+<li><p>Remeshing will not work with the <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution Modifier</span></a>.</p></li>
+</ul>
+</section>
+</section>

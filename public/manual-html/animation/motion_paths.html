@@ -1,0 +1,216 @@
+<section id="motion-paths">
+<span id="bpy-types-motionpath"></span><span id="bpy-types-animvizmotionpaths"></span><h1>Motion Paths</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport, Properties</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Object Mode</p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Object Properties ‣ Motion Paths</span></p>
+</dd>
+</dl>
+</div>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport, Properties</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pose Mode</p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Armature ‣ Motion Paths</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Pose ‣ Motion Paths</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_motion-paths_example-object.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_motion-paths_example-object.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">An animated cube with its motion path displayed.</span></p>
+</figcaption>
+</figure>
+<p>The Motion Paths tool allows you to visualize the motion of points as paths over a series of frames.
+These points can be object origins and bone joints.</p>
+<p>To create or remove motion paths, it is necessary to first select the bones. Then:</p>
+<ol class="arabic simple">
+<li><p>To show the paths (or update them, if needed), click on the <em>Calculate Path</em> button.</p></li>
+<li><p>To hide the paths, click on the <em>Clear Paths</em> button.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remember that only selected bones and their paths are affected by these actions!</p>
+</div>
+<p>The paths are shown in red for the section in the past and green for the section in the future.
+These colors follow the user preference options “Before Current Frame” and “After Current Frame”,
+which can be found in the 3D Viewport section.
+Each frame is displayed by a small dot on the paths.</p>
+<p>The paths are automatically updated when you edit your poses/keyframes,
+and they are also active during animation playback. Playing the animation
+affects the paths only when using the <em>Around Frame</em> type.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_motion-paths_panel.png" />
+<figcaption>
+<p><span class="caption-text">The Motion Paths panel in the Armature tab.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-animvizmotionpaths-type">
+<dt>Paths Type</dt><dd><p>Type of range to show for Motion Paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Around Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Display paths of points within a fixed number of frames around the current frame.
+When you enable this button, you get paths for a given number of frames before and after the current one</p>
+</dd>
+<dt class="field-even">In Range<span class="colon">:</span></dt>
+<dd class="field-even"><p>Display paths of points within specified range.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-ops-pose-paths-range-update"></span><dl class="simple" id="bpy-types-animvizmotionpaths-range">
+<dt>Calculation Range</dt><dd><p>The range of the motion path. Only active when <em>Paths Type</em> is set to
+<em>In Range</em>. Changing this option only takes effect when updating the path, via
+the <em>Update Path</em> or <em>Update All Paths</em> buttons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All Keys<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Generate a motion path ranging from the first keyframe to the last. Only
+the keys of the active object / bone are considered.</p>
+</dd>
+<dt class="field-even">Selected Keys<span class="colon">:</span></dt>
+<dd class="field-even"><p>Same as <em>All Keys</em> except that it ranges from the first to the last
+<em>selected</em> keyframe.</p>
+</dd>
+<dt class="field-odd">Scene Frame Range<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the start &amp; end frames of the scene, or the
+<a class="reference internal" href="?p=editors/graph_editor/introduction.html#graph-preview-range" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">preview range</span></a> if active.</p>
+</dd>
+<dt class="field-even">Manual Range<span class="colon">:</span></dt>
+<dd class="field-even"><p>Manually set the start and end frame.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-animvizmotionpaths-frame-start"></span><dl id="bpy-types-animvizmotionpaths-frame-end">
+<dt>Frame Range Start, End</dt><dd><p>Starting and Ending frame of range of paths to display/calculate
+(not for the <em>Around Frame</em> type).</p>
+<p>Although the start and end frame are always editable, updating the motion
+path will change these according to the <em>Calculation Range</em> setting. To
+ensure your chosen frame range is maintained, choose <em>Manual Range</em> there.</p>
+</dd>
+</dl>
+<span id="bpy-types-animvizmotionpaths-frame-before"></span><dl class="simple" id="bpy-types-animvizmotionpaths-frame-after">
+<dt>Frame Range Before, After</dt><dd><p>Number of frames to show before and after the current frame
+(only for the <em>Around Frame</em> type).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-animvizmotionpaths-frame-step">
+<dt>Step</dt><dd><p>Allows displaying one point for every <em>n</em> frames on the path.
+Mostly useful when you enable the frame number display (see below), to avoid cluttering the 3D Viewport.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-animvizmotionpaths-use-camera-space-bake">
+<dt>Bake to Active Camera</dt><dd><p>When enabled the motion path is calculated in screen space for the active scene camera.
+Note that the resulting motion path will only be useful for that single camera.
+Switching cameras using markers is not supported. It will only bake to the camera
+that is active when the bake was started.</p>
+</dd>
+</dl>
+<span id="bpy-types-motionpath-frame-start"></span><dl class="simple" id="bpy-types-motionpath-frame-end">
+<dt>Cache/Bone Cache From, To</dt><dd><p>These are the start/end frames of the range in which motion paths are shown.
+You cannot modify this range without deleting the motion path first.</p>
+</dd>
+</dl>
+<span id="bpy-ops-pose-paths-calculate"></span><dl id="bpy-ops-object-paths-calculate">
+<dt>Calculate</dt><dd><p>If no paths have been calculated, Calculate Paths will create a new motion path in cache based on
+the options specified in the pop-up menu or the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.
+Note, if the current context is an Armature calculating the objects motion paths, and not the bones,
+this operator will calculate the motion paths for all the bones within the armature as well.</p>
+<dl class="simple">
+<dt>Start, End</dt><dd><p>These are the start/end frames of the range in which motion paths are shown.
+The start frame is <em>inclusive</em>, so if you set <em>Start</em> to 1,
+you will really see the frame 1 as starting point of the paths…</p>
+</dd>
+<dt>Bake Location</dt><dd><p>Which point on the bones is used when calculating paths.
+Only available for bones while in Pose Mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Heads<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculates the path position of the bone’s heads.</p>
+</dd>
+<dt class="field-even">Tails<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculates the path position of the bone’s tails.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-ops-pose-paths-update"></span><dl id="bpy-ops-object-paths-update">
+<dt>Update Paths</dt><dd><p>In the case a path has already been calculated, this operator will update the path shape to the current animation.
+To change the frame range of the calculated path, you need to delete the path and calculate it again.</p>
+<span id="bpy-ops-pose-paths-clear"></span><dl class="simple" id="bpy-ops-object-paths-clear">
+<dt><span class="bl-icons-x"></span> (Clear Paths)</dt><dd><p>Clears paths on all objects/bones or just the selected ones when holding <kbd class="kbd docutils literal notranslate">Shift</kbd>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-paths-update-visible">
+<dt>Update All Paths</dt><dd><p>Recalculates the motion paths for all visible objects and poses.</p>
+</dd>
+</dl>
+<section id="display">
+<h3>Display</h3>
+<dl class="simple" id="bpy-types-animvizmotionpaths-show-frame-numbers">
+<dt>Frame Numbers</dt><dd><p>When enabled, a small number appears next to each frame dot on the path,
+which is of course the number of the corresponding frame.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-animvizmotionpaths-show-keyframe-highlight">
+<dt>Keyframes</dt><dd><p>When enabled, big yellow square dots are displayed on motion paths, showing the keyframes of their bones
+(i.e. only the paths of keyed bones at a given frame get a yellow dot at this frame).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-animvizmotionpaths-show-keyframe-action-all">
+<dt>+ Non-Grouped Keyframes</dt><dd><p>For bone motion paths, it searches the whole Action for keyframes instead of
+in groups with matching name only (this is slower).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-animvizmotionpaths-show-keyframe-numbers">
+<dt>Keyframe Numbers</dt><dd><p>When enabled, you will see the numbers of the displayed keyframes,
+so this option is obviously only valid when <em>Show Keys</em> is enabled.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-motionpath-lines">
+<dt>Lines</dt><dd><p>Toggles whether the lines between the points are shown.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-motionpath-line-thickness">
+<dt>Thickness</dt><dd><p>Line thickness for motion path.</p>
+</dd>
+</dl>
+<span id="bpy-types-motionpath-use-custom-color"></span><dl class="simple" id="bpy-types-motionpath-color">
+<dt>Custom Color</dt><dd><p>Use custom color for this motion path. The custom color can be modified for time
+before and after the current frame.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_motion-paths_example-armature.png" />
+<figcaption>
+<p><span class="caption-text">An example of a motion path of an armature.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

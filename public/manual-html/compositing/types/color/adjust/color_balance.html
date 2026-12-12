@@ -1,0 +1,92 @@
+<section id="color-balance-node">
+<span id="bpy-types-compositornodecolorbalance"></span><span id="index-0"></span><h1>Color Balance Node</h1>
+<p>The Color Balance node adjusts the color and values of an image.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="Color Balance Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeColorBalance.webp" />
+</figure>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Factor</dt><dd><p>Controls the amount of influence the node exerts on the output image.</p>
+</dd>
+<dt>Type</dt><dd><p>The mathematical method to adjust the image’s colors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Lift/Gamma/Gain<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the colors and tonal range of an image by controlling the shadows, midtones, and highlights separately.</p>
+</dd>
+<dt class="field-even">Offset/Power/Slope (ASC-CDL)<span class="colon">:</span></dt>
+<dd class="field-even"><p>A standardized model for adjusting the colors and tonal range of an image.
+This allows the same values to be used across different application to yield the same result.
+See <a class="reference internal" href="#advanced">Advanced</a> for more details on the underlying implementation.</p>
+</dd>
+<dt class="field-odd">White Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the color that should be considered white.
+The white point is specified as setting the inputs color temperature and then the desired output temperature.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Lift/Gamma/Gain</p>
+<dl class="simple">
+<dt>Lift</dt><dd><p>Adjusts the darkest areas of the image (the shadows).</p>
+</dd>
+<dt>Gamma</dt><dd><p>Primarily affects the midtones, the middle range of brightness in the image.</p>
+</dd>
+<dt>Gain</dt><dd><p>Controls the brightest parts of the image (the highlights).</p>
+</dd>
+</dl>
+<p class="rubric">Offset/Power/Slope (ASC-CDL)</p>
+<dl class="simple">
+<dt>Offset</dt><dd><p>Adjusts the darkest areas of the image (the shadows).</p>
+</dd>
+<dt>Basis</dt><dd><p>Additional offset, allows to specify a negative offset value.</p>
+</dd>
+<dt>Power</dt><dd><p>Primarily affects the midtones, the middle range of brightness in the image.</p>
+</dd>
+<dt>Slope</dt><dd><p>Controls the brightest parts of the image (the highlights).</p>
+</dd>
+</dl>
+<section id="input">
+<h3>Input</h3>
+<dl class="simple">
+<dt>Temperature</dt><dd><p>The blackbody temperature of the input’s primary illuminant. By default a D65 white point is used.</p>
+</dd>
+<dt>Tint</dt><dd><p>The amount of green/magenta shift of the input’s white point (the default of 10 matches daylight)</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h3>Output</h3>
+<dl class="simple">
+<dt>Temperature</dt><dd><p>The blackbody temperature of the output’s primary illuminant. By default a D65 white point is used.</p>
+</dd>
+<dt>Tint</dt><dd><p>The amount of green/magenta shift of the output’s white point (the default of 10 matches daylight)</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard output image.</p>
+</dd>
+</dl>
+</section>
+<section id="advanced">
+<h2>Advanced</h2>
+<section id="the-offset-power-slope-formula">
+<h3>The Offset/Power/Slope Formula</h3>
+<p><span class="math notranslate nohighlight">\(\text{out} = (i \times s + o)^p\)</span></p>
+<p>where:</p>
+<ul class="simple">
+<li><p><em>out</em>: The color graded pixel code value.</p></li>
+<li><p><em>i</em>: The input pixel code value (0 to 1) (black to white).</p></li>
+<li><p><em>s</em>: Slope (any number 0 or greater, nominal value is 1.0).</p></li>
+<li><p><em>o</em>: Offset (any number, the nominal value is 0).</p></li>
+<li><p><em>p</em>: Power (any number greater than 0, nominal value is 1.0).</p></li>
+</ul>
+</section>
+</section>
+</section>

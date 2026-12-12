@@ -1,0 +1,409 @@
+<section id="data-blocks">
+<span id="bpy-types-blenddata"></span><span id="bpy-types-id"></span><h1>Data-Blocks</h1>
+<p>The base unit for any Blender project is the data-block. Examples of data-blocks include:
+meshes, objects, materials, textures, node trees, scenes, texts, brushes, and even Workspaces.</p>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/files_data-blocks_outliner-blender-file-view.png" />
+<figcaption>
+<p><span class="caption-text">Blender File view of the Outliner.</span></p>
+</figcaption>
+</figure>
+<p>A data-block is a generic abstraction of very different kinds of data,
+which features a common set of basic features, properties and behaviors.</p>
+<p>Some common characteristics:</p>
+<ul class="simple">
+<li><p>They are the primary contents of the blend-file.</p></li>
+<li><p>They can reference each other, for reuse and instancing.
+(Child/parent, object/object-data, materials/images, in modifiers or constraints too…)</p></li>
+<li><p>Their names are unique within a blend-file, for a given type.</p></li>
+<li><p>They can be added/removed/edited/duplicated.</p></li>
+<li><p>They can be linked between files (only enabled for a limited set of data-blocks).</p></li>
+<li><p>They can have their own animation data.</p></li>
+<li><p>They can have <a class="reference internal" href="?p=files/custom_properties.html" data-mp="files/custom_properties.html"><span class="doc">Custom Properties</span></a>.</p></li>
+</ul>
+<p>You will typically interact with the higher level data types (objects, meshes, etc.).
+When doing more complex projects, managing data-blocks becomes more important,
+especially when inter-linking blend-files.
+The main editor for that is the <a class="reference internal" href="?p=editors/outliner/index.html" data-mp="editors/outliner/index.html"><span class="doc">Outliner</span></a>.</p>
+<p>Not all data in Blender is a data-block. E.g.
+bones, sequence strips or vertex groups are not;
+they belong to armature, scene and mesh types respectively.</p>
+<section id="data-block-types">
+<span id="data-system-datablock-types"></span><h2>Data-Block Types</h2>
+<p>For reference, here is a table of data-blocks types stored in blend-files.</p>
+<dl class="simple">
+<dt>Link</dt><dd><p>Library Linking, supports being linked into other blend-files.</p>
+</dd>
+<dt>Pack</dt><dd><p>File Packing, supports file contents being packed into the blend-file
+(<strong>not</strong> applicable for most data-blocks which have no file reference).</p>
+</dd>
+</dl>
+<div class="lead docutils container">
+</div>
+<div class="table-wrapper colwidths-given valign docutils container">
+<table class="valign docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 5.0%" />
+<col style="width: 5.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Link</p></th>
+<th class="head"><p>Pack</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="bl-icons-action"></span> <a class="reference internal" href="?p=animation/actions.html" data-mp="animation/actions.html"><span class="doc">Action</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Stores animation F-Curves.
+Used as data-block animation data, and the Nonlinear Animation editor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-armature_data"></span> <a class="reference internal" href="?p=animation/armatures/introduction.html" data-mp="animation/armatures/introduction.html"><span class="doc">Armature</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Skeleton used to deform meshes.
+Used as data of armature objects, and by the Armature Modifier.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-brush_data"></span> <a class="reference internal" href="?p=sculpt_paint/brush/index.html" data-mp="sculpt_paint/brush/index.html"><span class="doc">Brush</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Used as brush assets in sculpt and paint modes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-file_blank"></span> <a class="reference internal" href="?p=modeling/modifiers/modify/mesh_sequence_cache.html" data-mp="modeling/modifiers/modify/mesh_sequence_cache.html"><span class="doc">Cache File</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Used by Mesh Cache modifiers.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-camera_data"></span> <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Used as data by camera objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-outliner_collection"></span> <a class="reference internal" href="?p=scene_layout/collections/introduction.html" data-mp="scene_layout/collections/introduction.html"><span class="doc">Collection</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Group and organize objects in scenes.
+Used to instance objects, and in library linking.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-curve_data"></span> <a class="reference internal" href="?p=modeling/curves/introduction.html" data-mp="modeling/curves/introduction.html"><span class="doc">Curve</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Used as data by curve, font &amp; surface objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-curve_data"></span> <a class="reference internal" href="?p=modeling/curves_new/index.html" data-mp="modeling/curves_new/index.html"><span class="doc">Curves</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>New curve data type (replacing curve).</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-font_data"></span> <a class="reference internal" href="?p=modeling/texts/introduction.html" data-mp="modeling/texts/introduction.html"><span class="doc">Font</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>References font files.
+Used by curve object-data of text objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-greasepencil"></span> <a class="reference internal" href="?p=grease_pencil/introduction.html" data-mp="grease_pencil/introduction.html"><span class="doc">Grease Pencil</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>2D/3D sketch data used by Grease Pencil objects.
+Used as overlay <em>helper</em> info, by the 3D Viewport, Image, Sequencer &amp; Movie Clip editors.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-greasepencil"></span> <a class="reference internal" href="?p=grease_pencil/introduction.html" data-mp="grease_pencil/introduction.html"><span class="doc">Grease Pencil v3</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>2D/3D sketch data used by Grease Pencil objects.
+Used as overlay <em>helper</em> info, by the 3D Viewport, Image, Sequencer &amp; Movie Clip editors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-image_data"></span> <a class="reference internal" href="?p=editors/image/introduction.html" data-mp="editors/image/introduction.html"><span class="doc">Image</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>Image files.
+Used by shader nodes and textures.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-shapekey_data"></span> <a class="reference internal" href="?p=animation/shape_keys/introduction.html" data-mp="animation/shape_keys/introduction.html"><span class="doc">Key (Shape Keys)</span></a></p></td>
+<td><p>✗</p></td>
+<td><p>—</p></td>
+<td><p>Geometry shape storage, which can be animated.
+Used by mesh, curve, and lattice objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-lattice_data"></span> <a class="reference internal" href="?p=animation/lattice.html" data-mp="animation/lattice.html"><span class="doc">Lattice</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Grid based lattice deformation.
+Used as data of lattice objects, and by the Lattice Modifier.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-library_data_direct"></span> <a class="reference internal" href="?p=files/linked_libraries/index.html" data-mp="files/linked_libraries/index.html"><span class="doc">Library</span></a></p></td>
+<td><p>✗</p></td>
+<td><p>✓</p></td>
+<td><p>References to an external blend-file.
+Access from the Outliner’s <em>Blender File</em> view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-light_data"></span> <a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Light</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Used as object data by light objects.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-lightprobe_sphere"></span> <a class="reference internal" href="?p=render/eevee/light_probes/index.html" data-mp="render/eevee/light_probes/index.html"><span class="doc">Light Probe</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Help achieve complex real-time lighting in EEVEE.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-line_data"></span> <a class="reference internal" href="?p=render/freestyle/introduction.html" data-mp="render/freestyle/introduction.html"><span class="doc">Line Style</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Used by the Freestyle renderer.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-mod_mask"></span> <a class="reference internal" href="?p=movie_clip/masking/introduction.html" data-mp="movie_clip/masking/introduction.html"><span class="doc">Mask</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>2D animated mask curves.
+Used by compositing nodes &amp; sequencer strip.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-material_data"></span> <a class="reference internal" href="?p=render/materials/introduction.html" data-mp="render/materials/introduction.html"><span class="doc">Material</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Set shading and texturing render properties.
+Used by objects, meshes &amp; curves.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-mesh_data"></span> <a class="reference internal" href="?p=modeling/meshes/introduction.html" data-mp="modeling/meshes/introduction.html"><span class="doc">Mesh</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Geometry made of vertices/edges/faces.
+Used as data of mesh objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-meta_data"></span> <a class="reference internal" href="?p=modeling/metas/introduction.html" data-mp="modeling/metas/introduction.html"><span class="doc">Metaball</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>An isosurface in 3D space.
+Used as data of metaball objects.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-tracker"></span> <a class="reference internal" href="?p=movie_clip/movie_clips.html#bpy-types-movieclip" data-mp="movie_clip/movie_clips.html"><span class="std std-ref">Movie Clip</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+<td><p>Reference to an image sequence or video file.
+Used in the <em>Movie Clip</em> editor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-nodetree"></span> <a class="reference internal" href="?p=render/shader_nodes/groups.html" data-mp="render/shader_nodes/groups.html"><span class="doc">Node Tree</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Groups of re-usable nodes.
+Used in the node editors.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-object_data"></span> <a class="reference internal" href="?p=scene_layout/object/introduction.html" data-mp="scene_layout/object/introduction.html"><span class="doc">Object</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>An entity in the scene with location, scale, rotation.
+Used by scenes &amp; collections.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-curve_bezcurve"></span> <a class="reference internal" href="?p=sculpt_paint/brush/stroke.html" data-mp="sculpt_paint/brush/stroke.html"><span class="doc">Paint Curve</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Stores a paint or sculpt stroke.
+Access from the paint tools.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-color"></span> <a class="reference internal" href="?p=sculpt_paint/index.html" data-mp="sculpt_paint/index.html"><span class="doc">Palette</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Store color presets.
+Access from the paint tools.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-particles"></span> <a class="reference internal" href="?p=physics/particles/introduction.html" data-mp="physics/particles/introduction.html"><span class="doc">Particle</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Particle settings.
+Used by particle systems.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-pointcloud_data"></span> <a class="reference internal" href="?p=modeling/point_cloud/index.html" data-mp="modeling/point_cloud/index.html"><span class="doc">Point Cloud</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Collection of points in 3D space.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-scene_data"></span> <a class="reference internal" href="?p=scene_layout/scene/introduction.html" data-mp="scene_layout/scene/introduction.html"><span class="doc">Scene</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Primary store of all data displayed and animated.
+Used as top-level storage for objects &amp; animation.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-workspace"></span> <a class="reference internal" href="?p=interface/window_system/index.html" data-mp="interface/window_system/index.html"><span class="doc">Screen</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Low level user interface storage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-sound"></span> <a class="reference internal" href="?p=render/output/audio/speaker.html" data-mp="render/output/audio/speaker.html"><span class="doc">Sound</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>✓</p></td>
+<td><p>Reference to sound files.
+Used as data of speaker objects.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-speaker"></span> <a class="reference internal" href="?p=render/output/audio/speaker.html" data-mp="render/output/audio/speaker.html"><span class="doc">Speaker</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Sound sources for a 3D scene.
+Used as data of speaker object.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-text"></span> <a class="reference internal" href="?p=editors/text_editor.html" data-mp="editors/text_editor.html"><span class="doc">Text</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>✗</p></td>
+<td><p>Text data.
+Used by Python scripts and OSL shaders.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-texture_data"></span> <a class="reference internal" href="?p=render/materials/legacy_textures/introduction.html" data-mp="render/materials/legacy_textures/introduction.html"><span class="doc">Texture</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>2D/3D textures.
+Used by brushes and modifiers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-volume_data"></span> <a class="reference internal" href="?p=modeling/volumes/index.html" data-mp="modeling/volumes/index.html"><span class="doc">Volume</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Volumetric objects used to contain grids of data.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-window"></span> <a class="reference internal" href="?p=interface/window_system/introduction.html" data-mp="interface/window_system/introduction.html"><span class="doc">Window Manager</span></a></p></td>
+<td><p>✗</p></td>
+<td><p>—</p></td>
+<td><p>The overarching manager for all of Blender’s user interface.
+Includes Workspaces, notification system, operators, and keymaps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="bl-icons-workspace"></span> <a class="reference internal" href="?p=interface/window_system/workspaces.html" data-mp="interface/window_system/workspaces.html"><span class="doc">Workspace</span></a></p></td>
+<td><p>✗</p></td>
+<td><p>—</p></td>
+<td><p>UI layout.
+Used by each window, which has its own workspace.</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="bl-icons-world_data"></span> <a class="reference internal" href="?p=render/lights/world.html" data-mp="render/lights/world.html"><span class="doc">World</span></a></p></td>
+<td><p>✓</p></td>
+<td><p>—</p></td>
+<td><p>Define global render environment settings.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="life-time">
+<span id="data-system-datablock-life-time"></span><h2>Life Time</h2>
+<p>Every data-block has its usage counted (reference count), when there is more than one,
+you can see the number of current users of a data-block to the right of its name in the interface.
+Blender follows the general rule that unused data is eventually removed.</p>
+<p>Since it is common to add and remove a lot of data while working,
+this has the advantage of not having to manually manage every single data-block.
+This works by skipping zero user data-blocks when writing blend-files.</p>
+<section id="protected">
+<span id="data-system-datablock-fake-user"></span><h3>Protected</h3>
+<p>Since zero user data-blocks are not saved,
+there are times when you want to force the data to be kept irrespective of its users.</p>
+<p>If you are building a blend-file to serve as a library of assets that you intend to link to and from other files,
+you will need to make sure that they do not accidentally get deleted from the library file.</p>
+<p>To protect a data-block, use the button with the shield icon next to its name.
+The data-block will then never be silently deleted by Blender,
+but you can still manually remove it if needed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-link" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">Linked data</span></a> cannot be protected that way.</p>
+</div>
+</section>
+</section>
+<section id="name-rename">
+<span id="data-system-datablock-name-and-rename"></span><h2>Name &amp; Rename</h2>
+<p>A data-block’s name is unique within its namespace. A data-block namespace is defined by its type, and the blendfile
+it is stored in.</p>
+<p>This means that there can be for example an Object and a Mesh named the same, but there cannot be two local objects
+named the same in a blendfile. However, it is possible to have one local and several linked Objects sharing the same
+name.</p>
+<p>Data-block names have a fixed length of 255 bytes and are UTF-8 encoded. This is room for 255 basic ASCII characters,
+or less when using diacritics or non-latin glyphs, which use more than one byte per character. Data-block names cannot
+contain a Null character (<cite>U+0000</cite>).</p>
+<p>When Blender has to name a new data-block or rename an existing one, it will check for name collisions. If a
+data-block with the same name already exists, the (re)named data-block will get a numeric extension added as a
+post-fix to its ‘root name’, like e.g. <cite>.001</cite>. The first available index is used up to the <cite>999</cite> value - after that
+the postfix index values are simply incremented until no collision happens anymore.</p>
+<p>In case adding the numeric suffix would make the data-block name too long, the root name part will be shortened as
+needed.</p>
+<p>Blender will never rename another data-block when doing automatic naming. So e.g. when adding a new <cite>Cube</cite> object and
+there are already <cite>Cube</cite> and <cite>Cube.001</cite> local objects, the new one will be named <cite>Cube.002</cite>.</p>
+<p>Local data-blocks can be renamed by the user in several places in the UI (like the ID selection widget, or the
+Outliner view). When renamed from the UI, the behavior in case of name collision is as follows:</p>
+<ul class="simple">
+<li><p>If the original root name is different than in the new requested name, the renamed data-block gets the first
+available numerical suffix.</p>
+<ul>
+<li><p>E.g. assuming that there are three objects named <cite>Sphere</cite>, <cite>Cube</cite> and <cite>Cube.001</cite>, renaming <cite>Sphere</cite> to <cite>Cube</cite> will
+rename the data-block to <cite>Cube.002</cite>.</p></li>
+</ul>
+</li>
+<li><p>If the original root name is the same as in the new requested name, the renamed data-block gets the requested name,
+and the conflicting data-block is renamed accordingly.</p>
+<ul>
+<li><p>E.g. assuming that there are three objects named <cite>Sphere</cite>, <cite>Cube</cite> and <cite>Cube.001</cite>, renaming <cite>Cube.001</cite> to <cite>Cube</cite>
+will rename the data-block to <cite>Cube</cite>, and the other data-block to <cite>Cube.001</cite>.</p></li>
+</ul>
+</li>
+</ul>
+<section id="dot-prefixed-names-hidden-data">
+<span id="data-system-datablock-name-hidden"></span><h3>Dot-Prefixed Names (Hidden Data)</h3>
+<p>Data-block names that begin with a dot (<code class="docutils literal notranslate"><span class="pre">.</span></code>) are considered <em>hidden</em>.</p>
+<p>Hidden data-blocks:</p>
+<ul class="simple">
+<li><p>Are not shown in File Browsers by default.</p></li>
+<li><p>Are hidden in most data-block selection menus.</p></li>
+<li><p>Are commonly used for internal, temporary, or helper data.</p></li>
+</ul>
+<p>This naming convention is useful for marking implementation details
+that should not normally be selected or edited directly by users.</p>
+<p>Hidden data-blocks can be made visible through user preferences:</p>
+<ul class="simple">
+<li><p>Enable
+<a class="reference internal" href="?p=editors/preferences/save_load.html#bpy-types-preferencesfilepaths-show-hidden-files-datablocks" data-mp="editors/preferences/save_load.html"><span class="std std-ref">Defaults – Show Hidden Files/Data-Blocks</span></a>
+to display dot-prefixed data-blocks in File Browsers and data ID selectors.</p></li>
+<li><p>Enable <a class="reference internal" href="?p=editors/preferences/interface.html#bpy-types-preferences-show-hidden-ids" data-mp="editors/preferences/interface.html"><span class="std std-ref">Search – Show Hidden</span></a>
+to display dot-prefixed data-blocks in search menus.</p></li>
+</ul>
+<p>Even when hidden in the interface, dot-prefixed data-blocks behave like any other data-block
+in terms of linking, usage counting, and saving.</p>
+</section>
+</section>
+<section id="sharing">
+<h2>Sharing</h2>
+<p>Data-blocks can be shared among other data-blocks.</p>
+<p>Examples where sharing data is common:</p>
+<ul class="simple">
+<li><p>Sharing textures among materials.</p></li>
+<li><p>Sharing meshes between objects (instances).</p></li>
+<li><p>Sharing animated actions between objects,
+for example to make all the lights dim together.</p></li>
+</ul>
+<p>You can also share data-blocks between files, see
+<a class="reference internal" href="?p=files/linked_libraries/index.html" data-mp="files/linked_libraries/index.html"><span class="doc">linked libraries</span></a>.</p>
+</section>
+<section id="making-single-user">
+<span id="data-system-datablock-make-single-user"></span><h2>Making Single User</h2>
+<p>When a data-block is shared between several users, you can make a copy of it for a given user.
+To do so, click on the user count button to the right of its name.
+This will duplicate that data-block and assign the newly created copy to that usage only.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Objects have a set of more advanced actions to become single-user,
+see <a class="reference internal" href="?p=scene_layout/object/editing/relations/make_single_user.html#bpy-ops-object-make-single-user" data-mp="scene_layout/object/editing/relations/make_single_user.html"><span class="std std-ref">their documentation</span></a>.</p>
+</div>
+</section>
+<section id="removing-data-blocks">
+<h2>Removing Data-Blocks</h2>
+<p>As covered in <a class="reference internal" href="#life-time">Life Time</a>, data-blocks are typically removed when they are no longer used.
+They can also be manually <em>unlinked</em> or <em>deleted</em>.</p>
+<p>Unlinking a data-block means that its user won’t use it anymore.
+This can be achieved by clicking on the “X” icon next to a data-block’s name.
+If you unlink a data-block from all of its users,
+it will eventually be deleted by Blender as described above (unless it is a protected one).</p>
+<p>Deleting a data-block directly erases it from the blend-file, automatically unlinking it from all of its users.
+This can be achieved by <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on the “X” icon next to its name.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Deleting some data-blocks can lead to deletion of some of their users, which would become invalid without them.
+The main example is that object-data deletion (like mesh, curve, camera…) will also delete all objects using it.</p>
+</div>
+<p>Those two operations are also available in the context menu
+when <kbd class="kbd docutils literal notranslate">RMB</kbd>-clicking on a data-block in the <em>Outliner</em>.</p>
+</section>
+</section>

@@ -1,0 +1,205 @@
+<section id="editing-outliner-data">
+<h1>Editing Outliner Data</h1>
+<section id="context-menu">
+<span id="editors-outliner-editing-context-menu"></span><h2>Context Menu</h2>
+<p>Show the context menu for a data-block with <kbd class="kbd docutils literal notranslate">RMB</kbd> on the icon or name.
+Depending on the type of the selected data-block(s), you will have all or part of the following options:</p>
+<dl class="simple">
+<dt>Copy/Paste</dt><dd><p>Copies/pastes the selected data-blocks.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-delete">
+<dt>Delete <kbd class="kbd docutils literal notranslate">X</kbd>, <kbd class="kbd docutils literal notranslate">Delete</kbd></dt><dd><p>Removes all usages of the selected data-blocks. Objects are removed from all scenes,
+materials are removed from all meshes, and so on.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pressing these shortcuts while hovering over the 3D Viewport will instead <em>Unlink</em> the selected objects,
+removing them only from the current scene.</p>
+</div>
+<dl class="simple">
+<dt>Delete Hierarchy</dt><dd><p>As above, but also affects child collections/objects. Note that if you run this on a collection,
+child objects that (also) belong to another collection will not be deleted.</p>
+</dd>
+<dt>Select</dt><dd><p>Adds the items that are selected in the Outliner to the selection in the 3D Viewport. This is only
+useful when <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-spaceoutliner-use-sync-select" data-mp="editors/outliner/interface.html"><span class="std std-ref">Sync Selection</span></a> is disabled,
+as when it’s enabled (which is the default), the Outliner selection is synchronized to the
+3D Viewport automatically.</p>
+</dd>
+<dt>Select Hierarchy</dt><dd><p>Adds the children of the selected items to the selection in the Outliner. If <em>Sync Selection</em> is enabled,
+this also adds them to the selection in the 3D Viewport.</p>
+</dd>
+<dt>Deselect</dt><dd><p>Removes the items that are selected in the Outliner from the selection in the 3D Viewport.</p>
+</dd>
+<dt>Unlink</dt><dd><p>Removes the current usage of the data-block while keeping any others. Objects are only removed
+from the current scene, materials are only removed from the current mesh, and so on.</p>
+</dd>
+</dl>
+<section id="collections">
+<span id="editors-outliner-editing-collections"></span><h3>Collections</h3>
+<p><a class="reference internal" href="?p=scene_layout/collections/index.html" data-mp="scene_layout/collections/index.html"><span class="doc">Collections</span></a> let you organize the content of a scene.
+They can contain objects as well as other collections.</p>
+<dl class="simple" id="bpy-ops-outliner-collection-new">
+<dt>New</dt><dd><p>Creates a new collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-duplicate">
+<dt>Duplicate Collections</dt><dd><p>Recursively duplicates the collection including all child collections, objects, and object data.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-duplicate-linked">
+<dt>Duplicate Linked</dt><dd><p>Recursively duplicates the collection including child collections and objects,
+but reuses object data.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-instance">
+<dt>Instance to Scene</dt><dd><p>Creates a new <a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">collection instance</span></a>.</p>
+</dd>
+</dl>
+<section id="visibility">
+<h4>Visibility</h4>
+<p>Controls the collection’s visibility in the 3D Viewport and the final render.</p>
+<dl class="simple" id="bpy-ops-outliner-collection-isolate">
+<dt>Isolate</dt><dd><p>Shows the selected collection (as well as its child and parent collections)
+and hides all the others.</p>
+</dd>
+</dl>
+<span id="bpy-ops-outliner-collection-show"></span><dl class="simple" id="bpy-ops-outliner-collection-hide">
+<dt>Show/Hide</dt><dd><p>Changes the <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-layercollection-hide-viewport" data-mp="editors/outliner/interface.html"><span class="std std-ref">Hide in Viewports</span></a> setting
+for the selected collections.</p>
+</dd>
+</dl>
+<span id="bpy-ops-outliner-collection-show-inside"></span><dl class="simple" id="bpy-ops-outliner-collection-hide-inside">
+<dt>Show/Hide Inside</dt><dd><p>Changes the <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-layercollection-hide-viewport" data-mp="editors/outliner/interface.html"><span class="std std-ref">Hide in Viewports</span></a> setting
+for the selected collections and all their children.</p>
+</dd>
+</dl>
+<span id="bpy-ops-outliner-collection-enable"></span><dl class="simple" id="bpy-ops-outliner-collection-disable">
+<dt>Enable/Disable in Viewports</dt><dd><p>Changes the <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-collection-hide-viewport" data-mp="editors/outliner/interface.html"><span class="std std-ref">Disable in Viewports</span></a> setting
+for the selected collections.</p>
+</dd>
+</dl>
+<span id="bpy-ops-outliner-collection-enable-render"></span><dl class="simple" id="bpy-ops-outliner-collection-disable-render">
+<dt>Enable/Disable in Renders</dt><dd><p>Changes the <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-collection-hide-render" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Disable in Renders</span></a> setting
+for the selected collections.</p>
+</dd>
+</dl>
+</section>
+<section id="view-layer">
+<h4>View Layer</h4>
+<p>Controls the collection’s interactions with the <a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">View Layer</span></a>.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_layers_introduction_viewlayer-collection.png" />
+<figcaption>
+<p><span class="caption-text">Collection/View layer settings.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-ops-outliner-collection-exclude-clear">
+<dt>Disable from View Layer</dt><dd><p>Remove this collection from the active view layer.
+Objects that are only in this collection will not be rendered for the active view layer.
+This is useful to sometimes leave out some object influence for a particular view layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-exclude-set">
+<dt>Enable in View Layer</dt><dd><p>Add this collection to the active view layer.
+Objects inside the collection will be rendered with the active view layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-holdout-set">
+<dt>Set Holdout</dt><dd><p>Enables the <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-layercollection-holdout" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Holdout</span></a> property for the selected collections.
+Objects inside this collection will generate a holdout/mask in the active view layer.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-holdout-clear">
+<dt>Clear Holdout</dt><dd><p>Disables the <em>Holdout</em> property for the selected collections.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-indirect-only-set">
+<dt>Set Indirect Only <span class="guilabel">Cycles Only</span></dt><dd><p>Enables the <a class="reference internal" href="?p=scene_layout/collections/collections.html#bpy-types-layercollection-indirect-only" data-mp="scene_layout/collections/collections.html"><span class="std std-ref">Indirect Only</span></a> property for the selected collections.
+Objects inside this collection will only contribute to the final image indirectly through shadows and reflections.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-collection-indirect-only-clear">
+<dt>Clear Indirect Only <span class="guilabel">Cycles Only</span></dt><dd><p>Disables the <em>Indirect Only</em> property for the selected collections.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-outliner-collection-color-tag-set">
+<dt>Set Color Tag</dt><dd><p>Assigns or clears a collection’s <a class="reference internal" href="?p=scene_layout/collections/introduction.html#scene-layout-collections-color-tagging" data-mp="scene_layout/collections/introduction.html"><span class="std std-ref">color tag</span></a>
+for the selected collection.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="data-block">
+<span id="bpy-ops-outliner-id-operation"></span><h3>Data-block</h3>
+<dl>
+<dt>Unlink</dt><dd><p>Removes the current usage of the data-block while keeping any others
+(e.g. removing a material from only the current mesh).</p>
+</dd>
+<dt>Make Local</dt><dd><p>Turns an <a class="reference internal" href="?p=files/linked_libraries/link_append.html" data-mp="files/linked_libraries/link_append.html"><span class="doc">externally linked</span></a> data-block into a local one.</p>
+</dd>
+<dt>Make Single User</dt><dd><p>This menu item is not currently functional. You can use the <em>User Count</em> button in the
+<a class="reference internal" href="?p=interface/controls/templates/data_block.html" data-mp="interface/controls/templates/data_block.html"><span class="doc">Data-Block Menu</span></a> instead.</p>
+</dd>
+<dt>Delete</dt><dd><p>Deletes the selected data-block.</p>
+</dd>
+<dt>Remap Users</dt><dd><p>Replaces all usages of the selected data-block by a different one. For example,
+you could use this to globally replace a material by another.</p>
+</dd>
+<dt>Copy/Paste</dt><dd><p>Copies/pastes selected data-blocks.</p>
+</dd>
+<dt>Add/Clear Fake User</dt><dd><p>Adds/removes a <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-fake-user" data-mp="files/data_blocks.html"><span class="std std-ref">fake user</span></a>, which prevents unused data-blocks
+from getting automatically deleted when saving and reloading the blend-file.</p>
+</dd>
+<dt>Rename <kbd class="kbd docutils literal notranslate">F2</kbd></dt><dd><p>Renames the selected data-block.</p>
+</dd>
+<dt>Select Linked</dt><dd><p>Selects the data-blocks that use the currently selected one (e.g. selecting all the objects that use the
+selected material). See <a class="reference internal" href="?p=scene_layout/object/selecting.html#bpy-ops-object-select-linked" data-mp="scene_layout/object/selecting.html"><span class="std std-ref">Select Linked</span></a>.</p>
+</dd>
+<dt>Pack</dt><dd><p>Packs the external file associated with the selected data-block into
+the blend-file, making it available without the original external file.</p>
+<p>This is supported by data-block types that reference external files,
+such as images and sounds.</p>
+<p>See <a class="reference internal" href="?p=files/blend/packed_data.html#pack-unpack-data" data-mp="files/blend/packed_data.html"><span class="std std-ref">Packing Resources</span></a> for more information.</p>
+</dd>
+</dl>
+</section>
+<section id="mark-as-asset">
+<h3>Mark as Asset</h3>
+<p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#bpy-ops-asset-mark" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Creating an Asset</span></a>.</p>
+</section>
+<section id="clear-asset">
+<h3>Clear Asset</h3>
+<p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#bpy-ops-asset-clear" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Removing Assets</span></a>.</p>
+</section>
+<section id="clear-asset-set-fake-user">
+<h3>Clear Asset (Set Fake User)</h3>
+<p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#assets-clear-set-fake-user" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Removing Assets</span></a>.</p>
+</section>
+<section id="library-override">
+<h3>Library Override</h3>
+<p>See <a class="reference internal" href="?p=files/linked_libraries/library_overrides.html" data-mp="files/linked_libraries/library_overrides.html"><span class="doc">Library Overrides</span></a>.</p>
+</section>
+<section id="view">
+<h3>View</h3>
+<dl class="simple" id="bpy-ops-outliner-show-active">
+<dt>Show Active <kbd class="kbd docutils literal notranslate">Period</kbd></dt><dd><p>Centers the tree to the active item.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-expanded-toggle">
+<dt>Expand/Collapse All <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Expands/collapses every single item in the tree.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-show-hierarchy">
+<dt>Show Object Hierarchy <kbd class="kbd docutils literal notranslate">Home</kbd></dt><dd><p>Expands all objects that have child objects, and collapses all objects that don’t.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-outliner-show-one-level">
+<dt>Show/Hide One Level <kbd class="kbd docutils literal notranslate">NumpadPlus</kbd>/ <kbd class="kbd docutils literal notranslate">NumpadMinus</kbd></dt><dd><p>Expands/collapses a level down/up the tree across all items.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

@@ -1,0 +1,179 @@
+<section id="mesh-plane">
+<span id="bpy-ops-image-import-as-mesh-planes"></span><h1>Mesh Plane</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">3D Viewport ‣ Add ‣ Image ‣ Mesh Plane</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Mesh Plane</em> operator automates the process of creating a plane,
+sizing it to match the aspect ratio of the selected image, and applying a material with the image as a texture.
+The plane, material, and texture are named based on the image filename.</p>
+<p>This tool supports importing single images, multiple images,
+or image sequences, or <a class="reference internal" href="?p=movie_clip/movie_clips.html#bpy-types-movieclip" data-mp="movie_clip/movie_clips.html"><span class="std std-ref">movie clips</span></a>:</p>
+<ul class="simple">
+<li><p><strong>Single Image</strong>: Creates one plane with the image applied as a texture.</p></li>
+<li><p><strong>Multiple Images</strong>: Generates multiple planes, either stacked or spaced apart.</p></li>
+<li><p><strong>Image Sequence/Movie Clip</strong>: Creates a single plane with the animated sequence applied.</p></li>
+</ul>
+<section id="properties">
+<h2>Properties</h2>
+<p>The current import settings can be saved as an <a class="reference internal" href="?p=interface/window_system/tabs_panels.html#ui-presets" data-mp="interface/window_system/tabs_panels.html"><span class="std std-ref">Operator Preset</span></a>.</p>
+<section id="options">
+<h3>Options</h3>
+<dl class="simple">
+<dt>Relative Paths</dt><dd><p>Stores the image file path relative to the currently open blend-file.
+See <a class="reference internal" href="?p=files/blend/open_save.html#files-blend-relative-paths" data-mp="files/blend/open_save.html"><span class="std std-ref">Relative Paths</span></a>.</p>
+</dd>
+<dt>Force Reload</dt><dd><p>Reloads the image file if it already exists as an image data-block.</p>
+</dd>
+<dt>Detect Image Sequences</dt><dd><p>Imports sequentially numbered images as an animated
+<a class="reference internal" href="?p=editors/image/image_settings.html#image-sequence" data-mp="editors/image/image_settings.html"><span class="std std-ref">image sequence</span></a> instead of separate planes.
+The frame range of the sequence is automatically set (which can be adjusted later).</p>
+</dd>
+</dl>
+</section>
+<section id="material">
+<h3>Material</h3>
+<p>A material is automatically created for the plane to display the imported image. The following shader options are
+available:</p>
+<dl>
+<dt>Shader</dt><dd><p>The type of node shader to use.</p>
+<dl class="field-list">
+<dt class="field-odd">Principled<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a <a class="reference internal" href="?p=render/shader_nodes/shader/principled.html" data-mp="render/shader_nodes/shader/principled.html"><span class="doc">Principled BSDF</span></a> shader.
+The imported image is linked to the <em>Base Color</em> input.</p>
+</dd>
+<dt class="field-even">Shadeless<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates a material that does not respond to lighting.
+Uses a mix of Diffuse and Emission shaders controlled by a Light Path node.</p>
+</dd>
+<dt class="field-odd">Emission<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Similar to <em>Principled</em>, but links the image texture to the <em>Emission</em> input instead of <em>Base Color</em>.</p>
+<dl class="simple">
+<dt>Emission Strength</dt><dd><p>Adjusts the intensity of emission.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Render Method</dt><dd><p>Controls the blending and the compatibility with certain features.
+See <a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-surface-render-method" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Material Settings</span></a> for more information.</p>
+<dl class="field-list">
+<dt class="field-odd">Dithered<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allows for grayscale hashed transparency, and compatible with render passes and raytracing.
+Also known as deferred rendering.</p>
+<p>When using <em>Dithered</em> render method, the materials are rendered in layers.
+Each layer can only transmit (e.g. refract) light emitted from previous layers.
+If no intersection with the layers below exists, the transmissive BSDFs will fallback to light probes.</p>
+</dd>
+<dt class="field-even">Blended<span class="colon">:</span></dt>
+<dd class="field-even"><p>Allows the colored transparency, but incompatible with render passes and raytracing.
+Also known as forward rendering.</p>
+<dl class="simple">
+<dt>Show Backface</dt><dd><p>Displays the backface of transparent areas.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Backface Culling</dt><dd><p>Hides the plane’s backface.</p>
+</dd>
+<dt>Overwrite Material</dt><dd><p>If an imported image shares a name with an existing material, Blender appends a number to differentiate it.
+Enabling this option forces the new material to overwrite the existing one.</p>
+</dd>
+</dl>
+</section>
+<section id="texture">
+<h3>Texture</h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For a detailed explanation of each option, see <a class="reference internal" href="?p=render/shader_nodes/textures/image.html" data-mp="render/shader_nodes/textures/image.html"><span class="doc">Image Texture Node</span></a>.</p>
+</div>
+<dl class="simple">
+<dt>Interpolation</dt><dd><p>Defines how the image is scaled when displayed on the plane.</p>
+</dd>
+<dt>Extension</dt><dd><p>Determines how the image is extrapolated beyond its original boundaries.</p>
+</dd>
+<dt>Alpha</dt><dd><p>Enables transparency using the image’s alpha channel.</p>
+</dd>
+<dt>Auto Refresh</dt><dd><p>Automatically updates images in the viewport when the frame changes.</p>
+</dd>
+</dl>
+</section>
+<section id="transform">
+<h3>Transform</h3>
+<p>Imported planes are positioned at the 3D Cursor’s location. Multiple planes can be offset using the <em>Offset Planes</em>
+option.</p>
+<dl>
+<dt>Size Mode</dt><dd><p>Determines how the plane’s size is set:</p>
+<dl class="field-list">
+<dt class="field-odd">Absolute<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The plane’s height is explicitly defined in <em>Height</em>, with width adjusted to maintain aspect ratio.
+Example: An image of 800 × 600 pixels with a height of 1 m results in a width of 1.33 m.</p>
+<dl class="simple">
+<dt>Height</dt><dd><p>Sets the height of the plane.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Scale to Camera Frame<span class="colon">:</span></dt>
+<dd class="field-even"><p>The plane is sized relative to the active camera.</p>
+<dl class="simple">
+<dt>Scale</dt><dd><p>Method to scale the plane with the camera frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Fit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Scales the plane to fit inside the camera frame while preserving aspect ratio.</p>
+</dd>
+<dt class="field-even">Fill<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scales the plane to fill the entire camera frame, possibly cropping some areas.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Pixels per Inch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Determines the plane’s size using the <em>Definition</em> value, measured in pixels per inch.
+Example: With a 600 DPI setting, an 800 × 600 px image results in a plane size of ~0.0339 × 0.0254 m.</p>
+<dl class="simple">
+<dt>Definition</dt><dd><p>Sets the number of pixels per inch.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Pixels per Blender Unit<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses <em>Definition</em> to define pixels per Blender Unit.
+Example: With a setting of 600, an 800 × 600 px image results in a plane size of 1.33 × 1 BU.</p>
+<dl class="simple">
+<dt>Definition</dt><dd><p>Sets pixels per Blender Unit.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Align</dt><dd><p>Specifies the plane’s rotation upon import.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Z- (Down), Y-, X-, Z+ (Up), Y+, X+<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rotates the plane to align with the selected axis.</p>
+</dd>
+<dt class="field-even">Face Camera<span class="colon">:</span></dt>
+<dd class="field-even"><p>Directly faces the camera.</p>
+</dd>
+<dt class="field-odd">Camera’s Main Axis<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns the plane to a major axis facing the camera view direction.</p>
+</dd>
+</dl>
+</dd>
+<dt>Track Camera <span class="guilabel">Face Camera</span> <span class="guilabel">Camera’s Main Axis</span></dt><dd><p>Adds a <a class="reference internal" href="?p=animation/constraints/tracking/locked_track.html" data-mp="animation/constraints/tracking/locked_track.html"><span class="doc">Locked Track</span></a> constraint,
+ensuring the plane always faces the camera.</p>
+</dd>
+<dt>Offset Planes</dt><dd><p>Offsets multiple planes instead of stacking them.</p>
+</dd>
+<dt>Offset Direction</dt><dd><p>Specifies the axis along which multiple planes are spaced.</p>
+</dd>
+<dt>Distance</dt><dd><p>Defines the spacing between planes.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

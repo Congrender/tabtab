@@ -1,0 +1,145 @@
+<section id="texture-texture-mask">
+<span id="bpy-types-brushtextureslot"></span><h1>Texture &amp; Texture Mask</h1>
+<p>This page covers both the Texture and Texture Mask panels.
+Add a Texture to the brush to control the color of the brush.
+A Texture Mask is used to control the strength of the brush.
+Both the Texture and Texture Mask offer the same settings.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_texture_ui-example.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_texture_ui-example.jpg" style="width: 580px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example of the Texture panel and a textured brush in use.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Texture</dt><dd><p>In paint modes the texture is used as a color source,
+while for sculpting it is used to determine the strength of the brush.</p>
+<p>Any image texture or procedural texture can be assigned in the texture and texture mask panels.
+Textures can be further edited in the properties editor (Click the properties icon for quick access)</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>It’s recommended to load all needed images ahead of time as image textures into Blender.
+Then they can be easily selected by clicking on the texture and picking it from the data-block popup.
+Textures can also be appended/linked from other Blender files.</p>
+</div>
+<span id="bpy-types-brushtextureslot-map-mode"></span><dl id="bpy-types-brushtextureslot-mask-map-mode">
+<dt>Mapping &amp; Mask Mapping</dt><dd><p>How the texture is applied to the brush stroke.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>It is recommended to set this to <em>Area Plane</em> or <em>View Plane</em> for the most common behavior.
+Ideally match this setting with the
+<a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#bpy-types-brush-sculpt-plane" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Sculpt Plane</span></a> setting if in sculpt mode.</p>
+</div>
+<dl class="field-list">
+<dt class="field-odd">View Plane<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If <em>View Plane</em> is enabled, the current viewing angle is used to project the brush texture onto the model.
+This is especially useful for projection painting.</p>
+</dd>
+<dt class="field-even">Area Plane<span class="colon">:</span></dt>
+<dd class="field-even"><p>Projects the brush texture along the local surface <a class="reference internal" href="?p=glossary/index.html#term-Normal" data-mp="glossary/index.html"><span class="xref std std-term">normal</span></a>,
+which keeps the texture from stretching on steep angles.
+This is an ideal default for most brushes.</p>
+</dd>
+<dt class="field-odd">Tiled<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <em>Tile</em> option repeats the texture across the screen,
+so moving the brush will not change where the texture is applied.
+The <em>Tile</em> option is most useful with tileable images, rather than procedural textures.</p>
+</dd>
+<dt class="field-even">3D<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <em>3D</em> option allows the brush to take full advantage of procedural textures.
+This mode uses vertex coordinates rather than the brush location to determine what area of the texture to use.</p>
+<p>This option is not available for the Texture Mask.</p>
+</dd>
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Picks a random texture coordinate to sample from for each step of the stroke.</p>
+</dd>
+<dt class="field-even">Stencil<span class="colon">:</span></dt>
+<dd class="field-even"><p>This is the ideal option for stamping textures for projection painting.
+Stencil mapping works by projecting the texture from the camera space on the mesh or canvas.
+Painting is applied only inside the boundaries of the stencil.
+The stencil is displayed as a screen space overlay on the viewport.
+To transform the stencil texture use the following shortcuts (Hold <kbd class="kbd docutils literal notranslate">Alt</kbd> for the Texture Mask):</p>
+<ul class="simple">
+<li><p>Move <kbd class="kbd docutils literal notranslate">RMB</kbd></p></li>
+<li><p>Scale <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd></p></li>
+<li><p>Rotate <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd></p></li>
+</ul>
+<p>While using stencil scaling, <kbd class="kbd docutils literal notranslate">X</kbd> and <kbd class="kbd docutils literal notranslate">Y</kbd> are used to constrain the scaling to one axis.
+Pressing one of the buttons twice reverts to unconstrained scaling.</p>
+<dl class="simple" id="bpy-ops-brush-stencil-fit-image-aspect">
+<dt>Image Aspect</dt><dd><p>Restore the aspect ratio of the original image to reset stretching introduce by scaling,
+(Image textures only.) This operator can use the tiling and scale values of the brush texture
+if the relevant are enabled in <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-brush-stencil-reset-transform">
+<dt>Reset Transform</dt><dd><p>Restores the position of the stencil.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-use-pressure-masking">
+<dt>Pressure Masking</dt><dd><p>Only available for the Texture Mask. It allows to clip the mask result based on pressure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Off<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Disabled.</p>
+</dd>
+<dt class="field-even">Ramp<span class="colon">:</span></dt>
+<dd class="field-even"><p>Fades out the mask effect on higher pressure.</p>
+</dd>
+<dt class="field-odd">Cutoff<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Expands the used values from the image based on stylus pressure.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushtextureslot-angle">
+<dt>Angle <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd></dt><dd><p>This is the rotation angle of the texture brush.
+It can be changed interactively via <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd> in the 3D Viewport.
+While rotating the angle via the hotkey you can enter a value numerically as well.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushtextureslot-use-rake">
+<dt>Rake</dt><dd><p>Texture angle follows the direction of the brush stroke.
+Useful for stamping textures repeatedly along the stroke.
+Not available with <em>3D</em>, <em>Tiled</em>, or <em>Stencil</em> Mapping types.
+The shortcut is not available in Sculpt mode.</p>
+</dd>
+</dl>
+<dl id="bpy-types-brushtextureslot-use-random">
+<dt>Random</dt><dd><p>Angle is randomized on each step of the stroke.
+Not available with <em>3D</em>, <em>Tiled</em>, or <em>Stencil</em> Mapping types.
+The shortcut is not available in Sculpt mode.</p>
+<dl class="simple" id="bpy-types-brushtextureslot-random-angle">
+<dt>Random Angle</dt><dd><p>Constraints the random deviation to a range.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-textureslot-offset">
+<dt>Offset X, Y, Z</dt><dd><p>Offset the texture map placement in X, Y, and Z axes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-textureslot-scale">
+<dt>Size X, Y, Z</dt><dd><p>Set the scale of the texture in each axis.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-texture-sample-bias">
+<dt>Sample Bias <span class="guilabel">Sculpt Mode</span></dt><dd><p>Value added to texture samples.
+This can be used if the mid-level of a height map is not correct.</p>
+</dd>
+</dl>
+<dl id="bpy-types-brush-use-color-as-displacement">
+<dt>Vector Displacement <span class="guilabel">Sculpt Mode</span></dt><dd><p>Use the color channels to displace geometry in 3 vectors.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is only supported for the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/draw.html" data-mp="sculpt_paint/sculpting/brushes/draw.html"><span class="doc">Draw</span></a> brush
+with <a class="reference internal" href="#bpy-types-brushtextureslot-map-mode"><span class="std std-ref">Area Plane</span></a> mapping enabled.</p>
+</div>
+</dd>
+</dl>
+</section>

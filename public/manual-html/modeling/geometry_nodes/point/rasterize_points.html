@@ -1,0 +1,92 @@
+<span class="target" id="bpy-types-geometrynoderasterizepoints"><span id="index-0"></span></span><section id="rasterize-points-node">
+<h1>Rasterize Points Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Rasterize Points node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeRasterizePoints.webp" />
+</figure>
+<p>The <em>Rasterize Points</em> node converts point data into volume grids by accumulating
+point values in nearby voxels using a weighted sum.</p>
+<p>Each point contributes to surrounding voxels according to a weighting function,
+also called a <em>kernel</em>. The kernel determines how far each point’s influence
+extends and how its value is distributed across the grid.</p>
+<p>This is the inverse operation of the <a class="reference internal" href="?p=modeling/geometry_nodes/volume/sample/sample_grid.html" data-mp="modeling/geometry_nodes/volume/sample/sample_grid.html"><span class="doc">Sample Grid</span></a>
+node, which samples values from a grid at specified positions.</p>
+<p>The node can generate multiple grids from different input fields,
+allowing several attributes to be transferred to a volume simultaneously.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Points</dt><dd><p>The geometry containing the points to rasterize.</p>
+</dd>
+<dt>Grid Transform Mode</dt><dd><p>Determines how the voxel grid is positioned and scaled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Voxel Size<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Defines the grid resolution using a uniform voxel size.</p>
+</dd>
+<dt class="field-even">Matrix<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a transformation matrix to define the position, orientation, and scale
+of the voxel grid.</p>
+</dd>
+</dl>
+</dd>
+<dt>Voxel Size</dt><dd><p>Size of each voxel in the generated grids.
+Smaller values provide higher resolution but require more memory and processing.</p>
+<p>Only available when the <em>Grid Transform Mode</em> is set to <em>Voxel Size</em>.</p>
+</dd>
+<dt>Matrix</dt><dd><p>Transformation matrix defining the position, orientation, and scale of the voxel grid.</p>
+<p>Only available when the <em>Grid Transform Mode</em> is set to <em>Matrix</em>.</p>
+</dd>
+<dt>Kernel Type</dt><dd><p>The weighting function used to distribute each point’s value across nearby voxels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Constant<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Assigns each point’s full value to its nearest voxel.</p>
+</dd>
+<dt class="field-even">Linear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Distributes values using linear weights across two voxels along each axis.</p>
+</dd>
+<dt class="field-odd">Quadratic B-Spline<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distributes values across three voxels along each axis using a quadratic
+weighting function.</p>
+</dd>
+<dt class="field-even">Cubic B-Spline<span class="colon">:</span></dt>
+<dd class="field-even"><p>Distributes values across four voxels along each axis using a cubic
+weighting function.</p>
+</dd>
+</dl>
+</dd>
+<dt>Position</dt><dd><p>The position of each point used to calculate its influence on the grid.
+This input can be used to rasterize points at positions other than their
+original coordinates.</p>
+</dd>
+</dl>
+<p>Grid items can be added by dragging a scalar or vector socket onto the empty
+socket below the <em>Position</em> input.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<section id="grid-items">
+<span id="bpy-types-nodegeometryrasterizepointsitem"></span><h3>Grid Items</h3>
+<p>The node supports multiple grid items, each with a corresponding input field.
+This allows different values to be rasterized using the same points,
+grid transform, and weighting function.</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>The data type of the values to rasterize.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Scalar<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rasterizes floating-point values into a scalar grid.</p>
+</dd>
+<dt class="field-even">Vector<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rasterizes three-dimensional vector values into a vector grid.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>Each grid item creates a corresponding output socket containing a volume grid
+generated from its input field.</p>
+<p>The output grid uses the data type specified by the grid item and stores the
+weighted sum of values contributed by nearby points.</p>
+</section>
+</section>

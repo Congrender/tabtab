@@ -1,0 +1,105 @@
+<section id="wireframe-modifier">
+<span id="bpy-types-wireframemodifier"></span><span id="index-0"></span><h1>Wireframe Modifier</h1>
+<p>The <em>Wireframe</em> modifier transforms a mesh into a wireframe by iterating over its
+faces, collecting all edges and turning those edges into four-sided polygons.
+Be aware of the fact that your mesh needs to have faces to be wireframed.
+You can define the thickness, the material and several other parameters of the generated
+wireframe dynamically via the given modifier options.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Wireframe modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Thickness</dt><dd><p>The depth or size of the wireframes.</p>
+</dd>
+<dt>Offset</dt><dd><p>A value between (-1 to 1) to change whether the wireframes are
+generated inside or outside of the original mesh.
+Set to zero, <em>Offset</em> will center the wireframes around the original edges.</p>
+</dd>
+<dt>Boundary</dt><dd><p>Creates wireframes on mesh island boundaries.</p>
+</dd>
+<dt>Replace Original</dt><dd><p>If this option is enabled, the original mesh is replaced by the generated wireframe.
+If not, the wireframe is generated on top of it.</p>
+</dd>
+<dt>Thickness</dt><dd><dl class="simple">
+<dt>Even</dt><dd><p>Maintain thickness by adjusting for sharp corners.
+Sometimes improves quality but also increases computation time.</p>
+</dd>
+<dt>Relative</dt><dd><p>Determines the edge thickness by the length of the edge. Longer edges will be thicker.</p>
+</dd>
+</dl>
+</dd>
+<dt>Crease Edges</dt><dd><p>This option is intended for usage with
+the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision</span></a> modifier.
+Enable this option to crease edges on their junctions and prevent large curved intersections.</p>
+<dl class="simple">
+<dt>Crease Weight</dt><dd><p>Define how much crease (0 to 1, nothing to full) the junctions should receive.</p>
+</dd>
+</dl>
+</dd>
+<dt>Material Offset</dt><dd><p>Uses the chosen material index as the material for the wireframe;
+this is applied as an offset from the first material.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Wireframe thickness is an approximation. While <em>Even Thickness</em> should yield good results in many cases,
+skinny faces can cause ugly spikes. In this case you can either reduce the extreme angles in the geometry
+or disable the <em>Even Thickness</em> option.</p>
+</div>
+<section id="vertex-group">
+<h3>Vertex Group</h3>
+<p>The weights of the selected vertex group are multiplied onto the <em>Thickness</em>,
+so vertices with lower weights will be less thick. The vertices which are not part
+of the vertex group will be used as if their weight was zero.</p>
+<dl class="simple">
+<dt>Invert</dt><dd><p>Reverses the vertex group weights, so that the used weight is one minus the actual weight.</p>
+</dd>
+<dt>Factor</dt><dd><p>How much the vertex weights are taken into account.</p>
+<ul class="simple">
+<li><p>On 0.0 , vertices with zero weight will have no thickness at all.</p></li>
+<li><p>On 0.5 , vertices with zero weight will be half as thick as those with full weight.</p></li>
+<li><p>On 1.0 , the weights are ignored and the <em>Thickness</em> value is used for every vertex.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the final thickness of a vertex is zero, it will still generate a wireframe.
+Therefore creating duplicate geometry, which sometimes needs extra care.</p>
+</div>
+</section>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_result.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_result.jpg" style="width: 420px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Wireframes on a displaced plane.</span></p>
+</figcaption>
+</figure>
+<p>In this example, the wireframes carry a second (dark) material while the displaced plane uses its original one.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_example-weights.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_example-weights.png" style="width: 420px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Vertex group weighting.</span></p>
+</figcaption>
+</figure>
+<p>The weights of the vertex group gradually change from 0 to 1.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_example-crease.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_wireframe_example-crease.png" style="width: 420px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Wireframe and Subdivision Surface modifier.</span></p>
+</figcaption>
+</figure>
+<p>Cube with enabled <em>Crease Edges</em> option. The <em>Crease Weight</em> is set to 0, 0.5 and 1.</p>
+</section>
+</section>

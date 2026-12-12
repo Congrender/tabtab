@@ -1,0 +1,208 @@
+<span class="target" id="bpy-types-transformorientation"></span><section id="transform-orientation">
+<h1>Transform Orientation</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object and Edit Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Header ‣ Transform Orientation</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Comma</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Transform Orientation</em> determines the orientation of the
+<a class="reference internal" href="?p=editors/3dview/display/gizmo.html" data-mp="editors/3dview/display/gizmo.html"><span class="doc">Object Gizmo</span></a>.
+Changing this orientation can make it easier to perform
+transformations in the direction you want.</p>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_demo.png" />
+<figcaption>
+<p><span class="caption-text">With the default Global transform orientation (left) it’s tricky to
+move the plane in the direction it’s facing, but with Local (right)
+it’s easy.</span></p>
+</figcaption>
+</figure>
+<p>The Transform Orientation can be changed using a
+selector in the 3D Viewport’s header:</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_menu.png" />
+<figcaption>
+<p><span class="caption-text">Transform Orientation selector.</span></p>
+</figcaption>
+</figure>
+<p>The orientation can also be changed temporarily while performing
+a hotkey-based transformation with
+<a class="reference internal" href="?p=scene_layout/object/editing/transform/control/axis_locking.html" data-mp="scene_layout/object/editing/transform/control/axis_locking.html"><span class="doc">axis locking</span></a>.
+For example, if you first press <kbd class="kbd docutils literal notranslate">G</kbd> to start moving an object,
+then <kbd class="kbd docutils literal notranslate">X</kbd> to lock to the orientation’s X axis, and finally <kbd class="kbd docutils literal notranslate">X</kbd> a second time,
+you’ll get a lock to an alternative orientation:
+the Local orientation if it was Global previously, and the Global orientation
+otherwise.</p>
+<p>In addition to the builtin orientations,
+you can also define your own (see <a class="reference internal" href="#custom-orientations">Custom Orientations</a> below).</p>
+<section id="orientations">
+<span id="bpy-types-transformorientationslot-type"></span><h2>Orientations</h2>
+<dl>
+<dt>Global</dt><dd><p>Align the transformation axes to world space.
+The world axes are shown by the <a class="reference internal" href="?p=editors/3dview/navigate/introduction.html#navigation-gizmo" data-mp="editors/3dview/navigate/introduction.html"><span class="std std-ref">Navigation Gizmo</span></a>
+in the top right corner of the viewport, as well as the <em>Grid Floor</em>.</p>
+</dd>
+<dt>Local</dt><dd><p>Align the transformation axes to the active object’s orientation.</p>
+</dd>
+<dt>Normal</dt><dd><p>In Edit Mode, orient the transformation axes so that the Z axis of the gizmo
+matches the average <a class="reference internal" href="?p=modeling/meshes/editing/mesh/normals.html" data-mp="modeling/meshes/editing/mesh/normals.html"><span class="doc">Normal</span></a>
+of the selected elements.</p>
+<p>In Object Mode, this is equivalent to <em>Local</em> orientation.</p>
+</dd>
+<dt>Gimbal</dt><dd><p>Orient the transformation axes to visualize the workings of the object’s
+<a class="reference internal" href="?p=scene_layout/object/properties/transforms.html#bpy-types-object-rotation-mode" data-mp="scene_layout/object/properties/transforms.html"><span class="std std-ref">Rotation Mode</span></a>.
+This is specifically useful for the Euler modes,
+where the object is rotated one axis at a time: the rotation axes don’t
+stay perpendicular to each other and might even overlap, a phenomenon
+known as <a class="reference internal" href="?p=glossary/index.html#term-Gimbal-Lock" data-mp="glossary/index.html"><span class="xref std std-term">gimbal lock</span></a> that complicates animation.</p>
+</dd>
+<dt>View</dt><dd><p>Align the transformation axes to the view (meaning they change as you orbit around):</p>
+<ul class="simple">
+<li><p>X: Left/Right</p></li>
+<li><p>Y: Up/Down</p></li>
+<li><p>Z: Towards/Away from the screen</p></li>
+</ul>
+</dd>
+<dt>Cursor</dt><dd><p>Align the transformation axes to the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a>.</p>
+</dd>
+<dt>Parent</dt><dd><p>Align the transformation axes to the <a class="reference internal" href="?p=scene_layout/object/editing/parent.html" data-mp="scene_layout/object/editing/parent.html"><span class="doc">Parent</span></a>.</p>
+</dd>
+</dl>
+<section id="examples">
+<h3>Examples</h3>
+<div class="table-wrapper colwidths-given docutils container" id="id5">
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">Cube with the rotation gizmo active in multiple transform orientations.</span></caption>
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-global-1.png" />
+<figcaption>
+<p><span class="caption-text">Default cube with Global transform orientation selected.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-global-2.png" />
+<figcaption>
+<p><span class="caption-text">Rotated cube with Global orientation, gizmo has not changed.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-local.png" />
+<figcaption>
+<p><span class="caption-text">Local orientation, gizmo matches the object’s rotation.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-normal.png" />
+<figcaption>
+<p><span class="caption-text">Normal orientation, in Edit Mode.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-gimbal.png" />
+<figcaption>
+<p><span class="caption-text">Gimbal transform orientation.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-view.png" />
+<figcaption>
+<p><span class="caption-text">View transform orientation.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_manipulator-parent.png" />
+<figcaption>
+<p><span class="caption-text">Parent transform orientation. Cube parented to rotated empty.</span></p>
+</figcaption>
+</figure>
+</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="custom-orientations">
+<span id="bpy-ops-transform-delete-orientation"></span><span id="bpy-types-transformorientation-name"></span><h3>Custom Orientations</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object and Edit Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Header ‣ Transform Orientation</span></p>
+</dd>
+</dl>
+</div>
+<p>You can define custom transform orientations using objects or mesh elements.
+Custom orientations defined from an object use the <em>Local</em> orientation of that object,
+whereas those defined from mesh elements (vertices, edges, faces)
+use the average <em>Normal</em> orientation of those elements.</p>
+<figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_custom.png" />
+<figcaption>
+<p><span class="caption-text">Transform Orientation panel.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Transform Orientation</em> panel, found in the header of the 3D Viewport,
+can be used to select, add, remove, and rename transform orientations.</p>
+<p>The default name for these orientations is derived from the selection.
+If it’s an object it will take that object’s name,
+if it’s an edge it will be titled “Edge”, and so on.</p>
+<section id="create-orientation">
+<span id="bpy-ops-transform-create-orientation"></span><h4>Create Orientation</h4>
+<p>To create a custom orientation, select an object or mesh element(s) and
+click the “+” button in the <em>Transform Orientation</em> panel.</p>
+<figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_3dview_controls_orientation_custom-name.png" />
+<figcaption>
+<p><span class="caption-text">Create Orientation <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.</span></p>
+</figcaption>
+</figure>
+<p>Right after creating the orientation,
+the <em>Create Orientation</em> <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel gives a few options:</p>
+<dl class="simple">
+<dt>Name</dt><dd><p>Text field for naming the new orientation.</p>
+</dd>
+<dt>Use View</dt><dd><p>The new orientation will be aligned to the view space.</p>
+</dd>
+<dt>Use After Creation</dt><dd><p>The new orientation stays selected.</p>
+</dd>
+<dt>Overwrite Previous</dt><dd><p>If the new orientation is given an existing name, a suffix will be added
+to its name to avoid overwriting the existing orientation,
+unless <em>Overwrite Previous</em> is checked, in which case it will be overwritten.</p>
+</dd>
+</dl>
+</section>
+<section id="delete-orientation">
+<h4>Delete Orientation</h4>
+<p>To delete a custom orientation, simply select it and click the × button.</p>
+</section>
+</section>
+</section>
+</section>

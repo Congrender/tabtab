@@ -1,0 +1,231 @@
+<section id="shape-keys-panel">
+<h1>Shape Keys Panel</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Properties</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>All modes</p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Data ‣ Shape Keys</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_basis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_basis.png" style="width: 296px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Shape Keys panel.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Shape Keys</em> panel is used to create, organize, and manage shape keys.
+It presents a <a class="reference internal" href="?p=interface/controls/templates/tree_view.html#ui-tree-view" data-mp="interface/controls/templates/tree_view.html"><span class="std std-ref">Tree View</span></a> where shape keys can be reordered by click-dragging.</p>
+<div class="lead docutils container">
+</div>
+<p id="bpy-types-object-active-shape-key-index">Shape Key element</p>
+<blockquote>
+<div><dl id="bpy-types-shapekey-frame">
+<dt>Value/Frame (number)</dt><dd><p>In Relative mode: Value is the current influence of the shape key used for blending between
+the shape (value=1.0) and its reference key (value=0.0). The reference key is usually the Basis shape.
+The weight of the blend can be extrapolated above 1.0 and below 0.0.</p>
+<p>In Absolute mode: Value is the <em>Evaluation Time</em> at which the shape will have maximum influence.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-shapekey-mute">
+<dt><span class="bl-icons-checkbox_hlt"></span> / <span class="bl-icons-checkbox_dehlt"></span> Mute</dt><dd><p>If unchecked, the shape key will not be taken into consideration when
+mixing the shape key stack into the result visible in the 3D Viewport.</p>
+</dd>
+</dl>
+<dl id="bpy-types-shapekey-lock-shape">
+<dt><span class="bl-icons-unlocked"></span> / <span class="bl-icons-locked"></span> Lock Shape</dt><dd><p>Shape keys can be locked to protect them from accidental modification due to inadvertently
+selecting the wrong key for editing in the list. Most common sculpt and edit mode operators
+and tools that move vertices abort with an error if the active shape key is locked.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Operators that always modify all shape keys in exactly the same way, like
+<a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-transform-apply" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Apply Object Transforms</span></a>, don’t check shape key locks.
+Neither currently do most edit mode operators that modify topology, because the topology is
+expected to usually be finalized before shape keys are created.</p>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl>
+<dt>Shape Key Specials</dt><dd><dl class="simple" id="bpy-ops-object-shape-key-add">
+<dt>New Combined</dt><dd><p>Add a new shape key with the current deformed shape of the object.
+This differs from the <span class="bl-icons-add"></span> button of the list, as that one always copies
+the Basis shape independently of the current mix.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-shape-key-copy">
+<dt>Duplicate</dt><dd><p>Creates a copy of the active shape key.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-object-join-shapes">
+<dt>New from Objects</dt><dd><p>Add the vertex positions of selected objects as new shape keys,
+or update existing shape keys with matching names.</p>
+<p>To use, select the object(s) to copy shape data <em>from</em>,
+then the target object to copy shape data <em>to</em>, and perform the operation.</p>
+</dd>
+<dt>New from Objects Flipped</dt><dd><p>Creates new shape keys from selected objects while mirroring the vertex positions
+across the local X axis. This is typically used when creating symmetrical shape keys
+(for example, generating a <em>Left Smile</em> from a <em>Right Smile</em> shape).</p>
+<p>The operation requires the topology of all involved meshes to match.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-object-update-shapes">
+<dt>Update from Objects</dt><dd><p>Updates existing shape keys of the active object with the vertex positions of
+selected objects that have shape keys with matching names.</p>
+<p>To use, select the object(s) to update shape data <em>from</em>, then the target object to
+update <em>into</em>, and perform the operation.</p>
+</dd>
+<dt>Update from Objects Flipped</dt><dd><p>Similar to <em>Update from Objects</em>, but applies a mirrored update across the local X axis.
+This is useful for updating symmetrical shape keys when working with mirrored geometry
+or pose-corrective shapes.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-object-shape-key-mirror">
+<dt>Flip</dt><dd><p>If your mesh is symmetrical, in <em>Object Mode</em>, you can mirror the shape keys on the X axis.</p>
+<p>This will not work unless the mesh vertices are perfectly symmetrical.
+Use the <span class="menuselection">Mesh ‣ Symmetrize</span> tool in <em>Edit Mode</em>.</p>
+</dd>
+<dt>Flip (Topology)</dt><dd><p>Same as <em>Mirror Shape Key</em> though it detects the mirrored vertices based on the topology of the mesh.
+The mesh vertices do not have to be perfectly symmetrical for this action to work.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-object-shape-key-make-basis">
+<dt>Make Basis</dt><dd><p>Makes the selected shape key the new <em>Basis</em> shape key. The vertex positions of the
+active shape key are applied to the base mesh, and all other shape keys are adjusted
+relative to this new basis.</p>
+<p>This operation is useful when a corrective or edited shape key should become the
+default shape of the mesh instead of the original basis.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-object-shape-key-apply-to-basis">
+<dt>Apply to Basis</dt><dd><p>Applies the deformation of the selected shape key to the <em>Basis</em> shape key.
+The selected shape key is then removed.</p>
+<p>The result becomes part of the base mesh shape, and remaining shape keys are
+recalculated relative to the updated basis.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-shape-key-remove-all">
+<dt>Apply All</dt><dd><p>Applies the currently evaluated (visible) shape to the mesh data and removes all shape keys.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-shape-key-remove">
+<dt>Delete All</dt><dd><p>Removes all Shape Keys and any effect that they had on the mesh.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-key-use-relative">
+<dt>Relative</dt><dd><p>Set the shape keys to <em>Relative</em> or <em>Absolute</em>.
+See <a class="reference internal" href="?p=animation/shape_keys/introduction.html#animation-shapekeys-relative-vs-absolute" data-mp="animation/shape_keys/introduction.html"><span class="std std-ref">Relative or Absolute Shape Keys</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-show-only-shape-key">
+<dt>Shape Key Lock (pin icon)</dt><dd><p>Show the active shape in the 3D Viewport without blending.
+<em>Shape Key Lock</em> gets automatically enabled while the object is in <em>Edit Mode</em>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-use-shape-key-edit-mode">
+<dt>Shape Key Edit Mode (edit mode icon)</dt><dd><p>If enabled, when entering <em>Edit Mode</em> the active shape key will <strong>not</strong> take maximum influence as is default.
+Instead, the current blend of shape keys will be visible and can be edited from that state.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-add-rest-position-attribute">
+<dt>Add Rest Position</dt><dd><p>Creates an <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="doc">Attribute</span></a> in the vertex domain called
+<code class="docutils literal notranslate"><span class="pre">rest_position</span></code> which is a copy of the <code class="docutils literal notranslate"><span class="pre">position</span></code> attribute before shape keys and modifiers are evaluated.
+Only mesh objects support this option.</p>
+</dd>
+</dl>
+<section id="relative-shape-keys">
+<h2>Relative Shape Keys</h2>
+<figure class="align-right" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_relative.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_relative.png" style="width: 296px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Relative Shape Keys options.</span></p>
+</figcaption>
+</figure>
+<p>See <a class="reference internal" href="?p=animation/shape_keys/introduction.html#animation-shapekeys-relative-vs-absolute" data-mp="animation/shape_keys/introduction.html"><span class="std std-ref">Relative or Absolute Shape Keys</span></a>.</p>
+<p>With relative shape keys, the value shown for each shape in the list represents
+the current weight or influence of that shape in the current <em>Mix</em>.</p>
+<div class="lead docutils container">
+</div>
+<dl class="simple" id="bpy-ops-object-shape-key-clear">
+<dt><span class="bl-icons-x"></span> (Clear Shape Keys)</dt><dd><p>Set all influence values, or weights, to zero.
+Useful to quickly guarantee that the result shown in the 3D Viewport is not affected by shapes.</p>
+</dd>
+</dl>
+<dl id="bpy-types-shapekey-value">
+<dt>Value</dt><dd><p>The weight of the blend between the shape key and its reference key (usually the Basis shape).</p>
+<p>A value of 0.0 denotes 100% influence of the reference key and 1.0 of the shape key.</p>
+</dd>
+</dl>
+<span id="bpy-types-shapekey-slider-min"></span><dl class="simple" id="bpy-types-shapekey-slider-max">
+<dt>Range</dt><dd><p>Minimum and maximum range for the influence value of the active shape key.
+Blender can extrapolate results when the <em>Value</em> goes lower than 0.0 or above 1.0.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-shapekey-vertex-group">
+<dt>Vertex Group</dt><dd><p>Limit the active shape key deformation to a vertex group.
+Useful to break down a complex shape into components by assigning temporary vertex groups
+to the complex shape and copying the result into new simpler shapes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-shapekey-relative-key">
+<dt>Relative To</dt><dd><p>Select the shape key to deform from. This is called the <em>Reference Key</em> for that shape.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Rather than storing offsets directly, internally relative keys are stored as snapshots of the mesh shape.
+The relative deformation offsets are computed by subtracting <em>Reference Key</em> from that snapshot.</p>
+<p>Therefore, replacing the <em>Reference Key</em> has the effect of subtracting the difference between the new
+and old reference from the relative deformation of the current key.</p>
+</div>
+</section>
+<section id="absolute-shape-keys">
+<h2>Absolute Shape Keys</h2>
+<figure class="align-right" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_absolute.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_absolute.png" style="width: 296px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Absolute Shape Keys options.</span></p>
+</figcaption>
+</figure>
+<p>See <a class="reference internal" href="?p=animation/shape_keys/introduction.html#animation-shapekeys-relative-vs-absolute" data-mp="animation/shape_keys/introduction.html"><span class="std std-ref">Relative or Absolute Shape Keys</span></a>.</p>
+<p>With absolute shape keys, the value shown for each shape in the list represents
+the <em>Evaluation Time</em> at which that shape key will be active.</p>
+<div class="lead docutils container">
+</div>
+<dl class="simple" id="bpy-ops-object-shape-key-retime">
+<dt>Re-Time Shape Keys (clock icon)</dt><dd><p>Absolute shape keys are timed, by order in the list, at a constant interval.
+This button resets the timing for the keys. Useful if keys were removed or re-ordered.</p>
+</dd>
+</dl>
+<dl id="bpy-types-shapekey-interpolation">
+<dt>Interpolation</dt><dd><p>Controls the interpolation between shape keys.</p>
+<p>Linear, Cardinal, Catmull-Rom, B-Spline</p>
+<figure class="align-default" id="id5">
+<span id="fig-interpolation-type"></span><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_shape-keys-panel_interpolation-types.png" />
+<figcaption>
+<p><span class="caption-text">Different types of interpolation.</span></p>
+<div class="legend">
+<p>The red line represents interpolated values between keys (black dots).</p>
+</div>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-key-eval-time">
+<dt>Evaluation Time</dt><dd><p>Controls the shape key influence. Scrub to see the effect of the current configuration.
+Typically, this property is keyed for animation or rigged with a driver.</p>
+</dd>
+</dl>
+</section>
+</section>

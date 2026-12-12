@@ -1,0 +1,118 @@
+<section id="build-modifier">
+<span id="bpy-types-greasepencilbuildmodifier"></span><span id="index-0"></span><h1>Build Modifier</h1>
+<p>The <em>Build</em> modifier makes strokes appear or disappear in a frame range to
+create the effect of animating lines being drawn or erased.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>This documentation refers to the Build Modifier specific to the Grease Pencil object.
+For uses with other object types refer to the general <a class="reference internal" href="?p=modeling/modifiers/generate/build.html" data-mp="modeling/modifiers/generate/build.html"><span class="doc">Build Modifier</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_build_panel.png" />
+<figcaption>
+<p><span class="caption-text">The Build modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Mode</dt><dd><p>Determines how many strokes are being animated at a time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Sequential<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Strokes appear/disappear one after the other, but only a single one changes at a time.</p>
+</dd>
+<dt class="field-even">Concurrent<span class="colon">:</span></dt>
+<dd class="field-even"><p>Multiple stroke appear/disappear at a time.</p>
+</dd>
+<dt class="field-odd">Additive<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Builds only the strokes that are new compared to last keyframe.
+The assumption is Additive Drawing was used so that the shared strokes are the same.</p>
+</dd>
+</dl>
+</dd>
+<dt>Transition <em>(in Sequential and Concurrent Mode)</em></dt><dd><p>Determines the animation type to build the strokes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Grow<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows points in the order they occur in each stroke, from first to last stroke.
+(Simulating lines being drawn.)</p>
+</dd>
+<dt class="field-even">Shrink<span class="colon">:</span></dt>
+<dd class="field-even"><p>Hide points from the end of each stroke to the start, from last to first stroke.
+(Simulating lines being erased.)</p>
+</dd>
+<dt class="field-odd">Vanish<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Hide points in the order they occur in each stroke, from first to last stroke.
+(Simulating ink fading or vanishing after getting drawn.)</p>
+</dd>
+</dl>
+</dd>
+<dt>Timing</dt><dd><p>The way you want to time the building of the strokes.</p>
+<dl class="field-list">
+<dt class="field-odd">Natural Drawing Speed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the recorded speed of the stylus when the strokes were drawn.
+Only available in Sequential and Additive Mode.</p>
+<dl class="simple">
+<dt>Speed Factor</dt><dd><p>The recorded speed is multiplied by this value.</p>
+</dd>
+<dt>Maximum Gap</dt><dd><p>The maximum gap between strokes in seconds.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Number of Frames<span class="colon">:</span></dt>
+<dd class="field-even"><p>Set a fixed maximum number of frames for the build animation.
+(Unless another Grease Pencil keyframe occurs before this time has elapsed.)</p>
+<dl class="simple">
+<dt>Frames</dt><dd><p>The maximum number of frames used.</p>
+</dd>
+<dt>Delay</dt><dd><p>Number of frames after each Grease Pencil keyframe before the modifier has any effects.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Percentage Factor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Manually set a percentage factor to control the amount of the strokes that are visible.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The factor from 0 to 1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Time Alignment<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only available in Concurrent Mode.</p>
+<dl class="simple">
+<dt>Align Start</dt><dd><p>All stroke start at the same time (i.e. shorter strokes finish earlier).</p>
+</dd>
+<dt>Align End</dt><dd><p>All stroke end at the same time (i.e. shorter strokes start later).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Object</dt><dd><p>Use the distance to an object to define the order in which strokes appear.</p>
+</dd>
+</dl>
+<section id="custom-range">
+<h3>Custom Range</h3>
+<p>If enabled, only modify strokes during the specified frame range.</p>
+<dl class="simple">
+<dt>Start, End</dt><dd><p>Determines the start and end frame for the build effect.</p>
+</dd>
+</dl>
+</section>
+<section id="fade">
+<h3>Fade</h3>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Defines how much the stroke is fading in/out.</p>
+</dd>
+<dt>Thickness</dt><dd><p>How much strength fading is applied to the stroke’s thickness.</p>
+</dd>
+<dt>Opacity</dt><dd><p>How much strength fading applies to the stroke’s opacity.</p>
+</dd>
+<dt>Weight Output</dt><dd><p>Assign a weight value to points that have started/finished the fade.</p>
+</dd>
+</dl>
+</section>
+<section id="influence-filters">
+<h3>Influence Filters</h3>
+<p>See <a class="reference internal" href="?p=grease_pencil/modifiers/introduction.html#grease-pencil-modifier-influence-filters" data-mp="grease_pencil/modifiers/introduction.html"><span class="std std-ref">Influence Filters</span></a>.</p>
+</section>
+</section>
+</section>

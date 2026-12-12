@@ -1,0 +1,113 @@
+<section id="pose">
+<h1>Pose</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Brush<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool ‣ Brush Settings ‣ Advanced ‣ Brush Type</span></p>
+</dd>
+</dl>
+</div>
+<p>Deform a model simulating armature-like workflow.
+This can either be useful for posing a model without a rig,
+adjusting the proportions of a mesh or other fast deformations.</p>
+<p>The brush will automatically determine an origin point,
+indicated with a white line on the brush cursor.</p>
+<p>If the <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#bpy-types-brush-deform-target" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Deformation Target</span></a>
+is changed, the brush can also be used for cloth sculpting.</p>
+<section id="brush-settings">
+<h2>Brush Settings</h2>
+<section id="general">
+<h3>General</h3>
+<p>Only Size and Auto-Masking has an impact on the brush behavior for this brush.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>More info at <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-general" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">General</span></a> brush settings
+and on <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-advanced" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Advanced</span></a> brush settings.</p>
+</div>
+</section>
+<section id="unique">
+<h3>Unique</h3>
+<dl class="simple" id="bpy-types-brush-pose-deform-type">
+<dt>Deformation</dt><dd><p>Deformation type that is used by the brush.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Rotate/Twist<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rotates the mesh around the pose origin.
+When pressing <kbd class="kbd docutils literal notranslate">Ctrl</kbd>, the brush applies a twist rotation
+instead (and disables any IK segments that are used).</p>
+</dd>
+<dt class="field-even">Scale/Translate<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scale the mesh based on the pose origin.
+While holding <kbd class="kbd docutils literal notranslate">Ctrl</kbd> the brush moves the mesh.</p>
+</dd>
+<dt class="field-odd">Squash/Stretch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Works similar to <em>Scale/Translate</em> however, it applies different
+scale values along different axes to achieve the stretching effect.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-pose-origin-type">
+<dt>Rotation Origins</dt><dd><p>Method to set the rotation origin for the pose origin or individual IK segments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Topology<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sets the rotation origin automatically using the topology and shape of the mesh.</p>
+</dd>
+<dt class="field-even">Face Sets<span class="colon">:</span></dt>
+<dd class="field-even"><p>Creates a pose segment per <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/face_sets.html#sculpting-editing-facesets" data-mp="sculpt_paint/sculpting/editing/face_sets.html"><span class="std std-ref">Face Set</span></a>, starting from the active face set.
+This can lead to the most accurate and desirable results.</p>
+</dd>
+<dt class="field-odd">Face Sets FK<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Simulates a <a class="reference internal" href="?p=glossary/index.html#term-Forward-Kinematics" data-mp="glossary/index.html"><span class="xref std std-term">Forward Kinematics</span></a> deformation using the <a class="reference internal" href="?p=sculpt_paint/sculpting/editing/face_sets.html#sculpting-editing-facesets" data-mp="sculpt_paint/sculpting/editing/face_sets.html"><span class="std std-ref">Face Set</span></a>
+under the cursor as control.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-pose-offset">
+<dt>Pose Origin Offset</dt><dd><p>Offset of the pose origin in relation to the brush radius.
+This is useful to manipulate areas with a lot of complex shapes like fingers.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-pose-smooth-iterations">
+<dt>Smooth Iterations</dt><dd><p>Controls the smoothness of the falloff of the deformation.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-pose-ik-segments">
+<dt>Pose IK Segments</dt><dd><p>Controls how many <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html#bone-constraints-inverse-kinematics" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="std std-ref">IK segments</span></a>
+are going to be created for posing.
+This can be seen by a divided white line on the cursor.
+This is also useful for making curved deformations with the pose brush,
+like hair clumps and tails.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-use-pose-lock-rotation">
+<dt>Lock Rotation when Scaling</dt><dd><p>When using <em>Scale/Translate Deformation</em>, do not rotate the segment; only scaling is applied.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-use-pose-ik-anchored">
+<dt>Keep Anchor Point</dt><dd><p>Keeps the position of the last segment in the IK chain fixed.
+If this is disabled, the mesh can be dragged around more freely,
+creating snake like shapes.</p>
+</dd>
+</dl>
+<dl id="bpy-types-brush-use-connected-only">
+<dt>Connected Only</dt><dd><p>The brush will only affect topologically connected elements.
+Disabling this will allow deforming multiple disconnected meshes at the same time,
+for example characters with clothing &amp; shoes.</p>
+<p>Disabling this setting can have a big impact on performance,
+as neighboring elements will be merged internally.
+Keeping the <em>Max Element Distance</em> as low as possible
+will help counteract the performance impact.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-disconnected-distance-max">
+<dt>Max Element Distance</dt><dd><p>Maximum distance to search for disconnected loose parts in the mesh.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

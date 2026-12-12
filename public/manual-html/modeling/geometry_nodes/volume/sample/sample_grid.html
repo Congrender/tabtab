@@ -1,0 +1,56 @@
+<section id="sample-grid-node">
+<span id="bpy-types-geometrynodesamplegrid"></span><span id="index-0"></span><h1>Sample Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Sample Grid node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSampleGrid.webp" />
+</figure>
+<p>The <em>Sample Grid</em> node retrieves values from a voxel grid at given positions in space.
+It evaluates the grid’s stored data (such as float, integer, boolean, or vector values)
+and returns the interpolated result for each queried position.</p>
+<p>This node is useful for reading data from grids created by other nodes
+(e.g. <em>Mesh to SDF Grid</em>, <em>Field to Grid</em>, or <em>Points to SDF Grid</em>) and using
+those values to drive procedural effects, geometry deformation, or shading.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input grid to sample from. The grid can store scalar, vector, or
+color data depending on its data type.</p>
+</dd>
+<dt>Position</dt><dd><p>The spatial positions (in object space) where the grid values are
+evaluated. Each position is interpolated based on nearby voxel values.</p>
+</dd>
+<dt>Interpolation</dt><dd><p>The interpolation method used to compute the sampled value between
+neighboring voxels:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nearest Neighbor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Returns the value from the closest voxel without interpolation.
+Fastest method but can appear blocky or discrete.</p>
+</dd>
+<dt class="field-even">Trilinear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Performs linear interpolation across the eight nearest voxels.
+Produces smooth transitions between samples and is suitable for most general uses.</p>
+</dd>
+<dt class="field-odd">Triquadratic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a higher-order (quadratic) interpolation for even smoother
+gradients and more continuous results, at the cost of additional computation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, or <em>Vector</em>).
+Determines the output socket type of the node.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The interpolated value sampled from the grid at the given positions.
+The output type matches the <em>Data Type</em> of the input grid.</p>
+</dd>
+</dl>
+</section>
+</section>

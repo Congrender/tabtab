@@ -1,0 +1,56 @@
+<section id="mesh-to-volume-modifier">
+<span id="bpy-types-meshtovolumemodifier"></span><span id="index-0"></span><h1>Mesh to Volume Modifier</h1>
+<p>The <em>Mesh to Volume</em> modifier generates a volume from the surface of a mesh object,
+creating a new scalar grid named <code class="docutils literal notranslate"><span class="pre">density</span></code>. This is the inverse of the
+<a class="reference internal" href="?p=modeling/modifiers/generate/volume_to_mesh.html" data-mp="modeling/modifiers/generate/volume_to_mesh.html"><span class="doc">Volume to Mesh</span></a> modifier.</p>
+<p>The modifier is available on <a class="reference internal" href="?p=modeling/volumes/index.html" data-mp="modeling/volumes/index.html"><span class="doc">Volume Objects</span></a> and
+uses a separate mesh object as its source. The generated volume replaces any
+existing grids on the volume object, so this modifier is typically added to an
+empty volume object.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To copy and move the generated volume separately from the mesh object,
+use a <a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">collection instance</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_mesh-to-volume_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_mesh-to-volume_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Mesh to Volume modifier.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Object</dt><dd><p>The mesh object that determines where the volume data will be generated.</p>
+</dd>
+<dt>Density</dt><dd><p>Makes the generated volume appear denser or less dense when rendering.</p>
+</dd>
+<dt>Interior Band Width</dt><dd><p>The maximum distance of the included voxels to the surface on the inside of the mesh.</p>
+</dd>
+<dt>Resolution Mode</dt><dd><p>Mode for how the voxel size is specified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Voxel Amount<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This allows setting an approximate number of voxels that will be used to represent mesh along its diagonal.
+When the dimensions of the mesh changes, the voxel size will change as well.
+For final rendering of animations, it’s better to specify the voxel size explicitly to avoid artifacts.</p>
+</dd>
+<dt class="field-even">Voxel Size<span class="colon">:</span></dt>
+<dd class="field-even"><p>This allows setting the exact voxel size that will be used.
+This is ideal for rendering when the voxel size should not change between frames.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_mesh-to-volume_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_mesh-to-volume_example.png" style="width: 500px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Converting Suzanne to a volume.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

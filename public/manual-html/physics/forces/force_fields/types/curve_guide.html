@@ -1,0 +1,151 @@
+<section id="curve-guide">
+<span id="index-0"></span><h1>Curve Guide</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Force Fields</span></p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Curve Guide</p>
+</dd>
+</dl>
+</div>
+<p>The <em>Curve Guide</em> is used to force particles to follow a certain
+path defined by a <a class="reference internal" href="?p=modeling/curves/index.html" data-mp="modeling/curves/index.html"><span class="doc">Curve Object</span></a>.
+A typical scenario would be to move a red blood cell inside a vein,
+or to animate the particle flow in a motor.
+You can also use <em>Curve Guide</em> to shape certain hair strands.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can also use the <a class="reference internal" href="?p=physics/particles/mode.html" data-mp="physics/particles/mode.html"><span class="doc">Particle Edit Mode</span></a> to define a path.</p>
+</div>
+<p>Since you can animate curves as a soft body or any other usual way,
+you may build very complex animations while keeping great control and keeping the simulation time to a minimum.</p>
+<p>To make particles point in the direction of the curve, you need to set their <em>Orientation Axis</em>
+to <em>Velocity / Hair</em>, enable <em>Dynamic</em>, and set their <em>Angular Velocity Axis</em> to <em>Velocity</em>,
+all in the <a class="reference internal" href="?p=physics/particles/emitter/rotation.html" data-mp="physics/particles/emitter/rotation.html"><span class="doc">Rotation</span></a> settings of the particle system.
+The <a class="reference internal" href="?p=animation/constraints/relationship/follow_path.html" data-mp="animation/constraints/relationship/follow_path.html"><span class="doc">Follow Path Constraint</span></a> and the curve’s legacy
+<a class="reference internal" href="?p=modeling/curves/properties/path_animation.html#bpy-types-curve-use-path-follow" data-mp="modeling/curves/properties/path_animation.html"><span class="std std-ref">Follow</span></a> option won’t work for this.</p>
+<p>A <em>Curve Guide</em> force affects all particles on the same layer, independently from their distance to the curve.
+If you have several guides in a layer,
+their fields add up to each other (the way you may have learned it in your physics course).
+But you can limit their influence radius by changing the <em>Minimum Distance</em> (see below).</p>
+<p>A particle follows a <em>Curve Guide</em> during its lifetime,
+the velocity depends on its lifetime and the length of the path.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Curve Guide does not affect <a class="reference internal" href="?p=physics/soft_body/index.html" data-mp="physics/soft_body/index.html"><span class="doc">soft bodies</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_forces_force-fields_types_curve-guide_panel.png" />
+<figcaption>
+<p><span class="caption-text">UI for a Curve Guide force field.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-fieldsettings-guide-free">
+<dt>Free</dt><dd><p>Fraction of particle life time, that is not used for the curve.</p>
+</dd>
+<dt>Falloff Power</dt><dd><p>This setting governs the strength of the guide between <em>Min Distance</em> and <em>Max Distance</em>.
+A falloff of 1 means a linear progression.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-use-guide-path-add">
+<dt>Additive</dt><dd><p>If you use <em>Additive</em>, the speed of the particles is also evaluated depending on the falloff.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-use-guide-path-weight">
+<dt>Weights</dt><dd><p>Use Curve weights to influence the particle influence along the curve.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-clump-amount">
+<dt>Clumping Amount</dt><dd><p>The particles come together at the end of the curve (1) or they drift apart (-1).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-clump-shape">
+<dt>Shape</dt><dd><p>Defines the form in which the particles come together.
++0.99: the particles meet at the end of the curve.
+0: linear progression along the curve. -0.99: the particles meet at the beginning of the curve.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-minimum">
+<dt>Min Distance</dt><dd><p>The distance from the curve, up to where the force field is effective with full strength.
+If you have a falloff of 0, this parameter will have no effect,
+because the field is effective with full strength up to <em>Max Distance</em> (or the infinity).
+<em>Min Distance</em> is shown with a circle at the endpoints of the curve in the 3D Viewport.</p>
+</dd>
+<dt>Max Distance</dt><dd><p>The maximum influence radius. Shown by an additional circle around the curve object.</p>
+</dd>
+</dl>
+<section id="kink">
+<h3>Kink</h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This feature is broken in the current version, see Bug Report #46776.</p>
+</div>
+<dl id="bpy-types-fieldsettings-guide-kink-type">
+<dt>Type</dt><dd><p>Changes the shape that the particles can take.</p>
+<dl class="field-list">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"></dd>
+<dt class="field-even">Braid<span class="colon">:</span></dt>
+<dd class="field-even"></dd>
+<dt class="field-odd">Curl<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The radius of the influence depends on the distance of the curve to the emitter.</p>
+</dd>
+<dt class="field-even">Radial<span class="colon">:</span></dt>
+<dd class="field-even"><p>A three-dimensional, standing wave.</p>
+</dd>
+<dt class="field-odd">Roll<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A one-dimensional, standing wave.</p>
+</dd>
+<dt class="field-even">Rotation<span class="colon">:</span></dt>
+<dd class="field-even"></dd>
+<dt class="field-odd">Wave<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A two-dimensional, standing wave.</p>
+</dd>
+</dl>
+<p>It is not so easy to describe the resulting shapes, so have a look at the example below.</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_forces_force-fields_types_curve-guide_kink.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_forces_force-fields_types_curve-guide_kink.jpg" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Kink options of a curve guide. From left to right: Radial, Wave, Braid, Roll.
+<a class="reference external" href="https://vimeo.com/1866538" target="_blank" rel="noopener">Animation</a>.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-kink-axis">
+<dt>Axis</dt><dd><p>Which axis to use for the offset.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-kink-frequency">
+<dt>Frequency</dt><dd><p>The frequency of the offset.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-kink-shape">
+<dt>Shape</dt><dd><p>Adjust the offset to the beginning/end.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fieldsettings-guide-kink-amplitude">
+<dt>Amplitude</dt><dd><p>The Amplitude of the offset.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/9d3c912f-041d-480a-a357-c906042aa0eb?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_forces_force-fields_types_curve-guide_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_forces_force-fields_types_curve-guide_example.png" style="width: 560px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Curve Guide force field.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

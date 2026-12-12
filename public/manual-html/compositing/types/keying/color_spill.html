@@ -1,0 +1,101 @@
+<section id="color-spill-node">
+<span id="bpy-types-compositornodecolorspill"></span><span id="index-0"></span><h1>Color Spill Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Color Spill Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeColorSpill.webp" />
+</figure>
+<p>The <em>Color Spill</em> node is used to suppress unwanted color casts—typically green or blue;
+caused by light reflecting from a chroma key (green or blue screen) onto the subject.</p>
+<p>This “spill” is common in compositing workflows and can give a subject an unnatural colored tint.
+The node reduces the influence of the selected color channel,
+removing the excess and restoring a more natural appearance.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The input RGBA image to be processed.</p>
+</dd>
+<dt>Factor</dt><dd><p>Blend factor for how strongly the node affects the image.
+A value of 1.0 fully applies the effect; lower values blend with the original.</p>
+</dd>
+<dt>Spill Channel</dt><dd><p>Selects which channel to reduce:</p>
+<dl class="field-list simple">
+<dt class="field-odd">R<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Suppress red spill.</p>
+</dd>
+<dt class="field-even">G<span class="colon">:</span></dt>
+<dd class="field-even"><p>Suppress green spill (common for green screens).</p>
+</dd>
+<dt class="field-odd">B<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Suppress blue spill (common for blue screens).</p>
+</dd>
+</dl>
+</dd>
+<dt>Limit Method</dt><dd><p>Chooses the method for spill reduction:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Simple<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Compares the <em>Limiting Channel</em> channel to the others and reduces it if it is higher.</p>
+</dd>
+<dt class="field-even">Average<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the average of the other two channels to set the limit for the despill channel.</p>
+</dd>
+</dl>
+</dd>
+<dt>Limit Channel <span class="guilabel">Simple</span></dt><dd><p>When using the <em>Simple</em> algorithm, you can choose which channel(s) to use as a reference for limiting:</p>
+<dl class="field-list simple">
+<dt class="field-odd">R<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use red as the reference.</p>
+</dd>
+<dt class="field-even">G<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use green as the reference.</p>
+</dd>
+<dt class="field-odd">B<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use blue as the reference.</p>
+</dd>
+</dl>
+</dd>
+<dt>Limit Strength</dt><dd><p>Specifies the limiting strength of the limit channel.</p>
+</dd>
+</dl>
+<section id="spill-strength">
+<h3>Spill Strength</h3>
+<p>If enabled, the spill strength for each color channel can be specified.
+If disabled, the spill channel will have a unit scale, while other channels will be zero.</p>
+<dl class="simple">
+<dt>Strength</dt><dd><p>Specifics the spilling strength of each color channel.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The image with the corrected channels.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>Results with the nodes applied to an image from
+the <a class="reference external" href="https://mango.blender.org/" target="_blank" rel="noopener">Mango Open Movie</a>.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_color-spill_example-before.jpg" />
+<figcaption>
+<p><span class="caption-text">Before: green border and green reflections.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_color-spill_example-after.jpg" />
+<figcaption>
+<p><span class="caption-text">After: no unwanted green.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

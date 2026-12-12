@@ -1,0 +1,74 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>Drivers are a way to control values of properties by means of a function,
+or a mathematical expression.</p>
+<p>Effectively, drivers consist of:</p>
+<ul class="simple">
+<li><p>A <strong>driver configuration</strong> that specifies zero, one, or more input values using
+other properties or object transformation channels, and combines them using
+a predefined mathematical function or a custom Python expression.</p></li>
+<li><p>An <strong>animation</strong> <a class="reference internal" href="?p=editors/graph_editor/fcurves/introduction.html" data-mp="editors/graph_editor/fcurves/introduction.html"><span class="doc">F-Curve</span></a>
+that maps the output of the driver configuration to the final value to apply
+to the driven property.</p></li>
+</ul>
+<p>As an example, the rotation of Object 1 can be controlled by the scale of Object 2.
+It is then said that the scale of Object 2 <em>drives</em> the rotation of Object 1.</p>
+<p>Not only can drivers directly set the value of a property to the value of a different one,
+they can also combine multiple values using a fixed function or a Python expression
+and further modulate it with a manually defined curve and/or a modifier stack.</p>
+<p>Drivers are an extremely powerful tool for building rigs and are typically used
+to drive bone transforms and the influence of shape keys, action constraints and
+modifiers, often using custom properties as inputs.</p>
+<section id="graph-view">
+<h2>Graph View</h2>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_drivers_introduction_fcurve.png" />
+<figcaption>
+<p><span class="caption-text">Driver curve in the Drivers editor.</span></p>
+</figcaption>
+</figure>
+<p>The main area of the <a class="reference internal" href="?p=editors/drivers_editor.html" data-mp="editors/drivers_editor.html"><span class="doc">Drivers editor</span></a>
+shows an <a class="reference internal" href="?p=editors/graph_editor/fcurves/introduction.html" data-mp="editors/graph_editor/fcurves/introduction.html"><span class="doc">F-Curve</span></a> that
+represents the driver function.</p>
+<p>The <strong>X axis</strong> maps to the output value of the driver configuration. The units depend on the setup.</p>
+<p>The <strong>Y axis</strong> shows the value applied to the target property. The units depend on the property.</p>
+<p>In the example image, if the driver value is 2.0 the property value will be 0.5.</p>
+<p>The default F-Curve is an identity map, i.e. the value produced by the driver configuration
+is applied to the driven property unchanged. If the driver output value is 2.0,
+the property will be 2.0.</p>
+<p>The driver function can be defined artistically with Bézier curve handles or
+mathematically with trigonometric functions or polynomial expressions such as <span class="math notranslate nohighlight">\(y = a + bx\)</span>.
+Furthermore, the function can also be procedurally modulated with noise or cyclic repetitions.
+See <a class="reference internal" href="?p=editors/graph_editor/fcurves/modifiers.html" data-mp="editors/graph_editor/fcurves/modifiers.html"><span class="doc">Modifiers</span></a> for more details.</p>
+</section>
+<section id="driver-configuration">
+<h2>Driver Configuration</h2>
+<p>The <a class="reference internal" href="?p=animation/drivers/drivers_panel.html" data-mp="animation/drivers/drivers_panel.html"><span class="doc">Drivers panel</span></a> shows the setup for a driver.</p>
+<p>A driver can have zero, one, or more <strong>variables</strong>. Variables specify which properties,
+object transformation channels, or relative distances between objects, are used as inputs
+by the driver.</p>
+<p>The driver <strong>type</strong> determines how the variables are used. The type can be:</p>
+<ul class="simple">
+<li><p>a built-in function: for example, the sum of the variables’ values, or</p></li>
+<li><p>a scripted expression: an arbitrary Python expression that refers to the variables by their names.</p></li>
+</ul>
+<p>This driver configuration outputs a single value which changes when the variables change.
+This value is then evaluated through the driver function curve to produce the result
+to be applied to the driven property.</p>
+</section>
+<section id="notes-on-scripted-expressions">
+<h2>Notes on Scripted Expressions</h2>
+<p>When a driver uses a <em>Scripted Expression</em>, Blender can evaluate it without using
+the fully featured Python interpreter if it is simple enough.
+This means that drivers are fast to evaluate with simple divisions, additions and other “simple” expressions.
+The built-in functions are always evaluated natively.</p>
+<p>See <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-simple-expressions" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Simple Expressions</span></a>
+for a comprehensive list of expressions that can be evaluated natively.</p>
+<p>When the expression is not simple, it will be evaluated using Python.
+As a consequence, the driver will be slower and there is a security risk
+if the author of the Python code is unknown.
+This is an important thing to take into consideration for heavy scenes and
+when sharing files with other people.
+See also: <a class="reference internal" href="?p=advanced/scripting/security.html" data-mp="advanced/scripting/security.html"><span class="doc">Auto run</span></a>.</p>
+</section>
+</section>

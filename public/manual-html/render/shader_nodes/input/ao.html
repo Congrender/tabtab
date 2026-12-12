@@ -1,0 +1,76 @@
+<section id="ambient-occlusion-node">
+<span id="bpy-types-shadernodeambientocclusion"></span><h1>Ambient Occlusion Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Ambient Occlusion node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeAmbientOcclusion.webp" />
+</figure>
+<p>The <em>Ambient Occlusion</em> node computes how much the hemisphere above the shading point is occluded.
+This can be used for procedural texturing, for example to add weathering effects to corners only.</p>
+<p>For Cycles, this is an expensive shader and can slow down render significantly.
+If render time is a concern, using Pointiness from the Geometry node or baking Ambient Occlusion will result
+in faster renders.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><span class="guilabel">Cycles Only</span>
+The Ambient Occlusion node will not produce a valid result when:</p>
+<ul class="simple">
+<li><p>The object is either a <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-caster" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic caster</span></a>
+or <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-receiver" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic receiver</span></a> while the scene
+contains an active <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-caster" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic caster</span></a>,
+<a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-receiver" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic receiver</span></a>, and
+<a class="reference internal" href="?p=render/cycles/light_settings.html#bpy-types-cycleslightsettings-is-caustics-light" data-mp="render/cycles/light_settings.html"><span class="std std-ref">Shadow Caustic Light</span></a>.</p></li>
+<li><p><a class="reference internal" href="?p=render/cycles/osl/index.html" data-mp="render/cycles/osl/index.html"><span class="doc">Open Shading Language</span></a> is active while using the OptiX rendering backend.</p></li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><span class="guilabel">EEVEE Only</span>
+The Ambient Occlusion node uses a screen space implementation which inherits the same
+<a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-raytracing" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">limitations</span></a> as the other screen space effects.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=render/layers/passes.html#bpy-types-viewlayer-use-pass-ambient-occlusion" data-mp="render/layers/passes.html"><span class="std std-ref">Ambient Occlusion</span></a> pass gives occlusion factors
+across the whole render for use in compositing.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Tint for AO output color.</p>
+</dd>
+<dt>Distance</dt><dd><p>Distance up to which other objects are considered to occlude the shading point.</p>
+</dd>
+<dt>Normal</dt><dd><p>Normal used for ambient occlusion; if nothing is connected the default shading normal is used.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Samples</dt><dd><p>Number of samples to use for ray-traced ambient occlusion sampling.
+Keep as low as possible for optimal performance.</p>
+</dd>
+<dt>Inside</dt><dd><p>Detect convex rather than concave shapes, by computing occlusion inside mesh.</p>
+</dd>
+<dt>Only Local <span class="guilabel">Cycles Only</span></dt><dd><p>Only detect occlusion from the object itself, and not others.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Ambient occlusion with color tint.</p>
+</dd>
+<dt>AO</dt><dd><p>Ambient occlusion factor without color tint.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_input_ao_example.jpg" />
+<figcaption>
+<p><span class="caption-text">White AO shader.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

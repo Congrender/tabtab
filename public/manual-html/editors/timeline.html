@@ -1,0 +1,151 @@
+<section id="timeline">
+<span id="index-0"></span><h1>Timeline</h1>
+<p>The <em>Timeline</em> editor is used to jump to different frames, manipulate keyframes,
+and control animation playback.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_interface.png" />
+<figcaption>
+<p><span class="caption-text">The Timeline.</span></p>
+</figcaption>
+</figure>
+<section id="main-view">
+<h2>Main View</h2>
+<p>The X axis represents time, with the numbers 0/50/100/… being frame numbers.
+The blue line is the <em>Playhead</em> indicating the current frame,
+and the diamond shapes are <em>Keyframes</em>, points where you specified
+a certain value for a certain property at a certain time.</p>
+<section id="adjusting-the-view">
+<h3>Adjusting the View</h3>
+<p>Panning is done by dragging <kbd class="kbd docutils literal notranslate">MMB</kbd>.</p>
+<p>Zooming is done by dragging <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">MMB</kbd>, rolling the mouse <kbd class="kbd docutils literal notranslate">Wheel</kbd>,
+or pressing <kbd class="kbd docutils literal notranslate">NumpadMinus</kbd>/<kbd class="kbd docutils literal notranslate">NumpadPlus</kbd>.</p>
+<p>You can also use the scrollbars located at the bottom and the right of the editor.</p>
+</section>
+<section id="frame-range">
+<h3>Frame Range</h3>
+<p>The <em>Frame Range</em> determines the length of the scene’s animation.
+By default, it’s set to start at frame 1 and end at frame 250.
+You can change this using the Start/End inputs in the Timeline header,
+or in the <a class="reference internal" href="?p=render/output/properties/frame_range.html" data-mp="render/output/properties/frame_range.html"><span class="doc">Output Properties</span></a>.</p>
+</section>
+<section id="keyframes">
+<h3>Keyframes</h3>
+<p>By default, the timeline only shows keyframes for selected items.
+You can make it show all keyframes by unchecking
+<span class="menuselection">View ‣ Only Show Selected</span>.</p>
+<p>You can click a keyframe to select it (and deselect all others),
+or click it while holding <kbd class="kbd docutils literal notranslate">Shift</kbd> to add it to the selection
+(or remove it if it was already selected). You can also drag a box
+to select multiple keyframes in one go.</p>
+<p>To move the selected keyframes, simply drag one of them. Alternatively,
+you can press <kbd class="kbd docutils literal notranslate">G</kbd>, move the mouse, and click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm
+(or <kbd class="kbd docutils literal notranslate">RMB</kbd> to cancel). You can also press <kbd class="kbd docutils literal notranslate">S</kbd> to scale the keyframes
+in relation to the Playhead.</p>
+</section>
+<section id="markers">
+<h3>Markers</h3>
+<p>See the <a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">Markers page</span></a> for more information.</p>
+</section>
+</section>
+<section id="header">
+<h2>Header</h2>
+<figure class="align-default" id="id2">
+<span id="animation-editors-timeline-headercontrols"></span><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_header.png" />
+<figcaption>
+<p><span class="caption-text">Popovers for Playback and Keying; transport controls; and frame controls</span></p>
+</figcaption>
+</figure>
+<section id="view-menu">
+<span id="timeline-view-menu"></span><h3>View Menu</h3>
+<dl class="simple">
+<dt>Adjust Last Operation</dt><dd><p>Displays a pop-up panel to alter properties of the last
+completed operation. See <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a>.</p>
+</dd>
+<dt>Channels</dt><dd><p>Show or hide the Channels region (the tree of objects and animatable properties on the left).</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Frame All <kbd class="kbd docutils literal notranslate">Home</kbd></dt><dd><p>Pans and zooms the view so that all keyframes are visible.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-anim-scene-range-frame">
+<dt>Frame Scene/Preview Range</dt><dd><p>Reset the horizontal view to the current scene frame range,
+taking the preview range into account if it is active.</p>
+</dd>
+<dt>Go to Current Frame <kbd class="kbd docutils literal notranslate">Numpad0</kbd></dt><dd><p>Centers the Timeline to the Playhead.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Show Markers</dt><dd><p>Shows the Markers region (if any markers are defined).
+When disabled, the <a class="reference internal" href="#marker-menu">Marker Menu</a> is also hidden and marker operators are not
+available in this editor.</p>
+</dd>
+<dt>Use Timecode <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">T</kbd></dt><dd><p>Shows the time on the X axis and the <em>Playhead</em> as timestamps instead of frame numbers.
+A timestamp such as <code class="docutils literal notranslate"><span class="pre">01:03+02</span></code> means “1 minute, 3 seconds, 2 frames.”</p>
+</dd>
+<dt>Sync Visible Range</dt><dd><p>Synchronizes the horizontal panning and scale of the editor
+with other time-based editors that also have this option enabled.
+That way, they always show the same section of time.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Only Show Selected</dt><dd><p>Only show keyframes related to the selected items.
+This could be objects, bones, nodes, and so on.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If this option is enabled, the Timeline may not show all <a class="reference internal" href="?p=render/materials/introduction.html" data-mp="render/materials/introduction.html"><span class="doc">material</span></a>
+keyframes of the selected objects. Instead, it only shows the keyframes belonging to the selected nodes
+in the <a class="reference internal" href="?p=editors/shader_editor.html" data-mp="editors/shader_editor.html"><span class="doc">Shader Editor</span></a>.</p>
+</div>
+<dl class="simple">
+<dt>Only Show Errors</dt><dd><p>Only show curves and drivers that are disabled or have errors.
+Useful for debugging.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Cache</dt><dd><p>Which caches to show on the timeline.
+See <a class="reference internal" href="?p=editors/dope_sheet/navigating.html#bpy-types-spacedopesheeteditor-show-cache" data-mp="editors/dope_sheet/navigating.html"><span class="std std-ref">Cache</span></a> for more information.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Area</dt><dd><p>Area controls. See the <a class="reference internal" href="?p=interface/window_system/areas.html" data-mp="interface/window_system/areas.html"><span class="doc">user interface</span></a>
+documentation for more information.</p>
+</dd>
+</dl>
+</section>
+<section id="marker-menu">
+<h3>Marker Menu</h3>
+<p><a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">Markers</span></a> are used to denote frames with key points or significant events
+within an animation. Like in most animation editors, they’re shown at the bottom of the Timeline.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_introduction_markers.png" />
+<figcaption>
+<p><span class="caption-text">Markers in an animation editor.</span></p>
+</figcaption>
+</figure>
+<p>For descriptions of the different marker tools, see <a class="reference internal" href="?p=animation/markers.html#animation-markers-editing" data-mp="animation/markers.html"><span class="std std-ref">Editing Markers</span></a>.</p>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Playback Popover</dt><dd><p>Properties for how animations are played.
+See <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-playback" data-mp="animation/animation_editors.html"><span class="std std-ref">Playback</span></a> for more information.</p>
+</dd>
+<dt>Keyframing Popover</dt><dd><p>Properties for how keyframes are added.
+See <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-keying" data-mp="animation/animation_editors.html"><span class="std std-ref">Keyframing</span></a> for more information.</p>
+</dd>
+<dt>Transport Controls</dt><dd><p>These buttons are used to control playback.
+See <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-controls" data-mp="animation/animation_editors.html"><span class="std std-ref">Transport Controls</span></a> for more information.</p>
+</dd>
+<dt>Frame Controls</dt><dd><p>Used to set the current frame and the start/end frame.
+See <a class="reference internal" href="?p=animation/animation_editors.html#animation-editors-frame-controls" data-mp="animation/animation_editors.html"><span class="std std-ref">Frame Controls</span></a> for more information.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

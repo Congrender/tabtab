@@ -1,0 +1,106 @@
+<section id="object-properties">
+<h1>Object Properties</h1>
+<section id="shading">
+<h2>Shading</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Object Properties ‣ Shading</span></p>
+</dd>
+</dl>
+</div>
+<section id="light-linking">
+<span id="render-eevee-object-light-linking-settings"></span><h3>Light Linking</h3>
+<p>Limit light influence to specified objects, with <a class="reference internal" href="?p=render/lights/light_linking.html#bpy-types-object-light-linking" data-mp="render/lights/light_linking.html"><span class="std std-ref">Light Linking</span></a>.</p>
+<dl class="simple">
+<dt>Receiver Collection</dt><dd><p>Collection of objects that will receive light emitted from the object.</p>
+</dd>
+</dl>
+</section>
+<section id="shadow-linking">
+<h3>Shadow Linking</h3>
+<p>Limit shadows to specified objects, with <a class="reference internal" href="?p=render/lights/light_linking.html#bpy-types-object-light-linking" data-mp="render/lights/light_linking.html"><span class="std std-ref">Light Linking</span></a>.</p>
+<dl class="simple">
+<dt>Shadow Blocker Collection</dt><dd><p>Collection of objects that will act as shadow blockers for light emitted from the object.</p>
+</dd>
+</dl>
+</section>
+<section id="shadow-terminator">
+<h3>Shadow Terminator</h3>
+<p>The Shadow Terminator settings help reduce artifacts that appear along the edges
+of low-poly or smoothly shaded objects, especially when using bump mapping.
+These artifacts occur when shading normals deviate from the actual geometry,
+causing abrupt shadow breaks.</p>
+<dl class="simple" id="bpy-types-object-shadow-terminator-normal-offset">
+<dt>Normal Offset</dt><dd><p>Shifts the shadow position along the shading normal to minimize visible artifacts.
+The offset is measured in object space and is strongest at glancing angles to the light.
+A value of zero disables the bias.
+Increase this value if shadow breaks are visible, but avoid excessive values to prevent light leaks.
+The amount of faces affected by the bias is controlled by the <em>Geometry Offset</em>:</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-shadow-terminator-geometry-offset">
+<dt>Geometry Offset</dt><dd><p>Controls how many faces are affected by the normal offset.
+A value of zero only affects faces at grazing angles; 1.0 affects all faces.
+Use higher values if artifacts persist, but too much offset can distort shadows, especially with bump mapping.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="visibility">
+<h2>Visibility</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Properties ‣ Visibility</span></p>
+</dd>
+</dl>
+</div>
+<section id="ray-visibility">
+<h3>Ray Visibility</h3>
+<p>Objects can be set to be invisible to particular ray types.
+This can be used, for example, to make an emitting mesh invisible to camera rays.
+For instanced objects, visibility is inherited; if the parent object is hidden for some ray types,
+the children will be hidden for these too.</p>
+<p>In terms of performance, using these options is more efficient that using a shader node setup
+that achieves the same effect.</p>
+<dl class="simple" id="bpy-types-object-visible-camera">
+<dt>Camera</dt><dd><p>Makes the object visible to the <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Camera</span></a>;
+this includes the viewport’s perspective in viewport rendering.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-visible-shadow">
+<dt>Shadow</dt><dd><p>Enables the object to cast shadows. The object will not be capture inside the shadow maps.</p>
+</dd>
+</dl>
+<dl id="bpy-types-object-visible-raycast">
+<dt>Raycast</dt><dd><p>Controls whether the object can be intersected by ray cast rays during rendering.</p>
+<p>Disabling this option excludes the object from features that rely on ray
+casting, such as the <a class="reference internal" href="?p=render/shader_nodes/input/raycast.html" data-mp="render/shader_nodes/input/raycast.html"><span class="doc">Raycast</span></a> shader node.</p>
+<p>Objects using <em>Blended</em> materials are always excluded from ray cast visibility.</p>
+</dd>
+</dl>
+</section>
+<section id="light-probes">
+<h3>Light Probes</h3>
+<p>Objects can be set to not be captured by certain <a class="reference internal" href="?p=render/eevee/light_probes/index.html" data-mp="render/eevee/light_probes/index.html"><span class="doc">light probe</span></a>.
+This can be used, for example, to avoid animated object being recorded into static light probes.
+For instanced objects, visibility is inherited; if the parent object is hidden for some ray types,
+the children will be hidden for these too.</p>
+<dl class="simple" id="bpy-types-object-hide-probe-volume">
+<dt>Volume</dt><dd><p>Makes the object visible during light probe volumes <a class="reference internal" href="?p=render/eevee/light_probes/volume.html#eevee-lightprobe-volume-bake" data-mp="render/eevee/light_probes/volume.html"><span class="std std-ref">baking</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-hide-probe-sphere">
+<dt>Sphere</dt><dd><p>Makes the object visible during light probe sphere capture.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-object-hide-probe-plane">
+<dt>Plane</dt><dd><p>Makes the object visible during light probe plane capture.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

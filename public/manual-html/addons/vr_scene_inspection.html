@@ -1,0 +1,392 @@
+<section id="vr-scene-inspection">
+<h1>VR Scene Inspection</h1>
+<p>The <abbr title="Virtual Reality">VR</abbr> Scene Inspection add-on exposes and extends
+the native virtual reality features of Blender in the user interface.
+The feature set is limited to scene inspection use cases.
+More advanced use cases may be enabled through further development inside of Blender.</p>
+<p>VR support in Blender is based on the OpenXR specification and requires some set up steps.
+These are explained in the <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-head-mounted-displays" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Head-Mounted Displays (HMD)</span></a> section.</p>
+<dl class="simple">
+<dt>Enabling Add-on</dt><dd><ol class="arabic simple">
+<li><p>Open Blender and go to <a class="reference internal" href="?p=editors/preferences/addons.html" data-mp="editors/preferences/addons.html"><span class="doc">Add-ons</span></a> section of the <a class="reference internal" href="?p=editors/preferences/index.html" data-mp="editors/preferences/index.html"><span class="doc">Preferences</span></a>.</p></li>
+<li><p>Search “VR Scene Inspection” and check the <em>Enable Add-on</em> checkbox.</p></li>
+</ol>
+</dd>
+</dl>
+<p>The VR Scene Inspection add-on interface is located in <span class="menuselection">3D Viewport ‣ Sidebar ‣ VR tab</span>.
+Its different panels and features are described in the following sections.</p>
+<section id="vr-session">
+<h2>VR Session</h2>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_vr-session.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_vr-session.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl class="simple">
+<dt>Start VR Session</dt><dd><p>Try to set up a connection to the OpenXR platform to share the viewport with
+an <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-head-mounted-displays" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">HMD</span></a>.</p>
+</dd>
+<dt>Tracking</dt><dd><dl class="simple">
+<dt>Positional</dt><dd><p>Only track rotational changes of the head, do not allow the HMD
+to affect the location of the viewer in virtual space.</p>
+</dd>
+<dt>Absolute</dt><dd><p>Skip eye offsets that are normally added for placing the viewer
+exactly at landmarks. This allows the tracking origin to be defined
+independently of the HMD position.</p>
+</dd>
+</dl>
+</dd>
+<dt>Use Controller Actions</dt><dd><p>Enable default controller actions for viewport navigation,
+controller tracking, and haptics.</p>
+</dd>
+</dl>
+</section>
+<section id="view-settings">
+<h2>View Settings</h2>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_view.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_view.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl class="simple">
+<dt>Show</dt><dd><dl class="simple">
+<dt>Floor</dt><dd><p>Set visibility of the ground plane in the VR view.</p>
+</dd>
+<dt>Annotations</dt><dd><p>Set visibility of annotation strokes in the VR view.</p>
+</dd>
+<dt>Selection</dt><dd><p>Set visibility of selection outlines in the VR view.</p>
+</dd>
+<dt>Controllers</dt><dd><p>Set visibility of VR motion controllers.
+Requires enabling the <a class="reference internal" href="#vr-session">Use Controller Actions</a> option.</p>
+</dd>
+<dt>Custom Overlays</dt><dd><p>Set visibility of custom operator drawing (e.g. default teleport beam).</p>
+</dd>
+<dt>Object Extras</dt><dd><p>Set visibility of object extras, including empties, lights, and cameras.</p>
+</dd>
+<dt>Object Type Visibility <span class="bl-icons-hide_off"></span></dt><dd><p>Set visibility of objects by type.</p>
+</dd>
+</dl>
+</dd>
+<dt>Controller Style</dt><dd><p>Preferred visualization of VR motion controllers.</p>
+</dd>
+<dt>Clip Start/End</dt><dd><p>Clipping values of the VR view, <a class="reference internal" href="?p=editors/3dview/sidebar.html#bpy-types-spaceview3d-clip-start" data-mp="editors/3dview/sidebar.html"><span class="std std-ref">as in the 3D Viewport</span></a>.</p>
+</dd>
+<dt>View Scale</dt><dd><p>Scaling factor applied to the VR view for fine adjustments.</p>
+</dd>
+<dt>Fly Speed</dt><dd><p>Movement speed of the VR view when flying around the scene.</p>
+</dd>
+</dl>
+</section>
+<section id="location-scouting">
+<h2>Location Scouting</h2>
+<p>Location Scouting allows the user to capture camera vantage points and assess the camera lens,
+focus, and aperture settings while being immersed within the 3D environment.</p>
+<section id="capturing-shots">
+<h3>Capturing Shots</h3>
+<p>Capturing is done inside the VR session using a virtual
+<a class="reference external" href="https://en.wikipedia.org/wiki/Director%27s_viewfinder" target="_blank" rel="noopener">director’s viewfinder</a>,
+enabled in <span class="menuselection">Location Scouting ‣ Viewfinder</span>.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-capture.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-capture.jpg" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Capturing a shot - <a class="reference external" href="https://www.blender.org/download/demo-files/#eevee" target="_blank" rel="noopener">Scene by Daniel Bystedt</a>.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-playback.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-playback.jpg" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Playing back a shot - <a class="reference external" href="https://sketchfab.com/3d-models/the-billiards-room-79615d823a9149069dcd06c20bc9707f" target="_blank" rel="noopener">Hallwyl Museum - CC-BY</a>.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Using the Viewfinder, the user can control the camera settings, capture shots, and play back shots,
+while staying immersed in the VR environment. Once captured, shots can later be converted into
+scene cameras or markers during review.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-schematic.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-schematic.jpg" style="width: 750px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">VR Location Scouting Viewfinder Controls Diagram</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="viewfinder-live-actions">
+<dt>Live Mode Actions</dt><dd><dl class="simple">
+<dt><span class="bl-icons-view_zoom"></span> Focal Length Control</dt><dd><p>Increase / decrease the focal length (zoom) by pre-defined increments.</p>
+</dd>
+<dt><span class="bl-icons-community"></span> Toggle Depth of Field</dt><dd><p>Enable / disable Depth of Field, displayed visually within the Viewfinder and stored
+in the captured shot.</p>
+</dd>
+<dt><span class="bl-icons-pivot_boundbox"></span> Set Focus Point</dt><dd><p>Set the Viewfinder focus point by aiming at the target. The Viewfinder crosshair will
+flash blue on successful focus, and red on failure.</p>
+</dd>
+<dt><span class="bl-icons-prop_con"></span> Aperture Control</dt><dd><p>Increase / decrease the F-Stop ratio (which defines the amount of blurring) by pre-defined
+increments.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="viewfinder-playback-actions">
+<dt>Playback Mode Actions</dt><dd><dl class="simple">
+<dt><span class="bl-icons-renderlayers"></span> Browse Captured Shots</dt><dd><p>Browse captured shots, switching to next / previous capture.</p>
+</dd>
+<dt><span class="bl-icons-outliner_ob_camera"></span> Preview Active Shot in Space</dt><dd><p>Enable / disable display of the active capture in VR space as a camera overlay.</p>
+</dd>
+<dt><span class="bl-icons-trash"></span> Delete Active shot</dt><dd><p>Delete the active shot. User confirmation is requested before deletion.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="reviewing-shots">
+<h3>Reviewing Shots</h3>
+<p>Reviewing is done from the VR Location Scouting sidebar in the desktop 3D Viewport. From
+this panel, users can review shots, create cameras and markers from captured shots, and
+modify the VR Viewfinder settings.</p>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-interface.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-interface.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl>
+<dt>Captured Shots List</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">list view</span></a>.</p>
+<dl class="simple">
+<dt><span class="bl-icons-remove"></span> Remove Capture</dt><dd><p>Remove the selected capture.</p>
+</dd>
+<dt><span class="bl-icons-outliner_ob_camera"></span> Add Camera from Capture</dt><dd><p>Create a new <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">camera object</span></a> from the selected capture.</p>
+</dd>
+<dt><span class="bl-icons-marker"></span> Add Marker from Capture</dt><dd><p>Create a new <a class="reference internal" href="?p=animation/markers.html" data-mp="animation/markers.html"><span class="doc">marker</span></a> from the selected capture.</p>
+</dd>
+<dt><span class="bl-icons-tria_up"></span> <span class="bl-icons-tria_down"></span> Browse Captures</dt><dd><p>Browse up/down the captured shots list.</p>
+</dd>
+</dl>
+</dd>
+<dt>Review VR Captures operator</dt><dd><p>This modal operator allows users to interactively review captures from the desktop
+3D Viewport.</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-review.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-review.jpg" style="width: 750px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Reviewing a shot in the desktop 3D Viewport - <a class="reference external" href="https://www.blender.org/download/demo-files/#geometry-nodes" target="_blank" rel="noopener">Scene by Zhi Wang / Mediastorm + 4DV.ai - CC-BY</a>.</span></p>
+</figcaption>
+</figure>
+<p>Once enabled, the 3D Viewport will be set to the active capture. The user may then browse
+and convert captures by either using the Captured Shots List, or the following keyboard controls:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.2%" />
+<col style="width: 81.8%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">Up</kbd></p></td>
+<td><p>Previous Capture</p></td>
+</tr>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">Down</kbd></p></td>
+<td><p>Next Capture</p></td>
+</tr>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">C</kbd></p></td>
+<td><p>Add Camera from Capture</p></td>
+</tr>
+<tr class="row-even"><td><p><kbd class="kbd docutils literal notranslate">M</kbd></p></td>
+<td><p>Add Marker from Capture</p></td>
+</tr>
+<tr class="row-odd"><td><p><kbd class="kbd docutils literal notranslate">Esc</kbd>/<kbd class="kbd docutils literal notranslate">RMB</kbd></p></td>
+<td><p>Exit Review</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This operator is non-blocking. Clicking the <span class="guilabel">Exit Review</span> button or leaving
+the active 3D Viewport area will cause it to exit.</p>
+</dd>
+</dl>
+</section>
+<section id="vr-viewfinder-settings">
+<h3>VR Viewfinder Settings</h3>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-interface-viewfinder.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_location-scouting-interface-viewfinder.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl>
+<dt>Hand</dt><dd><p>The hand on which the Viewfinder is displayed. This setting can also be changed directly
+from within the VR Session via controller <span class="guilabel">Thumbstick Click</span>.</p>
+</dd>
+<dt>Scale</dt><dd><p>Visual height / width size scale of the Viewfinder.</p>
+</dd>
+<dt>Display Crosshair</dt><dd><p>Whether to display the Viewfinder aiming crosshair, also used for the
+<span class="guilabel">Set Focus Point</span> <a class="reference internal" href="#viewfinder-live-actions"><span class="std std-ref">Viewfinder Live Action</span></a> feedback.</p>
+</dd>
+<dt>Passepartout</dt><dd><p>Controls the darkened overlay shown outside the captured frame, similar to the camera
+object <a class="reference internal" href="?p=render/cameras.html#bpy-types-camera-show-passepartout" data-mp="render/cameras.html"><span class="std std-ref">passepartout</span></a> overlay setting.</p>
+<dl class="simple">
+<dt>Overscan</dt><dd><p>Border size of the darkened passepartout overlay.</p>
+</dd>
+<dt>Opacity</dt><dd><p>Opacity of the darkened passepartout overlay.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="landmarks">
+<h2>Landmarks</h2>
+<p>Landmarks are used to store reusable base poses (position and rotation) for the viewer in the virtual space.
+In addition, a base viewer reference scale can be set for landmarks of types Custom Object and Custom Pose.</p>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_landmarks.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_landmarks.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl>
+<dt>Landmark List</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">list view</span></a>.</p>
+<p>The selected landmark defines which landmark’s settings are shown below the list.
+Changing the selected landmark does not have an influence on the VR view.</p>
+<dl class="simple">
+<dt><span class="bl-icons-radiobut_on"></span> Activate VR Landmark</dt><dd><p>Activates a landmark, making it change the base pose of the VR view.</p>
+</dd>
+<dt><span class="bl-icons-add"></span> Add VR Landmark</dt><dd><p>Create a landmark.</p>
+</dd>
+<dt><span class="bl-icons-remove"></span> Remove VR Landmark</dt><dd><p>Delete the selected landmark.</p>
+</dd>
+<dt><span class="bl-icons-plus"></span> Add from Session</dt><dd><p>Create a landmark from the viewer pose of the running VR session.</p>
+</dd>
+<dt><span class="bl-icons-downarrow_hlt"></span> Landmark Controls</dt><dd><dl class="simple">
+<dt>Add Camera and VR Landmark from Session</dt><dd><p>Create a new camera and landmark from the viewer pose of the running VR session.</p>
+</dd>
+<dt>Add Landmark from Camera</dt><dd><p>Add a new landmark from the active camera object.</p>
+</dd>
+<dt>Update Custom Landmark</dt><dd><p>Update the selected landmark from the current VR viewer pose.</p>
+</dd>
+<dt>Cursor to Landmark</dt><dd><p>Move the 3D Cursor to the selected landmark.</p>
+</dd>
+<dt>Scene Camera to Landmark</dt><dd><p>Position the scene camera at the selected landmark.</p>
+</dd>
+<dt>Camera from Landmark</dt><dd><p>Create a new camera from the selected landmark.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Scene Camera<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Follow the scene’s <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-camera" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">active camera</span></a>
+to define the base pose of the viewer.</p>
+</dd>
+<dt class="field-even">Custom Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Set an arbitrary object to define the base pose of the viewer.</p>
+</dd>
+<dt class="field-odd">Custom Pose<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Manually define a position and rotation to use as the base pose of the viewer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="action-maps">
+<h2>Action Maps</h2>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_action-maps.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_action-maps.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl>
+<dt>Gamepad</dt><dd><p>Use input from a gamepad (Microsoft Xbox Controller) instead of motion controllers for
+VR actions such as viewport navigation.</p>
+</dd>
+<dt>Extensions</dt><dd><p>Enable additional controller bindings to ensure correct input-to-action mappings.
+Note that a given extension may not be supported by all
+<a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-head-mounted-displays" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">VR platforms</span></a>.</p>
+<dl class="simple">
+<dt>HP Reverb G2</dt><dd><p>Enable bindings for the HP Reverb G2 controllers.</p>
+</dd>
+<dt>HTC Vive Cosmos</dt><dd><p>Enable bindings for the HTC Vive Cosmos controllers.</p>
+</dd>
+<dt>HTC Vive Focus</dt><dd><p>Enable bindings for the HTC Vive Focus 3 controllers.</p>
+</dd>
+<dt>Huawei</dt><dd><p>Enable bindings for the Huawei controllers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="viewport-feedback">
+<h2>Viewport Feedback</h2>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_viewport-feedback.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_viewport-feedback.jpg" style="width: 220px;" />
+</a>
+</figure>
+<dl class="simple">
+<dt>Show VR Camera</dt><dd><p>Draw an indicator of the current VR viewer pose (location and rotation in the virtual space)
+in the current 3D Viewport.</p>
+</dd>
+<dt>Show VR Controllers</dt><dd><p>Draw indicators of tracked VR motion controllers in the current 3D Viewport.
+Requires enabling the <a class="reference internal" href="#vr-session">Use Controller Actions</a> option.</p>
+</dd>
+<dt>Show Location Scouting Captures</dt><dd><p>Draw <a class="reference internal" href="#location-scouting">Location Scouting</a> capture indicators in the current 3D Viewport. The active
+capture is highlighted.</p>
+</dd>
+<dt>Show Landmarks</dt><dd><p>Draw <a class="reference internal" href="#landmarks">Landmarks</a> indicators in the current 3D Viewport.</p>
+</dd>
+<dt>Mirror VR Session</dt><dd><p>Make the current 3D Viewport follow the perspective of the VR view.</p>
+</dd>
+</dl>
+</section>
+<section id="preferences">
+<h2>Preferences</h2>
+<p>Located in <span class="menuselection">Preferences ‣ Navigation ‣ VR Navigation</span>, the VR Navigation settings only appear
+when the add-on is enabled.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_preferences.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_3d-view_vr-scene-inspection_preferences.jpg" style="width: 80%;" />
+</a>
+</figure>
+<dl class="simple">
+<dt>Vignette Intensity</dt><dd><p>Adjusts the strength of the vignette effect applied during camera movement.</p>
+</dd>
+<dt>Turn Speed</dt><dd><p>Controls how quickly the camera rotates during continuous turning.</p>
+</dd>
+<dt>Turn Amount</dt><dd><p>Sets the rotation angle applied per step when using snap turning.</p>
+</dd>
+<dt>Snap Turn</dt><dd><p>Toggles between smooth (continuous) and snap (discrete) camera turning.</p>
+</dd>
+<dt>Invert Rotation</dt><dd><p>Reverses the direction of camera rotation controls.</p>
+</dd>
+</dl>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Category<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D View</p>
+</dd>
+<dt class="field-even">Description<span class="colon">:</span></dt>
+<dd class="field-even"><p>Explore the 3D scene using virtual reality glasses (head-mounted displays).</p>
+</dd>
+<dt class="field-odd">Location<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">3D Viewport ‣ Sidebar ‣ VR tab</span></p>
+</dd>
+<dt class="field-even">File<span class="colon">:</span></dt>
+<dd class="field-even"><p>viewport_vr_preview folder</p>
+</dd>
+<dt class="field-odd">Author<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Julian Eisel, Sebastian Koenig, Peter Kim, Jonas Holzman</p>
+</dd>
+<dt class="field-even">Maintainer<span class="colon">:</span></dt>
+<dd class="field-even"><p>Jonas Holzman</p>
+</dd>
+<dt class="field-odd">License<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GPL</p>
+</dd>
+<dt class="field-even">Support Level<span class="colon">:</span></dt>
+<dd class="field-even"><p>Official</p>
+</dd>
+<dt class="field-odd">Note<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This add-on is bundled with Blender.</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>

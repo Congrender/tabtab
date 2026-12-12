@@ -1,0 +1,80 @@
+<section id="image-texture-node">
+<span id="bpy-types-geometrynodeimagetexture"></span><span id="index-0"></span><h1>Image Texture Node</h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike the other texture nodes, this node operates differently
+in geometry nodes compared to the equivalent shader node.
+When not connected the Vector input has an implicit <code class="docutils literal notranslate"><span class="pre">position</span></code> attribute value.</p>
+</div>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Image Texture node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeImageTexture.webp" />
+</figure>
+<p>The <em>Image Texture</em> node is used to add an image file as a texture.
+The image data is sampled with the input Vector and outputs a Color and Alpha value.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The image socket can be used to connect to the Group Input node.
+If this is not connected the image can be opened or selected from the node.</p>
+</dd>
+<dt>Vector</dt><dd><p>Texture coordinate for texture look-up. If this socket is left unconnected,
+the Position attribute is used.</p>
+</dd>
+<dt>Frame</dt><dd><p>If the Image supports animation, the frame can be set here.
+This can be keyframed so that the image changes between frames.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Interpolation</dt><dd><p>Method to scale images up or down for sampling.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Regular quality interpolation.</p>
+</dd>
+<dt class="field-even">Cubic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Smoother, better quality interpolation. For bump maps this should be used to get best results.</p>
+</dd>
+<dt class="field-odd">Closest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No interpolation, use only closest pixel for rendering pixel art.</p>
+</dd>
+</dl>
+</dd>
+<dt>Extension</dt><dd><p>Extension defines how the image is extrapolated past the original bounds:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Repeat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Will repeat the image horizontally and vertically giving tiled-looking result.</p>
+</dd>
+<dt class="field-even">Extend<span class="colon">:</span></dt>
+<dd class="field-even"><p>Will extend the image by repeating pixels on its edges.</p>
+</dd>
+<dt class="field-odd">Clip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Clip to the original image size and set all the exterior pixels values to transparent black.</p>
+</dd>
+<dt class="field-even">Mirror<span class="colon">:</span></dt>
+<dd class="field-even"><p>Repeatedly flip the image horizontally and vertically.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>RGBA color from the image.</p>
+</dd>
+<dt>Alpha</dt><dd><p>Alpha channel from image.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_texture-nodes_image_texture_node_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Image Texture displacing a plane.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

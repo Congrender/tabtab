@@ -1,0 +1,45 @@
+<section id="grid-info-node">
+<span id="bpy-types-geometrynodegridinfo"></span><span id="index-0"></span><h1>Grid Info Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Info node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridInfo.webp" />
+</figure>
+<p>The <em>Grid Info</em> node retrieves structural and metadata information about a voxel grid.
+It provides details such as the grid’s spatial transform and background value,
+which describe how the grid is positioned in space and what value is stored in
+inactive (empty) voxels.</p>
+<p>This node is useful for inspecting or reusing grid parameters in other grid
+operations, such as aligning transforms, matching resolutions, or reconstructing
+fields with consistent background values.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input voxel grid to query information from.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, or <em>Vector</em>).
+Determines both the expected data type of the <em>Grid</em> input and the type of
+the <em>Background Value</em> output.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Transform</dt><dd><p>The transform matrix that converts from grid index space to object space.
+Defines how the grid’s voxels are positioned, scaled, and oriented in 3D space.
+This can be passed to nodes such as
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/write/set_grid_transform.html" data-mp="modeling/geometry_nodes/volume/write/set_grid_transform.html"><span class="doc">Set Grid Transform</span></a>
+or used to align other grids or geometry.</p>
+</dd>
+<dt>Background Value</dt><dd><p>The value assigned to inactive voxels in the grid.
+This represents the default or “empty” value used when sampling outside of active regions, as set by the
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/write/set_grid_background.html" data-mp="modeling/geometry_nodes/volume/write/set_grid_background.html"><span class="doc">Set Grid Background</span></a>
+node or similar operations.</p>
+</dd>
+</dl>
+</section>
+</section>

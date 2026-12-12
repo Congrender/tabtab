@@ -1,0 +1,188 @@
+<section id="editing">
+<span id="bpy-types-preferencesedit"></span><h1>Editing</h1>
+<p>These preferences control how several tools will interact with your input.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_preferences_section_editing.webp" />
+</figure>
+<section id="objects">
+<h2>Objects</h2>
+<section id="new-objects">
+<h3>New Objects</h3>
+<dl id="bpy-types-preferencesedit-material-link">
+<dt>Link Materials To</dt><dd><p>To understand this option properly, you need to understand how Blender works with Objects.
+Almost everything in Blender is organized in a hierarchy of data-blocks.
+A data-block can be thought of as containers for certain pieces of information. For example,
+the Object data-block contains information about the Object’s location, rotation, and scale
+while the associated linked Object Data’s data-block contains information about the mesh.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_preferences_editing_data-blocks-hierarchy.png" />
+<figcaption>
+<p><span class="caption-text">Example for a mesh.</span></p>
+</figcaption>
+</figure>
+<p>A material may be linked in two different ways:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Object Data<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Any created material will be created as part of the Object Data’s data-block.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Any created material will be created as part of the Object’s data-block.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_preferences_editing_data-blocks-link.png" />
+<figcaption>
+<p><span class="caption-text">A material linked to Object Data (left) and Object (right).</span></p>
+</figcaption>
+</figure>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=files/index.html" data-mp="files/index.html"><span class="doc">Read more about Blender’s Data System</span></a>.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-object-align">
+<dt>Align to</dt><dd><dl class="field-list simple">
+<dt class="field-odd">World<span class="colon">:</span></dt>
+<dd class="field-odd"><p>New objects align with world coordinates.</p>
+</dd>
+<dt class="field-even">View<span class="colon">:</span></dt>
+<dd class="field-even"><p>New object align with view coordinates.</p>
+</dd>
+<dt class="field-odd">3D Cursor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>New objects align to the 3D cursor’s orientation.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-use-enter-edit-mode">
+<dt>Enter Edit Mode</dt><dd><p>If selected, Edit Mode is automatically activated when you create a new object.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-collection-instance-empty-size">
+<dt>Instance Empty Size</dt><dd><p>The display size for empties when
+a new <a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">collection instance</span></a> is created.</p>
+</dd>
+</dl>
+</section>
+<section id="copy-on-duplicate">
+<span id="bpy-types-preferencesedit-use-duplicate"></span><h3>Copy on Duplicate</h3>
+<p>The checkboxes define what data is copied with a duplicated object and
+what data remains linked. Any boxes that are checked will have their data copied along with
+the duplication of the object. Any boxes that are not checked will instead have their data linked
+from the source object that was duplicated.</p>
+<p>For example, if you have <em>Mesh</em> checked,
+then a full copy of the mesh data is created with the new object,
+and each mesh will behave independently of the duplicate.
+If you leave the mesh box unchecked then when you change the mesh of one object,
+the change will be mirrored in the duplicate object.</p>
+<p>The same rules apply to each of the checkboxes in the data-block list.</p>
+</section>
+</section>
+<section id="d-cursor">
+<h2>3D Cursor</h2>
+<dl class="simple" id="bpy-types-preferencesedit-use-mouse-depth-cursor">
+<dt>Cursor – Surface Project</dt><dd><p>When placing the cursor by clicking,
+the cursor is projected onto the surface under the cursor.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-use-cursor-lock-adjust">
+<dt>Cursor – Lock Adjust</dt><dd><p>When the viewport is locked to the cursor,
+moving the cursor avoids the view <em>jumping</em> based on the new offset.</p>
+</dd>
+</dl>
+</section>
+<section id="annotations">
+<h2>Annotations</h2>
+<dl class="simple" id="bpy-types-preferencesedit-grease-pencil-default-color">
+<dt>Default Color</dt><dd><p>The default color for new Annotate layers.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-grease-pencil-eraser-radius">
+<dt>Eraser Radius</dt><dd><p>The size of the eraser used with the Annotate Tool.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=interface/annotate_tool.html" data-mp="interface/annotate_tool.html"><span class="doc">Read more about Annotations</span></a>.</p>
+</div>
+</section>
+<section id="weight-paint">
+<span id="bpy-types-preferencesview-use-weight-color-range"></span><h2>Weight Paint</h2>
+<p><em>Mesh skin weighting</em> is used to control how much a bone deforms the mesh of a character.
+To visualize and paint these weights, Blender uses a color ramp (from blue to green, and from yellow to red).
+Enabling the checkbox will enable an alternate map using a ramp starting with an empty range.
+Now you can create your custom map using the common color ramp options.
+For detailed information see the <a class="reference internal" href="?p=interface/controls/templates/color_ramp.html" data-mp="interface/controls/templates/color_ramp.html"><span class="doc">Color ramps</span></a> page.</p>
+</section>
+<section id="grease-pencil">
+<h2>Grease Pencil</h2>
+<dl class="simple" id="bpy-types-preferencesedit-grease-pencil-manhattan-distance">
+<dt>Manhattan</dt><dd><p>The minimum number of pixels the mouse should have moved either
+horizontally or vertically before the movement is recorded.
+Decreasing this should work better for curvy lines.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-grease-pencil-euclidean-distance">
+<dt>Euclidean</dt><dd><p>The minimum distance that mouse has to travel before movement is recorded.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=grease_pencil/index.html" data-mp="grease_pencil/index.html"><span class="doc">Read more about Grease Pencil</span></a>.</p>
+</div>
+</section>
+<section id="text-editor">
+<h2>Text Editor</h2>
+<dl class="simple" id="bpy-types-preferencesedit-use-text-edit-auto-close">
+<dt>Auto Close Character Pairs</dt><dd><p>Automatically insert the corresponding character to close an expression
+when typing characters such as quotes, brackets, braces, or parentheses.</p>
+</dd>
+</dl>
+</section>
+<section id="node-editor">
+<span id="preferences-editing-node-editor"></span><h2>Node Editor</h2>
+<dl id="bpy-types-preferencesedit-node-use-insert-offset">
+<dt>Auto-Offset</dt><dd><p>Automatically offset the following or previous nodes in a chain when inserting a new node.
+See <a class="reference internal" href="?p=interface/controls/nodes/arranging.html#editors-nodes-usage-auto-offset" data-mp="interface/controls/nodes/arranging.html"><span class="std std-ref">Auto-Offset</span></a> for more information.</p>
+<dl class="simple" id="bpy-types-preferencesedit-node-margin">
+<dt>Auto-offset Margin</dt><dd><p>Margin to use for <a class="reference internal" href="?p=interface/controls/nodes/arranging.html#editors-nodes-usage-auto-offset" data-mp="interface/controls/nodes/arranging.html"><span class="std std-ref">offsetting nodes</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="video-sequencer">
+<h2>Video Sequencer</h2>
+<dl class="simple" id="bpy-types-preferencesedit-clamp-strips-by-default">
+<dt>Clamp Strips by Default</dt><dd><p>When <a class="reference internal" href="?p=video_editing/edit/montage/editing.html#bpy-ops-sequencer-slip" data-mp="video_editing/edit/montage/editing.html"><span class="std std-ref">slipping or adjusting handles</span></a>,
+clamps movement to the underlying content bounds by default to avoid producing extra hold frames or silence.</p>
+</dd>
+</dl>
+<section id="new-strips">
+<h3>New Strips</h3>
+<dl class="simple" id="bpy-types-preferencesedit-default-strip-length">
+<dt>Strip Length</dt><dd><p>Default duration, in seconds, of newly added strips that do not have
+an inherent duration, such as image or color strips.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-preferencesedit-connect-strips-by-default">
+<dt>Connect Movie Strips</dt><dd><p>Automatically connects the video and audio strips when adding a movie
+containing both video and audio, so they can be moved and edited together.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="miscellaneous">
+<h2>Miscellaneous</h2>
+<dl class="simple" id="bpy-types-preferencesedit-sculpt-paint-overlay-color">
+<dt>Sculpt Overlay Color</dt><dd><p>Defines a color to be used in the inner part of
+the brushes circle when in Sculpt Mode, and it is placed as an overlay to the brush,
+representing the focal point of the brush influence.
+The overlay color is visible only when the overlay visibility is selected
+(clicking at the <em>eye</em> to set its visibility), and the transparency of the overlay is
+controlled by the alpha slider located at the <span class="menuselection">Tool tab ‣ Display panel</span> in the Sidebar.</p>
+</dd>
+</dl>
+</section>
+</section>

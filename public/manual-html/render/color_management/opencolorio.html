@@ -1,0 +1,118 @@
+<section id="opencolorio">
+<h1>OpenColorIO</h1>
+<section id="aces">
+<span id="ocio-config"></span><h2>ACES</h2>
+<p>The standard Blender configuration includes support for
+<a class="reference external" href="https://www.oscars.org/science-technology/sci-tech-projects/aces" target="_blank" rel="noopener">ACES</a>
+workflows with:</p>
+<ul class="simple">
+<li><p>ACEScg working space</p></li>
+<li><p>ACES 1.3 and 2.0 view transforms</p></li>
+<li><p>OpenEXR images saved in the ACES2065-1 and ACEScg color spaces</p></li>
+<li><p>ACEScc log space for grading</p></li>
+<li><p>Camera input color spaces</p></li>
+</ul>
+<p>For <a class="reference internal" href="?p=projects/project_ocio_config.html#projects-ocio-config" data-mp="projects/project_ocio_config.html"><span class="std std-ref">Blender Projects</span></a>, it is also possible to select an official
+ACES 1.3 or 2.0 configuration in the project settings, or to download
+and select a specific
+<a class="reference external" href="https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES/releases" target="_blank" rel="noopener">ACES configuration file</a>.
+Such configurations are less compatible with existing Blender assets and
+add-ons, but have naming and organization more consistent with other applications.</p>
+</section>
+<section id="active-configuration">
+<h2>Active Configuration</h2>
+<p>The currently loaded OpenColorIO configuration can be inspected in
+<span class="menuselection">Render Properties ‣ Color Management ‣ Advanced</span>.</p>
+<dl class="simple">
+<dt>Source</dt><dd><p>Displays where the active OpenColorIO configuration was loaded from,
+such as an environment variable, the active Blender Project,
+or Blender’s bundled configuration.</p>
+</dd>
+<dt>Path</dt><dd><p>Displays the path to the loaded OpenColorIO configuration file.</p>
+</dd>
+</dl>
+<p>This information is useful for troubleshooting color management differences
+between projects or identifying why a particular configuration was loaded.</p>
+<p>Blender searches for an OpenColorIO configuration in the following order,
+using the first available valid configuration:</p>
+<ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">BLENDER_OCIO</span></code> environment variable.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">OCIO</span></code> environment variable.</p></li>
+<li><p>The active <a class="reference internal" href="?p=projects/project_ocio_config.html#projects-ocio-config" data-mp="projects/project_ocio_config.html"><span class="std std-ref">Blender Project</span></a> configuration.</p></li>
+<li><p>Blender’s bundled configuration.</p></li>
+<li><p>Blender’s fallback configuration.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Changes to the project OpenColorIO configuration are not applied automatically.
+The blend-file must be reloaded for the new configuration to take effect.
+This can be done using <em>Reload to Apply Changes</em> in the Project Settings.</p>
+</div>
+</section>
+<section id="environment-variables">
+<h2>Environment Variables</h2>
+<p>OpenColorIO is designed to give a consistent user experience across
+<a class="reference external" href="https://opencolorio.org/#supported_apps" target="_blank" rel="noopener">multiple applications</a>,
+and for this, a single shared configuration file can be used.</p>
+<p>Blender will use the standard <code class="docutils literal notranslate"><span class="pre">OCIO</span></code> environment variable to read an OpenColorIO configuration
+other than the default Blender one. More information about how to set up such a workflow
+can be found on the <a class="reference external" href="https://opencolorio.org/" target="_blank" rel="noopener">OpenColorIO website</a>.</p>
+<p>There is also a <code class="docutils literal notranslate"><span class="pre">BLENDER_OCIO</span></code> environment variable to change the configuration
+for Blender only. It is recommended to use <code class="docutils literal notranslate"><span class="pre">OCIO</span></code> when possible for compatibility
+with other software and pipelines that may not be aware of <code class="docutils literal notranslate"><span class="pre">BLENDER_OCIO</span></code>. However
+sometimes there are incompatibilities in configuration files that make it difficult
+to share them across applications.</p>
+</section>
+<section id="roles">
+<h2>Roles</h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">scene_linear</span></code></dt><dd><p>Color space used for rendering, compositing, and storing all float precision images in memory.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">data</span></code></dt><dd><p>Color space for non-color data.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">aces_interchange</span></code></dt><dd><p>ACES2065-1 color space. Used to derive chromaticities of the <code class="docutils literal notranslate"><span class="pre">scene_linear</span></code> color space, for
+effects such as blackbody emission.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cie_xyz_d65_interchange</span></code></dt><dd><p>Intermediate display linear color space, to connected view transforms to display color spaces.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">color_picking</span></code></dt><dd><p>Defines the distribution of colors in color pickers. It is expected to
+be approximately perceptually linear, have the same gamut as the <em>scene_linear</em> color space,
+map 0..1 values to 0..1 values in the scene linear color space for predictable editing of materials’ albedo.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">default_sequencer</span></code></dt><dd><p>Default color space for the Sequencer, <code class="docutils literal notranslate"><span class="pre">scene_linear</span></code> if not specified.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">default_byte</span></code></dt><dd><p>Default color space for byte precision images and files, <code class="docutils literal notranslate"><span class="pre">srgb_rec709_display</span></code> if not specified.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">default_float</span></code></dt><dd><p>Default color space for float precision images and files, <code class="docutils literal notranslate"><span class="pre">scene_linear</span></code> if not specified.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">video_rec709</span></code></dt><dd><p>Default interpretation of video with Rec.709 primaries and transfer function.
+<code class="docutils literal notranslate"><span class="pre">sRGB</span></code> if not specified, for compatibility with common consumer video files and YouTube.
+It can be set to <code class="docutils literal notranslate"><span class="pre">Rec.1886</span></code> to follow broadcast standards.</p>
+</dd>
+</dl>
+</section>
+<section id="writing-configurations-for-blender">
+<h2>Writing Configurations for Blender</h2>
+<p>OpenColorIO configurations do not strictly specify all information needed for Blender to work optimally.
+These guidelines help ensure a configuration works well:</p>
+<ul class="simple">
+<li><p>Use OpenColorIO v2 <code class="docutils literal notranslate"><span class="pre">display_colorspaces</span></code> and <code class="docutils literal notranslate"><span class="pre">view_transforms</span></code> with <code class="docutils literal notranslate"><span class="pre">cie_xyz_d65_interchange</span></code>
+intermediate display linear space. This is used to emulate the chosen display on the actual display.
+In older configurations without this, display emulation will be disabled and wide gamut and HDR display will
+not work well. Saving colorspace metadata for images and video also depends on this.</p></li>
+<li><p>For every display, include a view transform without tone mapping. Blender will look for a view
+transform named <code class="docutils literal notranslate"><span class="pre">Standard</span></code> or <code class="docutils literal notranslate"><span class="pre">Un-tone-mapped</span></code> or the config wide <code class="docutils literal notranslate"><span class="pre">default_view_transform</span></code>.
+If not found, the first view transform of the display will be used. This is more important
+for OpenColorIO v1 configurations without <code class="docutils literal notranslate"><span class="pre">display_colorspaces</span></code>, to determine the color space of an image
+after applying a view transform.</p></li>
+<li><p>Include the interop ID from the <a class="reference external" href="https://github.com/AcademySoftwareFoundation/ColorInterop" target="_blank" rel="noopener">Color Interop Forum</a>
+for every color space and display color space that you can. This helps save image and video
+with correct colorspace information. Add the interop ID as an alias of the colorspace. For
+OpenColor 2.5 configurations, additionally set the native <code class="docutils literal notranslate"><span class="pre">interop_id</span></code> attribute where possible.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">icc_profile_name</span></code> interchange attribute is supported, to embed ICC profiles when saving images.</p></li>
+<li><p>Mark HDR displays by setting <code class="docutils literal notranslate"><span class="pre">encoding:</span> <span class="pre">hdr-video</span></code> on the corresponding colorspace.</p></li>
+<li><p>For HDR view transforms, use <code class="docutils literal notranslate"><span class="pre">HDR</span> <span class="pre">500</span> <span class="pre">nits</span></code>, <code class="docutils literal notranslate"><span class="pre">HDR</span> <span class="pre">1000</span> <span class="pre">nits</span></code>, <code class="docutils literal notranslate"><span class="pre">HDR</span> <span class="pre">2000</span> <span class="pre">nits</span></code> or <code class="docutils literal notranslate"><span class="pre">HDR</span> <span class="pre">4000</span> <span class="pre">nits</span></code>
+as part of the name to automatically determine maximum luminance for mastering display metadata.</p></li>
+</ul>
+</section>
+</section>

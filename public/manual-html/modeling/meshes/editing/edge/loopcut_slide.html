@@ -1,0 +1,191 @@
+<section id="loop-cut-and-slide">
+<span id="bpy-ops-mesh-loopcut-slide"></span><h1>Loop Cut and Slide</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Edge ‣ Loop Cut and Slide</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd></p>
+</dd>
+</dl>
+</div>
+<p><em>Loop Cut and Slide</em> splits a loop of faces into two or more parallel loops.
+The new edges are created in the middle by default, but you can also slide them closer to a side.</p>
+<section id="usage">
+<h2>Usage</h2>
+<p>The tool is interactive and has two steps:</p>
+<ol class="arabic">
+<li><p>Choose the face loop to cut</p>
+<p>After activating the tool, move the cursor over an edge through which the cut should pass
+(that is, an edge that’s perpendicular to the cutting direction). Blender shows a yellow line
+previewing the cut that will be made. Click <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm and move to the next step,
+or <kbd class="kbd docutils literal notranslate">RMB</kbd> to abort.</p>
+</li>
+<li><p>Slide the new edge loop(s)</p>
+<p>You can now move the mouse to change the position of the new edge loop.
+Click <kbd class="kbd docutils literal notranslate">LMB</kbd> to create the cut at the chosen location,
+or <kbd class="kbd docutils literal notranslate">RMB</kbd> to create it at the center.</p>
+</li>
+</ol>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_loop_before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_loop_before.png" style="width: 240px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh before inserting edge loop.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_loop_preview.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_loop_preview.png" style="width: 240px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Choosing the face loop.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_loop_placement.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_loop_placement.png" style="width: 240px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sliding the new edge loop.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_slide.html#tool-mesh-edge-slide" data-mp="modeling/meshes/editing/edge/edge_slide.html"><span class="std std-ref">Edge Slide</span></a> tool for sliding existing edge loops.</p>
+</div>
+</section>
+<section id="options">
+<span id="modeling-meshes-editing-edge-loopcut-slide-options"></span><h2>Options</h2>
+<p>These options are available while the tool is in use, and later in
+the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel.</p>
+<dl>
+<dt>Number of Cuts <kbd class="kbd docutils literal notranslate">Wheel</kbd></dt><dd><p>During the first step, you can change the number of cuts to create by
+scrolling <kbd class="kbd docutils literal notranslate">Wheel</kbd>, typing a number, or pressing <kbd class="kbd docutils literal notranslate">PageUp</kbd>/<kbd class="kbd docutils literal notranslate">PageDown</kbd>.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_multicut.png" />
+<figcaption>
+<p><span class="caption-text">Preview of multiple edge loops.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_multicut-after.png" />
+<figcaption>
+<p><span class="caption-text">Result of using multiple cuts.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Smoothness</dt><dd><p>How much to offset the newly created edges along their normals to maintain surface curvature.
+You can change this in the first step using <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Wheel</kbd>, but because the smoothness
+isn’t previewed at that stage, it’s typically better to change it afterwards in the
+<em>Adjust Last Operation</em> panel.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_unsmooth.png" />
+<figcaption>
+<p><span class="caption-text">Added edge loop without smoothing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_smooth.png" />
+<figcaption>
+<p><span class="caption-text">Same edge loop, but with smoothing value.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Falloff</dt><dd><p>Falloff type for <em>Smoothness</em>. Changes the shape of the profile.</p>
+</dd>
+<dt>Factor</dt><dd><p>Position of the edge loop relative to the surrounding ones.</p>
+</dd>
+<dt>Even <kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>Makes the new edge loop have an even distance to an existing adjacent one
+(instead of a distance that’s proportional to the length of each
+perpendicular edge it crosses). You can press <kbd class="kbd docutils literal notranslate">E</kbd> during the second
+step to toggle it.</p>
+</dd>
+<dt>Flipped <kbd class="kbd docutils literal notranslate">F</kbd></dt><dd><p>Keep an <em>Even</em> distance to the other adjacent edge. You can press <kbd class="kbd docutils literal notranslate">F</kbd>
+during the second step to toggle it.</p>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_uneven.png" />
+<figcaption>
+<p><span class="caption-text">Cut with <em>Even</em> disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_even.png" />
+<figcaption>
+<p><span class="caption-text">Cut with <em>Even</em> enabled. The red dot shows the side to which an even
+distance is kept.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_edge_loopcut-slide_even_flipped.png" />
+<figcaption>
+<p><span class="caption-text">Cut with <em>Even</em> and <em>Flipped</em> enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="simple">
+<dt>Clamp <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>When unchecked, the new edge loop can go outside the face loop’s boundary edges.
+You can press <kbd class="kbd docutils literal notranslate">C</kbd> or hold <kbd class="kbd docutils literal notranslate">Alt</kbd> during the second step to toggle it.</p>
+</dd>
+<dt>Mirror Editing</dt><dd><p>When checked, sliding the newly created edges will also slide any existing edges
+on the other side of the mesh. <a class="reference internal" href="?p=modeling/meshes/tools/tool_settings.html#modeling-meshes-tools-settings-mirror" data-mp="modeling/meshes/tools/tool_settings.html"><span class="std std-ref">Mesh Symmetry</span></a>
+needs to be enabled for this to work.</p>
+</dd>
+<dt>Correct UVs</dt><dd><p>When unchecked, the faces in the <a class="reference internal" href="?p=editors/uv/introduction.html" data-mp="editors/uv/introduction.html"><span class="doc">UV map</span></a> will be split
+uniformly even if the cut was placed off-center on the 3D mesh.</p>
+</dd>
+</dl>
+</section>
+</section>

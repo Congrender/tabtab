@@ -1,0 +1,74 @@
+<section id="movie-clip-data-blocks">
+<span id="bpy-types-movieclip"></span><span id="index-0"></span><h1>Movie Clip Data-Blocks</h1>
+<p>Movie Clip data-blocks store video files and image sequences used for motion tracking,
+masking, and compositing.</p>
+<p>They are primarily used in the <a class="reference internal" href="?p=editors/clip/index.html" data-mp="editors/clip/index.html"><span class="doc">Movie Clip Editor</span></a>,
+but can also be referenced by nodes and other systems that support video input.</p>
+<section id="creating-a-movie-clip">
+<h2>Creating a Movie Clip</h2>
+<p>Movie Clips can be created by:</p>
+<ul class="simple">
+<li><p>Opening a video file or image sequence in the <a class="reference internal" href="?p=editors/clip/index.html" data-mp="editors/clip/index.html"><span class="doc">Movie Clip Editor</span></a>.</p></li>
+<li><p>Adding a clip in the <a class="reference internal" href="?p=compositing/index.html" data-mp="compositing/index.html"><span class="doc">Compositor</span></a> using a
+<a class="reference internal" href="?p=compositing/types/input/movie_clip.html" data-mp="compositing/types/input/movie_clip.html"><span class="doc">Movie Clip node</span></a>.</p></li>
+<li><p>Using the data-block selector in editors that support Movie Clip references.</p></li>
+</ul>
+<p>When a file is loaded, a Movie Clip data-block is created and stored in the current
+Blend file.</p>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>The Movie Clip data-block provides the following main properties:</p>
+<dl>
+<dt>File Path</dt><dd><p>The path to the video file or image sequence on disk.</p>
+</dd>
+<dt>Start Frame</dt><dd><p>Defines the scene frame that corresponds to the first frame of the clip.
+This allows aligning footage with the timeline.</p>
+</dd>
+<dt>Frame Offset</dt><dd><p>Offsets the clip’s internal frame numbering without changing its placement
+in the scene timeline. This is useful when syncing footage that does not
+start at frame 1.</p>
+</dd>
+<dt>Color Space</dt><dd><p>Specifies the <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a> that the image file was saved in.
+This information is used to correctly convert the image to Blender’s
+internal linear color space, which is used for all color computations and rendering.</p>
+<p>Textures and final renders are often stored in sRGB,
+while OpenEXR images are stored in a linear color space.
+Some images such as normal, bump or stencil maps do not strictly contain “colors”
+and should never have a color conversion applied to them.
+For such images, the color space should be set to <em>Non-Color</em>.</p>
+<p>The list of color spaces depends on the active <a class="reference internal" href="?p=render/color_management/opencolorio.html#ocio-config" data-mp="render/color_management/opencolorio.html"><span class="std std-ref">OCIO config</span></a>.
+The default supported color spaces are described in detail here:
+<a class="reference internal" href="?p=render/color_management/color_spaces.html#ocio-config-default-color-spaces" data-mp="render/color_management/color_spaces.html"><span class="std std-ref">Default OpenColorIO Configuration</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>Movie Clips are most commonly used for:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=movie_clip/tracking/index.html" data-mp="movie_clip/tracking/index.html"><span class="doc">Motion Tracking</span></a> to reconstruct camera movement
+or track objects.</p></li>
+<li><p><a class="reference internal" href="?p=movie_clip/masking/index.html" data-mp="movie_clip/masking/index.html"><span class="doc">Masking</span></a> for rotoscoping and compositing.</p></li>
+<li><p>Input in the <a class="reference internal" href="?p=compositing/index.html" data-mp="compositing/index.html"><span class="doc">Compositor</span></a> via Movie Clip nodes.</p></li>
+</ul>
+<p>Multiple Movie Clip data-blocks can exist in a single Blend file,
+allowing different footage sources to be used in the same project.</p>
+</section>
+<section id="data-block-management">
+<h2>Data-Block Management</h2>
+<p>Movie Clips are regular Blender data-blocks and can be managed in the
+<a class="reference internal" href="?p=editors/outliner/index.html" data-mp="editors/outliner/index.html"><span class="doc">Outliner</span></a>.</p>
+<p>They support:</p>
+<ul class="simple">
+<li><p>Renaming.</p></li>
+<li><p>Fake User (to prevent automatic removal when unused).</p></li>
+<li><p>Unlinking from editors or nodes.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Removing a Movie Clip data-block from the Blend file does not delete
+the original media file from disk.</p>
+</div>
+</section>
+</section>

@@ -1,0 +1,71 @@
+<section id="tracks">
+<span id="bpy-types-nlatrack"></span><h1>Tracks</h1>
+<p>A track plays one or more actions in sequence. You can create multiple tracks to play
+several actions at the same time.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_nla_tracks_example.png" />
+<figcaption>
+<p><span class="caption-text">NLA Tracks and Strips.</span></p>
+</figcaption>
+</figure>
+<p>The track region has the following properties:</p>
+<dl class="simple">
+<dt>Disable NLA stack (checkbox in blue object header)</dt><dd><p>When unchecked, mutes all the tracks except the Action Track.</p>
+</dd>
+<dt>Track name</dt><dd><p>Double-click to change. (Not possible for the Action Track, as this one simply displays the
+name of the action.)</p>
+</dd>
+<dt>Mute (checkbox in gray track header)</dt><dd><p>When unchecked, the track stops contributing to the animation. Its strips receive a dotted outline
+to indicate this. Note that you can also mute individual strips.</p>
+</dd>
+<dt>Lock (padlock icon)</dt><dd><p>Prevents changes from being made to this track.
+This is useful, for example, if you want to move the strips in all the tracks except for a few.</p>
+</dd>
+<dt>Solo (star icon)</dt><dd><p>Mutes all other tracks, including the Action Track, so that only this track contributes
+to the animation. This is useful for inspecting the track without any distractions from others.</p>
+</dd>
+</dl>
+<section id="action-track">
+<span id="nla-action-track"></span><h2>Action Track</h2>
+<p>The topmost track with the orange header holds the action that’s being edited. Normally this is the
+object’s active action, but if you select a strip and press <kbd class="kbd docutils literal notranslate">Tab</kbd> to enter Tweak Mode,
+you can temporarily make that one editable instead –
+in the <a class="reference internal" href="?p=editors/dope_sheet/modes/action.html" data-mp="editors/dope_sheet/modes/action.html"><span class="doc">Action Editor</span></a>
+or the <a class="reference internal" href="?p=editors/graph_editor/introduction.html" data-mp="editors/graph_editor/introduction.html"><span class="doc">Graph Editor</span></a>, for example.</p>
+<p>The Action Track has one of the following buttons:</p>
+<dl id="bpy-ops-nla-action-pushdown">
+<dt>Push Down Action</dt><dd><p>Not available in Tweak Mode. Creates a new track below the Action Track and moves the active action
+into it as a strip, leaving the Action Track empty. (If you create a keyframe after this,
+Blender will automatically create a new active action to hold it.)</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_nla_tracks_push-down-button.png" />
+<figcaption>
+<p><span class="caption-text">Push Down Action button.</span></p>
+</figcaption>
+</figure>
+</dd>
+<dt>Pin</dt><dd><p>Only available in Tweak Mode. When unchecked, the action’s keyframes are shown at their original
+time points, rather than their new time points resulting from the strip being moved and scaled.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_nla_tracks_pin1.png" />
+<figcaption>
+<p><span class="caption-text">Strip at its original time point.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_nla_tracks_pin2.png" />
+<figcaption>
+<p><span class="caption-text">Strip moved. Notice that the keyframes are now shown to start at frame 20, which is also
+how the animation will behave. Within the action, however, they still start at frame 1.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_nla_tracks_pin3.png" />
+<figcaption>
+<p><span class="caption-text">After unchecking the Pin icon, the keyframes are shown at their original time points.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+</section>
+</section>

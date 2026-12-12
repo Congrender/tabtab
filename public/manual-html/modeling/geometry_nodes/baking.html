@@ -1,0 +1,49 @@
+<section id="baking">
+<h1>Baking</h1>
+<p>Baking allows saving and loading intermediate geometries.
+Baking parts of the node tree can be used for better performance.</p>
+<p>The data format used to store geometry data is not considered to be an import/export format.
+Volume objects, however, are saved using the OpenVDB file format which can be used interoperably.</p>
+<p>Data can be baked using two methods:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/geometry/operations/bake.html" data-mp="modeling/geometry_nodes/geometry/operations/bake.html"><span class="doc">Bake Node</span></a> – used to bake any portion of the node tree.</p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/simulation/simulation_zone.html#geometry-nodes-simulation-baking" data-mp="modeling/geometry_nodes/simulation/simulation_zone.html"><span class="std std-ref">Simulation Zone Baking</span></a> –
+used to bake animations where the result of one geometry state can influence the next state.</p></li>
+</ul>
+<p>Data is not stored to disk until the <a class="reference internal" href="#bpy-ops-object-geometry-node-bake-single"><span class="std std-ref">Bake</span></a> operation is ran.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ul class="simple">
+<li><p>Blend-files must be saved to a disk before data can be baked.</p></li>
+<li><p>It’s not guaranteed that data written with one Blender version can be read by another Blender version.</p></li>
+</ul>
+</div>
+<section id="bake-geometry-node">
+<span id="bpy-ops-object-geometry-node-bake-single"></span><h2>Bake Geometry Node</h2>
+<p>Bakes the simulations and bake nodes in all modifiers for the selected objects.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When data is baked the number of baked frames is displayed above the simulation zone or bake nodes.</p>
+</div>
+</section>
+<section id="data-block-references">
+<span id="bpy-types-nodesmodifierdatablock"></span><h2>Data-Block References</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Geometry Node Editor</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Node ‣ Data-Block References</span></p>
+</dd>
+</dl>
+</div>
+<p>Baked geometries that reference other data-blocks such as materials are listed here.</p>
+<p>This panel allows changing these references after the data has been baked.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently only material data-blocks are supported.</p>
+</div>
+</section>
+</section>

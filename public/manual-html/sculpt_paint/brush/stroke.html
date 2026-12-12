@@ -1,0 +1,197 @@
+<section id="stroke">
+<h1>Stroke</h1>
+<p>The stroke settings define the behavior of the sculpted/painted stroke.
+Any other brush behavior and effect is applied on top of the stroke.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_brush_stroke_stroke-panel.png" />
+<figcaption>
+<p><span class="caption-text">Stroke panel.</span></p>
+</figcaption>
+</figure>
+<dl id="bpy-types-brush-stroke-method">
+<dt>Stroke Method <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>Defines the way brush strokes are applied to the canvas.</p>
+<div class="lead docutils container">
+</div>
+<dl class="field-list">
+<dt class="field-odd">Dots<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Apply paint on each mouse move step. This is regardless of their distance to each other,
+and instead depends on the stroke speed.
+This means that a slower stroke will have more accumulative strength applied.</p>
+</dd>
+<dt class="field-even">Drag Dot<span class="colon">:</span></dt>
+<dd class="field-even"><p>Leaves only one dab on the canvas which can be placed by dragging.</p>
+</dd>
+<dt class="field-odd">Space<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates brush stroke as a series of dots,
+whose distance (spacing) is determined by the <em>Spacing</em> setting.</p>
+<dl id="bpy-types-brush-spacing">
+<dt>Spacing</dt><dd><p>Limits brush application to the distance specified by the percentage of the brush radius.</p>
+<dl id="bpy-types-brush-use-pressure-spacing">
+<dt><span class="bl-icons-stylus_pressure"></span> (Spacing Pressure)</dt><dd><p>Brush <em>Spacing</em> can be affected by enabling the pressure sensitivity icon,
+if you are using a <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-tablet" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Graphics Tablet</span></a>.</p>
+</dd>
+<dt><span class="bl-icons-rightarrow"></span> / <span class="bl-icons-downarrow_hlt"></span> (Expand/Collapse)</dt><dd><p>Show or hide the customizable pressure curve.</p>
+<dl>
+<dt>Custom Curve</dt><dd><p>By default this is a straight line with positive slope such that
+increased pressure results in a larger brush spacing.</p>
+<p>For the curve controls see: <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Airbrush<span class="colon">:</span></dt>
+<dd class="field-even"><p>Flow of the brush continues as long as the mouse click is held (spray),
+determined by the <em>Rate</em> setting.</p>
+<dl class="simple" id="bpy-types-brush-rate">
+<dt>Rate</dt><dd><p>Interval for how frequent the brush is applied during the stroke.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Anchored<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates a single dab at the brush location.
+Clicking and dragging will resize the dab diameter.</p>
+<dl class="simple" id="bpy-types-brush-use-edge-to-edge">
+<dt>Edge to Edge</dt><dd><p>The brush location and orientation are determined by a two point circle,
+where the first click is one point, and dragging places the second point, opposite from the first.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Line<span class="colon">:</span></dt>
+<dd class="field-even"><p>Clicking and dragging lets you define a line in screen space.
+The line dabs are separated by <em>Spacing</em>, similar to space strokes.
+With <kbd class="kbd docutils literal notranslate">Alt</kbd> the line stroke is constrained to 45 degree increments.</p>
+</dd>
+<dt class="field-odd">Curve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Defines the stroke curve with a Bézier curve (dabs are separated according to <em>Spacing</em>).
+This Bézier curve is stored in Blender as a “Paint Curve” data-block.</p>
+<p>Use <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd> to create the initial control point of the curve.</p>
+<dl class="simple">
+<dt>Paint Curves</dt><dd><p>Paint Curves are reusable and can be stored and selected by using the <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a> menu.</p>
+</dd>
+</dl>
+<ul class="simple" id="bpy-ops-paintcurve-new">
+<li><dl class="simple">
+<dt><strong>Add Points</strong></dt><dd><p>You can define additional curve control points by using <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd>.
+The handles can be defined by dragging the mouse.
+The stroke flows in the direction of the first control point to the second control point, and so on.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Transforming Points</strong></dt><dd><p>The control points and handles can be dragged with <kbd class="kbd docutils literal notranslate">RMB</kbd> (In right click select with <kbd class="kbd docutils literal notranslate">LMB</kbd>).
+To make sure that the handles of a control point are symmetrical,
+drag them using <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd>.
+A few transform operators are supported such as moving
+(<kbd class="kbd docutils literal notranslate">G</kbd>), rotating (<kbd class="kbd docutils literal notranslate">R</kbd>) and scaling (<kbd class="kbd docutils literal notranslate">S</kbd>).</p>
+</dd>
+</dl>
+</li>
+<li id="bpy-ops-paintcurve-select"><dl class="simple">
+<dt><strong>Selection</strong></dt><dd><p>The handles can be selected individually by using <kbd class="kbd docutils literal notranslate">LMB</kbd> (In right click select with <kbd class="kbd docutils literal notranslate">RMB</kbd>),
+extend the selection by <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> and deselect/select all by using <kbd class="kbd docutils literal notranslate">A</kbd>.</p>
+</dd>
+</dl>
+</li>
+<li id="bpy-ops-paintcurve-delete-point"><dl class="simple">
+<dt><strong>Delete Points</strong> <kbd class="kbd docutils literal notranslate">X</kbd></dt><dd><p>To delete a curve point, use <kbd class="kbd docutils literal notranslate">X</kbd>.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<dl class="simple" id="bpy-ops-paintcurve-draw">
+<dt>Draw Curve <kbd class="kbd docutils literal notranslate">Return</kbd></dt><dd><p>To confirm and execute the curved stroke,
+press <kbd class="kbd docutils literal notranslate">Return</kbd> or use the Draw Curve button.
+Alternatively, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> can be used to execute the stroke (In right click select with <kbd class="kbd docutils literal notranslate">LMB</kbd>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-use-scene-spacing">
+<dt>Spacing Distance <span class="guilabel">Sculpt Mode Only</span></dt><dd><p>Method used to calculate the distance to generate a new brush step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">View<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calculates the brush spacing relative to the view.</p>
+</dd>
+<dt class="field-even">Scene<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculates the brush spacing relative to all three dimensions of the scene using the stroke location.
+This avoids artifacts when sculpting across curved surfaces and keeps the spacing much more consistent.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-use-space-attenuation">
+<dt>Adjust Strength for Spacing</dt><dd><p>Keep the brush strength consistent, even if the spacing changes.
+Available for the <em>Space</em>, <em>Line</em>, and <em>Curve</em> stroke methods.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-dash-ratio">
+<dt>Dash Ratio</dt><dd><p>Ratio of samples in a cycle that the brush is enabled.
+This is useful to create dashed lines in texture paint or stitches in Sculpt Mode.
+Available for the <em>Space</em>, <em>Line</em>, and <em>Curve</em> stroke methods.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-dash-samples">
+<dt>Dash Length</dt><dd><p>Length of a dash cycle measured in stroke samples.
+This is useful to create dashed lines in texture paint or stitches in Sculpt Mode.
+Available for the <em>Space</em>, <em>Line</em>, and <em>Curve</em> stroke methods.</p>
+</dd>
+</dl>
+<dl id="bpy-types-brush-jitter">
+<dt>Jitter</dt><dd><p>Jitter the position of each step in the brush stroke.</p>
+<dl id="bpy-types-brush-use-pressure-jitter">
+<dt><span class="bl-icons-stylus_pressure"></span> (Jitter Pressure)</dt><dd><p>Brush <em>Jitter</em> can be affected by enabling the pressure sensitivity icon,
+if you are using a <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-tablet" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Graphics Tablet</span></a>.</p>
+</dd>
+<dt><span class="bl-icons-rightarrow"></span> / <span class="bl-icons-downarrow_hlt"></span> (Expand/Collapse)</dt><dd><p>Show or hide the customizable pressure curve.</p>
+<dl>
+<dt>Custom Curve</dt><dd><p>By default this is a straight line with positive slope such that
+increased pressure results in more jitter of the brush positions.</p>
+<p>For the curve controls see: <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-jitter-unit">
+<dt>Jitter Unit</dt><dd><p>Controls how the brush <em>Jitter</em> is measured.</p>
+<dl class="field-list simple">
+<dt class="field-odd">View<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <em>Jitter</em> is relative to the view direction i.e. “screen space”.</p>
+</dd>
+<dt class="field-even">Scene<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <em>Jitter</em> is measured relative to all three dimensions of the scene.
+The unit type and scaling can be configured in the <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-unitsettings" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Scene Units</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-brush-input-samples">
+<dt>Input Samples</dt><dd><p>Recent mouse locations (input samples) are averaged together to smooth brush strokes.</p>
+<dl class="simple" id="bpy-types-brush-use-unified-input-samples">
+<dt><span class="bl-icons-brushes_all"></span> Use Unified Input Samples</dt><dd><p>Use the shared brush <em>Input Samples</em> value for this brush.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="stabilize-stroke">
+<span id="bpy-types-brush-use-smooth-stroke"></span><h2>Stabilize Stroke</h2>
+<p><em>Stabilize Stroke</em> makes the stroke lag behind the cursor
+and creates a smoothed curve to the path of the cursor.
+This can be enabled pressing <kbd class="kbd docutils literal notranslate">Shift</kbd> <kbd class="kbd docutils literal notranslate">S</kbd> or by clicking the checkbox found in the header.</p>
+<dl class="simple" id="bpy-types-brush-smooth-stroke-radius">
+<dt>Radius</dt><dd><p>Minimum distance from the last point before the stroke continues.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-smooth-stroke-factor">
+<dt>Factor</dt><dd><p>A smooth factor, where higher values result in smoother strokes but the drawing sensation
+feels like as if you were pulling the stroke.</p>
+</dd>
+</dl>
+</section>
+</section>

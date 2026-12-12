@@ -1,0 +1,274 @@
+<section id="link-append">
+<h1>Link &amp; Append</h1>
+<p>These functions help you reuse objects, materials and other <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">data-blocks</span></a>
+from another blend-file.
+You can build libraries of common content and share them across multiple referencing files.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Instead of using the menu, you can also Link/Append blend-files by dragging and dropping them
+into the Blender window.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It’s not possible to Link or Append data from <a class="reference internal" href="?p=files/blend/compatibility.html" data-mp="files/blend/compatibility.html"><span class="doc">much newer blend-files</span></a>.</p>
+</div>
+<section id="link">
+<span id="bpy-ops-wm-link"></span><h2>Link</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Topbar</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>All modes except Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">File ‣ Link…</span></p>
+</dd>
+</dl>
+</div>
+<p><em>Link</em> creates a reference to data in a source file such that changes made there will be
+reflected in the current file the next time it is reloaded.
+In the <a class="reference internal" href="?p=editors/file_browser.html" data-mp="editors/file_browser.html"><span class="doc">File Browser</span></a>, navigate to the external source blend-file
+and select the data-blocks you want to reuse.</p>
+<p>Linked data-blocks are indicated with a chain icon in the <a class="reference internal" href="?p=editors/outliner/introduction.html" data-mp="editors/outliner/introduction.html"><span class="doc">Outliner</span></a>.
+They’re also listed in the Outliner’s <em>Blender File</em> <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-spaceoutliner-display-mode" data-mp="editors/outliner/interface.html"><span class="std std-ref">Display Mode</span></a>,
+along with the path of the blend-file they originate from.</p>
+<p>Linked data-blocks are initially not editable. This even includes the location/rotation/scale
+of linked objects, which are locked to the transformation they have in the source file.
+There are ways around this, however:</p>
+<ul class="simple">
+<li><p>If you link a collection with <em>Instance Collections</em> enabled or some
+<a class="reference internal" href="?p=scene_layout/object/introduction.html" data-mp="scene_layout/object/introduction.html"><span class="doc">object data</span></a> with
+<em>Instance Object Data</em> enabled, the collection/object data will be referenced through
+an object created inside the current blend-file, which <em>can</em> be transformed.
+(This new object will be created at the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html#editors-3dview-3d-cursor" data-mp="editors/3dview/3d_cursor.html"><span class="std std-ref">3D Cursor</span></a>.)</p></li>
+<li><p>You can also do some level of editing/animating on linked (and thus normally locked)
+data-blocks using <a class="reference internal" href="?p=files/linked_libraries/library_overrides.html" data-mp="files/linked_libraries/library_overrides.html"><span class="doc">Library Overrides</span></a>.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Since it is not editable, linked data cannot be <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-fake-user" data-mp="files/data_blocks.html"><span class="std std-ref">protected with the Fake User option</span></a>. Adding a <a class="reference internal" href="?p=files/custom_properties.html" data-mp="files/custom_properties.html"><span class="doc">custom property</span></a> pointing to an
+otherwise unused linked data-block (e.g. a Text block) is a good way to keep it referenced across saves and
+reloads.</p>
+</div>
+<section id="options">
+<h3>Options</h3>
+<p>These options are available in the right-hand panel of the File Browser.</p>
+<dl>
+<dt>Relative Path</dt><dd><p>Reference the external blend-file using a
+<a class="reference internal" href="?p=files/blend/open_save.html#files-blend-relative-paths" data-mp="files/blend/open_save.html"><span class="std std-ref">relative path</span></a> rather than an absolute one.</p>
+</dd>
+<dt>Select</dt><dd><p>Select the newly added objects.</p>
+</dd>
+<dt>Active Collection</dt><dd><p>When enabled, objects and collections will be added to the active collection of the active
+<a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">view layer</span></a>.
+Otherwise, they will be added to a new “Linked Data” collection in the active view layer.</p>
+</dd>
+<dt>Instance Collections</dt><dd><p>When enabled, each linked collection will be added to the scene as an
+<a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">instance collection</span></a>
+(that is, a single object that represents the entire collection).
+You can add more such instances using <span class="menuselection">Add ‣ Collection Instance</span>,
+or replace an instance by the collection contents using <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-duplicates-make-real" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Make Instances Real</span></a>.</p>
+<p>When disabled, the collections will be added as-is so you can see their content in the
+Outliner and create Library Overrides.</p>
+</dd>
+<dt>Instance Object Data</dt><dd><p>When enabled, an object will be created for each directly linked object data.
+Otherwise, no object will be created and the object data will not be visible in
+the scene until you create one yourself (e.g. by dragging the object data from the
+Outliner into the 3D Viewport).</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="append">
+<span id="bpy-ops-wm-append"></span><h2>Append</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Topbar</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>All modes except Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">File ‣ Append…</span></p>
+</dd>
+</dl>
+</div>
+<p><em>Append</em> copies data-blocks into your blend-file without keeping any reference to the original ones.
+You can make further edits to your local copy of the data,
+but changes in the external source file will not be reflected in the current one.</p>
+<p>In the <a class="reference internal" href="?p=editors/file_browser.html" data-mp="editors/file_browser.html"><span class="doc">File Browser</span></a>,
+navigate to the external source blend-file and select the data-blocks you want to reuse.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Appending data you already have linked will add objects/collections to the scene,
+but will keep them linked (and uneditable).</p>
+<p>This is done so existing relationships with linked data remain intact.</p>
+</div>
+<section id="id3">
+<h3>Options</h3>
+<p>These options are available in the right-hand panel of the File Browser.</p>
+<dl>
+<dt>Select</dt><dd><p>Select the newly added objects.</p>
+</dd>
+<dt>Active Collection</dt><dd><p>When enabled, objects and collections will be added to the active collection of the active
+<a class="reference internal" href="?p=render/layers/introduction.html" data-mp="render/layers/introduction.html"><span class="doc">view layer</span></a>.
+Otherwise, they will be added to a new “Appended Data” collection in the active view layer.</p>
+</dd>
+<dt>Instance Collections</dt><dd><p>When enabled, each appended collection will be added to the scene as an
+<a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">instance collection</span></a>
+(that is, a single object that represents the entire collection).
+You can add more such instances using <span class="menuselection">Add ‣ Collection Instance</span>,
+or replace an instance by the collection contents using <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-duplicates-make-real" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Make Instances Real</span></a>.</p>
+<p>When disabled, the collections will be added as-is so you can see their content in the
+Outliner.</p>
+</dd>
+<dt>Instance Object Data</dt><dd><p>When enabled, an object will be created for each directly appended object data.
+Otherwise, no object will be created and the object data will not be visible in
+the scene until you create one yourself (e.g. by dragging the object data from the
+Outliner into the 3D Viewport).</p>
+</dd>
+<dt>Fake User</dt><dd><p>Marks the appended data-blocks as <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-fake-user" data-mp="files/data_blocks.html"><span class="std std-ref">Protected</span></a>.</p>
+</dd>
+<dt>Localize All</dt><dd><p>Also copy all indirectly linked data, instead of maintaining the links.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="reload-library">
+<span id="bpy-ops-outliner-lib-operation"></span><h2>Reload Library</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outliner</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Reload</span></p>
+</dd>
+</dl>
+</div>
+<p>When the Outliner is in the <em>Blender File</em> <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-spaceoutliner-display-mode" data-mp="editors/outliner/interface.html"><span class="std std-ref">Display Mode</span></a>,
+you can right-click a linked blend-file and choose <em>Reload</em> to immediately update
+the current blend-file with the latest version of the linked data-blocks,
+without having to reopen the file.</p>
+</section>
+<section id="relocate-library">
+<h2>Relocate Library</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outliner</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Relocate</span></p>
+</dd>
+</dl>
+</div>
+<p>When the Outliner is in the <em>Blender File</em> <a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-spaceoutliner-display-mode" data-mp="editors/outliner/interface.html"><span class="std std-ref">Display Mode</span></a>,
+a right-click on a library (a linked blend-file) will show the <em>Relocate</em> option.
+It allows to replace it by a different file.
+This can be used to either fix a broken linked library (e.g. because the file was moved
+or renamed), or to switch to a variation of the same data in a different file.</p>
+<section id="broken-libraries">
+<h3>Broken Libraries</h3>
+<p>If Blender cannot find a library while loading a blend-file,
+it will create placeholder data-blocks to replace missing linked ones.
+That way, references to the missing data are not lost, and by relocating the missing library,
+the lost data can be automatically restored.</p>
+</section>
+</section>
+<section id="relocate-linked-id">
+<h2>Relocate Linked ID</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outliner</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Data-block ‣ Relocate</span></p>
+</dd>
+</dl>
+</div>
+<p>A right-click a linked ID will show the <em>Relocate</em> option in the <em>Data-Block</em> sub-menu. It allows to
+relocate a directly linked ID by another one, from the same library or from a different one.
+This can be used to either fix a broken linked data-block (e.g. because the ID was renamed),
+or to switch to a variation of the same data.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This operation is only available on data-blocks that are directly linked, and are not
+a dependency of any other linked data.</p>
+</div>
+</section>
+<section id="make-local">
+<span id="bpy-ops-object-make-local"></span><h2>Make Local</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Object Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object ‣ Relations ‣ Make Local…</span></p>
+</dd>
+</dl>
+</div>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outliner</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Data-block ‣ Make Local</span></p>
+</dd>
+</dl>
+</div>
+<p>Makes the selected or all external objects local to the current blend-file.
+Links to the original library file will be lost,
+but the data-blocks will become fully editable, just like the ones directly
+created in the current blend-file.</p>
+<section id="id9">
+<h3>Options</h3>
+<p>The operation available from the Outliner’s context menu has no options
+and only affects the selected data-blocks.</p>
+<p>The operation available from the 3D Viewport only affects the selected objects,
+but it can also make local the objects’ dependencies:</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>Whether to localize only the objects themselves, or also their data and materials.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<p>For the most part, linking data will work as expected.
+However, there are some limitations to be aware of.</p>
+<section id="circular-dependencies">
+<h3>Circular Dependencies</h3>
+<p>In general, dependencies should not go in both directions.
+Attempting to link or append data which links back to the current file will likely result in missing links.</p>
+</section>
+<section id="scene-level-settings">
+<h3>Scene-Level Settings</h3>
+<p>Scene-level settings such as the <a class="reference internal" href="?p=physics/rigid_body/world.html" data-mp="physics/rigid_body/world.html"><span class="doc">Rigid Body World</span></a> will not
+be copied when linking objects. As an alternative, you can link the
+entire scene and use it as a <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-background-set" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Background Scene</span></a>.</p>
+</section>
+<section id="compression-memory-use">
+<span id="files-linked-libraries-known-limitations-compression"></span><h3>Compression &amp; Memory Use</h3>
+<p>Referencing <a class="reference internal" href="?p=files/blend/open_save.html#files-blend-compress" data-mp="files/blend/open_save.html"><span class="std std-ref">compressed</span></a> blend-files may need a lot of
+memory because they have to be loaded in their entirety, even if you only link/append
+a small part of them. Once the data-blocks are loaded, however, memory usage is the same.</p>
+</section>
+</section>
+</section>

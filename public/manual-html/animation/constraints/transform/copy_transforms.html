@@ -1,0 +1,110 @@
+<section id="copy-transforms-constraint">
+<span id="bpy-types-copytransformsconstraint"></span><span id="index-0"></span><h1>Copy Transforms Constraint</h1>
+<p>The <em>Copy Transforms</em> constraint forces an object or bone to match the location,
+rotation, and scale of a target.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_copy-transforms_panel.png" />
+<figcaption>
+<p><span class="caption-text">Copy Transforms constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The object or bone whose transforms to copy.</p>
+</dd>
+<dt>Remove Target Shear</dt><dd><p>Removes shearing from the Target’s transformation before Mixing,
+ensuring it consists purely of translation, rotation, and scale.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_copy-transforms_remove-target-shear.png" />
+<figcaption>
+<p><span class="caption-text">If a child bone is rotated and its parent is non-uniformly scaled, it will get sheared,
+and so will any object that copies its transformation (middle cube). Use <em>Remove Target Shear</em>
+to fix this (right cube).</span></p>
+</figcaption>
+</figure>
+</dd>
+<dt>Mix</dt><dd><p>Specifies how the target’s current transformation (from all its constraints) is combined with the
+owner’s original transformation (from its preceding constraints).</p>
+<dl class="field-list">
+<dt class="field-odd">Replace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The target’s transformation replaces the owner’s.</p>
+</dd>
+<dt class="field-even">Before Original (Full)<span class="colon">:</span></dt>
+<dd class="field-even"><p>The target’s transformation is applied before the owner’s. The result is the same as
+the owner’s transformation if it were a child of the target and there was no constraint.</p>
+<p>If the “parent” is non-uniformly scaled and the “child” was originally rotated,
+the constraint will cause shearing, just like the default
+<a class="reference internal" href="?p=animation/armatures/bones/properties/relations.html#bpy-types-editbone-inherit-scale" data-mp="animation/armatures/bones/properties/relations.html"><span class="std std-ref">Inherit Scale Full</span></a> setting for bones.</p>
+</dd>
+<dt class="field-odd">Before Original (Aligned)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prevents shearing by scaling the “child” along its own axes instead of the axes of
+the “parent,” just like the <a class="reference internal" href="?p=animation/armatures/bones/properties/relations.html#bpy-types-editbone-inherit-scale" data-mp="animation/armatures/bones/properties/relations.html"><span class="std std-ref">Inherit Scale Aligned</span></a>
+setting for bones.</p>
+</dd>
+<dt class="field-even">Before Original (Split Channels)<span class="colon">:</span></dt>
+<dd class="field-even"><p>Calculates each transform “channel” – location, rotation, and scale – separately
+from the others. This is the same as having a
+<a class="reference internal" href="?p=animation/constraints/transform/copy_location.html" data-mp="animation/constraints/transform/copy_location.html"><span class="doc">Copy Location</span></a> constraint,
+a <a class="reference internal" href="?p=animation/constraints/transform/copy_rotation.html" data-mp="animation/constraints/transform/copy_rotation.html"><span class="doc">Copy Rotation</span></a> constraint,
+and a <a class="reference internal" href="?p=animation/constraints/transform/copy_scale.html" data-mp="animation/constraints/transform/copy_scale.html"><span class="doc">Copy Scale</span></a> constraint
+(all using <em>Offset</em>/<em>Before Original</em>). The result may be slightly different
+with sheared inputs, however.</p>
+<p>The difference with <em>Before Original (Aligned)</em> is that the child’s location is only
+affected by the parent’s location, not by its rotation and scale.</p>
+</dd>
+<dt class="field-odd">After Original (Full/Aligned/Split Channels)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like <em>Before Original</em>, except the result is the transformation of the target
+if it were a child of the owner.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_copy-transforms_mix-none.png" />
+<figcaption>
+<p><span class="caption-text">No constraint.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_copy-transforms_mix-before-original-full.png" />
+<figcaption>
+<p><span class="caption-text">With <em>Before Original (Full)</em>, the cone is scaled along the cube’s Y axis, causing shearing.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_copy-transforms_mix-before-original-aligned.png" />
+<figcaption>
+<p><span class="caption-text">With <em>Before Original (Aligned)</em>, the cone is scaled along its own Y axis, preventing shearing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_copy-transforms_mix-before-original-split-channels.png" />
+<figcaption>
+<p><span class="caption-text">With <em>Before Original (Split Channels)</em>, the cone’s location is independent of the cube’s
+rotation and scale.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-space" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target/Owner</span></a></dt><dd><p>The spaces for retrieving the transforms from the target and for applying them to the owner.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/b18eea6f-c9a1-45a4-a83b-f2fffceedfd2?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

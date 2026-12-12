@@ -1,0 +1,79 @@
+<section id="duplicate-linked">
+<span id="bpy-ops-object-duplicate-move-linked"></span><h1>Duplicate Linked</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Duplicate Linked</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>You also have the choice of creating a <em>Linked Duplicate</em> rather than a <em>Duplicate</em>;
+this is called a deep link. This will create a new object with <strong>all</strong> of its data linked to
+the original object. If you modify one of the linked objects in <em>Edit Mode</em>,
+all linked copies are modified. Transform properties (object data-blocks) still remain copies,
+not links, so you still can rotate, scale, and move freely without affecting the other copies.
+Reference the <a class="reference internal" href="#examples">Examples</a> for the discussions below.</p>
+<p>If the original object was animated, the duplicate will link to the same <a class="reference internal" href="?p=animation/actions.html#bpy-types-action" data-mp="animation/actions.html"><span class="std std-ref">Action</span></a>.
+This means that, even though each object has separate transform properties,
+they will be set to the same values by the animation system.
+If this is not desired, make the action a single-user copy in the
+<a class="reference internal" href="?p=editors/dope_sheet/modes/action.html" data-mp="editors/dope_sheet/modes/action.html"><span class="doc">Action</span></a> or
+<a class="reference internal" href="?p=editors/nla/introduction.html" data-mp="editors/nla/introduction.html"><span class="doc">NLA Editor</span></a>.</p>
+<dl class="simple">
+<dt>Linked</dt><dd><p>In the <em>Duplicate Objects</em> <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel the <em>Linked</em> checkbox is checked
+unlike with <em>Duplicate</em>.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>If you want to make changes to an object in the new linked duplicate independently of
+the original object, you will have to manually make the object a “single-user” copy
+by <kbd class="kbd docutils literal notranslate">LMB</kbd> the number in the <em>Object Data</em> panel of the Properties. (See <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a>.)</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=scene_layout/object/editing/relations/make_single_user.html#bpy-ops-object-make-single-user" data-mp="scene_layout/object/editing/relations/make_single_user.html"><span class="std std-ref">Make Single User</span></a> for unlinking data-blocks.</p>
+</div>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/scene-layout_object_editing_duplicate-linked_example.png" />
+<figcaption>
+<p><span class="caption-text">The Cube object was linked duplicated.</span></p>
+</figcaption>
+</figure>
+<p>The object <code class="docutils literal notranslate"><span class="pre">Cube</span></code> was linked duplicated, using <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd>.
+Though both these cubes are separate objects with unique names:
+<code class="docutils literal notranslate"><span class="pre">Cube</span></code> and <code class="docutils literal notranslate"><span class="pre">Cube.001</span></code>, the single mesh named <code class="docutils literal notranslate"><span class="pre">Cube</span></code>, is shared by both.</p>
+<ul class="simple">
+<li><p>As a mesh is edited in <em>Edit Mode</em> in one object, the same occurs in
+the other cube as well. The mesh data are links, not copies.</p></li>
+<li><p>In contrast, if one of these two cubes is rotated or scaled in <em>Object Mode</em>,
+the other remains unchanged. The transform properties are copied, not linked.</p></li>
+<li><p>As in the previous example, the newly created cube has inherited
+the material of the original cube. The material properties are linked, not copied.</p></li>
+</ul>
+<p>A common table has a top and four legs. Model one leg, and then make linked duplicates
+three times for each of the remaining legs. If you later make a change to the mesh,
+all the legs will still match. Linked duplicates also apply to a set of drinking glasses,
+wheels on a car… anywhere there is repetition or symmetry.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Linked Library Duplication</p>
+<p><a class="reference internal" href="?p=files/linked_libraries/index.html" data-mp="files/linked_libraries/index.html"><span class="doc">Linked Libraries</span></a> are also a form of duplication.
+Any object or data-block in other blend-files can be reused in the current file.</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>If you want transform properties (i.e. object data-blocks) to be “linked”,
+see the page on <a class="reference internal" href="?p=scene_layout/object/editing/parent.html" data-mp="scene_layout/object/editing/parent.html"><span class="doc">parenting</span></a>.</p>
+</div>
+</section>
+</section>

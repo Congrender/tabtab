@@ -1,0 +1,47 @@
+<section id="animation">
+<h1>Animation</h1>
+<section id="convert-rotation-mode">
+<span id="bpy-ops-anim-rotation-mode-convert"></span><h2>Convert Rotation Mode</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode, Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Animation ‣ Convert Rotation Mode</span>,
+<span class="menuselection">Pose ‣ Animation ‣ Convert Rotation Mode</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd> <span class="guilabel">Pose Mode</span></p>
+</dd>
+</dl>
+</div>
+<p>Converts the rotation animation of the selected objects or pose bones from one
+<a class="reference internal" href="?p=advanced/appendices/rotations.html" data-mp="advanced/appendices/rotations.html"><span class="doc">rotation mode</span></a>
+to another while preserving the evaluated orientation over time.</p>
+<p>Unlike simply changing the <a class="reference internal" href="?p=scene_layout/object/properties/transforms.html#bpy-types-object-rotation-mode" data-mp="scene_layout/object/properties/transforms.html"><span class="std std-ref">rotation mode</span></a> property,
+this operator converts the existing animation curves so that the animated motion
+is maintained as closely as possible in the new rotation representation.</p>
+<p class="rubric">Options</p>
+<dl>
+<dt>Rotation Mode</dt><dd><p>The rotation mode to convert the animation to.</p>
+</dd>
+<dt>Bake</dt><dd><p>Inserts a keyframe on every frame before converting the animation.</p>
+<p>This preserves the evaluated motion more accurately when converting between
+rotation modes, at the cost of creating additional keyframes.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The converted animation is always fully keyed for the destination rotation
+mode, even if only some rotation channels were originally keyed.</p></li>
+<li><p>Interpolation between keyframes may change after conversion. This is expected,
+as different rotation modes represent rotations differently.</p></li>
+<li><p>Keyframe types are preserved when possible.</p></li>
+<li><p>Animation is converted in all actions associated with the selected object or pose bones.</p></li>
+</ul>
+</div>
+</section>
+</section>

@@ -1,0 +1,138 @@
+<span class="target" id="bpy-types-nodeevaluateclosure"><span id="index-0"></span></span><section id="evaluate-closure">
+<h1>Evaluate Closure</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Evaluate Closure Node" src="https://docs.blender.org/manual/en/5.3/_images/node-types_NodeEvaluateClosure.webp" />
+</figure>
+<p>The <em>Evaluate Closure</em> node executes a connected
+<a class="reference internal" href="?p=interface/controls/nodes/types/utilities/closure/closure.html" data-mp="interface/controls/nodes/types/utilities/closure/closure.html"><span class="doc">Closure Zone</span></a>.
+It acts as the <em>call site</em> of the closure, running its internal node graph and returning the resulting values.</p>
+<p>Closures enable dynamic and customizable node groups by allowing users to pass procedural logic into another node
+tree. When the <em>Evaluate Closure</em> node runs, the connected closure is evaluated within the current context, matching
+its input and output sockets by name.</p>
+<p>Common uses for the <em>Evaluate Closure</em> node include:</p>
+<ul class="simple">
+<li><p>Allowing user-defined behaviors inside procedural systems (e.g. custom scattering, placement rules, or shading
+logic).</p></li>
+<li><p>Injecting logic into reusable node groups for advanced effects.</p></li>
+<li><p>Providing optional customization inputs for high-level node-based tools.</p></li>
+</ul>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Closure</dt><dd><p>The closure to evaluate.
+This input expects a connection from a
+<a class="reference internal" href="?p=interface/controls/nodes/types/utilities/closure/closure.html" data-mp="interface/controls/nodes/types/utilities/closure/closure.html"><span class="doc">Closure Zone</span></a>.
+If no closure is connected, the node operates in <em>pass-through mode</em> (see below).</p>
+</dd>
+</dl>
+<section id="interface">
+<h3>Interface</h3>
+<p>The node can define additional inputs manually, which are matched by name to the corresponding inputs of the connected
+closure. When the closure is connected, these sockets automatically sync to reflect the closure’s defined interface.</p>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>The <em>Evaluate Closure</em> node does not have functional properties, but its input and output interface can be managed in
+the <em>Node</em> tab of the Sidebar.</p>
+<dl class="simple">
+<dt>Sync Sockets</dt><dd><p>Updates the current node to match the socket signature of the connected nodes.
+Use this after renaming, adding, or removing sockets.</p>
+</dd>
+<dt>Define Signature</dt><dd><p>Marks the node as defining a closure signature to be used by other closure nodes. Ensures consistent input and
+output definitions across related closures.</p>
+</dd>
+</dl>
+<section id="input-items">
+<h3>Input Items</h3>
+<dl class="simple">
+<dt>List of input sockets</dt><dd><p>Displays one entry per socket defined in the closure. Double-click to rename.</p>
+</dd>
+<dt>Add Item</dt><dd><p>Add a new input socket to the closure interface.</p>
+</dd>
+<dt>Remove Item</dt><dd><p>Delete the selected input socket.</p>
+</dd>
+<dt>Type</dt><dd><p>The data type for the selected socket (e.g. Float, Vector, Geometry, Object, Bundle).
+For value types, a default value field appears and is used when the socket is unlinked.</p>
+</dd>
+<dt>Shape</dt><dd><p>Defines the data structure supported by the input socket, such as a <em>Single</em> value, <em>Field</em>, or <em>Grid</em>.
+The shape determines how the data is evaluated and passed through the node network.
+See <a class="reference internal" href="?p=interface/controls/nodes/parts.html#interface-controls-nodes-socket-shape" data-mp="interface/controls/nodes/parts.html"><span class="std std-ref">Socket Shape</span></a> for more information.</p>
+</dd>
+</dl>
+</section>
+<section id="output-items">
+<h3>Output Items</h3>
+<dl class="simple">
+<dt>List of output sockets</dt><dd><p>Displays one entry per output socket. Double-click to rename.</p>
+</dd>
+<dt>Add Item</dt><dd><p>Add a new output socket to the node.</p>
+</dd>
+<dt>Remove Item</dt><dd><p>Delete the selected output socket.</p>
+</dd>
+<dt>Type</dt><dd><p>The data type for the selected socket (e.g. Float, Vector, Geometry, Object, Bundle).
+For value types, a default value field appears and is used when the socket is unlinked.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>The outputs of the <em>Evaluate Closure</em> node depend on its current configuration:</p>
+<ul class="simple">
+<li><p><strong>When a closure is connected</strong> – Each output corresponds to an output socket of the <em>Closure Zone</em> with the same
+name.</p></li>
+<li><p><strong>When no closure is connected</strong> – Outputs are defined manually through the <em>Output Items</em> section of the Sidebar.</p></li>
+</ul>
+</section>
+<section id="behavior">
+<h2>Behavior</h2>
+<p>When executed, this node evaluates the connected closure’s internal node graph.
+All input values are passed into the closure by name, and all resulting values are returned through the corresponding
+outputs.</p>
+<p>If no closure is connected, or if the node is muted, <em>Evaluate Closure</em> automatically passes through any matching
+inputs and outputs by name. This <em>pass-through mode</em> makes closures optional and allows node groups to function even
+without one.</p>
+<p>Evaluation occurs in the local context of the node tree where <em>Evaluate Closure</em> resides, inheriting relevant fields,
+attributes, and geometry data.</p>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>The <em>Evaluate Closure</em> node is typically used to make a node group partially customizable while maintaining a stable,
+reusable framework.</p>
+<p>For example, a terrain generator might use <em>Evaluate Closure</em> to define how trees are distributed across a landscape:</p>
+<ol class="arabic simple">
+<li><p>Inside the generator group, replace the fixed tree placement logic with an <em>Evaluate Closure</em> node.</p></li>
+<li><p>Expose the closure input on the group’s interface.</p></li>
+<li><p>In the main node tree, connect a <em>Closure Zone</em> defining the desired tree distribution behavior.</p></li>
+</ol>
+<p>Whenever the closure is evaluated, the connected node graph runs within the terrain generator’s context, producing a
+customized result.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/nodes_closure_example.png" />
+<figcaption>
+<p><span class="caption-text">Example: custom tree distribution using <em>Evaluate Closure</em>.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="socket-syncing">
+<h2>Socket Syncing</h2>
+<p>Closures rely on matching socket names to connect inputs and outputs correctly.
+If the connected <em>Closure Zone</em> and <em>Evaluate Closure</em> nodes have mismatched signatures, Blender can synchronize them
+automatically.</p>
+<ul class="simple">
+<li><p>A sync icon appears when the socket layout differs.</p></li>
+<li><p>Clicking the icon updates sockets to match the connected closure.</p></li>
+<li><p>Automatic syncing occurs the first time a closure is connected.</p></li>
+<li><p>Existing sockets are never modified automatically afterward to prevent data loss.</p></li>
+</ul>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<ul class="simple">
+<li><p>Viewer and inspection nodes may not display accurate values when closures are evaluated in multiple contexts.</p></li>
+<li><p>Captured external values are read-only and cannot be modified inside the evaluation.</p></li>
+<li><p>Closures currently cannot access attributes or data outside their evaluation context.</p></li>
+</ul>
+</section>
+</section>

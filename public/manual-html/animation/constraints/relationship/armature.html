@@ -1,0 +1,68 @@
+<section id="armature-constraint">
+<span id="bpy-types-armatureconstraint"></span><span id="index-0"></span><h1>Armature Constraint</h1>
+<p>The <em>Armature</em> constraint transforms an “owner” object or bone based on the
+weighted pose transformations of one or more “target” bones. It’s similar to the
+<a class="reference internal" href="?p=modeling/modifiers/deform/armature.html" data-mp="modeling/modifiers/deform/armature.html"><span class="doc">Armature Modifier</span></a>, which performs this operation for
+every vertex in a mesh.</p>
+<p>Unlike the modifier, the constraint also uses bones whose
+<a class="reference internal" href="?p=animation/armatures/bones/properties/deform.html" data-mp="animation/armatures/bones/properties/deform.html"><span class="doc">Deform</span></a> option is disabled.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=animation/constraints/relationship/child_of.html" data-mp="animation/constraints/relationship/child_of.html"><span class="doc">Child Of Constraint</span></a> is an alternative if
+there’s only one parent. Unlike with the <em>Armature</em> constraint, this parent
+can also be an object.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_armature_panel.png" />
+<figcaption>
+<p><span class="caption-text">Armature constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Preserve Volume</dt><dd><p>Prevents the owner from shrinking when the target bones rotate relative to each other.</p>
+</dd>
+<dt>Use Envelopes</dt><dd><p>Uses <a class="reference internal" href="?p=animation/armatures/bones/properties/deform.html#armature-bones-envelope" data-mp="animation/armatures/bones/properties/deform.html"><span class="std std-ref">Envelopes</span></a> to weaken the influence of
+target bones that are further away. For best results, set the <em>Weight</em>
+of all bones to 1.0.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike the modifier, the constraint does not automatically detect nearby bones.
+Every bone has to be added manually.</p>
+</div>
+</dd>
+<dt>Use Current Location <span class="guilabel">Bone constraint only</span></dt><dd><p>By default, the constraint uses the rest location of the owner bone to
+find nearby envelopes and <a class="reference internal" href="?p=animation/armatures/bones/properties/bendy_bones.html" data-mp="animation/armatures/bones/properties/bendy_bones.html"><span class="doc">B-Bone</span></a>
+segments. This option uses the bone’s current location instead (so including
+the pose transformation and prior constraints).</p>
+<p>Objects don’t have a rest location, so for them, the constraint always uses
+the current location.</p>
+</dd>
+<dt>Add Target Bone</dt><dd><p>Adds a new entry to the <em>Bones</em> list.</p>
+</dd>
+<dt>Normalize Weights</dt><dd><p>Normalizes the <em>Weights</em> in the <em>Bones</em> list so they add up to 1.0.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+<section id="bones">
+<h3>Bones</h3>
+<p>The list of target bones used to transform the owner.</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The armature object containing the bone. Unlike the modifier, the constraint can use bones
+from different armatures.</p>
+</dd>
+<dt>Sub-Target</dt><dd><p>The name of the bone.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-constraint-remove-target">
+<dt><span class="bl-icons-x"></span> (Remove Target)</dt><dd><p>Removes the entry from the list.</p>
+</dd>
+<dt>Weight</dt><dd><p>Weight associated with the bone. With the modifier, this weight would come from a vertex
+group instead.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

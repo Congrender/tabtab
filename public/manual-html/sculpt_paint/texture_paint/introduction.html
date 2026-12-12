@@ -1,0 +1,144 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>A UV texture is a picture (image, sequence or movie)
+that is used to color the surface of a mesh.
+The UV texture is mapped to the mesh through one or more UV maps.
+There are three ways to establish the image used by the UV texture:</p>
+<ol class="arabic simple">
+<li><p>Use any image editing program to create an image. In the Image Editor,
+select the UV texture and load the image. Blender will then use
+that texture’s UV map to transfer the colors to the faces of the mesh.</p></li>
+<li><p>Paint a flat image in the Image Editor onto the currently selected UV texture,
+using its UV map to transfer the colors to the faces of the mesh.</p></li>
+<li><p>Paint the mesh in the 3D Viewport, and let Blender use
+the currently selected UV map to update the UV texture
+(as discussed below).</p></li>
+</ol>
+<p>Blender features a built-in paint mode called <em>Texture Paint</em> which is designed
+specifically to help you edit your UV textures and images quickly and
+easily in either the Image Editor or the 3D Viewport.
+Since a UV texture is just a special-purpose image,
+you can also use any external paint program, like GIMP or Krita.</p>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_texture-paint_introduction_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_texture-paint_introduction_example.png" style="width: 430px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Texture painting in Blender.</span></p>
+</figcaption>
+</figure>
+<p>Since a mesh can have layers of UV textures, there may be many images that color the mesh.
+However, each UV texture only has one image.</p>
+<p><em>Texture Paint</em> works in both a 3D Viewport and the Image Editor.
+In the 3D Viewport in Texture Paint Mode, you paint directly on the mesh by projecting onto the UVs.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Memory Optimization</p>
+<p><em>Texture Paint</em> is fast and responsive when working in the 3D Viewport and
+when your image is sized as a square where the side lengths are a power of two,
+e.g. 256×256, 512×512, 1024×1024, etc.</p>
+</div>
+<section id="getting-started">
+<h2>Getting Started</h2>
+<p>The object to be painted on must first be <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/introduction.html" data-mp="modeling/meshes/uv/unwrapping/introduction.html"><span class="doc">unwrapped</span></a>.
+UVs can be added traditionally, with standard <a class="reference internal" href="?p=modeling/meshes/editing/uv.html" data-mp="modeling/meshes/editing/uv.html"><span class="doc">Unwrapping Tools</span></a>,
+or by adding <a class="reference internal" href="?p=sculpt_paint/texture_paint/tool_settings/texture_slots.html#bpy-ops-paint-add-simple-uvs" data-mp="sculpt_paint/texture_paint/tool_settings/texture_slots.html"><span class="std std-ref">Simple UVs</span></a> in Texture Paint mode.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When no UV layers can be detected, Blender will display a warning message.</p>
+</div>
+<p>Once you have unwrapped your model to a UV map, you can begin the texturing process.
+To use texture paint you may do any of the following:</p>
+<ul class="simple">
+<li><p>Activate the Texture Paint workspace. Here the 3D Viewport has the Texture Paint Mode enabled
+and the Image Editor is already switched to Paint mode.</p></li>
+<li><p>In the 3D Viewport, select Texture Paint Mode from the mode selector in the header,
+and you can paint directly onto the mesh.</p></li>
+<li><p>In the Image Editor, switch the mode to Paint (shown in the image to the right).</p></li>
+</ul>
+<figure class="align-right" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_texture-paint_introduction_paint-mode.png" />
+<figcaption>
+<p><span class="caption-text">Enabling Paint mode.</span></p>
+</figcaption>
+</figure>
+<p>Once you enable Texture Painting, your mouse becomes a brush.
+As soon as you enable Texture Painting or switch to Texture Paint Mode,
+different tools become available in the Toolbar.</p>
+<p>In the Image Editor, you paint on a flat canvas that is wrapped around the mesh using UV coordinates.
+Any changes made in the Image Editor show up immediately in the 3D Viewport, and vice versa.</p>
+<p>To work with the UV layout (for example, to move coordinates) you must use the <a class="reference internal" href="?p=editors/uv/index.html" data-mp="editors/uv/index.html"><span class="doc">UV Editor</span></a>.</p>
+<p>A full complement of brushes and colors can be selected from the Sidebar region in the Image Editor.
+Brush changes made in either panel are immediately reflected in the other panel.
+However, the modified texture will <strong>not</strong> be saved automatically;
+you must explicitly do so with <a class="reference internal" href="?p=editors/image/editing.html#bpy-ops-image-save" data-mp="editors/image/editing.html"><span class="std std-ref">Save Image</span></a>.</p>
+</section>
+<section id="texture-preview">
+<h2>Texture Preview</h2>
+<p>If your texture is already used to color, bump map, displace, alpha-transparent, etc.,
+a surface of a model in your scene (in other technical words,
+is mapped to some aspect of a texture via a texture channel using UV as a map input),
+you can see the effects of your painting in the context of your scene as you paint.</p>
+<p>To do this, set up side-by-side areas, one Area in 3D Viewport set to <em>Texture</em> shading option,
+and in the second Area the Image Editor loaded with your image.
+Position the 3D Viewport to show the object that is UV-mapped to the loaded image.
+In the image to the right, the texture being painted is mapped to the “Normal” attribute,
+and is called “bump mapping”, where the grayscale image is used to make the flat surface appear bumpy.
+See Texture Mapping Output for more information on bump mapping.</p>
+</section>
+<section id="saving">
+<h2>Saving</h2>
+<p>If the header menu item Image has an asterisk next to it
+means that the image has been changed, but not saved.
+Use <a class="reference internal" href="?p=editors/image/editing.html#bpy-ops-image-save" data-mp="editors/image/editing.html"><span class="std std-ref">Save Image</span></a> or <a class="reference internal" href="?p=editors/image/editing.html#bpy-ops-image-save-as" data-mp="editors/image/editing.html"><span class="std std-ref">Save Image As</span></a>
+to save your work with a different name or overwrite the original image.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>UV Textures</p>
+<p>Since images used as UV textures are functionally different from other images,
+you should keep them in a directory separate from other images.</p>
+</div>
+<p>The image format for saving is independent of the format for rendering.
+The format for saving a UV image is selected in the header of the File Browser,
+and defaults to <code class="docutils literal notranslate"><span class="pre">PNG</span></code> (<code class="docutils literal notranslate"><span class="pre">.png</span></code>).</p>
+<p>If Packing is enabled in the File Browser’s header, or if you <a class="reference internal" href="?p=editors/image/editing.html#bpy-ops-image-pack" data-mp="editors/image/editing.html"><span class="std std-ref">manually pack</span></a>,
+saving your images to a separate file is not necessary.</p>
+</section>
+<section id="using-an-external-image-editor">
+<h2>Using an External Image Editor</h2>
+<p>If you use an external program to edit your UV texture, you must:</p>
+<ol class="arabic simple">
+<li><p>Run that paint program (GIMP, Krita, etc.).</p></li>
+<li><p>Load the image or create a new one.</p></li>
+<li><p>Change the image.</p></li>
+<li><p>And re-save it within that program.</p></li>
+<li><p>Back in Blender, you reload the image in the Image Editor.</p></li>
+</ol>
+<p>You want to use an external program if you have teams of people using different programs
+that are developing the UV textures, or if you want to apply any special effects
+that Texture Paint does not feature, or if you are much more familiar with
+your favorite paint program.</p>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="uv-overlap">
+<h3>UV Overlap</h3>
+<p>In general overlapping UVs are not supported (as with texture baking).</p>
+<p>However, this is only a problem when a single brush stroke paints onto multiple faces
+that share a texture.</p>
+</section>
+<section id="perspective-view-faces-behind-the-view">
+<h3>Perspective View &amp; Faces Behind the View</h3>
+<p>When painting onto a face which is partially behind the view (in perspective mode),
+the face cannot be painted on.
+To avoid this, zoom out or use an orthographic viewport.</p>
+</section>
+<section id="perspective-view-low-poly">
+<h3>Perspective View &amp; Low Poly</h3>
+<p>When painting onto a face in perspective mode onto a low-poly object with
+normals pointing away from the view, painting may fail; to workaround disable
+the <a class="reference internal" href="?p=sculpt_paint/brush/falloff.html#bpy-types-imagepaint-use-normal-falloff" data-mp="sculpt_paint/brush/falloff.html"><span class="std std-ref">Normal Falloff</span></a> option in the stroke settings.</p>
+<p>Typically this happens when painting onto the side of a cube
+(see <a class="reference external" href="https://projects.blender.org/blender/blender/issues/34665" target="_blank" rel="noopener">Blender bug #34665</a>).</p>
+</section>
+</section>
+</section>

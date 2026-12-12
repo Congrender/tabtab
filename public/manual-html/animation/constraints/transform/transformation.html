@@ -1,0 +1,159 @@
+<section id="transformation-constraint">
+<span id="bpy-types-transformconstraint"></span><span id="index-0"></span><h1>Transformation Constraint</h1>
+<p>This constraint is more complex and versatile than the other “transform” constraints.
+It lets you set the location, rotation or scale of an object/bone based on the
+location, rotation or scale of another, mixing and matching axes as you see fit.
+An example could be to set a gear’s X rotation based on the Y coordinate of
+a rail next to it.</p>
+<p>The constraint works with input and output value ranges, one for each axis.
+It first clamps the input value to the <em>Map From</em> range, then offsets and scales it
+to the corresponding <em>Map To</em> range. This lets you, say, map a Y coordinate
+in the range (-3m, 3m) to an X rotation in the range (0, 180°).</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_transformation_panel.png" />
+<figcaption>
+<p><span class="caption-text">Transformation constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The object or bone to retrieve the transformation from.</p>
+</dd>
+<dt>Extrapolate</dt><dd><p>By default, the input and output values are clamped to the <em>Min/Max</em> values.
+When you enable <em>Extrapolate</em>, they’re allowed to go beyond these limits.
+This is illustrated with the graphs below, where the X axis represents the input
+(<em>Map From</em> set to <em>Min</em> = 1 and <em>Max</em> = 4) and the Y axis represents the output
+(<em>Map To</em> set to <em>Min</em> = 1 and <em>Max</em> = 2).</p>
+<div class="table-wrapper docutils container" id="id2">
+<span id="fig-constraints-transformation-extrapolate"></span><span id="fig-constraints-transformation-extrapolate"></span><table class="docutils align-default" id="id2">
+<caption><span class="caption-text">The Extrapolate option.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_transformation_extrapolate-1.png" />
+<figcaption>
+<p><span class="caption-text">Extrapolate disabled: the output values are limited to the Map To range.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_transformation_extrapolate-2.png" />
+<figcaption>
+<p><span class="caption-text">Extrapolate enabled: the output values can extend beyond the limits.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-space" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target/Owner</span></a></dt><dd><p>The spaces for retrieving the transformation from the target and for applying it to the owner.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+<section id="map-from">
+<h3>Map From</h3>
+<p>The transformation to read from the <em>Target</em>.</p>
+<dl>
+<dt>Location, Rotation, Scale</dt><dd><p>The type of transformation to read.</p>
+</dd>
+<dt>Mode <span class="guilabel">Rotation</span></dt><dd><p>The type of rotation to use, including different <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> orders,
+<a class="reference internal" href="?p=glossary/index.html#term-Quaternion" data-mp="glossary/index.html"><span class="xref std std-term">Quaternion</span></a>, and other <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-variables-rotation-modes" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Rotation Channel Modes</span></a>.
+Defaults to using the <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> order of the constraint owner.</p>
+<p>In the <em>Quaternion</em> mode, the channels are converted to weighted angles in the same way as
+the swing angles of the <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-variables-rotation-modes" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Swing and X/Y/Z Twist</span></a> modes.</p>
+</dd>
+<dt>X/Y/Z Min, Max</dt><dd><p>The input value range for each axis.</p>
+</dd>
+</dl>
+</section>
+<section id="map-to">
+<h3>Map To</h3>
+<p>The transformation to apply to the owner.</p>
+<dl>
+<dt>Location, Rotation, Scale</dt><dd><p>The type of transformation to apply.</p>
+</dd>
+<dt>Order <span class="guilabel">Rotation</span></dt><dd><p>Which <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> order to use. Defaults to the order of the constraint owner.</p>
+</dd>
+<dt>X/Y/Z Source Axis</dt><dd><p>For each of the three output axes, lets you choose the input axis that it should take
+its value from. You can select the same input axis multiple times.</p>
+</dd>
+<dt>Min, Max</dt><dd><p>The output value range for each axis.</p>
+</dd>
+<dt>Mix</dt><dd><p>Specifies how the result of the constraint is combined with the existing transformation.
+The set of available choices varies based on the type of transformation.</p>
+<dl class="simple">
+<dt>Replace</dt><dd><p>The result of the constraint replaces the existing transformation.</p>
+</dd>
+<dt>Multiply <span class="guilabel">Scale</span></dt><dd><p>The new values are multiplied with the existing axis values.</p>
+</dd>
+<dt>Add <span class="guilabel">Location</span> <span class="guilabel">Rotation</span></dt><dd><p>The new values are added to the existing axis values.</p>
+</dd>
+<dt>Before Original <span class="guilabel">Rotation</span></dt><dd><p>The new rotation is added before the existing rotation, as if it were applied to
+a parent of the constraint owner.</p>
+</dd>
+<dt>After Original <span class="guilabel">Rotation</span></dt><dd><p>The new rotation is added after the existing rotation, as if it were applied to
+a child of the constraint owner.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><p>For historical reasons, the <em>Mix</em> mode defaults to <em>Add</em> for location and rotation,
+and <em>Replace</em> for scale.</p></li>
+<li><p>When using the rotation of the target as input,
+whatever the real values are, the constraint will always “take them back” into the (-180 to 180) range.
+E.g. if the target has a rotation of 420 degrees around its X axis,
+the values used as <em>X</em> input by the constraint will be:</p>
+<p><span class="math notranslate nohighlight">\(((420 + 180) modulo 360) - 180 = 60 - 180 = -120\)</span></p>
+<p>As such, this constraint is not really suited for transforming an object based on a gear’s rotation.
+Rotating a gear based on an object’s transformation works fine, however.</p>
+</li>
+<li><p>Similarly, when using the scale transform properties of the target as input,
+whatever the real values are, the constraint will always take their absolute values (i.e. invert negative ones).</p></li>
+<li><p>When a <em>Min</em> value is higher than its corresponding <em>Max</em> one,
+both are considered equal to the <em>Max</em> one. This means you cannot create “reversed” mappings.</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>In the following example, we add a constraint to a gear that sets its X rotation based on the
+Y position of a rail:</p>
+<ul class="simple">
+<li><p>Target: Rail object</p></li>
+<li><p>Map From: Location</p>
+<ul>
+<li><p>Y Min: -3m</p></li>
+<li><p>Y Max: 3m</p></li>
+</ul>
+</li>
+<li><p>Map To: Rotation</p>
+<ul>
+<li><p>X Source Axis: Y</p></li>
+<li><p>X Min: 0°</p></li>
+<li><p>X Max: 180°</p></li>
+</ul>
+</li>
+</ul>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_example_before.png" />
+<figcaption>
+<p><span class="caption-text">Before moving the rail.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_transform_example_after.png" />
+<figcaption>
+<p><span class="caption-text">After moving the rail.</span></p>
+</figcaption>
+</figure>
+<p>By default, the gear will stop rotating if the rail goes outside the (-3m, 3m) range.
+You can enable <em>Extrapolate</em> to change this.</p>
+</section>
+</section>

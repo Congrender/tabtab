@@ -1,0 +1,140 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>A <em>Keyframe</em> is simply a marker of time which stores the value of a property.</p>
+<p>For example, a Keyframe might define that the horizontal position of a cube is at 3 m on frame 1.</p>
+<p>The purpose of a Keyframe is to allow for interpolated animation, meaning, for example,
+that the user could then add another key on frame 10, specifying the cube’s horizontal position at 20 m,
+and Blender will automatically determine the correct position of the cube for all the frames between frame 1 and 10
+depending on the chosen interpolation method (e.g. Linear, Bézier, Quadratic, etc.).</p>
+<p>An overview of existing keyframes can be seen via the <a class="reference internal" href="?p=editors/dope_sheet/index.html" data-mp="editors/dope_sheet/index.html"><span class="doc">Dope Sheet</span></a> editor.</p>
+<section id="visualization">
+<h2>Visualization</h2>
+<p>There are some important visualization features in the 3D Viewport that can help animation.</p>
+<p>When the current frame is a keyframe for the current active object, the name of this object
+(shown in the upper left corner of the 3D Viewport) turns yellow.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_visualization.png" />
+<figcaption>
+<p><span class="caption-text">Top: Current frame is a keyframe for Cube. Bottom: Current frame isn’t a keyframe.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="interpolation">
+<h2>Interpolation</h2>
+<p>Keyframe interpolation is represented and controlled by
+<a class="reference internal" href="?p=editors/graph_editor/fcurves/introduction.html" data-mp="editors/graph_editor/fcurves/introduction.html"><span class="doc">animation curves</span></a>,
+also known as <a class="reference internal" href="?p=glossary/index.html#term-F-Curve" data-mp="glossary/index.html"><span class="xref std std-term">F-Curves</span></a>. These curves can be viewed and modified
+via the <a class="reference internal" href="?p=editors/graph_editor/index.html" data-mp="editors/graph_editor/index.html"><span class="doc">Graph Editor</span></a>.</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_curves.png" />
+<figcaption>
+<p><span class="caption-text">Constant, Linear, Quadratic and Bézier interpolation, with Linear extrapolation.</span></p>
+</figcaption>
+</figure>
+<p>The X axis of the curve corresponds to time, while Y represents the value of the property.
+Keyframes themselves define points of the curve, while interpolation is controlled by additional parameters.</p>
+<p>The <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-interpolation" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">Interpolation Mode</span></a> is the main setting
+that specifies for each keyframe how the curve is interpolated from that key to
+the next one. There are a number of modes with fixed shapes,
+e.g. <em>Constant</em>, <em>Linear</em>, <em>Quadratic</em> etc, and a free form <em>Bézier</em> mode.</p>
+<p><a class="reference internal" href="?p=editors/graph_editor/channels/editing.html#editors-graph-fcurves-settings-extrapolation" data-mp="editors/graph_editor/channels/editing.html"><span class="std std-ref">Extrapolation</span></a> specifies how
+the curve extends before the first, and after the last keyframe.
+The main available choices are <em>Constant</em> and <em>Linear</em>;
+it is also possible to configure the curve to loop.</p>
+<p><em>Bézier</em> interpolation is controlled by handles, which have
+a <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-handles" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">handle type</span></a> and position.
+The position of <em>Free</em> and <em>Aligned</em> handles must be set manually from the Graph editor,
+while <em>Vector</em>, <em>Automatic</em> and <em>Auto Clamped</em> handles are computed automatically from
+keyframe values.</p>
+<p>Interpolation, Extrapolation and Handle Type can also be changed from
+the <a class="reference internal" href="?p=editors/dope_sheet/index.html" data-mp="editors/dope_sheet/index.html"><span class="doc">Dope Sheet</span></a> editor.</p>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_sidebar_curve_auto-smoothing.png" />
+<figcaption>
+<p><span class="caption-text">Handle smoothing modes. Red: <em>None</em>, Green: <em>Continuous Acceleration</em>.</span></p>
+</figcaption>
+</figure>
+<p>The method how the three automatic handle types are computed is controlled by
+the per-curve <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#bpy-types-fcurve-auto-smoothing" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">Auto Handle Smoothing</span></a> setting.
+The <em>None</em> mode resembles how most other software works and only considers the values
+of the immediately adjacent keys. The <em>Continuous Acceleration</em> mode considers the shape
+of the whole curve, which produces smoother results out of the box, but means that changes
+in one key affect interpolation over a larger section of the curve; it also tends to
+overshoot more with <em>Automatic</em> handles.</p>
+</section>
+<section id="keyframe-types">
+<span id="keyframe-type"></span><h2>Keyframe Types</h2>
+<p>For visually distinguishing regular keyframes from different animation events or
+states (extremes, breakdowns, or other in-betweens)
+there is the possibility of applying different colors on them for visualization.</p>
+<figure class="align-right" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_types.webp" />
+<figcaption>
+<p><span class="caption-text">Left: not selected; Right: selected.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Keyframe (white / yellow diamond)</dt><dd><p>Normal keyframe.</p>
+</dd>
+<dt>Breakdown (small cyan diamond)</dt><dd><p>Breakdown state. e.g. for transitions between key poses.</p>
+</dd>
+<dt>Moving Hold (dark gray / orange diamond)</dt><dd><p>A keyframe that adds a small amount of motion around a holding pose.
+In the Dope Sheet it will also display a bar between them.</p>
+</dd>
+<dt>Extreme (big pink diamond)</dt><dd><p>An ‘extreme’ state, or some other purpose as needed.</p>
+</dd>
+<dt>Jitter (tiny green diamond)</dt><dd><p>A filler or baked keyframe for keying on ones, or some other purpose as needed.</p>
+</dd>
+<dt>Generated (dark diamond)</dt><dd><p>A key generated by some tool, for example <a class="reference internal" href="?p=editors/3dview/animation/copy_global_transform.html#bpy-types-toolsettings-anim-fix-to-cam" data-mp="editors/3dview/animation/copy_global_transform.html"><span class="std std-ref">Copy Global Transform: Fix to
+Camera</span></a>. This keyframe type indicates
+to Blender and add-ons that it is safe to remove and re-generate them, so be
+careful when manually marking your hand-made animation with this type.</p>
+</dd>
+</dl>
+</section>
+<section id="handles-interpolation-mode-display">
+<span id="keyframe-handle-display"></span><h2>Handles &amp; Interpolation Mode Display</h2>
+<p>Dope Sheet can display the Bézier handle type associated with the keyframe,
+and mark segments with non-Bézier interpolation.
+This facilitates basic editing of interpolation without the use of the Graph Editor.</p>
+<p>The icon shape represents the type of the <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-handles" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">Bézier Handles</span></a>
+belonging to the keyframe.</p>
+<figure class="align-right" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_keyframes_introduction_interpolation.png" />
+<figcaption>
+<p><span class="caption-text">From top: summary, Bézier, linear.</span></p>
+</figcaption>
+</figure>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Circle</p></td>
+<td><p>Auto Clamped (default)</p></td>
+</tr>
+<tr class="row-even"><td><p>Circle With Dot</p></td>
+<td><p>Automatic</p></td>
+</tr>
+<tr class="row-odd"><td><p>Square</p></td>
+<td><p>Vector</p></td>
+</tr>
+<tr class="row-even"><td><p>Clipped Diamond</p></td>
+<td><p>Aligned</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diamond</p></td>
+<td><p>Free</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the handles of a keyframe have different types,
+or in case of summary rows representing multiple curves,
+out of the available choices the icon that is furthest down the list is used.
+This means that if a grouped row uses a circle icon,
+it is guaranteed that none of the grouped channels have a non-auto key.</p>
+<p>Horizontal green lines mark the use of
+non-Bézier <a class="reference internal" href="?p=editors/graph_editor/fcurves/properties.html#editors-graph-fcurves-settings-interpolation" data-mp="editors/graph_editor/fcurves/properties.html"><span class="std std-ref">Interpolation</span></a>.
+The line is dimmed in summary rows if not all grouped channels have the same interpolation.</p>
+<p>Display of this information can be disabled via the <em>Show Handles and Interpolation</em>
+option of the Dope Sheet’s <a class="reference internal" href="?p=editors/dope_sheet/navigating.html#dope-sheet-view-menu" data-mp="editors/dope_sheet/navigating.html"><span class="std std-ref">View Menu</span></a>.</p>
+</section>
+</section>

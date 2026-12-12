@@ -1,0 +1,95 @@
+<section id="fields">
+<span id="index-0"></span><h1>Fields</h1>
+<p>Fundamentally, a field is a function: a set of instructions that can transform an arbitrary number
+of inputs into a single output. A field’s result can then be calculated many times with different input data.
+They are used all over geometry nodes to allow calculations that have different results
+for every element (mesh vertices, faces, etc.).</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_fields_title.png" />
+<figcaption>
+<p><span class="caption-text">A field input to a node.</span></p>
+</figcaption>
+</figure>
+<p>For example, in the figure above, the field connected to the “Set Position” node
+depends on two inputs, <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/position.html" data-mp="modeling/geometry_nodes/geometry/read/position.html"><span class="doc">Position</span></a> and
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">Index</span></a>, and transforms them into
+a vector using a single instruction.</p>
+<section id="field-visualization">
+<h2>Field Visualization</h2>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_fields_visualization.webp" />
+</figure>
+<p>If a node connection is coming from a field socket, it will be drawn as a dashed line.
+Otherwise, it will be drawn as a solid line instead.</p>
+<p>If you make the mistake of connecting a non-field socket to a field socket,
+the connection will be drawn as a solid red line indicating that there is an error.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Often it is desired to extract a single value from a field. While it doesn’t
+make sense conceptually to simply change a field into a single value,
+the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/sample/sample_index.html" data-mp="modeling/geometry_nodes/geometry/sample/sample_index.html"><span class="doc">Sample Index Node</span></a> or the
+<a class="reference internal" href="?p=modeling/geometry_nodes/attribute/attribute_statistic.html" data-mp="modeling/geometry_nodes/attribute/attribute_statistic.html"><span class="doc">Attribute Statistic Node</span></a> can
+be used to retrieve a single value from a field evaluated on a geometry.</p>
+</div>
+</section>
+<section id="node-types">
+<span id="field-node-types"></span><h2>Node Types</h2>
+<p>Nodes can be separated into two categories: data flow nodes that usually pass geometry,
+and field nodes that operate on data per-element. Field nodes can be input nodes that
+bring geometry data into the node tree, or function nodes that operate on that data.</p>
+<section id="data-flow-nodes">
+<h3>Data Flow Nodes</h3>
+<p>Nodes with a geometry input and a geometry output will almost always be data flow nodes.
+Meaning that they actually change geometry data that will be outputted from the Geometry Nodes modifier.</p>
+</section>
+<section id="function-nodes">
+<h3>Function Nodes</h3>
+<p>Nodes with diamond socket inputs and outputs are field nodes, and resemble the instructions
+that will be evaluated by data flow nodes. Examples of function nodes are the math nodes
+and also more complex nodes like the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/sample/geometry_proximity.html" data-mp="modeling/geometry_nodes/geometry/sample/geometry_proximity.html"><span class="doc">Geometry Proximity Node</span></a>.</p>
+</section>
+<section id="input-nodes">
+<h3>Input Nodes</h3>
+<p>Input nodes provide data to the field evaluation process. By themselves, they mean nothing; they
+must be evaluated within the context of a data flow node (geometry) to actually output a value.
+Examples of input nodes are the built-in attribute input nodes like
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/position.html" data-mp="modeling/geometry_nodes/geometry/read/position.html"><span class="doc">Position</span></a> and
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/id.html" data-mp="modeling/geometry_nodes/geometry/read/id.html"><span class="doc">ID</span></a>, but also selection nodes like
+<a class="reference internal" href="?p=modeling/geometry_nodes/curve/read/endpoint_selection.html" data-mp="modeling/geometry_nodes/curve/read/endpoint_selection.html"><span class="doc">Endpoint Selection</span></a>.</p>
+<p>Field inputs may also come from other nodes that process geometry like
+the <a class="reference internal" href="?p=modeling/geometry_nodes/point/distribute_points_on_faces.html" data-mp="modeling/geometry_nodes/point/distribute_points_on_faces.html"><span class="doc">Distribute Points on Faces</span></a>,
+in the form of <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#anonymous-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">Anonymous Attributes</span></a>.</p>
+</section>
+</section>
+<section id="field-context">
+<span id="id1"></span><h2>Field Context</h2>
+<p>All field nodes work in the context of the data flow node they are connected to.
+The context usually consists of a geometry component type and an attribute domain,
+so it determines what data is retrieved from input nodes.</p>
+<p>One common misunderstanding is that the same field node tree used in multiple places will
+output the same data. This is not necessarily true, because the field node tree will be evaluated
+for every data flow node, potentially retrieving data from a different or changed geometry.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_fields_flow-1.png" />
+</figure>
+<p>Here, the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/write/set_position.html" data-mp="modeling/geometry_nodes/geometry/write/set_position.html"><span class="doc">Set Position</span></a> node’s
+input field is evaluated once. To evaluate the field, the node traverses
+backwards to retrieve the inputs from the field input nodes.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_fields_flow-2.png" />
+</figure>
+<p>When a second Set Position node is added, the same field node tree is evaluated twice, once for each data flow node.
+At the second Set Position node, the results will be different since its geometry input will already have
+the changed position from the first node.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_fields_flow-3.png" />
+</figure>
+<p>However, often it’s necessary to use the same field values even after changing the geometry.
+The <a class="reference internal" href="?p=modeling/geometry_nodes/attribute/capture_attribute.html" data-mp="modeling/geometry_nodes/attribute/capture_attribute.html"><span class="doc">Capture Attribute Node</span></a> evaluates a field, copying
+the result to an <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#anonymous-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">anonymous attribute</span></a> on the geometry.</p>
+<p>Here, a Capture Attribute node stores a copy of the initial position.
+Notice that evaluating the field input of the Capture Attribute node is an entirely
+different step. Later on, the input fields to the Set Position nodes don’t use
+the actual position, but the anonymous attribute copy of it.</p>
+</section>
+</section>

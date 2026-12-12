@@ -1,0 +1,60 @@
+<section id="custom-force">
+<span id="index-0"></span><h1>Custom Force</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Custom Force node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeCustomForce.webp" />
+</figure>
+<p>Apply a custom force to simulated geometry.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Mode</dt><dd><p>How the force field is defined.</p>
+<dl class="field-list">
+<dt class="field-odd">Field<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Define the force with a vector field and transformation spaces.</p>
+<p>Transformation spaces can be:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Custom Space<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Defined by a matrix input.</p>
+</dd>
+<dt class="field-even">World Space<span class="colon">:</span></dt>
+<dd class="field-even"><p>Common world space.</p>
+</dd>
+<dt class="field-odd">Object Space<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transform of a given object.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Closure<span class="colon">:</span></dt>
+<dd class="field-even"><p>Compute the force vectors with a closure during the time step.</p>
+</dd>
+</dl>
+</dd>
+<dt>Selection <span class="guilabel">Field</span></dt><dd><p>Selection of points that the force is applied to.</p>
+</dd>
+<dt>Force <span class="guilabel">Field</span></dt><dd><p>The force vector at each point, defined in <em>Force Space</em>.</p>
+</dd>
+<dt>Geometry Space <span class="guilabel">Field</span></dt><dd><p>The space the geometry is transformed to before the field is evaluated.</p>
+</dd>
+<dt>Force Space <span class="guilabel">Field</span></dt><dd><p>The space in which the output vector is computed.</p>
+</dd>
+<dt>Closure <span class="guilabel">Closure</span></dt><dd><p>A closure that computes the force field on demand.</p>
+<p>It has a <em>Geometry</em> input and output, receiving the geometry to which the force is applied.
+The output geometry may be modified, but any changes are temporary and only used during field
+evaluation. The input geometry is in simulation space.</p>
+<p>It receives a <em>To World Transform</em> matrix which transforms from simulation space to world space.</p>
+<p>The closure must output a <em>Selection</em> boolean field defining the points to which force is applied
+as well as a <em>Force</em> vector field which defines the actual force vectors in simulation space.</p>
+</dd>
+<dt>Filter</dt><dd><p>Comma-separated list of tags to limit the effect of the force. The force is only applied to
+geometries that have at least one matching tag.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Force</dt><dd><p>Resulting effector bundle that should be stored in the simulation world.</p>
+</dd>
+</dl>
+</section>
+</section>

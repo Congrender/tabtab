@@ -1,0 +1,69 @@
+<section id="mix-shader">
+<span id="bpy-types-shadernodemixshader"></span><h1>Mix Shader</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Mix Shader node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeMixShader.webp" />
+</figure>
+<p>The <em>Mix Shader</em> node blends between two shaders based on a <em>Factor</em> value.
+When <em>Factor</em> is 0.0, only the first shader is visible; at 1.0, only the second.
+Values between produce a blend of both.</p>
+<p>This node is the central hub for most material layering workflows —
+it is used with the <a class="reference internal" href="?p=render/shader_nodes/input/fresnel.html" data-mp="render/shader_nodes/input/fresnel.html"><span class="doc">Fresnel</span></a> or
+<a class="reference internal" href="?p=render/shader_nodes/input/layer_weight.html" data-mp="render/shader_nodes/input/layer_weight.html"><span class="doc">Layer Weight</span></a> nodes to create
+angle-dependent materials (plastic coatings, glass, edge effects), with textures
+to mix surface details, or with vertex colors and masks for game-ready assets.</p>
+<p>For mixing colors rather than shaders, use the
+<a class="reference internal" href="?p=render/shader_nodes/color/mix.html" data-mp="render/shader_nodes/color/mix.html"><span class="doc">Mix Node</span></a> instead.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Shader</dt><dd><p>Standard shader input. The node provides two shader inputs:
+the top socket is the first shader (visible when <em>Factor</em> is 0.0),
+the bottom socket is the second shader (visible when <em>Factor</em> is 1.0).</p>
+</dd>
+<dt>Factor</dt><dd><p>Blend weight in the range 0.0 to 1.0. Controls the visibility of each shader:
+0.0 shows only the first shader, 1.0 shows only the second.
+Typically driven by a Fresnel, Layer Weight, texture, or vertex color node.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>This node has no properties.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Shader</dt><dd><p>Standard shader output. Connect this to the <em>Surface</em> input of a <em>Material Output</em> node.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_mix_example.jpg" />
+<figcaption>
+<p><span class="caption-text">A mix of a glossy and a diffuse shader makes a nice ceramic material.</span></p>
+</figcaption>
+</figure>
+<section id="common-factor-sources">
+<h3>Common Factor Sources</h3>
+<p>The <em>Factor</em> input can be driven by many different nodes, each producing a different visual result:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=render/shader_nodes/input/fresnel.html" data-mp="render/shader_nodes/input/fresnel.html"><span class="doc">Fresnel</span></a> — creates angle-dependent mixing
+where the second shader dominates at grazing angles. Ideal for glossy coatings and glass.</p></li>
+<li><p><a class="reference internal" href="?p=render/shader_nodes/input/layer_weight.html" data-mp="render/shader_nodes/input/layer_weight.html"><span class="doc">Layer Weight</span></a> — offers both Fresnel
+(IOR-based) and Facing (geometric) weight outputs with a simpler 0.0–1.0 input range.</p></li>
+<li><p><em>Image Texture</em> or <em>Noise Texture</em> — drives the mix with grayscale values,
+creating textured transitions or procedural wear effects.</p></li>
+<li><p><em>Vertex Color</em> or <em>Attribute</em> — enables per-vertex control of material blending,
+commonly used in game assets for terrain blending or damage maps.</p></li>
+</ul>
+<p>Mixing shaders can increase render noise compared to a single shader
+because Cycles uses the <em>Factor</em> to probabilistically select which shader
+to evaluate for each ray. For simple color blending (e.g. combining two
+colors for the same roughness), use a <a class="reference internal" href="?p=render/shader_nodes/color/mix.html" data-mp="render/shader_nodes/color/mix.html"><span class="doc">Mix Node</span></a>
+to blend colors before feeding them into a single BSDF — this is often more
+efficient and produces less noise.</p>
+</section>
+</section>
+</section>

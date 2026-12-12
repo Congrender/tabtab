@@ -1,0 +1,107 @@
+<section id="mesh-bevel-node">
+<span id="bpy-types-geometrynodemeshbevel"></span><span id="index-0"></span><h1>Mesh Bevel Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Mesh Bevel node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMeshBevel.webp" />
+</figure>
+<p>The <em>Mesh Bevel Node</em> allows you to bevel edges or vertices of a Mesh geometry.
+This node is very similar to the <a class="reference internal" href="?p=modeling/modifiers/generate/bevel.html" data-mp="modeling/modifiers/generate/bevel.html"><span class="doc">Bevel modifier</span></a> but
+with some differences to fit better with the Geometry Nodes way of doing things.
+Some modifier options are omitted because they can be done with external helper node groups.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Mesh</dt><dd><p>Standard mesh input.</p>
+</dd>
+<dt>Selection</dt><dd><p>A selection of which edges to bevel (if Affect Kind is Edges)
+or which vertices to bevel (if Affect Kind is Vertices).</p>
+</dd>
+<dt>Affect Kind</dt><dd><dl class="field-list">
+<dt class="field-odd">Edges<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Selected edges will be beveled.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only manifold edges (i.e., those attached to exactly two faces) will be beveled.</p>
+</div>
+</dd>
+<dt class="field-even">Vertices<span class="colon">:</span></dt>
+<dd class="field-even"><p>Selected vertices will be beveled.</p>
+</dd>
+</dl>
+</dd>
+<dt>Start Left Offset</dt><dd><p>The perpendicular offset into the left face of the beveled edge where the left side of the bevel starts.
+The left face is the one on your left if you stand on the edge’s origin, on the positive face normal side.
+Available when edge beveling.</p>
+</dd>
+<dt>Start Right Offset</dt><dd><p>Similar to Start Left Offset, but for the start of the right side of the edge bevel.
+Available when edge beveling.</p>
+</dd>
+<dt>End Left Offset</dt><dd><p>Similar to the Start Left Offset, but for the end of the left side of the edge bevel.
+Available when edge beveling.</p>
+</dd>
+<dt>End Right Offset</dt><dd><p>Similar to the Start Left Offset, but for the end of the right side of the edge bevel.
+Available when edge beveling.</p>
+</dd>
+<dt>Offset</dt><dd><p>The amount to slide along an edge away from a beveled vertex. Available when vertex beveling.</p>
+</dd>
+<dt>Miter</dt><dd><p>A selection of which beveled edges should get a miter connection between it and
+the next counter-clockwise beveled edge attached to its vertex (at each end).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the bevel modifier, there is a choice between <em>Sharp</em>, <em>Arc</em>, and <em>Patch</em> miters,
+with separate choices for <em>inner</em> and <em>outer</em> miters, and these choices apply globally.
+In this bevel node, all inner miters, if selected, are <em>Arc</em>,
+and all outer miters, if selected, are <em>Patch</em>.</p>
+</div>
+</dd>
+<dt>Spread</dt><dd><p>The amount used to spread vertices apart, on inner miters.</p>
+</dd>
+<dt>Segments</dt><dd><p>The number of edge loops added along a beveled edge’s face (if edge beveling),
+or the number of vertices added on the lines between edges (if vertex beveling).</p>
+</dd>
+<dt>Shape</dt><dd><p>The shape of the bevel, from concave to convex. It has no effect if Segments is less than 2.</p>
+</dd>
+<dt>Profile</dt><dd><p>This input, when attached to a curve, says to use the curve instead of concave or convex
+shape that is usually used on edge bevels.
+The curve should be in the XY plane (i.e., z=0), and should go from (x=0,y=1) to (x=1,y=0).
+The curve will get divided into a number of pieces given by the Segments input.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>Standard geometry output.</p>
+</dd>
+<dt>Vertex Face</dt><dd><p>A boolean field indicating the “vertex mesh faces”.
+These are the new faces that form around a bevel-invovled vertex,
+both for edge beveling and vertex beveling.</p>
+</dd>
+<dt>Edge Face</dt><dd><p>A boolean field indicating the “edge mesh faces”.
+These are the new faces that go along the length of beveled edges, when edge beveling.
+There are no edge mesh faces when vertex beveling.</p>
+</dd>
+<dt>Outer Edge</dt><dd><p>A boolean field indicating the new edges that are on the outside of the faces making
+up a beveled edge.
+If there is only 1 segment then these will just be the two edges of the beveled face quad
+that go along the original faces.
+If there is more than 1 segment then the inner edges between those two outer edges are skipped.</p>
+</dd>
+<dt>Mid Edge</dt><dd><p>A boolean field indicating the edge that goes down the middle of the “edge mesh faces”.
+There is only a Mid Edge if there are 2 or more segments.
+If the number of segments is odd then there isn’t an exact middle, so the mid edge is rounded
+down from the middle.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>A number of controls are available in the bevel modifier but not in the bevel node.
+Most of these controls can be achieved by adding nodes in front of the inputs or after the outputs.</p>
+<p>For example, to apply the <em>Angle Limit Method</em> control, we can make use of an <em>Edge Angle</em> node
+to measure the angle between the two faces attached to a manifold edge, and then compare that
+to a desired threshold and use the result of that comparison to select the edges to bevel.</p>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Angle Limit example." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMeshBevel_example.webp" />
+</figure>
+</section>
+</section>

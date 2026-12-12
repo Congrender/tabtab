@@ -1,0 +1,66 @@
+<section id="prune-grid-node">
+<span id="bpy-types-geometrynodegridprune"></span><span id="index-0"></span><h1>Prune Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Prune Grid node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridPrune.webp" />
+</figure>
+<p>The <em>Prune Grid</em> node optimizes the storage of a voxel grid by collapsing
+uniform regions into coarser tiles or inner nodes, reducing memory usage and
+improving performance.</p>
+<p>This node performs the inverse operation of the
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/voxelize_grid.html" data-mp="modeling/geometry_nodes/volume/operations/voxelize_grid.html"><span class="doc">Voxelize Grid</span></a> node.
+While voxelization expands sparse tiles into dense voxels, pruning
+detects large uniform areas and replaces them with more compact representations.
+This is especially useful after operations that create large
+regions of constant values, such as filling, clipping, or thresholding.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input grid to optimize.</p>
+</dd>
+<dt>Mode</dt><dd><p>The pruning method used to simplify the grid structure:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Inactive<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Turns inactive voxels and tiles into inactive background tiles.
+This is the simplest mode and provides basic cleanup for grids with
+empty or unused regions.</p>
+</dd>
+<dt class="field-even">Threshold<span class="colon">:</span></dt>
+<dd class="field-even"><p>Collapses regions where all voxels have approximately the same value and
+active state (within a given tolerance threshold) into background tiles.
+This is useful for fog or scalar grids where smooth variations may leave
+near-uniform areas that can be simplified.</p>
+</dd>
+<dt class="field-odd">SDF<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Specialized mode for signed distance field (SDF) grids.
+Replaces inactive tiles with inactive nodes, providing faster and more
+targeted pruning without the need for threshold comparison.
+This mode is efficient for narrow-band SDFs that contain large interior
+or exterior regions of constant sign.</p>
+</dd>
+</dl>
+</dd>
+<dt>Threshold <span class="guilabel">Threshold</span></dt><dd><p>Voxels within a region are considered uniform if the difference between
+their values is less than this amount. Higher thresholds allow more
+aggressive simplification, while smaller values preserve finer details.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>,
+<em>Vector</em>).
+Must match the type of the input grid.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting grid with optimized storage. Uniform regions are collapsed
+into larger tiles or nodes, resulting in a more compact and efficient
+representation.</p>
+</dd>
+</dl>
+</section>
+</section>

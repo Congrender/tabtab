@@ -1,0 +1,87 @@
+<section id="freestyle">
+<span id="bpy-types-freestylesettings"></span><span id="bpy-types-viewlayer-use-freestyle"></span><h1>Freestyle</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ View Layer ‣ Freestyle</span></p>
+</dd>
+</dl>
+</div>
+<p>There is only one view map per view layer. It controls the edge detection parameters.
+Freestyle can be enabled/disabled per View Layer by toggling the checkbox in the panel header.</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_freestyle_view-layer_freestyle-panel.png" />
+<figcaption>
+<p><span class="caption-text">View Layer: Freestyle panel.</span></p>
+</figcaption>
+</figure>
+<dl id="bpy-types-freestylesettings-mode">
+<dt>Control Mode</dt><dd><p>Which detected edges are actually rendered, and how, can be controlled either through:</p>
+<dl class="field-list">
+<dt class="field-odd">Parameter Editor Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lines are rendered via parameters defined in a user-friendly interface
+to define and control Line Sets and line styles.</p>
+<p>A view map (hence a view layer) can have multiple Line Sets,
+and each line set is linked to one line style.</p>
+</dd>
+<dt class="field-even">Python Scripting Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lines are rendered via <a class="reference internal" href="?p=render/freestyle/python.html" data-mp="render/freestyle/python.html"><span class="doc">Python scripting</span></a>, powerful but complex.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-freestylesettings-use-view-map-cache">
+<dt>View Map Cache</dt><dd><p>An option to reuse a previously computed view map for subsequent rendering.
+The cache is automatically updated when the mesh geometry of the input 3D scene has been changed.</p>
+<p>This functionality offers a major performance boost for Freestyle animation rendering
+when the camera-space mesh geometry is static, as well as for repeated still renders
+with updates of line stylization options.</p>
+<p>Although the <em>View Map Cache</em> checkbox is a view layer option,
+the cache memory is shared by all view layers and scenes.
+This means that if Freestyle is used for two or more view layers
+(possibly in different scenes through the Compositor),
+then the cached view map for one view layer is replaced by a new view map
+for another view layer and hence no performance gain is expected.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylesettings-as-render-pass">
+<dt>As Render Pass</dt><dd><p>Freestyle lines will not immediately be visible on top of the render image.
+Instead, Freestyle lines are rendered as a <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Render Pass</span></a>
+which can be composited with the rendered image with an Alpha Over node.</p>
+</dd>
+</dl>
+<section id="edge-detection">
+<h2>Edge Detection</h2>
+<dl class="simple" id="bpy-types-freestylesettings-crease-angle">
+<dt>Crease Angle</dt><dd><p>If two adjacent faces form an angle less than the defined <em>Crease Angle</em>,
+the edge between them will be rendered when using <em>Crease</em> edge type selection in a line set.
+The value also affects <em>Silhouette</em> edge type selection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylesettings-use-culling">
+<dt>Culling</dt><dd><p>Ignore the edges that are out of view.
+(Saves some processing time and memory, but may reduce the quality of the result in some cases.)</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylesettings-use-smoothness">
+<dt>Face Smoothness</dt><dd><p>Takes <em>Smooth Shading</em> into account for edges calculation.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylesettings-sphere-radius">
+<dt>Sphere Radius</dt><dd><p>Affects the calculation of curvatures for <em>Ridge</em>, <em>Valley</em>
+and <em>Suggestive Contour</em> edge type selection in a line set.
+The curvature at each vertex is computed by averaging the shape
+of the surface within the specified radius.
+Increasing the value reduces noise and detail.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-freestylesettings-kr-derivative-epsilon">
+<dt>Kr Derivative Epsilon</dt><dd><p>Controls the threshold on the minimum rate of change of curvature used to filter the output
+of the <em>Suggestive Contour</em> edge type selection. Increasing the value reduces the amount of
+rendered lines, starting from smoother areas of the object (further information in
+<a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:Manual-2.6-Render-Freestyle-PrincetownLinestyle.pdf" target="_blank" rel="noopener">this PDF</a>).</p>
+</dd>
+</dl>
+</section>
+</section>

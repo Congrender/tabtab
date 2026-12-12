@@ -1,0 +1,40 @@
+<section id="remove-named-attribute-node">
+<span id="bpy-types-geometrynoderemoveattribute"></span><span id="index-0"></span><h1>Remove Named Attribute Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Remove Named Attribute node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeRemoveAttribute.webp" />
+</figure>
+<p>The <em>Remove Named Attribute</em> node deletes an attribute with a certain name from its geometry input.
+Any attribute that exists on geometry data will be automatically propagated when the geometry storing it
+is changed, which can be an expensive operation, so using this node can be a simple way to optimize
+the performance of a geometry node tree or even to lower the memory usage of the entire scene.</p>
+<p>Almost all named attributes can be removed. For certain <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#geometry-nodes-builtin-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">Built-In Attributes</span></a>,
+removing it will mean that a default value will be used instead. For example, removing the
+<a class="reference internal" href="?p=modeling/geometry_nodes/curve/read/is_spline_cyclic.html" data-mp="modeling/geometry_nodes/curve/read/is_spline_cyclic.html"><span class="doc">cyclic</span></a> attribute on curves means that
+all curves will be non-cyclic.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Pattern Mode</dt><dd><p>How the attributes to remove are chosen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exact<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Remove the one attribute with the given name.</p>
+</dd>
+<dt class="field-even">Wildcard<span class="colon">:</span></dt>
+<dd class="field-even"><p>Remove all attributes that match the pattern which is allowed to contain a single wildcard (*).</p>
+</dd>
+</dl>
+</dd>
+<dt>Name</dt><dd><p>The name of the attribute to remove.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+</section>

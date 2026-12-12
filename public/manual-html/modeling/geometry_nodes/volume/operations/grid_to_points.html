@@ -1,0 +1,59 @@
+<section id="grid-to-points-node">
+<span id="bpy-types-geometrynodegridtopoints"></span><span id="index-0"></span><h1>Grid to Points Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid to Points node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridToPoints.webp" />
+</figure>
+<p>The <em>Grid to Points</em> node converts a voxel grid into a point cloud.
+Each active voxel or tile in the grid becomes a point.</p>
+<p>The voxel value is stored as an anonymous attribute on the generated
+points and is available as a field output. Additional information about
+the voxel or tile is provided in index space.</p>
+<p>This node is useful for creating custom visualizations of volume grids
+or for further processing voxel data as points.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input voxel grid to convert into points.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The data type stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, <em>Vector</em>).
+This determines the type of the <em>Value</em> output.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Points</dt><dd><p>A point cloud containing one point for each active voxel or tile.</p>
+</dd>
+<dt>Value</dt><dd><p>The value stored in the grid at each voxel.
+For tiles, this represents the shared value for all voxels in that tile.</p>
+</dd>
+</dl>
+<section id="voxel-index">
+<h3>Voxel Index</h3>
+<dl class="simple">
+<dt>X</dt><dd><p>The X coordinate of the voxel in index space,
+or the minimum X coordinate of a tile.</p>
+</dd>
+<dt>Y</dt><dd><p>The Y coordinate of the voxel in index space,
+or the minimum Y coordinate of a tile.</p>
+</dd>
+<dt>Z</dt><dd><p>The Z coordinate of the voxel in index space,
+or the minimum Z coordinate of a tile.</p>
+</dd>
+<dt>Is Tile</dt><dd><p>True when the point represents a tile (multiple voxels)
+rather than a single voxel.</p>
+</dd>
+<dt>Extent</dt><dd><p>The size of the voxel or tile.
+For individual voxels this is <code class="docutils literal notranslate"><span class="pre">1</span></code>.
+For tiles this represents the cubic dimension of the tile in voxels.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

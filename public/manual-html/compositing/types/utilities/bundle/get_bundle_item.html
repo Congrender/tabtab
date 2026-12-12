@@ -1,0 +1,50 @@
+<section id="get-bundle-item-node">
+<h1>Get Bundle Item Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Get Bundle Item Node" src="https://docs.blender.org/manual/en/5.3/_images/node-types_NodeGetBundleItem.webp" />
+</figure>
+<p>The <em>Get Bundle Item</em> node retrieves a value stored inside a bundle using a string path.
+Bundles are used to group heterogeneous data together, and this node allows accessing
+individual items from such a structure.</p>
+<p>If the requested path does not exist in the bundle, a default value is returned and the
+<em>Exists</em> output is set to false.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Bundle</dt><dd><p>The input bundle to retrieve data from.</p>
+</dd>
+<dt>Path</dt><dd><p>The path identifying the item inside the bundle.
+Paths are written using slash-separated to represent bundles inside other bundles.
+(for example: <code class="docutils literal notranslate"><span class="pre">settings/size</span></code> or <code class="docutils literal notranslate"><span class="pre">attributes/color</span></code>).</p>
+</dd>
+<dt>Remove</dt><dd><p>If enabled, the retrieved item is removed from the bundle before it is passed through
+to the <em>Bundle</em> output.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Socket Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> of the retrieved item.
+This determines the type of the <em>Item</em> output socket.</p>
+</dd>
+<dt>Shape</dt><dd><p>Defines the data structure supported by the <em>Item</em> output, such as a <em>Single</em> value,
+<em>Field</em>, or <em>Grid</em>.
+The shape determines how the data is evaluated and passed through the node network.</p>
+<p>This option is available in the Sidebar.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Bundle</dt><dd><p>The resulting bundle after optionally removing the retrieved item.</p>
+</dd>
+<dt>Item</dt><dd><p>The value retrieved from the bundle at the specified path.
+If the path does not exist, this outputs the default value for the selected socket type.</p>
+</dd>
+<dt>Exists</dt><dd><p>Outputs <em>True</em> if an item was found at the given path, otherwise <em>False</em>.</p>
+</dd>
+</dl>
+</section>
+</section>

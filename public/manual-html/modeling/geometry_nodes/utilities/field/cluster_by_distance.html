@@ -1,0 +1,36 @@
+<section id="cluster-by-distance-node">
+<span id="bpy-types-geometrynodeclusterbydistance"></span><span id="index-0"></span><h1>Cluster by Distance Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Cluster by Distance node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeClusterByDistance.webp" />
+</figure>
+<p>The <em>Cluster by Distance</em> node assigns cluster IDs to elements based on the
+proximity of their positions.</p>
+<p>Elements within the specified distance of one another are assigned the same
+cluster ID. Separate <em>Group ID</em> values define independent sets of clusters.</p>
+<p>For clustering based on mesh connectivity instead of spatial proximity, see
+the <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/read/cluster_by_connected.html" data-mp="modeling/geometry_nodes/mesh/read/cluster_by_connected.html"><span class="doc">Cluster by Connected</span></a> node.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Selection</dt><dd><p>Boolean field indicating which elements participate in the clustering.</p>
+<p>Unselected elements are ignored and do not contribute to any cluster.</p>
+</dd>
+<dt>Group ID</dt><dd><p>Integer field defining independent clustering groups.</p>
+<p>Elements with different group IDs are clustered separately, even if they
+are within the specified distance.</p>
+</dd>
+<dt>Position</dt><dd><p>Position of each element used to measure distances.</p>
+</dd>
+<dt>Distance</dt><dd><p>Maximum distance between elements for them to belong to the same cluster.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Cluster ID</dt><dd><p>Integer field identifying the cluster assigned to each selected element.</p>
+<p>Elements with the same cluster ID belong to the same proximity-based cluster.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,52 @@
+<section id="locked-track-constraint">
+<span id="bpy-types-lockedtrackconstraint"></span><span id="index-0"></span><h1>Locked Track Constraint</h1>
+<p>The <em>Locked Track</em> constraint makes an object or bone point towards a certain target.
+It’s typically called “Look At” or “Aim” in other 3D software.</p>
+<p>The word “locked” means that the object or bone can only rotate around one axis.
+The orientation of this axis always stays the same, and the other two axes always
+stay in their original plane.</p>
+<p>One example use case is distant tree billboards, which should turn to face the camera
+while also staying upright. Another example is a compass on a table with a nearby magnet:
+the needle spins horizontally to point at the magnet, but it can never point up or down.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This constraint can be used in combination with other <em>Track</em> constraints. For example,
+first add a <a class="reference internal" href="?p=animation/constraints/tracking/damped_track.html" data-mp="animation/constraints/tracking/damped_track.html"><span class="doc">Damped Track</span></a> constraint
+to orient the X/Y plane based on one target, then add a <em>Locked Track</em> constraint to rotate
+within that plane towards another target.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_tracking_locked-track_panel.png" />
+<figcaption>
+<p><span class="caption-text">Locked Track constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The object or bone to point towards.</p>
+</dd>
+<dt>Track Axis</dt><dd><p>The local axis of the owner that should point at the target.
+For bones, this should typically be Y.</p>
+<p>A negative axis will make the owner point away from the target instead.</p>
+</dd>
+<dt>Locked Axis</dt><dd><p>The local axis of the owner that should keep its orientation.
+In other words, the only axis which the owner can rotate around.</p>
+</dd>
+</dl>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <em>Track Axis</em> and the <em>Locked Axis</em> must be different. If they are the same,
+the constraint will stop working and its icon will turn red.</p>
+</div>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/5ce2dc9b-de49-4977-8e1f-9ddd5c2366d7?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

@@ -1,0 +1,116 @@
+<section id="bake-node">
+<span id="bpy-types-geometrynodebake"></span><span id="index-0"></span><h1>Bake Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Bake node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeBake.webp" />
+</figure>
+<p>The <em>Bake</em> node allows saving and loading intermediate geometries.
+This node bakes parts of the node tree for better performance.</p>
+<p>The data format used to store geometry data is not considered to be an import/export format.
+Volume objects, however, are saved using the OpenVDB file format which can be used interoperably.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ul class="simple">
+<li><p>It’s not guaranteed that data written with one Blender version can be read by another Blender version.</p></li>
+</ul>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry input, which is used as the default bake item.
+More bake items can be added by dragging sockets into the blank socket or in the <em>Bake Items</em> panel.
+Items can be renamed by <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on the socket name or in the nodes <em>Properties</em> panel.</p>
+</dd>
+</dl>
+</section>
+<section id="bake-items">
+<h2>Bake Items</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Geometry Node Editor</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Node ‣ Bake Items</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Bake Items</em> panel is used to manage the input sockets
+of the node thus also managing what data is baked.</p>
+<dl class="simple" id="bpy-types-geometrynodebake-active-index">
+<dt>Bake Items List</dt><dd><p>Used to manage the inputs and outputs of the bake node.
+Items can be added, removed, renamed, and sorted.</p>
+</dd>
+<dt>Socket Type</dt><dd><p>The data (<a class="reference internal" href="?p=interface/controls/nodes/parts.html#bpy-types-nodelink" data-mp="interface/controls/nodes/parts.html"><span class="std std-ref">Sockets</span></a>) of the input/output.</p>
+</dd>
+<dt>Attribute Domain</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">attribute domain</span></a> used to evaluate the input field on.</p>
+</dd>
+<dt>Is Attribute</dt><dd><p>Bake item is an attribute stored on a geometry.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some properties can only be edited in the Properties panel
+(<span class="menuselection">Sidebar ‣ Node ‣ Properties</span>).</p>
+</div>
+<dl>
+<dt>Bake Mode</dt><dd><p>The <em>Bake</em> node can calculate the geometry of a single frame or an animation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Animation<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Bakes the geometry data for multiple frames.
+By default the scene frame range is used, however, a <em>Custom Range</em> can also be defined.</p>
+</dd>
+<dt class="field-even">Still<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bakes the geometry data of the current frame.</p>
+</dd>
+</dl>
+</dd>
+<dt>Bake</dt><dd><p>Performs all necessary geometry calculations and saves the data on disk or packed into the .blend file.</p>
+<dl class="simple">
+<dt>Pack/Unpack</dt><dd><p>Packs or unpacks already baked data. When unpacking, there are different options to control where the data will
+be stored. The options are the same as for the <a class="reference internal" href="?p=files/blend/packed_data.html#bpy-ops-file-unpack-all" data-mp="files/blend/packed_data.html"><span class="std std-ref">Unpack Resources</span></a> operator.</p>
+</dd>
+<dt><span class="bl-icons-trash"></span> Delete Geometry Node Bake</dt><dd><p>Deletes the bake data.</p>
+</dd>
+</dl>
+</dd>
+<dt>Bake Target</dt><dd><p>Specifies where the baked data should be stored.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Inherit from Modifier<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The setting is copied from the modifier that contains the bake node. This is the default.</p>
+</dd>
+<dt class="field-even">Packed<span class="colon">:</span></dt>
+<dd class="field-even"><p>The baked data is packed into the .blend file. So no separate file is necessary.</p>
+</dd>
+<dt class="field-odd">Disk<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The baked data is stored in a separate directory on disk.</p>
+</dd>
+</dl>
+</dd>
+<dt>Custom Path</dt><dd><p>Specify a path where the baked data should be stored manually.</p>
+<dl class="simple">
+<dt>Bake Path</dt><dd><p>Location on disk where the baked data is stored.
+Note, this path is also used for <a class="reference internal" href="?p=modeling/geometry_nodes/simulation/simulation_zone.html" data-mp="modeling/geometry_nodes/simulation/simulation_zone.html"><span class="doc">simulation zones</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Custom Range <span class="guilabel">Animation</span></dt><dd><p>Override the simulation frame range from the scene.</p>
+</dd>
+<dt>Start, End</dt><dd><p>The start and end frame numbers for the custom range.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>For each input, the same output is added to act as a pass through.</p>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output, which is used as the default bake item.
+More bake items can be added by dragging sockets into the blank socket or in the <em>Bake Items</em> panel.
+Items can be renamed by <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> on the socket name or in the nodes <em>Properties</em> panel.</p>
+</dd>
+</dl>
+</section>
+</section>

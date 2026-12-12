@@ -1,0 +1,133 @@
+<section id="deploying-blender-in-production">
+<span id="deploying-blender"></span><h1>Deploying Blender in Production</h1>
+<p>This page contains tips for setting up Blender in environments
+such as animation studios and schools.</p>
+<p>These environments often have special requirements regarding
+security, automated deployment and customization.</p>
+<section id="installing-blender">
+<h2>Installing Blender</h2>
+<p>Blender downloads can be extracted to any directory on the system, as
+a self contained installation. Multiple Blender versions can
+co-exist on the same system, and deployment can be automated using
+standard file management tools.</p>
+<p>New Blender versions may add, remove or change functionality that
+affects the results of production files. For a given project, it is
+advisable to use a single <abbr title="Long-Term-Support">LTS</abbr> version
+of Blender. LTS versions receive bug fixes for two years.</p>
+</section>
+<section id="working-offline">
+<h2>Working Offline</h2>
+<p>For security or other reasons, workstation may not have internet access.</p>
+<p>By default Blender does not access the internet, however this can be
+enabled in the System preferences with the
+<a class="reference internal" href="?p=editors/preferences/system.html#bpy-types-preferencessystem-use-online-access" data-mp="editors/preferences/system.html"><span class="std std-ref">Online Access</span></a> option.</p>
+<p>Working offline can be enforced by running with the <code class="docutils literal notranslate"><span class="pre">--offline-mode</span></code>
+<a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-network-options" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">command line argument</span></a>. Users
+will then be unable to enable online access in the preferences.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Add-ons that follow this setting will only connect to the internet if enabled.
+However, Blender cannot prevent third-party add-ons from violating this rule.</p>
+</div>
+</section>
+<section id="bundling-extensions">
+<span id="deploying-blender-bundling"></span><h2>Bundling Extensions</h2>
+<p>When working offline or in a more controlled environment, it may be useful
+to provide a set of extensions to all users. For this there is a default
+read-only System repository. This repository could be located on a
+read-only network drive or in a system directory.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/advanced_deploying-blender_system-extensions.png" />
+<figcaption>
+<p><span class="caption-text">System repository</span></p>
+</figcaption>
+</figure>
+<p>The <code class="docutils literal notranslate"><span class="pre">$BLENDER_SYSTEM_EXTENSIONS</span></code>
+<a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-environment-variables" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">environment variable</span></a>
+controls the default location. This should point to a directory, within
+which a <code class="docutils literal notranslate"><span class="pre">system</span></code> directory should exist.</p>
+<p>Extensions packages should be extracted in this <code class="docutils literal notranslate"><span class="pre">system</span></code> directory,
+with a resulting path like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$BLENDER_SYSTEM_EXTENSIONS</span>/system/my-addon/blender_manifest.toml
+</pre></div>
+</div>
+<p>In the Extensions preferences, it’s possible to manually set a custom
+directory for the default System repository, or to create multiple
+repositories.</p>
+</section>
+<section id="bundling-scripts">
+<h2>Bundling Scripts</h2>
+<p>Besides extensions, it’s possible to bundle scripts for presets,
+application templates, legacy add-ons, as well as scripts run on startup.</p>
+<p>Script directories can be manually added in the File Paths preferences.
+<code class="docutils literal notranslate"><span class="pre">$BLENDER_SYSTEM_SCRIPTS</span></code> can also be used to add script directories
+without modifying the preferences.</p>
+<p>Script directories are expected to contain specific subdirectories
+like <code class="docutils literal notranslate"><span class="pre">presets</span></code>, <code class="docutils literal notranslate"><span class="pre">addons</span></code> and <code class="docutils literal notranslate"><span class="pre">startup</span></code> for different types of
+scripts. See <a class="reference internal" href="?p=advanced/blender_directory_layout.html#blender-directory-path-layout" data-mp="advanced/blender_directory_layout.html"><span class="std std-ref">Path Layout</span></a> for a complete list.</p>
+<section id="startup-scripts">
+<h3>Startup Scripts</h3>
+<p>The Blender Python API can be used to customize Blender. This includes
+changing preferences, changing the startup file and adding UI elements.</p>
+<p>For example, a script can enable add-ons for every user.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$BLENDER_SYSTEM_SCRIPTS</span>/startup/enable_addons.py
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">():</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">addon_utils</span>
+    <span class="n">addon_utils</span><span class="o">.</span><span class="n">enable</span><span class="p">(</span><span class="s2">&quot;my-addon&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">unregister</span><span class="p">():</span>
+    <span class="k">pass</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">register</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="application-templates">
+<h3>Application Templates</h3>
+<p><a class="reference internal" href="?p=advanced/app_templates.html#app-templates" data-mp="advanced/app_templates.html"><span class="std std-ref">Application Templates</span></a> can be used to set up Blender for particular
+tasks or projects, separate from the default configuration. When
+creating a new file the user can choose the template.</p>
+<p>The files are expected to be placed in the system script directories like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$BLENDER_SYSTEM_SCRIPTS</span>/startup/bl_app_templates_system/MyTemplate/__init__.py
+<span class="nv">$BLENDER_SYSTEM_SCRIPTS</span>/startup/bl_app_templates_system/MyTemplate/startup.blend
+</pre></div>
+</div>
+</section>
+<section id="legacy-add-ons">
+<h3>Legacy Add-ons</h3>
+<p>Add-ons that have not been converted to become an extension yet need
+to be placed in the <code class="docutils literal notranslate"><span class="pre">addons</span></code> script directory.</p>
+<p>For example, an add-on could be located at:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$BLENDER_SYSTEM_SCRIPTS</span>/addons/simple_addon.py
+<span class="nv">$BLENDER_SYSTEM_SCRIPTS</span>/addons/complex_addon/__init__.py
+</pre></div>
+</div>
+</section>
+</section>
+<section id="splash-screen">
+<h2>Splash Screen</h2>
+<p>When Blender is configured for a particular studio or a project, it can be
+helpful to customize the splash screen so artists know which version they
+are running.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">BLENDER_CUSTOM_SPLASH</span></code> <a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-environment-variables" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">environment variable</span></a>
+replaces the entire splash image, while <code class="docutils literal notranslate"><span class="pre">BLENDER_CUSTOM_SPLASH_BANNER</span></code>
+only overlays a banner.</p>
+</section>
+<section id="vfx-platform">
+<h2>VFX Platform</h2>
+<p>Blender follows the <a class="reference external" href="https://vfxplatform.com" target="_blank" rel="noopener">VFX reference platform</a>,
+which means it is able to run on the same systems as other VFX software
+and exchange image, volume and scene files with them.</p>
+<section id="python-version">
+<h3>Python Version</h3>
+<p>Blender and the <a class="reference external" href="https://pypi.org/project/bpy/" target="_blank" rel="noopener">bpy module</a> are only compatible
+with a single Python version. This makes it possible for add-ons and VFX software
+in general to only have to target a single Python version.</p>
+<p>Blender bundles a complete Python installation and does not interact with the
+system Python by default. This can be changed with the <code class="docutils literal notranslate"><span class="pre">--python-use-system-env</span></code>
+<a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-python-options" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">command line argument</span></a>, if care is
+taken to set up a compatible Python version.</p>
+</section>
+</section>
+</section>

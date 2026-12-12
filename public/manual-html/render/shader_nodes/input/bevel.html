@@ -1,0 +1,72 @@
+<section id="bevel-node">
+<span id="bpy-types-shadernodebevel"></span><h1>Bevel Node</h1>
+<p><span class="guilabel">Cycles Only</span></p>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Bevel Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeBevel.webp" />
+</figure>
+<p>The Bevel shader node can be used for rendering rounded corners.
+Like bump mapping, this does not modify the actual geometry, only the shading is affected.
+Slight rounding on edges helps to capture specular highlights that you would also see in the real world.</p>
+<p>Note that this is a very expensive shader, and may slow down renders
+by 20% even if there is a lot of other complexity in the scene.
+For that reason, we suggest to mainly use this for baking or
+still frame renders where render time is not as much of an issue.
+The <a class="reference internal" href="?p=modeling/modifiers/generate/bevel.html" data-mp="modeling/modifiers/generate/bevel.html"><span class="doc">Bevel Modifier</span></a> is a faster option when it works,
+but sometimes fails on complex or messy geometry.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>The Bevel node will not produce a valid result when:</strong></p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>The object is either a <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-caster" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic caster</span></a></dt><dd><p>or <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-receiver" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic receiver</span></a> while the scene
+contains an active <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-caster" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic caster</span></a>,
+<a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-is-caustics-receiver" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">Caustic receiver</span></a>, and
+<a class="reference internal" href="?p=render/cycles/light_settings.html#bpy-types-cycleslightsettings-is-caustics-light" data-mp="render/cycles/light_settings.html"><span class="std std-ref">Shadow Caustic Light</span></a>.</p>
+</dd>
+</dl>
+</li>
+<li><p><a class="reference internal" href="?p=render/cycles/osl/index.html" data-mp="render/cycles/osl/index.html"><span class="doc">Open Shading Language</span></a> is active while using the OptiX rendering backend.</p></li>
+</ul>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Radius</dt><dd><p>Width of the bevel effect on edges.</p>
+</dd>
+<dt>Normal</dt><dd><p>Normal to apply bevel on top of, to be combined with a <a class="reference internal" href="?p=render/shader_nodes/displacement/bump.html" data-mp="render/shader_nodes/displacement/bump.html"><span class="doc">Bump Node</span></a>
+for example. When not connected, uses the surface normal.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Samples</dt><dd><p>Number of samples to take for each shader evaluation.
+More samples give more accurate results, but are also slower to render.
+The default value of 4 works well for most cases, with any noise resolved by using more AA samples.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Normal</dt><dd><p>Standard normal output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_input_bevel_example_setup.png" />
+<figcaption>
+<p><span class="caption-text">A minimal node setup for working with the Bevel node.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_input_bevel_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Bevel shader bringing out specular highlights on the edges.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

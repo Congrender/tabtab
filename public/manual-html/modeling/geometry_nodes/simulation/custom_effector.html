@@ -1,0 +1,62 @@
+<section id="custom-effector">
+<span id="index-0"></span><h1>Custom Effector</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Custom Effector node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeCustomEffector.webp" />
+</figure>
+<p>Create a custom effector for use in a simulation. This can be used to modify geometry or the
+simulation world as a whole. A closure must be provided which is evaluated by the simulation
+at some point during the time step update, depending on the <em>Stage</em>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Type</dt><dd><p>Defines the data the effector is applied to and the closure signature used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Geometry<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Apply the effector to all geometries in the simulation world that match the <em>Filter</em> tags.</p>
+</dd>
+<dt class="field-even">World<span class="colon">:</span></dt>
+<dd class="field-even"><p>Apply the effector to the simulation world as a whole.</p>
+</dd>
+</dl>
+</dd>
+<dt>Stage</dt><dd><p>Stage during the simulation update at which the effector is executed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Executed at the end of each time step (same as <em>Post-Solve</em>).</p>
+</dd>
+<dt class="field-even">Pre-Simulation<span class="colon">:</span></dt>
+<dd class="field-even"><p>Executed at the beginning of each frame before simulation state is applied.</p>
+</dd>
+<dt class="field-odd">Pre-Solve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Executed during the time step before the simulation is updated.</p>
+</dd>
+<dt class="field-even">Post-Solve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Executed during the time step after the simulation is updated.</p>
+</dd>
+<dt class="field-odd">Custom<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Named effector stage for custom solver builds. This is not used by the XPBD simulation Nodes
+but is intended for experimentation.</p>
+</dd>
+</dl>
+</dd>
+<dt>Geometry Effector <span class="guilabel">Geometry</span></dt><dd><p>Closure that is used with <em>Geometry</em> type effectors. The closure has a <em>Geometry</em> input and
+output that can be modified by the effector. It also has a <em>To World Transform</em> input which
+transforms from <em>simulation space</em> to world space.</p>
+</dd>
+<dt>World Effector <span class="guilabel">World</span></dt><dd><p>Closure that is used with <em>World</em> type effectors. The closure has a <em>World</em> bundle input and
+output that can be modified by the effector. It also has a <em>To World Transform</em> input which
+transforms from <em>simulation space</em> to world space.</p>
+</dd>
+<dt>Filter <span class="guilabel">Geometry</span></dt><dd><p>Optional comma-separated list of filter tags to limit the geometries that effector is applied to.
+Only geometries with at least one matching tag will be processed by the effector.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Effector</dt><dd><p>Resulting effector bundle. This should be stored in the simulation world.</p>
+</dd>
+</dl>
+</section>
+</section>

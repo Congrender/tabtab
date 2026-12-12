@@ -1,0 +1,44 @@
+<section id="alpha-over-alpha-under-strips">
+<h1>Alpha Over &amp; Alpha Under Strips</h1>
+<p>Using the alpha (transparency channel),
+this effect composites a result based on transparent areas of the dominant image.
+If you use a Scene strip, the areas of the image where there is not anything solid are transparent;
+they have an alpha value of 0. If you use a Movie strip, that movie has an alpha value of 1 (completely opaque).</p>
+<p>So, you can use the <em>Alpha Over</em> / <em>Alpha Under</em> effect to composite the CGI Scene on top of your movie.
+The result is your model doing whatever as if it was part of the movie.
+The <span class="menuselection">Adjust ‣ Compositing ‣ Opacity</span> controls how much
+the foreground is mixed over the background, fading in the foreground on top of the background.
+The colors of transparent foreground image areas are ignored and do not change the color of the background.</p>
+<section id="alpha-over">
+<span id="bpy-types-alphaoverstrip"></span><h2>Alpha Over</h2>
+<p>With <em>Alpha Over</em>, the strips are layered up in the order selected; the first strip selected is the background,
+and the second one goes <em>over</em> the first one selected.
+The <em>Opacity</em> controls the transparency of the <em>foreground</em>, i.e. <em>Opacity</em> of 0.0;
+will only show the background, and an <em>Opacity</em> of 1.0 will completely override the background with the foreground
+(except in the transparent areas of this one, of course!)</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>By clicking the <em>Premultiply Alpha</em> button in the Sidebar of the foreground strip,
+the alpha values of the two strips are not multiplied or added together.
+Use this effect when adding a foreground strip that has a variable alpha channel
+(some opaque areas, some transparent, some in between) over a strip that has a flat opaque
+(alpha=1.0 or greater) channel. If you notice a glow around your foreground objects,
+or strange transparent areas of your foreground object when using <em>Alpha Over</em>,
+enable <em>Premultiply</em>.</p>
+</div>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strips_effects_alpha-over-under-overdrop_example.png" />
+<figcaption>
+<p><span class="caption-text">Alpha Over Effect.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="alpha-under">
+<span id="bpy-types-alphaunderstrip"></span><h2>Alpha Under</h2>
+<p>With <em>Alpha Under</em>, this is the contrary:
+The first strip selected is the foreground, and the second one, the background.
+Moreover, the <em>Opacity</em> controls the transparency of the <em>background</em>, i.e. an <em>Opacity</em> of 0.0;
+will only show the foreground (the background is completely transparent),
+and an <em>Opacity</em> of 1.0 will give the same results as with <em>Alpha Over</em>.</p>
+</section>
+</section>

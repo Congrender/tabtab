@@ -1,0 +1,42 @@
+<section id="carver-tool">
+<span id="bpy-ops-grease-pencil-stroke-carver"></span><span id="tool-grease-pencil-draw-carver"></span><h1>Carver Tool</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Draw Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Carver</span></p>
+</dd>
+</dl>
+</div>
+<p>The Carver tool cuts strokes and fills along a freehand lasso, removing the portions inside it.
+It can reshape a filled region, carve holes, or split a fill into separate islands.
+Separate fill islands are assigned distinct fill IDs automatically.</p>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-active-layer-only">
+<dt>Active Layer</dt><dd><p>Restricts carving to the active layer. When disabled, all editable layers of the active object are affected.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-use-keep-caps-eraser">
+<dt>Keep Caps</dt><dd><p>Preserves the stroke cap style at cut ends.
+When disabled, newly created stroke ends use <a class="reference internal" href="?p=grease_pencil/modes/edit/stroke_menu.html#bpy-ops-grease-pencil-caps-set" data-mp="grease_pencil/modes/edit/stroke_menu.html"><span class="std std-ref">Flat caps</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>Dragging with <kbd class="kbd docutils literal notranslate">LMB</kbd> draws a lasso in the current view.
+Releasing the mouse button applies the cut, removing stroke segments and filled areas inside the lasso.
+The lasso is closed automatically.</p>
+<p>When a material displays both strokes and fills, carving a hole also creates a stroke around the hole.
+Cutting into such a shape from outside closes the fill along the new boundary.</p>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<p>Carving operates on poly curves. Non-poly curves near the lasso are automatically converted to poly curves,
+and a warning is displayed. Curves belonging to the same fill may also be converted.</p>
+</section>
+</section>

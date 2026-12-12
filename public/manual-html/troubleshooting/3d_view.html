@@ -1,0 +1,156 @@
+<section id="d-viewport">
+<h1>3D Viewport</h1>
+<section id="rendering">
+<h2>Rendering</h2>
+<section id="depth-buffer-glitches">
+<span id="troubleshooting-depth"></span><h3>Depth Buffer Glitches</h3>
+<p>Sometimes when setting a large <a class="reference internal" href="?p=editors/3dview/sidebar.html#bpy-types-spaceview3d-clip-start" data-mp="editors/3dview/sidebar.html"><span class="std std-ref">clipping range</span></a> will allow you to see both
+near and far objects, but reduces the depth precision resulting in artifacts.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/troubleshooting_3d-view_graphics-z-fighting-none.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/troubleshooting_3d-view_graphics-z-fighting-none.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Model with no clipping artifacts.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/troubleshooting_3d-view_graphics-z-fighting-example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/troubleshooting_3d-view_graphics-z-fighting-example.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Model with clipping artifacts.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/troubleshooting_3d-view_graphics-z-fighting-example-editmode.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/troubleshooting_3d-view_graphics-z-fighting-example-editmode.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh with artifacts in Edit Mode.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To avoid this:</p>
+<ul class="simple">
+<li><p>Increase the near clipping when working on large scenes.</p></li>
+<li><p>Decrease the far clipping when objects are not viewed at a distance.</p></li>
+</ul>
+<p>When perspective is disabled only the far Clip End is used, very high values can still result in artifacts. This is
+<strong>not</strong> specific to Blender, all graphics applications have these same limitations.</p>
+</section>
+<section id="objects-invisible-in-camera-view">
+<h3>Objects Invisible in Camera View</h3>
+<p>If you have a large scene, viewing it through Camera View may not display all of the objects in the scene. One
+possibility may be that the <a class="reference internal" href="?p=render/cameras.html#camera-clipping" data-mp="render/cameras.html"><span class="std std-ref">clipping distance</span></a> of the camera is too low. The camera will only
+show objects that fall within the clipping range.</p>
+</section>
+</section>
+<section id="performance">
+<h2>Performance</h2>
+<section id="slow-rendering">
+<h3>Slow Rendering</h3>
+<p>There are a couple of reasons why you may be experiencing a slow viewport.</p>
+<dl class="simple">
+<dt>Old Hardware</dt><dd><p>Sometimes your hardware, mainly your graphics card, may be too slow to keep up with your model.</p>
+</dd>
+<dt>Upgrade Graphics Driver</dt><dd><p>In some cases, slow selection is resolved by using updated drivers.</p>
+</dd>
+</dl>
+</section>
+<section id="slow-selection">
+<h3>Slow Selection</h3>
+<p>Blender uses OpenGL for selection, some graphics card drivers are slow at performing this operation.</p>
+<p>This becomes especially problematic on dense geometry.</p>
+<p>Possible Solutions:</p>
+<dl>
+<dt>GPU Depth Picking (Preferences)</dt><dd><p>See <span class="menuselection">Preferences ‣ Viewport ‣ Selection</span>.</p>
+<p>This option is enabled by default, disabling it may give a better performance at the cost of selection accuracy.</p>
+</dd>
+<dt>Upgrade Graphics Driver</dt><dd><p>In some cases, slow selection is resolved by using updated drivers. <em>It is generally good to use recent drivers
+when using 3D software.</em></p>
+</dd>
+<dt>Select Centers (Workaround)</dt><dd><p>In <em>Object Mode</em>, holding <kbd class="kbd docutils literal notranslate">Ctrl</kbd> while selecting uses the object center point. While this can be useful on its
+own, it has the side effect of not relying on OpenGL selection.</p>
+</dd>
+<dt>Change Display Mode (Workaround)</dt><dd><p>Using <em>Wireframe</em> display mode can be used to more quickly select different objects.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Obviously, the workarounds listed here are not long term solutions, but it is handy to know if you are stuck using
+a system with poor OpenGL support.</p>
+<p>Ultimately, if none of these options work out it may be worth upgrading your hardware.</p>
+</div>
+</section>
+<section id="viewport-playback-frame-rate-limited">
+<span id="troubleshooting-fps-limit"></span><h3>Viewport Playback Frame Rate Limited</h3>
+<p>Having the viewport playback clamped to a maximum of 60 FPS is typically caused by the VSync (vertical sync) setting
+on your GPU, for higher frame rates you may have to disable VSync functionality.
+This may be of limited use since frames rendered may be more than your GPU and monitor are able to display.</p>
+<p>VSync is configured as part of your GPU driver options which vary depending on your system &amp; GPU combination.</p>
+</section>
+</section>
+<section id="navigation">
+<h2>Navigation</h2>
+<section id="lost-in-space">
+<h3>Lost in Space</h3>
+<p>When navigating your scene, you may accidentally navigate away from your scene and find yourself with a blank
+viewport. There are two ways to fix this:</p>
+<ol class="arabic simple">
+<li><p>Select an object in the <a class="reference internal" href="?p=editors/outliner/index.html" data-mp="editors/outliner/index.html"><span class="doc">Outliner</span></a>, then zoom to that object with
+<span class="menuselection">View ‣ Frame Selected</span> or <kbd class="kbd docutils literal notranslate">NumpadPeriod</kbd>.</p></li>
+<li><p>Use <kbd class="kbd docutils literal notranslate">Home</kbd> to fit all objects into the 3D Viewport.</p></li>
+</ol>
+</section>
+<section id="invisible-limit-zooming-in">
+<h3>Invisible Limit Zooming In</h3>
+<p>Sometimes, when navigating, you may be trying to zoom in but it seems that you have hit a limit to how far you can
+zoom. This is because Blender uses a central point to orbit around.</p>
+<p>In practice, this is good for modeling an object which you rotate many times to see it from all sides (like a potter
+using a wheel). However, this makes it awkward to explore a scene or model an object from the ‘inside’, for example.</p>
+<section id="solutions">
+<h4>Solutions</h4>
+<ul class="simple">
+<li><p>Use <a class="reference internal" href="?p=editors/3dview/navigate/navigation.html#bpy-ops-view3d-dolly" data-mp="editors/3dview/navigate/navigation.html"><span class="std std-ref">View Dolly</span></a>.</p></li>
+<li><p>Use <a class="reference internal" href="?p=editors/3dview/navigate/walk_fly.html#dview-fly-walk" data-mp="editors/3dview/navigate/walk_fly.html"><span class="std std-ref">Walk/Fly Navigation</span></a>.</p></li>
+<li><p>Use <a class="reference internal" href="?p=editors/preferences/navigation.html#bpy-types-preferencesinput-use-mouse-depth-navigate" data-mp="editors/preferences/navigation.html"><span class="std std-ref">Auto Depth</span></a> and <a class="reference internal" href="?p=editors/preferences/navigation.html#bpy-types-preferencesinput-use-zoom-to-mouse" data-mp="editors/preferences/navigation.html"><span class="std std-ref">Zoom to Mouse Position</span></a>. These tools will make sure the distance is always the value under
+the mouse cursor.</p></li>
+<li><p>Use <a class="reference internal" href="?p=editors/3dview/navigate/navigation.html#bpy-ops-view3d-zoom-border" data-mp="editors/3dview/navigate/navigation.html"><span class="std std-ref">Zoom Region</span></a> as it also resets the center point when zooming.</p></li>
+<li><p>Center the view around the mouse cursor <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">MMB</kbd>. This will take the position under the cursor and make it
+your viewpoint center.</p></li>
+<li><p>Use an <abbr title="N-Degrees of Freedom">NDOF</abbr>, also known as a 3D mouse, see <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-ndof" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">configuring peripherals</span></a> for more information.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="tools">
+<h2>Tools</h2>
+<section id="invalid-selection">
+<span id="troubleshooting-3dview-invalid-selection"></span><h3>Invalid Selection</h3>
+<p>There are times when selection fails under some configurations. Often, this is noticeable in mesh <em>Edit Mode</em>,
+selecting vertices/edges/faces where random elements are selected.</p>
+<p>Internally Blender uses <a class="reference internal" href="?p=glossary/index.html#term-OpenGL" data-mp="glossary/index.html"><span class="xref std std-term">OpenGL</span></a> for selection, so the graphics card driver requires Blender to give it correct
+results in the format it expects.</p>
+<p>Possible Solutions:</p>
+<dl>
+<dt>Disable <a class="reference internal" href="?p=glossary/index.html#term-Multisampling" data-mp="glossary/index.html"><span class="xref std std-term">Multisampling</span></a></dt><dd><p>This is by far the most common cause of selection issues.</p>
+<p>There are known problems with some graphics cards when using multisampling.</p>
+<p>You can disable this option by turning multisampling off in your graphics card driver options.</p>
+</dd>
+<dt>Change Anti-Aliasing Sample Settings</dt><dd><p>Depending on your OpenGL configuration, some specific sample settings may work while others fail.</p>
+<p>Unfortunately finding a working configuration involves trial &amp; error testing.</p>
+</dd>
+<dt>Upgrade Graphics Driver</dt><dd><p>As with any OpenGL-related issues, using recent drivers can resolve problems.</p>
+<p>However, it should be noted that this is a fairly common problem and remains unresolved with many drivers.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

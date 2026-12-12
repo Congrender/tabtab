@@ -1,0 +1,92 @@
+<section id="effector">
+<h1>Effector</h1>
+<p>Effector objects are used to deflect fluids and influence the fluid flow. To define any mesh object
+as an effector object, add fluid physics by clicking <em>Fluid</em> in <span class="menuselection">Properties ‣ Physics</span>.
+Then select <em>Effector</em> as the fluid <em>Type</em>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><a class="reference internal" href="?p=physics/forces/force_fields/index.html" data-mp="physics/forces/force_fields/index.html"><span class="doc">Force Fields</span></a>
+(such as wind or vortex) are supported, like in most physics systems.
+The influence individual force types have can be
+<a class="reference internal" href="?p=physics/fluid/type/domain/field_weights.html" data-mp="physics/fluid/type/domain/field_weights.html"><span class="doc">controlled</span></a> per domain object.</p>
+</div>
+<section id="settings">
+<span id="bpy-types-fluideffectorsettings"></span><h2>Settings</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Fluid ‣ Settings</span></p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Effector</p>
+</dd>
+</dl>
+</div>
+<dl id="bpy-types-fluideffectorsettings-effector-type">
+<dt>Effector Type</dt><dd><dl class="field-list">
+<dt class="field-odd">Collision<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Objects of this type will collide with fluid.</p>
+</dd>
+<dt class="field-even">Guide<span class="colon">:</span></dt>
+<dd class="field-even"><p>The velocity of objects of this type will be used when baking the guiding.
+So fluid guiding objects should move and have some velocity.</p>
+<dl class="simple" id="bpy-types-fluideffectorsettings-velocity-factor">
+<dt>Velocity Factor</dt><dd><p>Multiply the guiding object velocities by this factor. This is useful when working with
+multiple guiding objects and some of them should have higher or smaller velocities.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluideffectorsettings-guide-mode">
+<dt>Guide Mode</dt><dd><p>The mode describes how guiding velocities should be written into the global guiding velocity
+field of the domain.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Maximize<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The guiding object will compare the existing velocity in the global velocity field with
+its own velocity. If its absolute value is greater than the absolute value in the velocity
+field the guiding velocity will be kept.</p>
+</dd>
+<dt class="field-even">Minimize<span class="colon">:</span></dt>
+<dd class="field-even"><p>A guiding object will compare the existing velocity in the global velocity field with its
+own velocity. If its absolute value is smaller than the absolute value in the velocity
+field the guiding velocity will be kept.</p>
+</dd>
+<dt class="field-odd">Override<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The most intuitive option. A guiding object will always
+write its own current velocity into the global guiding velocity field.
+Values in the velocity field from a previous frame or guiding object
+will be overridden.</p>
+</dd>
+<dt class="field-even">Averaged<span class="colon">:</span></dt>
+<dd class="field-even"><p>A guiding object will write the average of its own current velocity and the existing
+guiding velocity at that cell into the global guiding velocity field.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluideffectorsettings-subframes">
+<dt>Sampling Substeps</dt><dd><p>Number of substeps used to reduce gaps in collision of fluid from fast-moving effectors.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluideffectorsettings-surface-distance">
+<dt>Surface Thickness</dt><dd><p>Additional area around the effector that will be considered as an effector.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluideffectorsettings-use-effector">
+<dt>Use Effector</dt><dd><p>Enables or disables the effector object effect on the fluid,
+this property is useful for animations to selectively enable and disable
+when the effector affects the fluid.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluideffectorsettings-use-plane-init">
+<dt>Is Planar</dt><dd><p>Defines the effector as either a single dimension object i.e. a plane or the mesh is <a class="reference internal" href="?p=glossary/index.html#term-Non-manifold" data-mp="glossary/index.html"><span class="xref std std-term">Non-manifold</span></a>.
+This ensures that the fluid simulator will give the most accurate results for these types of meshes.</p>
+<p>A <a class="reference internal" href="?p=glossary/index.html#term-Manifold" data-mp="glossary/index.html"><span class="xref std std-term">Manifold</span></a> mesh can also be declared as planar. The fluid solver will then ignore the volume
+inside the mesh and just emit fluid from the mesh sides.</p>
+</dd>
+</dl>
+</section>
+</section>

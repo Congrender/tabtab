@@ -1,0 +1,78 @@
+<section id="instances">
+<span id="index-0"></span><h1>Instances</h1>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_instances.png" />
+<figcaption>
+<p><span class="caption-text">The three types of instances.</span></p>
+</figcaption>
+</figure>
+<p>In addition to storing real data like a mesh or a curve, objects can store instances,
+which themselves can reference more geometry, an object, or a collection. The purpose
+of instancing is to allow duplicating geometry and storing it in an object, without duplicating
+the actual data. This optimization allows render engines like <a class="reference internal" href="?p=render/cycles/index.html" data-mp="render/cycles/index.html"><span class="doc">Cycles</span></a>
+to handle the same geometry data in many different locations better than when the data is duplicated.</p>
+<p>Each instance keeps track of which geometry it corresponds to
+and how the instance is transformed compared to it’s source geometry.
+Instances can also store the <code class="docutils literal notranslate"><span class="pre">id</span></code> attribute,
+which is used to correct motion blur when instances move in an animation.</p>
+<p>Instances can be created with geometry nodes using the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="doc">Instance on Points Node</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Currently instancing from geometry nodes cannot be mixed with instancing from the
+<a class="reference internal" href="?p=scene_layout/object/properties/instancing/index.html" data-mp="scene_layout/object/properties/instancing/index.html"><span class="doc">Instancing</span></a> panel in the property editor.</p>
+</div>
+<section id="nested-instancing">
+<span id="geometry-nodes-nested-instancing"></span><h2>Nested Instancing</h2>
+<p>Since instances can store a geometry, and a geometry can contain instances, nested instancing is possible.
+In other words, it is possible to instance an instance, or even a collection of instances.
+For example, by default, the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="doc">Instance on Points Node</span></a> will create
+nested instances by instancing instances on the points of real geometry.</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_instances-nested.png" />
+<figcaption>
+<p><span class="caption-text">A node group that creates nested instancing by chaining
+<a class="reference internal" href="?p=modeling/geometry_nodes/instances/instance_on_points.html" data-mp="modeling/geometry_nodes/instances/instance_on_points.html"><span class="doc">Instance on Points</span></a> nodes.</span></p>
+</figcaption>
+</figure>
+<p>Here, nested instancing is used to distribute geometry that contains both a mesh
+and instances. The output geometry contains a “real” mesh and a group of instances.
+Each instance contains a sphere mesh and many instances of a cone geometry.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_instances-nested-tree.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_instances-nested-tree.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The tree of instanced geometry for the example above.</span></p>
+</figcaption>
+</figure>
+<p>What makes this method helpful is the output geometry only contains three unique meshes:
+the plane, the sphere, and the cone. This would make the performance much better if the meshes
+were more complicated.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Only eight levels of nested instancing are supported for rendering and viewing in the viewport.
+Though deeper trees of instances can be made inside geometry nodes, they must be realized at the
+end of the node tree.</p>
+</div>
+</section>
+<section id="realizing-instances">
+<h2>Realizing Instances</h2>
+<p>The term “realizing” instances refers to converting the instances into unique geometry.
+When instances are realized they will take up more memory and manipulation to geometry
+will have to be processed individually rather than once per instancing geometry.</p>
+<p>To realize instance use the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/realize_instances.html" data-mp="modeling/geometry_nodes/instances/realize_instances.html"><span class="doc">Realize Instances Node</span></a>.</p>
+</section>
+<section id="instance-processing">
+<span id="geometry-nodes-instance-processing"></span><h2>Instance Processing</h2>
+<p>Almost all nodes that process geometry do so by processing each unique
+geometry separately rather than realized geometry. For example,
+if a <a class="reference internal" href="?p=modeling/geometry_nodes/mesh/operations/subdivision_surface.html" data-mp="modeling/geometry_nodes/mesh/operations/subdivision_surface.html"><span class="doc">Subdivision Surface Node</span></a> was placed at
+the end of the example above, it would only have to subdivide three meshes,
+rather than each instance of a mesh. Another important example is processing with
+the output of the <a class="reference internal" href="?p=modeling/geometry_nodes/utilities/text/string_to_curves.html" data-mp="modeling/geometry_nodes/utilities/text/string_to_curves.html"><span class="doc">String to Curves Node</span></a>,
+where each unique character only has to be processed once.</p>
+<p>This method can improve performance a lot, but it means that the result of an operation
+will be the same for every instance of a certain geometry. In order to have unique results
+for every instance, the <a class="reference internal" href="?p=modeling/geometry_nodes/instances/realize_instances.html" data-mp="modeling/geometry_nodes/instances/realize_instances.html"><span class="doc">Realize Instances Node</span></a>
+node can be used.</p>
+</section>
+</section>

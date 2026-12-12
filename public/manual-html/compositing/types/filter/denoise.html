@@ -1,0 +1,105 @@
+<section id="denoise-node">
+<span id="bpy-types-compositornodedenoise"></span><span id="index-0"></span><h1>Denoise Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Denoise Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeDenoise.webp" />
+</figure>
+<p>The Denoise node is used to denoise renders from <a class="reference internal" href="?p=render/cycles/index.html" data-mp="render/cycles/index.html"><span class="doc">Cycles</span></a>
+and other ray tracing renderers. This helps to significantly reduce render time by
+rendering with fewer samples.</p>
+<p>It uses <a class="reference external" href="https://www.openimagedenoise.org/" target="_blank" rel="noopener">Open Image Denoise</a>,
+which transforms noisy images into clean images with machine learning.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Image</dt><dd><p>Noisy image input.</p>
+</dd>
+<dt>Albedo</dt><dd><p>Optional albedo render pass to better preserve detail.</p>
+<p>For Cycles, use the <em>Denoising Albedo</em> render pass
+(available when enabling <a class="reference internal" href="?p=render/layers/passes.html#bpy-types-cyclesrenderlayersettings-denoising-store-passes" data-mp="render/layers/passes.html"><span class="std std-ref">Denoising Data</span></a> pass).</p>
+</dd>
+<dt>Normal</dt><dd><p>Optional normal render pass to better preserve detail.</p>
+<p>For Cycles, use the <em>Denoising Normal</em> render pass
+(available when enabling <a class="reference internal" href="?p=render/layers/passes.html#bpy-types-cyclesrenderlayersettings-denoising-store-passes" data-mp="render/layers/passes.html"><span class="std std-ref">Denoising Data</span></a> pass).</p>
+</dd>
+<dt>HDR</dt><dd><p>Preserve colors outside the 0 to 1 range.</p>
+</dd>
+<dt>Prefilter</dt><dd><dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Does not apply any prefiltering to the input passes. This option retains the most detail and
+is the fastest, but assumes the input passes are noise free which may require a high sample
+count. If the input passes are not noise free, then noise will remain in the image after denoising.</p>
+</dd>
+<dt class="field-even">Fast<span class="colon">:</span></dt>
+<dd class="field-even"><p>Assumes the input passes are not noise free, yet does not apply prefiltering to the input passes.
+This option is faster than <em>Accurate</em> but produces a blurrier result.</p>
+</dd>
+<dt class="field-odd">Accurate<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prefilters the input passes before denoising to reduce noise. This option usually produces
+more detailed results than <em>Fast</em> with increased processing time.</p>
+</dd>
+</dl>
+</dd>
+<dt>Quality</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Follow Scene<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the <a class="reference internal" href="?p=render/eevee/render_settings/performance.html#bpy-types-rendersettings-compositor-denoise-preview-quality" data-mp="render/eevee/render_settings/performance.html"><span class="std std-ref">scene’s quality setting</span></a>.</p>
+</dd>
+<dt class="field-even">High<span class="colon">:</span></dt>
+<dd class="field-even"><p>Produces the highest quality output at the cost of long processing times.</p>
+</dd>
+<dt class="field-odd">Balanced<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Balanced between performance and quality, typically processing in half the time as <em>High</em>,
+while retaining most of the quality.</p>
+</dd>
+<dt class="field-even">Fast<span class="colon">:</span></dt>
+<dd class="field-even"><p>Produces an output quickly at a noticeable cost of quality.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Denoised image output.</p>
+</dd>
+</dl>
+</section>
+<section id="workflow">
+<h2>Workflow</h2>
+<p>When using the Denoise node with Cycles, additional render passes should be enabled
+to achieve the best results.</p>
+<ol class="arabic simple">
+<li><p>Enable <a class="reference internal" href="?p=render/layers/passes.html#bpy-types-cyclesrenderlayersettings-denoising-store-passes" data-mp="render/layers/passes.html"><span class="std std-ref">Denoising Data</span></a>
+in the <em>View Layer</em> properties.</p></li>
+<li><p>Render the image. This will generate the following passes:</p>
+<ul class="simple">
+<li><p><em>Noisy Image</em></p></li>
+<li><p><em>Denoising Albedo</em></p></li>
+<li><p><em>Denoising Normal</em></p></li>
+<li><p>(and other auxiliary passes)</p></li>
+</ul>
+</li>
+<li><p>In the Compositor:</p>
+<ul class="simple">
+<li><p>Connect the <em>Noisy Image</em> output to the node’s <em>Image</em> input.</p></li>
+<li><p>Connect <em>Denoising Albedo</em> to the <em>Albedo</em> input.</p></li>
+<li><p>Connect <em>Denoising Normal</em> to the <em>Normal</em> input.</p></li>
+</ul>
+</li>
+</ol>
+<p>Providing these passes allows the denoiser to better preserve edges,
+textures, and fine details.</p>
+<p>The node can still be used without these additional inputs,
+but the result may appear softer or lose detail.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_denoise_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Render before and after denoising, with a very low number of samples as input.
+As more samples are used, the denoiser will be able to better preserve detail.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

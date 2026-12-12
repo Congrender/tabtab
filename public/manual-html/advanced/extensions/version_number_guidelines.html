@@ -1,0 +1,104 @@
+<section id="version-number-guidelines">
+<span id="index-0"></span><span id="extensions-version-number-guidelines"></span><h1>Version Number Guidelines</h1>
+<p>The Blender Extensions platform doesn’t mandate any particular version numbering
+scheme, so if you already have a versioning scheme that you use for your
+extension, feel free to continue using that.</p>
+<p>However, if you don’t have an existing version numbering scheme, we recommend
+following the guidelines below.</p>
+<section id="add-on-extensions">
+<h2>Add-on Extensions</h2>
+<p>Add-ons should follow <a class="reference external" href="https://semver.org/" target="_blank" rel="noopener">semantic versioning</a> in spirit.</p>
+<p>Semantic versioning was designed for software libraries with APIs, and that’s
+not (typically) what add-ons are. Rather, add-ons provide user-facing
+functionality, and therefore semantic versioning doesn’t strictly apply.</p>
+<p>Nevertheless, we recommend following the <em>spirit</em> of semantic versioning with
+add-ons in the following way:</p>
+<ul>
+<li><p>Version numbers should use the <strong>MAJOR.MINOR.PATCH</strong> format (e.g. 2.3.1).</p></li>
+<li><p><strong>The MAJOR number</strong> should be incremented for changes that remove or alter
+existing functionality in such a way that users can’t just continue using the
+add-on as they previously were. Rules of thumb:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>If the new version doesn’t work with data created for/by the previous
+version, increment the MAJOR number.</p></li>
+<li><p>If the user needs to relearn anything non-trivial about the add-on to
+continue using it as they already were, increment the MAJOR number.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>The MINOR number</strong> should be incremented when introducing new functionality,
+but <em>without</em> significantly affecting existing functionality. Rule of thumb:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>If new functionality was introduced, but the user can simply ignore it (if
+desired) and continue working with the add-on as they already were,
+increment the MINOR number.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>The PATCH number</strong> should be incremented for bug fixes and small changes
+that don’t affect the add-on’s intended functionality. Rule of thumb:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>If the new version isn’t notably different from an end-user perspective
+aside from bug fixes, increment the PATCH number.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+<p>These guidelines won’t cover every possible situation, but hopefully they give a
+good sense of how to approach the common cases. Extension developers should use
+their best judgment when dealing with situations not covered well by these
+guidelines.</p>
+</section>
+<section id="asset-library-extensions">
+<h2>Asset Library Extensions</h2>
+<p>In practice, the version rarely needs to change,
+since the extension references a <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-libraries-remote" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">remote asset library</span></a>
+which is updated on the server (see <a class="reference internal" href="?p=advanced/extensions/asset_libraries.html" data-mp="advanced/extensions/asset_libraries.html"><span class="doc">Releasing Updates</span></a>),
+a new version is only needed when the extension’s metadata changes.</p>
+<p>Increment the MAJOR version when raising <code class="docutils literal notranslate"><span class="pre">blender_version_min</span></code>, as this drops support for older Blender versions.
+Otherwise, the version may optionally be incremented to indicate significant updates to the asset-library.</p>
+</section>
+<section id="theme-extensions">
+<h2>Theme Extensions</h2>
+<p>Theme extensions don’t have the same considerations as add-on extensions, and
+therefore don’t need to follow anything like semantic versioning. Instead, we
+recommend following these guidelines:</p>
+<ul class="simple">
+<li><p>Version numbers should use a <strong>X.Y.Z</strong> format (e.g. 2.3.1).</p></li>
+<li><p><strong>X</strong> should be incremented for “substantial” visual changes or reworks of the
+theme.</p></li>
+<li><p><strong>Y</strong> should be used for “tracks” of the theme for different Blender versions
+(see below).</p></li>
+<li><p><strong>Z</strong> should be incremented for minor visual tweaks or visual “bug” fixes.</p></li>
+</ul>
+</section>
+<section id="tracks">
+<h2>Tracks</h2>
+<p>New Blender versions can sometimes introduce breaking changes in Blender’s
+Python API or even change how entire features work. If this affects your
+extension, you may want to maintain two “tracks” of your extension concurrently:
+one for Blender “old” and one for Blender “new”.</p>
+<p>You can use version numbering to accomplish this in a reasonably clear way. For
+example, if your extension is currently on version 1.2.1, and you wish to
+release a new version for the breaking changes in Blender “new”, you can release
+that new version as version 1.3.0. Then if you need to make bug fixes in the
+version of the extension for Blender “old”, you can still increment the patch
+number to 1.2.2, 1.2.3, etc. In effect, 1.2.x and 1.3.x are two different
+“tracks” of the extension, each of which can continue to get new releases.</p>
+<p>Alternatively, you can increment the major version number for the tracks,
+particularly if you expect to do more than just bug fixes for the older tracks.
+Either way, we strongly recommend against only incrementing the patch version
+for these kinds of updates: you never know when you might need to make a bug fix
+release.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Make sure to correctly indicate the Blender versions that each version of
+your extension is compatible with in their manifest file. You can also update
+Blender version compatibility of already-uploaded versions of your add-on from
+the extensions website.</p>
+</div>
+</section>
+</section>

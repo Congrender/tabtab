@@ -1,0 +1,63 @@
+<section id="snap-to-symmetry">
+<span id="bpy-ops-mesh-symmetry-snap"></span><h1>Snap to Symmetry</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Snap to Symmetry</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Snap to Symmetry</em> operator gives perfect symmetry to a mesh that was only approximately
+symmetrical before. Unlike <a class="reference internal" href="?p=modeling/meshes/editing/mesh/symmetrize.html" data-mp="modeling/meshes/editing/mesh/symmetrize.html"><span class="doc">Symmetrize</span></a>, which deletes
+one half of the mesh and mirrors the other, <em>Snap to Symmetry</em> matches up pairs of vertices
+based on their position, then repositions them.</p>
+<p>This is useful after, for example, moving a few vertices while accidentally having
+<a class="reference internal" href="?p=modeling/meshes/tools/tool_settings.html#modeling-meshes-tools-settings-mirror" data-mp="modeling/meshes/tools/tool_settings.html"><span class="std std-ref">Mesh Symmetry</span></a> disabled.</p>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Direction</dt><dd><p>The axis and direction of the effect, in the object’s <a class="reference internal" href="?p=glossary/index.html#term-Local-Space" data-mp="glossary/index.html"><span class="xref std std-term">local space</span></a>.
+For example, <em>-X to +X</em> goes over vertices to the left of the
+<a class="reference internal" href="?p=scene_layout/object/origin.html" data-mp="scene_layout/object/origin.html"><span class="doc">object origin</span></a> (negative X coordinate)
+and matches them up with vertices on the right (positive X coordinate).</p>
+</dd>
+<dt>Threshold</dt><dd><p>The search radius for finding matching vertices.</p>
+</dd>
+<dt>Factor</dt><dd><p>When set to 1, both vertices in each matching pair receive the position of the vertex on the “from”
+side of the <em>Direction</em>. When set to 0, both receive the position of the vertex on the “to” side.
+Other values result in interpolation: with a value of 0.5, for example, both vertices are
+moved to their averaged position.</p>
+</dd>
+<dt>Center</dt><dd><p>Move vertices that are near the symmetry plane so they’re exactly on that plane (by setting their
+coordinate for the <em>Direction</em> axis to zero).</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_snap-symmetry_before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_snap-symmetry_before.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Before Snap to Symmetry.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_snap-symmetry_after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_snap-symmetry_after.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">After Snap to Symmetry.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

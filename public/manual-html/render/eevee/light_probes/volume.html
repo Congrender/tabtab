@@ -1,0 +1,184 @@
+<section id="light-probe-volume">
+<span id="bpy-types-lightprobevolume"></span><h1>Light Probe Volume</h1>
+<p>A volume probe records the light incoming from all directions at many locations inside a volume.</p>
+<p>The light is then filtered and only the diffuse light is recorded.
+The capture point positions are visible as an overlay when the Irradiance Volume object is selected.</p>
+<p>If an object is not inside any Irradiance Volume, or if the indirect lighting has not been baked,
+the world’s diffuse lighting will be used to shade it.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>When lighting indoor environments, try to align grids with the room shape.</p></li>
+<li><p>Try not to put too much resolution in empty areas or areas with a low amount of lighting variation.</p></li>
+<li><p>Bad samples can be fixed by adding a smaller grid near the problematic area.</p></li>
+<li><p>Large scenes may require using many volumes with different level of details.</p></li>
+</ul>
+</div>
+<section id="properties">
+<h2>Properties</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Data ‣ Probe</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-types-lightprobevolume-intensity">
+<dt>Intensity</dt><dd><p>Intensity factor of the recorded lighting.
+Making this parameter anything other than 1.0 is not physically correct.
+To be used for tweaking, animating or artistic purposes.</p>
+</dd>
+</dl>
+<p class="rubric">Sampling Bias</p>
+<dl class="simple" id="bpy-types-lightprobevolume-normal-bias">
+<dt>Normal Bias</dt><dd><p>Offset sampling of the irradiance grid in the surface normal direction to reduce light bleeding.
+Can lead to specular appearance of diffuse surface if set too high.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-view-bias">
+<dt>View Bias</dt><dd><p>Offset sampling of the irradiance grid in the viewing direction to reduce light bleeding.
+Can lead to view dependent result if set too high. Prefer this if camera is static.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-facing-bias">
+<dt>Facing Bias</dt><dd><p>When set to zero, avoids capturing points behind the shaded surface to bleed light onto
+the shaded surface. This produces non-smooth interpolation when the capture resolution is high.
+Increasing this bias will make the interpolation smoother but also introduce some light bleeding.</p>
+</dd>
+</dl>
+<p class="rubric">Validity &amp; Dilation</p>
+<p>During the baking process, a validity score is assigned to each capture point.
+This score is based on the number of back-faces hit when capturing the incoming lighting.
+Only materials with <em>Single Sided</em> turned on for Light Probe Volumes will reduce the validity score.</p>
+<dl class="simple" id="bpy-types-lightprobevolume-validity-threshold">
+<dt>Validity Threshold</dt><dd><p>Capture points with validity below this threshold will be ignored during lighting interpolation.
+This removes the influence of capture points trapped inside closed geometry, reducing the artifacts they produced.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-dilation-threshold">
+<dt>Dilation Threshold</dt><dd><p>Capture points with validity below this threshold will have their data replaced using valid neighbors.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-dilation-radius">
+<dt>Radius</dt><dd><p>Radius in capture points in which to search for a valid neighbor.</p>
+</dd>
+</dl>
+<section id="bake">
+<span id="eevee-lightprobe-volume-bake"></span><h3>Bake</h3>
+<p>Light probe volume light data is static and needs to be manually baked.
+Once baked, the data is stored inside the object data-block and can be moved, animated and linked
+between blender files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Baking uses the render visibility of the objects in the scene.</p>
+</div>
+<p>During baking, the scene is converted into a different representation to accelerate light transport.
+This representation can be very memory intensive and prevents baking if it cannot fit inside the GPU memory.
+There are a few way to deal with this issue:</p>
+<ul class="simple">
+<li><p>Larger scenes should be divided into smaller sections or use different level of details.</p></li>
+<li><p>Reduce <em>Surfel Resolution</em>.</p></li>
+<li><p>Turn off the light probe volume visibility option on objects that have little to no effect in the bake.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The internal scene representation can be inspected using the <code class="docutils literal notranslate"><span class="pre">Debug</span> <span class="pre">Value</span></code> 3, 4 and 5.</p>
+</div>
+</section>
+<section id="resolution">
+<h3>Resolution</h3>
+<dl class="simple" id="bpy-types-lightprobevolume-resolution">
+<dt>Resolution X, Y, Z</dt><dd><p>Spatial resolution for volumetric light probes is determined per probe.
+The local volume is divided into a regular grid of the specified dimensions.
+The lighting will be captured for each cell in this grid.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-bake-samples">
+<dt>Bake Samples</dt><dd><p>Number of ray directions to evaluate when baking.
+This increases the baking time proportionally to the size of the scene representation.</p>
+</dd>
+</dl>
+<dl id="bpy-types-lightprobevolume-surfel-density">
+<dt>Surfel Resolution</dt><dd><p>Number of surfels to spawn in one local unit distance.
+Higher values increase quality, but have a huge impact on memory usage.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>A good value is twice the maximum <em>Resolution</em>.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="capture">
+<h3>Capture</h3>
+<dl class="simple" id="bpy-types-lightprobevolume-capture-distance">
+<dt>Capture Distance</dt><dd><p>Distance around the light probe volume that will be captured during the bake.
+A distance of 0 will only considered the inside of the volume.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-capture-world">
+<dt>Contributions – World</dt><dd><p>Bake incoming light from the world instead of just visibility for more accurate lighting,
+but lose correct blending to surrounding irradiance volumes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-capture-indirect">
+<dt>Contributions – Indirect Light</dt><dd><p>Capture light bounces from light source.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-capture-emission">
+<dt>Contributions – Emission</dt><dd><p>Capture emissive surfaces when baking.</p>
+</dd>
+</dl>
+<section id="clamping">
+<h4>Clamping</h4>
+<dl class="simple" id="bpy-types-lightprobevolume-clamp-direct">
+<dt>Direct Light</dt><dd><p>Clamp incoming direct light. 0.0 disables direct light clamping.
+Here direct light refers to the light that bounces only once (from the light object)
+or light coming from emissive materials.</p>
+</dd>
+</dl>
+<dl id="bpy-types-lightprobevolume-clamp-indirect">
+<dt>Indirect Light</dt><dd><p>Clamp incoming indirect light. 0.0 disables indirect light clamping.
+Here indirect light refers to the light that bounces off a surface after the first bounce (from the light object)
+or during the first bounce if the light comes from emissive materials.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Setting <em>Clamp Indirect</em> to a very small non-zero value will effectively only record the first light bounce
+leading.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="offset">
+<h4>Offset</h4>
+<p>In order to reduce artifacts caused by bad capture point positioning,
+the bake process adjusts their location before capturing light.
+It moves the capture points slightly away from surrounding surfaces and tries to move them out of objects
+if they are not too far bellow the surface.</p>
+<dl class="simple" id="bpy-types-lightprobevolume-surface-bias">
+<dt>Surface Offset</dt><dd><p>Distance to move the capture points away from surfaces.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobevolume-escape-bias">
+<dt>Search Distance</dt><dd><p>Distance to search for valid capture positions if the capture point is near the back-face of a single-sided object.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only materials with <em>Single Sided</em> turned on for Light Probe Volumes will move capture point position.</p>
+</div>
+</section>
+</section>
+<section id="viewport-display">
+<h3>Viewport Display</h3>
+<dl class="simple">
+<dt>Data</dt><dd><p>Show the captured light using small diffuse spheres of the given size.</p>
+</dd>
+<dt>Clipping</dt><dd><p>Show the clipping distance in the 3D Viewport.</p>
+</dd>
+<dt>Influence</dt><dd><p>Show the influence bounds in the 3D Viewport. The inner sphere is where the falloff starts.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

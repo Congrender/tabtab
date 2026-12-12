@@ -1,0 +1,67 @@
+<section id="dilate-erode-node">
+<span id="bpy-types-compositornodedilateerode"></span><span id="index-0"></span><h1>Dilate/Erode Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Dilate/Erode Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeDilateErode.webp" />
+</figure>
+<p>Expands or shrinks a mask using a morphological operator.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Mask</dt><dd><p>A grayscale image.</p>
+</dd>
+<dt>Size</dt><dd><p>The size of the surrounding area to look at for each pixel; or in other words, how much to
+dilate (for positive values) or erode (for negative values) the mask.</p>
+</dd>
+<dt>Type</dt><dd><dl class="field-list">
+<dt class="field-odd">Steps<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sets each pixel to the maximum (for dilation) or minimum (for erosion) value that’s found
+within a square surrounding it. This approach keeps the original gray levels and is best
+suited for masks that contain sharp corners; rounded shapes such as circles will look more
+square-like in the output.</p>
+<p>Despite the name, this is not an iterative process; the dilation/erosion is only performed
+once regardless of the chosen <em>Size</em>.</p>
+</dd>
+<dt class="field-even">Threshold<span class="colon">:</span></dt>
+<dd class="field-even"><p>Makes all the pixels fully black or white depending on whether they’re darker or brighter
+than 50% gray. Then, sets each pixel to the maximum (for dilation) or minimum
+(for erosion) value that’s found within a circle surrounding it. This approach loses the
+original gray levels. Shape wise, it’s well-suited for masks that contain rounded corners;
+sharp ones will be rounded off.</p>
+</dd>
+<dt class="field-odd">Distance<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sets each pixel to the maximum (for dilation) or minimum (for erosion) value that’s found
+within a circle surrounding it. This approach preserves the original gray levels and
+is well-suited for masks that contain rounded corners.</p>
+</dd>
+<dt class="field-even">Feather<span class="colon">:</span></dt>
+<dd class="field-even"><p>Blurs the image.</p>
+</dd>
+</dl>
+</dd>
+<dt>Falloff Size <span class="guilabel">Threshold</span></dt><dd><p>Determines how much to blur the edges after dilation/erosion.</p>
+</dd>
+<dt>Falloff <span class="guilabel">Feather</span></dt><dd><p>Determines the brightness curve of the blurred edges.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mask</dt><dd><p>The resulting mask.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>In the image below, notice that:</p>
+<ul class="simple">
+<li><p>The light gray disk has turned white and the dark gray rectangle has turned black
+because of the <em>Mode</em>.</p></li>
+<li><p>The shapes have become thicker – dilated because of the positive <em>Size</em>.</p></li>
+<li><p>The shapes appear blurred because of the positive <em>Falloff Size</em>.</p></li>
+</ul>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_dilate-erode_example.png" />
+</figure>
+</section>
+</section>

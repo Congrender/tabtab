@@ -1,0 +1,74 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>Shape keys are used to deform objects into new shapes for animation.
+In other terminology, shape keys may be called <em>morph targets</em> or <em>blend shapes</em>.</p>
+<p>The most common use cases for shape keys are in character facial animation
+(e.g. mouth positions, expressions, phonemes) and in refining a skeletal rig.
+They are particularly useful for modeling organic, soft body parts and muscles,
+where additional control over the resulting shape is needed beyond what can be achieved
+with transformations such as rotation or scale.</p>
+<p>Shape keys can be applied to object types with vertices, such as meshes, curves, surfaces, and lattices.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_shape-keys_introduction_example.png" />
+<figcaption>
+<p><span class="caption-text">Example of a mesh with different shape keys applied.</span></p>
+</figcaption>
+</figure>
+<section id="relative-or-absolute-shape-keys">
+<span id="animation-shapekeys-relative-vs-absolute"></span><h2>Relative or Absolute Shape Keys</h2>
+<p>Every object with shape keys maintains a stack of keys.
+This stack may be of <em>Relative</em> or <em>Absolute</em> type.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>Use <strong>Relative Shape Keys</strong> for animation scenarios where shapes need to be blended together,
+such as facial expressions or corrective poses.</p></li>
+<li><p>Use <strong>Absolute Shape Keys</strong> for shape changes that progress in a sequence over time,
+such as morphing an object smoothly into different states.</p></li>
+</ul>
+</div>
+<section id="relative">
+<h3>Relative</h3>
+<p>Relative shape keys are mainly used for muscles, limb joints, and facial animation.
+Each shape is defined relative to the <em>Basis</em> or to another specified shape key.</p>
+<p>The final result visible in the 3D Viewport, also called the <em>Mix</em>,
+is the cumulative effect of each shape key with its current value.
+Starting from the <em>Basis</em> shape, Blender applies each shape’s weighted offset
+relative to its reference key.</p>
+<dl>
+<dt>Value</dt><dd><p>Controls the blend between a shape key and its reference key.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0.0</span></code> = 100% influence of the reference key</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> = 100% influence of the shape key</p></li>
+</ul>
+<p>Blender can extrapolate blends above 1.0 and below 0.0,
+which may amplify or invert the deformation.</p>
+</dd>
+<dt>Basis</dt><dd><p>The <em>Basis</em> is the first (top-most) key in the stack.</p>
+<ul class="simple">
+<li><p>Represents the object’s vertices in their original positions.</p></li>
+<li><p>Has no weight value and cannot be keyed.</p></li>
+<li><p>Serves as the default <em>Reference Key</em> when creating new shape keys.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="absolute">
+<h3>Absolute</h3>
+<p>Absolute shape keys are mainly used to deform an object into different shapes <em>over time</em>.
+Instead of being blended together, each key corresponds to a specific <em>Evaluation Time</em>.</p>
+<p>The resulting shape, or <em>Mix</em>, is computed by interpolating between the previous and next keys
+according to the current <em>Evaluation Time</em>.</p>
+<dl class="simple">
+<dt>Value</dt><dd><p>Represents the <em>Evaluation Time</em> (in frames) at which the shape key will be active.</p>
+</dd>
+<dt>Basis</dt><dd><p>The <em>Basis</em> is the first (top-most) key in the stack.</p>
+<ul class="simple">
+<li><p>Represents the object’s vertices in their original positions.</p></li>
+<li><p>Defines the starting shape for the absolute sequence.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+</section>

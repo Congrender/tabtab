@@ -1,0 +1,53 @@
+<section id="normal-node">
+<span id="bpy-types-geometrynodeinputnormal"></span><span id="index-0"></span><h1>Normal Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Normal node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeInputNormal.webp" />
+</figure>
+<p>The <em>Normal</em> node returns a vector for each evaluated point indicating the
+<a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-structure-normals" data-mp="modeling/meshes/structure.html"><span class="std std-ref">normal direction</span></a>. The output can depend
+on the attribute domain used in the node evaluating the field, but the output
+is always a normalized <a class="reference external" href="https://en.wikipedia.org/wiki/Unit_vector" target="_blank" rel="noopener">unit vector</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Face<span class="colon">:</span></dt>
+<dd class="field-odd"><p>On the face domain, the normal is the “up” direction of the face.</p>
+</dd>
+<dt class="field-even">Mesh Vertices<span class="colon">:</span></dt>
+<dd class="field-even"><p>For mesh vertices, the normal is an average of the surrounding face normals.
+If the vertex does not have any connected faces, the output is simply the normalized position
+of that vertex.</p>
+</dd>
+<dt class="field-odd">Edge<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The normal output for each edge is the average of the edge’s two vertex normals.</p>
+</dd>
+<dt class="field-even">Face Corner<span class="colon">:</span></dt>
+<dd class="field-even"><p>The output for each face corner is the same as the face normal of the corresponding face.</p>
+</dd>
+<dt class="field-odd">Curve Control Points<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The output of this node when used for curve geometry is the evaluated normal of the curve,
+which depends on the twist method. The normal vector is always perpendicular to the direction
+of the curve’s path at every point.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For NURBS and Bézier spline curves, keep in mind that the value retrieved from this node is
+the value at every control point, which may not correspond to the visible <em>evaluated</em> points.
+For NURBS splines the difference may be even more pronounced and the result may not be as expected.
+A <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/resample_curve.html" data-mp="modeling/geometry_nodes/curve/operations/resample_curve.html"><span class="doc">Resample Curve Node</span></a> can be used to create a poly spline,
+where there is a control point for every evaluated point.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no inputs.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Normal</dt><dd><p>Vector indicating the normal of each geometry element.</p>
+</dd>
+<dt>True Normal</dt><dd><p>For meshes, outputs normals without <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom normals</span></a> attributes taken into
+account.</p>
+</dd>
+</dl>
+</section>
+</section>

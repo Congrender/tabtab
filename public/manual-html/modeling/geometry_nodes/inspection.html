@@ -1,0 +1,108 @@
+<section id="inspection">
+<span id="index-0"></span><h1>Inspection</h1>
+<p>Inspecting intermediate values in a geometry node tree is useful while
+building/understanding one or when trying to figure out why something is not working.
+Blender provides multiple tools to understand how a node tree is working
+or why it is not working.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Generally, the inspection tools display data from the last time the node tree has been evaluated.
+If it has not been evaluated, no information is available.</p>
+</div>
+<section id="socket-inspection">
+<span id="id1"></span><h2>Socket Inspection</h2>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_inspection_socket-inspection.png" />
+<figcaption>
+<p><span class="caption-text">Socket Inspection.</span></p>
+</figcaption>
+</figure>
+<p>Socket inspection shows information about the value in a socket during the last evaluation.
+For primitive data types such as integers, vectors, and strings the actual value is shown.
+For geometry sockets only some data about the geometry is stored, including the set of
+data types the geometry contains, and a count of their elements.</p>
+<p>Socket values are only logged from when the node tree was executed, so a node must be
+connected to the <em>Group Output</em> to have a value for inspection. Values are not logged during
+rendering, to improve performance.</p>
+</section>
+<section id="attribute-search">
+<span id="geometry-nodes-attribute-search"></span><h2>Attribute Search</h2>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_attribute-reference_search.png" />
+<figcaption>
+<p><span class="caption-text">Attribute Search.</span></p>
+</figcaption>
+</figure>
+<p>The attribute search is shown when clicking on an attribute input in the modifier.
+It contains a list of all the attributes that were available at that point in
+the modifier or node execution.</p>
+</section>
+<section id="viewer-node">
+<h2>Viewer Node</h2>
+<p>The Viewer node is used to display intermediate geometry in the <a class="reference internal" href="?p=editors/spreadsheet.html" data-mp="editors/spreadsheet.html"><span class="doc">Spreadsheet Editor</span></a>
+and the Viewport. For more information see <a class="reference internal" href="?p=modeling/geometry_nodes/output/viewer.html" data-mp="modeling/geometry_nodes/output/viewer.html"><span class="doc">Viewer Node</span></a>.</p>
+</section>
+<section id="node-warnings">
+<h2>Node Warnings</h2>
+<figure class="align-center" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_inspection_node-warning.png" />
+<figcaption>
+<p><span class="caption-text">Node Warning.</span></p>
+</figcaption>
+</figure>
+<p>When the inputs to a node are invalid, it displays a warning in the title.
+Hovering over the warning icon shows the error message. These warnings are only
+generated when the node is executed, so a node must be connected to the <em>Group Output</em>
+to have a warning.</p>
+</section>
+<section id="node-timings-overlay">
+<span id="modeling-geometry-nodes-inspection-timings"></span><h2>Node Timings Overlay</h2>
+<figure class="align-center" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_inspection_node-timings.png" />
+<figcaption>
+<p><span class="caption-text">The node timings overlay.</span></p>
+</figcaption>
+</figure>
+<p>Node timings show how long a node took to execute the last time the node group was evaluated.
+They can be turned on in the overlays popover on the top right of the node editor.
+When a node group is used in multiple places, the timings depend on the context of
+the node editor, which is displayed in the path on the top left.</p>
+<p>Frame nodes display the total time from all of the contained nodes
+and the <em>Group Output</em> node displays the total time for the entire node group.</p>
+<p>The displayed timings should only be considered an approximation, since they can
+also take into account actions like copying or deleting a geometry input that aren’t
+part of the node’s operation. Also, when a node uses multiple CPU cores, the evaluation
+system might work on other nodes at the same time. It’s also important to remember
+that <a class="reference internal" href="?p=modeling/geometry_nodes/fields.html#field-node-types" data-mp="modeling/geometry_nodes/fields.html"><span class="std std-ref">field nodes</span></a> generally don’t do work by themselves,
+so their execution time is only added to the data-flow nodes they are connected to.</p>
+</section>
+<section id="named-attributes-overlay">
+<span id="bpy-types-spacenodeoverlay-show-named-attributes"></span><h2>Named Attributes Overlay</h2>
+<p>The “Named Attributes” overlay allows displaying when a custom named attribute is used
+by a node or a node group. Named attributes can be used by the
+<a class="reference internal" href="?p=modeling/geometry_nodes/attribute/capture_attribute.html" data-mp="modeling/geometry_nodes/attribute/capture_attribute.html"><span class="doc">Capture Attribute Node</span></a>, the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/named_attribute.html" data-mp="modeling/geometry_nodes/geometry/read/named_attribute.html"><span class="doc">Named Attribute Node</span></a>, and the
+<a class="reference internal" href="?p=modeling/geometry_nodes/attribute/remove_named_attribute.html" data-mp="modeling/geometry_nodes/attribute/remove_named_attribute.html"><span class="doc">Remove Named Attribute Node</span></a>,
+and can be written to, read, or removed.</p>
+<p>Using named attributes (as opposed to <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#anonymous-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">Anonymous Attributes</span></a>) can be problematic
+when the original geometry already has attributes with the specified names. In that case
+a geometry node group might mistakenly overwrite some essential data. The overlay helps
+to make detecting that situation easy.</p>
+<p>The same data is also available in the <a class="reference internal" href="?p=modeling/modifiers/geometry_nodes.html#modifiers-geometry-nodes-named-attributes" data-mp="modeling/modifiers/geometry_nodes.html"><span class="std std-ref">Named Attributes</span></a> panel
+in the modifier’s UI.</p>
+</section>
+<section id="geometry-randomization">
+<h2>Geometry Randomization</h2>
+<p>Many nodes don’t guarantee the order of elements in which they output things. For example, the order of edges coming
+out of the <strong>Triangulate</strong> node is deterministic but not well defined. The order may change between Blender versions.
+Therefore, if node setups depend on a specific order, they may break when the Blender implementation changes. Changing
+the order can often be necessary in order to fix bugs or improve performance.</p>
+<p>“Geometry randomization” can be temporarily enabled to see if a blend-file depends on the indices in unstable ways.
+When enabled, various internal algorithms shuffle the result geometry elements so that any dependence on it would not
+work anymore. When building setups that are supposed to last a long time, it is recommended to check if they still
+work with randomization enabled.</p>
+<p>To enable it, first enable <strong>Developer Extras</strong> in the <a class="reference internal" href="?p=editors/preferences/interface.html" data-mp="editors/preferences/interface.html"><span class="doc">preferences</span></a>.
+Then <a class="reference internal" href="?p=interface/operators.html#bpy-ops-wm-search-operator" data-mp="interface/operators.html"><span class="std std-ref">search</span></a> for <strong>Set Geometry Randomization</strong>.
+The popup allows enabling and disabling the randomization.</p>
+</section>
+</section>

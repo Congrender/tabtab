@@ -1,0 +1,98 @@
+<section id="spline-ik-constraint">
+<span id="bpy-types-splineikconstraint"></span><span id="index-0"></span><h1>Spline IK Constraint</h1>
+<p>The <em>Spline IK</em> constraint fits a chain of bones to the shape of a
+<a class="reference internal" href="?p=modeling/curves/introduction.html" data-mp="modeling/curves/introduction.html"><span class="doc">Curve</span></a>.
+It’s particularly well suited for rigging flexible body parts such as tails, tentacles,
+and spines, as well as inorganic objects such as ropes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The IK constraints are special in that they modify multiple bones.
+For this reason, they ignore their position in the stack and always run after
+all other constraints on the affected bones. To apply constraints after IK,
+it is necessary to first copy the final transformation to a new bone chain,
+e.g. using <a class="reference internal" href="?p=animation/constraints/transform/copy_transforms.html" data-mp="animation/constraints/transform/copy_transforms.html"><span class="doc">Copy Transforms</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_tracking_spline-ik_panel.png" />
+<figcaption>
+<p><span class="caption-text">Spline IK constraint.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The Curve whose shape to match.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the bone chain.</p>
+</dd>
+</dl>
+<section id="fitting">
+<h3>Fitting</h3>
+<dl class="simple">
+<dt>Chain Length</dt><dd><p>The number of bones affected by the constraint, starting with the owner bone
+and walking up its chain of ancestors. A value of 1 will only fit the bone
+itself, a value of 2 will fit the bone and its parent, and so on.</p>
+</dd>
+<dt>Even Divisions</dt><dd><p>When disabled, each bone will cover a distance along the curve relative to its
+rest length. When enabled, each bone will cover the same distance regardless
+of its rest length.</p>
+</dd>
+<dt>Chain Offset</dt><dd><p>When disabled, the bone chain will move to match the position of the curve.
+When enabled, the bone chain will stay at its original starting location and
+mimic the shape of the curve from there.</p>
+</dd>
+</dl>
+</section>
+<section id="chain-scaling">
+<h3>Chain Scaling</h3>
+<dl class="simple">
+<dt>Use Curve Radius</dt><dd><p>Whether to use the <a class="reference internal" href="?p=modeling/curves/editing/curve.html#modeling-curve-radius" data-mp="modeling/curves/editing/curve.html"><span class="std std-ref">radii</span></a> of the curve control points
+as additional X and Z scaling factors for the bones.</p>
+</dd>
+<dt>Y Scale Mode</dt><dd><p>How to stretch the bones along the length of the curve.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reset the bones to their rest length.</p>
+</dd>
+<dt class="field-even">Fit Curve<span class="colon">:</span></dt>
+<dd class="field-even"><p>Stretch the bones to cover the entire length of the curve.</p>
+</dd>
+<dt class="field-odd">Bone Original<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Keep the bones’ original length (including their Pose Mode scale).</p>
+</dd>
+</dl>
+</dd>
+<dt>XZ Scale Mode</dt><dd><p>How to scale the bones along the normals of the curve (or in other words, how to determine
+the thickness of the bones).</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reset the bones’ X and Z scales to 1.</p>
+</dd>
+<dt class="field-even">Bone Original<span class="colon">:</span></dt>
+<dd class="field-even"><p>Keep the bones’ original X and Z scales from Pose Mode.</p>
+</dd>
+<dt class="field-odd">Inverse Scale<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Set the X and Z scales to the inverse of the Y scale.</p>
+</dd>
+<dt class="field-even">Volume Preservation<span class="colon">:</span></dt>
+<dd class="field-even"><p>Similar to the <a class="reference internal" href="?p=animation/constraints/tracking/stretch_to.html#constraints-stretch-to-volume-preservation" data-mp="animation/constraints/tracking/stretch_to.html"><span class="std std-ref">Stretch To</span></a> constraint.</p>
+</dd>
+</dl>
+</dd>
+<dt>Use Original Scale</dt><dd><p>Apply <em>Inverse Scale</em> or <em>Volume Preservation</em> on top of the Pose Mode bone scales,
+like in the Stretch To constraint.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>This subject is seen in-depth in
+the <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/spline_ik.html" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/spline_ik.html"><span class="doc">Armature Posing section</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/c17c1489-e4ae-440a-85e5-3ca5349d0cb9?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

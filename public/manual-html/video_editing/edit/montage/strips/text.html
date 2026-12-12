@@ -1,0 +1,182 @@
+<section id="text-strip">
+<span id="bpy-types-textstrip"></span><h1>Text Strip</h1>
+<p>The Text strip allows you to directly display text in the Sequence editor.
+The strip will display the text inserted in its text field on the final sequence.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strips_text_example.png" />
+<figcaption>
+<p><span class="caption-text">Text effect.</span></p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>All Text strips in a video sequence can be <a class="reference internal" href="?p=editors/video_sequencer/preview/header.html#bpy-ops-sequencer-export-subtitles" data-mp="editors/video_sequencer/preview/header.html"><span class="std std-ref">exported</span></a>
+as a <a class="reference external" href="https://en.wikipedia.org/wiki/SubRip" target="_blank" rel="noopener">SubRip</a> file.
+This is useful when using Text strips as subtitles.</p>
+</div>
+<section id="options">
+<span id="bpy-ops-sequencer-text-strip-style-preset-add"></span><h2>Options</h2>
+<p>Text strips support customizable typography, layout, and styling options
+for creating subtitles, captions, titles, credits, and other text overlays.</p>
+<p>The appearance of the text can be customized with outlines, shadows,
+background boxes, alignment controls, and font styling options.</p>
+<p>Style presets are available in the header for quickly applying common layouts
+and visual styles.</p>
+<p>Blender includes several example presets:</p>
+<ul class="simple">
+<li><p>Subtitle – Traditional subtitle styling.</p></li>
+<li><p>Main Title – Large centered title text.</p></li>
+<li><p>Title Corner – Small title aligned to the lower-left corner.</p></li>
+</ul>
+<dl>
+<dt>Text</dt><dd><p>The actual text displayed by the strip.</p>
+<p>The text can contain multiple lines and supports standard UTF-8 characters,
+including accented characters, symbols, and many non-Latin writing systems.</p>
+<p>Text can be edited directly in the text field or interactively in the
+<a class="reference internal" href="#bpy-ops-sequencer-text-edit-mode-toggle"><span class="std std-ref">Preview region</span></a>.</p>
+</dd>
+<dt>Wrap Width</dt><dd><p>Wraps the text by the percentage of the frame width,
+setting this to zero disables word wrapping.</p>
+</dd>
+</dl>
+<section id="style">
+<h3>Style</h3>
+<dl>
+<dt>Font</dt><dd><p><a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a> to choose which font-file is used to render the text.</p>
+<dl class="simple">
+<dt><span class="bl-icons-bold"></span> (Bold)</dt><dd><p>Use a bold font face with a strong/thick visual appearance.</p>
+</dd>
+<dt><span class="bl-icons-italic"></span> (Italic)</dt><dd><p>Use an italicized font face with a slanted visual appearance.</p>
+</dd>
+</dl>
+</dd>
+<dt>Size</dt><dd><p>Size of the text.</p>
+</dd>
+<dt>Line Spacing</dt><dd><p>Controls the vertical spacing between lines of text.</p>
+<p>By default, the spacing is specified as a factor of the text size.
+Press <span class="bl-icons-fixed_size"></span> to switch to an absolute spacing using a pixel value.</p>
+</dd>
+<dt>Color</dt><dd><p>The text color.</p>
+</dd>
+</dl>
+<section id="outline">
+<h4>Outline</h4>
+<p>Creates a line enclosing the shape of the text.</p>
+<dl class="simple">
+<dt>Color</dt><dd><p>The color and opacity of the outline.</p>
+</dd>
+<dt>Width</dt><dd><p>The thickness of the outline.</p>
+</dd>
+</dl>
+</section>
+<section id="shadow">
+<h4>Shadow</h4>
+<p>Creates a shadow under the text.</p>
+<dl class="simple">
+<dt>Color</dt><dd><p>The color and opacity of the shadow.</p>
+</dd>
+<dt>Angle</dt><dd><p>Defines the position of the shadow as an angle, 0° being to the right and 90° being below.</p>
+</dd>
+<dt>Offset</dt><dd><p>Amount to shift the shadow compared to the normal text.</p>
+</dd>
+<dt>Blur</dt><dd><p>Amount to blur the shadow.</p>
+</dd>
+</dl>
+</section>
+<section id="box">
+<h4>Box</h4>
+<p>Creates a background for the text to improve the readability and clarity of text in some situations.</p>
+<dl class="simple">
+<dt>Color</dt><dd><p>The color and opacity of the box.</p>
+</dd>
+<dt>Margin</dt><dd><p>The distance the box boundaries extends from the boundaries of the font glyphs.
+The distance is measured as a factor of the image’s width.</p>
+</dd>
+<dt>Roundness</dt><dd><p>Rounds the corners of the box, defined as a factor of box height.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="layout">
+<h3>Layout</h3>
+<dl class="simple">
+<dt>Location X, Y</dt><dd><p>Positions the text on the X, Y axis.</p>
+</dd>
+<dt>Alignment X, Y</dt><dd><p>Controls the horizontal positioning of text within the text strip.
+The text content can be aligned to the left, center, or right.</p>
+</dd>
+<dt>Anchor X, Y</dt><dd><p>Horizontal (X) or vertical (Y) “origin” of the text relative to the location.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="text-editing-in-preview">
+<span id="bpy-ops-sequencer-text-edit-mode-toggle"></span><h2>Text Editing in Preview</h2>
+<p>Text strips can be edited directly in the <strong>Preview</strong> window, providing a more intuitive workflow.</p>
+<ul class="simple">
+<li><p><strong>Enable Editing</strong>: Press <kbd class="kbd docutils literal notranslate">Tab</kbd> to enter edit mode. A boundary box and cursor will appear.</p></li>
+<li><p><strong>Disable Editing</strong>: Press <kbd class="kbd docutils literal notranslate">Tab</kbd> again to exit edit mode.</p></li>
+</ul>
+<section id="editing">
+<h3>Editing</h3>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">View Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Preview</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Strip ‣ Text</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple">
+<dt>Copy Text <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Copy the selected text.</p>
+</dd>
+<dt>Paste Text <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></dt><dd><p>Uses the system clipboard, allowing text from external applications to be pasted.</p>
+</dd>
+<dt>Cut Text <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">X</kbd></dt><dd><p>Cut the selected text.</p>
+</dd>
+<dt>Delete Character <kbd class="kbd docutils literal notranslate">Backspace</kbd></dt><dd><p>Delete the character before the cursor.</p>
+</dd>
+<dt>Insert Line Break <kbd class="kbd docutils literal notranslate">Return</kbd></dt><dd><p>Insert a new line.</p>
+</dd>
+<dt>Select All <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Select all the text.</p>
+</dd>
+<dt>Deselect All <kbd class="kbd docutils literal notranslate">Esc</kbd></dt><dd><p>Deselect the text.</p>
+</dd>
+</dl>
+</section>
+<section id="navigation">
+<h3>Navigation</h3>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">Left</kbd> – Move the cursor one character left.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Right</kbd> – Move the cursor one character right.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Up</kbd> – Move the cursor one line up**.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Down</kbd> – Move the cursor one line down**.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Home</kbd> – Move the cursor to the beginning of the current line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">End</kbd> – Move the cursor to the end of the current line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> – Move the cursor one word left.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd> – Move the cursor one word right.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">PageUp</kbd> – Move the cursor to the start of the text.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">PageDown</kbd> – Move the cursor to the end of the text.</p></li>
+</ul>
+</section>
+<section id="text-selection">
+<h3>Text Selection</h3>
+<p>Holding <kbd class="kbd docutils literal notranslate">Shift</kbd> while pressing a navigation key enables text selection.</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> – Select the previous character.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd> – Select the next character.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Up</kbd> – Select the previous line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Down</kbd> – Select the next line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Home</kbd> – Select from the cursor to the beginning of the line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">End</kbd> – Select from the cursor to the end of the line.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> – Select the previous word.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd> – Select the next word.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">PageUp</kbd> – Select from the cursor to the start of the text.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">PageDown</kbd> – Select from the cursor to the end of the text.</p></li>
+</ul>
+</section>
+</section>
+</section>

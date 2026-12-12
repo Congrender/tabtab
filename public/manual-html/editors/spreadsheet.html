@@ -1,0 +1,202 @@
+<section id="spreadsheet">
+<span id="bpy-types-spacespreadsheet"></span><span id="bpy-ops-spreadsheet"></span><span id="index-0"></span><h1>Spreadsheet</h1>
+<p>The Spreadsheet editor is used to inspect the geometry attributes of the <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">active</span></a> object,
+typically in order to debug <a class="reference internal" href="?p=modeling/geometry_nodes/introduction.html" data-mp="modeling/geometry_nodes/introduction.html"><span class="doc">geometry nodes</span></a>.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_spreadsheet_interface.png" />
+<figcaption>
+<p><span class="caption-text">The Spreadsheet editor.</span></p>
+</figcaption>
+</figure>
+<section id="header">
+<h2>Header</h2>
+<dl class="simple" id="bpy-types-spacespreadsheet-show-only-selected">
+<dt>Show Only Selected</dt><dd><p>This option is only available if the object is in Edit Mode.
+When checked, only data for the selected geometry elements is shown.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spacespreadsheet-use-filter">
+<dt>Use Filter</dt><dd><p>Whether to use the filters that are defined in the Sidebar (see below).</p>
+</dd>
+</dl>
+<section id="view-menu">
+<h3>View Menu</h3>
+<dl class="simple" id="bpy-types-spacespreadsheet-show-region-toolbar">
+<dt>Toolbar <kbd class="kbd docutils literal notranslate">T</kbd></dt><dd><p>Show or hide the tab panel on the left for creating and manipulating markers and masks.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spacespreadsheet-show-region-ui">
+<dt>Sidebar <kbd class="kbd docutils literal notranslate">N</kbd></dt><dd><p>Show or hide the <a class="reference internal" href="?p=interface/window_system/regions.html#ui-region-sidebar" data-mp="interface/window_system/regions.html"><span class="std std-ref">Sidebar</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-types-spacespreadsheet-show-internal-attributes">
+<dt>Internal Attributes</dt><dd><p>Display attributes with names starting with a period that are meant for internal use.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Area</dt><dd><p>Area controls. See the <a class="reference internal" href="?p=interface/window_system/areas.html" data-mp="interface/window_system/areas.html"><span class="doc">user interface</span></a>
+documentation for more information.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="main-region">
+<h2>Main Region</h2>
+<p>The main region displays the attribute data in a spreadsheet format.
+Each column corresponds to an attribute or data property,
+and each row represents an element such as a vertex, face, spline, or instance.</p>
+<p>Column names and row indices remain visible while scrolling both vertically and horizontally.</p>
+<span id="bpy-ops-spreadsheet-fit-column"></span><span id="bpy-ops-spreadsheet-resize-column"></span><ul class="simple" id="bpy-ops-spreadsheet-reorder-columns">
+<li><p>Columns can be resized by clicking and dragging the vertical line between columns.</p></li>
+<li><p>Double clicking the vertical line automatically sizes the column to fit the content.</p></li>
+<li><p>Columns can be reordered by clicking and dragging the column header.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Tooltips give more detail about the value, depending on the <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">type</span></a>.
+For example, <em>Byte Color</em> attributes are displayed as scene linear floats,
+but the actual integer values are displayed when hovering over the float values,
+and <em>Matrix</em> attribute values are only displayed in tooltips.</p>
+</div>
+</section>
+<section id="data-set-region">
+<h2>Data Set Region</h2>
+<p>Located on the left, this region controls which data is displayed in the spreadsheet.</p>
+<section id="context-path">
+<h3>Context Path</h3>
+<p>Displays the active object name in the panel header.</p>
+<p>Clicking one of the arrows between the names to hide the modifier.</p>
+<p id="bpy-ops-spreadsheet-toggle-pin">Clicking the <span class="bl-icons-unpinned"></span> icon locks the Spreadsheet editor to the currently active object and data path,
+keeping it visible even if you select another object. Click again to unlock.</p>
+<dl id="bpy-types-spacespreadsheet-object-eval-state">
+<dt>Object Evaluation State</dt><dd><p>Defines which state of the object’s data is displayed:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Evaluated<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows data with all modifiers applied.</p>
+</dd>
+<dt class="field-even">Original<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shows the original object data, without modifiers.</p>
+</dd>
+<dt class="field-odd">Viewer Node<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays data from the active <a class="reference internal" href="?p=modeling/geometry_nodes/output/viewer.html" data-mp="modeling/geometry_nodes/output/viewer.html"><span class="doc">Viewer Node</span></a> in Geometry
+Nodes.</p>
+</dd>
+</dl>
+<p>You can also toggle between <em>Evaluated</em> and <em>Viewer Node</em> by clicking the
+<span class="bl-icons-restrict_view_off"></span> / <span class="bl-icons-restrict_view_on"></span> icon in the Viewer node’s header.</p>
+</dd>
+</dl>
+<section id="viewer-path">
+<h4>Viewer Path</h4>
+<p>Visible when <em>Object Evaluation State</em> is set to <em>Viewer Node</em>.</p>
+<p>Shows the path from the modifier to the active viewer node.
+If the viewer node is nested inside group nodes, each group will appear in the path.</p>
+</section>
+<section id="viewer-data">
+<h4>Viewer Data</h4>
+<p>Visible when <em>Object Evaluation State</em> is set to <em>Viewer Node</em>.</p>
+<p>Specifies which <a class="reference internal" href="?p=modeling/geometry_nodes/output/viewer.html#bpy-types-nodegeometryvieweritem" data-mp="modeling/geometry_nodes/output/viewer.html"><span class="std std-ref">Viewer Items</span></a> from the active Viewer node
+is displayed in the <a class="reference internal" href="#"><span class="doc">Spreadsheet Editor</span></a>.</p>
+<p>When a Viewer node outputs multiple data sets (for example, geometry and one or more evaluated fields),
+each of these appears as a separate <em>Viewer Item</em>.
+This setting allows choosing which item to display, such as a specific attribute, value field,
+or geometry component, without changing the Viewer node connection itself.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The available viewer items depend on the currently active Viewer node and its connected inputs.
+Changing the active viewer or modifying its connections will update this list automatically.</p>
+</div>
+</section>
+</section>
+<section id="geometry">
+<span id="bpy-types-spacespreadsheet-geometry-component-type"></span><h3>Geometry</h3>
+<p>Lets you browse nested geometries (e.g., a mesh inside an instance or a geometry collection).</p>
+</section>
+<section id="domain">
+<span id="bpy-types-spacespreadsheet-attribute-domain"></span><h3>Domain</h3>
+<p>Lets you choose the attribute domain to display, such as mesh vertices or curve splines.</p>
+<p>The number of elements in each domain is shown next to its entry.</p>
+<section id="volume-grids">
+<h4>Volume Grids</h4>
+<p>When the selected geometry component is a <strong>Volume</strong>, the Spreadsheet displays detailed
+information about each grid contained in the volume.
+Each grid represents a single data field, such as <em>density</em>, <em>color</em>, or <em>velocity</em>,
+and can be inspected individually to understand its structure and memory usage.</p>
+<p>The following information is shown for each grid:</p>
+<ul class="simple">
+<li><p><strong>Grid Name</strong> – The name of the grid data, such as <em>density</em> or <em>temperature</em>.</p></li>
+<li><p><strong>Data Type</strong> – The type of data stored in the grid, for example <em>Float</em>, <em>Vector</em>, or <em>Boolean</em>.</p></li>
+<li><p><strong>Class</strong> – The grid class, describing its purpose or usage,
+such as <em>Fog Volume</em>, <em>Level Set</em>, or <em>Unknown</em>.</p></li>
+<li><p><strong>Voxel Extent</strong> – The grid’s bounding box in voxel coordinates.
+Shows the number of voxels in the X, Y, and Z directions.</p></li>
+<li><p><strong>Min Voxel</strong> – The minimum voxel coordinates of the grid’s bounding box.
+This represents the lowest X, Y, and Z voxel indices occupied by the grid,
+indicating where the grid begins in voxel space.</p></li>
+<li><p><strong>Voxels</strong> – The total number of active voxels in the grid.
+This includes all voxels that are explicitly stored, even when contained in <em>tiles</em>
+(e.g., a single leaf tile contains 512 voxels).</p></li>
+<li><p><strong>Leaf Voxels</strong> – The number of active voxels stored in <em>leaf nodes</em>.
+Unlike <em>Voxels</em>, this count excludes voxels that belong to higher-level tiles.</p></li>
+<li><p><strong>Tiles</strong> – The number of active tiles in the grid.
+Tiles are higher-level voxel containers used by sparse volume formats (like OpenVDB) to optimize storage.</p></li>
+<li><p><strong>Size</strong> – The estimated memory size of the grid, including all voxel and tile data currently allocated.</p></li>
+</ul>
+<p>These statistics make it possible to analyze the complexity, density, and performance cost of
+volumetric data produced by Geometry Nodes or imported volume files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since volume grids use a sparse data structure, the <em>Extent</em> can be much larger than the actual
+number of active voxels. Only active regions of the grid are stored in memory, which keeps
+volume data efficient even for large domains.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="sidebar">
+<span id="bpy-types-spreadsheetrowfilter"></span><h2>Sidebar</h2>
+<p id="bpy-ops-spreadsheet-remove-row-filter-rule"><span id="bpy-ops-spreadsheet-add-row-filter-rule"></span>In the Sidebar, you can define filters so that only the rows matching these filters
+are displayed. Click <em>Add Row Filter</em> and set up the properties described below.</p>
+<dl class="simple" id="bpy-types-spreadsheetrowfilter-enabled">
+<dt>Enabled</dt><dd><p>Uncheck to temporarily disable the filter.</p>
+</dd>
+</dl>
+<dl id="bpy-types-spreadsheetrowfilter-column-name">
+<dt>Column</dt><dd><p>The name of the column to filter on. If there is no column with the specified name,
+the filter will be grayed out and ignored.</p>
+<p>If you want to filter on an attribute from another domain, you can use the
+<a class="reference internal" href="?p=modeling/geometry_nodes/attribute/store_named_attribute.html" data-mp="modeling/geometry_nodes/attribute/store_named_attribute.html"><span class="doc">Store Named Attribute Node</span></a> to create a copy
+that’s converted to the current domain, then filter on that.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spreadsheetrowfilter-operation">
+<dt>Operation</dt><dd><p>For numerical columns, you can select one of the following comparison operators.
+Other columns only support <em>Equal To</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Equal To<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only display rows whose value for the column is equal to the filter value
+(within the specified threshold).</p>
+</dd>
+<dt class="field-even">Greater Than<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only display rows whose value for the column is greater than the filter value.</p>
+</dd>
+<dt class="field-odd">Less Than<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only display rows whose value for the column is less than the filter value.</p>
+</dd>
+</dl>
+</dd>
+<dt>Value</dt><dd><p>The filter value to compare the row value to.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spreadsheetrowfilter-threshold">
+<dt>Threshold</dt><dd><p>How much the row’s value is allowed to deviate from the filter value before it is excluded.</p>
+</dd>
+</dl>
+</section>
+<section id="status-bar">
+<h2>Status Bar</h2>
+<p>The status bar shows how many rows and columns there are, and how many rows remain after filtering.</p>
+</section>
+</section>

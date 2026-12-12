@@ -1,0 +1,136 @@
+<section id="usage">
+<h1>Usage</h1>
+<p>Drivers can be added to properties via their context menu, a shortcut, copy-pasted,
+or by typing an expression directly into the property’s value.</p>
+<p>After adding drivers, they are usually modified in the <a class="reference internal" href="?p=editors/drivers_editor.html" data-mp="editors/drivers_editor.html"><span class="doc">Drivers editor</span></a>,
+or via a simplified <em>Edit Driver</em> popover invoked from the property context menu.</p>
+<section id="add-driver">
+<span id="bpy-ops-anim-driver-button-add"></span><h2>Add Driver</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Add Driver</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The usual way to add a driver to a property is to <kbd class="kbd docutils literal notranslate">RMB</kbd> click a property,
+then choose <em>Add Driver</em> in the context menu.
+Drivers can also be added by pressing <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd> with the mouse over the property.</p>
+<p>This operation adds a driver with a single variable (which needs to be filled in),
+and displays the <em>Edit Driver</em> popover.</p>
+</section>
+<section id="edit-driver">
+<span id="bpy-ops-anim-driver-button-edit"></span><h2>Edit Driver</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Edit Driver</span></p>
+</dd>
+</dl>
+</div>
+<p>Displays a popover window that allows editing the custom expression and input variables
+of the driver without opening the full <em>Drivers Editor</em>.</p>
+<p>Many drivers don’t use their <a class="reference internal" href="?p=editors/graph_editor/fcurves/introduction.html" data-mp="editors/graph_editor/fcurves/introduction.html"><span class="doc">F-Curve</span></a>
+component, so this reduced interface is sufficient.</p>
+</section>
+<section id="open-drivers-editor">
+<span id="bpy-ops-screen-drivers-editor-show"></span><h2>Open Drivers Editor</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Open Drivers Editor</span></p>
+</dd>
+</dl>
+</div>
+<p>Opens a new window with the <em>Drivers Editor</em> and
+selects the driver associated with the property.</p>
+</section>
+<section id="copy-paste">
+<span id="bpy-ops-anim-paste-driver-button"></span><span id="bpy-ops-anim-copy-driver-button"></span><h2>Copy &amp; Paste</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Copy Driver</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Paste Driver</span></p>
+</dd>
+</dl>
+</div>
+<p>Drivers can be copied and pasted via the context menu.
+When adding drivers with the same settings, this can save time modifying settings.</p>
+</section>
+<section id="copy-driver-to-selected">
+<span id="bpy-ops-ui-copy-driver-to-selected-button"></span><h2>Copy Driver to Selected</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Copy Drivers to Selected</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Copy Driver to Selected</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Copy All Drivers to Selected</span></p>
+</dd>
+</dl>
+</div>
+<p>Copy the property’s driver from the active item to the same
+property of all selected items, if the same property exists.</p>
+</section>
+<section id="copy-as-new-driver">
+<span id="bpy-ops-ui-copy-as-driver-button"></span><h2>Copy As New Driver</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Copy As New Driver</span></p>
+</dd>
+</dl>
+</div>
+<p>A driver that sets the property value to the value of a different property can be
+quickly created by using the <em>Copy As New Driver</em> context menu option of the input
+property, and then pasting the result onto the output property via <em>Paste Driver</em>.</p>
+<p>It is also possible to add the new driver variable to an existing driver using
+the <a class="reference internal" href="?p=animation/drivers/drivers_panel.html#drivers-variables" data-mp="animation/drivers/drivers_panel.html"><span class="std std-ref">Paste Driver Variables</span></a> button in the editor panel.</p>
+</section>
+<section id="expression">
+<h2>Expression</h2>
+<p>This is a quick way to add drivers with a scripted expression.
+First click the property you want to add a driver to, then type a hash <code class="docutils literal notranslate"><span class="pre">#</span></code> and a scripted expression.</p>
+<p>Some examples:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">#frame</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#frame</span> <span class="pre">/</span> <span class="pre">20.0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#sin(frame)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#cos(frame)</span></code></p></li>
+</ul>
+</section>
+<section id="removing-drivers">
+<span id="bpy-ops-anim-driver-button-remove"></span><h2>Removing Drivers</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Context menu ‣ Delete Driver(s)</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Context menu ‣ Delete Single Driver</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Removes driver(s) associated with the property, either for the single selected property
+or sub-channel, or all components of a vector.</p>
+</section>
+</section>

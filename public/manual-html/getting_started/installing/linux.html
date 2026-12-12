@@ -1,0 +1,94 @@
+<section id="installing-on-linux">
+<h1>Installing on Linux</h1>
+<p>Check the <a class="reference internal" href="?p=getting_started/installing/index.html" data-mp="getting_started/installing/index.html"><span class="doc">Downloading Blender</span></a> page to find the minimum requirements and the
+different versions that are available for Blender (if you have not done so yet).</p>
+<section id="install-from-blender-org">
+<h2>Install from blender.org</h2>
+<p>Download the Linux version for your architecture and decompress the file to the desired location (e.g. <code class="docutils literal notranslate"><span class="pre">~/software</span></code>
+or <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code>).</p>
+<p>Blender can now be launched by double-clicking the executable.</p>
+<p>When using this method of installation, it is possible to have multiple versions of Blender installed.</p>
+<p>For ease of access, you may wish to add a menu entry and create blend-file associations for the file-browser. This can
+be done by <a class="reference internal" href="?p=editors/preferences/system.html#bpy-ops-preferences-associate-blend" data-mp="editors/preferences/system.html"><span class="std std-ref">Registering Blender</span></a>.</p>
+<p>To make the installation and configuration fully self-contained, set up a <a class="reference internal" href="?p=advanced/blender_directory_layout.html#portable-installation" data-mp="advanced/blender_directory_layout.html"><span class="std std-ref">Portable Installation</span></a>.</p>
+</section>
+<section id="install-from-a-package-manager">
+<h2>Install from a Package Manager</h2>
+<p>Some Linux distributions may have a specific package for Blender in their repositories.</p>
+<p>Installing Blender via the distribution’s native mechanisms ensures consistency with other packages on the system and
+may provide other features (given by the package manager), such as listing of packages, update notifications and
+automatic menu configuration. Be aware, though, that the package may be outdated compared to the latest official
+release, or not include some features of Blender. For example, some distributions do not build Blender with Cycles GPU
+rendering support, for licensing or other reasons.</p>
+<p>If there is a specific package for your distribution, you may choose what is preferable and most convenient.
+Otherwise, the official binary is available on <a class="reference external" href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org</a>.</p>
+</section>
+<section id="install-from-snap">
+<h2>Install from Snap</h2>
+<p><a class="reference external" href="https://snapcraft.io/" target="_blank" rel="noopener">Snap</a> is a universal package manager designed to work across a range of distributions.
+Assuming snap is already installed, Blender can be installed through snap with:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">snap</span> <span class="n">install</span> <span class="n">blender</span> <span class="o">--</span><span class="n">classic</span>
+</pre></div>
+</div>
+<p>Installing from this method has a benefit that updates to Blender are automatically installed.
+Blender from Snap should have a more consistent distribution than individual package managers.</p>
+</section>
+<section id="running-from-the-terminal">
+<h2>Running from the Terminal</h2>
+<p>See <a class="reference internal" href="?p=advanced/command_line/launch/linux.html" data-mp="advanced/command_line/launch/linux.html"><span class="doc">Launching from the terminal</span></a>.</p>
+</section>
+<section id="graphics-system-x11-wayland">
+<h2>Graphics System (X11 &amp; Wayland)</h2>
+<p>Blender supports both X11 and Wayland. See <a class="reference internal" href="https://docs.blender.org/manual/en/5.3/getting_started/installing/linux_windowing_environment.html#linux-windowing-environment" target="_blank" rel="noopener"><span class="std std-ref">Linux Windowing Environment</span></a> for details.</p>
+</section>
+<section id="avoiding-alt-mouse-conflict">
+<h2>Avoiding Alt-Mouse Conflict</h2>
+<p>Some window managers default to <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> and <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd> for moving and resizing windows.</p>
+<p>Blender uses these for various operations, notably:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=editors/preferences/input.html#bpy-types-preferencesinput-use-mouse-emulate-3-button" data-mp="editors/preferences/input.html"><span class="std std-ref">Emulate 3 Button Mouse</span></a>.</p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/selecting/loops.html#bpy-ops-mesh-loop-multi-select" data-mp="modeling/meshes/selecting/loops.html"><span class="std std-ref">Select Loops</span></a>.</p></li>
+<li><p><a class="reference internal" href="?p=interface/keymap/blender_default.html#keymap-common-properties" data-mp="interface/keymap/blender_default.html"><span class="std std-ref">Changing multiple properties at once</span></a>.</p></li>
+</ul>
+<p>To access Blender’s full feature set, you can change the window manager settings to use the <em>Meta</em> key instead (also
+called <em>Super</em> or <em>Windows</em> key):</p>
+<dl>
+<dt>Gnome</dt><dd><p>Enter the following in a command line (effective at next login):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>gsettings<span class="w"> </span><span class="nb">set</span><span class="w"> </span>org.gnome.desktop.wm.preferences<span class="w"> </span>mouse-button-modifier<span class="w"> </span><span class="s1">&#39;&lt;Super&gt;&#39;</span>
+</pre></div>
+</div>
+</dd>
+<dt>KDE</dt><dd><p><span class="menuselection">System Settings ‣ Window Management ‣ Window Behavior ‣ Window Actions</span>,
+Switch from ‘Alt’ to ‘Meta’ key.</p>
+</dd>
+</dl>
+</section>
+<section id="updating-on-linux">
+<h2>Updating on Linux</h2>
+<p>On Linux there are two ways to update Blender. This section covers the most common approaches.</p>
+<section id="updating-from-blender-org">
+<h3>Updating from blender.org</h3>
+<p>When an update for Blender is released, it can be downloaded directly from the
+<a class="reference external" href="https://www.blender.org/download/" target="_blank" rel="noopener">Blender website</a> and installed using the steps described in the section
+<a class="reference internal" href="#install-from-blender-org">Install from blender.org</a>.</p>
+</section>
+<section id="updating-with-a-package-manager">
+<h3>Updating with a Package Manager</h3>
+<p>Many Linux distributions have packages for Blender available, which can be installed using the distribution’s package
+manager. After installation, Blender can be updated using the same steps as updating any other application.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The Splash screen <a class="reference internal" href="?p=getting_started/configuration/defaults.html" data-mp="getting_started/configuration/defaults.html"><span class="doc">Defaults</span></a> page for information about importing settings from
+previous Blender versions and other quick settings.</p>
+</div>
+</section>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="archive-extraction">
+<h3>Archive Extraction</h3>
+<p>Extracting Blender’s archive using <strong>7-zip</strong> is not supported. TAR must be used instead. For more details, see issue
+<a class="reference external" href="https://projects.blender.org/blender/blender/issues/104070#issuecomment-1276521" target="_blank" rel="noopener">#104070</a>.</p>
+</section>
+</section>
+</section>

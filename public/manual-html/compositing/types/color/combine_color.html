@@ -1,0 +1,88 @@
+<span class="target" id="index-0"></span><section id="combine-color-node">
+<span id="bpy-types-compositornodecombinecolor"></span><h1>Combine Color Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Combine Color Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_FunctionNodeCombineColor.webp" />
+</figure>
+<p>The <em>Combine Color Node</em> combines an image from its composite color channels.
+The node can combine multiple <a class="reference internal" href="?p=glossary/index.html#term-Color-Model" data-mp="glossary/index.html"><span class="xref std std-term">Color Models</span></a> depending on the Mode property.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>The outputs of this node depend on the Mode property (see below).</p>
+<dl class="simple">
+<dt>Alpha</dt><dd><p>The color channel that is responsible for the image’s transparency.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Mode</dt><dd><p>The color model to output.</p>
+<dl class="field-list">
+<dt class="field-odd">RGB<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Combine the three inputs: Red, Green, and Blue color channels into a single image.</p>
+</dd>
+<dt class="field-even">HSV<span class="colon">:</span></dt>
+<dd class="field-even"><p>Combine the three inputs: Hue, Saturation, and Value color channels into a single image.</p>
+</dd>
+<dt class="field-odd">HSL<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Combine the three inputs: Hue, Saturation, and Lightness color channels into a single image.</p>
+</dd>
+<dt class="field-even">YCbCr<span class="colon">:</span></dt>
+<dd class="field-even"><p>Combine the three inputs: Luminance, Chrominance Blue, and Chrominance Red color channels into a single image.</p>
+<dl class="simple">
+<dt>Color Space</dt><dd><p>ITU 601, ITU 709, JPEG</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">YUV<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Combine the three inputs: Luminance, U chrominance, and V chrominance color channels into a single image.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard image output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="blur-alpha">
+<h3>Blur Alpha</h3>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_combine-separate_example-combine-rgba.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_combine-separate_example-combine-rgba.png" style="width: 640px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">An example of blurring the alpha channel.</span></p>
+</figcaption>
+</figure>
+<p>In this first example, we take the Alpha channel and blur it,
+and then combine it back with the colors. When placed in a scene,
+the edges of it will blend in, instead of having a hard edge.
+This is almost like <a class="reference internal" href="?p=glossary/index.html#term-Anti-Aliasing" data-mp="glossary/index.html"><span class="xref std std-term">Anti-Aliasing</span></a> but in a three-dimensional sense.
+Use this node setup, when adding CG elements to live action to remove any hard edges.
+Animating this effect on a broader scale will make the object appear to “phase” in and out,
+as an “out-of-phase” time-traveling sync effect.</p>
+</section>
+<section id="increase-luminance">
+<h3>Increase Luminance</h3>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_math_multiply.png" />
+<figcaption>
+<p><span class="caption-text">An example of scaling the Luminance channel.</span></p>
+</figcaption>
+</figure>
+<p>This example has a <em>Math (Multiply)</em> node increasing the luminance channel (Y)
+of the image to make it brighter.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If running these channels through a <em>Color Ramp</em> node to adjust value,
+use the Cardinal scale for accurate representation.
+Using the Exponential scale on the luminance channel gives a high-contrast effect.</p>
+</div>
+</section>
+</section>
+</section>

@@ -1,0 +1,109 @@
+<section id="asset-libraries">
+<span id="prefs-asset-libraries"></span><span id="bpy-types-userassetlibrary"></span><h1>Asset Libraries</h1>
+<p>Asset Libraries define locations where Blender searches for assets.</p>
+<p>Asset libraries can point to directories on the local file system or to
+online asset repositories. Once added, assets contained in those libraries
+are available in the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a> and other asset selectors.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_preferences_section_assets.webp" />
+<figcaption>
+<p><span class="caption-text">Blender Preferences Asset Libraries section.</span></p>
+</figcaption>
+</figure>
+<p>To create a local asset library, create an empty directory and add it to the
+<a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">List View</span></a>. Any asset contained in blend-files within that directory
+or its subdirectories will automatically become available in the Asset Browser.</p>
+<p>The library name is only used within Blender to identify the asset library
+and can be changed at any time.</p>
+<section id="options">
+<h2>Options</h2>
+<dl id="bpy-types-userassetlibrary-path">
+<dt>Path</dt><dd><p>Directory containing the asset library.</p>
+<p>Only available for local asset libraries.</p>
+</dd>
+</dl>
+<dl id="bpy-types-userassetlibrary-remote-url">
+<dt>URL</dt><dd><p>URL of the online asset library.</p>
+<p>Only available for online asset libraries.</p>
+</dd>
+</dl>
+<dl id="bpy-types-userassetlibrary-import-method">
+<dt>Import Method</dt><dd><p>Default method used when importing assets from this library.</p>
+<p>This setting is used unless overridden by the
+<a class="reference internal" href="?p=editors/asset_browser.html#bpy-types-fileassetselectparams-import-method" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>.</p>
+<p>This option is not available for built-in asset libraries.</p>
+<dl>
+<dt><a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-link" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">Link</span></a></dt><dd><p>Links the asset into the current blend-file.</p>
+<p>Linked assets remain read-only and continue to reference the original
+asset library. Changes made to the source asset are reflected in all
+files that link it.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Linking is not supported for online asset libraries.</p>
+</div>
+</dd>
+<dt><a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-append" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">Append</span></a></dt><dd><p>Creates an independent copy of the asset and all of its dependencies.</p>
+<p>Every imported asset is appended as new data, even if the same asset
+has already been imported previously.</p>
+<p>Dependencies include any data referenced by the asset, such as meshes,
+materials, node groups, objects, constraints, or drivers.</p>
+<p>Later changes made to the original asset library are not reflected in
+the appended copy.</p>
+</dd>
+<dt>Pack</dt><dd><p>Imports the asset as linked data and immediately packs it into the
+current blend-file.</p>
+<p>This creates a self-contained blend-file while preserving the behavior
+of linked assets during import.</p>
+<p>Useful when sharing files or archiving projects that should not depend
+on the original asset library.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-userassetlibrary-use-relative-path">
+<dt>Relative Path</dt><dd><p>Stores the library location as a relative path whenever possible.</p>
+<p>This is useful when the asset library resides alongside a project and may
+be moved together with it.</p>
+</dd>
+</dl>
+</section>
+<section id="extension-asset-libraries">
+<span id="prefs-asset-libraries-extensions"></span><h2>Extension Asset Libraries</h2>
+<p>These asset libraries are added by <a class="reference internal" href="?p=advanced/extensions/asset_libraries.html#extensions-asset-libraries" data-mp="advanced/extensions/asset_libraries.html"><span class="std std-ref">extensions</span></a>,
+they’re listed under the extension repository they were installed from.</p>
+<p>The extension simply adds a <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-libraries-remote" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">remote asset library</span></a>
+to this list, the assets are downloaded as needed &amp; new assets show up without updating the extension.</p>
+<dl>
+<dt>Installing &amp; Removing</dt><dd><p>These are managed the same as <a class="reference internal" href="?p=editors/preferences/extensions.html#prefs-extensions-install" data-mp="editors/preferences/extensions.html"><span class="std std-ref">other extensions</span></a>,
+installing adds the library to this list &amp; uninstalling removes it.</p>
+<p>The library can’t be removed from this list, uninstall the extension instead.</p>
+</dd>
+<dt>Enabling &amp; Disabling</dt><dd><p>Disable a library to hide its assets without uninstalling the extension.</p>
+<p>Disabling the extension repository hides all of its libraries (they’re shown grayed out in the preferences),
+enabling the repository restores them as they were.</p>
+</dd>
+<dt>Access Token</dt><dd><p>When a library requires an <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-library-access-token" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">access token</span></a>,
+enter it in the library’s <span class="menuselection">Advanced</span> settings.</p>
+<p>Some extension repositories share their access token with their libraries,
+so it only needs to be entered once, for the <a class="reference internal" href="?p=advanced/extensions/creating_repository/dynamic_repository.html#access-token" data-mp="advanced/extensions/creating_repository/dynamic_repository.html"><span class="std std-ref">repository</span></a>.
+The library then shows the repository’s token (read-only), to change it, edit the repository.</p>
+</dd>
+<dt>Finding an Asset’s Extension</dt><dd><p>To find out where an asset came from,
+right-click on it in the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a> and choose <span class="menuselection">View Extension…</span>,
+this shows the extension in <span class="menuselection">Get Extensions</span>, with its maintainer &amp; license.</p>
+</dd>
+</dl>
+</section>
+<section id="essentials-library">
+<span id="id1"></span><h2>Essentials Library</h2>
+<p>The built-in <em>Essentials</em> asset library provides assets that are included
+with Blender.</p>
+<dl id="bpy-types-preferencesassetlibraries-use-online-essentials">
+<dt>Include Online Essentials</dt><dd><p>Includes additional assets hosted online in the <em>Essentials</em> library.</p>
+<p>Downloading these assets requires
+<a class="reference internal" href="?p=editors/preferences/system.html#bpy-types-preferencessystem-use-online-access" data-mp="editors/preferences/system.html"><span class="std std-ref">Online Access</span></a>
+to be enabled in the Preferences.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,125 @@
+<section id="collisions">
+<h1>Collisions</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Rigid Body ‣ Collisions</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_rigid-body_properties_collisions_panel.png" />
+<figcaption>
+<p><span class="caption-text">Rigid Body Collisions panel.</span></p>
+</figcaption>
+</figure>
+<dl id="bpy-types-rigidbodyobject-collision-shape">
+<dt>Shape</dt><dd><p>Determines the collision shape of the object;
+these can be broken into two categories: primitive shapes and mesh based shapes.</p>
+<p>Primitive shapes (<em>Box</em>, <em>Sphere</em>, <em>Capsule</em>, <em>Cylinder</em>, and <em>Cone</em>)
+are best in terms of memory and performance but do not
+necessarily reflect the actual shape of the object.
+The size of the shape is calculated based on the object’s bounding box.
+The center of gravity is always in the geometric center of the shape.
+Primitive shapes can be shown in the 3D Viewport by enabling
+<a class="reference internal" href="?p=editors/3dview/display/overlays.html#bpy-types-view3doverlay-show-extras" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Extras Overlay</span></a>.</p>
+<p>Mesh based shapes (<em>Convex Hull</em> and <em>Mesh</em>) are calculated based on the geometry of the object
+so they are a better representation of the object.
+The center of gravity for these shapes is the object origin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Box<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Box-like shapes (e.g. cubes), including planes (e.g. ground planes).
+The size per axis is calculated from the bounding box.</p>
+</dd>
+<dt class="field-even">Sphere<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sphere-like shapes. The radius is the largest axis of the bounding box.</p>
+</dd>
+<dt class="field-odd">Capsule<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This points up the Z axis.</p>
+</dd>
+<dt class="field-even">Cylinder<span class="colon">:</span></dt>
+<dd class="field-even"><p>This points up the Z axis.
+The height is taken from the Z axis, while the radius is the larger of the X or Y axes.</p>
+</dd>
+<dt class="field-odd">Cone<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This points up the Z axis.
+The height is taken from the Z axis, while the radius is the larger of the X or Y axes.</p>
+</dd>
+<dt class="field-even">Convex Hull<span class="colon">:</span></dt>
+<dd class="field-even"><p>A mesh-like surface encompassing (e.g. shrink-wrapped over) all vertices (best results with fewer vertices).
+A convex approximation of the object, which has good performance and stability.</p>
+</dd>
+<dt class="field-odd">Mesh<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="?p=glossary/index.html#term-Mesh" data-mp="glossary/index.html"><span class="xref std std-term">Mesh</span></a> consisting of triangles only, allowing for more detailed interactions than convex hulls.
+Allows simulating concave objects, but is rather slow and unstable.</p>
+</dd>
+<dt class="field-even">Compound Parent<span class="colon">:</span></dt>
+<dd class="field-even"><p>Takes the collision shapes from the object’s <a class="reference internal" href="?p=scene_layout/object/editing/parent.html" data-mp="scene_layout/object/editing/parent.html"><span class="doc">children</span></a>
+and combines them. This makes it possible to create concave shapes from primitive shapes.
+This usually results in a faster simulation than the <em>Mesh</em> collision shape
+while also being generally more stable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rigidbodyobject-mesh-source">
+<dt>Source</dt><dd><p>Source of the mesh used to create the collision shape.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Base<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The base mesh of the object.</p>
+</dd>
+<dt class="field-even">Deform<span class="colon">:</span></dt>
+<dd class="field-even"><p>Includes any deformations added to the mesh (shape keys, deform modifiers).</p>
+</dd>
+<dt class="field-odd">Final<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Includes all deformations and modifiers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rigidbodyobject-use-deform">
+<dt>Deforming</dt><dd><p>Mesh shapes can deform during simulation.</p>
+</dd>
+</dl>
+<section id="surface-response">
+<h2>Surface Response</h2>
+<dl class="simple" id="bpy-types-rigidbodyobject-friction">
+<dt>Friction</dt><dd><p>Resistance of object to movement. Specifies how much velocity is lost when objects collide with each other.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rigidbodyobject-restitution">
+<dt>Bounciness</dt><dd><p>Tendency of object to bounce after colliding with another (0 to 1) (rigid to perfectly elastic).
+Specifies how much objects can bounce after collisions.</p>
+</dd>
+</dl>
+</section>
+<section id="sensitivity">
+<h2>Sensitivity</h2>
+<p>The collision margin is used to improve the performance and stability of rigid bodies.
+Depending on the shape, it behaves differently: some shapes embed it,
+while others have a visible gap around them.</p>
+<p>The margin is <em>embedded</em> for these shapes:</p>
+<ul class="simple">
+<li><p>Sphere</p></li>
+<li><p>Box</p></li>
+<li><p>Capsule</p></li>
+<li><p>Cylinder</p></li>
+<li><p>Convex Hull: Only allows for uniform scale when embedded.</p></li>
+</ul>
+<p>The margin is <em>not embedded</em> for these shapes:</p>
+<ul class="simple">
+<li><p>Cone</p></li>
+<li><p>Active Triangle Mesh</p></li>
+<li><p>Passive Triangle Mesh: Can be set to 0 most of the time.</p></li>
+</ul>
+<dl class="simple" id="bpy-types-rigidbodyobject-collision-margin">
+<dt>Margin</dt><dd><p>Threshold of distance near the surface where collisions are still considered (best results when nonzero).</p>
+</dd>
+</dl>
+</section>
+<section id="collections">
+<span id="bpy-types-rigidbodyobject-collision-collections"></span><h2>Collections</h2>
+<p>Allows rigid body collisions allocate on different groups (maximum 20).</p>
+</section>
+</section>

@@ -1,0 +1,141 @@
+<section id="simplify-modifier">
+<span id="bpy-types-greasepencilsimplifymodifier"></span><span id="index-0"></span><h1>Simplify Modifier</h1>
+<p>The <em>Simplify</em> modifier allows you to reduce the amount of points in the strokes.
+The goal of this modifier is reduce points while maintaining the lines shape.</p>
+<p>Apply the modifier can help to obtain a better performance (more FPS) while animating.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_panel.png" />
+<figcaption>
+<p><span class="caption-text">The Simplify modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Mode</dt><dd><p>Determines how to reduce points in the strokes.</p>
+<dl class="field-list">
+<dt class="field-odd">Fixed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Deletes alternated points in the strokes, except the start and end points.</p>
+<dl class="simple">
+<dt>Iterations</dt><dd><p>Number of times to repeat the procedure.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Adaptive<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the RDP algorithm (Ramer-Douglas-Peucker algorithm) for points deletion.
+The algorithm try to obtain a similar line shape with fewer points.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Controls the amount of recursively simplifications applied by the algorithm.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Sample<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Recreates the stroke geometry with a predefined length between points.</p>
+<dl class="simple">
+<dt>Length</dt><dd><p>The distance between points on the recreated stroke.
+Smaller values will require more points to recreate the stroke,
+while larger values will result in fewer points needed to recreate the curve.</p>
+</dd>
+<dt>Sharp Threshold</dt><dd><p>Preserve corners that have sharper angle than this threshold.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Merge<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simplifies the strokes by merging points that are closer than a specified distance to each other.</p>
+<dl class="simple">
+<dt>Distance</dt><dd><p>Sets the distance threshold for merging points.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="influence">
+<h3>Influence</h3>
+<p>See <a class="reference internal" href="?p=grease_pencil/modifiers/introduction.html#grease-pencil-modifier-influence-filters" data-mp="grease_pencil/modifiers/introduction.html"><span class="std std-ref">Influence Filters</span></a>.</p>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Fixed Mode sample.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-0.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-0.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original Model.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-1.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Iteration: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-2.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Iteration: 2.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_fixed-iterations-3.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Iteration: 3.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container" id="id7">
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Adaptive Mode sample.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-0.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-0.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original Model.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-01.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Factor: 0.1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-02.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Factor: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-05.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modifiers_generate_simplify_adaptive-factor-05.png" style="width: 130px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Factor: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

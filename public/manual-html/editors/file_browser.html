@@ -1,0 +1,365 @@
+<section id="file-browser">
+<span id="bpy-types-spacefilebrowser"></span><span id="bpy-types-fileselectparams"></span><span id="bpy-ops-file"></span><span id="index-0"></span><h1>File Browser</h1>
+<p>The File Browser is used in all file-related operations. These include:</p>
+<ul class="simple">
+<li><p>Opening and saving blend-files.</p></li>
+<li><p>Browsing the content of other blend-files when appending or linking data-blocks
+(see <a class="reference internal" href="?p=files/linked_libraries/index.html" data-mp="files/linked_libraries/index.html"><span class="doc">Linked Libraries</span></a>).</p></li>
+<li><p>Importing from/exporting to other file formats.</p></li>
+<li><p>Updating the locations of previously imported media (images, videos, fonts…).</p></li>
+</ul>
+<p>The most common way to use this editor is through modal operators (like opening or saving a blend-file).
+The File Browser will appear in a new window, wait for you to select a file, and then close again.</p>
+<p>You can also use the File Browser like a regular, permanently visible editor. In fact,
+the predefined Video Editing <a class="reference internal" href="?p=interface/window_system/workspaces.html" data-mp="interface/window_system/workspaces.html"><span class="doc">workspace</span></a> uses it this way.
+This lets you drag-and-drop media from the browser straight into e.g. the
+<a class="reference internal" href="?p=editors/3dview/introduction.html" data-mp="editors/3dview/introduction.html"><span class="doc">3D Viewport</span></a> or the
+<a class="reference internal" href="?p=editors/video_sequencer/introduction.html" data-mp="editors/video_sequencer/introduction.html"><span class="doc">Video Sequencer</span></a>, saving you some overhead.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_file-browser_editor.png" />
+<figcaption>
+<p><span class="caption-text">The File Browser.</span></p>
+</figcaption>
+</figure>
+<section id="interface">
+<h2>Interface</h2>
+<section id="main-region">
+<h3>Main Region</h3>
+<p>The main region lists files, folders, or blend-file contents.
+Hovering over an item will show a tooltip with extra information.</p>
+<section id="previews">
+<span id="file-browser-previews"></span><h4>Previews</h4>
+<p>In its <em>Thumbnail</em> display mode, the File Browser supports many types of previews. These include:</p>
+<ul class="simple">
+<li><p>Image and video formats</p></li>
+<li><p>Fonts</p></li>
+<li><p>Blend-files</p></li>
+<li><p>Internal <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">Data-blocks</span></a></p></li>
+</ul>
+<p>In order to get previews for data-blocks, these must first be generated.
+See <a class="reference internal" href="?p=files/blend/previews.html" data-mp="files/blend/previews.html"><span class="doc">Blend-Files Previews</span></a>.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/editors_file-browser_previews.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_file-browser_previews.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The File Browser in <em>Thumbnail</em> mode.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="directory-region">
+<h3>Directory Region</h3>
+<p>Above the file list, there’s a textbox showing the current folder path, along with buttons for navigating.</p>
+<dl class="simple" id="bpy-ops-file-previous">
+<dt>Previous Folder <kbd class="kbd docutils literal notranslate">Backspace</kbd>, <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">[</kbd>, <kbd class="kbd docutils literal notranslate">Mouse4</kbd></dt><dd><p>Move to previous folder in navigation history.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-next">
+<dt>Next Folder <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Backspace</kbd>, <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">]</kbd>, <kbd class="kbd docutils literal notranslate">Mouse5</kbd></dt><dd><p>Move to next folder in navigation history.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-parent">
+<dt>Parent Directory <kbd class="kbd docutils literal notranslate">P</kbd>, <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Up</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Up</kbd></dt><dd><p>Move up to parent directory.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-refresh">
+<dt>Refresh File List <kbd class="kbd docutils literal notranslate">R</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd></dt><dd><p>Refresh current folder.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-directory-new">
+<dt>Create New Directory <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">N</kbd></dt><dd><p>Create a new directory inside the current one.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-directory">
+<dt>Directory <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">L</kbd></dt><dd><p>The current folder path.
+<kbd class="kbd docutils literal notranslate">Tab</kbd> will auto-complete an existing path.
+If you type a nonexistent path, you will be prompted to create it.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-filter-search">
+<dt>Search <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd></dt><dd><p>Filter items by name.
+The wildcard <code class="docutils literal notranslate"><span class="pre">*</span></code> will match anything, e.g. <code class="docutils literal notranslate"><span class="pre">bl*er</span></code> will match both <code class="docutils literal notranslate"><span class="pre">blender</span></code> and <code class="docutils literal notranslate"><span class="pre">blogger</span></code>.
+There is always an implicit wildcard at the start and end of the search text,
+so <code class="docutils literal notranslate"><span class="pre">blender</span></code> will also match <code class="docutils literal notranslate"><span class="pre">test_blender_file.blend</span></code>.
+This field can also be used to filter some specific file extension (e.g. <code class="docutils literal notranslate"><span class="pre">.png</span></code> will list all PNG files).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-display-type">
+<dt>Display Mode</dt><dd><p>Control how files are displayed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Vertical List<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays files and folders in a vertical list. <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">1</kbd></p>
+</dd>
+<dt class="field-even">Horizontal List<span class="colon">:</span></dt>
+<dd class="field-even"><p>Displays files and folders in a horizontal list. <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">2</kbd></p>
+</dd>
+<dt class="field-odd">Thumbnails<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows <a class="reference internal" href="#file-browser-previews"><span class="std std-ref">previews</span></a>. <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">3</kbd></p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="display-settings">
+<h4>Display Settings</h4>
+<dl class="simple" id="bpy-types-fileselectparams-display-size">
+<dt>Size</dt><dd><p>The size of the thumbnails.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fileselectparams-recursion-level">
+<dt>Recursions</dt><dd><p>The number of directory levels to show at once in a flat way.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List only the current directory’s content.</p>
+</dd>
+<dt class="field-even">Blend File<span class="colon">:</span></dt>
+<dd class="field-even"><p>List the whole content of a blend-file (only available when linking or appending data-blocks).</p>
+</dd>
+<dt class="field-odd">One Level<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List all subdirectories’ content, one level of recursion.</p>
+</dd>
+<dt class="field-even">Two Levels<span class="colon">:</span></dt>
+<dd class="field-even"><p>List all subdirectories’ content, two levels of recursion.</p>
+</dd>
+<dt class="field-odd">Three Levels<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List all subdirectories’ content, three levels of recursion.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Showing several levels of directories at once can be handy to e.g. see your whole collection of textures,
+even if you have arranged them in a nice set of directories to avoid having hundreds of
+files in a single place.</p>
+<p>In the <em>Append/Link</em> case, showing the content of the whole blend-file lets you
+link different types of data-blocks in a single operation.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The more levels you show at once, the more time it will take to list them all.</p>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-sort-method">
+<dt>Sort By</dt><dd><p>Sorts items by one of the four methods:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Name<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sort the file list alphabetically.</p>
+</dd>
+<dt class="field-even">Extension<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sort the file list by extension/type.</p>
+</dd>
+<dt class="field-odd">Modified Date<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sort files by modification time.</p>
+</dd>
+<dt class="field-even">Size<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sort files by size.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="filter-settings">
+<span id="bpy-types-fileselectparams-use-filter"></span><h4>Filter Settings</h4>
+<p>The toggle with the funnel icon controls whether filtering is enabled or not.
+The dropdown button next to it shows the filtering options.</p>
+<dl class="simple">
+<dt>File Types</dt><dd><p>Filters files by categories, like folders, blend-files, images, etc.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectidfilter">
+<dt>Blender IDs</dt><dd><p>When appending or linking, you can also filter by data-block categories, like scenes, animations, materials, etc.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-show-hidden">
+<dt>Show Hidden <kbd class="kbd docutils literal notranslate">H</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd>, <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Period</kbd></dt><dd><p>Shows hidden files (starting with a <code class="docutils literal notranslate"><span class="pre">.</span></code>).</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="execution-region">
+<h3>Execution Region</h3>
+<p>These controls are at the bottom of the editor.</p>
+<dl id="bpy-types-fileselectparams-filename">
+<dt>File Name</dt><dd><p>Text field to edit the file name and extension. Turns red to warn you about overwriting an existing file.
+<kbd class="kbd docutils literal notranslate">Tab</kbd> will auto-complete to existing names in the current directory.</p>
+<dl class="simple">
+<dt><span class="bl-icons-remove"></span>/<span class="bl-icons-add"></span> (Increment Number in Filename)</dt><dd><p>Adds/increases or removes/decreases a trailing number in your file name
+(used e.g. to store different versions of a file).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-cancel">
+<dt>Cancel <kbd class="kbd docutils literal notranslate">Esc</kbd></dt><dd><p>Closes the File Browser and cancels the operation.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-execute">
+<dt>Confirm <kbd class="kbd docutils literal notranslate">Return</kbd></dt><dd><p>Confirm the current directory and file name. You can also double-click a file or data-block
+in the main region.</p>
+</dd>
+</dl>
+</section>
+<section id="quick-access-region">
+<h3>Quick Access Region</h3>
+<p>The region on the left contains a few panels for quickly jumping to certain directories with a single click.</p>
+<p>The <em>System</em> and <em>Recent</em> panels can be hidden using the <a class="reference internal" href="?p=editors/preferences/save_load.html#prefs-save-load" data-mp="editors/preferences/save_load.html"><span class="std std-ref">Save &amp; Load</span></a> preferences.</p>
+<section id="bookmarks">
+<span id="bpy-types-spacefilebrowser-bookmarks"></span><h4>Bookmarks</h4>
+<p>A custom list of folders that you use often. You can use the buttons to the right of the list to add/remove/move
+items.</p>
+</section>
+<section id="system">
+<span id="bpy-types-spacefilebrowser-system-bookmarks"></span><h4>System</h4>
+<p>Common directories such as the home directory in Linux or the “Documents” folder in Windows.</p>
+</section>
+<section id="volumes">
+<span id="bpy-types-spacefilebrowser-system-folders"></span><h4>Volumes</h4>
+<p>Drives and network mounts.</p>
+</section>
+<section id="recent">
+<span id="bpy-types-spacefilebrowser-recent-folders"></span><h4>Recent</h4>
+<p>Recently accessed folders.</p>
+<p id="bpy-ops-file-reset-recent">Clicking the <span class="bl-icons-downarrow_hlt"></span> button to the right reveals <em>Clear Recent Items</em> to fully clear this list.</p>
+</section>
+</section>
+<section id="operator-options-region">
+<h3>Operator Options Region</h3>
+<p>The right region shows the options of the calling operator.
+Besides the common actions listed below, many import/export add-ons will also expose their options there.</p>
+<dl class="simple">
+<dt>Open, Save, Save As Blender File</dt><dd><p>See <a class="reference internal" href="?p=files/blend/open_save.html" data-mp="files/blend/open_save.html"><span class="doc">Opening &amp; Saving</span></a>.</p>
+</dd>
+<dt>Open, Replace, Save As Image</dt><dd><p>See <a class="reference internal" href="?p=files/media/image_formats.html" data-mp="files/media/image_formats.html"><span class="doc">Supported Image Formats</span></a>.</p>
+</dd>
+<dt>Link/Append from Library</dt><dd><p>See <a class="reference internal" href="?p=files/linked_libraries/index.html" data-mp="files/linked_libraries/index.html"><span class="doc">Linked libraries</span></a>.</p>
+</dd>
+</dl>
+<p>For the common option:</p>
+<dl class="simple">
+<dt>Relative Path</dt><dd><p>See <a class="reference internal" href="?p=files/blend/open_save.html#files-blend-relative-paths" data-mp="files/blend/open_save.html"><span class="std std-ref">Relative Paths</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="header-region">
+<h3>Header Region</h3>
+<p>The header only contains two menus, one with the standard editor <em>View</em> controls
+and the other to list a few <a class="reference internal" href="#selecting">Selecting</a> operators for the sake of discoverability.
+These menus are not visible when the browser is in a modal window.</p>
+</section>
+</section>
+<section id="navigating">
+<h2>Navigating</h2>
+<dl class="simple">
+<dt>Entering a Directory <kbd class="kbd docutils literal notranslate">Return</kbd></dt><dd><p>Double-click a directory to enter it.</p>
+</dd>
+<dt>Parent Directory <kbd class="kbd docutils literal notranslate">P</kbd></dt><dd><p>Takes you up one level of directory.</p>
+</dd>
+</dl>
+<section id="file-drop">
+<h3>File Drop</h3>
+<p>You can also drag and drop a file or directory from your file manager into the Blender File Browser.
+This will navigate to the item and select it.</p>
+</section>
+</section>
+<section id="selecting">
+<h2>Selecting</h2>
+<p>Files and folders can be selected individually or in groups.</p>
+<p>Click <kbd class="kbd docutils literal notranslate">LMB</kbd> to select a single item.
+Hold <kbd class="kbd docutils literal notranslate">Ctrl</kbd> while clicking to add or remove individual items from the selection,
+or <kbd class="kbd docutils literal notranslate">Shift</kbd> to select a range of items.</p>
+<dl class="simple" id="bpy-ops-file-select-all">
+<dt>All <kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Selects all files and folders.</p>
+</dd>
+<dt>None <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></dt><dd><p>Deselects all files and folders.</p>
+</dd>
+<dt>Invert <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Inverts the selection, selecting unselected items and deselecting selected ones.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-select-box">
+<dt>Box Select</dt><dd><p>Drag with <kbd class="kbd docutils literal notranslate">LMB</kbd> to <a class="reference internal" href="?p=interface/selecting.html#tool-select-box" data-mp="interface/selecting.html"><span class="std std-ref">box select</span></a> multiple items.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Multiple items can be selected in the File Browser, with the last selected item
+considered the active one.</p>
+<p>If an operation only accepts a single path, such as opening a blend-file,
+only the active item’s path is used. Other selected items are ignored.</p>
+</div>
+<section id="arrow-keys">
+<h3>Arrow Keys</h3>
+<p>It is also possible to select/deselect files by “walking” through them using the arrow keys:</p>
+<ul class="simple">
+<li><p>Press an arrow key to select the next/previous file in the list and deselect all the others.</p></li>
+<li><p>Hold <kbd class="kbd docutils literal notranslate">Shift</kbd> to keep the current selection (and add to it).</p></li>
+<li><p>Hold <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd> to invert the selection as you pass over it.</p></li>
+</ul>
+<p>If no file is selected, the arrow key navigation selects the first or last file in the directory,
+depending on the arrow direction.</p>
+</section>
+</section>
+<section id="editing">
+<h2>Editing</h2>
+<p>The following operations are available in the file list’s context menu.</p>
+<dl class="simple" id="bpy-ops-file-external-operation">
+<dt>External</dt><dd><p>Use the operating system to perform an action on the file or directory.
+The options listed below might not be available on all operating systems.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Open<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Open the file.</p>
+</dd>
+<dt class="field-even">Open Folder<span class="colon">:</span></dt>
+<dd class="field-even"><p>Open the folder.</p>
+</dd>
+<dt class="field-odd">Edit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit the file.</p>
+</dd>
+<dt class="field-even">New<span class="colon">:</span></dt>
+<dd class="field-even"><p>Create a new file of this type.</p>
+</dd>
+<dt class="field-odd">Find File<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Search for files of this type.</p>
+</dd>
+<dt class="field-even">Show<span class="colon">:</span></dt>
+<dd class="field-even"><p>Show this file.</p>
+</dd>
+<dt class="field-odd">Play<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Play this file.</p>
+</dd>
+<dt class="field-even">Browse<span class="colon">:</span></dt>
+<dd class="field-even"><p>Browse this file.</p>
+</dd>
+<dt class="field-odd">Preview<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Preview this file.</p>
+</dd>
+<dt class="field-even">Print<span class="colon">:</span></dt>
+<dd class="field-even"><p>Print this file.</p>
+</dd>
+<dt class="field-odd">Install<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Install this file.</p>
+</dd>
+<dt class="field-even">Run As User<span class="colon">:</span></dt>
+<dd class="field-even"><p>Run as specific user.</p>
+</dd>
+<dt class="field-odd">Properties<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show OS Properties for this item.</p>
+</dd>
+<dt class="field-even">Find in Folder<span class="colon">:</span></dt>
+<dd class="field-even"><p>Search for items in this folder.</p>
+</dd>
+<dt class="field-odd">Command Prompt Here<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Open a command prompt here.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-ops-file-delete">
+<dt>Delete <kbd class="kbd docutils literal notranslate">Delete</kbd>, <kbd class="kbd docutils literal notranslate">X</kbd></dt><dd><p>Delete the currently selected files or directories by moving them to the operating system’s “trash”.</p>
+<p>Note, on Linux deleting directories requires KDE or GNOME.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-file-rename">
+<dt>Rename <kbd class="kbd docutils literal notranslate">F2</kbd></dt><dd><p>Change the name of the currently selected file or directory.</p>
+</dd>
+</dl>
+</section>
+</section>

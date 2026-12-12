@@ -1,0 +1,196 @@
+<section id="wavefront-obj">
+<h1>Wavefront OBJ</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">File ‣ Import/Export ‣ Wavefront (.obj)</span></p>
+</dd>
+</dl>
+</div>
+<p>OBJ format is a popular plain text format, however, it has only basic geometry and material support.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There is no support for armatures, lights, cameras, empty objects, parenting, or transformations.
+See <a class="reference internal" href="#compatibility">Compatibility</a> for more information.</p>
+</div>
+<section id="importing">
+<span id="bpy-ops-wm-obj-import"></span><h2>Importing</h2>
+<p>Import geometry and curves to the OBJ format.</p>
+<p>If there is a matching <code class="docutils literal notranslate"><span class="pre">.MTL</span></code> for the OBJ then its materials will be imported too.</p>
+<section id="general">
+<h3>General</h3>
+<dl>
+<dt>Scale</dt><dd><p>Value by which to scale the imported objects in relation to the world’s origin.</p>
+</dd>
+<dt>Clamp Bounding Box</dt><dd><p>OBJ-files often vary greatly in scale, this setting clamps the imported file to a fixed size.</p>
+</dd>
+<dt>Forward Axis, Up Axis</dt><dd><p>Since many applications use a different axis for ‘Up’, these are axis conversion for these settings,
+Forward and Up axes – By mapping these to different axes you can convert rotations
+between applications default up and forward axes.</p>
+<p>Blender uses Y Forward, Z Up (since the front view looks along the +Y direction).
+For example, it’s common for applications to use Y as the up axis, in that case -Z Forward, Y Up is needed.</p>
+</dd>
+</dl>
+</section>
+<section id="options">
+<h3>Options</h3>
+<dl class="simple">
+<dt>Split By Object</dt><dd><p>Import each OBJ “object name” group (<code class="docutils literal notranslate"><span class="pre">o</span></code>) as a separate object.</p>
+</dd>
+<dt>Split By Group</dt><dd><p>Import each OBJ “object name” group (<code class="docutils literal notranslate"><span class="pre">g</span></code>) as a separate object.</p>
+</dd>
+<dt>Vertex Groups</dt><dd><p>Import OBJ groups as vertex groups.</p>
+</dd>
+<dt>Validate Meshes</dt><dd><p>Check the imported mesh for corrupt data and fix it if necessary.
+When disabled, erroneous data may cause crashes displaying or editing the meshes.
+This option will make the importing slower but is recommended, as data errors are not always obvious.</p>
+</dd>
+<dt>Detect Cyclic Curves</dt><dd><p>Joins curve endpoints if overlapping control points are detected (if disabled, no curves will be cyclic).</p>
+</dd>
+<dt>Path Separator</dt><dd><p>Character used to separate an object’s name into a hierarchical
+structure using <a class="reference internal" href="?p=scene_layout/collections/index.html" data-mp="scene_layout/collections/index.html"><span class="doc">Collections</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="materials">
+<h3>Materials</h3>
+<dl class="simple">
+<dt>Material Name Collision</dt><dd><p>Behavior when the name of an imported material conflicts with an existing material.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Make Unique<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Import each OBJ material as a unique Blender material.</p>
+</dd>
+<dt class="field-even">Reference Existing<span class="colon">:</span></dt>
+<dd class="field-even"><p>If a material with the same name already exists, reference that instead of importing.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="exporting">
+<span id="bpy-ops-wm-obj-export"></span><h2>Exporting</h2>
+<p>Export geometry and curves to the OBJ format.</p>
+<section id="id2">
+<h3>General</h3>
+<dl>
+<dt>Include: Selected Only</dt><dd><p>Only export the selected objects. Otherwise export all objects in the scene.</p>
+</dd>
+<dt>Scale</dt><dd><p>Global scale to use on export.</p>
+</dd>
+<dt>Forward Axis, Up Axis</dt><dd><p>Since many applications use a different axis for ‘Up’, there are axis conversion settings,
+Forward and Up axis – By mapping these to different axis you can convert rotations
+between applications default up and forward axis.</p>
+<p>Blender uses Y Forward, Z Up (since the front view looks along the +Y direction).
+For example, it’s common for applications to use Y as the up axis, in that case -Z Forward, Y Up is needed.</p>
+</dd>
+</dl>
+<section id="geometry-properties">
+<h4>Geometry Properties</h4>
+<dl>
+<dt>UV Coordinates</dt><dd><p>Write out the active UV layers coordinates from Blender.</p>
+</dd>
+<dt>Normals</dt><dd><p>Write out Blender’s face and vertex normals (depending on the faces smooth setting).</p>
+<p>Mostly this isn’t needed since most applications will calculate their
+own normals but to match Blender’s normal map textures you will need to write these too.</p>
+</dd>
+<dt>Colors</dt><dd><p>Write out the active vertex colors attribute layer, if present. Colors are exported in
+“xyzrgb” OBJ extension format.</p>
+</dd>
+<dt>Curves as NURBS</dt><dd><p>Write out NURBS curves as OBJ NURBS rather than converting to geometry.</p>
+</dd>
+<dt>Triangulated Mesh</dt><dd><p>Write out quads as two triangles. Some programs only have very basic OBJ support and only support triangles.</p>
+</dd>
+<dt>Apply Modifiers</dt><dd><p>Export objects using the evaluated mesh, meaning the resulting mesh after all
+<a class="reference internal" href="?p=modeling/modifiers/index.html" data-mp="modeling/modifiers/index.html"><span class="doc">Modifiers</span></a> have been calculated.</p>
+</dd>
+<dt>Apply Transform</dt><dd><p>Applies object <em>Location</em>, <em>Rotation</em>, and <em>Scale</em> to the mesh before export, writing vertices in world space.
+When disabled, vertices are exported in local object space without applying transforms.
+See <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-transform-apply" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Transforms</span></a> for more information on applying transforms.</p>
+</dd>
+<dt>Properties</dt><dd><p>For properties that have different settings for the viewport/final render pick which is used for output.
+One example where this is important is the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Viewport<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use viewport properties.</p>
+</dd>
+<dt class="field-even">Render<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use final render properties.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="grouping">
+<h3>Grouping</h3>
+<dl>
+<dt>Object Groups</dt><dd><p>Write out each Blender object as an OBJ object.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Note that as far as Blender is concerned there is no difference between OBJ Groups and Objects,
+this option is only included for applications that treat them differently.</p>
+</div>
+</dd>
+<dt>Material Groups</dt><dd><p>Generate an OBJ group for each part of a geometry using a different material.</p>
+</dd>
+<dt>Vertex Groups</dt><dd><p>Export the name of the vertex group of a face.
+It is approximated by choosing the vertex group with the most members among the vertices of a face.</p>
+</dd>
+<dt>Smooth Groups</dt><dd><p>Write Blender’s sharp edges as smooth groups.</p>
+</dd>
+<dt>Smooth Group Bitflags</dt><dd><p>Generate Bitflags for smooth Groups.</p>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h3>Materials</h3>
+<p>Write out the MTL-file along with the OBJ. Most importers that support OBJ will also read the MTL-file.</p>
+<dl class="simple">
+<dt>PBR Extensions</dt><dd><p>Export MTL library using PBR extensions (roughness, metallic, sheen, clearcoat, anisotropy, transmission).</p>
+</dd>
+<dt>Path Mode</dt><dd><p>When referencing paths in exported files you may want some control as to the method used since absolute paths
+may only be correct on your own system. Relative paths, on the other hand, are more portable
+but mean that you have to keep your files grouped when moving about on your local file system.
+In some cases, the path doesn’t matter since the target application will search
+a set of predefined paths anyway so you have the option to strip the path too.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Auto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses relative paths for files which are in a subdirectory of the exported location,
+absolute for any directories outside that.</p>
+</dd>
+<dt class="field-even">Absolute<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses full paths.</p>
+</dd>
+<dt class="field-odd">Relative<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses relative paths in every case (except when on a different drive on Windows).</p>
+</dd>
+<dt class="field-even">Match<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses relative / absolute paths based on the paths used in Blender.</p>
+</dd>
+<dt class="field-odd">Strip Path<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only write the filename and omit the path component.</p>
+</dd>
+<dt class="field-even">Copy<span class="colon">:</span></dt>
+<dd class="field-even"><p>Copy the file on exporting and reference it with a relative path.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="animation">
+<h3>Animation</h3>
+<p>Exports a numbered OBJ for each frame from the start to the end frame.
+Please be aware that this can take quite a long time.</p>
+<dl class="simple">
+<dt>Frame Start, End</dt><dd><p>The first and last frame to export, used to determine the range of exported frames.</p>
+</dd>
+</dl>
+</section>
+<section id="compatibility">
+<h3>Compatibility</h3>
+<p>NURBS surfaces, text3D and metaballs are converted to meshes at export time.</p>
+</section>
+</section>
+</section>

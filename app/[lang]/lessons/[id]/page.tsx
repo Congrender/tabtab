@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ArrowRight, Clock, ExternalLink } from "lucide-react";
-import { getLessons, MANUAL_BASE, modules, readLesson, type LessonFrontmatter } from "@/lib/content";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import ManualDrawer from "@/components/ManualDrawer";
+import { getLessons, modules, readLesson, type LessonFrontmatter } from "@/lib/content";
 import { LANGS, type Lang } from "@/lib/types";
 import { t, levelKey } from "@/lib/i18n";
 import Kbd, { ShortcutText } from "@/components/Kbd";
@@ -117,16 +118,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
           <h2 id="src-h" className="text-[18px] font-semibold leading-[26px]">
             {t(lang, "sources")}
           </h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {lesson.sources.map((s) => (
-              <li key={s.path}>
-                <a href={MANUAL_BASE + s.path} target="_blank" rel="noopener" className="flex items-center justify-between gap-2 rounded-md border border-line bg-raised px-3 py-2 text-sm hover:border-line-strong">
-                  <span className="truncate">{s.title}</span>
-                  <ExternalLink size={14} aria-hidden className="shrink-0 text-muted" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ManualDrawer lang={lang} sources={lesson.sources} />
           {fm?.credits && <p className="mt-3 text-[12px] leading-[18px] text-muted">{fm.credits}</p>}
         </section>
 
@@ -148,6 +140,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       </div>
 
       <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+        {lesson.sources.length > 0 && <ManualDrawer lang={lang} sources={lesson.sources} variant="button" />}
         {topicsOfLesson(id).length > 0 && (
           <section className="rounded-lg border border-line bg-raised p-4">
             <h2 className="text-[12px] font-semibold uppercase leading-[18px] tracking-wide text-muted">{t(lang, "lesson_topics")}</h2>

@@ -1,0 +1,40 @@
+<section id="sdf-grid-median-node">
+<span id="bpy-types-geometrynodesdfgridmedian"></span><span id="index-0"></span><h1>SDF Grid Median Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="SDF Grid Median node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSDFGridMedian.webp" />
+</figure>
+<p>The <em>SDF Grid Median</em> node applies a median filter to a Signed Distance Field (SDF) grid.
+This operation smooths the field by replacing each voxel value with the
+median of its neighboring values, effectively removing noise and small
+artifacts while preserving sharp features and edges.</p>
+<p>Unlike <a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/sdf_grid_mean.html" data-mp="modeling/geometry_nodes/volume/operations/sdf_grid_mean.html"><span class="doc">mean</span></a>
+or <a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/sdf_grid_laplacian.html" data-mp="modeling/geometry_nodes/volume/operations/sdf_grid_laplacian.html"><span class="doc">Laplacian</span></a>
+smoothing, the median filter is non-linear and
+better suited for cleaning up impulsive noise (isolated spikes or dips) in
+the grid. It maintains the overall structure and boundaries of the surface,
+making it useful for refining SDFs generated from noisy or voxelized meshes.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input signed distance field to be filtered.</p>
+</dd>
+<dt>Width</dt><dd><p>The radius of the median filter kernel, measured in voxels.
+Larger widths produce stronger smoothing by considering a wider
+neighborhood around each voxel.</p>
+</dd>
+<dt>Iterations</dt><dd><p>The number of times the median filter is applied.
+Multiple iterations increase smoothing and noise reduction while
+maintaining edge sharpness.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting SDF grid after median filtering.
+The output has reduced high-frequency noise and artifacts while
+retaining sharp edges and important structural details of the surface.</p>
+</dd>
+</dl>
+</section>
+</section>

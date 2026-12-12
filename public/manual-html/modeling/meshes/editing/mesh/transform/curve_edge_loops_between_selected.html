@@ -1,0 +1,63 @@
+<section id="curve-edge-loops-between-selected">
+<span id="bpy-ops-mesh-curve-edge-loops-between-selected"></span><h1>Curve Edge Loops Between Selected</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Transform ‣ Curve Edge Loops Between Selected</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Curve Edge Loops Between Selected</em> operator reshapes unselected vertices along edge loops
+to follow a curve defined by selected vertices. The selected vertices remain fixed as control points.
+The operator moves existing vertices without adding or removing geometry.</p>
+<p>Control vertices can be selected at intervals along an edge loop or wire chain.
+Selecting entire edge loops uses those vertices as control points for the loops running across them.
+This allows the shape between selected loops to be adjusted while keeping the selected loops unchanged.</p>
+<p>With <em>Extend Loop</em> disabled, only vertices between the outermost selected control vertices are affected.</p>
+<section id="operator-options">
+<h2>Operator Options</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Strength of the adjustment. A value of zero leaves the mesh unchanged;
+a value of one moves affected vertices fully to the calculated curve.</p>
+</dd>
+<dt>Clamp Elevation</dt><dd><p>Restricts movement relative to each vertex’s normal.
+This restriction does not apply to wire vertices, which have no face normal.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allows movement in either direction.</p>
+</dd>
+<dt class="field-even">Only Raise<span class="colon">:</span></dt>
+<dd class="field-even"><p>Prevents adjustments that move a vertex against its normal, allowing outward adjustments.</p>
+</dd>
+<dt class="field-odd">Only Lower<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prevents adjustments that move a vertex along its normal, allowing inward adjustments.</p>
+</dd>
+</dl>
+</dd>
+<dt>Extend Loop</dt><dd><p>Includes vertices beyond the outermost selected control vertices.
+For open chains, the chain endpoints are also kept fixed and used as control points.
+For closed loops with a large unselected gap, the affected region is limited around the selection
+to prevent the loop from collapsing.</p>
+</dd>
+<dt>Space Evenly</dt><dd><p>Calculates the curve using evenly spaced vertex parameters rather than the existing distances along the loop.
+Selected control vertices remain fixed.</p>
+</dd>
+<dt>Lock</dt><dd><p>Prevents changes along the enabled X, Y, or Z axes in the object’s local space.</p>
+</dd>
+<dt>Interpolation</dt><dd><p>Determines the shape of the curve between control vertices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Cubic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a cubic spline to create a smooth curve through the control vertices.</p>
+</dd>
+<dt class="field-even">Linear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses straight segments between control vertices.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,70 @@
+<section id="movie-distortion-node">
+<span id="bpy-types-compositornodemoviedistortion"></span><span id="index-0"></span><h1>Movie Distortion Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Movie Distortion Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeMovieDistortion.webp" />
+</figure>
+<p>In the real world, all camera lenses produce some or the other sort of lens distortion.
+But, whatever we render has got no distortion. So, this node helps in removing distortion from movies
+or adding distortion to render to make our render blend in with the movie clip.</p>
+<p>Usually, it is used while motion tracking.</p>
+<section id="calculating-distortion">
+<h2>Calculating Distortion</h2>
+<p>Before using this node, one has to calculate the lens distortion of the clip. This can be done by adjusting
+K1, K2 and K3 values in <span class="menuselection">Movie Clip Editor ‣ Properties ‣ Lens</span>.
+For more information on how to edit those values,
+<a class="reference external" href="https://blender.stackexchange.com/questions/15620" target="_blank" rel="noopener">check this out</a>.</p>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Undistort<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Used to undistort the image received, and is usually used for the raw distorted movie clip.</p>
+</dd>
+<dt class="field-even">Distort<span class="colon">:</span></dt>
+<dd class="field-even"><p>Used to distort the image received, and is usually used for rendered images.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Movie Clip</dt><dd><p>Used to select the <a class="reference internal" href="?p=movie_clip/movie_clips.html#bpy-types-movieclip" data-mp="movie_clip/movie_clips.html"><span class="std std-ref">movie clip</span></a> whose distortion is to be used.
+This can be useful if more than one movie clips are present, each having a different distortion setting.
+For controls see <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data-Block Menu</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The image after distorting/undistorting.</p>
+</dd>
+</dl>
+</section>
+<section id="distortion-vs-undistortion">
+<h2>Distortion vs Undistortion</h2>
+<p>Although, both, distortion of render and undistortion of movie clip are possible, and produce similar results,
+there is a difference between these two methods.</p>
+<p>There are two kinds of lens distortion possible and, in simple terms, they can be said as:</p>
+<ol class="arabic simple">
+<li><p>When the movie clip is bulging out.</p></li>
+<li><p>When the movie clip is bulging in.</p></li>
+</ol>
+<p>For the first case, it is recommended to distort the render and leave the movie clip as it is, because,
+undistorting the movie clip will require extra pixel information, which is not available to Blender.
+Similarly, in the second case, it is recommended to undistort the movie clip and leave the render as it is,
+because, distorting the render will require those extra unavailable pixels.
+Doing the wrong method in the wrong case can create weird results around the edges, such as in the image shown.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_movie-distortion_problems.jpg" />
+<figcaption>
+<p><span class="caption-text">Problems (notice the edges?)</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

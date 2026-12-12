@@ -1,0 +1,401 @@
+<span class="target" id="bpy-types-shadernodemath"><span id="index-0"></span></span><section id="math-node">
+<h1>Math Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Math node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeMath.webp" />
+</figure>
+<p>The <em>Math Node</em> performs one of over 40 math operations on its inputs.
+It is one of the most frequently used utility nodes in shader, compositing,
+and geometry node setups — used for everything from adjusting texture brightness
+to creating procedural masks and patterns.</p>
+<p>The node’s input sockets change dynamically depending on the selected operation.
+Only the sockets relevant to the current operation are shown.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>The inputs are dynamic: they appear only when needed by the selected operation.</p>
+<dl class="simple">
+<dt>Value</dt><dd><p>Numeric input. Most operations use one or two values, shown as separate <em>Value</em> sockets
+in the interface. Trigonometric functions interpret this value as radians.</p>
+</dd>
+<dt>Multiplier</dt><dd><p>The multiplier for <em>Multiply Add</em>. The input value is multiplied by this before
+<em>Addend</em> is added.</p>
+</dd>
+<dt>Addend</dt><dd><p>An extra value added after multiplication. Used only by <em>Multiply Add</em>.</p>
+</dd>
+<dt>Base</dt><dd><p>The base value for operations like <em>Power</em> and <em>Logarithm</em>.</p>
+</dd>
+<dt>Exponent</dt><dd><p>The exponent for <em>Power</em>.</p>
+</dd>
+<dt>Threshold</dt><dd><p>The comparison threshold for <em>Less Than</em> and <em>Greater Than</em>.
+The output is 1.0 when the first value passes this threshold, 0.0 otherwise.</p>
+</dd>
+<dt>Epsilon</dt><dd><p>The tolerance threshold for <em>Compare</em>. Smaller values require closer matches.</p>
+</dd>
+<dt>Distance</dt><dd><p>The distance for <em>Smooth Minimum</em> and <em>Smooth Maximum</em>.
+Larger values create a wider blending zone between the two inputs.</p>
+</dd>
+<dt>Min</dt><dd><p>The lower bound for <em>Wrap</em>. Values will not go below this.</p>
+</dd>
+<dt>Max</dt><dd><p>The upper bound for <em>Wrap</em>. Values will be wrapped back into range when they exceed this.</p>
+</dd>
+<dt>Increment</dt><dd><p>The step size for <em>Snap</em>. The output will be rounded to multiples of this value.</p>
+</dd>
+<dt>Scale</dt><dd><p>The maximum value for <em>Ping-Pong</em>. The output bounces between 0.0 and this value.</p>
+</dd>
+<dt>Degrees</dt><dd><p>Input angle in degrees for the <em>To Radians</em> conversion.</p>
+</dd>
+<dt>Radians</dt><dd><p>Input angle in radians for the <em>To Degrees</em> conversion.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Operation</dt><dd><p>The mathematical operator to be applied to the input values.</p>
+<dl class="simple">
+<dt>Functions</dt><dd><p>Basic arithmetic operations for scaling, offsetting, and combining values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The sum of the two values.</p>
+</dd>
+<dt class="field-even">Subtract<span class="colon">:</span></dt>
+<dd class="field-even"><p>The difference between the two values.</p>
+</dd>
+<dt class="field-odd">Multiply<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The product of the two values. Multiplying by a value between 0 and 1 darkens; values above 1 brighten.</p>
+</dd>
+<dt class="field-even">Divide<span class="colon">:</span></dt>
+<dd class="field-even"><p>The division of the first value by the second value. Division by zero results in zero.</p>
+</dd>
+<dt class="field-odd">Multiply Add<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Computes <span class="math notranslate nohighlight">\(A × B + C\)</span>. Useful for scaling a value then adding an offset in a single node.</p>
+</dd>
+<dt class="field-even">Power<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <em>Base</em> raised to the power of <em>Exponent</em>. Values above 1 steepen the curve; values below 1 flatten it.</p>
+</dd>
+<dt class="field-odd">Logarithm<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The log of the value with a <em>Base</em> as its base.</p>
+</dd>
+<dt class="field-even">Square Root<span class="colon">:</span></dt>
+<dd class="field-even"><p>The square root of the value.</p>
+</dd>
+<dt class="field-odd">Inverse Square Root<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One divided by the square root of the value.</p>
+</dd>
+<dt class="field-even">Absolute<span class="colon">:</span></dt>
+<dd class="field-even"><p>Outputs the value without regard to its sign, turning negative values into positive ones.
+Commonly used to convert signed noise (e.g. -1.0 to 1.0) into an unsigned range (0.0 to 1.0)
+suitable for use as a factor input.</p>
+</dd>
+<dt class="field-odd">Exponent<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Raises Euler’s number (<span class="math notranslate nohighlight">\(e\)</span>) to the power of the value.</p>
+</dd>
+</dl>
+</dd>
+<dt>Comparison</dt><dd><p>Operations that compare two values or produce a 0 or 1 output.
+These are often used to create masks, thresholds, and conditional branching in node graphs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Minimum<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outputs the smaller of the two values.</p>
+</dd>
+<dt class="field-even">Maximum<span class="colon">:</span></dt>
+<dd class="field-even"><p>Outputs the larger of the two values.</p>
+</dd>
+<dt class="field-odd">Less Than<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outputs 1.0 when the first value is smaller, and 0.0 otherwise. Useful for creating threshold masks.</p>
+</dd>
+<dt class="field-even">Greater Than<span class="colon">:</span></dt>
+<dd class="field-even"><p>Outputs 1.0 when the first value is larger, and 0.0 otherwise. Useful for creating threshold masks.</p>
+</dd>
+<dt class="field-odd">Sign<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outputs 1.0 for positive values, -1.0 for negative, and 0.0 for exactly zero.</p>
+</dd>
+<dt class="field-even">Compare<span class="colon">:</span></dt>
+<dd class="field-even"><p>Outputs 1.0 when the two values are within <em>Epsilon</em> of each other.
+Increase <em>Epsilon</em> to widen the match tolerance.</p>
+</dd>
+<dt class="field-odd">Smooth Minimum<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like <em>Minimum</em>, but blends smoothly between the two values when they are close together.
+The blend width is controlled by the <em>Distance</em> input.
+Useful for blending height maps or terrain without visible seams.</p>
+</dd>
+<dt class="field-even">Smooth Maximum<span class="colon">:</span></dt>
+<dd class="field-even"><p>Like <em>Maximum</em> but with a smooth transition controlled by <em>Distance</em>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Rounding</dt><dd><p>Operations that change a value by snapping, wrapping, or extracting components.
+These are essential for creating repeating patterns, quantization effects, and cyclic motion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Round<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rounds to the nearest integer, rounding 0.5 upward.</p>
+</dd>
+<dt class="field-even">Floor<span class="colon">:</span></dt>
+<dd class="field-even"><p>Rounds down to the nearest integer. For negative numbers, this moves away from zero (e.g. -1.3 becomes -2.0).</p>
+</dd>
+<dt class="field-odd">Ceil<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rounds up to the nearest integer.</p>
+</dd>
+<dt class="field-even">Truncate<span class="colon">:</span></dt>
+<dd class="field-even"><p>Removes the fractional part without rounding (e.g. 3.7 becomes 3.0, -3.7 becomes -3.0).</p>
+</dd>
+<dt class="field-odd">Fraction<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Returns only the fractional part (e.g. 3.7 becomes 0.7). Useful for creating repeating gradients.</p>
+</dd>
+<dt class="field-even">Truncated Modulo<span class="colon">:</span></dt>
+<dd class="field-even"><p>Outputs the remainder of dividing the first value by the second, preserving the sign of the first value.</p>
+</dd>
+<dt class="field-odd">Floored Modulo<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Outputs a positive remainder, even for negative inputs.
+Use this when you need the result to stay in the [0, divisor) range.</p>
+</dd>
+<dt class="field-even">Wrap<span class="colon">:</span></dt>
+<dd class="field-even"><p>Wraps the input value so it stays between <em>Min</em> and <em>Max</em> in a repeating loop.
+When the value passes <em>Max</em>, it wraps back to <em>Min</em>, and vice versa.
+Works like a sawtooth wave — useful for tiling, repeating patterns, and cyclic animations.</p>
+</dd>
+<dt class="field-odd">Snap<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Rounds the value down to the nearest multiple of <em>Increment</em>. Use for quantization or grid-alignment effects.
+Note that this uses floor rounding (towards negative infinity), not rounding to the nearest multiple.</p>
+</dd>
+<dt class="field-even">Ping-Pong<span class="colon">:</span></dt>
+<dd class="field-even"><p>Bounces the value back and forth between 0.0 and <em>Scale</em> like a ball.
+As the input increases, the output rises to <em>Scale</em> then falls back to 0.0, repeating.
+Useful for back-and-forth animation and folding patterns.</p>
+</dd>
+</dl>
+</dd>
+<dt>Trigonometric</dt><dd><p>Sine, cosine, and tangent functions. The input is always in radians.
+Commonly used for wave patterns, circular gradients, and angle calculations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Sine<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The sine of the input. Output oscillates between -1.0 and 1.0.</p>
+</dd>
+<dt class="field-even">Cosine<span class="colon">:</span></dt>
+<dd class="field-even"><p>The cosine of the input. Same as sine but shifted by <span class="math notranslate nohighlight">\(\pi/2\)</span>.</p>
+</dd>
+<dt class="field-odd">Tangent<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The tangent of the input. Approaches infinity near <span class="math notranslate nohighlight">\(\pi/2 + n \cdot \pi\)</span>.
+Results may be unstable or produce artifacts near these points.</p>
+</dd>
+<dt class="field-even">Arcsine<span class="colon">:</span></dt>
+<dd class="field-even"><p>The inverse sine. Returns an angle in radians in the range <span class="math notranslate nohighlight">\([-\pi/2, \pi/2]\)</span>.</p>
+</dd>
+<dt class="field-odd">Arccosine<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The inverse cosine. Returns an angle in radians in the range <span class="math notranslate nohighlight">\([0, \pi]\)</span>.</p>
+</dd>
+<dt class="field-even">Arctangent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The inverse tangent. Returns an angle in radians in the range <span class="math notranslate nohighlight">\([-\pi/2, \pi/2]\)</span>.</p>
+</dd>
+<dt class="field-odd">Arctan2<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The two-argument arctangent. Given Y and X coordinates, returns the angle from the positive X-axis.
+This is the correct way to calculate the angle of a 2D vector, since it preserves quadrant information that
+single-argument arctangent loses.
+The first <em>Value</em> input corresponds to Y, the second to X.</p>
+</dd>
+<dt class="field-even">Hyperbolic Sine<span class="colon">:</span></dt>
+<dd class="field-even"><p>The hyperbolic sine of the input.</p>
+</dd>
+<dt class="field-odd">Hyperbolic Cosine<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The hyperbolic cosine of the input.</p>
+</dd>
+<dt class="field-even">Hyperbolic Tangent<span class="colon">:</span></dt>
+<dd class="field-even"><p>The hyperbolic tangent of the input.</p>
+</dd>
+</dl>
+</dd>
+<dt>Conversion</dt><dd><p>Simple unit conversions between degree and radian angle representations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">To Radians<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Converts the input from degrees to radians (multiplies by <span class="math notranslate nohighlight">\(\pi/180\)</span>).</p>
+</dd>
+<dt class="field-even">To Degrees<span class="colon">:</span></dt>
+<dd class="field-even"><p>Converts the input from radians to degrees (multiplies by <span class="math notranslate nohighlight">\(180/\pi\)</span>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Clamp</dt><dd><p>Limits the output to the range (0.0 to 1.0). See <a class="reference internal" href="?p=glossary/index.html#term-Clamp" data-mp="glossary/index.html"><span class="xref std std-term">Clamp</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>Numerical value output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="scaling-and-offsetting-a-texture-value">
+<h3>Scaling and Offsetting a Texture Value</h3>
+<p>Texture nodes like <em>Noise Texture</em> output values in a fixed range (typically 0.0 to 1.0).
+To adjust the contrast and brightness of such values, chain two <em>Math</em> nodes:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-baseline.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-baseline.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Noise texture with no scaling.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-multiply.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-multiply.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Noise scaled by Multiply (×2).</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-add.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-add.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Two nodes: Multiply (×2) then Add (-1).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-multiply-add.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-scale-multiply-add.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">One node: Multiply Add (Mult=2, Addend=-1).</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><em>Multiply</em> to scale the range (e.g. multiply by 2.0 to expand to 0.0–2.0, or 0.5 to compress to 0.0–0.5).</p></li>
+<li><p><em>Add</em> to shift the range (e.g. add -1.0 after multiplying by 2.0 to get -1.0 to 1.0).</p></li>
+</ul>
+<p>The <em>Multiply Add</em> operation combines both steps into a single node:
+<span class="math notranslate nohighlight">\(\text{Value} × \text{Multiplier} + \text{Addend}\)</span>.</p>
+</section>
+<section id="creating-a-threshold-mask">
+<h3>Creating a Threshold Mask</h3>
+<p>Use <em>Greater Than</em> or <em>Less Than</em> to create a hard-edged mask:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-threshold-baseline.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-threshold-baseline.png" style="width: 210px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Noise texture with no mask.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-threshold-0_5.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-threshold-0_5.png" style="width: 210px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Greater Than 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-threshold-0_7.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-threshold-0_7.png" style="width: 210px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Greater Than 0.7.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Connect a <em>Noise Texture</em> (Factor output) to the first Value.</p></li>
+<li><p>Set the second Value to a threshold (e.g. 0.5).</p></li>
+<li><p>The output will be 1.0 wherever the noise is above the threshold, and 0.0 below.</p></li>
+</ul>
+<p>To get a softer transition, chain the result through <em>Mix</em> or <em>Map Range</em> after the comparison,
+or use <em>Smooth Minimum</em> and <em>Smooth Maximum</em> for soft blending between values.</p>
+</section>
+<section id="blending-height-maps">
+<h3>Blending Height Maps</h3>
+<p>When combining two height maps (e.g. from different noise textures), <em>Smooth Minimum</em>
+creates a seamless blend that looks like natural terrain erosion:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-height-blend-0_01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-height-blend-0_01.png" style="width: 210px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Distance = 0.01, sharp crease.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-height-blend-0_3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-height-blend-0_3.png" style="width: 210px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Distance = 0.3, smooth valleys.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-height-blend-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-height-blend-1.png" style="width: 210px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Distance = 1.0, wide blend.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Connect two height sources to the two Value inputs.</p></li>
+<li><p>Set the <em>Distance</em> to control how wide the blend zone is.</p></li>
+<li><p>A small <em>Distance</em> gives sharp creases; a larger value creates gentle valleys.</p></li>
+</ul>
+</section>
+<section id="repeating-a-pattern-with-wrap">
+<h3>Repeating a Pattern with Wrap</h3>
+<p><em>Wrap</em> forces any increasing value to cycle back between <em>Min</em> and <em>Max</em> in a repeating loop,
+creating a sawtooth-like output. This is useful for driving procedural patterns and gradients
+that repeat automatically as the input increases:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-wrap-no.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-wrap-no.png" style="width: 340px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Multiply only — values beyond 1.0 are clamped, no repetition.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-wrap-yes.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_utilities_math_example-wrap-yes.png" style="width: 340px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Multiply then Wrap — values cycle back, creating repeating bands.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Connect a <em>Texture Coordinate</em> node’s X axis (via <em>Separate XYZ</em>) to the Value input.</p></li>
+<li><p>Set <em>Min</em> = 0.0 and <em>Max</em> = 1.0. Multiply the axis value first to control how many repeats
+appear across the surface (e.g. ×5.0 for five cycles).</p></li>
+<li><p>Connect the output to a <em>Color Ramp</em> set to black and white to see the repeating bands.</p></li>
+</ul>
+</section>
+</section>
+</section>

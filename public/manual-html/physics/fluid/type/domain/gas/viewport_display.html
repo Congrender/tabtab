@@ -1,0 +1,156 @@
+<section id="viewport-display">
+<h1>Viewport Display</h1>
+<dl class="simple" id="bpy-types-fluiddomainsettings-display-thickness">
+<dt>Thickness</dt><dd><p>Factor that scales the thickness of the grid that is currently being displayed.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-display-interpolation">
+<dt>Interpolation</dt><dd><p>Interpolation method to use for the visualization of the fluid grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear interpolation between voxels. Gives good smoothness and speed.</p>
+</dd>
+<dt class="field-even">Cubic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cubic interpolation between voxels. Gives smoothed high quality interpolation, but is slower.</p>
+</dd>
+<dt class="field-odd">Closest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No interpolation between voxels. Gives raw voxels.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-slice-per-voxel">
+<dt>Slice per Voxel</dt><dd><p>Determines how many slices per voxel should be generated.</p>
+</dd>
+</dl>
+<section id="slice">
+<span id="bpy-types-fluiddomainsettings-use-slice"></span><h2>Slice</h2>
+<p>Renders only a single 2D section of the domain object.</p>
+<dl class="simple" id="bpy-types-fluiddomainsettings-slice-axis">
+<dt>Axis</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Auto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjust slice direction according to the view direction.</p>
+</dd>
+<dt class="field-even">X/Y/Z<span class="colon">:</span></dt>
+<dd class="field-even"><p>Slice along the X/Y/Z axis.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-slice-depth">
+<dt>Position</dt><dd><p>Position of the slice relative to the length of the respective domain side.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-show-gridlines">
+<dt>Gridlines <span class="guilabel">Closest Interpolation Only</span></dt><dd><p>Display gridlines to differentiate the underlying cells in the current slice of the fluid domain.</p>
+</dd>
+</dl>
+</section>
+<section id="grid-display">
+<span id="bpy-types-fluiddomainsettings-use-color-ramp"></span><h2>Grid Display</h2>
+<p>Use a specific color map for the visualization of the simulation field.
+This comes in handy during debugging or when making more advanced
+adjustments to the simulation. For instance, if the actual color of
+a fire simulation is barely visible in the viewport then changing
+the color profile can help to see the real size of the flame.</p>
+<dl id="bpy-types-fluiddomainsettings-color-ramp-field">
+<dt>Field</dt><dd><p>The simulation field used in the display options (e.g. density, fuel, heat).</p>
+<div class="table-wrapper docutils container" id="id1">
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Comparison of a fire simulation with and without color mapping.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_viewport-display_colormapping-1.png" />
+<figcaption>
+<p><span class="caption-text">Slice view of “fire” grid without color mapping.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_fluid_type_domain_gas_viewport-display_colormapping-2.png" />
+<figcaption>
+<p><span class="caption-text">Slice view of “fire” grid with color mapping.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-color-ramp-field-scale">
+<dt>Scale</dt><dd><p>Scale the selected simulation field by this value.</p>
+</dd>
+</dl>
+</section>
+<section id="vector-display">
+<span id="bpy-types-fluiddomainsettings-show-velocity"></span><h2>Vector Display</h2>
+<p>Visualization options for the vector fields.</p>
+<dl class="simple" id="bpy-types-fluiddomainsettings-vector-display-type">
+<dt>Display As</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Streamlines<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Choose to display the vectors as “Streamlines”.</p>
+</dd>
+<dt class="field-even">Needle<span class="colon">:</span></dt>
+<dd class="field-even"><p>Choose to display the vectors as “Needles”.</p>
+</dd>
+<dt class="field-odd">MAC Grid<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Choose to display the vector field as “Marker-And-Cell Grid”.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<blockquote id="bpy-types-fluiddomainsettings-vector-show-mac-z">
+<span id="bpy-types-fluiddomainsettings-vector-show-mac-y"></span><span id="bpy-types-fluiddomainsettings-vector-show-mac-x"></span><div><dl class="simple">
+<dt>Mac Grid X, Y, Z <span class="guilabel">Mac Grid</span></dt><dd><p>Show an individual X/Y/Z component of the MAC grid.</p>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="simple" id="bpy-types-fluiddomainsettings-vector-scale-with-magnitude">
+<dt>Magnitude <span class="guilabel">Streamlines or Needle Only</span></dt><dd><p>Scale the display vectors by the magnitude of the vectors they represent.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-vector-field">
+<dt>Field</dt><dd><p>The vector field represented by the display vectors (e.g. fluid velocity, external forces).</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-vector-scale">
+<dt>Scale</dt><dd><p>Scale the vectors by this size in the viewport.</p>
+</dd>
+</dl>
+</section>
+<section id="advanced-gridlines-only">
+<h2>Advanced <span class="guilabel">Gridlines Only</span></h2>
+<p>Advanced coloring options for gridlines.</p>
+<dl id="bpy-types-fluiddomainsettings-gridlines-color-field">
+<dt>Color Gridlines</dt><dd><dl class="field-list">
+<dt class="field-odd">Flags<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Color gridlines with flags.</p>
+</dd>
+<dt class="field-even">Highlight Range<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Grid Display Only</span>
+Highlight the cells with values of the displayed grid within the range.
+Values between the <em>Lower Bound</em> and <em>Upper Bound</em> (inclusive) are considered to be within the range.</p>
+<dl class="simple" id="bpy-types-fluiddomainsettings-gridlines-lower-bound">
+<dt>Lower Bound</dt><dd><p>Lower bound of the highlighting range.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-gridlines-upper-bound">
+<dt>Upper Bound</dt><dd><p>Upper bound of the highlighting range.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-gridlines-range-color">
+<dt>Color</dt><dd><p>Color used to highlight the cells.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-gridlines-cell-filter">
+<dt>Cell Type</dt><dd><p>Choose to highlight only a particular type of cells.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,107 @@
+<section id="extrude-region">
+<span id="tool-mesh-extrude-region"></span><span id="bpy-ops-mesh-extrude-region"></span><h1>Extrude Region</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Extrude Region</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">E</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Extrusion tools duplicate vertices, while keeping the new geometry connected with the original vertices.
+Vertices are turned into edges and edges will form faces.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_vert.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_vert.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Single vertex extruded.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_edge.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_edge.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Single edge extruded.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This tool is of paramount importance for creating new geometry.
+It allows you to create parallelepipeds from rectangles and cylinders from circles,
+as well as easily creating such things as tree limbs.</p>
+<p>The axis on which vertices and edges are extruded along can be set interactively.
+Faces are extruded by default along their averaged normal.
+The extrusion can be limited to a single axis by specifying an axis;
+see <a class="reference internal" href="?p=scene_layout/object/editing/transform/control/axis_locking.html" data-mp="scene_layout/object/editing/transform/control/axis_locking.html"><span class="doc">Axis Locking</span></a>.</p>
+<p>The extrude tools differentiate in how the new geometry is connected in itself.</p>
+<p>Only the border loop gets extruded.
+The inner region of the selection gets moved unchanged with the extrusion.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_face-before.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_face-before.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Selected face.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_face-after.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_face-after.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">During extrude.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_face-after-zaxis.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_tools_extrude-region_face-after-zaxis.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Set to Z axis.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="details">
+<h2>Details</h2>
+<p>Although the process is quite intuitive,
+the principles behind <em>Extrude</em> are fairly elaborate as discussed below:</p>
+<ul class="simple">
+<li><p>First, the algorithm determines the outside edge loop of the extrude; that is,
+which among the selected edges will be changed into faces. By default (see below),
+the algorithm considers edges belonging to two or more selected faces as internal, and hence not part of the loop.</p></li>
+<li><p>The edges in the edge loop are then changed into faces.</p></li>
+<li><p>If the edges in the edge loop belong to only one face in the complete mesh,
+then all of the selected faces are duplicated and linked to the newly created faces. For example,
+rectangles will result in parallelepipeds during this stage.</p></li>
+<li><p>In other cases, the selected faces are linked to the newly created faces but not duplicated.
+This prevents undesired faces from being retained “inside” the resulting mesh.
+This distinction is extremely important since it ensures the construction of consistently coherent,
+closed volumes at all times when using <em>Extrude</em>.</p></li>
+<li><p>When extruding completely closed volumes (like e.g. a cube with all its six faces),
+extrusion results merely in a duplication, as the volume is duplicated, without any link to the original one.</p></li>
+<li><p>Edges not belonging to selected faces, which form an “open” edge loop,
+are duplicated and a new face is created between the new edge and the original one.</p></li>
+<li><p>Single selected vertices which do not belong to selected edges
+are duplicated and a new edge is created between the two.</p></li>
+</ul>
+</section>
+</section>

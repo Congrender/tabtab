@@ -1,0 +1,108 @@
+<section id="introduction">
+<span id="index-0"></span><h1>Introduction</h1>
+<p>Compositing Nodes allow you to assemble and enhance an image (or movie). Using composition nodes,
+you can glue two pieces of footage together and colorize the whole sequence all at once.
+You can enhance the colors of a single image or an entire movie clip in a static manner or
+in a dynamic way that changes over time (as the clip progresses). In this way,
+you use composition nodes to both assemble video clips together and enhance them.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Term: Image</p>
+<p>The term <em>Image</em> may refer to a single picture, a picture in
+a numbered sequence of images, or a frame of a movie clip.
+The Compositor processes one image at a time, no matter what kind of input you provide.</p>
+</div>
+<p>To process your image, you use nodes to import the image into Blender, change it,
+optionally merge it with other images, and finally, save it.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_distort_map-uv_example-2.png" />
+<figcaption>
+<p><span class="caption-text">An example of a composition.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_hue-saturation_example.jpg" />
+<figcaption>
+<p><span class="caption-text">An example of color correction.</span></p>
+</figcaption>
+</figure>
+<section id="getting-started">
+<h2>Getting Started</h2>
+<p>To begin compositing, open the <em>Compositor</em> and create a new node tree
+by clicking the <a class="reference internal" href="?p=editors/compositor.html#bpy-ops-node-new-compositing-node-group" data-mp="editors/compositor.html"><span class="std std-ref">New</span></a> button in the header.
+This adds a compositing node tree data block to the scene, which can then be reused
+across different scenes or linked/appended from other blend-files.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>To make the render engine actually use the compositing node tree (or disable compositing),
+the <a class="reference internal" href="?p=render/output/properties/post_processing.html#bpy-types-rendersettings-use-compositing" data-mp="render/output/properties/post_processing.html"><span class="std std-ref">Compositing Pipeline</span></a>
+option must be enabled in the output’s <em>Post Processing</em> properties.</p>
+</div>
+<p>Once a node tree is created, you will see your first basic setup.
+From here you can add and connect many types of
+<a class="reference internal" href="?p=compositing/index.html" data-mp="compositing/index.html"><span class="doc">Compositing Nodes</span></a> in a node graph layout
+to build effects ranging from simple color corrections to complex composites.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>General concepts and controls for working with nodes are described in
+the <a class="reference internal" href="?p=interface/controls/nodes/index.html" data-mp="interface/controls/nodes/index.html"><span class="doc">Nodes</span></a> reference.</p>
+</div>
+</section>
+<section id="node-flow">
+<h2>Node Flow</h2>
+<p>A compositing node tree processes image data by passing it from one node to the next.
+The flow begins at the <a class="reference internal" href="?p=interface/controls/nodes/groups.html" data-mp="interface/controls/nodes/groups.html"><span class="doc">Group Input</span></a> node,
+continues through any number of processing nodes, and ends at the
+<a class="reference internal" href="?p=interface/controls/nodes/groups.html" data-mp="interface/controls/nodes/groups.html"><span class="doc">Group Output</span></a> node.</p>
+<p>The sockets on the <em>Group Input</em> node provide the inputs to the compositor.
+By default, the <em>Image</em> socket contains the rendered image, equivalent to the
+<em>Combined</em> render pass. Additional input sockets can be added to expose custom
+inputs to the node tree.</p>
+<p>Each node receives data through its input sockets, performs an operation, and
+passes the result through its output sockets to the next connected node. Multiple
+branches can process the same input independently before being combined later in
+the node tree.</p>
+<p>The sockets on the <em>Group Output</em> node define the compositor’s outputs. By
+default, the <em>Image</em> output is used as the final composited image for rendering.</p>
+<p>When no <a class="reference internal" href="?p=compositing/types/output/viewer.html" data-mp="compositing/types/output/viewer.html"><span class="doc">Viewer</span></a> node exists in the
+active node tree, the <em>Group Output</em> node is also used for interactive previews,
+such as the Viewport Compositor.</p>
+<p>Node groups follow the same evaluation model. Data enters through a <em>Group Input</em>
+node, flows through the internal node network, and leaves through a <em>Group Output</em>
+node. The sockets exposed on these nodes become the inputs and outputs of the
+node group.</p>
+<p>A compositor node tree is evaluated from the outputs backwards to determine
+which nodes contribute to the final result. Nodes that are not connected to a
+<em>Group Output</em> are ignored during evaluation.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>You can do just about anything with images using nodes.</p>
+<p>Raw footage from a foreground actor in front of a blue screen,
+or a rendered object doing something, can be layered on top of a background.
+Composite both together, and you have composited footage.</p>
+<p>You can change the mood of an image:</p>
+<ul class="simple">
+<li><p>To make an image ‘feel’ colder, a blue tinge is added.</p></li>
+<li><p>To convey a flashback or memory, the image may be softened.</p></li>
+<li><p>To convey hatred and frustration, add a red tinge or enhance the red.</p></li>
+<li><p>A startling event may be sharpened and contrast-enhanced.</p></li>
+<li><p>To convey a happy feeling add yellow (equal parts red and green, no blue).</p></li>
+<li><p>Dust and airborne dirt are often added as a cloud texture over the image to give a little more realism.</p></li>
+</ul>
+</section>
+<section id="saving-your-composite-image">
+<h2>Saving your Composite Image</h2>
+<p>The <em>Render</em> button renders a single frame or image.
+Save your image using <a class="reference internal" href="?p=editors/image/editing.html#bpy-ops-image-save" data-mp="editors/image/editing.html"><span class="std std-ref">Save Image</span></a>.
+The image will be saved using the image format settings on the Render panel.</p>
+<p>To save a sequence of images, for example,
+if you input a movie clip or used a Time node with each frame in its own file,
+use the <em>Animation</em> button and its settings. If you might want to later overlay them,
+be sure to use an image format that supports an Alpha channel (such as <code class="docutils literal notranslate"><span class="pre">PNG</span></code>).
+If you might want to later arrange them front to back or create a depth of field effect,
+use a format that supports a Z-depth channel (such as <code class="docutils literal notranslate"><span class="pre">EXR</span></code>).</p>
+<p>To save a composition as a movie clip (all frames in a single file),
+use an <code class="docutils literal notranslate"><span class="pre">AVI</span></code> or <code class="docutils literal notranslate"><span class="pre">QuickTime</span></code> format, and use the <em>Animation</em> button and its settings.</p>
+</section>
+</section>

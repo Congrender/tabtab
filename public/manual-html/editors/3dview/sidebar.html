@@ -1,0 +1,180 @@
+<section id="sidebar">
+<h1>Sidebar</h1>
+<p>The <em>Sidebar</em> contains context-sensitive panels for viewing and editing
+properties related to the 3D Viewport, the current selection, and the active
+tool. Press <kbd class="kbd docutils literal notranslate">N</kbd> to show or hide the sidebar.</p>
+<p>Some tabs are always available, while others are added by Blender features,
+add-ons, or the current editor mode.</p>
+<section id="item">
+<h2>Item</h2>
+<p>The <em>Item</em> tab displays properties of the active selection. The available panels
+depend on the selected object type and the current mode.</p>
+<section id="transform">
+<h3>Transform</h3>
+<p>Shows the <a class="reference internal" href="?p=scene_layout/object/properties/transforms.html" data-mp="scene_layout/object/properties/transforms.html"><span class="doc">Transform Properties</span></a>
+of the active object or selected element.</p>
+<p>Additional panels may be shown depending on the active object type or mode.</p>
+</section>
+</section>
+<section id="tool">
+<h2>Tool</h2>
+<p>The <em>Tool</em> tab displays settings for the currently active
+<a class="reference internal" href="?p=interface/tool_system.html" data-mp="interface/tool_system.html"><span class="doc">tool</span></a>, along with any settings defined by the
+current workspace.</p>
+<p>Unlike the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel, which
+modifies the most recently executed operation, the settings in this tab control
+how the active tool behaves before and during its use.</p>
+<section id="active-tool">
+<h3>Active Tool</h3>
+<p>Shows settings specific to the active tool. The available options depend on the
+selected tool and may include properties such as snapping behavior, falloff,
+brush settings, selection modes, or other tool-specific options.</p>
+<p>These settings remain available while the tool is active and are preserved when
+switching between tools or saving the blend-file.</p>
+</section>
+<section id="workspace">
+<h3>Workspace</h3>
+<p>Shows settings defined by the current <a class="reference internal" href="?p=interface/window_system/workspaces.html" data-mp="interface/window_system/workspaces.html"><span class="doc">workspace</span></a>.</p>
+<p>Workspace settings can be used to customize the behavior of tools and editors
+for a specific workflow. Since these settings belong to the workspace rather
+than the scene or objects, they are shared by all editors within that workspace.</p>
+<p>See <a class="reference internal" href="?p=interface/window_system/workspaces.html#workspace-settings" data-mp="interface/window_system/workspaces.html"><span class="std std-ref">Workspace Settings</span></a> for more information.</p>
+</section>
+</section>
+<section id="view">
+<h2>View</h2>
+<p>The <em>View</em> tab contains settings that affect only the current 3D Viewport.
+Changes made here do not affect other viewports unless noted otherwise.</p>
+<section id="view-panel">
+<h3>View Panel</h3>
+<p>The <em>View</em> panel lets you change display and navigation settings for the current 3D Viewport.</p>
+<dl class="simple" id="bpy-types-spaceview3d-lens">
+<dt>Focal Length</dt><dd><p>Control the focal length of the 3D Viewport camera.</p>
+</dd>
+</dl>
+<span id="bpy-types-spaceview3d-clip-start"></span><dl id="bpy-types-spaceview3d-clip-end">
+<dt>Clip Start/End</dt><dd><p>Adjust the minimum and maximum distances for geometry to be visible.
+Geometry closer than <em>Start</em> or further away than <em>End</em> will not be shown.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Orthographic view, the viewport uses negative <em>End</em> instead of <em>Start</em>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A large clipping range will allow you to see both near and far objects,
+but reduces the depth precision resulting in artifacts.</p>
+<p>In some cases, a very large range may cause operations that depend on the depth buffer to become unreliable,
+although this depends on the graphics card and drivers.</p>
+<p>See <a class="reference internal" href="?p=troubleshooting/3d_view.html#troubleshooting-depth" data-mp="troubleshooting/3d_view.html"><span class="std std-ref">Troubleshooting Depth Buffer Glitches</span></a> for more information.</p>
+</div>
+</dd>
+</dl>
+<span id="bpy-types-spaceview3d-use-local-camera"></span><dl class="simple" id="bpy-types-spaceview3d-camera">
+<dt>Local Camera</dt><dd><p>Allow this 3D Viewport to have its own <a class="reference internal" href="?p=editors/3dview/navigate/camera_view.html" data-mp="editors/3dview/navigate/camera_view.html"><span class="doc">active camera</span></a>,
+separate from the global active camera that’s defined in the scene.
+The selector next to the checkbox lets you choose this camera.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-view3doverlay-show-camera-passepartout">
+<dt>Passepartout</dt><dd><p>Show <a class="reference internal" href="?p=render/cameras.html#bpy-types-camera-show-passepartout" data-mp="render/cameras.html"><span class="std std-ref">camera passepartout</span></a>
+when in <a class="reference internal" href="?p=editors/3dview/navigate/camera_view.html#bpy-ops-view3d-view-camera" data-mp="editors/3dview/navigate/camera_view.html"><span class="std std-ref">camera view</span></a>.</p>
+</dd>
+</dl>
+<dl id="bpy-types-spaceview3d-use-render-border">
+<dt>Render Region</dt><dd><p>Use the <a class="reference internal" href="?p=editors/3dview/navigate/regions.html#editors-3dview-navigate-render-region" data-mp="editors/3dview/navigate/regions.html"><span class="std std-ref">Render Region</span></a>.
+Defining the region with <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd> will automatically enable this option.</p>
+<p>Note that if you’re viewing the scene through the active camera, this option has no effect –
+in this case, you instead need to use the checkbox <span class="menuselection">Output Properties ‣ Format ‣ Render Region</span>
+in the Properties editor. This will affect not just the viewport, but also the final render.</p>
+</dd>
+</dl>
+<section id="view-lock">
+<h4>View Lock</h4>
+<dl class="simple" id="bpy-types-spaceview3d-lock-object">
+<dt>Lock to Object</dt><dd><p>Lets you select an object to become the point of interest of the viewpoint.
+The view will then orbit around, and zoom towards, that object.
+This option is not available when viewing the scene through the active camera.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceview3d-lock-cursor">
+<dt>Lock – To 3D Cursor</dt><dd><p>Makes the 3D Cursor the point of interest of the viewpoint.
+This option is only available when <em>Lock to Object</em> is not active.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceview3d-lock-camera">
+<dt>Lock – Camera to View</dt><dd><p>When looking through a camera, the camera becomes “glued” to the view
+and will follow it around as you navigate.
+The camera frame will be outlined with a red dashed line.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-regionview3d-lock-rotation">
+<dt>Lock – Rotation</dt><dd><p>Prevent changes to the orientation and perspective of the 3D Viewport.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>If the camera is parented to an object, you can choose to enable
+<a class="reference internal" href="?p=scene_layout/object/properties/relations.html#bpy-types-object-use-camera-lock-parent" data-mp="scene_layout/object/properties/relations.html"><span class="std std-ref">Camera Parent Lock</span></a>
+in the camera’s properties. This will cause viewport navigation to transform
+the camera’s root parent rather than the camera itself.</p>
+</div>
+</section>
+</section>
+<section id="d-cursor">
+<h3>3D Cursor</h3>
+<dl class="simple" id="bpy-types-view3dcursor-location">
+<dt>Location</dt><dd><p>The location of the 3D Cursor.</p>
+</dd>
+</dl>
+<span id="bpy-types-view3dcursor-rotation-euler"></span><span id="bpy-types-view3dcursor-rotation-quaternion"></span><dl class="simple" id="bpy-types-view3dcursor-rotation-axis-angle">
+<dt>Rotation</dt><dd><p>The rotation of the 3D Cursor.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-view3dcursor-rotation-mode">
+<dt>Rotation Mode</dt><dd><p>Method for calculating rotations, additional information can be found
+in the <a class="reference internal" href="?p=advanced/appendices/rotations.html" data-mp="advanced/appendices/rotations.html"><span class="doc">manual’s appendix</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Euler<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Coordinate axes are aligned to the <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> axis,
+allowing you to see the discrete XYZ axis underlying the Euler rotation,
+as well as possible <a class="reference internal" href="?p=glossary/index.html#term-Gimbal-Lock" data-mp="glossary/index.html"><span class="xref std std-term">Gimbal Lock</span></a>.</p>
+</dd>
+<dt class="field-even">Axis Angle<span class="colon">:</span></dt>
+<dd class="field-even"><p>The X, Y, and Z coordinates define a point relative to the object origin.
+This point and the origin define an axis around which the W value defines the rotation.</p>
+</dd>
+<dt class="field-odd">Quaternion<span class="colon">:</span></dt>
+<dd class="field-odd"><p>X, Y, Z and W correspond to the <a class="reference internal" href="?p=glossary/index.html#term-Quaternion" data-mp="glossary/index.html"><span class="xref std std-term">Quaternion</span></a> components.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="collections">
+<span id="bpy-types-spaceview3d-use-local-collections"></span><h3>Collections</h3>
+<p>The <em>Collections</em> panel shows a list of <a class="reference internal" href="?p=scene_layout/collections/index.html" data-mp="scene_layout/collections/index.html"><span class="doc">collections</span></a>
+and can be used to control their visibility.
+If a collection contains objects, there is a circle to the left of its name.</p>
+<dl class="simple">
+<dt>Local Collections</dt><dd><p>Allows setting collection visibility per viewport rather than globally.</p>
+</dd>
+<dt><span class="bl-icons-hide_off"></span> / <span class="bl-icons-hide_on"></span> Hide in Viewport</dt><dd><p>Shows or hides the collection.</p>
+</dd>
+</dl>
+<p>You can also “isolate” a collection by clicking its name. This will show the collection
+as well as its ancestors and descendants, and hide all other collections.</p>
+</section>
+<section id="annotations">
+<h3>Annotations</h3>
+<p>See <a class="reference internal" href="?p=interface/annotate_tool.html" data-mp="interface/annotate_tool.html"><span class="doc">Annotations</span></a> for more information.</p>
+</section>
+</section>
+<section id="animation">
+<h2><a class="reference internal" href="?p=editors/3dview/animation/index.html" data-mp="editors/3dview/animation/index.html"><span class="doc">Animation</span></a></h2>
+<section id="global-transform">
+<h3><a class="reference internal" href="?p=editors/3dview/animation/copy_global_transform.html" data-mp="editors/3dview/animation/copy_global_transform.html"><span class="doc">Global Transform</span></a></h3>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+</section>

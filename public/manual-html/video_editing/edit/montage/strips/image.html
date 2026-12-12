@@ -1,0 +1,132 @@
+<section id="image-sequence-strip">
+<span id="bpy-types-imagestrip"></span><h1>Image/Sequence Strip</h1>
+<p>Image strips are used to add still images or numbered image sequences
+to the Video Sequencer. They are commonly used for slides, graphic overlays,
+background plates, rendered image sequences, or frame-by-frame animation.</p>
+<p>A single image strip displays one still image for a specified duration,
+while an image sequence strip plays a series of images over time, with each image
+representing a single frame. Both strip types support transforms, effects,
+color management, and compositing with other strips in the timeline.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Image strips can display thumbnails in the Sequencer overlaid on their strips
+by enabling the <a class="reference internal" href="?p=editors/video_sequencer/sequencer/display.html#bpy-types-sequencertimelineoverlay-thumbnail-display-style" data-mp="editors/video_sequencer/sequencer/display.html"><span class="std std-ref">Thumbnails</span></a> overlay.</p>
+</div>
+<section id="single-image">
+<h2>Single Image</h2>
+<p>When you add a single still image (<code class="docutils literal notranslate"><span class="pre">*.jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">*.png</span></code>, etc.),
+by default, Blender will create a 25 frame long strip which renders
+the image throughout the strip’s range in the timeline.
+This length can be adjusted by adding images through the
+“Add Image Strip” operator and changing the property in the sidebar.</p>
+</section>
+<section id="image-sequence">
+<h2>Image Sequence</h2>
+<p>In the case of (numbered) image sequences
+(e.g. <code class="docutils literal notranslate"><span class="pre">*-0001.jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">*-0002.jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">*-0003.jpg</span></code>, etc, of any image format), you have a choice:</p>
+<dl class="simple">
+<dt>Range</dt><dd><p>Navigate into the directory and <kbd class="kbd docutils literal notranslate">LMB</kbd> click and drag over a range of names to highlight multiple files.
+You can page down and continue <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> click-dragging to add more to the selection.</p>
+</dd>
+<dt>Batch</dt><dd><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> click selected non-related stills for batch processing; each image will be one frame,
+in sort order, and can be a mix of file types (<code class="docutils literal notranslate"><span class="pre">jpg</span></code>, <code class="docutils literal notranslate"><span class="pre">png</span></code>, <code class="docutils literal notranslate"><span class="pre">exr</span></code>, etc.).</p>
+</dd>
+<dt>All</dt><dd><p>Press <kbd class="kbd docutils literal notranslate">A</kbd> to select/deselect all files in the directory.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Dealing with Different Sizes</p>
+<p>Dealing with different sized images and different sized outputs is tricky.
+If you have a mismatch between the size of the input image and the render output size,
+the Video Sequencer will try to auto-scale the image to fit it entirely in the output.
+This may result in clipping. If you do not want that, use <em>Crop</em> and/or <em>Offset</em> in the Input
+panel to move and select a region of the image within the output. When you use <em>Crop</em> or <em>Offset</em>,
+the auto-scaling will be disabled and you can manually re-scale by adding the Transform effect.</p>
+</div>
+</section>
+<section id="add-image-strip">
+<span id="bpy-ops-sequencer-image-strip-add"></span><h2>Add Image Strip</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Add ‣ Image/Sequence</span></p>
+</dd>
+</dl>
+</div>
+<dl>
+<dt>Move Strips</dt><dd><p>Use the mouse to position the strip in the timeline immediately after adding it. If this option is enabled,
+Start Frame and Channel properties are not displayed since they are determined interactively.</p>
+</dd>
+<dt>Start Frame</dt><dd><p>The <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-strip-frame-start" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Start Frame</span></a> to place the left handle of the strip.</p>
+</dd>
+<dt>Channel</dt><dd><p>The <a class="reference internal" href="?p=editors/video_sequencer/sequencer/channels.html" data-mp="editors/video_sequencer/sequencer/channels.html"><span class="doc">Channel</span></a> to place the strip.</p>
+</dd>
+<dt>Replace Selection</dt><dd><p>Previously selected strips will be deselected. Only added strips will be selected.</p>
+</dd>
+<dt>Relative Path</dt><dd><p>Store the location of the image file relative to the blend-file.</p>
+</dd>
+<dt>Fit Method</dt><dd><p>Determines how images with an aspect ratio different than the scene’s
+<a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a> are scaled to fit inside the render area.</p>
+<dl class="field-list">
+<dt class="field-odd">Scale to Fit<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the strips <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-striptransform-scale" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Scale Transforms</span></a> so the visual contents of
+the strip to fit exactly within the project’s <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a>
+while maintaining the original aspect ratio.</p>
+<p>This may mean that the transparent areas may be added
+along the content’s border to fit the content in the rendered area.</p>
+</dd>
+<dt class="field-even">Scale to Fill<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts the strips <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-striptransform-scale" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Scale Transforms</span></a>
+so the visual contents of the strip to span the project’s
+<a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a> while maintaining the original aspect ratio.</p>
+<p>This may mean that portions of the original image no longer fit the content inside the rendered area.</p>
+</dd>
+<dt class="field-odd">Stretch to Fill<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the strips <a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#bpy-types-striptransform-scale" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Scale Transforms</span></a> so the visual contents of
+the strip to fill the project’s <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-resolution-x" data-mp="render/output/properties/format.html"><span class="std std-ref">Resolution</span></a>. Note, unlike
+the other two methods described above, <em>Stretch to Fill</em> does not maintaining the original aspect ratio.</p>
+<p>This may mean that the original image becomes distorted to fit the content inside the rendered area.</p>
+</dd>
+</dl>
+</dd>
+<dt>Set View Transform</dt><dd><p>Automatically sets an appropriate <a class="reference internal" href="?p=render/color_management/displays_views.html#bpy-types-colormanagedviewsettings-view-transform" data-mp="render/color_management/displays_views.html"><span class="std std-ref">View Transform</span></a>
+based on the <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a> of the imported media. In most cases, the <em>Standard</em> should be used;
+using the wrong transform could result in inaccurate colors or degraded rendering performance.</p>
+</dd>
+<dt>Import As</dt><dd><p>Determines the method for importing images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Auto Detect<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Filenames that are numbered consecutively (see <a class="reference internal" href="?p=files/media/image_formats.html#image-formats-open-sequence" data-mp="files/media/image_formats.html"><span class="std std-ref">Opening an Image Sequence</span></a>)
+will be imported as a single image sequence with length equal to the number of images.
+Otherwise, files are imported as separate image strips with the given length.</p>
+</dd>
+<dt class="field-even">Image Sequence<span class="colon">:</span></dt>
+<dd class="field-even"><p>All images are imported as a single image sequence, no matter their extension or filename.
+Note that since these files do not have to be numbered, placeholders are not supported for this mode.</p>
+</dd>
+<dt class="field-odd">Individual Images<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Each image is imported as a separate image strip with the given length, placed one after the other.</p>
+</dd>
+</dl>
+</dd>
+<dt>Use Placeholders</dt><dd><p>Image sequences can use placeholder files.
+This works by enabling <em>Use Placeholders</em> checkbox when adding an image strip.
+The option detects the frame range of opened images using Blender’s frame naming scheme
+(<code class="docutils literal notranslate"><span class="pre">filename</span> <span class="pre">+</span> <span class="pre">frame</span> <span class="pre">number</span> <span class="pre">+</span> <span class="pre">.extension</span></code>) and makes an image sequence
+with all files in between even if they are missing.
+This allows you to render an image sequence with a few frames missing, while ensuring that the image sequence strip
+maintains the correct length. Placeholder frames are rendered in pink in the VSE preview.</p>
+<p>When the missing frames are rendered out or placed into the folder with the rest of the image sequence,
+you can <a class="reference internal" href="?p=editors/video_sequencer/sequencer/navigating.html#bpy-ops-sequencer-refresh-all" data-mp="editors/video_sequencer/sequencer/navigating.html"><span class="std std-ref">refresh</span></a>
+the Sequencer and the placeholder frames will be filled in.
+The option is also available when using the <em>Change Data/File</em> operator and
+allows you to add more images to the range.</p>
+</dd>
+<dt>Length</dt><dd><p>Length of added strip. This value is not used when importing image sequences,
+since their length in frames is determined by the number of images in the sequence.</p>
+</dd>
+</dl>
+</section>
+</section>

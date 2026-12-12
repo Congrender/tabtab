@@ -1,0 +1,70 @@
+<section id="sheen-bsdf">
+<span id="bpy-types-shadernodebsdfsheen"></span><h1>Sheen BSDF</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Sheen BSDF node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeBsdfSheen.png" />
+</figure>
+<p><span class="guilabel">Cycles Only</span></p>
+<p>The <em>Sheen</em> <abbr title="Bidirectional Scattering Distribution Function">BSDF</abbr>
+is used to add reflection to materials that have micro surface details such as cloth or dust.
+This shader is intended to be layered on top of other shaders such as
+<a class="reference internal" href="?p=glossary/index.html#term-Dielectric-Material" data-mp="glossary/index.html"><span class="xref std std-term">dielectric</span></a> or metallic shader setups.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Color of the surface, or physically speaking, the probability that light is reflected for each wavelength.</p>
+</dd>
+<dt>Roughness</dt><dd><p>Controls the amount of color that is reflected back to the camera,
+higher values reflect more color and can give a dusty appearance, while lower values look fuzzy and darker.</p>
+</dd>
+<dt>Normal</dt><dd><p>Normal used for shading; if nothing is connected the default shading normal is used.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Distribution</dt><dd><p>Sheen shading model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Ashikhmin<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Classic Ashikhmin velvet, used in Blender versions prior to 4.0</p>
+</dd>
+<dt class="field-even">Microfiber<span class="colon">:</span></dt>
+<dd class="field-even"><p>Microflake-based model of multiple scattering between normal-oriented fibers.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>BSDF</dt><dd><p>Standard shader output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_sheen_example.png" />
+<figcaption>
+<p><span class="caption-text">The Sheen shader example.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_sheen_behavior.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_sheen_behavior.svg" style="width: 308px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Sheen shader behavior.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

@@ -1,0 +1,46 @@
+<section id="store-named-grid-node">
+<span id="bpy-types-geometrynodestorenamedgrid"></span><span id="index-0"></span><h1>Store Named Grid Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Store Named Grid node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeStoreNamedGrid.webp" />
+</figure>
+<p>The <em>Store Named Grid</em> node stores a voxel grid inside a volume geometry under a specified name.
+This allows multiple grids (such as <em>density</em>, <em>temperature</em>, or <em>velocity</em>) to
+be contained within a single volume object and accessed later using the
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/read/get_named_grid.html" data-mp="modeling/geometry_nodes/volume/read/get_named_grid.html"><span class="doc">Get Named Grid</span></a> node.</p>
+<p>If a grid with the same name already exists in the input volume, it will be replaced by the new grid.
+This makes it possible to update or overwrite grids during a geometry node
+evaluation, for example when generating or modifying simulation fields.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>The input volume geometry to which the grid will be added or replaced.</p>
+</dd>
+<dt>Name</dt><dd><p>The name under which the grid will be stored in the volume.
+This name is used later to retrieve the grid using the <em>Get Named Grid</em>
+node or in the Spreadsheet editor under the <em>Volume Grids</em> section.</p>
+</dd>
+<dt>Grid</dt><dd><p>The grid to store within the volume.
+The grid must have a compatible resolution and transform with the target volume.
+The grid’s data type must match the node’s <em>Data Type</em> property.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (e.g. <em>Float</em>, <em>Integer</em>, <em>Boolean</em>, or <em>Vector</em>).
+Determines the expected data type of the <em>Grid</em> input and ensures that the
+grid is stored correctly in the volume container.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>The resulting volume geometry containing the newly stored grid.
+If a grid with the same name previously existed, it is replaced with the
+new one; otherwise, the grid is added as a new entry.</p>
+</dd>
+</dl>
+</section>
+</section>

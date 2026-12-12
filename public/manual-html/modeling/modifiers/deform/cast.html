@@ -1,0 +1,78 @@
+<section id="cast-modifier">
+<span id="bpy-types-castmodifier"></span><span id="index-0"></span><h1>Cast Modifier</h1>
+<p>The <em>Cast</em> modifier shifts the shape of a mesh, curve,
+surface or lattice, towards any of a few predefined shapes (sphere, cylinder, cuboid).</p>
+<p>It is equivalent to the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/to_sphere.html#tool-transform-to-sphere" data-mp="modeling/meshes/editing/mesh/transform/to_sphere.html"><span class="std std-ref">To Sphere</span></a> tool in Edit Mode,
+and what other programs call “Spherify” or “Spherize”, but, as written above,
+it is not limited to casting to a sphere.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/deform/smooth.html" data-mp="modeling/modifiers/deform/smooth.html"><span class="doc">Smooth Modifier</span></a> is a good companion to <em>Cast</em>,
+since the cast shape sometimes needs smoothing to look nicer or even to fix shading artifacts.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For performance reasons, this modifier only works with local coordinates.
+If the modified object looks wrong, you may need to apply its
+<a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-transform-apply" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">transformations</span></a>, especially when casting to a cylinder.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_cast_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_cast_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Cast modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Shape</dt><dd><p>Menu to choose target shape of the projection: <em>Sphere</em>, <em>Cylinder</em> or <em>Cuboid</em>.</p>
+</dd>
+<dt>Axis</dt><dd><p>Toggle buttons to enable/disable the modifier in the X, Y, Z axes directions
+(X and Y only for <em>Cylinder</em> cast type, since the Z axis remains unaffected).</p>
+</dd>
+<dt>Factor</dt><dd><p>The factor to control blending between original and cast vertex positions.</p>
+<p>It is a linear interpolation: 0.0 gives original coordinates (i.e. modifier has no effect),
+1.0 casts to the target shape.</p>
+<p>Values below 0.0 or above 1.0 exaggerate the deformation, sometimes in interesting ways.</p>
+</dd>
+<dt>Radius</dt><dd><p>If nonzero, this radius defines a sphere of influence.
+Vertices outside it are not affected by the modifier.</p>
+</dd>
+<dt>Size</dt><dd><p>Alternative size for the projected shape. If zero,
+it is defined by the initial shape and the control object, if any.</p>
+</dd>
+<dt>Size from Radius</dt><dd><p>If activated, calculate <em>Size</em> from <em>Radius</em>, for smoother results.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>If set, restrict the effect to only the vertices in that vertex group.
+This allows selective, real-time casting, by painting vertex weights.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+<dt>Object</dt><dd><p>The name of an object to control the effect.
+The location of this object’s origin defines the center of the projection.
+Also, its size and rotation transform the projected vertices.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>Animating (keyframing) this control object also animates the modified object’s casting deformation.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_cast_example.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_cast_example.jpg" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Top: Suzanne without modifiers. Middle: Suzanne with each type of Cast Modifier (Sphere, Cylinder and Cuboid).
+Bottom: Same as above, but now only X axis is enabled.
+<a class="reference external" href="https://archive.blender.org/wiki/2015/index.php/File:263-Cast-Modifier.blend" target="_blank" rel="noopener">Sample blend-file</a>.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

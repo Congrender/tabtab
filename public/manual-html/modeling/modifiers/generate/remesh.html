@@ -1,0 +1,130 @@
+<section id="remesh-modifier">
+<span id="bpy-types-remeshmodifier"></span><span id="index-0"></span><h1>Remesh Modifier</h1>
+<p>The <em>Remesh</em> modifier is a tool for generating new mesh topology.
+The output follows the surface curvature of the input, but its topology contains only quads.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Remesh modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Mode</dt><dd><p>There are three basic modes available in the <em>Remesh</em> modifier.
+The output topology is almost identical between the three modes, what changes is the smoothing.</p>
+<dl>
+<dt>Blocks</dt><dd><p>There is no smoothing at all.</p>
+</dd>
+<dt>Smooth</dt><dd><p>Output a smooth surface.</p>
+</dd>
+<dt>Sharp</dt><dd><p>Similar to <em>Smooth</em>, but preserves sharp edges and corners.</p>
+<dl class="simple">
+<dt>Sharpness</dt><dd><p>Higher values produce edges more similar to the input, while lower values filter out noise.</p>
+</dd>
+</dl>
+</dd>
+<dt>Voxel</dt><dd><p>Uses an OpenVDB to generate a new manifold mesh from the current geometry
+while trying to preserve the mesh’s original volume.</p>
+<dl class="simple">
+<dt>Adaptivity</dt><dd><p>Reduces the final face count by simplifying geometry where detail is not needed.
+This introduces triangulation to faces that do not need as much detail.</p>
+</dd>
+<dt>Smooth Shading</dt><dd><p>Outputs faces with <a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">Smooth Shading</span></a> instead of flat shading.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Octree Depth</dt><dd><p>Sets the resolution of the output. Low values will generate larger faces relative to the input,
+higher values will generate a denser output.</p>
+</dd>
+<dt>Scale</dt><dd><p>The result can be tweaked further by this, lower values effectively decrease the output resolution.</p>
+</dd>
+<dt>Remove Disconnected</dt><dd><p>Filter out small disconnected pieces of the output.</p>
+<p>Thin parts of the input mesh can become loose, and generate small isolated bits of mesh.
+This option will remove those.</p>
+<dl class="simple">
+<dt>Threshold</dt><dd><p>Use this to control how small a disconnected component must be to be removed.</p>
+</dd>
+</dl>
+</dd>
+<dt>Smooth Shading</dt><dd><p>Output faces with smooth shading rather than flat shading.
+The smooth/flat shading of the input faces is not preserved.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The input mesh should have some thickness to it. If the input is completely flat,
+add a <a class="reference internal" href="?p=modeling/modifiers/generate/solidify.html" data-mp="modeling/modifiers/generate/solidify.html"><span class="doc">Solidify Modifier</span></a> above the <em>Remesh</em> one.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-none.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-none.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Unmodified mesh.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-blocks-depth-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-blocks-depth-3.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Blocks mode with Octree Depth 3.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-smooth-depth-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-smooth-depth-3.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Smooth mode with Octree Depth 3.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-sharp-depth-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-sharp-depth-2.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sharp mode with Octree Depth 2.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-sharp-depth-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-sharp-depth-3.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sharp mode with Octree Depth 3.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-sharp-depth-4.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-sharp-depth-4.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sharp mode with Octree Depth 4.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-text-topology.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_remesh_example-text-topology.png" style="width: 520px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Remesh Modifier applied to a text to improve its topology.</span></p>
+</figcaption>
+</figure>
+<p><a class="reference external" href="https://www.youtube.com/watch?v=Mh-gUnS2c0Y" target="_blank" rel="noopener">Animated Example</a></p>
+</section>
+</section>

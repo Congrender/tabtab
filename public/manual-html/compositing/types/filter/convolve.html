@@ -1,0 +1,62 @@
+<section id="convolve-node">
+<span id="bpy-types-compositornodeconvolve"></span><span id="index-0"></span><h1>Convolve Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Convolve Node" src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeConvolve.webp" />
+</figure>
+<p>The <em>Convolve</em> node performs a 2D convolution operation on an image
+using a custom <a class="reference internal" href="?p=compositing/image_kernels.html" data-mp="compositing/image_kernels.html"><span class="doc">Image Kernel</span></a>.
+This allows for a wide range of effects such as blurring, sharpening,
+and edge detection, depending on the kernel values provided.</p>
+<p>The node multiplies a neighborhood of pixels around each image pixel by the kernel values
+and sums the results to compute the output pixel color.
+This process is often used in image processing to emphasize or suppress certain spatial features.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The image to be processed.</p>
+</dd>
+<dt>Kernel</dt><dd><p>The convolution kernel used to modify the image.
+This can be provided as a constant value or an input image where pixel values define the kernel weights.</p>
+</dd>
+<dt>Normalize Kernel</dt><dd><p>A factor that determines whether the kernel values should be automatically normalized
+(i.e., divided by their total sum) to maintain consistent brightness.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Kernel Data Type</dt><dd><p>Determines how the kernel is defined:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A numeric kernel defined by the <em>Kernel</em> input socket.</p>
+</dd>
+<dt class="field-even">Image<span class="colon">:</span></dt>
+<dd class="field-even"><p>A full image used as the kernel, allowing for more complex filtering patterns.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The resulting image after applying the convolution operation.</p>
+</dd>
+</dl>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>The <em>Convolve</em> node can be used for a variety of image processing effects:</p>
+<ul class="simple">
+<li><p><strong>Blurring</strong> – Use a kernel with evenly weighted positive values.</p></li>
+<li><p><strong>Sharpening</strong> – Use a kernel with a high central value and negative surrounding values.</p></li>
+<li><p><strong>Edge Detection</strong> – Use kernels such as Sobel or Laplacian to enhance image edges.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When designing custom kernels, ensure the kernel size and values are balanced to avoid excessive brightening
+or darkening. Enabling <em>Normalize Kernel</em> is often recommended to keep overall image brightness consistent.</p>
+</div>
+</section>
+</section>

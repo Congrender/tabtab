@@ -1,0 +1,86 @@
+<section id="curl-hair-curves">
+<span id="index-0"></span><h1>Curl Hair Curves</h1>
+<p>The <em>Curl Hair Curves</em> node deforms existing hair curves into curls by wrapping them
+around nearby guide curves.
+It is useful for creating coiled, spiral, or wavy hair patterns and for adding stylized
+variation or realism to a groom.
+The curls can vary in radius, frequency, and start position, with optional random offsets
+for natural variation.</p>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/3AcYeH2nqMzjEXFUNqTbj7?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The input geometry containing the hair curves to deform into curls.</p>
+</dd>
+<dt>Factor</dt><dd><p>Controls the overall strength of the curling effect.
+A value of 0.0 disables the effect, while 1.0 applies the full curl deformation.</p>
+</dd>
+<dt>Subdivision</dt><dd><p>The number of subdivisions applied to curves before deformation.
+Higher values produce smoother curls but increase processing time.</p>
+</dd>
+<dt>Curl Start</dt><dd><p>Defines the percentage along each curve (from root to tip) at which the curl effect begins.
+This allows keeping part of the strand straight before the curl starts.</p>
+</dd>
+<dt>Radius</dt><dd><p>The overall radius of the curls.
+Larger values produce looser curls, while smaller values create tighter spirals.</p>
+</dd>
+<dt>Factor Start</dt><dd><p>Multiplies the curl radius near the start of the curl region, allowing tapering or
+gradual buildup of curl tightness.</p>
+</dd>
+<dt>Factor End</dt><dd><p>Multiplies the curl radius near the end of the curve, controlling how curls taper off
+or unwind toward the tip.</p>
+</dd>
+<dt>Frequency</dt><dd><p>Controls how many full rotations occur along the length of the curve.
+Higher values produce more frequent curls.
+This input can vary per point along the curve, allowing complex wave patterns.</p>
+</dd>
+<dt>Random Offset</dt><dd><p>Adds random variation to the curl phase or starting angle per curve, creating a
+more natural, less uniform look.</p>
+</dd>
+<dt>Seed</dt><dd><p>Sets the random seed used for generating the random offsets.
+Changing this value produces different curl variations while maintaining the same parameters.</p>
+</dd>
+</dl>
+<section id="guide-map">
+<h3>Guide Map</h3>
+<dl class="simple">
+<dt>Guide Index</dt><dd><p>A map that specifies which curve should act as the guide or central reference
+for each group of curled curves.
+If provided, this overrides any existing <code class="docutils literal notranslate"><span class="pre">guide_curve_index</span></code> attribute,
+and the <em>Guide Distance</em> and <em>Guide Mask</em> inputs are ignored.</p>
+</dd>
+<dt>Guide Distance</dt><dd><p>The minimum spacing between selected guides when generating a new guide map.
+Larger values result in fewer guide curves and broader curl groups.</p>
+</dd>
+<dt>Guide Mask</dt><dd><p>A mask that determines which curves are eligible to be used as guides.</p>
+</dd>
+<dt>Seed</dt><dd><p>Random seed for the guide map.</p>
+</dd>
+<dt>Existing Guide Map</dt><dd><p>When enabled, uses the existing guide map attribute if one is already present.
+If disabled and <em>Guide Index</em> is not provided, a new
+<a class="reference internal" href="?p=modeling/geometry_nodes/hair/guides/create_guide_index_map.html" data-mp="modeling/geometry_nodes/hair/guides/create_guide_index_map.html"><span class="doc">guide map</span></a>
+is created using <em>Guide Distance</em> and <em>Guide Mask</em>.
+Creating the guide map separately allows for more control and consistency
+across multiple grooming operations.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The resulting geometry with curled hair curves.</p>
+</dd>
+</dl>
+<section id="id1">
+<h3>Guide Map</h3>
+<dl class="simple">
+<dt>Guide Index</dt><dd><p>The guide index map used for the operation.
+If this node created a new guide map, it is stored and output here
+for use in subsequent nodes.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

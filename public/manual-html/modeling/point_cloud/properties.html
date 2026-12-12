@@ -1,0 +1,140 @@
+<section id="point-cloud-properties">
+<h1>Point Cloud Properties</h1>
+<section id="type">
+<h2>Type</h2>
+<p>Representation type of the pointcloud. Options:</p>
+<ul class="simple">
+<li><p>Points - simple point cloud represented by points with position and radius.</p></li>
+<li><p>3D Gaussian Splat - a point cloud that represents the original 3D Gaussian Splats technique.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Rendering of 3D Gaussian Splats</p>
+<p>The 3D Gaussian Splats are expected to be trained in sRGB space. However, since render engines operate
+in linear space, render results in areas with low opacity and high radiance will mismatch with the
+ground-truth.</p>
+</div>
+</section>
+<section id="attributes">
+<h2>Attributes</h2>
+<p>The <em>Attributes</em> panel displays the available data fields associated with each point in the point cloud.
+These attributes define characteristics like point position, size, color, and motion.</p>
+<p>Use the <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">List View</span></a> interface to browse, create, edit, or remove attributes.</p>
+<section id="attribute-types">
+<h3>Attribute Types</h3>
+<p>The following are common built-in attributes supported by point cloud objects:</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For more attribute types used across Blender’s geometry system, refer to <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#geometry-nodes-builtin-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">Built-In Attributes</span></a>.</p>
+</div>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 12.5%" />
+<col style="width: 62.5%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Domain</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">position</span></code></p></td>
+<td><p><em>Vector</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>Stores the 3D coordinates of each point in the object’s local space.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
+<td><p><em>Float</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>Defines the visual radius (size) of each point when rendered or displayed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p><em>Color</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>The display color of the point. Used in viewport rendering or shading.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p><em>Integer</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>A unique identifier assigned to each point. Useful for persistent referencing.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code></p></td>
+<td><p><em>Vector</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>Indicates the directional movement and speed of the point (e.g., for simulations or motion blur).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code></p></td>
+<td><p><em>Vector</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>Scale of the point. Only used if the Point Cloud object is of type 3D Gaussian Splat.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotation</span></code></p></td>
+<td><p><em>Quaternion</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>Rotation the point. Only used if the Point Cloud object is of type 3D Gaussian Splat.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">radiance:base</span></code></p></td>
+<td><p><em>4D Vector</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>The base (DC) radiance of the point, followed by opacity.
+Only used if the Point Cloud object is of type 3D Gaussian Splat.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radiance:sh_{index}</span></code></p></td>
+<td><p><em>Vector</em></p></td>
+<td><p><em>Point</em></p></td>
+<td><p>Spherical harmonics coefficients for bands &gt;= 1.
+The order is <cite>&lt;L=1 M=-1&gt;</cite>, <cite>&lt;L=1 M=0&gt;</cite>, <cite>&lt;L=1 M=1&gt;</cite>, <cite>&lt;L=2 M=-2&gt;</cite> ..
+where <cite>L</cite> is the band index, <cite>M</cite> is the basis function.
+Only used if the Point Cloud object is of type 3D Gaussian Splat.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl>
+<dt>Custom Attributes</dt><dd><p>Custom attribute can be given to particles to hold a custom characteristic.</p>
+<dl class="simple">
+<dt>Name</dt><dd><p>The name of the attribute.</p>
+</dd>
+<dt>Data Type</dt><dd><p>The type of data to store in the attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Float<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Floating-point value</p>
+</dd>
+<dt class="field-even">Integer<span class="colon">:</span></dt>
+<dd class="field-even"><p>32-bit integer</p>
+</dd>
+<dt class="field-odd">Vector<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D vector with floating-point values</p>
+</dd>
+<dt class="field-even">Color<span class="colon">:</span></dt>
+<dd class="field-even"><p>RGBA color with floating-point precision</p>
+</dd>
+<dt class="field-odd">Byte Color<span class="colon">:</span></dt>
+<dd class="field-odd"><p>RGBA color with 8-bit precision</p>
+</dd>
+<dt class="field-even">String<span class="colon">:</span></dt>
+<dd class="field-even"><p>Text string</p>
+</dd>
+</dl>
+</dd>
+<dt>Domain</dt><dd><p>The type of element the attribute is stored in.
+Currently, attributes can only be stored per <em>Point</em>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="custom-properties">
+<h2>Custom Properties</h2>
+<p>Custom properties can also be assigned to point cloud objects themselves.
+These properties are stored at the object level and not per point.</p>
+<p>See the <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">Custom Properties</span></a>
+documentation for more information on how to add and use them.</p>
+</section>
+</section>

@@ -1,0 +1,166 @@
+<section id="limitations">
+<h1>Limitations</h1>
+<p>EEVEE’s goal is to be an interactive render engine. Some features may not be there yet or
+may be impossible to implement into EEVEE’s architecture without compromising performance.</p>
+<p>Here is a rather exhaustive list of all the limitations you can expect while working with EEVEE.</p>
+<section id="attributes-and-properties">
+<h2>Attributes and Properties</h2>
+<ul class="simple">
+<li><p>Only 14 attributes from Geometry Nodes are supported in a material</p></li>
+</ul>
+</section>
+<section id="cameras">
+<h2>Cameras</h2>
+<ul class="simple">
+<li><p>Only perspective, orthographic, and panoramic projections are currently supported.</p></li>
+</ul>
+<section id="panoramic-cameras">
+<span id="eevee-limitations-panoramic"></span><h3>Panoramic Cameras</h3>
+<p>EEVEE may need up to six subviews to render a panoramic camera, combined into the final image.</p>
+<ul class="simple">
+<li><p>Depth of field is not supported yet.</p></li>
+<li><p>Screen space effects are disabled for now.</p></li>
+<li><p>Temporal reprojection for volumetrics is disabled in the viewport.</p></li>
+</ul>
+</section>
+</section>
+<section id="lights">
+<h2>Lights</h2>
+<ul class="simple">
+<li><p>Lights can only have one color and do not support light node trees.</p></li>
+<li><p>Unlike in Cycles, the <a class="reference internal" href="?p=render/lights/light_object.html#bpy-types-spotlight-shadow-soft-size" data-mp="render/lights/light_object.html"><span class="std std-ref">Size</span></a>
+of spot lights does not change the softness of the cone.</p></li>
+<li><p>The area light <a class="reference internal" href="?p=render/lights/light_object.html#bpy-types-spotlight-spot-size" data-mp="render/lights/light_object.html"><span class="std std-ref">Beam spread</span></a> option is not supported.</p></li>
+</ul>
+</section>
+<section id="light-probes">
+<h2>Light Probes</h2>
+<ul class="simple">
+<li><p>EEVEE supports up to 128 active light probe spheres.</p></li>
+<li><p>EEVEE supports up to 16 active light probe planes inside the view frustum.</p></li>
+<li><p>Active light probe volumes must fit inside the
+<a class="reference internal" href="?p=render/eevee/render_settings/performance.html#bpy-types-sceneeevee-gi-irradiance-pool-size" data-mp="render/eevee/render_settings/performance.html"><span class="std std-ref">Light Probes Volume Memory Pool</span></a>.</p></li>
+</ul>
+</section>
+<section id="indirect-lighting">
+<h2>Indirect Lighting</h2>
+<ul class="simple">
+<li><p>Light probe capture does not support specular reflections. Specular energy is treated as diffuse.</p></li>
+</ul>
+</section>
+<section id="shadows">
+<span id="eevee-limitations-shadows"></span><h2>Shadows</h2>
+<ul class="simple">
+<li><p><em>Shadow Map Raytracing</em> can produce light leaking because of overlapping shadow casters.
+This can be mitigated by using lower <a class="reference internal" href="?p=render/eevee/render_settings/sampling.html#bpy-types-sceneeevee-shadow-step-count" data-mp="render/eevee/render_settings/sampling.html"><span class="std std-ref">step count</span></a>, enabling
+<a class="reference internal" href="?p=render/eevee/light_settings.html#bpy-types-light-use-shadow-jitter" data-mp="render/eevee/light_settings.html"><span class="std std-ref">jitter</span></a>, or reducing the light shape size.</p></li>
+<li><p>Thin objects (e.g. walls without thickness) might have light leaking on the shadowed side.
+This can be mitigated by making the object have some thickness or lowering
+<a class="reference internal" href="?p=render/eevee/light_settings.html#bpy-types-light-shadow-maximum-resolution" data-mp="render/eevee/light_settings.html"><span class="std std-ref">Resolution Limit</span></a>.</p></li>
+</ul>
+</section>
+<section id="volumetrics">
+<span id="eevee-limitations-volumetrics"></span><h2>Volumetrics</h2>
+<ul class="simple">
+<li><p>Only single scattering is supported.</p></li>
+<li><p>Volumetrics are rendered only for the camera “rays”. They don’t appear in reflections/refractions and probes.</p></li>
+<li><p>Volumetric shadowing only work in volumetrics. They won’t cast shadows onto solid objects in the scene.</p></li>
+<li><p>Volumetric shadowing only works for volumes inside the view frustum.</p></li>
+</ul>
+</section>
+<section id="depth-of-field">
+<span id="eevee-limitations-dof"></span><h2>Depth of Field</h2>
+<ul class="simple">
+<li><p>Blended materials cannot be correctly handled by the post-processing blur,
+but will be correctly handled by the sample-based method. For this, you need to
+disable the post-process depth of field by setting the <em>Max Size</em> to 0.</p></li>
+</ul>
+</section>
+<section id="screen-space-effects">
+<span id="eevee-limitations-screenspace"></span><h2>Screen Space Effects</h2>
+<p>Ray-triangle intersection is not currently supported.
+Instead of this, EEVEE uses the depth buffer as an approximated scene representation.
+This reduces the complexity of scene scale effects and enables a higher performance.
+However, only what is in inside the view can be considered when computing these effects.
+Also, since it only uses one layer of depth, only the front-most pixel distance is known.</p>
+<p>These limitations create a few problems:</p>
+<ul class="simple">
+<li><p>The screen space effects disappear when reaching the screen border.
+This can be partially fixed by using the <em>overscan</em> feature.</p></li>
+<li><p>Screen space effects lack deep information (or the thickness of objects).
+This is why most effects have a thickness parameter to control how to consider potential intersected pixels.</p></li>
+<li><p>Objects behind other objects (occluded) are not considered by these effects.</p></li>
+<li><p>Blended surfaces are not considered by these effects.
+They are not part of the depth prepass and do not appear in the depth buffer.</p></li>
+<li><p>Objects that a part of <a class="reference internal" href="?p=editors/outliner/editing.html#bpy-ops-outliner-collection-holdout-set" data-mp="editors/outliner/editing.html"><span class="std std-ref">Holdout Collections</span></a>
+will not be rendered with screen space effects.</p></li>
+</ul>
+<section id="raytracing">
+<span id="eevee-limitations-raytracing"></span><h3>Raytracing</h3>
+<ul class="simple">
+<li><p>Blended materials and materials using raytrace refractions will not appear in dithered materials reflections.</p></li>
+<li><p>Blended materials are not compatible with raytracing.</p></li>
+<li><p>Only one refraction event is correctly modeled.
+An approximation of the second refraction event can be achieved using the
+<a class="reference internal" href="?p=render/eevee/material_settings.html#eevee-materials-thickness" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Thickness workflow</span></a>.</p></li>
+<li><p>Only dithered materials <em>not</em> using Raytrace Refractions can be refracted.</p></li>
+</ul>
+</section>
+</section>
+<section id="shader-nodes">
+<span id="eevee-limitations-materials"></span><h2>Shader Nodes</h2>
+<ul class="simple">
+<li><p>All BSDF’s are using approximations to achieve realtime performance
+so there will always be small differences between Cycles and EEVEE.</p></li>
+<li><p>Some utility nodes are not yet compatible with EEVEE.</p></li>
+<li><p>Certain combinations of BSDF’s will result in more noise than others.
+This is the case when mixing Diffuse BSDF and Refraction BSDF.</p></li>
+<li><p>Displacement of flat shaded surfaces will split the mesh into triangles.
+See <a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-displacement-method" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Displacement</span></a> for a workaround.</p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For a full list of unsupported nodes see <a class="reference internal" href="?p=render/eevee/limitations/nodes_support.html" data-mp="render/eevee/limitations/nodes_support.html"><span class="doc">Nodes Support</span></a>.</p>
+</div>
+</section>
+<section id="numerical-limitations">
+<h2>Numerical Limitations</h2>
+<ul class="simple">
+<li><p>EEVEE generally performs all calculations using half-precision (16-bit) floating point numbers.
+The only exception to that is the evaluation of the shader node tree which is performed with
+single-precision (32-bit) floating point numbers.</p></li>
+<li><p>The render output subsequently also only has the precision of half-precision (16-bit) floating point numbers.</p></li>
+<li><p>The Combined and Light data passes clamp negative output values to zero.</p></li>
+</ul>
+</section>
+<section id="memory-management">
+<h2>Memory Management</h2>
+<p>In EEVEE, <abbr title="Graphic Processing Unit, also known as Graphics Card">GPU</abbr>
+Memory management is done by the GPU driver.
+In theory, only the needed textures and meshes (now referred as “the resources”) for a single draw call
+(i.e. one object) needs to fit into the GPU memory.</p>
+<p>So if the scene is really heavy,
+the driver will swap things in and out to make sure all objects are rendered correctly.</p>
+<p>In practice, using too much GPU memory can make the GPU driver crash, freeze, or kill the application.
+So be careful of what you ask.</p>
+<p>There is no standard way of estimating if the resources will fit into the GPU memory and/or
+if the GPU will render them successfully.</p>
+</section>
+<section id="cpu-rendering">
+<h2>CPU Rendering</h2>
+<p>Being a rasterization engine, EEVEE only uses the power of
+the <abbr title="Graphic Processing Unit, also known as Graphics Card">GPU</abbr> to render.
+There is no plan to support <abbr title="Central Processing Unit">CPU</abbr> (software) rendering
+as it would be very inefficient. CPU power is still needed to handle high scene complexity
+as the geometry must be prepared by the CPU before rendering each frame.</p>
+</section>
+<section id="multiple-gpu-support">
+<h2>Multiple GPU Support</h2>
+<p>There is currently no support for
+multiple <abbr title="Graphic Processing Unit, also known as Graphics Card">GPU</abbr> systems.</p>
+</section>
+<section id="headless-rendering">
+<h2>Headless Rendering</h2>
+<p>Headless rendering is not supported on headless Windows systems.</p>
+</section>
+</section>

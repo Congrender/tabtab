@@ -1,0 +1,138 @@
+<section id="inset-faces">
+<span id="tool-mesh-inset-faces"></span><span id="bpy-ops-mesh-inset"></span><h1>Inset Faces</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Inset Faces</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Face ‣ Inset Faces</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">I</kbd></p>
+</dd>
+</dl>
+</div>
+<p>This tool creates a border of faces around the selected faces, then allows adjusting
+the thickness of that border by moving the mouse. As the border becomes thicker, the
+outermost selected faces become thinner (while the inner ones stay the same).</p>
+<p>While insetting, it’s also possible to adjust the depth of the inset by holding
+<kbd class="kbd docutils literal notranslate">Ctrl</kbd>. Just like <a class="reference internal" href="?p=modeling/meshes/editing/face/extrude_faces_normal.html" data-mp="modeling/meshes/editing/face/extrude_faces_normal.html"><span class="doc">Extrude Faces Along Normals</span></a>,
+this moves each selected vertex along its normal and can result in <em>all</em> faces changing their size.</p>
+<p>Once the inset looks good, press <kbd class="kbd docutils literal notranslate">LMB</kbd> or <kbd class="kbd docutils literal notranslate">Return</kbd> to confirm.
+Alternatively, press <kbd class="kbd docutils literal notranslate">RMB</kbd> or <kbd class="kbd docutils literal notranslate">Esc</kbd> to cancel.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_before.png" />
+<figcaption>
+<p><span class="caption-text">Faces selected.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_after.png" />
+<figcaption>
+<p><span class="caption-text">First inset using only Thickness.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_after-2.png" />
+<figcaption>
+<p><span class="caption-text">Second inset using only Depth.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It’s also possible to inset multiple disjoint “patches” of faces in one go.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_options.png" />
+<figcaption>
+<p><span class="caption-text">Inset operator options.</span></p>
+</figcaption>
+</figure>
+<p>The keyboard shortcuts listed below can be used while insetting and are also shown in the status bar.</p>
+<dl class="simple">
+<dt>Boundary <kbd class="kbd docutils literal notranslate">B</kbd></dt><dd><p>Also create border faces at boundary edges (that is, edges that are only part of one face instead of two).</p>
+</dd>
+<dt>Offset Even</dt><dd><p>Maintain an even border width along the edges. When disabled, the border width will be
+even at the corners instead.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_offset-even-on.png" />
+<figcaption>
+<p><span class="caption-text">Offset Even enabled (default).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_offset-even-off.png" />
+<figcaption>
+<p><span class="caption-text">Offset Even disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="simple">
+<dt>Offset Relative</dt><dd><p>Scale the Thickness and Depth offset of each border vertex by the average length of its two
+neighboring border edges.</p>
+</dd>
+<dt>Edge Rail</dt><dd><p>Align the new edges between the border faces to the existing edges between the inset faces.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_edge-rail-off.png" />
+<figcaption>
+<p><span class="caption-text">Edge Rail disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_inset-faces_edge-rail-on.png" />
+<figcaption>
+<p><span class="caption-text">Edge Rail enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="simple">
+<dt>Thickness</dt><dd><p>The thickness of the newly created border faces.</p>
+</dd>
+<dt>Depth <kbd class="kbd docutils literal notranslate">Ctrl</kbd></dt><dd><p>The distance to raise or lower the inset faces.</p>
+</dd>
+<dt>Outset <kbd class="kbd docutils literal notranslate">O</kbd></dt><dd><p>Make the newly created border grow outward instead of inward.</p>
+</dd>
+<dt>Select Outer</dt><dd><p>Switch the selection to the newly created border faces.</p>
+</dd>
+<dt>Individual <kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Inset each face individually (instead of insetting each patch of faces as a connected whole).</p>
+</dd>
+<dt>Interpolate</dt><dd><p>Interpolate mesh data for the newly created border vertices: UVs, Color Attributes,
+vertex group weights, etc.</p>
+</dd>
+</dl>
+</section>
+</section>

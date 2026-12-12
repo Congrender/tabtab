@@ -1,0 +1,148 @@
+<section id="snap">
+<span id="bpy-ops-view3d-snap"></span><h1>Snap</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object, Edit, and Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object/Object type ‣ Snap</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Snap</em> menu provides tools for moving the selection or the
+<a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a> to precise positions.</p>
+<p>These operations are commonly used to align objects, place the cursor
+for transformations, or position elements relative to the grid or other objects.</p>
+<section id="selection-to-grid">
+<span id="bpy-ops-view3d-snap-selected-to-grid"></span><h2>Selection to Grid</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object, Edit, and Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Selection to Grid</span></p>
+</dd>
+</dl>
+</div>
+<p>Snaps the selected elements to the nearest grid point.</p>
+<p>In <em>Object Mode</em>, each selected object origin is moved to the closest grid
+intersection. In <em>Edit Mode</em>, the selected vertices, edges, or faces are moved
+to the nearest grid location.</p>
+<p>This is useful for quickly aligning objects or geometry to the grid.</p>
+</section>
+<section id="selection-to-cursor">
+<span id="bpy-ops-view3d-snap-selected-to-cursor"></span><h2>Selection to Cursor</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Selection to Cursor</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected elements to the location of the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a>.</p>
+<p>Optionally, the selection can also be rotated to match the cursor’s
+orientation.</p>
+</section>
+<section id="selection-to-cursor-offset">
+<h2>Selection to Cursor (Offset)</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Selection to Cursor (Offset)</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selection so that its center aligns with the 3D Cursor,
+while preserving the relative positions between selected elements.</p>
+<p>Unlike <em>Selection to Cursor</em>, the selected objects are not stacked
+directly on the cursor. Instead, the entire selection is offset so that
+its center is placed at the cursor location.</p>
+</section>
+<section id="selection-to-active">
+<span id="bpy-ops-view3d-snap-selected-to-active"></span><h2>Selection to Active</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Selection to Active</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected elements to the origin of the <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">Active</span></a> object.</p>
+<p>The active object itself is not moved. All other selected objects
+are aligned to its origin.</p>
+</section>
+<section id="cursor-to-selected">
+<span id="bpy-ops-view3d-snap-cursor-to-selected"></span><h2>Cursor to Selected</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Cursor to Selected</span></p>
+</dd>
+</dl>
+</div>
+<p>Places the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a> at the center of the current selection.</p>
+<p>The exact location depends on the current <a class="reference internal" href="?p=editors/3dview/controls/pivot_point/index.html#pivot-point-index" data-mp="editors/3dview/controls/pivot_point/index.html"><span class="std std-ref">Transform Pivot Point</span></a>.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p>With the <em>Bounding Box Center</em> pivot point active,
+<em>Cursor to Selected</em> places the cursor at the center of the
+bounding box surrounding the selected objects’ origins.</p></li>
+<li><p>With the <em>Median Point</em> pivot point active,
+<em>Cursor to Selected</em> places the cursor at the
+<a class="reference internal" href="?p=editors/3dview/controls/pivot_point/median_point.html" data-mp="editors/3dview/controls/pivot_point/median_point.html"><span class="doc">median</span></a>
+of the selected object origins.</p></li>
+</ul>
+</section>
+<section id="cursor-to-world-origin">
+<span id="bpy-ops-view3d-snap-cursor-to-center"></span><h2>Cursor to World Origin</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Cursor to World Origin</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the 3D Cursor to the world origin at coordinates <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">0)</span></code>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=editors/3dview/navigate/align.html#cursor-center-and-frame" data-mp="editors/3dview/navigate/align.html"><span class="std std-ref">Center Cursor and Frame All</span></a> which moves the 3D Cursor to the world origin and reframes the 3D Viewport.</p>
+</div>
+</section>
+<section id="cursor-to-grid">
+<span id="bpy-ops-view3d-snap-cursor-to-grid"></span><h2>Cursor to Grid</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Cursor to Grid</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves the 3D Cursor to the nearest grid overlay point.</p>
+</section>
+<section id="cursor-to-active">
+<span id="bpy-ops-view3d-snap-cursor-to-active"></span><h2>Cursor to Active</h2>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object/Object type ‣ Snap ‣ Cursor to Active</span></p>
+</dd>
+</dl>
+</div>
+<p>Places the 3D Cursor at the origin of the <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">Active</span></a> object`
+(the last selected object).</p>
+</section>
+</section>

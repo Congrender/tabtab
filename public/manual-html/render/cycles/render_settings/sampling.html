@@ -1,0 +1,346 @@
+<section id="sampling">
+<h1>Sampling</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Sampling</span></p>
+</dd>
+</dl>
+</div>
+<p>Sampling is the process of tracing rays from the camera into the scene and
+bouncing them around until they reach a light source such as a Light object,
+an emissive mesh, or the world background. The algorithm for this is known
+as the integrator.</p>
+<dl class="simple" id="bpy-types-cyclesrendersettings-preview-samples">
+<dt>Viewport (Max) Samples</dt><dd><p>The number of paths to trace per pixel in the 3D Viewport
+(when using the <em>Rendered</em> <a class="reference internal" href="?p=editors/3dview/display/shading.html" data-mp="editors/3dview/display/shading.html"><span class="doc">shading mode</span></a>).
+Setting this value to zero enables indefinite sampling.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-samples">
+<dt>Render (Max) Samples</dt><dd><p>The number of paths to trace per pixel in the final render.
+A higher number results in a cleaner image at the cost of a longer render time.</p>
+</dd>
+</dl>
+<dl id="bpy-types-cyclesrendersettings-time-limit">
+<dt>Time Limit</dt><dd><p>Stops rendering if the time exceeds the limit, even if the desired sample count
+hasn’t been reached yet. Setting this value to zero disables the limit.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The time limit does not include pre-render processing time, only render time.</p>
+</div>
+</dd>
+</dl>
+<section id="adaptive-sampling">
+<span id="bpy-types-cyclesrendersettings-use-adaptive-sampling"></span><h2>Adaptive Sampling</h2>
+<p>If the <em>Noise Threshold</em> checkbox is enabled, Cycles will use adaptive sampling,
+cutting short the sampling process in areas that have become less noisy than the
+specified threshold value – in other words, not wasting time further refining
+areas that already look good enough. For example, hair on a character may need many samples,
+but the background may only need few.</p>
+<span id="bpy-types-cyclesrendersettings-adaptive-threshold"></span><dl class="simple" id="bpy-types-cyclesrendersettings-preview-adaptive-threshold">
+<dt>Noise Threshold</dt><dd><p>The threshold to decide whether to continue sampling a pixel.
+Typical values are in the range from 0.1 to 0.001, with lower values meaning better
+quality but longer render times.
+Setting this to 0 makes Cycles guess an automatic value based on the total sample count.</p>
+</dd>
+</dl>
+<span id="bpy-types-cyclesrendersettings-adaptive-min-samples"></span><dl class="simple" id="bpy-types-cyclesrendersettings-preview-adaptive-min-samples">
+<dt>Min Samples</dt><dd><p>The minimum number of samples a pixel receives before adaptive sampling is applied.
+When set to 0 (default), Cycles automatically picks a value determined by the <em>Noise Threshold</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="denoising">
+<span id="render-cycles-settings-viewport-denoising"></span><h2>Denoising</h2>
+<p>Denoising uses a specialized algorithm to get a less noisy image without requiring more samples.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>If you enable the <em>Denoising Data</em> <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">render pass</span></a>, you can
+alternatively denoise in the compositing step using the <a class="reference internal" href="?p=compositing/types/filter/denoise.html" data-mp="compositing/types/filter/denoise.html"><span class="doc">Denoise Node</span></a>.</p>
+</div>
+<dl class="simple" id="bpy-types-cyclesrendersettings-use-preview-denoising">
+<dt>Denoise (Viewport)</dt><dd><p>Whether to perform denoising for the 3D Viewport in the <em>Rendered</em> shading mode.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-use-denoising">
+<dt>Denoise (Render)</dt><dd><p>Whether to perform denoising for the final rendered image.</p>
+</dd>
+</dl>
+<span id="bpy-types-cyclesrendersettings-preview-denoiser"></span><dl id="bpy-types-cyclesrendersettings-denoiser">
+<dt>Denoiser</dt><dd><p>The algorithm to use.</p>
+<dl class="field-list">
+<dt class="field-odd">Automatic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses GPU accelerated denoising if supported, for best performance.
+Prefers OpenImageDenoise over OptiX.
+Only available for viewport denoising; does not select DLSS automatically.</p>
+</dd>
+<dt class="field-even">OpenImageDenoise<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses Intel’s <a class="reference external" href="https://www.openimagedenoise.org/" target="_blank" rel="noopener">Open Image Denoise</a>,
+an AI denoiser. Typically provides the highest quality.</p>
+</dd>
+<dt class="field-odd">OptiX<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses NVIDIA’s OptiX AI denoiser.
+Supports GPU acceleration on some older NVIDIA GPUs where OpenImageDenoise does not.</p>
+<p>Only available on NVIDIA GPUs when configured in the <a class="reference internal" href="?p=editors/preferences/system.html#editors-preferences-cycles" data-mp="editors/preferences/system.html"><span class="std std-ref">Cycles Render Devices</span></a> user preferences.</p>
+</dd>
+<dt class="field-even">DLSS<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses NVIDIA DLSS Ray Reconstruction for viewport denoising, with optional upscaling
+to improve performance by rendering at a lower resolution.
+Requires a Blender build with DLSS support and a supported NVIDIA GPU enabled in the
+<a class="reference internal" href="?p=editors/preferences/system.html#editors-preferences-cycles" data-mp="editors/preferences/system.html"><span class="std std-ref">Cycles Render Devices</span></a> preferences.
+See <a class="reference internal" href="?p=render/cycles/gpu_rendering.html#render-cycles-gpu-dlss" data-mp="render/cycles/gpu_rendering.html"><span class="std std-ref">DLSS requirements</span></a> for hardware and driver requirements.</p>
+<p>With DLSS enabled, the viewport renders continuously instead of accumulating samples toward a sample limit.
+The viewport <em>Noise Threshold</em> and sample controls are disabled.
+The required denoising passes are selected automatically, and denoising starts immediately,
+so <em>Passes</em> and <em>Start Sample</em> are not shown.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-preview-denoising-upscale-quality">
+<dt>Upscale Mode <span class="guilabel">DLSS</span></dt><dd><p>Controls the balance between image quality and performance for DLSS viewport denoising.
+Upscaling renders at a lower resolution and reconstructs the image at the viewport resolution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Denoises without upscaling, providing the highest image quality.</p>
+</dd>
+<dt class="field-even">Quality<span class="colon">:</span></dt>
+<dd class="field-even"><p>Prioritizes image quality over the performance gain of <em>Balanced</em>.</p>
+</dd>
+<dt class="field-odd">Balanced<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Balances image quality and performance.</p>
+</dd>
+<dt class="field-even">Performance<span class="colon">:</span></dt>
+<dd class="field-even"><p>Prioritizes performance over the image quality of <em>Balanced</em>.</p>
+</dd>
+<dt class="field-odd">Ultra Performance<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Provides the greatest performance gain by using the lowest input resolution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-cyclesrendersettings-preview-denoising-input-passes"></span><dl class="simple" id="bpy-types-cyclesrendersettings-denoising-input-passes">
+<dt>Passes</dt><dd><p>Controls which <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">Render Passes</span></a> the denoiser should use as input.
+Generally, the more passes the denoiser has access to, the better the result.
+It is recommended to use at least <em>Albedo</em> as <em>None</em> can blur out details,
+especially at lower sample counts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Denoises the image using color data.</p>
+</dd>
+<dt class="field-even">Albedo<span class="colon">:</span></dt>
+<dd class="field-even"><p>Denoises the image using color and albedo data.</p>
+</dd>
+<dt class="field-odd">Albedo + Normal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Denoises the image using color, albedo, and normal pass data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-cyclesrendersettings-preview-denoising-prefilter"></span><dl class="simple" id="bpy-types-cyclesrendersettings-denoising-prefilter">
+<dt>Prefilter <span class="guilabel">OpenImageDenoise</span></dt><dd><p>Controls whether prefiltering is applied to the <em>Passes</em> before denoising.
+Visible only when using <em>OpenImageDenoise</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Does not apply any prefiltering to the input passes. This option retains the most detail and
+is the fastest, but assumes the input passes are noise free which may require a high sample count.
+If the input passes aren’t noise free, then noise will remain in the image after denoising.</p>
+</dd>
+<dt class="field-even">Fast<span class="colon">:</span></dt>
+<dd class="field-even"><p>Assumes the input passes are not noise free, yet does not apply prefiltering to the input passes.
+This option is faster than <em>Accurate</em> but produces a blurrier result.</p>
+</dd>
+<dt class="field-odd">Accurate<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prefilters the input passes before denoising to reduce noise. This option usually produces
+more detailed results than <em>Fast</em>, but with increased processing time.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-cyclesrendersettings-preview-denoising-quality"></span><dl class="simple" id="bpy-types-cyclesrendersettings-denoising-quality">
+<dt>Quality <span class="guilabel">OpenImageDenoise</span></dt><dd><p>Overall denoising quality.
+Visible only when using <em>OpenImageDenoise</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">High<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Produces the highest quality at the cost of time.</p>
+</dd>
+<dt class="field-even">Balanced<span class="colon">:</span></dt>
+<dd class="field-even"><p>Balanced between performance and quality.</p>
+</dd>
+<dt class="field-odd">Fast<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sacrifices quality for speed (ideal for viewport rendering).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-preview-denoising-start-sample">
+<dt>Start Sample</dt><dd><p>Sample at which to start denoising in the 3D Viewport.</p>
+</dd>
+</dl>
+<span id="bpy-types-cyclesrendersettings-preview-denoising-use-gpu"></span><dl id="bpy-types-cyclesrendersettings-denoising-use-gpu">
+<dt>Use GPU</dt><dd><p>Perform denoising on the GPU.
+This is significantly faster than on CPU, but requires additional GPU memory.
+When large scenes need more GPU memory, this option can be disabled.</p>
+<p>See <a class="reference internal" href="?p=render/cycles/gpu_rendering.html" data-mp="render/cycles/gpu_rendering.html"><span class="doc">GPU Rendering</span></a> for details on supported GPUs.</p>
+</dd>
+</dl>
+</section>
+<section id="path-guiding">
+<span id="bpy-types-cyclesrendersettings-use-guiding"></span><h2>Path Guiding</h2>
+<p>Path guiding helps reduce noise in scenes where finding a path to a light source is difficult for
+regular path tracing, for example when a room is lit through a small door opening.
+Important light directions are learned over time, improving as more samples are taken.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>Path guiding is only available when rendering on a CPU.</p></li>
+<li><p>While path guiding helps render caustics in some scenes, it is not designed for complex caustics
+as they are harder to learn and guide.</p></li>
+</ul>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/cycles/light_settings.html#render-cycles-lights-area-portals" data-mp="render/cycles/light_settings.html"><span class="std std-ref">Portals Area Lights</span></a> to guide the path tracing manually.</p>
+</div>
+<dl class="simple" id="bpy-types-cyclesrendersettings-guiding-training-samples">
+<dt>Training Samples</dt><dd><p>The maximum number of samples to use for training. A value of 0 will keep training until
+the end of the render. Usually 128 to 256 training samples is enough for accurate guiding.
+Higher values can lead to a minor increases in guiding quality but with increased render times.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-use-surface-guiding">
+<dt>Surface</dt><dd><p>Enable path guiding for the diffuse and glossy components of surfaces.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-use-volume-guiding">
+<dt>Volume</dt><dd><p>Enable path guiding inside volumes.</p>
+</dd>
+</dl>
+</section>
+<section id="lights">
+<h2>Lights</h2>
+<dl id="bpy-types-cyclesrendersettings-use-light-tree">
+<dt>Light Tree</dt><dd><p>Use a light tree to more effectively sample lights in the scene, taking into account
+distance and estimated intensity.
+This can significantly reduce noise, at the cost of a somewhat longer render time per sample.</p>
+<p>Certain lighting properties are not accounted for in the light tree. This includes custom
+falloff, ray visibility, and complex shader node setups including textures.
+This can result in an increase in noise in some scenes that make use of these features.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-light-sampling-threshold">
+<dt>Light Threshold</dt><dd><p>Probabilistically terminates light samples when the light contribution is below the threshold.
+This avoids wasting time on lights that contribute little to the image.
+Zero disables the test.</p>
+</dd>
+</dl>
+</section>
+<section id="advanced">
+<h2>Advanced</h2>
+<dl class="simple" id="bpy-types-cyclesrendersettings-sampling-pattern">
+<dt>Pattern</dt><dd><p>The random sampling pattern used by the integrator.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Automatic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use <em>Blue-Noise</em> (see below), but with a tweak for viewport rendering to get better quality in the
+first sample. This is useful for interactive changes (panning the view, moving an object…)
+where the render is constantly restarting.</p>
+</dd>
+<dt class="field-even">Classic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use pre-computed tables of Owen-scrambled Sobol for random sampling.</p>
+</dd>
+<dt class="field-odd">Blue-Noise<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use a blue-noise pattern, which optimizes the frequency distribution.
+If the full number of samples is rendered, the output typically appears smoother than <em>Classic</em>
+despite not actually reducing the overall noise.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-cyclesrendersettings-seed">
+<dt>Seed</dt><dd><p>Seed value for integrator to get different noise patterns.</p>
+<dl class="simple" id="bpy-types-cyclesrendersettings-use-animated-seed">
+<dt><span class="bl-icons-time"></span> Use Animated Seed</dt><dd><p>Changes the seed for each frame. It is a good idea to enable this
+when rendering animations because a varying noise pattern is less noticeable.</p>
+</dd>
+</dl>
+</dd>
+<dt>Scrambling Distance</dt><dd><p>A technique that reduces the randomness between pixels in an attempt to improve GPU rendering performance,
+at the cost of potential artifacts. Not compatible with the <em>Blue-Noise</em> sampling pattern.</p>
+<dl class="simple" id="bpy-types-cyclesrendersettings-auto-scrambling-distance">
+<dt>Automatic</dt><dd><p>Adapts the scrambling distance based on the sample count.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-preview-scrambling-distance">
+<dt>Viewport</dt><dd><p>Uses the <em>Scrambling Distance</em> adjustment for viewport rendering.
+This will make rendering faster but may cause flickering.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-scrambling-distance">
+<dt>Multiplier</dt><dd><p>A multiplier for the scrambling distance. Values below one will reduce the distance, having the potential
+to improve GPU rendering performance but increase the visibility of artifacts.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-min-light-bounces">
+<dt>Min Light Bounces</dt><dd><p>Minimum number of light bounces for each path,
+after which the integrator uses Russian Roulette to terminate paths that contribute less to the image.
+Setting this higher gives less noise, but may also increase render time considerably. For a low number
+of <a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html#bpy-types-cyclesrendersettings-max-bounces" data-mp="render/cycles/render_settings/light_paths.html"><span class="std std-ref">maximum bounces</span></a>, it is strongly recommended to
+set this minimum to the same value.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-min-transparent-bounces">
+<dt>Min Transparent Bounces</dt><dd><p>Minimum number of <a class="reference internal" href="?p=render/cycles/render_settings/light_paths.html#render-cycles-light-paths-transparency" data-mp="render/cycles/render_settings/light_paths.html"><span class="std std-ref">transparent</span></a> bounces
+(more specifically “passthroughs”). Setting this higher reduces noise in the first bounces,
+but can also be less efficient for more complex geometry like hair and volumes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-use-layer-samples">
+<dt>Layer Samples</dt><dd><p>If any view layers have <a class="reference internal" href="?p=render/layers/override.html#bpy-types-viewlayer-samples" data-mp="render/layers/override.html"><span class="std std-ref">Sample Overrides</span></a> configured,
+this option specifies how to use them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Use<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Allow view layers to override the scene-level sample count.</p>
+</dd>
+<dt class="field-even">Bounded<span class="colon">:</span></dt>
+<dd class="field-even"><p>Allow the overrides as long as they don’t exceed the scene-level sample count.</p>
+</dd>
+<dt class="field-odd">Ignore<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ignore the overrides.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-cyclesrendersettings-use-sample-subset">
+<dt>Sample Subset</dt><dd><p>Only render a subset of the samples. Multiple subset renders can be combined into a full
+one by running the following in the <a class="reference internal" href="?p=editors/python_console.html" data-mp="editors/python_console.html"><span class="doc">Python Console</span></a>:</p>
+<p><code class="docutils literal notranslate"><span class="pre">bpy.ops.cycles.merge_images(input_filepath1=r&quot;1.exr&quot;,</span> <span class="pre">input_filepath2=r&quot;2.exr&quot;,</span>
+<span class="pre">output_filepath=r&quot;combined.exr&quot;)</span></code></p>
+<p>A typical use case is to distribute the rendering of a single frame over multiple machines.
+Say you want to render 2048 samples in total, but split this work over two machines because
+doing it on one would take too long:</p>
+<ul class="simple">
+<li><p>On both machines, set the <em>(Max) Samples</em> to 2048, disable <em>Denoise</em>, and enable <em>Sample Subset</em>.</p></li>
+<li><p>On the first machine, set <em>Offset</em> to 0 and <em>Length</em> to 1024.</p></li>
+<li><p>On the second machine, set <em>Offset</em> to 1024 and <em>Length</em> to 1024.</p></li>
+<li><p>Run the 1024-sample render on each machine, then combine the results as described above to get
+the equivalent of a single 2048-sample render.</p></li>
+</ul>
+<dl class="simple" id="bpy-types-cyclesrendersettings-sample-offset">
+<dt>Offset</dt><dd><p>The 0-based index of the first sample in the subset.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-sample-subset-length">
+<dt>Length</dt><dd><p>The number of samples in the subset. While this overrides <em>(Max) Samples</em> in terms of the
+samples that will get rendered, it’s still important to set <em>(Max) Samples</em> to the total number
+of samples that will be rendered across all subsets – otherwise, the subsets will have
+incompatible noise and combining them will give a worse result.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

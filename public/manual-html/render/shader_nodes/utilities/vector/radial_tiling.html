@@ -1,0 +1,331 @@
+<span class="target" id="bpy-types-shadernoderadialtiling"></span><section id="radial-tiling-node">
+<h1>Radial Tiling Node</h1>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeRadialTiling.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="Radial Tiling Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeRadialTiling.png" style="width: 240px;" />
+</a>
+</figure>
+<p>The <em>Radial Tiling Node</em> provides the ability to divide a 2D cartesian input coordinate system
+into as many radial segments as specified by the <em>Sides</em> input.
+Each segment has its own affinely transformed segment coordinate system,
+which can be used to tile textures in a radially symmetric manner.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Vector</dt><dd><p>Vector of the input system that is to be divided into radial segments.</p>
+</dd>
+<dt>Sides</dt><dd><p>Number of radial segments to divide the input coordinate system into.
+A non-integer value results in an irregular segment that is smaller than the regular segments.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_segments-5_0.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 5.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_segments-5_25.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 5.25.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_segments-5_5.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 5.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_segments-6_0.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 6.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Roundness</dt><dd><p>Roundness of the segment coordinate systems.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_roundness-0_0.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_roundness-0_25.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 0.25.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_roundness-0_5.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_roundness-1_0.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Normalize</dt><dd><p>If enabled, the X-coordinates of the <em>Segment Coordinates</em> output are remapped into a 0.0 to 1.0 range
+and a constant value of 1.0 is added to the Y-coordinates which makes the output range non-negative.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_normalize-disabled.png" />
+<figcaption>
+<p><span class="caption-text">Normalize: Disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_normalize-enabled.png" />
+<figcaption>
+<p><span class="caption-text">Normalize: Enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Segment Coordinates</dt><dd><p>Segment coordinates for texture mapping within each radial segment.</p>
+</dd>
+<dt>Segment ID</dt><dd><p>Unique ID for every radial segment startiing at 0 and increasing counterclockwise by 1 for every for each segment.</p>
+</dd>
+<dt>Segment Width</dt><dd><p>Relative width of each radial segment. May be used to scale textures to fit into each segment.</p>
+</dd>
+<dt>Segment Rotation</dt><dd><p>Counterclockwise rotation of each segment coordinate system. May be used to align the rotation of the textures of
+each segment.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>The coordinates provided by the <em>Segment Coordinates</em> output can be used to tile textures in a radially symmetric
+manner, which is demonstrated by radially tiling a heart texture in the following examples.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-5_0-heart.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 5.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-6_5-heart.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 6.5.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-6_5-heart-nodetree.png" />
+<figcaption>
+<p><span class="caption-text">Node tree for the shader above.</span></p>
+</figcaption>
+</figure>
+<p>With an increasing number of segments the relative width of each segment decreases, eventually causing the textures to
+overlap and clip, as seen on the example with <em>Sides</em> set to 6.5. Apart from that, the non-integer <em>Sides</em> value in
+that example results in even more significant clipping due to the irregular segment that is smaller than the regular
+segments. To avoid this clipping, the <em>Segment Width</em> output can be used to scale the textures according to the
+relative width of each segment.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-5_0-heart-scaled.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 5.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 6.5.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-nodetree.png" />
+<figcaption>
+<p><span class="caption-text">Node tree for the shader above. The value 0.725 is an arbitrarily chosen texture scaling value and can be
+tweaked to change the size of the textures.</span></p>
+</figcaption>
+</figure>
+<p>By default the segment coordinate systems are rotated to have their Y-axes intersect with the origin. The <em>Segment
+Rotation</em> output can be used to align the rotation of the segment coordinate systems along a global direction instead.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id17">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-5_0-heart-scaled-rotated.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 5.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id18">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-rotated.png" />
+<figcaption>
+<p><span class="caption-text">Sides: 6.5.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id19">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_segments-6_5-heart-scaled-rotated-nodetree.png" />
+<figcaption>
+<p><span class="caption-text">Node tree for the shader above. The value -1.571 is an arbitrarily chosen texture rotation value and can
+be tweaked to change the rotation of the textures.</span></p>
+</figcaption>
+</figure>
+<p>When working with textures that span the entire UV space there is usually the issue of visible seams along segment
+borders even if the original texture is seamless. The <em>Normalize</em> option eliminates these visible seams by ensuring
+that the X-coordinates always only cover the entire 0 to 1 range. This also introduces a distortion effect, which
+depending on whether or not it’s desirable may need to be mitigated using additional nodes.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id20">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_normalize-disabled-pavement.png" />
+<figcaption>
+<p><span class="caption-text">Normalize: Disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id21">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_normalize-enabled-pavement.png" />
+<figcaption>
+<p><span class="caption-text">Normalize: Enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For some textures it may be useful to create a more rounded appearance in the vicinity of segment borders,
+which can be done by setting the roundness of the segment coordinate systems using the <em>Roundness</em> input.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id22">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_roundness-0_0-pavement.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id23">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_roundness-0_25-pavement.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 0.25.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id24">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_roundness-0_5-pavement.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id25">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_radial_tiling_example_roundness-1_0-pavement.png" />
+<figcaption>
+<p><span class="caption-text">Roundness: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

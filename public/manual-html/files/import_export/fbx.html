@@ -1,0 +1,84 @@
+<section id="fbx">
+<h1>FBX</h1>
+<p>The <em>FBX</em> (Filmbox) format is widely used for exchanging 3D data between applications,
+especially for animated characters and complex scene data. It is supported by software
+such as Autodesk Maya, 3ds Max, Cinema 4D, and game engines like Unity and Unreal Engine.</p>
+<p>Blender’s FBX importer supports a broad range of FBX features and is designed to be
+fast, memory-efficient, and highly compatible with both modern and legacy FBX files.</p>
+<section id="import">
+<span id="bpy-ops-wm-fbx-import"></span><h2>Import</h2>
+<section id="general">
+<h3>General</h3>
+<dl class="simple">
+<dt>Scale</dt><dd><p>Value by which to scale the imported objects in relation to the world’s origin.</p>
+</dd>
+<dt>Custom Properties</dt><dd><p>Import user properties as <a class="reference internal" href="?p=files/custom_properties.html" data-mp="files/custom_properties.html"><span class="doc">Custom Properties</span></a>.</p>
+</dd>
+<dt>Enums As Strings</dt><dd><p>Store custom property enumeration values as strings.</p>
+</dd>
+</dl>
+</section>
+<section id="geometry">
+<h3>Geometry</h3>
+<dl class="simple">
+<dt>Custom Normals</dt><dd><p>Import <a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom normals</span></a>,
+if available (otherwise Blender will compute them).</p>
+</dd>
+<dt>Subdivision Data</dt><dd><p>Import FBX subdivision information as
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifiers</span></a>.</p>
+</dd>
+<dt>Vertex Colors</dt><dd><p>Import vertex color attributes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Do not import color attributes.</p>
+</dd>
+<dt class="field-even">sRGB<span class="colon">:</span></dt>
+<dd class="field-even"><p>Vertex colors in the file are in sRGB <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a></p>
+</dd>
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertex colors in the file are in Linear <a class="reference internal" href="?p=glossary/index.html#term-Color-Space" data-mp="glossary/index.html"><span class="xref std std-term">Color Space</span></a></p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="materials">
+<h3>Materials</h3>
+<dl class="simple">
+<dt>Material Name Collision</dt><dd><p>Behavior when the name of an imported material conflicts with an existing material.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Make Unique<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Import each FBX material as a unique Blender material.</p>
+</dd>
+<dt class="field-even">Reference Existing<span class="colon">:</span></dt>
+<dd class="field-even"><p>If a material with the same name already exists, reference that instead of importing.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="animation">
+<h3>Animation</h3>
+<dl class="simple">
+<dt>Offset</dt><dd><p>Offset to apply to animation timestamps, in frames.</p>
+</dd>
+</dl>
+<div class="note admonition">
+<p class="admonition-title">Layered Animation Support</p>
+<p>Each FBX “take” is imported as a separate <a class="reference internal" href="?p=animation/actions.html" data-mp="animation/actions.html"><span class="doc">Action</span></a>,
+with each animated object assigned to its own <a class="reference internal" href="?p=animation/actions.html#animation-actions-slots" data-mp="animation/actions.html"><span class="std std-ref">Action Slot</span></a>.</p>
+</div>
+</section>
+<section id="armature">
+<h3>Armature</h3>
+<dl class="simple">
+<dt>Ignore Leaf Bones</dt><dd><p>Ignore the last bone at the end of each chain (used to mark the length of the previous bone).</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="export">
+<h2>Export</h2>
+<p>To export FBX files use the <a class="reference internal" href="?p=files/import_export/fbx_legacy.html#bpy-ops-export-scene-fbx" data-mp="files/import_export/fbx_legacy.html"><span class="std std-ref">FBX Add-on</span></a>.</p>
+</section>
+</section>

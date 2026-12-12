@@ -1,0 +1,46 @@
+<section id="volumes">
+<span id="bpy-types-sceneeevee-volumetric"></span><h1>Volumes</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Render ‣ Volumes</span></p>
+</dd>
+</dl>
+</div>
+<p>EEVEE simulates volumetric scattering by evaluating all volume objects inside the view frustum.</p>
+<p>To achieve this, EEVEE uses several 3D textures which have a high video memory usage.
+The texture dimensions can be tweaked using the <em>Resolution</em> and <em>Steps</em> parameters.</p>
+<dl class="simple">
+<dt>Resolution</dt><dd><p>Controls the quality of the volumetric effects. Lower resolution increases video memory usage and quality.</p>
+</dd>
+<dt>Steps</dt><dd><p>Number of steps to compute volumetric effects. Higher count increases video memory usage and quality.
+These samples are distributed along the view depth (view Z axis).</p>
+</dd>
+<dt>Distribution</dt><dd><p>Blend between linear and exponential sample distribution. Higher values put more samples near the camera.</p>
+</dd>
+<dt>Max Depth</dt><dd><p>Maximum surface intersection count used by accurate volume intersection method.
+Will create artifacts if it is exceeded.</p>
+</dd>
+</dl>
+<section id="custom-range">
+<h2>Custom Range</h2>
+<p>When working with volume objects, EEVEE automatically computes the best depth range where to compute
+the volume sampling and lighting.
+In certain situations, this isn’t enough and produces sub-optimal sampling which increases noise.
+This is particularly the case when using a volume shader inside the <em>World</em> or when working with large
+number of volume objects.
+The custom depth range can be enabled to restrict the computation of volumes to a certain range along
+the camera depth and thus increase precision.</p>
+<dl class="simple">
+<dt>Start</dt><dd><p>Start distance of the volumetric effect.</p>
+</dd>
+<dt>End</dt><dd><p>End distance of the volumetric effect.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-volumetrics" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Limitations</span></a> and <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-panoramic" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Panoramic Camera Limitations</span></a>.</p>
+</div>
+</section>
+</section>

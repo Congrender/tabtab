@@ -1,0 +1,413 @@
+<section id="grease-pencil-material-properties">
+<h1>Grease Pencil Material Properties</h1>
+<p>Grease Pencil materials define how strokes and fills are rendered.
+Each stroke references a single material, and that material contains
+separate settings for its <em>Stroke</em> and <em>Fill</em> components.</p>
+<p>The Material Properties panel provides tools to manage material slots,
+control visibility and locking, and configure the appearance of stroke
+and fill shading.</p>
+<section id="material-slots">
+<span id="gp-material-slots"></span><h2>Material Slots</h2>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_introduction_slots-panel.png" />
+<figcaption>
+<p><span class="caption-text">Grease Pencil material slots panel.</span></p>
+</figcaption>
+</figure>
+<p>Material slots assign materials to the Grease Pencil object.
+Each stroke stores a reference to one of these material slots.</p>
+<p>The active material is used for newly created strokes.
+Existing strokes keep their assigned material unless changed manually.</p>
+<p>Next to each material name are controls for common visibility and editing options:</p>
+<dl class="simple" id="bpy-types-materialgpencilstyle-ghost">
+<dt><span class="bl-icons-onionskin_on"></span> / <span class="bl-icons-onionskin_off"></span> (Show/Hide in Ghosts)</dt><dd><p>Controls whether the material is visible in
+<a class="reference internal" href="?p=grease_pencil/properties/onion_skinning.html" data-mp="grease_pencil/properties/onion_skinning.html"><span class="doc">Onion Skinning</span></a> previews.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-hide">
+<dt><span class="bl-icons-hide_off"></span> / <span class="bl-icons-hide_on"></span> (Hide/Show Material)</dt><dd><p>Toggles the visibility of strokes using this material in the viewport.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-lock">
+<dt><span class="bl-icons-unlocked"></span> / <span class="bl-icons-locked"></span> (Lock/Unlock Material)</dt><dd><p>Prevents strokes using this material from being edited in Edit Mode.</p>
+</dd>
+</dl>
+<section id="specials">
+<h3>Specials</h3>
+<p>These operators provide bulk control over material visibility and locking:</p>
+<dl class="simple" id="bpy-ops-grease-pencil-material-reveal">
+<dt>Show All</dt><dd><p>Enable visibility for all materials.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-material-hide">
+<dt>Hide Others</dt><dd><p>Hide all materials except the active one.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-material-lock-all">
+<dt>Lock All</dt><dd><p>Lock all materials to prevent editing.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-material-unlock-all">
+<dt>Unlock All</dt><dd><p>Unlock all materials for editing.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-material-lock-unselected">
+<dt>Lock Unselected</dt><dd><p>Lock materials not used by the currently selected strokes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-material-lock-unused">
+<dt>Lock Unused</dt><dd><p>Lock and hide materials not assigned to any stroke.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-grease-pencil-material-copy-to-object">
+<dt>Copy Material to Selected</dt><dd><p>Copy the active material to selected Grease Pencil objects.</p>
+</dd>
+<dt>Copy All Materials to Selected</dt><dd><p>Copy all material slots to selected Grease Pencil objects.</p>
+</dd>
+<dt>Remove Unused Slots</dt><dd><p>Remove material slots that are not assigned to any strokes.</p>
+</dd>
+</dl>
+</section>
+<section id="lock-visibility-controls">
+<h3>Lock &amp; Visibility Controls</h3>
+<dl class="simple" id="bpy-ops-grease-pencil-material-isolate">
+<dt><span class="bl-icons-locked"></span> (Isolate Material)</dt><dd><p>Lock all other materials so only the active material can be edited.</p>
+</dd>
+<dt><span class="bl-icons-restrict_view_on"></span> (Isolate Material)</dt><dd><p>Hide all other materials so only the active material is visible.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="surface">
+<span id="gp-material-surface"></span><h2>Surface</h2>
+<figure class="align-right" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_panel.png" />
+<figcaption>
+<p><span class="caption-text">Shader panel with only Stroke component enabled.</span></p>
+</figcaption>
+</figure>
+<p>The Surface panel defines the visual appearance of strokes and fills.
+Each material contains two independent components:</p>
+<ul class="simple">
+<li><p><em>Stroke</em> – Controls the outline rendering.</p></li>
+<li><p><em>Fill</em> – Controls the interior rendering of closed strokes.</p></li>
+</ul>
+<p>Each component can be enabled or disabled independently.</p>
+<section id="stroke">
+<h3>Stroke</h3>
+<p>The <em>Stroke</em> component defines how the line itself is drawn.</p>
+<dl class="simple" id="bpy-types-materialgpencilstyle-mode">
+<dt>Line Type</dt><dd><p>Defines how the stroke geometry is rendered.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Line<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Renders a continuous line connecting stroke points.</p>
+</dd>
+<dt class="field-even">Dots<span class="colon">:</span></dt>
+<dd class="field-even"><p>Draws a circular shape at each stroke point.
+Points are not connected.</p>
+</dd>
+<dt class="field-odd">Squares<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Draws a square shape at each stroke point.
+Points are not connected.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-materialgpencilstyle-stroke-style">
+<dt>Style</dt><dd><p>Determines how the stroke is shaded.</p>
+<dl class="field-list">
+<dt class="field-odd">Solid<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a uniform base color.</p>
+</dd>
+<dt class="field-even">Texture<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses an image texture mapped along the stroke.</p>
+<dl class="simple">
+<dt>Image</dt><dd><p>Image data-block used as the texture source.</p>
+</dd>
+<dt>Blend</dt><dd><p>Mix factor between the texture and the Base Color.</p>
+</dd>
+<dt>UV Factor</dt><dd><p>Controls texture scaling along the stroke length.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="bpy-types-materialgpencilstyle-placement-mode">
+<dt>Placement <span class="guilabel">Dots</span> <span class="guilabel">Squares</span></dt><dd><p>Defines how dots or squares are distributed along strokes.</p>
+<dl class="field-list">
+<dt class="field-odd">Count<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Places a fixed number of dots on each stroke segment.</p>
+<p>This mode keeps the number of generated shapes consistent regardless
+of the stroke length or thickness.</p>
+<dl class="simple" id="bpy-types-materialgpencilstyle-placement-count">
+<dt>Count</dt><dd><p>Number of dots to place on each stroke segment.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Radius<span class="colon">:</span></dt>
+<dd class="field-even"><p>Places dots based on the stroke radius, adapting the spacing to the stroke thickness.</p>
+<p>Larger stroke radii produce wider spacing between dots, while smaller
+radii place them closer together.</p>
+<dl id="bpy-types-materialgpencilstyle-placement-radius-spacing">
+<dt>Spacing</dt><dd><p>Distance between dots as a percentage of their diameter.</p>
+<p>Lower values create overlapping or tightly packed dots,
+while higher values increase the gap between each generated shape.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Density<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Places dots based on the stroke length.</p>
+<p>Longer strokes generate more dots while shorter strokes generate fewer,
+maintaining a more uniform visual density along the stroke.</p>
+<dl id="bpy-types-materialgpencilstyle-placement-density">
+<dt>Density</dt><dd><p>Number of dots generated along the stroke length.</p>
+<p>Higher values create more densely packed dots.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-color">
+<dt>Base Color</dt><dd><p>The primary color of the stroke.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-use-stroke-holdout">
+<dt>Holdout</dt><dd><p>Makes the stroke act as a mask,
+removing color from underlying strokes and fills.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-alignment-mode">
+<dt>Alignment</dt><dd><p>Controls orientation of <em>Dots</em> and <em>Squares</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Path<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns to the drawing direction and object rotation.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Aligns only to the object’s rotation.</p>
+</dd>
+<dt class="field-odd">Fixed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns to screen space.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-alignment-rotation">
+<dt>Rotation</dt><dd><p>Rotates the <em>Dots</em> or <em>Squares</em> shapes.
+Limited to -90° to 90°.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-use-overlap-strokes">
+<dt>Self Overlap</dt><dd><p>Controls how overlapping parts of the same stroke blend,
+particularly with semi-transparent materials.</p>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Stroke examples</span></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_stroke-solid-line.png" />
+<figcaption>
+<p><span class="caption-text">Line / Solid</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_stroke-texture-line.png" />
+<figcaption>
+<p><span class="caption-text">Line / Texture</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_stroke-solid-dot.png" />
+<figcaption>
+<p><span class="caption-text">Dot / Solid</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_stroke-texture-dot.png" />
+<figcaption>
+<p><span class="caption-text">Dot / Texture</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="randomize">
+<h4>Randomize</h4>
+<p>Adds random variation to generated dots or squares to create a less uniform appearance.</p>
+<dl id="bpy-types-materialgpencilstyle-random-size-factor">
+<dt>Size</dt><dd><p>Randomly varies the size of generated shapes.</p>
+<p>Higher values increase the variation between larger and smaller dots.</p>
+</dd>
+</dl>
+<dl id="bpy-types-materialgpencilstyle-random-strength-factor">
+<dt>Strength</dt><dd><p>Randomly varies the opacity of generated shapes.</p>
+<p>This can create a more natural or textured appearance.</p>
+</dd>
+</dl>
+<dl id="bpy-types-materialgpencilstyle-random-rotation-factor">
+<dt>Rotation</dt><dd><p>Randomly rotates generated shapes around their center.</p>
+<p>This is most noticeable when using square shapes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-random-hue-factor">
+<dt>Hue</dt><dd><p>Randomly varies the hue of generated shapes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-random-saturation-factor">
+<dt>Saturation</dt><dd><p>Randomly varies the saturation of generated shapes.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-random-value-factor">
+<dt>Value</dt><dd><p>Randomly varies the brightness of generated shapes.</p>
+</dd>
+</dl>
+<dl id="bpy-types-materialgpencilstyle-random-noise-scale">
+<dt>Noise Scale</dt><dd><p>Controls the scale of the random noise pattern.</p>
+<p>Lower values create smoother variation across the stroke, while higher
+values produce more rapidly changing randomization.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="fill">
+<h3>Fill</h3>
+<p>The <em>Fill</em> component controls rendering of closed stroke regions.</p>
+<dl id="bpy-types-materialgpencilstyle-fill-style">
+<dt>Style</dt><dd><p>Defines how the fill is shaded.</p>
+<dl class="field-list">
+<dt class="field-odd">Solid<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a single base color.</p>
+</dd>
+<dt class="field-even">Gradient<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses a color ramp to define a gradient with multiple color stops.</p>
+<dl class="simple" id="bpy-types-materialgpencilstyle-gradient-type">
+<dt>Gradient Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Blends along one axis.</p>
+</dd>
+<dt class="field-even">Radial<span class="colon">:</span></dt>
+<dd class="field-even"><p>Blends outward from a center point.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Texture<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses an image texture.</p>
+<dl class="simple" id="bpy-types-materialgpencilstyle-fill-image">
+<dt>Image</dt><dd><p>Image data-block used for the fill texture.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container" id="id8">
+<table class="docutils align-default" id="id8">
+<caption><span class="caption-text">Fill examples</span></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-solid.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-solid.png" style="width: 120px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Solid</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-gradient.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-gradient.png" style="width: 120px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Gradient (Linear)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-gradient-radial.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-gradient-radial.png" style="width: 120px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Gradient (Radial)</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-texture.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_properties_fill-texture.png" style="width: 120px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Texture</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="simple" id="bpy-types-materialgpencilstyle-fill-color">
+<dt>Base Color <span class="guilabel">Solid / Texture</span></dt><dd><p>Primary fill color.</p>
+</dd>
+</dl>
+<dl id="bpy-types-materialgpencilstyle-gradient">
+<dt>Color Ramp <span class="guilabel">Gradient</span></dt><dd><p>Defines the colors and opacity along the gradient.
+Color stops control where each color appears, and interpolation controls the transitions between stops.
+The gradient follows the selected <em>Gradient Type</em> and its mapping settings.</p>
+<p>The <em>Flip Color Ramp</em> operator in the ramp’s tools menu reverses the gradient.
+See <a class="reference internal" href="?p=interface/controls/templates/color_ramp.html#ui-color-ramp-widget" data-mp="interface/controls/templates/color_ramp.html"><span class="std std-ref">Color Ramp Widget</span></a> for the available controls.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-use-fill-holdout">
+<dt>Holdout</dt><dd><p>Makes the fill act as a mask,
+removing color from strokes underneath.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-mix-factor">
+<dt>Blend <span class="guilabel">Texture</span></dt><dd><p>Controls mixing between Base Color and the texture.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-texture-offset">
+<dt>Location X, Y <span class="guilabel">Gradient / Texture</span></dt><dd><p>Offsets gradient or texture coordinates.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-texture-angle">
+<dt>Rotation <span class="guilabel">Gradient / Texture</span></dt><dd><p>Rotates the gradient or texture mapping.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-texture-scale">
+<dt>Scale X, Y <span class="guilabel">Gradient / Texture</span></dt><dd><p>Scales the gradient or texture mapping.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-materialgpencilstyle-texture-clamp">
+<dt>Clip Image <span class="guilabel">Texture</span></dt><dd><p>Prevents texture tiling when enabled.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="settings">
+<span id="gp-material-settings"></span><h2>Settings</h2>
+<dl class="simple" id="bpy-types-materialgpencilstyle-pass-index">
+<dt>Pass Index</dt><dd><p>Custom integer identifier for use in modifiers and compositing.
+Can be used to target specific materials in
+<a class="reference internal" href="?p=grease_pencil/modifiers/introduction.html" data-mp="grease_pencil/modifiers/introduction.html"><span class="doc">Grease Pencil Modifiers</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>

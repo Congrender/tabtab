@@ -1,0 +1,105 @@
+<section id="common">
+<h1>Common</h1>
+<section id="target">
+<span id="rigging-constraints-interface-common-target"></span><h2>Target</h2>
+<p>The <em>Target</em> is the object which the constraint should refer to.
+For example, the <a class="reference internal" href="?p=animation/constraints/transform/copy_location.html" data-mp="animation/constraints/transform/copy_location.html"><span class="doc">Copy Location Constraint</span></a> copies the location of the
+target object to the constrained object.</p>
+<p>Initially, the <em>Target</em> is empty and the constraint’s icon is red, indicating it’s inactive:</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_common_target.png" />
+</figure>
+<p>Once a target is selected, the icon will turn gray and the constraint will start working.</p>
+<p>By default, the constraint uses the location of the target’s <a class="reference internal" href="?p=glossary/index.html#term-Object-Origin" data-mp="glossary/index.html"><span class="xref std std-term">Origin</span></a>,
+but if the target is a <a class="reference internal" href="?p=glossary/index.html#term-Mesh" data-mp="glossary/index.html"><span class="xref std std-term">Mesh</span></a> or <a class="reference internal" href="?p=glossary/index.html#term-Lattice" data-mp="glossary/index.html"><span class="xref std std-term">Lattice</span></a>, it’s possible to change this by
+selecting a <a class="reference internal" href="?p=glossary/index.html#term-Vertex-Group" data-mp="glossary/index.html"><span class="xref std std-term">Vertex Group</span></a>. The constraint will then use the weighted average of
+the target’s vertex positions.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_common_target-vertex-group.png" />
+</figure>
+<p>Alternatively, if the target is an <a class="reference internal" href="?p=glossary/index.html#term-Armature" data-mp="glossary/index.html"><span class="xref std std-term">Armature</span></a>, it’s possible to select a <a class="reference internal" href="?p=glossary/index.html#term-Bone" data-mp="glossary/index.html"><span class="xref std std-term">Bone</span></a>
+and choose an interpolated position between its <a class="reference internal" href="?p=glossary/index.html#term-Head" data-mp="glossary/index.html"><span class="xref std std-term">Head</span></a> and <a class="reference internal" href="?p=glossary/index.html#term-Tail" data-mp="glossary/index.html"><span class="xref std std-term">Tail</span></a>.
+The <span class="bl-icons-ipo_bezier"></span> button enables following the curved shape of
+<a class="reference internal" href="?p=animation/armatures/bones/properties/bendy_bones.html" data-mp="animation/armatures/bones/properties/bendy_bones.html"><span class="doc">Bendy Bones</span></a>.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_common_target-bone.png" />
+</figure>
+</section>
+<section id="space">
+<span id="bpy-types-constraint-target-space"></span><span id="bpy-types-constraint-owner-space"></span><span id="rigging-constraints-interface-common-space"></span><h2>Space</h2>
+<p>The <em>Target Space</em> is the reference frame for retrieving the location coordinates,
+rotation angles, and scale factors of the <em>Target</em>. The <em>Owner Space</em> is the
+reference frame for applying those numbers to the object or bone that owns the constraint.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_common_space.png" />
+<figcaption>
+<p><span class="caption-text">Using <em>World Space</em> for both <em>Target</em> and <em>Owner</em> places the constrained object
+at the same location as the target regardless of their parents.</span></p>
+</figcaption>
+</figure>
+<section id="space-types">
+<span id="rigging-constraints-interface-common-space-types"></span><h3>Space Types</h3>
+<dl>
+<dt>World Space</dt><dd><p>Use the transformation relative to the world axes.</p>
+</dd>
+<dt>Custom Space</dt><dd><p>Use the transformation relative to an arbitrary object or bone.</p>
+</dd>
+<dt>Pose Space <span class="guilabel">Bones Only</span></dt><dd><p>Use the transformation relative to the armature object.</p>
+</dd>
+<dt>Local Space</dt><dd><p>For an object, use the transformation relative to its parent.</p>
+<p>For a bone, use the transformation relative to its rest state, after that rest state was
+transformed by the bone’s ancestors. (If the bone has no other constraints, this is its
+transformation as shown in the <a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Properties Editor</span></a> while in Pose Mode.)</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For objects without a parent, <em>Local Space</em> has a special meaning that’s kept for backwards
+compatibility. This behavior may be removed in the future and shouldn’t be relied on;
+use <em>World Space</em> instead.</p>
+</div>
+</dd>
+<dt>Local with Parent <span class="guilabel">Bones Only</span></dt><dd><p>Use the transformation relative to the bone’s rest state. Unlike <em>Local Space</em>, this includes
+the rotation and location difference caused by rotating any ancestor bone.</p>
+</dd>
+<dt>Local Space (Owner Orientation) <span class="guilabel">Bone Targets Only</span></dt><dd><p>This space is intended to be used with the <em>Owner</em> set to <em>Local Space</em>. It retrieves the <em>Local Space</em>
+of the Target bone, adjusted to work with the rest orientation of the Owner bone. The result is that,
+if the parent bones of both the Target and the Owner are in their rest pose, the Owner will
+undergo the same transformation as the Target <em>in armature space</em>. The following image
+demonstrates this:</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_common_space_local-owner-orientation.png" />
+</figure>
+<ul class="simple">
+<li><p>The left hand armature contains the Target bone which we rotate manually.</p></li>
+<li><p>The middle armature has a constraint that copies the <em>Local Space</em> rotation of the Target bone.
+If the Target bone is rotated around its Y axis, this Owner bone rotates by the same amount around
+<em>its own</em> Y axis.</p></li>
+<li><p>The right hand armature has a constraint that copies the <em>Local Space (Owner Orientation)</em> rotation
+of the Target bone. If the Target bone is rotated around its Y axis, the Owner bone rotates around
+<em>that same</em> axis in armature space. Initially this is the same as using <em>Pose Space</em> or even
+<em>World Space</em>, but if the parent bones are rotated as well, the result will be different.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+</section>
+<section id="influence">
+<span id="bpy-types-constraint-influence"></span><h2>Influence</h2>
+<p>The <em>Influence</em> is a strength multiplier for the constraint.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_interface_common_influence.png" />
+</figure>
+<p>By default, it’s 1, meaning that (for example) a <em>Copy Location</em> constraint fully overrides
+the object’s original location.</p>
+<p>Setting it to 0 is the same as disabling or even deleting the constraint.</p>
+<p>Setting it between 0 and 1 will give an interpolated result. For example, a value of 0.5 would
+place the object halfway between its previous location and the location of the <em>Target</em>.</p>
+<p>The <em>Influence</em> can be keyframed, meaning constraints can be turned on and off over the course
+of an animation.</p>
+<dl class="simple" id="bpy-ops-constraint-disable-keep-transform">
+<dt><span class="bl-icons-cancel"></span> Disable and Keep Transform</dt><dd><p><a class="reference internal" href="?p=animation/constraints/interface/header.html#bpy-ops-constraint-apply" data-mp="animation/constraints/interface/header.html"><span class="std std-ref">Applies</span></a> the result of the constraint to the object’s/bone’s
+own transformation, but instead of deleting the constraint, disables it by setting the <em>Influence</em> to 0.
+As with applying, this may not work perfectly if the constraint is not the first in the stack.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,303 @@
+<section id="f-curve-modifiers">
+<span id="bpy-types-fmodifier"></span><span id="bpy-types-fcurvemodifiers"></span><span id="index-1"></span><span id="index-0"></span><h1>F-Curve Modifiers</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Sidebar region ‣ Modifiers</span></p>
+</dd>
+</dl>
+</div>
+<p>F-Curve modifiers are similar to object modifiers, in that they add non-destructive effects
+that can be adjusted at any time and layered to create more complex effects.</p>
+<p>Modifiers are evaluated from top to bottom.
+You can change their order by dragging the dots in their top right corner.</p>
+<p>Some modifiers require being first and cannot be used together.
+These currently include the <a class="reference internal" href="#bpy-types-fmodifiercycles"><span class="std std-ref">Cycles</span></a>
+and <a class="reference internal" href="#bpy-types-fmodifiersmooth"><span class="std std-ref">Smooth (Gaussian)</span></a> modifiers.</p>
+<section id="interface">
+<h2>Interface</h2>
+<dl class="simple" id="bpy-types-fmodifier-name">
+<dt>Name</dt><dd><p>By default, modifiers are named after their function, but this can be changed.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fmodifier-mute">
+<dt>Mute</dt><dd><p>Click the checkbox in a modifier’s header to disable it.</p>
+</dd>
+<dt>Delete</dt><dd><p>Click the cross in a modifier’s header to delete it.</p>
+</dd>
+<dt>Influence</dt><dd><p>Lets you blend between the original curve and the modified one.</p>
+</dd>
+<dt>Restrict Frame Range</dt><dd><dl class="simple">
+<dt>Start/End</dt><dd><p>The frame on which the modifier’s effect starts/ends.</p>
+</dd>
+<dt>Blend In/Out</dt><dd><p>The number of frames, relative the start/end values above, it takes the modifier to fade in/out.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="adding-a-modifier">
+<h2>Adding a Modifier</h2>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_sidebar_modifiers_panel.png" />
+<figcaption>
+<p><span class="caption-text">Modifiers panel.</span></p>
+</figcaption>
+</figure>
+<p>F-Curve Modifiers can be added in several ways.  Via the Channel Menu in the Graph Editor,
+the channel region context menu (right click in the channel region),
+plus they can be added and managed in the <em>Modifiers</em> tab of the Sidebar.</p>
+<p>To add a modifier, first select an F-Curve (in the channel region or by selecting one of its keyframes),
+then chose <em>Add F-Curve Modifer</em> from one of the menus or by clicking the <em>Add Modifier</em> dropdown in the Sidebar.
+This will let you choose which type of the modifier to add to the selected F-Curves.</p>
+</section>
+<section id="deleting-f-curve-modifiers">
+<h2>Deleting F-Curve Modifiers</h2>
+<p>Just like adding an F-Curve Modifier, there are several ways you can remove them.
+Single modifiers can be removed by clicking the <em>X</em> icon next to the modifier in the Sidebar.
+Multiple modifiers can be removed at once with the <em>Delete F-Curve Modifiers</em> operator.</p>
+<p>This can be found in the Channel Menu, or the Channel Region context menu (right click in the channel region).
+After choosing this menu option, you can open the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">redo panel</span></a>
+to adjust the settings if needed.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_delete-f-mods-redo-panel.png" />
+<figcaption>
+<p><span class="caption-text">Redo Panel</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Mode</dt><dd><p>Method used to remove F-Curve Modifiers from the selected curves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Remove All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This will delete all the F-Curve Modifiers from the selected curves (default option).</p>
+</dd>
+<dt class="field-even">Remove Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only remove the specific type of modifier from the selected curves, leaving the others untouched.</p>
+</dd>
+<dt class="field-odd">Remove First<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Remove the modifier that is at the top stack on each of the selected curves.</p>
+</dd>
+</dl>
+</dd>
+<dt>Type</dt><dd><p>Specify which type of modifier to remove (this option will only be visible when the Mode is set to ‘Remove Type’).</p>
+</dd>
+</dl>
+</section>
+<section id="types-of-modifiers">
+<h2>Types of Modifiers</h2>
+<section id="generator-modifier">
+<span id="bpy-types-fmodifiergenerator"></span><span id="index-2"></span><h3>Generator Modifier</h3>
+<p>Creates a polynomial function.
+These are basic mathematical formulas that represent lines, parabolas,
+and other more complex curves, depending on the values used.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Polynomial" target="_blank" rel="noopener">Wikipedia Page</a>
+for more information on polynomials.</p>
+</div>
+<dl class="simple">
+<dt>Mode</dt><dd><p>Method used to represent the equation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Expanded Polynomial<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Equation in the form <span class="math notranslate nohighlight">\(y = A + Bx^1 + Cx^2 + ... + Dx^n\)</span>.</p>
+</dd>
+<dt class="field-even">Factorized Polynomial<span class="colon">:</span></dt>
+<dd class="field-even"><p>Equation in the form <span class="math notranslate nohighlight">\(y = (Ax + B)(Cx + D)\)</span>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Additive</dt><dd><p>Add the polynomial to the curve rather than replacing it.</p>
+</dd>
+<dt>Order</dt><dd><p>The highest power of <code class="docutils literal notranslate"><span class="pre">x</span></code> for this polynomial.</p>
+</dd>
+<dt>Constant</dt><dd><p>The constants A, B, C… in the equation.</p>
+</dd>
+</dl>
+</section>
+<section id="built-in-function-modifier">
+<span id="bpy-types-fmodifierfunctiongenerator"></span><span id="index-3"></span><h3>Built-in Function Modifier</h3>
+<p>These are additional formulas, each with the same options to control their shape.
+Consult mathematics reference for more detailed information on each function:</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>The built-in function to use:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Sine" target="_blank" rel="noopener">Sine</a></p></li>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Trigonometric_functions" target="_blank" rel="noopener">Cosine</a></p></li>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Trigonometric_functions" target="_blank" rel="noopener">Tangent</a></p></li>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Square_root" target="_blank" rel="noopener">Square Root</a></p></li>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Natural_logarithm" target="_blank" rel="noopener">Natural Logarithm</a></p></li>
+<li><p>Normalized Sine: <span class="math notranslate nohighlight">\(sin(x)/x\)</span></p></li>
+</ul>
+</dd>
+<dt>Additive</dt><dd><p>Add the function to the curve rather than replacing it.</p>
+</dd>
+<dt>Amplitude</dt><dd><p>Adjusts the Y scaling.</p>
+</dd>
+<dt>Phase Multiplier</dt><dd><p>Adjusts the X scaling.</p>
+</dd>
+<dt>Phase Offset</dt><dd><p>Adjusts the X offset.</p>
+</dd>
+<dt>Value Offset</dt><dd><p>Adjusts the Y offset.</p>
+</dd>
+</dl>
+</section>
+<section id="envelope-modifier">
+<span id="bpy-types-fmodifierenvelopecontrolpoint"></span><span id="bpy-types-fmodifierenvelope"></span><span id="index-4"></span><h3>Envelope Modifier</h3>
+<p>Lets you reshape the curve. First, you define an envelope, which consists of two horizontal
+lines that more or less match the curve’s lower and upper bounds. Then, you add control points,
+where each point can push, squeeze, and stretch the envelope (and the curve along with it)
+at a certain frame.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_graph-editor_fcurves_modifiers_envelope.png" />
+<figcaption>
+<p><span class="caption-text">The Envelope modifier.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>Reference</dt><dd><p>The value which the envelope is centered around.</p>
+</dd>
+<dt>Min/Max</dt><dd><p>The offset from the reference value to the envelope’s initial lower/upper bound.</p>
+</dd>
+<dt>Add Control Point</dt><dd><p>Adds a control point at the current frame.</p>
+</dd>
+<dt>Point</dt><dd><dl class="simple">
+<dt>Frame</dt><dd><p>The frame of the control point.</p>
+</dd>
+<dt>Min/Max</dt><dd><p>The offset from the reference value to the envelope’s adjusted lower/upper bound
+at this frame.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="cycles-modifier">
+<span id="bpy-types-fmodifiercycles"></span><span id="index-5"></span><h3>Cycles Modifier</h3>
+<p>Makes the curve repeat itself.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Cycles Modifier has to be the first modifier in the list.</p>
+<p>This modifier needs to know exactly where the keyframes are located,
+which is not possible when other modifiers are processed first.
+This means this modifier is not compatible with the <a class="reference internal" href="#smooth-gaussian-modifier">Smooth (Gaussian) Modifier</a>.</p>
+</div>
+<dl class="simple">
+<dt>Before/After Mode</dt><dd><dl class="simple">
+<dt>No Cycles</dt><dd><p>Do not repeat the curve before/after the original.</p>
+</dd>
+<dt>Repeat Motion</dt><dd><p>Repeats the curve, keeping the values of each copy the same.</p>
+</dd>
+<dt>Repeat with Offset</dt><dd><p>Repeats the curve, offsetting each copy vertically so that its first keyframe matches the
+previous last keyframe.</p>
+</dd>
+<dt>Repeat Mirrored</dt><dd><p>Repeats the curve, flipping every other copy horizontally.</p>
+</dd>
+</dl>
+</dd>
+<dt>Count</dt><dd><p>The number of copies to create. A value of 0 means infinite.</p>
+</dd>
+</dl>
+<section id="trivially-cyclic-curves">
+<h4>Trivially Cyclic Curves</h4>
+<p>When the <em>Cycle Mode</em> for both ends is set to either <em>Repeat Motion</em> or
+<em>Repeat with Offset</em>, and no other options of the modifier are
+changed from their defaults, it defines a simple infinite cycle.</p>
+<p>This special case receives some additional support from other areas of Blender:</p>
+<ul class="simple">
+<li><p>Automatic Bézier handle placement is aware of the cycle and adjusts to achieve a smooth transition.</p></li>
+<li><p>The <a class="reference internal" href="?p=animation/animation_editors.html#bpy-types-toolsettings-use-keyframe-cycle-aware" data-mp="animation/animation_editors.html"><span class="std std-ref">Cycle-Aware Keying</span></a>
+option can be enabled to take the cycle into account when inserting new keyframes.</p></li>
+</ul>
+</section>
+</section>
+<section id="noise-modifier">
+<span id="bpy-types-fmodifiernoise"></span><span id="index-6"></span><h3>Noise Modifier</h3>
+<p>Modifies the curve with a noise formula.
+This is useful for adding subtle or extreme randomness to animated movements,
+like camera shake.</p>
+<dl class="simple">
+<dt>Blend Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Replace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adds noise in the range [-0.5, 0.5].</p>
+</dd>
+<dt class="field-even">Add<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adds noise in the range [0, 1].</p>
+</dd>
+<dt class="field-odd">Subtract<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Subtracts noise in the range [0, 1].</p>
+</dd>
+<dt class="field-even">Multiply<span class="colon">:</span></dt>
+<dd class="field-even"><p>Multiplies by noise in the range [0, 1].</p>
+</dd>
+</dl>
+</dd>
+<dt>Scale</dt><dd><p>Changes the horizontal scale of the noise. Higher values make for less dense oscillation.</p>
+</dd>
+<dt>Strength</dt><dd><p>Changes the vertical scale of the noise.</p>
+</dd>
+<dt>Offset</dt><dd><p>Offsets the noise in time.</p>
+</dd>
+<dt>Phase</dt><dd><p>Adjusts the random seed of the noise.</p>
+</dd>
+<dt>Depth</dt><dd><p>Adjusts how detailed the noise function is.</p>
+</dd>
+<dt>Lacunarity</dt><dd><p>Gap between successive frequencies. Depth has to be greater than 0 for this to have an effect.</p>
+</dd>
+<dt>Roughness</dt><dd><p>The amount of high frequency detail. Depth has to be greater than 0 for this to have an effect.</p>
+</dd>
+</dl>
+</section>
+<section id="limits-modifier">
+<span id="bpy-types-fmodifierlimits"></span><span id="index-7"></span><h3>Limits Modifier</h3>
+<p>Limits the curve to specific time and value ranges.</p>
+<dl class="simple">
+<dt>Minimum, Maximum X</dt><dd><p>Removes the original curve data to the left of the minimum frame and to the right of the maximum,
+replacing it by <a class="reference internal" href="?p=editors/graph_editor/channels/editing.html#bpy-ops-graph-extrapolation-type" data-mp="editors/graph_editor/channels/editing.html"><span class="std std-ref">Constant extrapolation</span></a>.</p>
+</dd>
+<dt>Minimum, Maximum Y</dt><dd><p>Clamps the curve values, never letting them go below the minimum or above the maximum.</p>
+</dd>
+</dl>
+</section>
+<section id="stepped-interpolation-modifier">
+<span id="bpy-types-fmodifierstepped"></span><span id="index-8"></span><h3>Stepped Interpolation Modifier</h3>
+<p>Gives the curve a stepped appearance by sampling it every N frames and making it hold its value
+after each sample. In a sense, this lowers the curve’s frame rate by letting it change its value
+less frequently, producing choppy movement as a result.</p>
+<dl class="simple">
+<dt>Step Size</dt><dd><p>The number of frames to hold each step.</p>
+</dd>
+<dt>Offset</dt><dd><p>The number of frames to offset the sample points.</p>
+</dd>
+<dt>Start Frame</dt><dd><p>The frame where to start applying the effect.</p>
+</dd>
+<dt>End Frame</dt><dd><p>The frame where to stop applying the effect.</p>
+</dd>
+</dl>
+</section>
+<section id="smooth-gaussian-modifier">
+<h3>Smooth (Gaussian) Modifier</h3>
+<p>Uses Gaussian smoothing to reduce detail and noise in the curve.
+It performs the same smoothing as the <a class="reference internal" href="?p=editors/graph_editor/fcurves/editing.html#bpy-ops-graph-gaussian-smooth" data-mp="editors/graph_editor/fcurves/editing.html"><span class="std std-ref">Smoothing Operator</span></a>.</p>
+<p>This uses linear interpolation for subframes which can introduce issues related to motion blur.</p>
+<p>Note that this can be a resource-heavy modifier, and its effect on performance can become noticeable
+when used on many F-Curves.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Smooth (Gaussian) modifier has to be the first modifier in the list.</p>
+<p>This modifier needs to know exactly where the keyframes are located,
+which is not possible when other modifiers are processed first.
+This means this modifier is not compatible with the <a class="reference internal" href="#cycles-modifier">Cycles Modifier</a>.</p>
+</div>
+<dl class="simple">
+<dt>Sigma</dt><dd><p>The shape of the Gaussian distribution in frames.
+Lower values will increase sharpness, reducing the smoothing effect.
+Larger values will result in more smoothing, but are limited by the Filter Width (see below).</p>
+</dd>
+<dt>Filter Width</dt><dd><p>The number of frames the filter “sees” around each keyframe.
+Higher values allow more smoothing (larger Sigma can then smooth over more frames),
+but this will decrease performance.</p>
+</dd>
+</dl>
+<span class="target" id="bpy-types-fmodifiersmooth"><span id="index-9"></span></span></section>
+</section>
+</section>

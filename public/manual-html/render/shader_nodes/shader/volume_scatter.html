@@ -1,0 +1,91 @@
+<section id="volume-scatter">
+<span id="bpy-types-shadernodevolumescatter"></span><h1>Volume Scatter</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Volume Scatter node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeVolumeScatter.png" />
+</figure>
+<p>The <em>Volume Scatter</em> node allows light to be scattered as it passes through the volume.
+Typical usage would be to add fog to a scene. It can also be used with
+the <a class="reference internal" href="?p=render/shader_nodes/shader/volume_absorption.html" data-mp="render/shader_nodes/shader/volume_absorption.html"><span class="doc">Volume Absorption</span></a> node to create smoke.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Scattering coefficients per color channel.</p>
+</dd>
+<dt>Density</dt><dd><p>The density of the scatter effect.</p>
+</dd>
+<dt>Anisotropy <span class="guilabel">Henyey-Greenstein</span> <span class="guilabel">Draine</span></dt><dd><p>Controls the relative amount of backward and forward scattering.</p>
+</dd>
+<dt>IOR <span class="guilabel">Fournier-Forand</span></dt><dd><p>Refractive index of the scattering particles relative to water. Common ocean waters range between
+1.0 and 1.2, while turbid waters with higher density of particles have higher IORs.</p>
+</dd>
+<dt>Backscatter <span class="guilabel">Fournier-Forand</span></dt><dd><p>Fraction of light that is scattered backwards. Most oceanic particles have backscatter
+values between 0.001 (e.g., very large phytoplankton) and 0.1 (e.g., very small mineral particles),
+pure water has a backscatter of 0.5. Values taken from
+<a class="reference external" href="https://www.oceanopticsbook.info/view/scattering/the-fournier-forand-phase-function" target="_blank" rel="noopener">Ocean Optics Web Book</a>.</p>
+</dd>
+<dt>Alpha <span class="guilabel">Draine</span></dt><dd><p>Blending factor between Henyey-Greenstein (<span class="math notranslate nohighlight">\(\alpha = 0\)</span>)
+and Cornette &amp; Shanks (<span class="math notranslate nohighlight">\(\alpha = 1\)</span>) phase functions.</p>
+</dd>
+<dt>Diameter <span class="guilabel">Mie</span></dt><dd><p>Diameter of the scattering particles in µm.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl id="bpy-types-shadernodevolumescatter-phase">
+<dt>Phase</dt><dd><p>Volume scattering phase function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Henyey-Greenstein<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Simple and widely used phase function, useful for approximating scattering in biological tissues.</p>
+</dd>
+<dt class="field-even">Fournier-Forand<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Cycles Only</span>
+Suitable for modeling the scattering of light in underwater environments.</p>
+</dd>
+<dt class="field-odd">Draine<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">Cycles Only</span>
+Suitable for modeling the scattering of interstellar dust.</p>
+</dd>
+<dt class="field-even">Rayleigh<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Cycles Only</span>
+Describes the scattering by particles with a size smaller than the wavelength of light,
+such as the scattering of sunlight in earth’s atmosphere.</p>
+</dd>
+<dt class="field-odd">Mie<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">Cycles Only</span>
+Describes the scattering by particles with a size larger than the wavelength of light, such as cloud and fog.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>These phase functions can be combined using a <a class="reference internal" href="?p=render/shader_nodes/shader/mix.html" data-mp="render/shader_nodes/shader/mix.html"><span class="doc">Mix Shader</span></a>.</p>
+</div>
+</dd>
+</dl>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="Volume Scattering Function in logarithmic scale." src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_volume-scatter_phase.svg" />
+<figcaption>
+<p><span class="caption-text">Volume scattering phase as a function of angles between the incoming and the outgoing direction,
+in logarithmic scale. Light comes from the left side.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>The Volume Shader output must be plugged into the <em>Volume Input</em>
+of the <a class="reference internal" href="?p=render/shader_nodes/output/material.html" data-mp="render/shader_nodes/output/material.html"><span class="doc">Material</span></a>
+or <a class="reference internal" href="?p=render/shader_nodes/output/world.html" data-mp="render/shader_nodes/output/world.html"><span class="doc">World</span></a> Output node.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_volume-scatter_example.png" />
+<figcaption>
+<p><span class="caption-text">Example of Volume Scatter.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

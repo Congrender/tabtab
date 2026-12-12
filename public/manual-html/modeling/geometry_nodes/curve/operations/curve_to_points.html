@@ -1,0 +1,58 @@
+<section id="curve-to-points-node">
+<span id="bpy-types-geometrynodecurvetopoints"></span><span id="index-0"></span><h1>Curve to Points Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Curve to Points node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeCurveToPoints.webp" />
+</figure>
+<p>The <em>Curve to Points</em> node generates a point cloud from a curve.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Curve</dt><dd><p>Standard curve input.</p>
+</dd>
+<dt>Count</dt><dd><p>Number of points generated. This input is only available for <em>Count</em> mode.</p>
+</dd>
+<dt>Length</dt><dd><p>Length of the curve. This input is only available for <em>Length</em> mode.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Evaluated<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Creates points from the curve’s evaluated points based on
+the <a class="reference internal" href="?p=modeling/geometry_nodes/curve/read/spline_resolution.html" data-mp="modeling/geometry_nodes/curve/read/spline_resolution.html"><span class="doc">resolution</span></a> attribute
+for NURBS and Bézier splines. This mode will generally be the fastest,
+since the second step of sampling equal lengths is not necessary.</p>
+</dd>
+<dt class="field-even">Count<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sample each spline by evenly distributing the specified number of points.</p>
+</dd>
+<dt class="field-odd">Length<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sample each spline by splitting it into segments with specified length.
+The length will be rounded down so that a whole number of samples will fit in
+each input spline. To counteract jumping when the length of the spline changes,
+the <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/trim_curve.html" data-mp="modeling/geometry_nodes/curve/operations/trim_curve.html"><span class="doc">Trim Curve Node</span></a> can be used with
+a multiple of this length.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Points</dt><dd><p>Generated point cloud.</p>
+</dd>
+<dt>Tangent</dt><dd><p>The normalized <a class="reference internal" href="?p=modeling/geometry_nodes/curve/read/curve_tangent.html" data-mp="modeling/geometry_nodes/curve/read/curve_tangent.html"><span class="doc">curve tangent</span></a> at the sampled
+position, or the direct evaluated normal in <em>Evaluated</em> mode.</p>
+</dd>
+<dt>Normal</dt><dd><p>The normal value from the evaluated curve at each result point.
+This is the same value from the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/normal.html" data-mp="modeling/geometry_nodes/geometry/read/normal.html"><span class="doc">Normal Node</span></a>
+at those positions.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The <a class="reference internal" href="?p=glossary/index.html#term-Euler" data-mp="glossary/index.html"><span class="xref std std-term">Euler</span></a> rotation build from the <em>Tangent</em> and <em>Normal</em> outputs, for convenience.</p>
+</dd>
+</dl>
+</section>
+</section>

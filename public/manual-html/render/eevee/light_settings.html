@@ -1,0 +1,143 @@
+<section id="light-settings-eevee">
+<h1>Light Settings (EEVEE)</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Object Data</span>
+and <span class="menuselection">Shader Editor ‣ Sidebar ‣ Options</span></p>
+</dd>
+</dl>
+</div>
+<p>Besides lighting from the background and materials with emission shaders,
+lights are another way to add light into the scene.
+The difference is that they are not directly visible in the rendered image,
+and can be more easily managed as objects of their own type.</p>
+<p>See <a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Light settings</span></a> for settings common to all renderers.</p>
+<section id="shadow">
+<span id="bpy-types-light-shadow"></span><h2>Shadow</h2>
+<p>EEVEE uses a technique called <em>Virtual Shadow Mapping</em> along with <em>Shadow Map Raytracing</em>.
+<em>Virtual Shadow Mapping</em> produces more accurate results than traditional shadow mapping by putting resolution
+only where it is needed. It also includes a very efficient caching mechanism.
+This technique offers better performance than ray tracing and is compatible
+with any <a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-surface-render-method" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Render Method</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<ul class="simple">
+<li><p>The error message <em>Shadow buffer full</em> means that the system cannot allocate enough shadow memory.
+Increasing the <a class="reference internal" href="?p=render/eevee/render_settings/performance.html#bpy-types-sceneeevee-shadow-pool-size" data-mp="render/eevee/render_settings/performance.html"><span class="std std-ref">Shadow Pool Size</span></a> or
+the <a class="reference internal" href="#bpy-types-light-shadow-maximum-resolution"><span class="std std-ref">Resolution Limit</span></a> on some lights
+can fix the issue. Otherwise, the only workaround is to disable shadow casting on some lights.</p></li>
+<li><p><em>Shadow Map Raytracing</em> can be tweaked in the <a class="reference internal" href="?p=render/eevee/render_settings/sampling.html#bpy-types-sceneeevee-use-shadows" data-mp="render/eevee/render_settings/sampling.html"><span class="std std-ref">Render Settings</span></a>.</p></li>
+<li><p>Turning on <a class="reference internal" href="#bpy-types-light-use-shadow-jitter"><span class="std std-ref">Jitter</span></a> can reduce the light leaking artifacts
+caused by large lights and <em>Shadow Map Raytracing</em>.</p></li>
+</ul>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-shadows" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Limitations</span></a>.</p>
+</div>
+<dl id="bpy-types-light-use-shadow-jitter">
+<dt>Jitter</dt><dd><p>Enable jittered soft shadows to increase shadow precision.
+Has a high performance impact as the shadow map cannot be cached and needs to be updated for each render sample.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The effect isn’t visible by default in the viewport.
+See <a class="reference internal" href="?p=render/eevee/render_settings/sampling.html#bpy-types-sceneeevee-use-shadow-jitter-viewport" data-mp="render/eevee/render_settings/sampling.html"><span class="std std-ref">render settings</span></a>.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-light-shadow-jitter-overblur">
+<dt>Overblur</dt><dd><p>Apply shadow tracing to each jittered sample to reduce under-sampling artifacts.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any value higher than zero will result in a blurrier shadow and is not physically correct.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-light-shadow-filter-radius">
+<dt>Filter</dt><dd><p>Blur shadow aliasing using <abbr title="Percentage Closer Filtering">PCF</abbr> with a circular kernel.
+The effective world scale of the filter depends on the shadow map resolution at the shadowed pixel position.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Any value bigger than 1px will increase the chances of light leaking artifacts.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-light-shadow-maximum-resolution">
+<dt>Resolution Limit</dt><dd><p>Minimum size of a shadow map pixel. Higher values use less memory at the cost of shadow quality.
+Higher values also speed-up rendering of heavy scenes.
+Each shadow is scaled depending on the shadowed pixel on screen. This can create very sharp shadows
+but also requires a lot of memory if the shadowed pixel is close to the camera.
+This property limits the maximum amount of detail that the shadow map can capture.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Reducing the shadow map resolution will increase the chances of light leaking artifacts.</p>
+</div>
+</dd>
+</dl>
+<dl id="bpy-types-light-use-absolute-resolution">
+<dt>Absolute Resolution Limit</dt><dd><p>Limit the resolution at 1 unit from the light origin instead of relative to the shadowed pixel.
+This makes <a class="reference internal" href="#bpy-types-light-shadow-maximum-resolution"><span class="std std-ref">Resolution Limit</span></a>
+act as a regular shadow map pixel size.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>With this option enabled, the following equation can be used to set the <em>Resolution Limit</em>
+with a desired resolution:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[resolution\_limit = 2 * \sqrt{2} / resolution\]</div>
+</div>
+<p>The <span class="math notranslate nohighlight">\(2 * \sqrt{2}\)</span> refers to the unit cube diagonal and
+<span class="math notranslate nohighlight">\(resolution\)</span> refers to the desired resolution (e.g. 1024px).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The setting <a class="reference internal" href="#bpy-types-light-use-absolute-resolution"><span class="std std-ref">Absolute Resolution Limit</span></a>
+does not exist for Sun Light.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="influence">
+<span id="render-eevee-light-settings-influence"></span><h2>Influence</h2>
+<p>These parameters modulate the intensity of the light depending on the shader type.
+These are meant for artistic control, and any value other than 1.0 breaks
+<abbr title="Physically Based Rendering">PBR</abbr> rules.</p>
+<dl class="simple" id="bpy-types-light-diffuse-factor">
+<dt>Diffuse</dt><dd><p>Diffuse reflection intensity multiplier.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-light-specular-factor">
+<dt>Glossy</dt><dd><p>Glossy light intensity multiplier.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-light-transmission-factor">
+<dt>Transmission</dt><dd><p>Transmission light intensity multiplier.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-light-volume-factor">
+<dt>Volume Scatter</dt><dd><p>Volume light intensity multiplier.</p>
+</dd>
+</dl>
+</section>
+<section id="custom-distance">
+<span id="bpy-types-light-use-custom-distance"></span><h2>Custom Distance</h2>
+<p>If enabled, uses <a class="reference internal" href="#bpy-types-light-cutoff-distance"><span class="std std-ref">Distance</span></a> as the custom attenuation distance
+instead of global Light Threshold. In order to avoid long setup times, this distance is first computed
+automatically based on a light threshold.
+The distance is computed at the light origin and using the inverse square falloff.</p>
+<dl class="simple" id="bpy-types-light-cutoff-distance">
+<dt>Distance</dt><dd><p>Specifies where light influence will be set to 0.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The setting <a class="reference internal" href="#bpy-types-light-use-custom-distance"><span class="std std-ref">Custom Distance</span></a> does not exist for Sun Light.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Global <a class="reference internal" href="?p=render/eevee/render_settings/sampling.html#bpy-types-sceneeevee-light-threshold" data-mp="render/eevee/render_settings/sampling.html"><span class="std std-ref">Light Threshold</span></a>.</p>
+</div>
+</section>
+</section>

@@ -1,0 +1,181 @@
+<section id="scene-effects">
+<span id="compositor-scene-effects"></span><h1>Scene Effects</h1>
+<p>The <em>Layered Compositor</em> allows compositing effects to be applied to a scene
+using an ordered stack of node groups. Each effect processes the image produced
+by the previous effect, making it possible to build complex compositing
+setups from smaller, reusable components.</p>
+<p>This workflow is similar to the <a class="reference internal" href="?p=modeling/modifiers/introduction.html" data-mp="modeling/modifiers/introduction.html"><span class="doc">Modifier Stack</span></a>,
+where each modifier processes the result of the preceding modifier.</p>
+<p>Each effect can be independently enabled or disabled for viewport previews
+and final rendering, allowing different compositing setups to be tested
+without modifying the underlying node groups.</p>
+<section id="how-scene-effects-work">
+<h2>How Scene Effects Work</h2>
+<p>Each Scene Effect references a compositor node group that defines how the
+image is processed.</p>
+<p>The first effect receives the Combined render pass of the scene as its input.
+Each subsequent effect receives the output of the preceding effect,
+with the final effect producing the composited image.</p>
+<p>For example, a stack might contain the following effects:</p>
+<ol class="arabic simple">
+<li><p><strong>Exposure:</strong> Adjusts the brightness of the rendered image.</p></li>
+<li><p><strong>Bloom:</strong> Adds a glow around bright areas.</p></li>
+<li><p><strong>Vignette:</strong> Darkens the edges of the image.</p></li>
+<li><p><strong>Color Grading:</strong> Adjusts the final colors and contrast.</p></li>
+</ol>
+<p>The effects are evaluated in stack order, so changing their order can
+change the resulting image.</p>
+<p>Unlike a single large node tree, individual effects can be reused,
+reordered, or disabled without changing the other effects.</p>
+</section>
+<section id="managing-scene-effects">
+<h2>Managing Scene Effects</h2>
+<p>Scene Effects are managed in the <em>Compositor</em> tab of the Properties editor.</p>
+<p>The effects list displays the compositing effects assigned to the active scene.
+Each effect references a compositor node group, which can be edited in the
+<a class="reference internal" href="?p=editors/compositor.html" data-mp="editors/compositor.html"><span class="doc">Compositor</span></a>.</p>
+<p>Effects can be added, removed, duplicated, and reordered to build
+the desired compositing stack.</p>
+<section id="selecting-effects">
+<span id="bpy-ops-scene-set-active-compositor-effect"></span><h3>Selecting Effects</h3>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">LMB</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Click an effect in the stack to make it active.
+The active effect determines which node group is displayed in the Compositor editor.</p>
+</section>
+<section id="adding-effects">
+<span id="bpy-ops-scene-new-compositor-effect-node-group"></span><span id="bpy-ops-scene-add-compositor-effect-node-group-asset"></span><span id="bpy-ops-scene-add-compositor-effect-menu"></span><h3>Adding Effects</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Opens the Add Effect menu to add a new Scene Effect to the stack.</p>
+<p>Scene Effects can be created using existing compositor node groups or
+assets designed for use as Scene Effects.</p>
+<p>Compositor node groups can be marked as Scene Effect assets,
+allowing them to be reused across different scenes and projects.</p>
+<p>This makes it possible to build a library of common effects,
+such as bloom, color correction, blur, and other image adjustments.</p>
+</section>
+<section id="duplicating-effects">
+<span id="bpy-ops-scene-duplicate-compositor-effect"></span><h3>Duplicating Effects</h3>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Duplicates the selected Scene Effect, creating another effect that
+uses the same node group.</p>
+<p>This is useful for applying the same effect multiple times in the stack
+or creating variations of an existing effect.</p>
+</section>
+<section id="removing-effects">
+<span id="bpy-ops-scene-remove-compositor-effect"></span><h3>Removing Effects</h3>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">X</kbd>, <kbd class="kbd docutils literal notranslate">Delete</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Removes the selected Scene Effect from the stack.</p>
+<p>The remaining effects are evaluated in their existing order,
+with the output of the preceding effect passed to the next effect.</p>
+</section>
+<section id="reordering-effects">
+<h3>Reordering Effects</h3>
+<p>The order of effects determines how the image is processed.
+Each effect receives the result of the preceding effect,
+so moving an effect changes where it is applied in the compositing pipeline.</p>
+<p>For example, applying a blur before a color adjustment may produce
+a different result than applying the blur afterward.</p>
+</section>
+<section id="enabling-and-disabling-effects">
+<span id="bpy-types-scenecompositoreffect-enable-for-preview"></span><h3>Enabling and Disabling Effects</h3>
+<p>Each effect has independent controls for enabling or disabling its
+evaluation in viewport previews and final renders.</p>
+<p>This allows effects to be temporarily bypassed while editing,
+or excluded from final rendering without removing them from the stack.</p>
+<p>Disabling an effect passes the previous effect’s result to the next
+enabled effect.</p>
+</section>
+<section id="warnings">
+<h3>Warnings</h3>
+<p>Nodes that display warning messages in the Compositor editor also show
+those messages in the Scene Effect’s properties.</p>
+<p>Custom warning messages can be created using the
+<a class="reference internal" href="?p=compositing/types/output/warning.html" data-mp="compositing/types/output/warning.html"><span class="doc">Warning Node</span></a>.</p>
+</section>
+</section>
+<section id="editing-scene-effects">
+<h2>Editing Scene Effects</h2>
+<p>Selecting an effect in the stack displays its compositor node group
+in the Compositor editor.</p>
+<p>The node group defines how the effect processes its input image.
+The <a class="reference internal" href="?p=compositing/types/groups.html" data-mp="compositing/types/groups.html"><span class="doc">Group Input Node</span></a>
+provides the image from the preceding effect,
+or the Combined render pass when the effect is first in the stack.</p>
+<p>The processed image is passed to the next effect through the
+<a class="reference internal" href="?p=compositing/types/groups.html" data-mp="compositing/types/groups.html"><span class="doc">Group Output Node</span></a>.</p>
+<p>This allows each effect to be edited independently while remaining
+part of the overall compositing pipeline.</p>
+</section>
+<section id="previewing-effects">
+<h2>Previewing Effects</h2>
+<p>The <a class="reference internal" href="?p=compositing/types/output/viewer.html" data-mp="compositing/types/output/viewer.html"><span class="doc">Viewer Node</span></a> can be used
+to preview the result of an effect while editing its node group.</p>
+<p>Only Viewer nodes belonging to the active effect are considered active.
+If the active effect has no active Viewer node, the preview falls back
+to the final output of the entire effects stack.</p>
+<p>This allows individual effects to be inspected without changing
+the final compositing result.</p>
+<section id="built-in-scene-effects">
+<h3>Built-in Scene Effects</h3>
+<p>Blender includes a collection of compositor node group assets that can be
+added directly to the Scene Effects stack.</p>
+<p class="rubric">Camera &amp; Lens Effects</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=compositing/types/camera_lens_effects/bloom.html" data-mp="compositing/types/camera_lens_effects/bloom.html"><span class="doc">Bloom</span></a></dt><dd><p>Adds a glow around bright areas of the image, simulating light scattering
+in camera lenses. The glare type can also be changed to create other effects,
+such as Fog Glow or Streaks.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/camera_lens_effects/chromatic_aberration.html" data-mp="compositing/types/camera_lens_effects/chromatic_aberration.html"><span class="doc">Chromatic Aberration</span></a></dt><dd><p>Simulates the separation of colors caused by imperfections in camera lenses.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/camera_lens_effects/film_grain.html" data-mp="compositing/types/camera_lens_effects/film_grain.html"><span class="doc">Film Grain</span></a></dt><dd><p>Adds randomized grain to the image, simulating the appearance of
+photographic film. This can be used to create a more organic,
+film-like appearance.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/camera_lens_effects/sensor_noise.html" data-mp="compositing/types/camera_lens_effects/sensor_noise.html"><span class="doc">Sensor Noise</span></a></dt><dd><p>Adds noise to the image to simulate the appearance of digital camera sensors.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/camera_lens_effects/vignette.html" data-mp="compositing/types/camera_lens_effects/vignette.html"><span class="doc">Vignette</span></a></dt><dd><p>Darkens the edges of the image to draw attention toward the center.</p>
+</dd>
+</dl>
+<p class="rubric">Creative</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=compositing/types/creative/sepia.html" data-mp="compositing/types/creative/sepia.html"><span class="doc">Sepia</span></a></dt><dd><p>Applies a warm, brownish color tone resembling aged photographs.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/creative/split_toning.html" data-mp="compositing/types/creative/split_toning.html"><span class="doc">Split Toning</span></a></dt><dd><p>Applies different color tints to the highlights and shadows of an image.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/creative/tune_image.html" data-mp="compositing/types/creative/tune_image.html"><span class="doc">Tune Image</span></a></dt><dd><p>Provides controls for adjusting the color and tonal appearance of an image.</p>
+</dd>
+<dt><a class="reference internal" href="?p=compositing/types/creative/unsharp_mask.html" data-mp="compositing/types/creative/unsharp_mask.html"><span class="doc">Unsharp Mask</span></a></dt><dd><p>Enhances the perceived sharpness of an image by increasing contrast
+around edges.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

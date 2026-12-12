@@ -1,0 +1,179 @@
+<section id="volume-properties">
+<h1>Volume Properties</h1>
+<section id="grids">
+<span id="bpy-types-volumegrids"></span><h2>Grids</h2>
+<p>The <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">List View</span></a> shows the grids in the OpenVDB-file, listing their name and data type.
+A “grid” is a set of volumetric data, which typically stores the density of each voxel
+but can also contain temperatures, velocities and so on.</p>
+<p>Click a grid to make the volume object display it.</p>
+</section>
+<section id="openvdb-file">
+<h2>OpenVDB File</h2>
+<dl class="simple" id="bpy-types-volume-filepath">
+<dt>File Path</dt><dd><p>The VDB file to use.</p>
+</dd>
+</dl>
+<dl id="bpy-types-volume-is-sequence">
+<dt>Sequence</dt><dd><p>Loads further VDB files, one for each frame in an animation. Much like with image sequences,
+all the files should have a numerical suffix in their name; so if you selected smoke-000.vdb
+in the <em>File Path</em>, there should be a smoke-001.vdb, a smoke-002.vdb and so on.</p>
+<dl class="simple" id="bpy-types-volume-frame-duration">
+<dt>Frames</dt><dd><p>How many frames of the sequence to use.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volume-frame-start">
+<dt>Start</dt><dd><p>Scene frame at which the sequence should start.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volume-frame-offset">
+<dt>Offset</dt><dd><p>How many frames of the sequence to skip at the beginning.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volume-sequence-mode">
+<dt>Mode</dt><dd><p>How the volume should behave before the sequence’s first frame (<em>Start</em>) and after its
+last (<em>Start</em> + <em>Frames</em>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Clip<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show nothing.</p>
+</dd>
+<dt class="field-even">Extend<span class="colon">:</span></dt>
+<dd class="field-even"><p>Keep showing the first/last frame of the sequence.</p>
+</dd>
+<dt class="field-odd">Repeat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Play the sequence again (and again, and again…).</p>
+</dd>
+<dt class="field-even">Ping-Pong<span class="colon">:</span></dt>
+<dd class="field-even"><p>Play the sequence forwards, then backwards, then forwards again and so on.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="viewport-display">
+<span id="bpy-types-volumedisplay"></span><h2>Viewport Display</h2>
+<dl class="simple" id="bpy-types-volumedisplay-wireframe-type">
+<dt>Wireframe</dt><dd><p>Method used to represent volumes in <a class="reference internal" href="?p=editors/3dview/display/shading.html#dview-shading-rendered" data-mp="editors/3dview/display/shading.html"><span class="std std-ref">wireframe</span></a> shading mode.
+For heavy volume data sets, it can be useful to set the object to always display as wireframe.
+This way, the 3D Viewport remains responsive but the volume still appears in the final render.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The volume is not displayed in wireframe mode.</p>
+</dd>
+<dt class="field-even">Bounds<span class="colon">:</span></dt>
+<dd class="field-even"><p>Displays the volume as a <a class="reference internal" href="?p=glossary/index.html#term-Bounding-Box" data-mp="glossary/index.html"><span class="xref std std-term">Bounding Box</span></a> for the entire grid.</p>
+</dd>
+<dt class="field-odd">Boxes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays bounding boxes for nodes in the volume tree.</p>
+</dd>
+<dt class="field-even">Points<span class="colon">:</span></dt>
+<dd class="field-even"><p>Displays points for nodes in the volume tree.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volumedisplay-wireframe-detail">
+<dt>Detail</dt><dd><p>The amount of detail to display for <em>Boxes</em> or <em>Points</em> wireframe mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Coarse<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Display one box or point for each intermediate tree node.</p>
+</dd>
+<dt class="field-even">Fine<span class="colon">:</span></dt>
+<dd class="field-even"><p>Display a box or point for each leaf node containing 8×8 voxels.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volumedisplay-density">
+<dt>Density</dt><dd><p>Thickness of the volume in the 3D Viewport.
+The density of the volume in the render is adjusted via
+<a class="reference internal" href="?p=render/shader_nodes/shader/volume_principled.html" data-mp="render/shader_nodes/shader/volume_principled.html"><span class="doc">Volume Shading</span></a>.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volumedisplay-interpolation-method">
+<dt>Interpolation</dt><dd><p>Interpolation method to use for the visualization of the fluid grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Linear interpolation between voxels. Gives good smoothness and speed.</p>
+</dd>
+<dt class="field-even">Cubic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cubic interpolation between voxels. Gives smoothed high quality interpolation, but is slower.</p>
+</dd>
+<dt class="field-odd">Closest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No interpolation between voxels. Gives raw voxels.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="slice">
+<span id="bpy-types-volumedisplay-use-slice"></span><h3>Slice</h3>
+<p>Renders only a single 2D section of the domain object.</p>
+<dl class="simple" id="bpy-types-volumedisplay-slice-axis">
+<dt>Axis</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Auto<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjust slice direction according to the view direction.</p>
+</dd>
+<dt class="field-even">X/Y/Z<span class="colon">:</span></dt>
+<dd class="field-even"><p>Slice along the X, Y, or Z axis.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volumedisplay-slice-depth">
+<dt>Position</dt><dd><p>Position of the slice relative to the length of the respective domain side.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="render">
+<span id="bpy-types-volumerender"></span><h2>Render</h2>
+<dl class="simple" id="bpy-types-volumerender-space">
+<dt>Space</dt><dd><p>Specifies how volume density and step size are computed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Object<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Keeps volume <em>Density</em> and <em>Detail</em> the same regardless of object scale.</p>
+</dd>
+<dt class="field-even">World<span class="colon">:</span></dt>
+<dd class="field-even"><p>Specify <em>Step Size</em> and <em>Density</em> in world space.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volumerender-clipping">
+<dt>Clipping <span class="guilabel">Cycles Only</span></dt><dd><p>Value under which voxels are considered empty space to optimize rendering.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volumerender-precision">
+<dt>Precision <span class="guilabel">Cycles Only</span></dt><dd><p>Specifies volume data precision. Lower values reduce memory consumption at the cost of detail.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Full<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Full float (Use 32 bit for all data).</p>
+</dd>
+<dt class="field-even">Half<span class="colon">:</span></dt>
+<dd class="field-even"><p>Half float (Use 16 bit for all data).</p>
+</dd>
+<dt class="field-odd">Variable<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Automatically use less precision for less noticeable areas.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volume-velocity-grid">
+<dt>Velocity Grid <span class="guilabel">Cycles Only</span></dt><dd><p>The name of the grid that contains voxel velocities, for calculating motion blur.
+This can be the name of a single grid containing 3D vectors,
+or a prefix of three separate grids containing scalar values.
+In the latter case, the X grid should have a name suffix of <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">.x</span></code> or <code class="docutils literal notranslate"><span class="pre">_x</span></code>,
+with similar conventions for the Y and Z grids.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volume-velocity-unit">
+<dt>Velocity Unit <span class="guilabel">Cycles Only</span></dt><dd><p>Whether the velocity grid(s) specify distances per frame or per second.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-volume-velocity-scale">
+<dt>Velocity Scale <span class="guilabel">Cycles Only</span></dt><dd><p>A custom multiplier to apply to the velocities in the VDB.</p>
+</dd>
+</dl>
+</section>
+</section>

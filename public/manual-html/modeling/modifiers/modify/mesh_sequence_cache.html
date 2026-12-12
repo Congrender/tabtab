@@ -1,0 +1,97 @@
+<section id="mesh-sequence-cache-modifier">
+<span id="bpy-types-meshsequencecachemodifier"></span><span id="index-0"></span><h1>Mesh Sequence Cache Modifier</h1>
+<p>The Mesh Sequence Cache modifier loads data from <a class="reference internal" href="?p=files/import_export/alembic.html" data-mp="files/import_export/alembic.html"><span class="doc">Alembic</span></a>
+and <a class="reference internal" href="?p=files/import_export/usd.html" data-mp="files/import_export/usd.html"><span class="doc">USD</span></a> files.
+It supports static meshes, but is mostly used to load animated meshes.
+Despite its name, this modifier also supports curves. It also handles file sequences,
+as well as meshes and curves with varying topology (like the result of fluid simulations).</p>
+<p>When importing an <a class="reference internal" href="?p=files/import_export/alembic.html" data-mp="files/import_export/alembic.html"><span class="doc">Alembic</span></a> or
+<a class="reference internal" href="?p=files/import_export/usd.html" data-mp="files/import_export/usd.html"><span class="doc">USD</span></a> file,
+Mesh Sequence Cache modifiers are automatically added to time-varying meshes.
+For time-varying object transforms (so animation of rotation, location, or scale),
+the <a class="reference internal" href="?p=animation/constraints/transform/transform_cache.html#bpy-types-transformcacheconstraint" data-mp="animation/constraints/transform/transform_cache.html"><span class="std std-ref">Transform Cache Constraint</span></a> is used.
+Files other than Alembic or USD, like MDD and PC2 files, can be loaded using
+the <a class="reference internal" href="?p=modeling/modifiers/modify/mesh_cache.html" data-mp="modeling/modifiers/modify/mesh_cache.html"><span class="doc">Mesh Cache modifier</span></a>.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_mesh-sequence-cache_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_modify_mesh-sequence-cache_panel.png" style="width: 300px;" />
+</a>
+</figure>
+<dl class="simple">
+<dt>Cache File</dt><dd><p>Data-block menu to select the Alembic or USD file.</p>
+</dd>
+<dt>File Path</dt><dd><p>Path to Alembic or USD file.</p>
+</dd>
+<dt>Object Path</dt><dd><p>The path to the Alembic or USD object inside the archive or stage.</p>
+</dd>
+<dt>Read Data</dt><dd><p>Controls which mesh data is imported from the cache file.
+You can selectively enable or disable the following:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Vertices<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Reads vertex positions and (if animated) deformations for each frame.</p>
+</dd>
+<dt class="field-even">Faces<span class="colon">:</span></dt>
+<dd class="field-even"><p>Imports the mesh’s face topology and structure.</p>
+</dd>
+<dt class="field-odd">UV<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Loads UVs (texture coordinates) from the cache file.</p>
+</dd>
+<dt class="field-even">Color<span class="colon">:</span></dt>
+<dd class="field-even"><p>Imports vertex color attributes from the cache file, if present.</p>
+</dd>
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Loads custom attributes (e.g., other data such as creases, custom normals, or generic attributes).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="time">
+<h3>Time</h3>
+<dl>
+<dt>Sequence</dt><dd><p>Whether or not the cache is separated in a series of files.</p>
+</dd>
+<dt>Override Frame</dt><dd><p>Whether to use a custom frame for looking up data in the cache file,
+instead of using the current scene frame.</p>
+<p>The <em>Frame</em> value is the time to use for looking up the data in the cache file,
+or to determine which to use in a file sequence.</p>
+</dd>
+<dt>Frame Offset</dt><dd><p>Subtracted from the current frame to use for looking up the data in the cache file,
+or to determine which file to use in a file sequence.</p>
+</dd>
+</dl>
+</section>
+<section id="velocity">
+<h3>Velocity</h3>
+<dl>
+<dt>Velocity Attribute</dt><dd><p>The name of the Alembic attribute used for generating motion blur data;
+by default, this is <code class="docutils literal notranslate"><span class="pre">.velocities</span></code> which is standard for most Alembic files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Velocity Attribute</em> option is currently for Alembic files only.</p>
+</div>
+</dd>
+<dt>Velocity Unit</dt><dd><p>Defines how the velocity vectors are interpreted with regard to time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The velocity unit was encoded in frames and does not need to be scaled by scene FPS.</p>
+</dd>
+<dt class="field-even">Second<span class="colon">:</span></dt>
+<dd class="field-even"><p>The velocity unit was encoded in seconds and needs to be scaled by the scene FPS (1 / FPS).</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Velocity Unit</em> option is currently for Alembic files only.</p>
+</div>
+</dd>
+<dt>Velocity Scale</dt><dd><p>Multiplier used to control the magnitude of the velocity vector for time effects such as motion blur.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Velocity Scale</em> option is currently for Alembic files only.</p>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+</section>

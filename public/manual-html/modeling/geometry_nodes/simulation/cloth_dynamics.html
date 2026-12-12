@@ -1,0 +1,195 @@
+<section id="cloth-dynamics">
+<span id="index-0"></span><h1>Cloth Dynamics</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Cloth Dynamics node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeClothDynamics.webp" />
+</figure>
+<p>The <em>Cloth Dynamics</em> node simulates cloth physics on mesh surfaces.</p>
+<p>Cloth movement is simulated using the
+<a class="reference internal" href="?p=modeling/geometry_nodes/simulation/xpbd_solver.html" data-mp="modeling/geometry_nodes/simulation/xpbd_solver.html"><span class="doc">XPBD Solver</span></a> node. The <em>Cloth Dynamics</em>
+node takes care of setting up the necessary structural constraints and common effectors,
+such as gravity, damping, and collision. Additional effects can be added through <em>typed bundles</em>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Physics simulation for cloth dynamics is an experimental feature and may change
+significantly in the future. Some features are currently missing, such as self-collision.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Mesh geometry that should be animated or simulated. This is used as the <em>rest shape</em> for
+generating internal stretching and bending forces.</p>
+</dd>
+<dt>Pin Group</dt><dd><p>Weights for pinning vertices to their rest position. A value of 1 will keep a vertex fixed, while
+values less than 1 create soft pinning that allows deviation from the rest position.</p>
+</dd>
+<dt>Invert Pin Group</dt><dd><p>Uses one minus the <em>Pin Group</em> weight for points where this field is true.</p>
+</dd>
+<dt>Stretchiness</dt><dd><p>Factor describing the amount of stretching allowed for edge relative to their rest length.
+A stretchiness factor of 0 does not allow any stretching.</p>
+</dd>
+<dt>Bendiness</dt><dd><p>Factor describing the amount of bending allowed between faces relative to their rest
+shape. A bendiness factor of 0 does not allow any bending around the shared edge.</p>
+</dd>
+</dl>
+<section id="solver">
+<h3>Solver</h3>
+<p>General settings for the physics solver.</p>
+<dl class="simple">
+<dt>Substeps</dt><dd><p>Number of substeps used by the simulation. Increasing substeps can help improve stability in some
+cases, but also increases cost due to repeated collision detection.</p>
+</dd>
+<dt>Constraint Iterations</dt><dd><p>Number of iterations performed by the constraint solver to ensure all constraints are satisfied.
+If the residual error is larger than 1 then increasing the constraint iterations is recommended.</p>
+</dd>
+<dt>Simulation to World</dt><dd><p>Optional transform from object space into simulation space. This defines the space in which all
+physical simulation takes place. If no transform is specified the object should usually be
+stationary.</p>
+</dd>
+</dl>
+</section>
+<section id="structure">
+<h3>Structure</h3>
+<p>Configure the internal physical properties of cloth geometry.</p>
+<dl>
+<dt>Mass</dt><dd><p>Mass attribute of curve points.</p>
+<p>This value does not have to be “realistic” based on physical cloth weight, but should be
+considered an influence factor for external forces. Extreme values can lead to numerical
+instability.</p>
+</dd>
+<dt>Friction</dt><dd><p>Coefficient for static and dynamic friction. Small friction coefficients model a slippery
+material while larger values create sticky behavior.</p>
+<p>The exact meaning of the coefficient can be understood as the tangent of the <em>friction angle</em>
+(<a class="reference external" href="https://en.wikipedia.org/wiki/Friction#Role_of_the_normal_force" target="_blank" rel="noopener">wikipedia</a>):
+When the angle of the contact force to the surface normal is small the contact is in
+<em>static friction</em> and sticks the surface. Once the contact force exceeds the friction angle it
+enters <em>dynamic friction</em> and slows down proportional to the tangential velocity.</p>
+</dd>
+<dt>Collision Radius</dt><dd><p>Distance margin for collision contacts, creating an additional offset between the cloth mesh and
+external colliders.</p>
+</dd>
+</dl>
+</section>
+<section id="damping">
+<h3>Damping</h3>
+<dl class="simple">
+<dt>Linear</dt><dd><p>Simple general damping feature that reduces velocity of any moving point, emulating drag in air
+or another medium. Damping coefficients describe the relative reduction of velocity per second,
+approximating exponential damping.</p>
+</dd>
+</dl>
+</section>
+<section id="gravity">
+<h3>Gravity</h3>
+<p>Enable gravity.</p>
+<dl class="simple">
+<dt>Gravity</dt><dd><p>Acceleration vector in simulation space, typically in negative Z direction.</p>
+</dd>
+</dl>
+</section>
+<section id="tearing">
+<h3>Tearing</h3>
+<p>Enable cloth tearing, which splits the mesh along edges where stretching forces become too large.</p>
+<dl class="simple">
+<dt>Mode</dt><dd><p>Chose which edges are allowed to tear.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Any edge can be split.</p>
+</dd>
+<dt class="field-even">Custom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only allow splitting edges included in the <em>Edge Group</em>.</p>
+</dd>
+<dt class="field-odd">Voronoi<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Generate islands using a Voronoi pattern, only split edges between islands.</p>
+</dd>
+</dl>
+</dd>
+<dt>Edge Group <span class="guilabel">Custom</span></dt><dd><p>Group of edges that are allowed to tear.</p>
+</dd>
+<dt>Voronoi Scale: <span class="guilabel">Voronoi</span></dt><dd><p>Scale of the voronoi pattern used to generate untearable islands.</p>
+</dd>
+<dt>Threshold</dt><dd><p>Edge length threshold at which tearing will occur. This describes the relative strain of the
+cloth, with equivalent stress depending on the stretchiness factor.</p>
+</dd>
+</dl>
+</section>
+<section id="effectors">
+<h3>Effectors</h3>
+<p>Additional external effectors to add to the simulation. Effectors can be external force fields,
+colliders, or custom effectors that get executed at some stage of the simulation (see
+<a class="reference internal" href="?p=modeling/geometry_nodes/simulation/custom_effector.html" data-mp="modeling/geometry_nodes/simulation/custom_effector.html"><span class="doc">Custom Effector</span></a>)</p>
+<dl>
+<dt>Collection</dt><dd><p>A collection of objects with effectors.</p>
+<p>Effectors can be added to object geometry using the
+<a class="reference internal" href="?p=modeling/geometry_nodes/simulation/set_effector.html" data-mp="modeling/geometry_nodes/simulation/set_effector.html"><span class="doc">Set Effector</span></a> node.</p>
+</dd>
+<dt>Cloth tags</dt><dd><p>Filter tags to set on the cloth geometry. These tags can be used to limit effectors, in case
+an effector is used in multiple simulation contexts.</p>
+</dd>
+<dt>Effectors</dt><dd><p>A bundle of locally defined effectors. These can be created in a node tree and passed directly
+into the simulation node.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Geometry</dt><dd><p>Cloth geometry after deformation by physics.</p>
+</dd>
+<dt>Residual error</dt><dd><p>Average relative error at the end of the last substep. This indicates the quality of the
+simulation:</p>
+<ul class="simple">
+<li><p>An error value of 1 or less is considered a good result.</p></li>
+<li><p>If the error is consistently greater than 1 the solver may need more constraint iterations,
+and possibly more substeps, to yield an accurate result.</p></li>
+<li><p>If the error value exceeds 1 only in certain situations it can indicate an over-constrained
+simulation, for example due to overlapping colliders or extreme forces.</p></li>
+<li><p>If the value is very small then the number of iterations or substeps is unnecessarily large and
+performance can be improved by lowering the iteration count.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The relative error is based on threshold values defined for each constraint type.
+These thresholds are not currently exposed by the node asset and are fixed at
+1 millimeter for distance-based constraints. The final value is computed as the root mean
+square of the sum of all relative constraint errors.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="common-issues">
+<h2>Common Issues</h2>
+<section id="insufficient-constraint-iterations">
+<h3>Insufficient constraint iterations</h3>
+<p>The more complex a simulation setup becomes, the more <em>Constraint Iterations</em> the solver needs to
+arrive at a correct solution. A simulation with insufficient iterations can look physically
+plausible, but can exhibit much more stretching and bending than should be expected.</p>
+<p>Check the <em>Residual Error</em> value to confirm that the solution is accurate enough. The value should
+ideally not exceed 1.</p>
+</section>
+<section id="open-collider-boundaries">
+<h3>Open collider boundaries</h3>
+<p>Only colliders with closed meshes are supported at this point. A collider must be a manifold mesh
+(no open boundaries), at least in areas where collision is expected.</p>
+<p>Collider meshes with open boundaries can lead to sudden jumping. A point can move around an open
+boundary without generating a contact and approach a mesh face from the back. When it gets close to
+the mesh a contact is then suddenly detected and the point gets ejected from the mesh.</p>
+<p>Example bug report: <a class="reference external" href="https://projects.blender.org/blender/blender/issues/159657" target="_blank" rel="noopener">#159657</a>.</p>
+</section>
+<section id="tunneling-through-colliders">
+<h3>Tunneling through colliders</h3>
+<p>Fast moving geometry may not reliably collide with thin meshes (“tunneling”).</p>
+<p>Colliders must have a certain thickness to avoid tunneling, depending on the speed of collision and
+the number of substeps: with more substeps thinner colliders are possible, up to a certain point
+(see <a class="reference internal" href="#too-many-substeps">Too many substeps</a>).</p>
+</section>
+<section id="too-many-substeps">
+<h3>Too many substeps</h3>
+<p>Using too many substeps can lead to numerical errors, resulting in sudden changes of constraint
+response with changing stretchiness or bendiness. It is recommended to keep <em>Substeps</em> below 20 and
+instead increase the <em>Constraint Iterations</em> if more accuracy is needed.</p>
+<p>The root cause is multiplicative factors using the inverse square of the time (sub)step, leading to
+rounding errors.</p>
+</section>
+</section>
+</section>

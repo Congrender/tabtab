@@ -1,0 +1,64 @@
+<section id="merge-by-distance-node">
+<span id="bpy-types-geometrynodemergebydistance"></span><span id="index-0"></span><h1>Merge by Distance Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Merge by Distance node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeMergeByDistance.webp" />
+</figure>
+<p>The <em>Merge by Distance</em> node merges selected mesh vertices or point cloud points within a given distance,
+merging surrounding geometry where necessary. This operation is similar to the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/merge.html#bpy-ops-mesh-remove-doubles" data-mp="modeling/meshes/editing/mesh/merge.html"><span class="std std-ref">Merge</span></a>
+operator or the <a class="reference internal" href="?p=modeling/modifiers/generate/weld.html" data-mp="modeling/modifiers/generate/weld.html"><span class="doc">Weld Modifier</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For more control over which elements are merged, the
+<a class="reference internal" href="?p=modeling/geometry_nodes/utilities/field/cluster_by_distance.html" data-mp="modeling/geometry_nodes/utilities/field/cluster_by_distance.html"><span class="doc">Cluster by Distance</span></a>,
+<a class="reference internal" href="?p=modeling/geometry_nodes/mesh/read/cluster_by_connected.html" data-mp="modeling/geometry_nodes/mesh/read/cluster_by_connected.html"><span class="doc">Cluster by Connected</span></a>,
+and <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/operations/merge_points.html" data-mp="modeling/geometry_nodes/geometry/operations/merge_points.html"><span class="doc">Merge Points</span></a>
+nodes can be combined to build custom merge workflows.</p>
+<p>This makes it possible to merge elements based on arbitrary selections,
+groups, or connectivity without relying solely on distance-based merging.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Geometry</dt><dd><p>Standard geometry input.</p>
+</dd>
+<dt>Selection</dt><dd><p>Boolean field that is true for parts of the geometry to be deleted.
+Unselected points will be completely unused for the operation–
+they will not be merged into other points, and no points will merge into them either.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When possible, using the selection input can be a simple way to speed up the node,
+since searching for nearby points is a relatively expensive operation that gets even
+more expensive when more points are involved.</p>
+</div>
+</dd>
+<dt>Mode</dt><dd><p>Method for choosing which vertices are merged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Merge includes all geometry including loose parts.</p>
+</dd>
+<dt class="field-even">Connected<span class="colon">:</span></dt>
+<dd class="field-even"><p>Merge only includes attached geometry i.e. the modifier will not merge loose parts together.</p>
+</dd>
+</dl>
+</dd>
+<dt>Distance</dt><dd><p>The distance to use for searching for nearby points.</p>
+</dd>
+</dl>
+</section>
+<section id="output">
+<h2>Output</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>Standard geometry output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_geometry_merge-by-distance_points.png" />
+<figcaption>
+<p><span class="caption-text">Using the selection input to only merge some of the points in a point cloud.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

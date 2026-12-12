@@ -1,0 +1,47 @@
+<section id="light-output-node">
+<span id="bpy-types-shadernodeoutputlight"></span><h1>Light Output Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Light Output node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeOutputLight.webp" />
+</figure>
+<p>The <em>Light Output</em> node defines the final shader used by a
+<a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Light object</span></a>.</p>
+<p>It is used to control how a light emits energy in the scene using shader nodes.
+Currently, light shaders are only supported by the Cycles render engine.
+When evaluated in other contexts or renderers, the node has no effect.</p>
+<p>See <a class="reference internal" href="?p=render/cycles/light_settings.html#cycles-light-nodes" data-mp="render/cycles/light_settings.html"><span class="std std-ref">Nodes</span></a> for more information about using shader nodes with lights.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Surface</dt><dd><p>Shader defining the emitted light.
+Typically this is an <a class="reference internal" href="?p=render/shader_nodes/shader/emission.html" data-mp="render/shader_nodes/shader/emission.html"><span class="doc">Emission</span></a> shader,
+which controls the light’s color and intensity.
+Only emission-based shading affects lighting; other shader types have no effect
+when connected to a light.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Target</dt><dd><p>Specifies which render engine the connected shader applies to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The shader is used by all render engines.</p>
+</dd>
+<dt class="field-even">Cycles<span class="colon">:</span></dt>
+<dd class="field-even"><p>The shader is only used when rendering with Cycles.</p>
+</dd>
+<dt class="field-odd">EEVEE<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The shader is only used when rendering with EEVEE.</p>
+</dd>
+</dl>
+<p>Using multiple <em>Light Output</em> nodes with different targets allows creating
+renderer-specific light setups.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<p>This node has no outputs.</p>
+</section>
+</section>

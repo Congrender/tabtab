@@ -1,0 +1,88 @@
+<section id="stretch-to-constraint">
+<span id="bpy-types-stretchtoconstraint"></span><span id="index-0"></span><h1>Stretch To Constraint</h1>
+<p>The <em>Stretch To</em> constraint makes an object or bone point at, and scale towards,
+a target. Unlike the other “track” constraints, it can only do this using the local Y axis,
+making it mainly useful for bones.</p>
+<p>The constraint can also perform “volume preservation,” making the owner thinner when the
+target moves away and thicker when it comes closer. This is useful for stretching
+and squashing of stylized characters, for example. However, because it simply
+adjusts the X and Z scales according to the Y scale, it works for any type of object,
+not just meshes.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_tracking_stretch-to_panel.png" />
+<figcaption>
+<p><span class="caption-text">Stretch To constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The object or bone to stretch towards.</p>
+</dd>
+<dt>Original Length</dt><dd><p>The rest distance between owner and target, i.e.
+the distance at which there is no stretching of the owner.</p>
+<dl class="simple">
+<dt><span class="bl-icons-x"></span> (Reset Original Length)</dt><dd><p>Sets the <em>Original Length</em> to the current distance between owner and target.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="constraints-stretch-to-volume-preservation">
+<dt>Volume Variation</dt><dd><p>Exponent that either exaggerates (&gt; 1) or reduces (&lt; 1) the thickness change caused
+by volume preservation. Setting this to 0 is the same as setting <em>Maintain Volume</em> to
+<em>None</em>.</p>
+</dd>
+<dt>Volume Min, Max</dt><dd><p>Lower and upper limits for the thickness factor applied by volume preservation.</p>
+<p>If <em>Maintain Volume</em> is set to XZ, the X and Z factors are each bound to the square
+root of these limits. For example, if <em>Volume Max</em> is set to 4, both the X and Z scale
+can grow to no more than twice their original value.</p>
+<p>If <em>Maintain Volume</em> is set to X or Z, the factor for the chosen axis is bound to these
+limits. In the above example, the axis could grow to no more than 4 times its original value
+(while the other axis would not grow or shrink at all).</p>
+</dd>
+<dt>Smooth</dt><dd><p>A higher value will slow down the thickness change as it approaches the limits.
+This prevents an abrupt stop once the limits are reached.</p>
+</dd>
+<dt>Maintain Volume</dt><dd><p>Whether to make the owner thicker/thinner as it contracts/stretches to meet the target.</p>
+<dl class="field-list simple">
+<dt class="field-odd">XZ<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Scale along both the X and Z axes.</p>
+</dd>
+<dt class="field-even">X<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scale along the X axis only.</p>
+</dd>
+<dt class="field-odd">Z<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Scale along the Z axis only.</p>
+</dd>
+<dt class="field-even">None<span class="colon">:</span></dt>
+<dd class="field-even"><p>Don’t change the X and Z scales.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=animation/constraints/transform/maintain_volume.html" data-mp="animation/constraints/transform/maintain_volume.html"><span class="doc">Maintain Volume Constraint</span></a></p>
+</div>
+</dd>
+<dt>Rotation</dt><dd><p>How the owner should be rotated to track the target with its Y axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">XZ<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tries to keep the local X axis close to its original orientation.</p>
+</dd>
+<dt class="field-even">ZX<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tries to keep the local Z axis close to its original orientation.</p>
+</dd>
+<dt class="field-odd">Swing<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses a <a class="reference internal" href="?p=glossary/index.html#term-Swing" data-mp="glossary/index.html"><span class="xref std std-term">swing</span></a> rotation, much like the <a class="reference internal" href="?p=animation/constraints/tracking/damped_track.html" data-mp="animation/constraints/tracking/damped_track.html"><span class="doc">Damped Track Constraint</span></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/50ecc2bc-44e1-4c5f-a3fc-6353a4624f0d?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

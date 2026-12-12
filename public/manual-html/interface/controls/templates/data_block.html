@@ -1,0 +1,143 @@
+<section id="data-block-menu">
+<span id="ui-data-block"></span><h1>Data-Block Menu</h1>
+<p>Lets you select a <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">Data-Block</span></a> (such as a material)
+in order to link it to something else (such as an object).</p>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_data-block_menu.png" />
+<figcaption>
+<p><span class="caption-text">A data-block menu with a search field.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Type</dt><dd><p>Shows an icon indicating the data-block type. Clicking the image or the down arrow opens the popup menu.
+Dragging the image lets you apply the data-block to something else. (For example, you can drag a
+material onto an object in the 3D Viewport to <a class="reference internal" href="?p=render/materials/assignment.html" data-mp="render/materials/assignment.html"><span class="doc">assign</span></a> it.
+Dragging onto <a class="reference internal" href="#ui-data-id"><span class="std std-ref">Data ID</span></a> fields is also possible.)</p>
+<dl>
+<dt>List</dt><dd><p>Lists the data-blocks available in the current blend-file, or provides a
+link to select an item from.</p>
+<p>The menu may display preview images, a search field, and state icons to
+indicate whether a data-block is linked from another blend-file, is a
+library override, or is marked as an asset. These icons make it easier to
+distinguish data-blocks with the same name. Collection entries may also
+display their assigned color tag.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Data-blocks with names that begin with <code class="docutils literal notranslate"><span class="pre">.</span></code> are hidden from the list, unless a string
+that also starts with <code class="docutils literal notranslate"><span class="pre">.</span></code> is entered into the search field, or the
+<a class="reference internal" href="?p=editors/preferences/save_load.html#bpy-types-preferencesfilepaths-show-hidden-files-datablocks" data-mp="editors/preferences/save_load.html"><span class="std std-ref">Show Hidden Files/Data-Blocks</span></a>
+user preference is enabled.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt>Name</dt><dd><p>Displays, and allows <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-name-and-rename" data-mp="files/data_blocks.html"><span class="std std-ref">editing</span></a> of, the name of the selected
+data-block.</p>
+</dd>
+<dt>User Count</dt><dd><p>Displays the number of <a class="reference internal" href="?p=glossary/index.html#term-Data-User" data-mp="glossary/index.html"><span class="xref std std-term">users</span></a> of the data (if there’s more than one user).
+Clicking it will create a single-user copy.</p>
+<p>As an example, if three separate objects referenced the same material, the material’s user count would be 3.
+Changing the material would affect all three objects. If you now selected an object and clicked the user count,
+the object would receive its very own copy of the material, which can be modified independently of the original
+that’s still used by the other two.</p>
+</dd>
+<dt>Fake User (shield icon)</dt><dd><p>If a data-block has no <a class="reference internal" href="?p=glossary/index.html#term-Real-User" data-mp="glossary/index.html"><span class="xref std std-term">real users</span></a>, it’ll normally be cleaned up
+(deleted) when saving the blend-file. To prevent this, you can give it a fake user;
+that way, it’s guaranteed to “survive.” Data-blocks with a fake user have an “F”
+prefix in the drop-down list.</p>
+<p>The <a class="reference internal" href="?p=editors/outliner/introduction.html" data-mp="editors/outliner/introduction.html"><span class="doc">Outliner</span></a> can show an overview of all data-blocks
+without real users in the blend-file. Simply change its Display Mode to Orphan Data.</p>
+</dd>
+<dt>New/Add (files icon)</dt><dd><p>Creates a new data-block (or duplicates the current one) and selects it.</p>
+</dd>
+<dt>Open File (folder icon)</dt><dd><p>Opens the <a class="reference internal" href="?p=editors/file_browser.html" data-mp="editors/file_browser.html"><span class="doc">File Browser</span></a>, for importing an image for example.</p>
+</dd>
+<dt>Unpack File (bin icon)</dt><dd><p><a class="reference internal" href="?p=files/blend/packed_data.html#pack-unpack-data" data-mp="files/blend/packed_data.html"><span class="std std-ref">Unpack</span></a> the file packed into the current blend-file to an external one.</p>
+</dd>
+<dt><span class="bl-icons-x"></span> (Unlink Data-block)</dt><dd><p>Clears the link. <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">LMB</kbd> to set the users to zero
+allowing the data to be fully deleted from the blend-file.</p>
+</dd>
+</dl>
+<p>Sometimes there is a <a class="reference internal" href="?p=interface/controls/templates/list_view.html#ui-list-view" data-mp="interface/controls/templates/list_view.html"><span class="std std-ref">list</span></a> of applied data-blocks
+(such as a list of materials used on the object).</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Data-blocks are discussed further in the <a class="reference internal" href="?p=files/data_blocks.html" data-mp="files/data_blocks.html"><span class="doc">Data System chapter</span></a>.</p>
+</div>
+<section id="preview">
+<h2>Preview</h2>
+<figure class="align-right" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_data-block_preview.png" />
+<figcaption>
+<p><span class="caption-text">A Data-Block menu with preview.</span></p>
+</figcaption>
+</figure>
+<p>Some data-block menus have large preview images in their drop-down
+instead of just icons and names.</p>
+<div class="lead docutils container">
+</div>
+</section>
+<section id="data-id">
+<span id="ui-data-id"></span><h2>Data ID</h2>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_data-block_data-id.png" />
+<figcaption>
+<p><span class="caption-text">A Data ID field.</span></p>
+</figcaption>
+</figure>
+<p>A Data ID field is similar to a Data Block Menu, but is only for selecting
+(and not for other features like creating new data or managing users).</p>
+<p>It can show the following elements:</p>
+<dl>
+<dt>Type</dt><dd><p>The icon on the left specifies the accepted data-block type.</p>
+</dd>
+<dt>Name</dt><dd><p>The text field functions as a search field by matching elements in the list.
+Press <kbd class="kbd docutils literal notranslate">Tab</kbd> to auto-complete names up to the level where a match is found.
+If more than one match exists, you have to continue typing.
+If you type an invalid name, the value will remain unchanged.</p>
+</dd>
+<dt>List</dt><dd><p>Lets you select the data-block directly.</p>
+<p>Like the Data-Block Menu, entries may display state icons indicating whether
+a data-block is linked, a library override, or an asset.</p>
+</dd>
+<dt>Eyedropper</dt><dd><p>In some Data IDs there is an <a class="reference internal" href="?p=interface/controls/buttons/eyedropper.html#ui-eyedropper" data-mp="interface/controls/buttons/eyedropper.html"><span class="std std-ref">Eyedropper</span></a>
+available through the pipette icon on the right side.</p>
+</dd>
+<dt><span class="bl-icons-x"></span> (Clear Button String)</dt><dd><p>Click the <span class="bl-icons-x"></span> button on the right to clear the reference.</p>
+</dd>
+</dl>
+<section id="id-sub-data">
+<h3>ID Sub-Data</h3>
+<p>Related types of ID sub-data may become available to select,
+depending on the data-block type and its intended usage.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_data-block_subids.png" />
+<figcaption>
+<p><span class="caption-text">Sub-data Example.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Vertex Group</dt><dd><p>If the selected Object in the <em>Target</em> field is a mesh or a lattice,
+an additional field may be displayed to select one of its vertex groups.</p>
+</dd>
+<dt>Bone</dt><dd><p>If the selected Object in the <em>Target</em> field is an armature,
+an additional field may be displayed to select one of its bones.</p>
+<dl>
+<dt>Head/Tail</dt><dd><p>Once a bone is selected, a numeric field may become available for specifying a point
+along the bone.
+A value of <strong>0.0</strong> corresponds to the bone’s head, while a value of <strong>1.0</strong> corresponds to its tail.
+Any values between these will result in linear interpolation (so a value of <strong>0.5</strong> matches
+the bone’s center).</p>
+<dl class="simple">
+<dt>Use B-Bone Shape</dt><dd><p>If the bone is a <a class="reference internal" href="?p=animation/armatures/bones/properties/bendy_bones.html" data-mp="animation/armatures/bones/properties/bendy_bones.html"><span class="doc">bendy bone</span></a>,
+clicking on this button will make the point follow the curvature of the B-spline between head and tail,
+rather than simply going in a straight line.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+</section>

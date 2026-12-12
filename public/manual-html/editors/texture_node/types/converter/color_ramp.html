@@ -1,0 +1,62 @@
+<span class="target" id="bpy-types-texturenodevaltorgb"></span><section id="color-ramp-node">
+<h1>Color Ramp Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Color Ramp Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeValToRGB.webp" />
+</figure>
+<p>The Color Ramp Node is used for mapping values to colors using a gradient.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The value to map. 0.0 results in the leftmost color, while 1.0 results in the rightmost.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Color Ramp</dt><dd><p>See <a class="reference internal" href="?p=interface/controls/templates/color_ramp.html#ui-color-ramp-widget" data-mp="interface/controls/templates/color_ramp.html"><span class="std std-ref">Color Ramp Widget</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image/Color</dt><dd><p>Standard color output.</p>
+</dd>
+<dt>Alpha</dt><dd><p>Standard alpha output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="creating-an-alpha-mask">
+<h3>Creating an Alpha Mask</h3>
+<p>An often overlooked use case of the Color Ramp is to turn a black-and-white image
+into a colored image with transparency.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_color-ramp_create-alpha-mask.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_color-ramp_create-alpha-mask.png" style="width: 600px;" />
+</a>
+</figure>
+<p>In the example above, a black-and-white swirl image, which is lacking an alpha channel,
+is fed into the Color Ramp node as a <em>Factor</em>.</p>
+<p>The Color Ramp node is set to a purely transparent color on the left end of the gradient,
+and a fully red color on the right. As you can see in the Viewer node,
+the Color Ramp node outputs an image that is transparent where the input is black,
+and opaque where the input is white.</p>
+</section>
+<section id="colorizing-an-image">
+<h3>Colorizing an Image</h3>
+<p>In this example, multiple colors are added to the color gradient,
+converting a black-and-white image into a flaming swirl.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_color-ramp_colorizing-image.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_color-ramp_colorizing-image.png" style="width: 600px;" />
+</a>
+</figure>
+<p>The shades of gray in the input image are mapped to three colors:
+blue, yellow, and red, all fully opaque. Where the image is black,
+the Color Ramp substitutes blue (the first color stop). Where it is some shade of gray,
+the Color Ramp outputs a corresponding color from the gradient (bluish, yellow, to reddish).
+Where the image is fully white, the Color Ramp outputs red.</p>
+</section>
+</section>
+</section>

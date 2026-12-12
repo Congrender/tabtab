@@ -1,0 +1,51 @@
+<section id="surface-structure">
+<h1>Surface Structure</h1>
+<p>Surfaces are similar to <a class="reference internal" href="?p=modeling/curves/structure.html" data-mp="modeling/curves/structure.html"><span class="doc">Curves</span></a>,
+in that they use Bézier or NURBS splines to produce smooth geometry
+that follows a set of control points. The main difference, of course,
+is that a Curve produces a line while a Surface produces a sheet.</p>
+<p>A Surface object can contain multiple disconnected surfaces.
+The one that’s selected in Edit Mode is referred to as the
+“active spline.”</p>
+<section id="control-point-grid">
+<span id="modeling-surfaces-rows-grids"></span><h2>Control Point Grid</h2>
+<p>While a Surface can be compared to a mesh with a
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>,
+it’s more restrictive because the control points must be strictly arranged in a grid:
+each “row” indicated by a yellow line must have the same number of
+control points, and so does each “column” indicated by a pink line.
+The only way to extend the surface is by
+<a class="reference internal" href="?p=modeling/surfaces/editing/control_points.html" data-mp="modeling/surfaces/editing/control_points.html"><span class="doc">extruding</span></a> a complete row or column.</p>
+<p>The <a class="reference internal" href="?p=modeling/surfaces/properties/active_spline.html" data-mp="modeling/surfaces/properties/active_spline.html"><span class="doc">Active Spline</span></a> panel controls whether
+the surface is cyclic (closed) in each direction of the grid, and whether Bézier
+or NURBS should be used.</p>
+</section>
+<section id="weights">
+<span id="modeling-surfaces-weight"></span><h2>Weights</h2>
+<p>The shape can be further tweaked by changing the weight of individual control
+points in the <a class="reference internal" href="?p=modeling/surfaces/properties/transform_panel.html" data-mp="modeling/surfaces/properties/transform_panel.html"><span class="doc">Transform Panel</span></a> found in the Sidebar.</p>
+<p>The property is called <em>W</em>; while there is also one called <em>Weight</em>,
+this is the <a class="reference internal" href="?p=modeling/surfaces/properties/transform_panel.html#surface-goal-weight" data-mp="modeling/surfaces/properties/transform_panel.html"><span class="std std-ref">Goal Weight</span></a> for soft body simulations.</p>
+<figure class="align-default" id="id1">
+<span id="fig-surface-intro-weight"></span><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_surfaces_structure_weight.png" />
+<figcaption>
+<p><span class="caption-text">A control point with a higher weight pulls the surface towards it.</span></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If all control points have the same weight, they cancel each other out
+and the surface ends up looking the same as before. The weights must be
+different for there to be an effect.</p>
+</div>
+<p>Weights are necessary to achieve certain “pure” shapes like cylinders or spheres.
+The <a class="reference internal" href="?p=modeling/surfaces/primitives.html" data-mp="modeling/surfaces/primitives.html"><span class="doc">primitives</span></a> in the <em>Add</em> menu
+have these preconfigured.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_surfaces_structure_weight-sphere.png" />
+<figcaption>
+<p><span class="caption-text">Control point weights on a spherical Surface.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

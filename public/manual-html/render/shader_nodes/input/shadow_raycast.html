@@ -1,0 +1,37 @@
+<section id="shadow-raycast-node">
+<span id="bpy-types-shadernodeshadowraycast"></span><h1>Shadow Raycast Node</h1>
+<p><span class="guilabel">EEVEE Only</span></p>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Shadow Raycast Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeShadowRaycast.webp" />
+</figure>
+<p>The <em>Shadow Raycast</em> node provides a shadow mask for the light source currently being evaluated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node must be used alongside <a class="reference internal" href="?p=render/shader_nodes/shader/light_accumulation.html#bpy-types-shadernodelightaccumulation" data-mp="render/shader_nodes/shader/light_accumulation.html"><span class="std std-ref">Light Accumulation</span></a>.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Position</dt><dd><p>Evaluation position. Defaults to the shading surface position.
+If a custom position offsets the evaluation point beyond the object’s bounding box,
+the material’s <a class="reference internal" href="?p=render/eevee/material_settings.html#bpy-types-material-max-vertex-displacement" data-mp="render/eevee/material_settings.html"><span class="std std-ref">Max Distance</span></a> setting must be
+increased accordingly to prevent missing shadows artifacts.</p>
+</dd>
+<dt>Softness</dt><dd><p>Shadow softness scaling factor. A value of 0.0 forces sharp shadows regardless of the light size,
+while 1.0 matches the physically correct shadow penumbra size.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>This node has no properties.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>The calculated shadow mask (a grayscale color value where 1.0 represents unoccluded light and 0.0
+represents fully occluded shadow).</p>
+</dd>
+</dl>
+</section>
+</section>

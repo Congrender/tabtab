@@ -1,0 +1,138 @@
+<section id="select-similar">
+<span id="bpy-ops-mesh-select-similar"></span><h1>Select Similar</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Similar</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">G</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Selects all mesh elements that are similar in a certain way to one that’s already selected.
+The list of comparable properties depends on the current selection mode:</p>
+<dl class="simple">
+<dt>Vertex Selection Mode:</dt><dd><dl class="simple">
+<dt>Normal</dt><dd><p>Compare the direction of the normal vector.</p>
+</dd>
+<dt>Amount of Adjacent Faces</dt><dd><p>Compare the number of neighboring faces.</p>
+</dd>
+<dt>Vertex Groups</dt><dd><p>Check whether the vertex is a member of any of the same
+<a class="reference internal" href="?p=modeling/meshes/properties/vertex_groups/introduction.html" data-mp="modeling/meshes/properties/vertex_groups/introduction.html"><span class="doc">vertex groups</span></a>.
+The weight values are ignored.</p>
+</dd>
+<dt>Amount of Connecting Edges</dt><dd><p>Compare the number of neighboring edges.</p>
+</dd>
+<dt>Vertex Crease</dt><dd><p>Compare the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-vertex-crease-subdivision" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">Crease</span></a> value.</p>
+</dd>
+</dl>
+</dd>
+<dt>Edge Selection Mode:</dt><dd><dl class="simple">
+<dt>Length</dt><dd><p>Compare the edge length.</p>
+</dd>
+<dt>Direction</dt><dd><p>Compare the direction vector of the edge.</p>
+</dd>
+<dt>Amount of Faces Around an Edge</dt><dd><p>Compare the number of neighboring faces.</p>
+</dd>
+<dt>Face Angles</dt><dd><p>Compare the angle between the two neighboring faces.</p>
+</dd>
+<dt>Crease</dt><dd><p>Compare the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-edges-crease-subdivision" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">Crease</span></a> value.</p>
+</dd>
+<dt>Bevel</dt><dd><p>Compare the <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-edges-bevel-weight" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">Bevel Weight</span></a>.</p>
+</dd>
+<dt>Seam</dt><dd><p>Compare the <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/seams.html" data-mp="modeling/meshes/uv/unwrapping/seams.html"><span class="doc">UV Seam</span></a> mark.</p>
+</dd>
+<dt>Sharpness</dt><dd><p>Compare the <a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">Sharp</span></a> mark.</p>
+</dd>
+<dt>Freestyle Edge Marks</dt><dd><p>Compare the <a class="reference internal" href="?p=render/freestyle/view_layer/line_set.html#freestyle-edge-marks" data-mp="render/freestyle/view_layer/line_set.html"><span class="std std-ref">Freestyle</span></a> mark.</p>
+</dd>
+</dl>
+</dd>
+<dt>Face Selection Mode:</dt><dd><dl class="simple">
+<dt>Material</dt><dd><p>Compare the face material.</p>
+</dd>
+<dt>Area</dt><dd><p>Compare the area.</p>
+</dd>
+<dt>Polygon Sides</dt><dd><p>Compare the number of edges.</p>
+</dd>
+<dt>Perimeter</dt><dd><p>Compare the sum of the edge lengths.</p>
+</dd>
+<dt>Normal</dt><dd><p>Compare the direction of the normal vector.</p>
+</dd>
+<dt>Coplanar</dt><dd><p>Similar to <em>Normal</em>, but only grows the existing selection at its borders instead of
+adding faces from anywhere on the mesh. This is essentially the same as
+<a class="reference internal" href="?p=modeling/meshes/selecting/linked.html#bpy-ops-mesh-faces-select-linked-flat" data-mp="modeling/meshes/selecting/linked.html"><span class="std std-ref">Select Linked Flat Faces</span></a>.</p>
+</dd>
+<dt>Flat/Smooth</dt><dd><p>Compare the face <a class="reference internal" href="?p=modeling/meshes/editing/face/shading.html" data-mp="modeling/meshes/editing/face/shading.html"><span class="doc">shading mode</span></a>.</p>
+</dd>
+<dt>Freestyle Face Marks</dt><dd><p>Compare the <a class="reference internal" href="?p=render/freestyle/view_layer/line_set.html#freestyle-face-marks" data-mp="render/freestyle/view_layer/line_set.html"><span class="std std-ref">Freestyle</span></a> mark.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>After selecting a property from the menu, further options are available in the
+<a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel:</p>
+<dl class="simple">
+<dt>Compare</dt><dd><p>How to compare numerical properties:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Equal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Select items with the same value.</p>
+</dd>
+<dt class="field-even">Greater<span class="colon">:</span></dt>
+<dd class="field-even"><p>Select items with a larger or equal value.</p>
+</dd>
+<dt class="field-odd">Less<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Select items with a smaller or equal value.</p>
+</dd>
+</dl>
+</dd>
+<dt>Threshold</dt><dd><p>Tolerance for numerical properties that <em>almost</em> match the searched value.</p>
+</dd>
+</dl>
+<section id="face-regions">
+<span id="bpy-ops-mesh-select-similar-region"></span><h2>Face Regions</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Select ‣ Similar ‣ Face Regions</span></p>
+</dd>
+</dl>
+</div>
+<p>For each region of connected faces in the selection, finds and selects other regions that have
+the same topology.</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_selecting_similar_face-regions_before.png" />
+<figcaption>
+<p><span class="caption-text">Initial selection.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_selecting_similar_face-regions_after.png" />
+<figcaption>
+<p><span class="caption-text">After running Select Similar Face Regions.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

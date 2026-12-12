@@ -1,0 +1,413 @@
+<section id="animation-editors">
+<h1>Animation Editors</h1>
+<p>Blender provides a set of editors designed for creating, editing, and refining animation.
+These editors let you work with keyframes, curves, non-linear actions, drivers,
+video sequencing, and motion tracking as part of the animation pipeline.</p>
+<p>Each editor serves a different purpose:</p>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="?p=editors/dope_sheet/introduction.html" data-mp="editors/dope_sheet/introduction.html"><span class="doc">Dope Sheet</span></a> organizes and manipulates keyframes
+across multiple objects and data-blocks.</p></li>
+<li><p>The <a class="reference internal" href="?p=editors/graph_editor/introduction.html" data-mp="editors/graph_editor/introduction.html"><span class="doc">Graph Editor</span></a> provides fine control over F-Curves
+to refine motion and interpolation.</p></li>
+<li><p>The <a class="reference internal" href="?p=editors/nla/introduction.html" data-mp="editors/nla/introduction.html"><span class="doc">Nonlinear Animation (NLA) Editor</span></a> arranges and layers animation
+actions for complex sequencing.</p></li>
+<li><p>The <a class="reference internal" href="?p=editors/drivers_editor.html" data-mp="editors/drivers_editor.html"><span class="doc">Drivers Editor</span></a> links properties with expressions
+for procedural animation.</p></li>
+<li><p>The <a class="reference internal" href="?p=editors/clip/introduction.html" data-mp="editors/clip/introduction.html"><span class="doc">Movie Clip Editor</span></a> supports motion tracking, mask editing,
+and stabilization, which can be integrated into animation and compositing workflows.</p></li>
+<li><p>The <a class="reference internal" href="?p=editors/video_sequencer/introduction.html" data-mp="editors/video_sequencer/introduction.html"><span class="doc">Video Sequence Editor</span></a> (VSE) combines
+rendered animations, image sequences, audio, and effects into a final movie edit.</p></li>
+</ul>
+<p>Together, these editors form the backbone of Blender’s animation system –
+from quick keyframe adjustments to advanced rigging, motion editing, visual effects integration,
+and final shot assembly.</p>
+<p>This page describes features that are shared across the different animation focused editors.</p>
+<section id="playhead">
+<span id="id1"></span><h2>Playhead</h2>
+<figure class="align-right" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_cursor.png" />
+<figcaption>
+<p><span class="caption-text">Playhead.</span></p>
+</figcaption>
+</figure>
+<p>The <em>Playhead</em> is the blue vertical line showing the current frame number.</p>
+<p>It can be moved to a new position by clicking or
+dragging <kbd class="kbd docutils literal notranslate">LMB</kbd> in the scrubbing area at the top or by
+click and drag <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">RMB</kbd> anywhere in the timeline.</p>
+<p>While dragging it can snap to elements of the editor in which it is dragged.
+- Seconds
+- Frames
+- Markers
+- Strips
+- Keys</p>
+<p>It is only possible to snap to elements that are visible in the editor in which the playhead is dragged.
+For example having “Strips” enabled but dragging in the Graph Editor will do nothing.
+Snapping can be toggled during scrubbing by holding down <kbd class="kbd docutils literal notranslate">Ctrl</kbd>.</p>
+<p>Snapping to seconds or frames can have a custom increment for example snapping to every third frame.
+This is always relative to the first frame of the scene and ignores the preview range.
+In contrast to the other snapping options, seconds and frames will always snap to the closest position,
+regardless of the snap distance set. When mixing options, the system will first try to snap to
+elements that are snapped by distance. Only if no element is close enough will it snap to seconds or frames.</p>
+<p>You can also move it in single-frame increments by pressing <kbd class="kbd docutils literal notranslate">Left</kbd> or <kbd class="kbd docutils literal notranslate">Right</kbd> or <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Wheel</kbd>.
+To jump to the beginning or end frame (of the ends of the preview range if that is active)
+press <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd> or <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd>.</p>
+<section id="snapping">
+<span id="playhead-snapping"></span><h3>Snapping</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Header ‣ Snapping</span></p>
+</dd>
+</dl>
+</div>
+<p>Playhead snapping helps you position the playhead precisely when scrubbing the timeline
+by snapping it to specific elements like frames, markers, or keyframes.</p>
+<dl class="simple" id="bpy-types-toolsettings-use-snap-playhead">
+<dt>Use Snapping</dt><dd><p>Enables or disables snapping behavior when moving the playhead.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-playhead-snap-distance">
+<dt>Snap Distance</dt><dd><p>The maximum distance (in pixels) the playhead can be from a target before snapping to it.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-snap-playhead-element">
+<dt>Snap Target</dt><dd><p>Specifies which elements the playhead can snap to:</p>
+<dl class="field-list simple">
+<dt class="field-odd">Frames<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to frame intervals.</p>
+</dd>
+<dt class="field-even">Seconds<span class="colon">:</span></dt>
+<dd class="field-even"><p>Snap to second intervals.</p>
+</dd>
+<dt class="field-odd">Markers<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to timeline markers.</p>
+</dd>
+<dt class="field-even">Keyframes<span class="colon">:</span></dt>
+<dd class="field-even"><p>Snap to animation keyframes.</p>
+</dd>
+<dt class="field-odd">Strips<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Snap to the start and end points of strips (e.g. in the Video Sequencer).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-snap-playhead-frame-step">
+<dt>Frame Step <span class="guilabel">Frames</span></dt><dd><p>The interval in frames between each snap point when using the <em>Frames</em> target.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-snap-playhead-second-step">
+<dt>Second Step <span class="guilabel">Seconds</span></dt><dd><p>The interval in seconds between each snap point when using the <em>Seconds</em> target.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="playback-controls">
+<span id="animation-editors-footer"></span><h2>Playback Controls</h2>
+<p>The Playback Controls region of the animation editors (such as the Timeline, Dope Sheet, Graph Editor, and NLA Editor)
+contains controls and options related to playback, keying, auto keyframing, and transport.</p>
+<p>These settings allow you to:</p>
+<ul class="simple">
+<li><p>Control how animations are previewed and synchronized with audio.</p></li>
+<li><p>Insert and manage keyframes through keying sets and auto keying.</p></li>
+<li><p>Navigate the timeline using playback and transport controls.</p></li>
+<li><p>Adjust frame ranges and preview specific segments of the animation.</p></li>
+</ul>
+<p>The footer is shared across animation editors to provide a consistent workflow for animators,
+whether they are editing keyframes, adjusting curves, or sequencing actions.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_playback_controls.png" />
+</figure>
+<section id="playback">
+<span id="animation-editors-playback"></span><h3>Playback</h3>
+<p>Properties for how animations are played.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_playback.png" />
+</figure>
+<section id="timeline">
+<h4>Timeline</h4>
+<dl id="bpy-types-scene-sync-mode">
+<dt>Sync</dt><dd><figure class="align-right" id="id4" style="width: 109px">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_red-fps.png" />
+<figcaption>
+<p><span class="caption-text">3D Viewport red FPS.</span></p>
+</figcaption>
+</figure>
+<p>If animation playback can’t keep up with the desired <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-fps" data-mp="render/output/properties/format.html"><span class="std std-ref">Frame Rate</span></a>,
+the actual frame rate (shown in the top left corner of the 3D Viewport) will turn red,
+and the <em>Sync</em> option determines how the situation should be handled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Play Every Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Play every frame, even if this results in the animation playing slower than intended.</p>
+</dd>
+<dt class="field-even">Frame Dropping<span class="colon">:</span></dt>
+<dd class="field-even"><p>Drop frames if playback becomes slower than the scene’s frame rate.</p>
+</dd>
+<dt class="field-odd">Sync to Audio<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Drop frames if playback becomes too slow to remain synced with audio.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-scene-lock-frame-selection-to-range">
+<dt>Playback – Limit to Frame Range</dt><dd><p>Don’t allow moving the Playhead outside of the Frame Range using the mouse.</p>
+</dd>
+</dl>
+<dl id="bpy-types-scene-allow-preroll">
+<dt>Playback – Allow Preroll</dt><dd><p>Allows playback to continue before the <em>Start Frame</em>.</p>
+<p>This is useful when starting playback from outside the scene frame range,
+such as when scrubbing earlier frames or previewing motion that leads into the defined frame range.</p>
+<p>This option is disabled when <em>Limit to Frame Range</em> is enabled.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-screen-use-follow">
+<dt>Playback – Follow Current Frame</dt><dd><p>Automatically pan the view to catch up when the Playhead goes off screen.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-scene-playback-loop-mode">
+<dt>Loop</dt><dd><p>Defines what happens when playback reaches the last frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Infinite<span class="colon">:</span></dt>
+<dd class="field-odd"><p>After the last frame, playback jumps back to the first frame and continues playing indefinitely.</p>
+</dd>
+<dt class="field-even">Stop at End Frame<span class="colon">:</span></dt>
+<dd class="field-even"><p>Playback stops when the last frame is reached.</p>
+</dd>
+<dt class="field-odd">Stop at Start Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>After reaching the last frame, playback jumps to the first frame and stops.</p>
+</dd>
+<dt class="field-even">Restore Frame<span class="colon">:</span></dt>
+<dd class="field-even"><p>After reaching the last frame, playback stops at the frame where playback originally started.</p>
+</dd>
+<dt class="field-odd">Bounce<span class="colon">:</span></dt>
+<dd class="field-odd"><p>When the last frame is reached, playback reverses direction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-scene-show-subframe">
+<dt>Show – Subframes</dt><dd><p>Display and allow setting fractional frame values for the current frame.</p>
+</dd>
+</dl>
+</section>
+<section id="audio">
+<h4>Audio</h4>
+<dl class="simple">
+<dt>Audio – Scrubbing</dt><dd><p>Play bits of the sound in the animation (if there is any) while you drag the Playhead around.</p>
+</dd>
+<dt>Audio – Play Audio</dt><dd><p>Uncheck to mute all sound.</p>
+</dd>
+</dl>
+</section>
+<section id="editors">
+<h4>Editors</h4>
+<dl class="simple" id="bpy-types-screen-use-play">
+<dt>Play In</dt><dd><p>Which editors to update on each animation frame. If an editor is unchecked,
+it’ll only be updated once playback stops (with some exceptions where it’ll
+update on each frame anyway). When starting playback in either the
+<a class="reference internal" href="?p=editors/graph_editor/introduction.html" data-mp="editors/graph_editor/introduction.html"><span class="doc">Graph Editor</span></a>,
+<a class="reference internal" href="?p=editors/dope_sheet/introduction.html" data-mp="editors/dope_sheet/introduction.html"><span class="doc">Dope Sheet</span></a> or the
+<a class="reference internal" href="?p=editors/nla/introduction.html" data-mp="editors/nla/introduction.html"><span class="doc">NLA Editor</span></a>,
+all editors will play back regardless of the settings.
+This is a feature requested by animators to easily play back all views.</p>
+</dd>
+</dl>
+</section>
+<section id="sequencer">
+<h4>Sequencer</h4>
+<dl class="simple">
+<dt>Sync – Scene Time</dt><dd><p>See <a class="reference internal" href="?p=interface/window_system/workspaces.html#bpy-types-workspace-use-scene-time-sync" data-mp="interface/window_system/workspaces.html"><span class="std std-ref">Sync Scene Time</span></a>.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple">
+<dt>Set Start/End Frame</dt><dd><p>Set the scene’s start/end frame to the current frame.
+If the Preview Range is active (see <a class="reference internal" href="#frame-controls">Frame Controls</a>), that one is changed instead.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="keyframing">
+<span id="animation-editors-keying"></span><h3>Keyframing</h3>
+<p>The <em>Keyframing</em> popover contains options that affect keyframe insertion.
+The record button (<span class="bl-icons-rec"></span>) enables auto keying (see below).</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_keying.png" />
+</figure>
+<dl id="bpy-types-keyingsetsall-active">
+<dt>Active Keying Set</dt><dd><figure class="align-right" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_keying-sets.png" />
+<figcaption>
+<p><span class="caption-text">Timeline Keying Sets.</span></p>
+</figcaption>
+</figure>
+<p>A <em>Keying Set</em> is a named collection of animatable properties. If you select
+one and then press <kbd class="kbd docutils literal notranslate">I</kbd> while not hovering over any input field,
+Blender will create keyframes for the properties in that keying set.</p>
+<p>If you don’t have a keying set selected, you’ll get keyframes on a default
+set of properties instead (e.g. Location/Rotation/Scale for objects).</p>
+<p>There are a number of predefined keying sets, but you can also create your own
+in the <a class="reference internal" href="?p=animation/keyframes/keying_sets.html#bpy-types-keyingsets" data-mp="animation/keyframes/keying_sets.html"><span class="std std-ref">Keying Sets</span></a> panel.</p>
+<dl class="simple">
+<dt>Insert Keyframes <span class="bl-icons-key_hlt"></span> <kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Insert keyframes on the current frame.</p>
+</dd>
+<dt>Delete Keyframes <span class="bl-icons-key_dehlt"></span> <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">I</kbd></dt><dd><p>Delete keyframes on the current frame.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-keyframe-type">
+<dt>New Keyframes</dt><dd><p>The <a class="reference internal" href="?p=animation/keyframes/introduction.html#keyframe-type" data-mp="animation/keyframes/introduction.html"><span class="std std-ref">keyframe type</span></a> for newly created keyframes.</p>
+</dd>
+</dl>
+<dl id="bpy-types-toolsettings-use-keyframe-cycle-aware">
+<dt>Cycle Aware</dt><dd><p>When inserting keyframes into <a class="reference internal" href="?p=editors/graph_editor/fcurves/modifiers.html#bpy-types-fmodifiercycles" data-mp="editors/graph_editor/fcurves/modifiers.html"><span class="std std-ref">trivially cyclic curves</span></a>,
+special handling is applied to preserve the cycle integrity (most useful while tweaking an established cycle):</p>
+<ul class="simple">
+<li><p>If a key insertion is attempted outside of the main time range of the cycle,
+it is remapped back inside the range.</p></li>
+<li><p>When overwriting one of the end keys, the other one is updated accordingly.</p></li>
+</ul>
+<p>In addition, when adding a new curve into an action with a
+<a class="reference internal" href="?p=animation/actions.html#bpy-types-action-use-frame-range" data-mp="animation/actions.html"><span class="std std-ref">Manual Frame Range</span></a>
+and <em>Cyclic Animation</em> enabled, the curve is automatically made cyclic with the period matching the frame range.
+For convenience, this check and conversion is also done before adding the second keyframe to such a curve.</p>
+</dd>
+</dl>
+<section id="auto-keying">
+<span id="bpy-types-toolsettings-use-keyframe-insert-auto"></span><h4>Auto Keying</h4>
+<figure class="align-right" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_keyframes-auto.png" />
+<figcaption>
+<p><span class="caption-text">Auto Keying button.</span></p>
+</figcaption>
+</figure>
+<p>When the record button (<span class="bl-icons-rec"></span>) is enabled, Blender will automatically create keyframes on the current
+frame whenever you transform an object or bone in the 3D Viewport (or change one of its transform properties
+in the <a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Properties Editor</span></a>).</p>
+<p>One special use case is to record a camera path as you fly through the scene.
+See <a class="reference internal" href="?p=editors/3dview/navigate/walk_fly.html#dview-fly-walk" data-mp="editors/3dview/navigate/walk_fly.html"><span class="std std-ref">Fly/Walk Navigation</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Auto Keying only works for transform properties (Location, Rotation, Scale).
+It won’t create a keyframe if you change, say, the color of a material –
+you still have to do that manually.</p>
+</div>
+<dl class="simple" id="bpy-types-toolsettings-auto-keying-mode">
+<dt>Mode</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Add &amp; Replace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Add or replace keyframes as needed.</p>
+</dd>
+<dt class="field-even">Replace<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only replace existing keyframes.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-use-keyframe-insert-keyingset">
+<dt>Only Active Keying Set</dt><dd><p>By default, Auto Keying will create keyframes even for properties that are not in the
+<a class="reference internal" href="#bpy-types-keyingsetsall-active"><span class="std std-ref">active keying set</span></a>. Use this checkbox to change that.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-use-record-with-nla">
+<dt>Layered Recording</dt><dd><p>Adds a new <a class="reference internal" href="?p=editors/nla/tracks.html" data-mp="editors/nla/tracks.html"><span class="doc">NLA Track</span></a> for every pass made over the animation
+to allow non-destructive tweaking.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="transport-controls">
+<span id="animation-editors-controls"></span><span id="bpy-ops-screen-animation-play"></span><span id="bpy-ops-screen-keyframe-jump"></span><span id="bpy-ops-screen-frame-jump"></span><h3>Transport Controls</h3>
+<p>These buttons are used to set the current frame and control playback.</p>
+<figure class="align-right" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_player-controls.png" />
+<figcaption>
+<p><span class="caption-text">Transport controls.</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-ops-screen-time-jump">
+<dt><span class="bl-icons-rew"></span> Jump to Start <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd></dt><dd><p>Sets the Playhead to the start of the frame range.</p>
+</dd>
+<dt><span class="bl-icons-frame_prev"></span> Jump Backward by Delta <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Left</kbd></dt><dd><p>Jumps the playhead backwards by a user-configured delta.</p>
+</dd>
+<dt><span class="bl-icons-prev_keyframe"></span> Jump to Previous Keyframe <kbd class="kbd docutils literal notranslate">Up</kbd></dt><dd><p>Moves the Playhead to the previous keyframe.</p>
+</dd>
+<dt><span class="bl-icons-play_reverse"></span>  Rewind <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Spacebar</kbd></dt><dd><p>Starts playing the animation in reverse.</p>
+</dd>
+<dt><span class="bl-icons-play"></span> Play <kbd class="kbd docutils literal notranslate">Spacebar</kbd></dt><dd><p>Starts playing the animation.</p>
+</dd>
+<dt><span class="bl-icons-pause"></span> Pause <kbd class="kbd docutils literal notranslate">Spacebar</kbd></dt><dd><p>Stops playing the animation.</p>
+</dd>
+<dt><span class="bl-icons-next_keyframe"></span> Jump to Next Keyframe <kbd class="kbd docutils literal notranslate">Down</kbd></dt><dd><p>Moves the Playhead to the next keyframe.</p>
+</dd>
+<dt><span class="bl-icons-frame_next"></span> Jump Forward by Delta <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd></dt><dd><p>Jumps the playhead forward by a user-configured delta.</p>
+</dd>
+<dt><span class="bl-icons-ff"></span> Jump to End <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Right</kbd></dt><dd><p>Sets the Playhead to the end of the frame range.</p>
+</dd>
+</dl>
+<section id="playback-options">
+<h4>Playback Options</h4>
+<p>The popover next to the transport controls contains settings
+that determine how far the Playhead moves when using these operators.</p>
+<figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/editors_timeline_player-jump_delta_panel.png" />
+<figcaption>
+<p><span class="caption-text">Playback Options for time jumps.</span></p>
+</figcaption>
+</figure>
+<dl id="bpy-types-scene-wrap-timeline-navigation">
+<dt>Wrap Timeline Navigation</dt><dd><p>Wrap the Playhead around the active playback range when navigating beyond its boundaries.</p>
+<p>Wrapping applies when:</p>
+<ul class="simple">
+<li><p>Stepping between frames.</p></li>
+<li><p>Jumping forward or backward by a specified delta.</p></li>
+<li><p>Jumping between keyframes.</p></li>
+<li><p>Jumping between markers.</p></li>
+</ul>
+<p>Keyframes and markers outside the playback range are ignored when navigating.</p>
+<p>When a <a class="reference internal" href="?p=editors/graph_editor/introduction.html#bpy-ops-anim-previewrange-set" data-mp="editors/graph_editor/introduction.html"><span class="std std-ref">Preview Range</span></a> is active,
+its boundaries are used instead of the scene’s frame range.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-scene-time-jump-unit">
+<dt>Jump Unit</dt><dd><p>Determines the unit used by the <em>Jump Forward/Backward by Delta</em> operators.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Jumps by a specified number of frames.</p>
+</dd>
+<dt class="field-even">Second<span class="colon">:</span></dt>
+<dd class="field-even"><p>Jumps by a specified amount of time in seconds. The corresponding number
+of frames depends on the scene’s <a class="reference internal" href="?p=render/output/properties/format.html#bpy-types-rendersettings-fps" data-mp="render/output/properties/format.html"><span class="std std-ref">frame rate</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-scene-time-jump-delta">
+<dt>Delta</dt><dd><p>The number of frames or seconds to move the Playhead when using
+<em>Jump Forward/Backward by Delta</em>. The unit is determined by <em>Jump Unit</em>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="frame-controls">
+<span id="animation-editors-frame-controls"></span><h3>Frame Controls</h3>
+<dl class="simple" id="bpy-types-scene-frame-current">
+<dt>Current Frame <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">Wheel</kbd></dt><dd><p>The number of the frame that’s currently being displayed in the 3D Viewport.
+This is also the location of the Playhead.</p>
+</dd>
+</dl>
+<dl id="bpy-types-scene-use-preview-range">
+<dt><span class="bl-icons-preview_range"></span> Use Preview Range</dt><dd><p>The Preview Range is an alternative Frame Range that you can use for focusing on a
+particular part of the animation. It lets you repeatedly play a short segment without
+having to manually rewind or change the frame range of the entire scene.</p>
+<p>This range only affects the preview in the 3D Viewport; it doesn’t affect rendering.</p>
+<p>The boundaries of the Preview Range are shown in dark orange. You can quickly configure
+and enable it by pressing <kbd class="kbd docutils literal notranslate">P</kbd> and dragging a box. To disable it,
+you can press <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd>.</p>
+</dd>
+<dt>Start, End</dt><dd><p>The start/end frame of the scene (or the preview range, if active).</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

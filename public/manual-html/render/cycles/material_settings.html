@@ -1,0 +1,103 @@
+<section id="material-settings">
+<span id="bpy-types-cyclesmaterialsettings"></span><h1>Material Settings</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Material ‣ Settings</span> and <span class="menuselection">Shader Editor ‣ Sidebar ‣ Settings</span></p>
+</dd>
+</dl>
+</div>
+<section id="surface">
+<h2>Surface</h2>
+<dl class="simple">
+<dt>Displacement</dt><dd><p>Method used to perform <a class="reference internal" href="?p=render/materials/components/displacement.html" data-mp="render/materials/components/displacement.html"><span class="doc">Displacement</span></a> on materials.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Displacement Only<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mesh vertices will be displaced before rendering, modifying the actual mesh.
+This gives the best quality results, if the mesh is finely subdivided.
+As a result, this method is also the most memory intensive.</p>
+</dd>
+<dt class="field-even">Bump Only<span class="colon">:</span></dt>
+<dd class="field-even"><p>When executing the surface shader, a modified surface normal is used instead of the true normal.
+This is a less memory intensive alternative to actual displacement, but only an approximation.
+Surface silhouettes will not be accurate and there will be no self-shadowing of the displacement.</p>
+</dd>
+<dt class="field-odd">Displacement and Bump<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Both methods can be combined, to do displacement on a coarser mesh,
+and use bump mapping for the final detail.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesmaterialsettings-emission-sampling">
+<dt>Emission Sampling</dt><dd><p>The method used for sampling the emissive component of the material.
+This option will only have an influence if the material contains an emissive material node,
+otherwise it will be ignored.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Do not use this surface as a light for sampling.</p>
+</dd>
+<dt class="field-even">Auto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Automatically determine if the surface should be treated as a light for sampling based on
+emission intensity.</p>
+</dd>
+<dt class="field-odd">Front<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Treat only the front side of the surface as a light, useful for closed meshes whose interior
+is not visible.</p>
+</dd>
+<dt class="field-even">Back<span class="colon">:</span></dt>
+<dd class="field-even"><p>Treat only the back side of the surface as a light for sampling.</p>
+</dd>
+<dt class="field-odd">Front and Back<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Treat surface as a light for sampling, emitting from both the front and back side.</p>
+</dd>
+</dl>
+</dd>
+<dt>Transparent Shadows</dt><dd><p>Use transparent shadows if it contains a <a class="reference internal" href="?p=render/shader_nodes/shader/transparent.html" data-mp="render/shader_nodes/shader/transparent.html"><span class="doc">Transparent BSDF</span></a>,
+disabling will render faster but will not give accurate shadows.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesmaterialsettings-use-bump-map-correction">
+<dt>Bump Map Correction</dt><dd><p>Applies corrections to solve shadow terminator artifacts caused by bump mapping.</p>
+</dd>
+</dl>
+</section>
+<section id="volume">
+<h2>Volume</h2>
+<dl class="simple" id="bpy-types-cyclesmaterialsettings-volume-sampling">
+<dt>Sampling Method</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Distance<span class="colon">:</span></dt>
+<dd class="field-odd"><p>For dense volumes lit from far away <em>Distance</em> sampling is usually more efficient.</p>
+</dd>
+<dt class="field-even">Equiangular<span class="colon">:</span></dt>
+<dd class="field-even"><p>If you have got a light inside or near the volume then <em>equiangular</em> sampling is better.</p>
+</dd>
+<dt class="field-odd">Multiple Importance<span class="colon">:</span></dt>
+<dd class="field-odd"><p>If you have a combination of both, then the multiple importance sampling will be better.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesmaterialsettings-volume-interpolation">
+<dt>Interpolation</dt><dd><p>Interpolation method to use for the volume objects and smoke simulation grids.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Linear<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Simple interpolation which gives good results for thin volumes.</p>
+</dd>
+<dt class="field-even">Cubic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Smoothed high-quality interpolation needed for more dense volumes, but slower.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesmaterialsettings-volume-step-rate">
+<dt>Step Rate <span class="guilabel">Biased</span></dt><dd><p>Adjust distance between volume shader samples for volume shaders.
+This is typically used to reduce the step size for procedural shaders that add more detail
+with procedural textures, when it is not captured by the default step size.
+Only enabled when <span class="menuselection">Render ‣ Volumes ‣ Biased</span> is enabled.
+See <a class="reference internal" href="?p=render/cycles/render_settings/volumes.html" data-mp="render/cycles/render_settings/volumes.html"><span class="doc">Volume Render Settings</span></a> for more information.</p>
+</dd>
+</dl>
+</section>
+</section>

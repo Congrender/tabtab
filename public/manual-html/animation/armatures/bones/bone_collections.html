@@ -1,0 +1,81 @@
+<section id="bone-collections">
+<span id="id1"></span><h1>Bone Collections</h1>
+<p><a class="reference internal" href="?p=glossary/index.html#term-Bone-Collection" data-mp="glossary/index.html"><span class="xref std std-term">Bone Collections</span></a> group the bones of an
+<a class="reference internal" href="?p=glossary/index.html#term-Armature" data-mp="glossary/index.html"><span class="xref std std-term">Armature</span></a> into named collections. The armature is the owner of these
+collections, so they are available in all modes. Bone Collections are identified
+by their name, which are unique within the Armature.
+Bone Collections can be nested inside other Bone Collections to create an organized hierarchy for complex rigs.</p>
+<p>In the text below, “collection” is understood to refer to “bone collection”;
+<a class="reference internal" href="?p=glossary/index.html#term-Collection" data-mp="glossary/index.html"><span class="xref std std-term">Scene Collections</span></a> are not described here.</p>
+<p>Bone Collections can be managed via <a class="reference internal" href="?p=animation/armatures/properties/bone_collections.html#bpy-types-bonecollection" data-mp="animation/armatures/properties/bone_collections.html"><span class="std std-ref">the Armature and Bone property panels</span></a>.</p>
+<section id="visibility">
+<h2>Visibility</h2>
+<p>Bone Collections can be shown &amp; hidden via the list in the Armature properties,
+as well as via the list in the Bone properties. Bone visibility is determined by
+the visibility of its collections, its own ‘solo’ and ‘hidden’ properties:</p>
+<ul class="simple">
+<li><p>If the bone itself is marked as ‘hidden’, it is invisible regardless of the
+bone collections.</p></li>
+<li><p>If a parent collection is hidden, child collections will also be hidden; same is true for soloed collections.</p></li>
+<li><p>A bone is visible when it is contained in any visible collection.</p></li>
+<li><p>If a collection is soloed, it will be visible regardless of the collection’s ‘hidden’ property.</p></li>
+<li><p>A bone that is not assigned to any bone collection is visible; otherwise it
+would be impossible to select it &amp; assign it to a collection.</p></li>
+</ul>
+</section>
+<section id="library-overrides">
+<span id="bone-collections-library-overrides"></span><h2>Library Overrides</h2>
+<p>Bone collections can be added using library overrides. For this to work, both
+the armature Object and the Armature itself need to be overridden.</p>
+<section id="limitations">
+<h3>Limitations</h3>
+<p>There are a few limitations when it comes to bone collections &amp; overrides:</p>
+<ul class="simple">
+<li><p>Only bone collections that are local to the current blend file can be edited.</p></li>
+<li><p>Bone collections that already existed on the linked-in Armature are read-only,
+and only their visibility can be toggled. Those visibility changes won’t be
+saved, though.</p></li>
+<li><p>Custom properties of overridden bone collections cannot be edited in the
+properties panel. Python access is fine; this is just a current limitation of
+Blender’s UI code.</p></li>
+</ul>
+</section>
+<section id="how-it-works">
+<h3>How It Works</h3>
+<p>Bone collections added via overrides are ‘anchored’ to the preceding
+collection, by name. Here is an example. The <em>italic</em> collections are defined on
+the linked Armature in <code class="docutils literal notranslate"><span class="pre">armature.blend</span></code>. The <strong>bold</strong> ones are added by
+overrides in <code class="docutils literal notranslate"><span class="pre">armature_shot_47.blend</span></code>.</p>
+<ul class="simple">
+<li><p><em>FK Controls</em></p></li>
+<li><p><em>IK Controls</em></p></li>
+<li><p><strong>Left Pinky</strong> (anchored to “IK Controls”)</p></li>
+<li><p><strong>Right Pinky</strong> (anchored to “Left Pinky”)</p></li>
+</ul>
+<p>Now if the Armature in <code class="docutils literal notranslate"><span class="pre">armature.blend</span></code> gets updated with two more collections
+it might look like this:</p>
+<ul class="simple">
+<li><p><em>FK Controls</em></p></li>
+<li><p><em>IK Controls</em></p></li>
+<li><p><em>Face Controls</em></p></li>
+<li><p><em>Face Detail Controls</em></p></li>
+</ul>
+<p>After reloading <code class="docutils literal notranslate"><span class="pre">armature_shot_47.blend</span></code>, it will look like this:</p>
+<ul class="simple">
+<li><p><em>FK Controls</em></p></li>
+<li><p><em>IK Controls</em></p></li>
+<li><p><strong>Left Pinky</strong> (still anchored to “IK Controls”)</p></li>
+<li><p><strong>Right Pinky</strong> (still anchored to “Left Pinky”)</p></li>
+<li><p><em>Face Controls</em></p></li>
+<li><p><em>Face Detail Controls</em></p></li>
+</ul>
+</section>
+</section>
+<section id="some-history">
+<span id="bpy-types-armature-layers"></span><h2>Some history</h2>
+<p>Bone Collections were introduced in Blender 4.0, as a replacement for armature
+layers and bone groups. Bone Collections are owned by the Armature, so they are
+available in all modes. To contrast, bone groups were stored on the object’s
+pose, and thus were not available in armature edit mode.</p>
+</section>
+</section>

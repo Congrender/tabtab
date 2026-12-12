@@ -1,0 +1,85 @@
+<section id="bokeh-blur-node">
+<span id="bpy-types-compositornodebokehblur"></span><span id="index-0"></span><h1>Bokeh Blur Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Bokeh Blur Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeBokehBlur.webp" />
+</figure>
+<p>The Bokeh Blur node generates a bokeh type blur similar to Defocus.
+Unlike defocus an in-focus region is defined in the Compositor.
+There is also more flexibility in the type of blur applied through
+the <a class="reference internal" href="?p=compositing/types/input/bokeh_image.html" data-mp="compositing/types/input/bokeh_image.html"><span class="doc">Bokeh Image</span></a> node.</p>
+<p>Several performance optimizations are also available such as calculation area restriction and masking.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Bokeh</dt><dd><p>This is an input for the <a class="reference internal" href="?p=compositing/types/input/bokeh_image.html" data-mp="compositing/types/input/bokeh_image.html"><span class="doc">Bokeh Image</span></a> node.</p>
+</dd>
+<dt>Size</dt><dd><p>The amount of blur, measured in pixels.
+Size can either be a single value across the entire image or a variable value controlled by an input image.</p>
+</dd>
+<dt>Bounding Box</dt><dd><p>This can be used with a <a class="reference internal" href="?p=compositing/types/mask/box_mask.html" data-mp="compositing/types/mask/box_mask.html"><span class="doc">Box Mask</span></a>
+matte node or with a <a class="reference internal" href="?p=compositing/types/input/mask.html" data-mp="compositing/types/input/mask.html"><span class="doc">Mask</span></a>
+input node to restrict the area of the image the blur is applied to. This could be helpful, for example,
+when developing a node system by allowing only a small area of the image to be filtered
+thus saving composite time each time adjustments are made.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>Three examples of how the size input may be used follow.</p>
+<p>An <a class="reference internal" href="?p=compositing/types/mask/id_mask.html" data-mp="compositing/types/mask/id_mask.html"><span class="doc">ID masked</span></a>
+alpha image can be used so that a background is blurred while foreground objects remain in focus.
+To prevent strange edges the <a class="reference internal" href="?p=compositing/types/filter/dilate_erode.html" data-mp="compositing/types/filter/dilate_erode.html"><span class="doc">Dilate Node</span></a> should be used.</p>
+<p>The Z pass can be visualized using a <a class="reference internal" href="?p=compositing/types/utilities/math/map_range.html" data-mp="compositing/types/utilities/math/map_range.html"><span class="doc">Map Range</span></a> node
+and a <a class="reference internal" href="?p=compositing/types/color/color_ramp.html" data-mp="compositing/types/color/color_ramp.html"><span class="doc">Color Ramp</span></a> node
+as described in <a class="reference internal" href="?p=compositing/types/input/scene/render_layers.html" data-mp="compositing/types/input/scene/render_layers.html"><span class="doc">Render Layers</span></a>.
+A <em>multiply</em> <a class="reference internal" href="?p=compositing/types/utilities/math/math.html" data-mp="compositing/types/utilities/math/math.html"><span class="doc">Math</span></a> node can be used following the color ramp
+so that a blur value greater than one is used for objects outside the focal range.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_bokeh-blur_example-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_bokeh-blur_example-1.png" style="width: 640px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Z pass used.</span></p>
+</figcaption>
+</figure>
+<p>A manually created grayscale image can be used to define the sharp and blurry areas of a preexisting image.
+Again, a Multiply Node can be used so that a blur value greater than one is used.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_bokeh-blur_example-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_bokeh-blur_example-2.png" style="width: 640px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Image used.</span></p>
+</figcaption>
+</figure>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_bokeh-blur_example-1-render.jpg" />
+<figcaption>
+<p><span class="caption-text">Z pass used.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_bokeh-blur_example-2-render.jpg" />
+<figcaption>
+<p><span class="caption-text">Image used.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

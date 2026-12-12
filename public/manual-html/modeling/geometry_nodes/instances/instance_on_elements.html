@@ -1,0 +1,101 @@
+<section id="instance-on-elements-node">
+<span id="index-0"></span><h1>Instance on Elements Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Instance on Elements node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeInstanceOnElements.webp" />
+</figure>
+<p>The <em>Instance on Elements</em> node creates instances of an object, collection, or geometry
+on selected elements of an input geometry.
+It can be used to distribute instances on points, edges, faces, or face corners,
+providing flexibility for procedural instancing workflows.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The geometry on which to create instances.</p>
+</dd>
+<dt>Instance On</dt><dd><p>The geometry element type to instance on.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Points<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instances are created at the location of each point.</p>
+</dd>
+<dt class="field-even">Edges<span class="colon">:</span></dt>
+<dd class="field-even"><p>Instances are placed along edges.</p>
+</dd>
+<dt class="field-odd">Faces<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instances are placed on the surface of each face.</p>
+</dd>
+<dt class="field-even">Corners<span class="colon">:</span></dt>
+<dd class="field-even"><p>Instances are created at each face corner (vertex per face).</p>
+</dd>
+</dl>
+</dd>
+<dt>Mask</dt><dd><p>A selection controlling which elements are used for instancing.
+Floating-point values between 0 and 1 are treated as probabilistic selections,
+resulting in a random subset of elements being used.</p>
+</dd>
+<dt>Input Type</dt><dd><p>Defines how the instance geometry input is provided.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Data-Block<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Instances are created from an object or collection data-block.</p>
+</dd>
+<dt class="field-even">Geometry<span class="colon">:</span></dt>
+<dd class="field-even"><p>Instances are created from input geometry provided to the node.</p>
+</dd>
+</dl>
+</dd>
+<dt>Instance Type <span class="guilabel">Data-Block</span></dt><dd><p>When using <em>Data-Block</em> input, determines whether to instance an <em>Object</em> or a <em>Collection</em>.</p>
+</dd>
+<dt>Object / Collection <span class="guilabel">Data-Block</span></dt><dd><p>The specific object or collection to instance when using <em>Data-Block</em> input mode.</p>
+</dd>
+<dt>Instance <span class="guilabel">Geometry</span></dt><dd><p>The geometry to instance when using <em>Geometry</em> input mode.</p>
+</dd>
+<dt>Realize Instances</dt><dd><p>Converts all instances into real geometry, producing a single combined geometry output.
+This can be required for some subsequent geometry operations or modifiers.</p>
+</dd>
+<dt>Keep Surface</dt><dd><p>Keeps the underlying surface used for instancing, rather than outputting only the instances.</p>
+</dd>
+<dt>Seed</dt><dd><p>Random seed value used to vary random selections or random instance indexing.</p>
+</dd>
+</dl>
+<section id="pick-instance-data-block-collection">
+<h3>Pick Instance <span class="guilabel">Data-Block</span> <span class="guilabel">Collection</span></h3>
+<p>When instancing from a collection, this option enables random or controlled selection
+of which child object to instance per element.</p>
+<dl class="simple">
+<dt>Instance Index</dt><dd><p>Determines how a child instance is chosen from the collection.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Random<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Picks a random object from the collection for each element.</p>
+</dd>
+<dt class="field-even">Sequence<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cycles through objects in collection order.</p>
+</dd>
+<dt class="field-odd">Input<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the value from the <em>Instance Index</em> input socket.</p>
+</dd>
+</dl>
+</dd>
+<dt>Instance Index <span class="guilabel">Input</span></dt><dd><p>Specifies the index of the object in the collection to be instanced,
+used when the <em>Instance Index</em> method is set to <em>Input</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="transform">
+<h3>Transform</h3>
+<dl class="simple">
+<dt>Surface Offset</dt><dd><p>Moves instances along the element normal, offsetting them from the surface.</p>
+</dd>
+<dt>Align Rotation</dt><dd><p>Aligns instance rotation to the orientation of the geometry element (e.g., normal direction).</p>
+</dd>
+<dt>Scale</dt><dd><p>Controls the uniform or per-axis scaling of instances.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The resulting geometry containing all instances created on the selected elements.</p>
+</dd>
+</dl>
+</section>
+</section>

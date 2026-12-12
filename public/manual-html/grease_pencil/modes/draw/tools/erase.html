@@ -1,0 +1,220 @@
+<section id="erase-tool">
+<span id="tool-grease-pencil-draw-erase"></span><h1>Erase Tool</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Draw Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Brush</span></p>
+</dd>
+</dl>
+</div>
+<p>The Erase tool erases already drawn strokes.</p>
+<p>The Erase tool uses any of the Grease Pencil <em>Erase</em> draw mode brushes.
+Activating a brush from an asset shelf or brush selector will also activate this tool for convenience.</p>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<section id="brush-asset">
+<h3>Brush Asset</h3>
+<p>The asset selector can be used to open a pop-up asset browser to select the active brush asset for the tool.</p>
+<p>See <a class="reference internal" href="?p=sculpt_paint/brush/brush_management.html#brush-management-utility-operators" data-mp="sculpt_paint/brush/brush_management.html"><span class="std std-ref">Asset Operators</span></a> for more information.</p>
+</section>
+<section id="brush-settings">
+<h3>Brush Settings</h3>
+<dl>
+<dt>Size</dt><dd><p>This option controls the size of the brush, measured in pixels.
+<kbd class="kbd docutils literal notranslate">F</kbd> allows you to change the brush size interactively by
+dragging the mouse from left to right and then <kbd class="kbd docutils literal notranslate">LMB</kbd> to accept.
+Meanwhile the texture of the brush will be visible inside the circle.
+You can also enter the size numerically with the number keys.</p>
+<p>The size can be decreased/increased using <kbd class="kbd docutils literal notranslate">[</kbd> and <kbd class="kbd docutils literal notranslate">]</kbd> respectively.</p>
+<dl>
+<dt><span class="bl-icons-stylus_pressure"></span> (Size Pressure)</dt><dd><p>Adjusts the size based on the stylus pressure when using a <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-tablet" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Graphics Tablet</span></a>.</p>
+</dd>
+<dt><span class="bl-icons-brushes_all"></span> (Use Unified Size)</dt><dd><p>Use the shared brush <em>Size</em> value for this brush.</p>
+</dd>
+<dt><span class="bl-icons-rightarrow"></span> / <span class="bl-icons-downarrow_hlt"></span> (Expand/Collapse)</dt><dd><p>Show or hide the customizable pressure curve.</p>
+<dl>
+<dt>Custom Curve</dt><dd><p>By default this is a straight line with positive slope such that
+increased pressure results in a larger brush size.</p>
+<p>For the curve controls see: <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>Strength</dt><dd><p>For painting brushes the <em>Strength</em> defines the maximum effect of each brush stroke.
+For example, higher values cause a <em>Paint</em> brush to give each stroke a higher opacity.
+The opacity is never stronger than the set <em>Strength</em>,
+no matter how often the same surface is painted during the same stroke.</p>
+<p>For sculpting brushes on the other hand the <em>Strength</em> relates to how strong each step of the stroke is,
+resulting in a slower/faster buildup towards the full brush effect during the stroke.</p>
+<p>You can change the brush strength interactively by pressing <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">F</kbd>
+and then moving the brush and then <kbd class="kbd docutils literal notranslate">LMB</kbd>.
+You can also enter the strength numerically with the number keys.</p>
+<dl>
+<dt><span class="bl-icons-stylus_pressure"></span> (Strength Pressure)</dt><dd><p>Adjusts the strength based on the stylus pressure when using a <a class="reference internal" href="?p=getting_started/configuration/hardware.html#hardware-tablet" data-mp="getting_started/configuration/hardware.html"><span class="std std-ref">Graphics Tablet</span></a>.</p>
+</dd>
+<dt><span class="bl-icons-brushes_all"></span> (Use Unified Strength)</dt><dd><p>Use the shared brush <em>Strength</em> value for this brush.</p>
+</dd>
+<dt><span class="bl-icons-rightarrow"></span> / <span class="bl-icons-downarrow_hlt"></span> (Expand/Collapse)</dt><dd><p>Show or hide the customizable pressure curve.</p>
+<dl>
+<dt>Custom Curve</dt><dd><p>By default this is a straight line with positive slope such that
+increased pressure results in a stronger brush deformation.</p>
+<p>For the curve controls see: <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brushgpencilsettings-eraser-mode">
+<dt>Mode</dt><dd><p>Determines how the erase tool behaves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Dissolve<span class="colon">:</span></dt>
+<dd class="field-odd"><p>To simulate a raster type eraser, this eraser type
+affects the strength and thickness of the strokes before actually delete a point.</p>
+</dd>
+<dt class="field-even">Point<span class="colon">:</span></dt>
+<dd class="field-even"><p>Delete one point at a time.</p>
+</dd>
+<dt class="field-odd">Stroke<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Delete an entire stroke.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="cursor">
+<h4>Cursor</h4>
+<p>The cursor can be disabled by toggling the checkbox in the <em>Cursor</em> pop-over menu.</p>
+</section>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<section id="selecting-a-brush">
+<h3>Selecting a Brush</h3>
+<p>In the Tool Settings select the brush to use with the tool.
+The Erase tool uses <a class="reference internal" href="?p=grease_pencil/modes/draw/brushes/index.html#grease-pencil-draw-brushes-erase" data-mp="grease_pencil/modes/draw/brushes/index.html"><span class="std std-ref">Erase Brush</span></a> types (soft, point and stroke).</p>
+</section>
+<section id="dissolve-erasing">
+<h3>Dissolve Erasing</h3>
+<ul class="simple">
+<li><p>Select an erase brush of type Soft/Hard.</p></li>
+<li><p>Adjust brush settings.</p></li>
+<li><p>Click and hold <kbd class="kbd docutils literal notranslate">LMB</kbd> or use the <kbd class="kbd docutils literal notranslate">Pen</kbd> tip to delete strokes on the viewport.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_soft-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_soft-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_soft-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_soft-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The eraser affect the transparency of the strokes.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_soft-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_soft-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Final result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="point-erasing">
+<h3>Point Erasing</h3>
+<ul class="simple">
+<li><p>Select an erase brush of type Point.</p></li>
+<li><p>Adjust brush settings.</p></li>
+<li><p>Click and hold <kbd class="kbd docutils literal notranslate">LMB</kbd> or use the <kbd class="kbd docutils literal notranslate">Pen</kbd> tip to delete strokes on the viewport.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_point-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_point-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_point-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_point-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The eraser delete one point at a time.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_point-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_point-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Final result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="stroke-erasing">
+<h3>Stroke Erasing</h3>
+<ul class="simple">
+<li><p>Select an erase brush of type Stroke.</p></li>
+<li><p>Adjust brush settings.</p></li>
+<li><p>Click and hold <kbd class="kbd docutils literal notranslate">LMB</kbd> or use the <kbd class="kbd docutils literal notranslate">Pen</kbd> tip to delete strokes on the viewport.</p></li>
+</ul>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_stroke-01.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_stroke-01.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Original drawing.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_stroke-02.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_stroke-02.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The eraser delete one stroke at a time.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_stroke-03.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_modes_draw_tools_erase_stroke-03.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Final result.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>

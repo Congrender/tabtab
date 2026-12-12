@@ -1,0 +1,56 @@
+<section id="curve-to-mesh-node">
+<span id="bpy-types-geometrynodecurvetomesh"></span><span id="index-0"></span><h1>Curve to Mesh Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="The Curve to Mesh node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeCurveToMesh.webp" />
+</figure>
+<p>The <em>Curve to Mesh</em> node converts the splines of a curve into a mesh.
+A profile curve can optionally be provided to define the cross-section of the
+generated mesh. Without a profile, each spline is converted into a chain of edges.</p>
+<p>Attributes from the input curves are transferred to the resulting mesh.
+Attributes that are built-in on meshes but not curves, such as <code class="docutils literal notranslate"><span class="pre">sharp_face</span></code>,
+are transferred to the appropriate mesh domain.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The output mesh can have <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#geometry-nodes-builtin-attributes" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">sharp edges</span></a>
+generated automatically from the profile curve. If a spline in the profile
+curve is a Bézier spline and any of its control points use <em>Free</em> or <em>Vector</em>
+handles, the corresponding edges of the generated mesh are marked sharp.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Curve</dt><dd><p>The curve geometry to convert to a mesh.
+Non-curve components are ignored.</p>
+</dd>
+<dt>Profile Curve</dt><dd><p>The cross-section to extrude along each spline of the input <em>Curve</em>.</p>
+<p>When no profile is provided, each spline is converted into a chain of edges.</p>
+</dd>
+<dt>Scale</dt><dd><p>Scales the profile at each point of the input curve.</p>
+</dd>
+<dt>Fill Caps</dt><dd><p>Fills the ends of the generated mesh with n-gons when the corresponding
+profile spline is cyclic.</p>
+<p>The resulting mesh is <a class="reference internal" href="?p=glossary/index.html#term-Manifold" data-mp="glossary/index.html"><span class="xref std std-term">Manifold</span></a>, with each cap connected directly to
+the existing boundary edges.</p>
+</dd>
+</dl>
+<section id="miter-scale">
+<h3>Miter Scale</h3>
+<p>Controls how the profile is scaled around sharp turns in the input curve.
+The profile is stretched along the direction of the turn to maintain a more
+consistent apparent width around corners.</p>
+<dl class="simple">
+<dt>Limit</dt><dd><p>Limits the amount of miter scaling at sharp corners. When the corner angle
+reaches the specified limit, the scale stops increasing, preventing
+excessively long geometry at very sharp turns.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>The generated mesh geometry.</p>
+</dd>
+</dl>
+</section>
+</section>

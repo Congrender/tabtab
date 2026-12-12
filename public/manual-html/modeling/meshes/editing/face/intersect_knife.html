@@ -1,0 +1,122 @@
+<section id="intersect-knife">
+<span id="bpy-ops-mesh-intersect"></span><h1>Intersect (Knife)</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Face ‣ Intersect (Knife)</span></p>
+</dd>
+</dl>
+</div>
+<p>Creates new edges along the lines where faces intersect.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_intersect-knife_before.png" />
+<figcaption>
+<p><span class="caption-text">Before intersect.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_intersect-knife_after.png" />
+<figcaption>
+<p><span class="caption-text">After intersect.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="?p=modeling/meshes/editing/face/intersect_boolean.html" data-mp="modeling/meshes/editing/face/intersect_boolean.html"><span class="doc">Intersect (Boolean)</span></a> in <em>Union</em> mode doesn’t
+just create intersection edges, but also removes faces that end up enclosed in a volume.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Source</dt><dd><dl class="simple">
+<dt>Self Intersect</dt><dd><p>Intersect selected faces with other selected faces.</p>
+</dd>
+<dt>Selected/Unselected</dt><dd><p>Intersect selected faces with unselected faces.</p>
+</dd>
+</dl>
+</dd>
+<dt>Separate Mode</dt><dd><p>Whether to disconnect faces from each other after edge creation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Disconnect all faces at each intersection edge.</p>
+</dd>
+<dt class="field-even">Cut<span class="colon">:</span></dt>
+<dd class="field-even"><p>If <em>Source</em> is set to <em>Selected/Unselected</em>, only disconnect the selected faces
+from the unselected ones. Otherwise, this option does the same as <em>All</em>.</p>
+</dd>
+<dt class="field-odd">Merge<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Connect all faces at each intersection edge.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_intersect-knife_separate-all.png" />
+<figcaption>
+<p><span class="caption-text">Separate All: the cylinder and the plane stay separate and are each split in two.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_intersect-knife_separate-cut.png" />
+<figcaption>
+<p><span class="caption-text">Separate Cut: the cylinder and the plane stay separate.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_face_intersect-knife_separate-merge.png" />
+<figcaption>
+<p><span class="caption-text">Merge: the cylinder and the plane are connected to each other.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl>
+<dt>Solver</dt><dd><p>Algorithm used to calculate the intersections.</p>
+<dl>
+<dt>Float</dt><dd><p>Uses a simple solver which offers good performance but lacks support for overlapping geometry.</p>
+<dl>
+<dt>Merge Threshold</dt><dd><p>Tolerance for close faces to be considered touching.
+It may be useful to increase this when some intersections aren’t detected that should be and
+when extra geometry is being created because edges aren’t detected as overlapping.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A threshold approaching the size of faces may cause very slow calculation.
+In general, keep this value small.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt>Exact</dt><dd><p>Uses a complex solver which offers the best results and has full
+support for overlapping geometry, but is much slower.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

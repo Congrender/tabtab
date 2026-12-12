@@ -1,0 +1,123 @@
+<section id="fresnel-node">
+<span id="bpy-types-shadernodefresnel"></span><h1>Fresnel Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Fresnel Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeFresnel.webp" />
+</figure>
+<p>The <em>Fresnel</em> (or <em>Dielectric Fresnel</em>) node computes the proportion of light reflected
+off a surface at a given viewing angle, based on the index of refraction (<a class="reference internal" href="?p=glossary/index.html#term-IOR" data-mp="glossary/index.html"><span class="xref std std-term">IOR</span></a>).
+At grazing angles, more light is reflected than at a direct view —
+matching real-world behavior where windows and water appear more reflective at the edges.
+The output weight ranges from 0.0 to 1.0 and is used as a blend factor in a <em>Mix Shader</em> node.</p>
+<p>This node provides a direct IOR input, which determines the strength of the Fresnel effect.
+For cases where adjusting the IOR is not critical or where a simpler 0.0–1.0 value range is preferred,
+consider the <em>Fresnel</em> output of the <a class="reference internal" href="?p=render/shader_nodes/input/layer_weight.html" data-mp="render/shader_nodes/input/layer_weight.html"><span class="doc">Layer Weight Node</span></a>,
+which maps a <em>Blend</em> value of 0.5 to an IOR of 1.5 and offers a more convenient input range.</p>
+<p>The most common use is mixing between two shaders — for example, a glossy refraction shader
+and a glossy reflection shader to create glass, or a diffuse base shader and a glossy coating
+shader to create plastic. At grazing angles the glossy coating or reflection dominates;
+straight-on, the diffuse base or refraction shows through.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>IOR</dt><dd><p>Index of refraction (<a class="reference internal" href="?p=glossary/index.html#term-IOR" data-mp="glossary/index.html"><span class="xref std std-term">IOR</span></a>) of the material. Controls how strong the Fresnel
+effect appears. Common IOR values:</p>
+<ul class="simple">
+<li><p>1.00 : Air</p></li>
+<li><p>1.33 : Water</p></li>
+<li><p>1.50 : Typical glass / standard plastic</p></li>
+<li><p>1.52 : Window glass (float glass)</p></li>
+<li><p>1.77 : Sapphire</p></li>
+<li><p>2.42 : Diamond</p></li>
+</ul>
+<p>Higher values produce stronger reflection at edges.
+Lower values make the reflection visible over a wider range of viewing angles.</p>
+</dd>
+<dt>Normal</dt><dd><p>Optional input for a bump or normal map. When connected, the surface angle
+at each point is modified by the bump/normal detail before computing the Fresnel weight.
+This makes the reflection pattern respond to surface texture, adding realism
+to materials with visible surface detail.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>This node has no properties.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Fresnel weight in the range 0.0 to 1.0. At normal incidence (head-on view)
+the output reaches its minimum; at grazing angles it reaches 1.0 (maximum reflection).
+For a typical IOR of 1.5, the minimum value at normal incidence is approximately 0.04,
+corresponding to the ~4% reflection that even glass has when viewed straight-on.
+Use this as the <em>Fac</em> input of a <em>Mix Shader</em> node to blend between two shaders.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<section id="glass-material-refraction-reflection">
+<h3>Glass Material (Refraction + Reflection)</h3>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_input_fresnel_example-glass.png" />
+<figcaption>
+<p><span class="caption-text">Glass material: the checkerboard floor is visible through the center (refraction),
+while the edges show strong reflection.</span></p>
+</figcaption>
+</figure>
+<p>A classic glass setup using the Fresnel node:</p>
+<ul class="simple">
+<li><p>Connect the <em>Fresnel</em> node’s <em>Factor</em> to the <em>Fac</em> of a <em>Mix Shader</em> node.</p></li>
+<li><p>Connect a <em>Glossy BSDF</em> (with roughness near 0.0) to the first shader input (refraction).</p></li>
+<li><p>Connect a second <em>Glossy BSDF</em> (also low roughness) to the second shader input (reflection).</p></li>
+<li><p>Set <em>IOR</em> to 1.5 for typical glass. At grazing angles, the reflection dominates;
+looking straight through, the refraction shows.</p></li>
+<li><p>Note: in modern Blender, a <em>Glass BSDF</em> or <em>Principled BSDF</em> with <em>Transmission</em>
+handles glass more conveniently. This manual setup is shown to illustrate
+how Fresnel-driven mixing works and can be applied to custom effects.</p></li>
+</ul>
+</section>
+<section id="plastic-with-glossy-coating">
+<h3>Plastic with Glossy Coating</h3>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_input_fresnel_example-plastic.png" />
+<figcaption>
+<p><span class="caption-text">Plastic material: the diffuse base color shows straight-on, while the glossy
+coating reflects the environment at the edges.</span></p>
+</figcaption>
+</figure>
+<p>Create plastic or clear-coated materials by mixing a diffuse base with a glossy top layer:</p>
+<ul class="simple">
+<li><p>Connect the <em>Factor</em> output to the <em>Fac</em> of a <em>Mix Shader</em> node.</p></li>
+<li><p>Connect a <em>Diffuse BSDF</em> to the first shader input (the base material).</p></li>
+<li><p>Connect a <em>Glossy BSDF</em> to the second shader input (the coating).</p></li>
+<li><p>Set <em>IOR</em> to 1.5 for standard plastic. At edges, the glossy coating reflects the environment;
+straight-on, the diffuse color shows through.</p></li>
+<li><p>Adjust the <em>Glossy BSDF</em> roughness to control the sharpness of reflections.</p></li>
+</ul>
+</section>
+<section id="environment-map-reflection">
+<h3>Environment Map Reflection</h3>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_input_fresnel_example-environment.png" />
+<figcaption>
+<p><span class="caption-text">Environment map reflection: the checker pattern of the environment texture is
+reflected at the edges of the sphere, while the center stays diffuse.</span></p>
+</figcaption>
+</figure>
+<p>Use the Fresnel weight to control the strength of an environment map:</p>
+<ul class="simple">
+<li><p>Connect the <em>Factor</em> output to the <em>Fac</em> of a <em>Mix Shader</em> node.</p></li>
+<li><p>Connect a <em>Diffuse BSDF</em> to the first shader input.</p></li>
+<li><p>Connect a <em>Glossy BSDF</em> (with low roughness) to the second shader input,
+with an <em>Environment Texture</em> driving its color.</p></li>
+<li><p>For a simple non-physical glow, an <em>Emission</em> shader can also be used.</p></li>
+<li><p>Lower the <em>IOR</em> (e.g. 0.9) to widen the reflective band and make the
+environment map more prominent across the surface.</p></li>
+<li><p>At edges, the environment is strongly visible, simulating a reflective coating.</p></li>
+<li><p>This creates a non-destructive way to add edge reflections without altering
+the base material.</p></li>
+</ul>
+</section>
+</section>
+</section>

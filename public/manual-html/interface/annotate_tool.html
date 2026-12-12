@@ -1,0 +1,119 @@
+<section id="annotations">
+<span id="bpy-ops-gpencil-annotate"></span><h1>Annotations</h1>
+<p>The annotation tool is available in multiple editors.
+It can be used to add notes to e.g. 3D objects or node setups.
+The arrow in the screenshot below is an annotation.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_annotate-tool_node-editor.png" />
+<figcaption>
+<p><span class="caption-text">Annotations tool in a node editor.</span></p>
+</figcaption>
+</figure>
+<section id="annotation-tools">
+<span id="tool-annotate"></span><h2>Annotation Tools</h2>
+<p>The annotation tool can be activated in the Toolbar and has the following sub-tools:</p>
+<dl class="simple" id="tool-annotate-freehand">
+<dt>Annotate</dt><dd><p>Draw free-hand strokes in the main area.</p>
+</dd>
+</dl>
+<dl class="simple" id="tool-annotate-line">
+<dt>Annotate Line</dt><dd><p>Click and drag to create a line.
+Optionally, you can select the arrow style for the start and end of the line.</p>
+</dd>
+</dl>
+<dl class="simple" id="tool-annotate-polygon">
+<dt>Annotate Polygon</dt><dd><p>Click multiple times to create multiple connected lines, then press <kbd class="kbd docutils literal notranslate">Return</kbd> or <kbd class="kbd docutils literal notranslate">Esc</kbd> to confirm.</p>
+</dd>
+</dl>
+<dl class="simple" id="tool-annotate-eraser">
+<dt>Annotate Eraser</dt><dd><p>Click and drag to remove lines.
+The eraser has a <em>Radius</em> setting found in <span class="menuselection">Tool Settings</span>.</p>
+</dd>
+</dl>
+</section>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<section id="common">
+<h3>Common</h3>
+<dl class="simple">
+<dt>Color</dt><dd><p>Adjust the color of existing and new strokes.</p>
+</dd>
+<dt>Annotation Layer</dt><dd><p>A pop-over menu, showing the name of the current layer, to access the <a class="reference internal" href="#annotation-layers">Annotation Layers</a>.</p>
+</dd>
+</dl>
+<span id="bpy-types-toolsettings-annotation-stroke-placement-view3d"></span><dl class="simple" id="bpy-types-toolsettings-annotation-stroke-placement-view2d">
+<dt>Placement</dt><dd><p>Determines where the annotations are drawn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">3D Cursor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only available in the 3D Viewport. The new annotations become part of the 3D scene;
+they’re drawn on an imaginary plane that goes through the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a>
+and is aligned to your view.</p>
+</dd>
+<dt class="field-even">Surface<span class="colon">:</span></dt>
+<dd class="field-even"><p>Only available in the 3D Viewport. The new annotations become part of the 3D scene;
+they’re drawn onto the surface of the object under the mouse. If there is no surface,
+you get the same behavior as <em>3D Cursor</em>.</p>
+</dd>
+<dt class="field-odd">Image<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Only available in 2D editors such as the <a class="reference internal" href="?p=editors/image/introduction.html" data-mp="editors/image/introduction.html"><span class="doc">Image Editor</span></a>.
+The annotations become part of the 2D space, meaning their position and size change as you
+pan and zoom in the editor.</p>
+</dd>
+<dt class="field-even">View<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new annotations are 2D and get stuck to the screen. They keep the same position,
+rotation and size no matter how you pan, orbit or zoom in the editor.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-toolsettings-use-annotation-stroke-endpoints">
+<dt>Only End Points <span class="guilabel">Surface Placement</span></dt><dd><p>Only use the first and last parts of the stroke for snapping.</p>
+</dd>
+</dl>
+<dl id="bpy-types-toolsettings-use-annotation-project-only-selected">
+<dt>Project Onto Selected <span class="guilabel">Surface Placement</span></dt><dd><p>Only project the strokes onto selected objects.</p>
+</dd>
+<dt>Stabilize Stroke</dt><dd><p>Helps to reduce jitter of the strokes while drawing by delaying and correcting the location of points.</p>
+<dl class="simple">
+<dt>Radius</dt><dd><p>Minimum distance from the last point before the stroke continues.</p>
+</dd>
+<dt>Factor</dt><dd><p>A smooth factor, where higher values result in smoother strokes
+but the drawing sensation feels like as if you were pulling the stroke.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="annotate-line">
+<h3>Annotate Line</h3>
+<dl class="simple">
+<dt>Style Start, End</dt><dd><p>The decoration to use at the beginning or end of the line segment.
+This can be used for example to create arrows to point out specific details in a scene.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="annotation-layers">
+<span id="bpy-types-annotationlayer"></span><h2>Annotation Layers</h2>
+<p>When the annotation tool is enabled, the settings for managing multiple layers
+can be found in the <span class="menuselection">Sidebar ‣ View ‣ Annotations</span> panel.</p>
+<dl class="simple" id="bpy-types-annotationlayer-annotation-opacity">
+<dt>Opacity</dt><dd><p>Adjusts the opacity of existing and new strokes.</p>
+</dd>
+<dt>Thickness</dt><dd><p>Adjusts the thickness of existing and new strokes.</p>
+</dd>
+</dl>
+<section id="onion-skin">
+<span id="bpy-types-annotationlayer-use-annotation-onion-skinning"></span><h3>Onion Skin</h3>
+<p>Shows a ghosted image of strokes made in frames before and after the current frame.
+Onion skinning only works in the 3D Viewport and Sequencer.
+See the Grease Pencil documentation for an explanation of
+<a class="reference internal" href="?p=grease_pencil/properties/onion_skinning.html" data-mp="grease_pencil/properties/onion_skinning.html"><span class="doc">Onion Skinning</span></a>.</p>
+<span id="bpy-types-annotationlayer-annotation-onion-after-color"></span><span id="bpy-types-annotationlayer-annotation-onion-before-range"></span><span id="bpy-types-annotationlayer-annotation-onion-before-color"></span><dl class="simple" id="bpy-types-annotationlayer-annotation-onion-after-range">
+<dt>Before/After</dt><dd><p>Color to use before and after the current frame on ghost frames.
+The number defines how many frames to show before and after the current frame.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

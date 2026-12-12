@@ -1,0 +1,56 @@
+<section id="spline-parameter-node">
+<span id="bpy-types-geometrynodesplineparameter"></span><span id="index-0"></span><h1>Spline Parameter Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Spline Parameter node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSplineParameter.webp" />
+</figure>
+<p>The <em>Spline Parameter</em> node outputs how far along each spline a control point is.
+The <em>Factor</em> output is different from dividing the index by the total number of control points,
+because the control points might not be equally spaced along the curve.</p>
+<p>The first value is zero, so the output corresponds to the length at the control point rather than
+including the length of the following segment.</p>
+<p>When used on the spline domain, the node outputs the portion of the total length of the curve (including
+all splines) has been traversed at the start of each spline. The order of the curve’s splines is visible
+in the <a class="reference internal" href="?p=editors/spreadsheet.html" data-mp="editors/spreadsheet.html"><span class="doc">Spreadsheet Editor</span></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>For NURBS and Bézier spline curves, keep in mind that the value retrieved from this node is
+the value at every control point, which may not correspond to the visible <em>evaluated</em> points.
+For NURBS splines the difference may be even more pronounced and the result may not be as expected.
+A <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/resample_curve.html" data-mp="modeling/geometry_nodes/curve/operations/resample_curve.html"><span class="doc">Resample Curve Node</span></a> node can be used to create a poly spline,
+where there is a control point for every evaluated point.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the <em>Length</em> is zero, the <em>Factor</em> is arbitrary. In this case the result is
+exceptionally calculated dividing the index by the total number of control points or curves.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no inputs.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>When the node is used on the point domain, the value is the portion of the spline’s
+total length at each control point. On the spline domain it is the portion of the
+curve’s total length at the start of the spline.</p>
+</dd>
+<dt>Length</dt><dd><p>When the node is used on the point domain, the value is the distance along the spline to each
+control point. On the spline domain it is the length along the entire curve at the start
+of the spline.</p>
+</dd>
+<dt>Index</dt><dd><p>Each control point’s index on its spline. This is different from the output of the
+<a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/input_index.html" data-mp="modeling/geometry_nodes/geometry/read/input_index.html"><span class="doc">index node</span></a>, which also counts the
+control points in all previous splines.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_curve_curve-parameter_example.png" />
+</figure>
+<p>The parameter used to control the radius of the curve.
+The beginning of the spline has a radius of 0, the end has a radius of 1.</p>
+</section>
+</section>

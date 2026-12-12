@@ -1,0 +1,86 @@
+<section id="hook-modifier">
+<span id="bpy-types-hookmodifier"></span><span id="index-0"></span><h1>Hook Modifier</h1>
+<p>The <em>Hook</em> modifier is used to deform a mesh, curve or lattice using another object
+(usually an empty or a bone but it can be any object).
+As an object specified as hook moves, it pulls vertices or control points from the geometry with it.
+You can think of it as animated
+<a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a>.</p>
+<p>While hooks do not give you the fine control over vertices movement that shape keys do,
+they have the advantage that you can select vertices directly for manipulation.</p>
+<p>To assign selected vertices (in Edit Mode) you can use the <em>Assign</em> button on the modifier panel
+or use the <a class="reference internal" href="?p=modeling/meshes/editing/vertex/hooks.html#bpy-ops-object-hook-add-selob" data-mp="modeling/meshes/editing/vertex/hooks.html"><span class="std std-ref">Add Hook</span></a> menu.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_hooks_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_hooks_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Hook modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Object</dt><dd><p>The name of the object to hook vertices to.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>Allows you to define the influence per vertex.</p>
+<p>Useful when you want something other than a spherical field of influence.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+<dt>Strength</dt><dd><p>Adjust this hooks influence on the vertices, were (0.0 to 1.0) (no change to fully follows the hook).</p>
+<p>Since multiple hooks can work on the same vertices, you can weight the influence of a hook using this property.</p>
+</dd>
+</dl>
+<p>The following settings are only available in Edit Mode:</p>
+<dl class="simple" id="bpy-ops-object-hook-reset">
+<dt>Reset</dt><dd><p>Recalculate and clear the offset transform of the hook.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-hook-recenter">
+<dt>Recenter</dt><dd><p>Set the hook center to the 3D cursor position.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-hook-select">
+<dt>Select</dt><dd><p>Select the vertices affected by this hook.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-object-hook-assign">
+<dt>Assign</dt><dd><p>Assigns selected vertices to this hook.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The Hook Modifier stores vertex indices from the original mesh to determine what to affect.
+This means that modifiers that generate geometry, like <em>Subdivision Surface</em>,
+should always be put <strong>after</strong> the <em>Hook</em> one in the stack.
+Otherwise, the generated geometry will be left out of the hook’s influence.</p>
+</div>
+<section id="falloff">
+<h3>Falloff</h3>
+<dl>
+<dt>Type</dt><dd><p>This can be used to adjust the kind of influence curve that the hook has on the mesh.
+You can also define a custom curve to get a much higher level of control.</p>
+</dd>
+<dt>Radius</dt><dd><p>The size of the hooks influence.</p>
+</dd>
+<dt>Uniform Falloff</dt><dd><p>This setting is useful when using hooks on scaled objects,
+especially in cases where non-uniform scale would stretch the result of the hook.</p>
+<p>This is especially useful for lattices, where it is common to use non-uniform scaling.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_hooks_example.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_hooks_example.png" style="width: 460px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Empty used as Hook to deform a subdivided cube.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

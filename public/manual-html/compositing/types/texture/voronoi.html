@@ -1,0 +1,434 @@
+<section id="voronoi-texture-node">
+<span id="index-0"></span><h1>Voronoi Texture Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Voronoi Texture Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeTexVoronoi.webp" />
+</figure>
+<p>The <em>Voronoi Texture</em> node evaluates a <a class="reference external" href="https://en.wikipedia.org/wiki/Worley_noise" target="_blank" rel="noopener">Worley Noise</a> at
+the input texture coordinates.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>The inputs are dynamic, they become available if needed depending on the node properties.</p>
+<dl>
+<dt>Vector</dt><dd><p>Texture coordinate to evaluate the noise at;
+defaults to <em>Generated</em> texture coordinates if the socket is left unconnected.</p>
+</dd>
+<dt>W</dt><dd><p>Texture coordinate to evaluate the noise at.</p>
+</dd>
+<dt>Scale</dt><dd><p>Scale of the noise.</p>
+</dd>
+<dt>Detail</dt><dd><p>Number of noise octaves.
+The fractional part of the input is multiplied by the magnitude of the highest octave.
+Higher number of octaves corresponds to a higher evaluation time.</p>
+</dd>
+<dt>Roughness</dt><dd><p>Blend between a smoother noise pattern, and rougher with sharper peaks.</p>
+</dd>
+<dt>Lacunarity</dt><dd><p>The difference between the scale of each two consecutive octaves.
+Larger values corresponds to larger scale for higher octaves.</p>
+</dd>
+<dt>Smoothness</dt><dd><p>The smoothness of the noise.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-distance-zero.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-distance-quarter.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 0.25.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-distance-half.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-distance-one.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-color-zero.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-color-quarter.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 0.25.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-color-half.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-color-one.png" />
+<figcaption>
+<p><span class="caption-text">Smoothness: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Exponent</dt><dd><p>Exponent of the Minkowski distance metric.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-half.png" />
+<figcaption>
+<p><span class="caption-text">Exponent: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-one.png" />
+<figcaption>
+<p><span class="caption-text">Exponent: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-two.png" />
+<figcaption>
+<p><span class="caption-text">Exponent: 2.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-32.png" />
+<figcaption>
+<p><span class="caption-text">Exponent: 32.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Randomness</dt><dd><p>The randomness of the noise.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_randomness-one.png" />
+<figcaption>
+<p><span class="caption-text">Randomness: 1.0.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_randomness-half.png" />
+<figcaption>
+<p><span class="caption-text">Randomness: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_randomness-quarter.png" />
+<figcaption>
+<p><span class="caption-text">Randomness: 0.25.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_randomness-zero.png" />
+<figcaption>
+<p><span class="caption-text">Randomness: 0.0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Dimensions</dt><dd><p>The dimensions of the space to evaluate the noise in.</p>
+<dl class="field-list simple">
+<dt class="field-odd">1D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Evaluate the noise in 1D space at the input W.</p>
+</dd>
+<dt class="field-even">2D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluate the noise in 2D space at the input Vector. The Z component is ignored.</p>
+</dd>
+<dt class="field-odd">3D<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Evaluate the noise in 3D space at the input Vector.</p>
+</dd>
+<dt class="field-even">4D<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluate the noise in 4D space at the input Vector and the input W as the fourth dimension.</p>
+</dd>
+</dl>
+<p>Higher dimensions corresponds to higher render time,
+so lower dimensions should be used unless higher dimensions are necessary.</p>
+</dd>
+<dt>Feature</dt><dd><p>The Voronoi feature that the node will compute.</p>
+<dl class="field-list">
+<dt class="field-odd">F1<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The distance to the closest feature point as well as its position and color.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id17">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-distance-zero.png" />
+<figcaption>
+<p><span class="caption-text">Distance.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id18">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-color-zero.png" />
+<figcaption>
+<p><span class="caption-text">Color.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id19">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_f1-position.png" />
+<figcaption>
+<p><span class="caption-text">Position.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">F2<span class="colon">:</span></dt>
+<dd class="field-even"><p>The distance to the second closest feature point as well as its position and color.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id20">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_f2-distance.png" />
+<figcaption>
+<p><span class="caption-text">Distance.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id21">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_f2-color.png" />
+<figcaption>
+<p><span class="caption-text">Color.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id22">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_f2-position.png" />
+<figcaption>
+<p><span class="caption-text">Position.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-odd">Smooth F1<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A smooth version of F1.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id23">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-distance-one.png" />
+<figcaption>
+<p><span class="caption-text">Distance.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id24">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smoothness-color-one.png" />
+<figcaption>
+<p><span class="caption-text">Color.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id25">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_smooth-f1-position.png" />
+<figcaption>
+<p><span class="caption-text">Position.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Distance to Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>The distance to the edges of the Voronoi cells.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id26">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_distance-to-edge.png" />
+<figcaption>
+<p><span class="caption-text">Distance.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id27">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_distance-to-edge-less-than.png" />
+<figcaption>
+<p><span class="caption-text">Distance smaller than 0.05.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-odd">N-Sphere Radius<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The radius of the n-sphere inscribed in the Voronoi cells.
+In other words, it is half the distance between the closest feature point and the feature point closest to it.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id28">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_n-sphere-radius.png" />
+<figcaption>
+<p><span class="caption-text">The n-sphere radius can be used to create tightly packed n-spheres.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id29">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_n-sphere-radius-nodetree.png" />
+<figcaption>
+<p><span class="caption-text">Node tree for the shader to the left.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</dd>
+<dt>Distance Metric</dt><dd><p>The distance metric used to compute the texture.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Euclidean<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the <a class="reference external" href="https://en.wikipedia.org/wiki/Euclidean_distance" target="_blank" rel="noopener">Euclidean distance metric</a>.</p>
+</dd>
+<dt class="field-even">Manhattan<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the <a class="reference external" href="https://en.wikipedia.org/wiki/Taxicab_geometry" target="_blank" rel="noopener">Manhattan distance metric</a>.</p>
+</dd>
+<dt class="field-odd">Chebychev<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the <a class="reference external" href="https://en.wikipedia.org/wiki/Chebyshev_distance" target="_blank" rel="noopener">Chebychev distance metric</a>.</p>
+</dd>
+<dt class="field-even">Minkowski<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use the <a class="reference external" href="https://en.wikipedia.org/wiki/Minkowski_distance" target="_blank" rel="noopener">Minkowski distance metric</a>.
+The Minkowski distance is a generalization of the aforementioned metrics with an <em>Exponent</em> as a parameter.
+Minkowski with an exponent of one is equivalent to the <em>Manhattan</em> distance metric.
+Minkowski with an exponent of two is equivalent to the <em>Euclidean</em> distance metric.
+Minkowski with an infinite exponent is equivalent to the <em>Chebychev</em> distance metric.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id30">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-half.png" />
+<figcaption>
+<p><span class="caption-text">Minkowski Exponent: 0.5 (Minkowski 1/2).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id31">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-one.png" />
+<figcaption>
+<p><span class="caption-text">Minkowski Exponent: 1.0 (Manhattan).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id32">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-two.png" />
+<figcaption>
+<p><span class="caption-text">Minkowski Exponent: 2.0 (Euclidean).</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id33">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_minkowski-32.png" />
+<figcaption>
+<p><span class="caption-text">Minkowski Exponent: 32.0 (approximation of Chebychev).</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Normalize</dt><dd><p>If enabled, ensures that the output values stay in the range 0.0 to 1.0.
+In rare cases, the output value may be outside that range when <em>Feature</em> is <em>F2</em>.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Distance</dt><dd><p>Distance.</p>
+</dd>
+<dt>Color</dt><dd><p>Cell color. The color is arbitrary.</p>
+</dd>
+<dt>Position</dt><dd><p>Position of feature point.</p>
+</dd>
+<dt>W</dt><dd><p>Position of feature point.</p>
+</dd>
+<dt>Radius</dt><dd><p>N-Sphere radius.</p>
+</dd>
+</dl>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<p>In some configurations of the node, especially for low values of <em>Randomness</em>,
+rendering artifacts may occur. This happens due to the same reasons described
+in the <a class="reference internal" href="?p=render/shader_nodes/textures/white_noise.html#shader-white-noise-notes" data-mp="render/shader_nodes/textures/white_noise.html"><span class="std std-ref">Notes section</span></a> in the White Noise Texture page
+and can be fixed in a similar manner as described there.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id34">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_example-beveled-cells.png" />
+<figcaption>
+<p><span class="caption-text">The difference between <em>F1</em> and <em>Smooth F1</em> can be used to create beveled Voronoi cells.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id35">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_textures_voronoi_example-hammered-metal.jpg" />
+<figcaption>
+<p><span class="caption-text">Creating a hammered metal shader using the <em>Voronoi Texture</em> node.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

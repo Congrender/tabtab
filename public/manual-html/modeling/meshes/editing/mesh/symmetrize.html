@@ -1,0 +1,70 @@
+<section id="symmetrize">
+<span id="bpy-ops-mesh-symmetrize"></span><h1>Symmetrize</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Symmetrize</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Symmetrize</em> operator is a quick way to make a mesh symmetrical.
+It does the following:</p>
+<ol class="arabic simple">
+<li><p>Cuts the selected geometry at the <a class="reference internal" href="?p=scene_layout/object/origin.html" data-mp="scene_layout/object/origin.html"><span class="doc">origin</span></a>
+of the object using an infinite plane, much like
+<a class="reference internal" href="?p=modeling/meshes/editing/mesh/bisect.html" data-mp="modeling/meshes/editing/mesh/bisect.html"><span class="doc">Bisect</span></a>.</p></li>
+<li><p>Deletes the geometry on one side of the plane.</p></li>
+<li><p>Copies the geometry on the other side of the plane and mirrors it.</p></li>
+<li><p>Merges the vertices that lie on the plane.</p></li>
+</ol>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/meshes/tools/tool_settings.html#modeling-meshes-tools-settings-mirror" data-mp="modeling/meshes/tools/tool_settings.html"><span class="std std-ref">Mesh Symmetry</span></a> continuously
+maintains symmetry while editing the mesh.</p></li>
+<li><p>The <a class="reference internal" href="?p=modeling/modifiers/generate/mirror.html" data-mp="modeling/modifiers/generate/mirror.html"><span class="doc">Mirror Modifier</span></a> symmetrizes the mesh
+non-destructively.</p></li>
+<li><p>The <a class="reference internal" href="?p=modeling/meshes/editing/mesh/mirror.html" data-mp="modeling/meshes/editing/mesh/mirror.html"><span class="doc">Mirror</span></a> operator simply flips the
+mesh without cutting or copying.</p></li>
+</ul>
+</div>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Direction</dt><dd><p>The axis and direction of the effect, in the object’s <a class="reference internal" href="?p=glossary/index.html#term-Local-Space" data-mp="glossary/index.html"><span class="xref std std-term">local space</span></a>.
+For example, <em>-X to +X</em> deletes the geometry that’s to the right of the
+object origin (positive X coordinate) and replaces it by a mirrored copy
+of the geometry on the left (negative X coordinate).</p>
+</dd>
+<dt>Threshold</dt><dd><p>The vertices in this range will be snapped to the plane of symmetry.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_symmetrize_example-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_symmetrize_example-1.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh before Symmetrize.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_symmetrize_example-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_symmetrize_example-2.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mesh after Symmetrize.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

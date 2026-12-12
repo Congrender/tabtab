@@ -1,0 +1,198 @@
+<section id="blender-s-directory-layout">
+<span id="blender-directory-layout"></span><h1>Blender’s Directory Layout</h1>
+<p>This page documents the different directories used by Blender.</p>
+<p>This can be helpful for troubleshooting, automation and customization.</p>
+<section id="user-directories">
+<h2>User Directories</h2>
+<p>User directories store preferences, startup file, installed extensions,
+presets and more. By default these use the standard configuration folders
+for each operating system.</p>
+<section id="linux">
+<h3>Linux</h3>
+<pre class="literal-block">$HOME/.config/blender/5.3/</pre>
+<p>If the <code class="docutils literal notranslate"><span class="pre">$XDG_CONFIG_HOME</span></code> environment variable is set:</p>
+<pre class="literal-block">$XDG_CONFIG_HOME/blender/5.3/</pre>
+</section>
+<section id="macos">
+<h3>macOS</h3>
+<pre class="literal-block">/Users/$USER/Library/Application Support/Blender/5.3/</pre>
+</section>
+<section id="windows">
+<h3>Windows</h3>
+<pre class="literal-block">%USERPROFILE%\AppData\Roaming\Blender Foundation\Blender\5.3\</pre>
+</section>
+<section id="portable-installation">
+<span id="id1"></span><h3>Portable Installation</h3>
+<p>When running Blender from a portable drive, it’s possible to keep the configuration
+files on the same drive to take with you.</p>
+<p>To enable this, create a folder named <code class="docutils literal notranslate"><span class="pre">portable</span></code> at the following locations:</p>
+<ul class="simple">
+<li><p>Windows: Next to the Blender executable, in the unzipped folder</p></li>
+<li><p>Linux: Next to the Blender executable, in the unzipped folder</p></li>
+<li><p>macOS: Inside the application bundle at <code class="docutils literal notranslate"><span class="pre">Blender.app/Contents/Resources</span></code></p></li>
+</ul>
+<p>This folder will then store preferences, startup file, installed extensions
+and presets.</p>
+</section>
+<section id="environment-variables">
+<h3>Environment Variables</h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">BLENDER_USER_RESOURCES</span></code> <a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-environment-variables" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">environment variable</span></a>
+can be set to a custom directory to replace the default user directory.</p>
+</section>
+</section>
+<section id="system-directories">
+<h2>System Directories</h2>
+<p>System directories store files that come bundled with Blender and
+are required for it to function. This includes scripts, presets, essential
+assets and more.</p>
+<section id="id2">
+<h3>Linux</h3>
+<p>Archive downloaded from blender.org:</p>
+<pre class="literal-block">./5.3/</pre>
+<p>Linux distribution packages:</p>
+<pre class="literal-block">/usr/share/blender/5.3/</pre>
+</section>
+<section id="id3">
+<h3>macOS</h3>
+<pre class="literal-block">./Blender.app/Contents/Resources/5.3/</pre>
+</section>
+<section id="id4">
+<h3>Windows</h3>
+<p>Zip file downloaded from blender.org:</p>
+<pre class="literal-block">./5.3/</pre>
+<p>Installer downloaded from blender.org:</p>
+<pre class="literal-block">%ProgramFiles%\Blender Foundation\Blender\5.3\</pre>
+<p>Microsoft Store installation:</p>
+<pre class="literal-block">%ProgramFiles%\WindowsApps\BlenderFoundation.Blender&lt;HASH&gt;\Blender\5.3\</pre>
+</section>
+<section id="id5">
+<h3>Environment Variables</h3>
+<p><code class="docutils literal notranslate"><span class="pre">BLENDER_SYSTEM_SCRIPTS</span></code> and <code class="docutils literal notranslate"><span class="pre">BLENDER_SYSTEM_EXTENSIONS</span></code>
+<a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-environment-variables" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">environment variables</span></a>
+can be used to <a class="reference internal" href="?p=advanced/deploying_blender.html#deploying-blender-bundling" data-mp="advanced/deploying_blender.html"><span class="std std-ref">bundle additional scripts and extensions</span></a>,
+that are not part of the regular Blender installation.</p>
+<p>Other <code class="docutils literal notranslate"><span class="pre">BLENDER_SYSTEM</span></code> environment variables can override other system paths,
+though are not commonly used in practice.</p>
+</section>
+</section>
+<section id="path-layout">
+<span id="blender-directory-path-layout"></span><h2>Path Layout</h2>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">./autosave</span></code></dt><dd><p>Autosave blend-file location. (Windows only, temp directory used for other systems.)</p>
+<p>Located in user directories.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config</span></code></dt><dd><p>User configuration and session info.</p>
+<p>Located in user directories.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">./config/startup.blend</span></code></dt><dd><p>Blend file to load on startup.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config/userpref.blend</span></code></dt><dd><p>User preferences.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config/recents.toml</span></code></dt><dd><p>Remembered UI state, including temporary window positions and sizes,
+and the order and expanded or collapsed state of File Browser navigation panels.
+Stored in TOML format and saved automatically when Blender exits,
+independently of <em>Auto-Save Preferences</em>. Missing entries use built-in defaults.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config/bookmarks.txt</span></code></dt><dd><p>File Browser bookmarks.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config/recent-files.txt</span></code></dt><dd><p>Recent file menu list.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config/{APP_TEMPLATE_ID}/startup.blend</span></code></dt><dd><p>Startup file for an application template.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./config/{APP_TEMPLATE_ID}/userpref.blend</span></code></dt><dd><p>User preferences file for an application template.</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./datafiles</span></code></dt><dd><p>Data files loaded at runtime.</p>
+<p>Located in both user and system directories. User data files either override
+or add to system data files.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">./datafiles/colormanagement</span></code></dt><dd><p>Default OpenColorIO configuration.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./datafiles/fonts</span></code></dt><dd><p>User interface fonts.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./datafiles/studiolights</span></code></dt><dd><p>Studio light images for 3D viewport.</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./extensions</span></code></dt><dd><p>Extension repositories.</p>
+<p>Located in both user and system directories. Repositories are loaded from
+both directories.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts</span></code></dt><dd><p>Add-ons, presets, templates, user interface, startup scripts.</p>
+<p>Located in both user and system directories. Scripts are loaded from
+both directories.</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/addons/*.py</span></code></dt><dd><p>Python add-ons which may be enabled in the Preferences include import/export format support,
+render engine integration and many handy utilities.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/addons/modules/*.py</span></code></dt><dd><p>Modules for add-ons to use
+(added to Python’s <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/addons_core/*.py</span></code></dt><dd><p>The add-ons directory which is used for bundled add-ons.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/addons_core/modules/*.py</span></code></dt><dd><p>Modules for <code class="docutils literal notranslate"><span class="pre">addons_core</span></code> to use (added to Python’s <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> when it found).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/modules/*.py</span></code></dt><dd><p>Python modules containing our core API and utility functions for other scripts to import
+(added to Python’s <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/startup/*.py</span></code></dt><dd><p>Scripts which are automatically imported on startup.</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/startup/bl_app_templates_user/{APP_TEMPLATE_ID}</span></code></dt><dd><p>Application templates installed in user directories.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/startup/bl_app_templates_system/{APP_TEMPLATE_ID}</span></code></dt><dd><p>Application templates automatically loaded from system directories.</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/presets/{preset}/*.py</span></code></dt><dd><p>Presets used for storing user-defined settings for cloth, render formats, etc.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/templates_py/*.py</span></code></dt><dd><p>Example scripts which can be accessed from <span class="menuselection">Text Editor ‣ Templates ‣ Python</span>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./scripts/templates_osl/*.osl</span></code></dt><dd><p>Example OSL shaders which can be accessed from
+<span class="menuselection">Text Editor ‣ Templates ‣ Open Shading Language</span>.</p>
+</dd>
+</dl>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">./python</span></code></dt><dd><p>Bundled Python distribution.</p>
+<p>Located in system directories.</p>
+</dd>
+</dl>
+</section>
+<section id="local-cache-directory">
+<span id="local-cache-dir"></span><h2>Local Cache Directory</h2>
+<p>The cache directory is used to store persistent caches locally. Currently it is only used for the indexing of
+<a class="reference internal" href="?p=files/asset_libraries/introduction.html#what-is-asset-library" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Asset Libraries</span></a>. The operating system is not expected to clear this automatically.</p>
+<p>The following path will be used:</p>
+<ul class="simple">
+<li><dl class="field-list simple">
+<dt class="field-odd">Linux<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">$XDG_CACHE_HOME/blender/</span></code> if <code class="docutils literal notranslate"><span class="pre">$XDG_CACHE_HOME</span></code> is set, otherwise <code class="docutils literal notranslate"><span class="pre">$HOME/.cache/blender/</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="field-list simple">
+<dt class="field-odd">macOS<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">/Library/Caches/Blender/</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="field-list simple">
+<dt class="field-odd">Windows<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\AppData\Local\Blender</span> <span class="pre">Foundation\Blender\Cache\</span></code></p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="temporary-directory">
+<span id="temp-dir"></span><h2>Temporary Directory</h2>
+<p>The temporary directory is used to store various files at run-time
+(including render layers, physics cache, copy-paste buffer and crash logs).</p>
+<p>The temporary directory is selected based on the following priority:</p>
+<ul class="simple">
+<li><p>User Preference (see <a class="reference internal" href="?p=editors/preferences/file_paths.html#prefs-file-paths" data-mp="editors/preferences/file_paths.html"><span class="std std-ref">File Paths</span></a>).</p></li>
+<li><p>Environment variables (<code class="docutils literal notranslate"><span class="pre">TEMP</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">TMP</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">TMP_DIR</span></code> on other platforms).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">/tmp/</span></code> directory.</p></li>
+</ul>
+</section>
+</section>

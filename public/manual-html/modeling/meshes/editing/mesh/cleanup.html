@@ -1,0 +1,254 @@
+<section id="clean-up">
+<h1>Clean Up</h1>
+<p>These operators can automatically clean up certain types of messy geometry.</p>
+<section id="delete-loose">
+<span id="bpy-ops-mesh-delete-loose"></span><h2>Delete Loose</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Delete Loose</span></p>
+</dd>
+</dl>
+</div>
+<p>Deletes the selected vertices, edges, and optionally faces that aren’t connected
+to anything.</p>
+</section>
+<section id="decimate-geometry">
+<span id="bpy-ops-mesh-decimate"></span><h2>Decimate Geometry</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Decimate Geometry</span></p>
+</dd>
+</dl>
+</div>
+<p>Reduces the face count of the selected geometry while minimizing shape changes.</p>
+<dl>
+<dt>Ratio</dt><dd><p>The target triangle count ratio. For example, enter 0.4 to keep collapsing edges
+until the triangle count is 40% of the original.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>Use the active vertex group when choosing which edges to collapse.
+The higher the vertex weights for an edge, the more likely it is to be chosen,
+even taking priority over “better” (shorter) candidates.</p>
+<dl class="simple">
+<dt>Weight</dt><dd><p>Factor by which to multiply the vertex weights.</p>
+</dd>
+<dt>Invert</dt><dd><p>Inverts the vertex weights, making edges with <em>lower</em> weights get collapsed first.</p>
+</dd>
+</dl>
+</dd>
+<dt>Symmetry</dt><dd><p>Maintain symmetry on either the <em>X</em>, <em>Y</em>, or <em>Z</em> axis.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/generate/decimate.html" data-mp="modeling/modifiers/generate/decimate.html"><span class="doc">Decimate Modifier</span></a> in <em>Collapse</em> mode
+performs the same operation non-destructively.</p>
+</div>
+</section>
+<section id="degenerate-dissolve">
+<span id="bpy-ops-mesh-dissolve-degenerate"></span><h2>Degenerate Dissolve</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Degenerate Dissolve</span></p>
+</dd>
+</dl>
+</div>
+<p>Collapses any selected edges that are shorter than a certain length.
+This also results in the removal of small faces.</p>
+<p>If two vertices are near to each other but are not connected by an edge,
+they will not be merged; see <a class="reference internal" href="?p=modeling/meshes/editing/mesh/merge.html#bpy-ops-mesh-remove-doubles" data-mp="modeling/meshes/editing/mesh/merge.html"><span class="std std-ref">Merge By Distance</span></a>
+for an alternative.</p>
+<dl class="simple">
+<dt>Merge Distance</dt><dd><p>Edges shorter than this length will be collapsed.</p>
+</dd>
+</dl>
+</section>
+<section id="limited-dissolve">
+<h2>Limited Dissolve</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Limited Dissolve</span></p>
+</dd>
+</dl>
+</div>
+<p>See <a class="reference internal" href="?p=modeling/meshes/editing/mesh/delete.html#bpy-ops-mesh-dissolve-limited" data-mp="modeling/meshes/editing/mesh/delete.html"><span class="std std-ref">Limited Dissolve</span></a>.</p>
+</section>
+<section id="make-planar-faces">
+<span id="bpy-ops-mesh-face-make-planar"></span><h2>Make Planar Faces</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Make Planar Faces</span></p>
+</dd>
+</dl>
+</div>
+<p>Flattens the selected faces.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The flattening strength for each iteration. Note that even a value of 1 may not be enough to
+get faces perfectly flat – increase the <em>Iterations</em> in that case.</p>
+</dd>
+<dt>Iterations</dt><dd><p>Number of times to repeat the operation.</p>
+</dd>
+</dl>
+</section>
+<section id="split-non-planar-faces">
+<span id="bpy-ops-mesh-vert-connect-nonplanar"></span><h2>Split Non-Planar Faces</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Split Non-Planar Faces</span></p>
+</dd>
+</dl>
+</div>
+<p>Splits any selected faces that are bent beyond a given limit.</p>
+<dl class="simple">
+<dt>Max Angle</dt><dd><p>Faces that are bent by more than this angle will be split.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>You can use <a class="reference internal" href="?p=modeling/meshes/editing/edge/rotate_edge.html#bpy-ops-mesh-edge-rotate" data-mp="modeling/meshes/editing/edge/rotate_edge.html"><span class="std std-ref">Rotate Edge</span></a> if you’d rather have certain
+newly created edges point in a different direction.</p>
+</div>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_cleanup_split-non-planar-before.png" />
+<figcaption>
+<p><span class="caption-text">Original mesh.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_cleanup_split-non-planar-after.png" />
+<figcaption>
+<p><span class="caption-text">Result of Split Non-Planar Faces.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="split-concave-faces">
+<span id="bpy-ops-mesh-vert-connect-concave"></span><h2>Split Concave Faces</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Split Concave Faces</span></p>
+</dd>
+</dl>
+</div>
+<p>Splits any selected <a class="reference internal" href="?p=glossary/index.html#term-Concave-Face" data-mp="glossary/index.html"><span class="xref std std-term">concave</span></a> faces so that only convex ones remain.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_cleanup_split-concave-before.png" />
+<figcaption>
+<p><span class="caption-text">Original mesh.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_editing_mesh_cleanup_split-concave-after.png" />
+<figcaption>
+<p><span class="caption-text">Result of Split Concave Faces.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="merge-by-distance">
+<h2>Merge by Distance</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Merge by Distance</span></p>
+</dd>
+</dl>
+</div>
+<p>Merges the selected vertices that are closer to each other than a certain distance.</p>
+<dl class="simple">
+<dt>Merge Distance</dt><dd><p>Vertices closer than this distance will be merged.</p>
+</dd>
+<dt>Unselected</dt><dd><p>Allow merging selected vertices with unselected ones.</p>
+</dd>
+<dt>Sharp Edges</dt><dd><p>If the mesh uses <a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">smooth shading</span></a> and has
+<a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom split normals</span></a>, this option will add
+<a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">edge marks</span></a> where needed so that sharp edges will
+remain sharp after merging.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/generate/weld.html#bpy-types-weldmodifier" data-mp="modeling/modifiers/generate/weld.html"><span class="std std-ref">Weld Modifier</span></a> performs this operation non-destructively.</p>
+</div>
+</section>
+<section id="fill-holes">
+<span id="bpy-ops-mesh-fill-holes"></span><h2>Fill Holes</h2>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Clean up ‣ Fill Holes</span></p>
+</dd>
+</dl>
+</div>
+<p>Fills each hole in the selected geometry with a face.</p>
+<dl class="simple">
+<dt>Sides</dt><dd><p>The maximum number of sides: if a hole has more edges than this number,
+it will not be filled. Set to 0 to fill all holes.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For filling a large hole that has many edges,
+<a class="reference internal" href="?p=modeling/meshes/editing/face/fill.html" data-mp="modeling/meshes/editing/face/fill.html"><span class="doc">Face Fill</span></a> or
+<a class="reference internal" href="?p=modeling/meshes/editing/face/grid_fill.html" data-mp="modeling/meshes/editing/face/grid_fill.html"><span class="doc">Grid Fill</span></a> may be a better option.</p>
+</div>
+</section>
+</section>

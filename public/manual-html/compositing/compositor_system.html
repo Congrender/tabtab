@@ -1,0 +1,295 @@
+<section id="compositor-system">
+<span id="id1"></span><h1>Compositor System</h1>
+<section id="data">
+<h2>Data</h2>
+<section id="dimensionality">
+<h3>Dimensionality</h3>
+<p>Compositing nodes operate on data that is either an image or a dimensionless single value. For
+instance, the <a class="reference internal" href="?p=compositing/types/utilities/levels.html#bpy-types-compositornodelevels" data-mp="compositing/types/utilities/levels.html"><span class="std std-ref">Levels node</span></a> outputs a single value, while the
+<a class="reference internal" href="?p=compositing/types/input/scene/render_layers.html#bpy-types-compositornoderlayers" data-mp="compositing/types/input/scene/render_layers.html"><span class="std std-ref">Render Layers node</span></a> outputs an image. Node inputs that
+expect a single value assume a default value if an image is given and ignore the image completely,
+for instance, the <a class="reference internal" href="?p=compositing/types/transform/transform.html#bpy-types-compositornodetransform" data-mp="compositing/types/transform/transform.html"><span class="std std-ref">Transform node</span></a> expects single values
+for its inputs and will assume default values if images were given to those inputs. The default
+values are those that are considered identity and thus have no effect on the output, so for the
+<a class="reference internal" href="?p=compositing/types/transform/transform.html#bpy-types-compositornodetransform" data-mp="compositing/types/transform/transform.html"><span class="std std-ref">Transform node</span></a>, the <em>X</em>, <em>Y</em>, and <em>Angle</em> inputs will
+have a default value of zero, while the <em>Scale</em> input will have a default value of one. On the other
+hand, if node inputs that expect an image are given a single value, the single value will be assumed
+to cover the whole compositing space. For instance, the <a class="reference internal" href="?p=compositing/types/filter/filter.html#bpy-types-compositornodefilter" data-mp="compositing/types/filter/filter.html"><span class="std std-ref">Filter node</span></a> expect its <em>Factor</em> input to be an image, but if a single value is
+given, it will be assumed to be the same for all pixels.</p>
+</section>
+<section id="type">
+<h3>Type</h3>
+<p>Three types of data exist, all of which are stored in half precision formats:</p>
+<dl class="simple">
+<dt>Float</dt><dd><p>A signed floating-point number. Integer data is also stored as floats because no integer type
+exist.</p>
+</dd>
+<dt>Vector</dt><dd><p>A 4D vector. While it is 4D, it can have different interpretations depending on the node that uses
+it. It can be treated as a 2D vector with the last two components ignored, for instance, the
+<em>Vector</em> input of the <a class="reference internal" href="?p=compositing/types/transform/displace.html#bpy-types-compositornodedisplace" data-mp="compositing/types/transform/displace.html"><span class="std std-ref">Displace node</span></a> is treated as a 2D
+vector. It can be treated as a 3D vector with the last component ignored, for instance, the
+<em>Vector</em> input of the <a class="reference internal" href="?p=compositing/types/utilities/vector/separate_xyz.html" data-mp="compositing/types/utilities/vector/separate_xyz.html"><span class="doc">Separate XYZ node</span></a> is treated as
+a 3D vector. It can be treated as two consecutive 2D vectors. For instance the <em>Velocity Pass</em> as
+expected by the <a class="reference internal" href="?p=compositing/types/filter/blur/vector_blur.html#bpy-types-compositornodevecblur" data-mp="compositing/types/filter/blur/vector_blur.html"><span class="std std-ref">Vector Blur node</span></a> is assumed to have the
+<em>2D Previous Velocity</em> in the X and Y components of the vector and the <em>2D Next Velocity</em> in the
+Z and W components of the vector.</p>
+</dd>
+<dt>Color</dt><dd><p>A 4D vector storing the Red, Green, Blue, and Alpha of the color. The color is free form and does
+not conform to a specific color space or alpha storage model, instead, appropriate nodes will have
+settings to control the representation of their output and nodes exist to convert between the
+different representations.</p>
+</dd>
+</dl>
+<section id="implicit-conversion">
+<h4>Implicit Conversion</h4>
+<p>In case a node input is given data of type other than its own type, the following implicit
+conversions are performed:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Target</p></th>
+<th class="head"><p>Conversion</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Float</p></td>
+<td><p>Vector</p></td>
+<td><p>f =&gt; Vector(f, f, f, 0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Float</p></td>
+<td><p>Color</p></td>
+<td><p>f =&gt; Color(f, f, f, 1)</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector</p></td>
+<td><p>Float</p></td>
+<td><p>(x, y, z, w) =&gt; Average(x, y, z)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector</p></td>
+<td><p>Color</p></td>
+<td><p>(x, y, z, w) =&gt; Color(x, y, z, 1)</p></td>
+</tr>
+<tr class="row-even"><td><p>Color</p></td>
+<td><p>Float</p></td>
+<td><p>(r, g, b, a) =&gt; Luminance(r, g, b)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Color</p></td>
+<td><p>Vector</p></td>
+<td><p>(r, g, b, a) =&gt; Vector(r, g, b, 0)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The following example demonstrates implicit conversion between a color type and a float type, since
+the <a class="reference internal" href="?p=compositing/types/utilities/math/math.html" data-mp="compositing/types/utilities/math/math.html"><span class="doc">Math Node</span></a> expects float inputs.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_realtime-compositor_compositing-space_data_type_implicit_conversion.png" />
+<figcaption>
+<p><span class="caption-text">An example that demonstrates implicit conversion between a color type and a float type, since the
+<em>Math</em> node expects float inputs.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>
+<section id="compositing-space">
+<h2>Compositing Space</h2>
+<section id="image-domain">
+<h3>Image Domain</h3>
+<p>The compositor is designed in such a way as to allow compositing in an infinite compositing space.
+Consequently, images are not only represented by their size, but also by their transformation in
+that space, much like 3D objects have transformations. An identity transformation represents an
+image that is centered in space. The rectangular area occupied by an image in that space as defined
+by its transformation and size is called the <em>Domain</em> of the image. The figure below demonstrates
+the domains of two example images.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_realtime-compositor_compositing-space_image-domain_example.png" />
+<figcaption>
+<p><span class="caption-text">The domains of two example images are illustrated on the compositing space. One of the images is
+centered in space and the other is scaled down and translated such that it lies in the upper
+right quadrant of the space. Notice that both images have similar sizes in pixels, yet their
+apparent sizes are different.</span></p>
+</figcaption>
+</figure>
+<p>Images can be transformed using nodes like the <a class="reference internal" href="?p=compositing/types/transform/transform.html#bpy-types-compositornodetransform" data-mp="compositing/types/transform/transform.html"><span class="std std-ref">Transform</span></a>,
+<a class="reference internal" href="?p=compositing/types/transform/translate.html#bpy-types-compositornodetranslate" data-mp="compositing/types/transform/translate.html"><span class="std std-ref">Translate</span></a>, and <a class="reference internal" href="?p=compositing/types/transform/rotate.html#bpy-types-compositornoderotate" data-mp="compositing/types/transform/rotate.html"><span class="std std-ref">Rotate</span></a> nodes.</p>
+</section>
+<section id="operation-domain">
+<h3>Operation Domain</h3>
+<p><a class="reference internal" href="?p=compositing/types/index.html" data-mp="compositing/types/index.html"><span class="doc">Compositor Nodes</span></a> operate on a specific rectangular area of the compositing
+space called the <em>Operation Domain</em>. The nodes only consider the area of the input images that
+overlap the operation domain and ignores the rest of the images. If an input image doesn’t
+completely overlap the operation domain, the rest of the operation domain for that input will be
+assumed to be a zero value, a zero vector, or a transparent zero color depending on the type.</p>
+<p>For instance, the figure below illustrates a case where the operation domain of a node is the large
+blue area and the domain of an input image is the small red area. In that case, the input image
+doesn’t completely overlap the operation domain, so the rest of the blue area for that input image
+is assumed to be zero.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_realtime-compositor_compositing-space_operation-domain_example.png" />
+<figcaption>
+<p><span class="caption-text">An example case where the operation domain of a node is shown in blue and the domain of an input
+image is shown in red. Since the input image doesn’t completely cover the operation domain of the
+node, the rest of the blue area for that input image is assumed to be zero.</span></p>
+</figcaption>
+</figure>
+<p>The previous illustration is a representation of a real world example where one uses the <a class="reference internal" href="?p=compositing/types/color/alpha_over.html#bpy-types-compositornodealphaover" data-mp="compositing/types/color/alpha_over.html"><span class="std std-ref">Alpha
+Over</span></a> node to overlay a small logo on an image, as shown in the
+figure below. In that case, the operation domain covers the entirety of the viewport — as will later
+be demonstrated, but the logo covers only a small area of it, so the rest of the area is assumed to
+be a zero transparent color, which is convenient for the use case.</p>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_realtime-compositor_compositing-space_operation-domain_real-example.png" />
+<figcaption>
+<p><span class="caption-text">A real world example where the Alpha Over node is used to over a small logo on an image. The logo
+only covers a small area of the operation domain, which is the whole viewport in this case, so
+the rest of the area is assumed to be a zero transparent color.</span></p>
+</figcaption>
+</figure>
+<section id="interpolation">
+<h4>Interpolation</h4>
+<p>If an input image to a node is not perfectly aligned with the operation domain of the node or has a
+different size in pixels, the node would typically need to do a process called Interpolation, where
+the input image is read at the exact positions of the pixels of the operation domain. This can be
+done using different interpolation methods, including Nearest-Neighbor, Bilinear, and Bicubic
+interpolations. Those interpolation methods are demonstrated in the following
+<a class="reference external" href="https://en.wikipedia.org/wiki/Comparison_gallery_of_image_scaling_algorithms" target="_blank" rel="noopener">Wikipedia gallery</a>.
+Transformation nodes like the <a class="reference internal" href="?p=compositing/types/transform/transform.html#bpy-types-compositornodetransform" data-mp="compositing/types/transform/transform.html"><span class="std std-ref">Transform</span></a> and <a class="reference internal" href="?p=compositing/types/transform/rotate.html#bpy-types-compositornoderotate" data-mp="compositing/types/transform/rotate.html"><span class="std std-ref">Rotate</span></a> nodes include an interpolation option to set how they prefer their
+output image to be read and interpolated.</p>
+</section>
+<section id="determining-operation-domain">
+<h4>Determining Operation Domain</h4>
+<p>The question remains on how nodes determine their operation domain. Different node types can have
+different mechanisms for determining their operation domain. But generally, three classes of nodes
+exist when it comes to the mechanism of determining the operation domain, each of which is presented
+in one of the following sections.</p>
+<section id="input-nodes">
+<h5>Input Nodes</h5>
+<p>The operation domain of input nodes like the <a class="reference internal" href="?p=compositing/types/input/image.html#bpy-types-compositornodeimage" data-mp="compositing/types/input/image.html"><span class="std std-ref">Image node</span></a> is a
+domain with an identity transformation and the same size as their outputs, so for the <em>Image</em> node,
+the operation domain will be the domain whose size is the size of the image and whose transformation
+is an identity one.</p>
+</section>
+<section id="output-nodes">
+<h5>Output Nodes</h5>
+<p>The operation domain of output nodes like the <a class="reference internal" href="?p=compositing/types/output/viewer.html#bpy-types-compositornodeviewer" data-mp="compositing/types/output/viewer.html"><span class="std std-ref">Viewer node</span></a> is
+a domain with an identity transformation and the same size as the final compositor output. For
+<a class="reference internal" href="?p=editors/3dview/display/shading.html#bpy-types-view3dshading-use-compositor" data-mp="editors/3dview/display/shading.html"><span class="std std-ref">viewport compositing</span></a>, that size would be the viewport size, and for
+final render compositing, that size would be the scene render size.</p>
+</section>
+<section id="other-nodes">
+<h5>Other Nodes</h5>
+<p>Unless stated otherwise in their respective documentation pages, all other nodes use the following
+mechanism. One of the inputs of the nodes is designated as the <em>Domain Input</em> of the node, and the
+operation domain of the node is identical to the domain of that designated input. For many nodes,
+the domain input can be intuitively identified as the main input of the node, for instance, the
+domain input for the <a class="reference internal" href="?p=compositing/types/filter/filter.html#bpy-types-compositornodefilter" data-mp="compositing/types/filter/filter.html"><span class="std std-ref">Filter node</span></a> is the <em>Image</em> input. But
+there are some caveats to note, which requires a deeper understanding of the mechanism.</p>
+<p>Each input in the node has the so called <em>Domain Priority</em> property, the operation domain of the
+node is the domain of the non single value input with the highest domain priority. So for instance,
+the <a class="reference internal" href="?p=compositing/types/filter/filter.html#bpy-types-compositornodefilter" data-mp="compositing/types/filter/filter.html"><span class="std std-ref">Filter node</span></a> has two inputs, the domain priority of the
+<em>Image</em> input is higher than that of the <em>Factor</em> input, and there are four possible configurations:</p>
+<ul class="simple">
+<li><p>Both the <em>Image</em> and factor inputs are connected to images. In this case, the <em>Image</em> input is the
+domain input because it has the highest priority and is connected to an image.</p></li>
+<li><p>The <em>Image</em> input is connected to an image, but the <em>Factor</em> input isn’t. In this case, the
+<em>Image</em> input is the domain input because it is the only input connected to an image regardless
+of its priority.</p></li>
+<li><p>The <em>Image</em> input is not connected to an image but the <em>Factor</em> input is. In this case, the
+<em>Factor</em> input is the domain input because it is the only input connected to an image regardless
+of its priority.</p></li>
+<li><p>Neither the <em>Image</em> nor the <em>Factor</em> inputs are connected to images, in this case, there isn’t
+a domain input because the node is evaluated on single values.</p></li>
+</ul>
+</section>
+</section>
+<section id="considerations">
+<h4>Considerations</h4>
+<p>The aforementioned mechanism for determining the operation domain has a number of consequences that
+needs to be considered as they might be undesirable, each of which is presented in one of the
+following sections.</p>
+<section id="clipping">
+<h5>Clipping</h5>
+<p>The output of nodes will be intuitively clipped to the operation domain, or rather, the domain of
+the domain input. For instance, if the <em>Foreground</em> input is bigger than the <em>Background</em> input in
+the <a class="reference internal" href="?p=compositing/types/color/alpha_over.html#bpy-types-compositornodealphaover" data-mp="compositing/types/color/alpha_over.html"><span class="std std-ref">Alpha Over node</span></a>, the output will be clipped to the
+<em>Background</em> input because it is the domain input, as shown in the following figure.</p>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_realtime-compositor_compositing-space_operation-domain_considerations_clipping.png" />
+<figcaption>
+<p><span class="caption-text">The <em>Foreground</em> input is bigger than the <em>Background</em> input in the <em>Alpha Over</em> node, so the
+output is intuitively clipped to the <em>Background</em> input because it is the domain input.</span></p>
+</figcaption>
+</figure>
+<p>The <a class="reference internal" href="?p=compositing/types/color/alpha_over.html#bpy-types-compositornodealphaover" data-mp="compositing/types/color/alpha_over.html"><span class="std std-ref">Alpha Over node</span></a> currently does not support changing
+the domain priority for its inputs, so as a workaround,
+one can use a <a class="reference internal" href="?p=compositing/types/color/mix_color.html" data-mp="compositing/types/color/mix_color.html"><span class="doc">Mix node</span></a> to achieve the desired behavior,
+noting that the first <em>Image</em> input in the <em>Mix</em> node has the highest domain priority,
+as shown in the following figure.</p>
+<figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_realtime-compositor_compositing-space_operation-domain_considerations_clipping-solution.png" />
+<figcaption>
+<p><span class="caption-text">Working around the clipping behavior of the <em>Alpha Over</em> node using a Mix node, noting that the
+first <em>Image</em> input in the <em>Mix</em> node has the highest domain priority</span></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>
+</section>
+<section id="output">
+<h2>Output</h2>
+<p>The compositor only supports a single active output target. This is determined by
+searching the current node tree context in the following order:</p>
+<ol class="arabic simple">
+<li><p>The active <a class="reference internal" href="?p=compositing/types/output/viewer.html#bpy-types-compositornodeviewer" data-mp="compositing/types/output/viewer.html"><span class="std std-ref">Viewer node</span></a> in the
+<em>Active Node Tree Context</em>.</p></li>
+<li><p>If none exists, the active <a class="reference internal" href="?p=compositing/types/output/viewer.html#bpy-types-compositornodeviewer" data-mp="compositing/types/output/viewer.html"><span class="std std-ref">Viewer node</span></a>
+in the <em>Root Node Tree Context</em>.</p></li>
+<li><p>If no Viewer node is found, the active
+<a class="reference internal" href="?p=compositing/types/output/group_output.html" data-mp="compositing/types/output/group_output.html"><span class="doc">Group Output node</span></a>.</p></li>
+</ol>
+<p>The <em>Active Node Tree Context</em> is the node tree currently being edited, such as
+the contents of an expanded node group. The <em>Root Node Tree Context</em> is the
+top-level compositor node tree.</p>
+<p>Consequently, a <em>Viewer</em> node is optional. When no Viewer node exists, the
+active <em>Group Output</em> node is used for interactive previews in addition to
+providing the compositor’s final output. Adding a Viewer node allows previewing
+intermediate results without affecting the final composited output.</p>
+</section>
+<section id="socket-inspection">
+<span id="compositor-socket-inspection"></span><h2>Socket Inspection</h2>
+<figure class="align-center" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_socket-inspection.png" />
+<figcaption>
+<p><span class="caption-text">Socket Inspection.</span></p>
+</figcaption>
+</figure>
+<p>Socket inspection displays information about the image contained in a socket
+after the node tree has been evaluated.</p>
+<p>Rather than displaying the image itself, the inspection panel summarizes
+properties of the image, making it easier to verify intermediate results and
+debug node trees.</p>
+<p>The following information is displayed:</p>
+<ul class="simple">
+<li><p><strong>Resolution</strong> – Displays the image resolution. If the image has a display
+window, both the data window and display window are shown instead.</p></li>
+<li><p><strong>Transform</strong> – Displays the image transform. If no transformation has been
+applied, <em>Identity</em> is shown. Otherwise, the translation, rotation, and scale
+are displayed.</p></li>
+<li><p><strong>Sampling</strong> – Displays the interpolation and sampling modes used by the image.</p></li>
+<li><p><strong>Precision</strong> – Indicates whether the image is stored using <em>Full</em> or <em>Half</em>
+precision.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Socket values are only available after the node tree has been evaluated.
+Nodes that do not contribute to the final output are generally not evaluated
+and therefore have no inspection data available.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Pixel sockets are currently not supported.</p>
+</div>
+</section>
+</section>

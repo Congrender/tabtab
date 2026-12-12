@@ -1,0 +1,144 @@
+<section id="opentimelineio">
+<h1>OpenTimelineIO</h1>
+<p><abbr title="OTIO">OpenTimelineIO</abbr> is an open-source format for exchanging
+video editing timelines between applications.</p>
+<p>Blender supports importing and exporting OpenTimelineIO (<code class="docutils literal notranslate"><span class="pre">.otio</span></code>) files,
+allowing edits to be transferred between the Video Sequencer and other
+compatible video editing applications.</p>
+<p>OpenTimelineIO stores the structure of an edit, including clip timing,
+track organization, and references to source media. The media files
+themselves are not embedded in the exported timeline.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference external" href="https://opentimelineio.readthedocs.io/" target="_blank" rel="noopener">OpenTimelineIO Documentation</a></p>
+</div>
+<section id="import">
+<h2>Import</h2>
+<p>Imports an OpenTimelineIO file into the Video Sequencer, converting supported
+timeline elements into strips.</p>
+<p>The imported timeline preserves the timing and organization of the original edit,
+including track names, channel assignments, and mute and lock states where supported.</p>
+<p>The timeline’s frame rate and global start time are used to set the scene’s
+frame rate and start frame.</p>
+<p>If the current Sequencer scene already contains strips, a new scene is created
+for the imported timeline to avoid modifying the existing edit.</p>
+<p>When importing while a Video Sequencer is visible, Blender automatically switches to
+the destination scene. Otherwise, the import is performed without switching
+scenes, and the destination scene is reported.</p>
+<p>Multiple OpenTimelineIO files can be imported at once.
+Files can also be imported by dragging and dropping them into the Video Sequencer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The original media files must remain accessible for the imported
+strips to display correctly.</p>
+</div>
+<section id="metadata">
+<h3>Metadata</h3>
+<p>Any Blender-specific metadata previously exported is restored to the corresponding
+scene and strip properties where supported. This includes information needed to
+reconstruct the original Video Sequencer timeline, such as channel assignments.</p>
+<p>Metadata from other editing applications is interpreted where possible.
+Unrecognized metadata is preserved as custom properties on the scene or strips,
+allowing it to be retained when exporting the timeline again.</p>
+<p>Some timeline elements and application-specific features may not be fully
+supported when importing files created by other video editing applications.</p>
+</section>
+</section>
+<section id="export">
+<h2>Export</h2>
+<p>Exports the Video Sequencer timeline to an OpenTimelineIO file,
+allowing the edit to be transferred to other compatible video editing applications.</p>
+<p>The exported file contains the timeline structure, strip timing,
+track organization, and references to source media.</p>
+<p>Video Sequencer channels containing both video and audio strips are exported
+as separate video and audio tracks. The original channel assignments are
+stored as metadata so they can be restored when importing the file back into Blender.</p>
+<section id="id1">
+<h3>Metadata</h3>
+<p>Blender-specific strip properties are stored as metadata in the exported file.
+This allows information that is not directly supported by OpenTimelineIO
+to be preserved when importing the timeline back into Blender.</p>
+<p>Metadata from other editing applications that was preserved during import
+is also included when exporting, allowing it to be retained across multiple
+import and export operations.</p>
+</section>
+<section id="options">
+<h3>Options</h3>
+<dl>
+<dt>DaVinci Resolve Metadata</dt><dd><p>Exports additional metadata recognized by DaVinci Resolve to improve
+compatibility when importing the timeline into that application.</p>
+<p>This metadata is used to represent certain timeline elements that
+are not directly supported by OpenTimelineIO.
+See <a class="reference internal" href="#otio-davinci-resolve"><span class="std std-ref">DaVinci Resolve</span></a> for the supported properties.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<section id="id2">
+<h3>Export</h3>
+<p>The following are not exported yet, but should receive some support in the future:</p>
+<ul class="simple">
+<li><p>Mask, Movie Clip, Multicam, and Compositor strips.
+These strips are skipped and a warning is reported.</p></li>
+<li><p>Transitions whose input strips are on different channels.</p></li>
+<li><p>Drivers, and animation other than the keyframes listed under <a class="reference internal" href="#otio-davinci-resolve"><span class="std std-ref">DaVinci Resolve</span></a>.
+Other animated properties are exported with their current value.</p></li>
+<li><p>Retiming keys.</p></li>
+<li><p>Empty channels, including their names.</p></li>
+<li><p>Channel lock state, unless export metadata is enabled.</p></li>
+<li><p>Scene settings other than the frame rate and start frame.</p></li>
+<li><p>Add, Subtract, Multiply, Alpha Over, Alpha Under, and Color Mix effect strips.</p></li>
+</ul>
+<p>The following are exported, but other applications cannot read them correctly as they
+are features unique to the Blender VSE:</p>
+<ul class="simple">
+<li><p>Scene strips with <em>Input</em> set to <em>Camera</em> are seen as clips with missing media.
+On import, they are properly restored if a scene with the same name exists in the blendfile.</p></li>
+<li><p>Image sequences with arbitrary or nonsequential frame numbering are seen as clips with missing media.</p></li>
+<li><p>Strip modifiers and some strip properties are only stored as Blender-specific metadata.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Editing or reexporting the timeline in another application
+may discard the Blender-specific metadata needed to restore these strips.
+However, OpenTimelineIO suggests applications to preserve metadata they don’t use, so
+this should be reported to that application’s developers.</p>
+</div>
+</section>
+<section id="id3">
+<h3>Import</h3>
+<p>The following are not imported yet, but should receive some support in the future:</p>
+<ul class="simple">
+<li><p>OpenTimelineIO bundles (<code class="docutils literal notranslate"><span class="pre">.otioz</span></code>, <code class="docutils literal notranslate"><span class="pre">.otiod</span></code>) and files containing more than one timeline.</p></li>
+<li><p>Clips with missing media, or media that is not a local file.
+These clips are skipped and a warning is reported.</p></li>
+<li><p>Generator clips that Blender does not recognize.</p></li>
+<li><p>Clip effects, except time warps and effects exported from Blender.
+Linear time warps are imported as Speed strips, and negative time warps reverse the strip.</p></li>
+<li><p>Transitions that are not between two clips, such as fades from black.</p></li>
+<li><p>Markers on clips and tracks. Only markers on the timeline are imported, without their color or duration.</p></li>
+</ul>
+</section>
+<section id="davinci-resolve">
+<span id="otio-davinci-resolve"></span><h3>DaVinci Resolve</h3>
+<p>When <em>DaVinci Resolve Metadata</em> is enabled, the following strip properties are exported
+with the custom DaVinci Resolve metadata that it recognizes:</p>
+<ul class="simple">
+<li><p>Position, scale, rotation, origin, flip, and crop.</p></li>
+<li><p>Opacity and blend mode. Note that the Replace, Cross, Gamma Cross, and Alpha Under blend modes are not supported.</p></li>
+<li><p>Volume and pan of sound strips.</p></li>
+<li><p>Color of color strips.</p></li>
+<li><p>Text, size, color, and location of text strips.</p></li>
+<li><p>Adjustment Layer strips.</p></li>
+<li><p>Wipe angle. All wipe types are exported as an edge wipe.</p></li>
+<li><p>Channel lock state.</p></li>
+<li><p>Connected strips. However, note that DaVinci Resolve only keeps connections between the video and audio
+of the same clip, and does not support arbitrary connections in its OTIO metadata.</p></li>
+<li><p>Keyframes for position, scale, rotation, crop, opacity, volume, pan, and wipe angle
+(but not interpolation or handles).</p></li>
+</ul>
+</section>
+</section>
+</section>

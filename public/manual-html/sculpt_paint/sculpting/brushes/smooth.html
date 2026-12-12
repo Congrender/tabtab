@@ -1,0 +1,84 @@
+<section id="smooth">
+<h1>Smooth</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sculpt Mode</p>
+</dd>
+<dt class="field-even">Brush<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Sidebar ‣ Tool ‣ Brush Settings ‣ Advanced ‣ Brush Type</span></p>
+</dd>
+</dl>
+</div>
+<p>Smooths the positions of the vertices to either polish surfaces or remove volume from larger shapes.
+Because this brush is so essential, it’s always accessible by holding <kbd class="kbd docutils literal notranslate">Shift</kbd> and sculpting.</p>
+<p>Also available as a <a class="reference internal" href="?p=sculpt_paint/sculpting/tools/mesh_filter.html" data-mp="sculpt_paint/sculpting/tools/mesh_filter.html"><span class="doc">Mesh Filter</span></a>
+to smooth all unmasked areas at once.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The brush called <em>Smooth</em> will be used whenever holding <kbd class="kbd docutils literal notranslate">Shift</kbd> and sculpting.
+If the smoothing strength or behavior needs to be changed, switch to the <em>Smooth</em>
+brush and adjust the settings there.</p>
+</div>
+<section id="brush-settings">
+<h2>Brush Settings</h2>
+<section id="general">
+<h3>General</h3>
+<dl class="simple">
+<dt>Strength</dt><dd><p>The strength of the smoothing is relative to the density of the mesh.
+If the resolution is increased on the sculpted mesh,
+the strength of the smooth brush will be weaker than before and needs to be increased.</p>
+</dd>
+<dt>Direction <kbd class="kbd docutils literal notranslate">Ctrl</kbd></dt><dd><dl class="simple">
+<dt>Smooth</dt><dd><p>Smooths the surface of the mesh.</p>
+</dd>
+<dt>Enhance Details</dt><dd><p>Enhances details on the surface of the mesh by applying a smoothing operation in the opposite direction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition note" id="bpy-types-brush-smooth-deform-type">
+<p class="admonition-title">Note</p>
+<p>More info at <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-general" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">General</span></a> brush settings
+and on <a class="reference internal" href="?p=sculpt_paint/brush/brush_settings.html#sculpt-tool-settings-brush-settings-advanced" data-mp="sculpt_paint/brush/brush_settings.html"><span class="std std-ref">Advanced</span></a> brush settings.</p>
+</div>
+</section>
+<section id="unique">
+<h3>Unique</h3>
+<dl>
+<dt>Deformation</dt><dd><p>There are two deformation types.</p>
+<dl class="field-list">
+<dt class="field-odd">Laplacian<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Smooths the surface and volumes. This is the default behavior.</p>
+</dd>
+<dt class="field-even">Surface<span class="colon">:</span></dt>
+<dd class="field-even"><p>Smooths only the surface of the mesh, while preserving the volume.</p>
+<dl class="simple" id="bpy-types-brush-surface-smooth-shape-preservation">
+<dt>Shape Preservation</dt><dd><p>How much of the original shape is preserved while smoothing. Increasing the value
+reduces the effect of having multiple iterations on the strength of smoothing.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-surface-smooth-current-vertex">
+<dt>Per-Vertex Displacement</dt><dd><p>How much the position of each individual vertex influences the final result.
+Increasing the value reduces the overall strength of smoothing.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-brush-surface-smooth-iterations">
+<dt>Iterations</dt><dd><p>Number of smoothing iterations per brush step.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method works by applying regular smoothing, computing the difference between
+the original (blended between start of iteration and fully original based on <em>Shape Preservation</em>)
+and the smoothed mesh, smoothing these offsets, pushing vertices back using the smoothed offsets,
+and finally blending in the original mesh based on <em>Per-Vertex Displacement</em>.</p>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+</section>

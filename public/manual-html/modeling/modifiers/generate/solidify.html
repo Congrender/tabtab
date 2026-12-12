@@ -1,0 +1,233 @@
+<section id="solidify-modifier">
+<span id="bpy-types-solidifymodifier"></span><span id="index-0"></span><h1>Solidify Modifier</h1>
+<p>The <em>Solidify</em> modifier takes the surface of any mesh and adds depth, thickness to it.</p>
+<section id="options">
+<h2>Options</h2>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_panel-simple.png" />
+<figcaption>
+<p><span class="caption-text">The Solidify modifier in simple mode.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_panel-complex.png" />
+<figcaption>
+<p><span class="caption-text">The Solidify modifier in complex mode.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl>
+<dt>Mode</dt><dd><dl class="field-list">
+<dt class="field-odd">Simple<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This is the default solidify algorithm, which simply extrudes the geometry.
+This algorithm does not work on geometry where edges have more than two adjacent faces.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>If the normals of adjacent faces don’t point into the same general direction, simple mode
+will not be able to solidify the boundary between those. This happens if the normals
+are not recalculated or for example on one-sided surfaces like a Möbius strip.</p>
+</div>
+</dd>
+<dt class="field-even">Complex<span class="colon">:</span></dt>
+<dd class="field-even"><p>This is a solidify algorithm which can handle every geometric situation
+to guarantee a manifold output geometry. This algorithm is able to
+solidify shapes like Möbius strips, Klein bottles, architectural wall layouts
+and many more which the <em>Simple Mode</em> isn’t able to do.
+If the special cases are not present it is recommended to choose <em>Simple</em>
+because the extra logic makes this algorithm much slower.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There are no options for crease in the Modifier tab because crease is handled in a dynamic way.
+The modifier will transfer the creases of the original mesh in a smart way to the output mesh to
+work with the <a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface</span></a> modifier.</p>
+</div>
+</dd>
+</dl>
+</dd>
+<dt>Thickness Mode <span class="guilabel">Complex Mode</span></dt><dd><p>Choose the kind of thickness handling (thickness solver).</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_thickness-mode.png" />
+<figcaption>
+<p><span class="caption-text">Different thickness options on a non-manifold mesh.</span></p>
+</figcaption>
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Fixed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This is similar to <em>Simple Mode</em> without <em>Even Thickness</em>.
+The new vertices are always in a fixed distance to the old ones.</p>
+</dd>
+<dt class="field-even">Even<span class="colon">:</span></dt>
+<dd class="field-even"><p>This is similar to <em>Simple Mode</em> with <em>Even Thickness</em> and <em>High Quality Normals</em>.
+It adjusts for sharp corners, but may not always work when more than three faces come together.</p>
+</dd>
+<dt class="field-odd">Constraints<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This is a more advanced model to try to always get the optimal thickness everywhere.
+For up to three faces it is always guaranteed to find an optimal solution.</p>
+</dd>
+</dl>
+</dd>
+<dt>Boundary <span class="guilabel">Complex Mode</span></dt><dd><p>Choose the kind of boundary that suits the model the most.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_boundary-shape.png" />
+<figcaption>
+<p><span class="caption-text">Different boundary options with a matCap.</span></p>
+</figcaption>
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No boundary fix is applied. Results are stable.</p>
+</dd>
+<dt class="field-even">Round<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts the boundary for an opening to face inwards (like a hole in an egg).</p>
+</dd>
+<dt class="field-odd">Flat<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Adjusts the boundary of a planar opening to be a flat (like a cut sphere).</p>
+</dd>
+</dl>
+</dd>
+<dt>Thickness</dt><dd><p>The depth to be solidified.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The modifier thickness is calculated using local vertex coordinates.
+If the object has a non-uniform scale, the thickness will vary on different sides of the object.</p>
+<p>To fix this, either <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-transform-apply" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Apply</span></a>
+or <a class="reference internal" href="?p=scene_layout/object/editing/clear.html#bpy-ops-object-clear" data-mp="scene_layout/object/editing/clear.html"><span class="std std-ref">Clear</span></a> the scale.</p>
+</div>
+</dd>
+<dt>Offset</dt><dd><p>A value between (-1 to 1) to locate the solidified output inside or outside the original mesh.
+The inside and outside is determined by the face normals.
+Set to 0.0, the solidified output will be centered on the original mesh.</p>
+</dd>
+<dt>Even Thickness <span class="guilabel">Simple Mode</span></dt><dd><p>Maintain thickness by adjusting for sharp corners.
+Sometimes improves quality but also increases computation time.</p>
+</dd>
+<dt>Merge Threshold <span class="guilabel">Complex Mode</span></dt><dd><p>Distance within which degenerated geometry is merged.</p>
+</dd>
+<dt>Rim – Fill</dt><dd><p>Creates edge loops and faces between the inner and outer surfaces on face edges (slow, disable when not needed).</p>
+</dd>
+<dt>Only Rim</dt><dd><ul class="simple">
+<li><p><em>Simple Mode</em>: Only leaves the extruded surface and the generated perpendicular rim.</p></li>
+<li><p><em>Complex Mode</em>: Only leaves the generated perpendicular rim.</p></li>
+</ul>
+</dd>
+<dt>Vertex Group</dt><dd><p>The weights of the selected vertex group are multiplied onto the <em>Thickness</em>,
+so vertices with lower weights will be less thick. The vertices which are not part
+of the vertex group will be used as if their weight was zero.</p>
+<dl class="simple">
+<dt>Invert</dt><dd><p>Reverses the vertex group weights, so that the used weight is one minus the actual weight.</p>
+</dd>
+</dl>
+</dd>
+<dt>Factor</dt><dd><p>How much the vertex weights are taken into account.</p>
+<ul class="simple">
+<li><p>On 0.0 , vertices with zero weight will have no thickness at all.</p></li>
+<li><p>On 0.5 , vertices with zero weight will be half as thick as those with full weight.</p></li>
+<li><p>On 1.0 , the weights are ignored and the <em>Thickness</em> value is used for every vertex.</p></li>
+</ul>
+</dd>
+<dt>Flat Faces <span class="guilabel">Complex Mode</span></dt><dd><p>Use the minimal vertex weight assigned to the vertices of a face to make sure that
+new faces stay parallel to their original ones. This is slow, so disable it when it is not needed.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the final thickness of a vertex is zero, it will still be solidified.
+Therefore creating duplicate geometry, which sometimes needs extra care.</p>
+</div>
+<section id="normals">
+<h3>Normals</h3>
+<dl class="simple">
+<dt>Flip Normals</dt><dd><p>Reverse the normals of all geometry (both the inner and outer surfaces).</p>
+</dd>
+<dt>High Quality Normals <span class="guilabel">Simple Mode</span></dt><dd><p>Normals are calculated to produce a more even thickness.
+Sometimes improves quality but also increases computation time.</p>
+</dd>
+</dl>
+</section>
+<section id="materials">
+<h3>Materials</h3>
+<dl>
+<dt>Material Offset</dt><dd><p>Choose a different material slot index to use for the new geometry.
+This is applied as an offset from the original material of the face from which it was solidified.</p>
+<ul class="simple">
+<li><p>A value of 0 means it will use the same material.</p></li>
+<li><p>A value of 1 means it will use the material immediately below the original material.</p></li>
+<li><p>A value of -2 means the material two positions above the original material will be used.</p></li>
+</ul>
+<p>These are clamped to the top-most and bottom-most material slots.</p>
+</dd>
+<dt>Rim</dt><dd><p>Similarly, you can give another material to the rim faces.</p>
+</dd>
+</dl>
+</section>
+<section id="edge-data">
+<h3>Edge Data</h3>
+<dl class="simple">
+<dt>Inner <span class="guilabel">Simple Mode</span></dt><dd><p>Set a <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-edges-crease-subdivision" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">crease</span></a> to the inner edges.</p>
+</dd>
+<dt>Outer <span class="guilabel">Simple Mode</span></dt><dd><p>Set a <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-edges-crease-subdivision" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">crease</span></a> to the outer edges.</p>
+</dd>
+<dt>Rim <span class="guilabel">Simple Mode</span></dt><dd><p>Set a <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-edges-crease-subdivision" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">crease</span></a> to the rim.</p>
+</dd>
+<dt>Bevel Convex</dt><dd><p>Edge <a class="reference internal" href="?p=modeling/meshes/editing/mesh/transform/basic.html#modeling-edges-bevel-weight" data-mp="modeling/meshes/editing/mesh/transform/basic.html"><span class="std std-ref">bevel weight</span></a> to be added to outside edges.</p>
+</dd>
+</dl>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_rims.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_rims.png" style="width: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Edges which will get creases marked.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="thickness-clamp">
+<h3>Thickness Clamp</h3>
+<dl>
+<dt>Clamp</dt><dd><p>A value between (0 to 2) to clamp offsets to avoid self-intersection.
+The amount is determined by the length of the shortest adjacent edge.</p>
+<figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_generate_solidify_clamp.png" />
+<figcaption>
+<p><span class="caption-text">Clamp Offset.</span></p>
+</figcaption>
+</figure>
+</dd>
+<dt>Angle Clamp</dt><dd><p>If enabled clamping will also consider angles in the geometry, not only lengths.</p>
+</dd>
+</dl>
+</section>
+<section id="output-vertex-groups">
+<h3>Output Vertex Groups</h3>
+<dl class="simple">
+<dt>Shell</dt><dd><p>Vertex group that the generated shell geometry will be weighted to.
+This allows you to use other modifiers to only affect the shell geometry
+by using that modifier’s vertex group influence control.</p>
+</dd>
+<dt>Rim</dt><dd><p>Same as <em>Shell Vertex Group</em>, but for the generated rim geometry.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="known-limitations">
+<h2>Known Limitations</h2>
+<section id="even-thickness">
+<h3>Even Thickness</h3>
+<p>Solidify thickness is an approximation.
+While <em>Even Thickness</em> and <em>High Quality Normals</em> should yield good results,
+the final wall thickness is not guaranteed and may vary depending on the mesh topology.
+Especially for vertices with more than three adjacent faces.</p>
+<p>In order to maintain a precise wall thickness in every case, we would need to add/remove faces on
+the offset shell, something this modifier does not do since this would add a lot of complexity.
+The best option to preserve wall thickness is complex mode with constraints thickness mode,
+but it is also not guaranteed to work perfect in every case.</p>
+</section>
+</section>
+</section>

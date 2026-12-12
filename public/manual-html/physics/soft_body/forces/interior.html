@@ -1,0 +1,193 @@
+<section id="interior">
+<h1>Interior</h1>
+<p>By default, the edges of a soft-body mesh act like springs. This means that,
+like a mechanical spring, they can stretch under tension and squeeze under pressure.
+Their initial length is also their “ideal” or “rest” length, which they try to return to.</p>
+<p>Having edges act like springs is what holds the mesh together. If you were to disable this
+behavior (as well as the <a class="reference internal" href="?p=physics/soft_body/settings/goal.html" data-mp="physics/soft_body/settings/goal.html"><span class="doc">Goal</span></a>), each vertex would be free
+to go anywhere independently of the others, which would stretch the mesh until it’s
+no longer recognizable.</p>
+<p>Having springs along edges alone typically isn’t enough, however:
+vertices in quads are still free to move towards their diagonal opposite,
+potentially collapsing the quad into a line.</p>
+<p>You could solve this by creating diagonal edges everywhere, but fortunately,
+you don’t have to: simply enable the <em>Stiffness</em> option to have Blender create
+diagonal springs internally. This way, you don’t have to change your mesh.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1" style="width: 180px">
+<span id="fig-softbody-force-interior-connection"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_theory-1.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_theory-1.svg" style="width: 180px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Base springs along edges.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2" style="width: 180px">
+<span id="fig-softbody-force-interior-stiff"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_theory-2.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_theory-2.svg" style="width: 180px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Additional springs when Stiffness is enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Another method of preventing mesh collapse is applying <em>Bending Stiffness</em>,
+which adds rotational resistance: making edges try to keep their relative angles.</p>
+<p>Both of these methods are described in more detail below. You can configure them,
+as well as other settings, in the <a class="reference internal" href="?p=physics/soft_body/settings/edges.html" data-mp="physics/soft_body/settings/edges.html"><span class="doc">Soft Body Edges panel</span></a>.</p>
+<section id="stiffness">
+<h2>Stiffness</h2>
+<p>To show the effect of the Stiffness setting, we will drop two cubes onto a plane
+(see <a class="reference internal" href="?p=physics/soft_body/collision.html" data-mp="physics/soft_body/collision.html"><span class="doc">Collisions</span></a>). The blue cube uses quads,
+while the red one uses triangles. Both cubes have their Goal setting disabled.</p>
+<p>If <em>Stiffness</em> is disabled, the quad-only cube will collapse completely,
+while the tri cube only temporarily deforms from the impact:</p>
+<div class="table-wrapper docutils container" id="id3">
+<span id="fig-softbody-force-interior-without"></span><span id="fig-softbody-force-interior-without"></span><table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Without Stiffness.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-001.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-001.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-036.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-036.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 36.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-401.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-401.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 401.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If <em>Stiffness</em> is enabled, the quad cube maintains its shape as well thanks to the
+extra springs:</p>
+<div class="table-wrapper docutils container" id="id7">
+<span id="fig-softbody-force-interior-with"></span><span id="fig-softbody-force-interior-with"></span><table class="docutils align-default" id="id7">
+<caption><span class="caption-text">With Stiffness.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-001.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-001.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-sq-036.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-sq-036.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 36.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-sq-401.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-sq-401.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 401.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="bending-stiffness">
+<h2>Bending Stiffness</h2>
+<p>The second method to stop an object from collapsing is to give it <em>Bending Stiffness.</em>
+Just like the other settings, this can be combined with <em>Stiffness</em> to add bending
+resistance to the diagonal springs as well.</p>
+<p>We first do the same cube experiment as before, using only <em>Bending Stiffness</em>:</p>
+<div class="table-wrapper docutils container" id="id11">
+<span id="fig-softbody-force-interior-bending"></span><span id="fig-softbody-force-interior-bending"></span><table class="docutils align-default" id="id11">
+<caption><span class="caption-text">Bending Stiffness.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-001.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-001.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-bs-036.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-bs-036.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 36.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-bs-401.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-sb-bs-401.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame 401.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both cubes keep their shape. Now, we try the same thing with subdivided planes,
+again a quad-based one and a triangulated one:</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-bending-001.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-bending-001.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Two planes falling.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<span id="fig-softbody-force-interior-no-bending"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-bending-101.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-bending-101.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">No bending stiffness.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-bending-high-101.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/physics_soft-body_forces_interior_quadvstri-bending-high-101.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">High bending stiffness (10).</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Without any <em>Bending Stiffness</em>, the faces can rotate freely as though their edges were hinges.
+Enabling <em>Stiffness</em> to add diagonal springs would not change this (just as triangulating doesn’t).</p>
+<p>With a high <em>Bending Stiffness</em>, however, the edges resist this rotation, and the planes
+act more like planks than towels.</p>
+</section>
+</section>

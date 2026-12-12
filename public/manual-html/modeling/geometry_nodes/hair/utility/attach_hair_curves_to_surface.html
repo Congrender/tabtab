@@ -1,0 +1,83 @@
+<section id="attach-hair-curves-to-surface">
+<span id="index-0"></span><h1>Attach Hair Curves to Surface</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Attach Hair Curves to Surface node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeAttachHairCurvesToSurface.webp" />
+</figure>
+<p>The <em>Attach Hair Curves to Surface</em> node binds hair curves to a surface mesh,
+establishing their attachment positions and optionally aligning them to the
+surface orientation.
+This node is a fundamental part of hair generation and grooming workflows,
+ensuring that curves remain anchored correctly to the underlying surface,
+even after deformation or topology changes.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This node or modifier requires valid <em>Surface</em> geometry or object inputs,
+as well as a <em>Surface UV Map</em>, to function properly.</p>
+</div>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/keeNa3Rpe7grQvX5d35w8H?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div><section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Geometry</dt><dd><p>The input geometry containing the hair curves to be attached to the surface.</p>
+</dd>
+<dt>Surface Source</dt><dd><p>Defines how the surface geometry is provided for attachment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Attached<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the attached surface of the incoming hair geometry.</p>
+</dd>
+<dt class="field-even">Object<span class="colon">:</span></dt>
+<dd class="field-even"><p>Use an object reference as the target surface.</p>
+</dd>
+<dt class="field-odd">Input<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use a geometry input directly connected to the surface mesh.</p>
+</dd>
+</dl>
+</dd>
+<dt>Surface Geometry / Surface Object</dt><dd><p>The surface object or geometry used as the attachment target.
+Its transforms must match the modifier object for proper alignment.</p>
+</dd>
+<dt>Surface UV Map</dt><dd><p>The UV map used to determine the attachment points on the surface mesh.
+These coordinates are stored per curve to maintain attachment consistency.</p>
+</dd>
+<dt>Resting Surface</dt><dd><p>When enabled, sets the surface mesh into its rest position before attachment.
+This ensures consistency when later deforming curves along the same surface.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When using this node with <a class="reference internal" href="?p=modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html" data-mp="modeling/geometry_nodes/curve/operations/deform_curves_on_surface.html"><span class="doc">Deform Curves on Surface</span></a>,
+enable <em>Surface Rest Position</em> if that operation comes after this one,
+so the attachment coordinates are recorded in the pre-deformed state.</p>
+</div>
+</dd>
+<dt>Use Existing Attachment</dt><dd><p>Samples the <em>Surface UV Map</em> at the attachment point and stores the UV coordinates
+for each curve.
+This allows later nodes to access or reuse the attachment data.</p>
+</dd>
+</dl>
+<section id="snap-to-surface">
+<h3>Snap to Surface</h3>
+<p>Projects the root of each curve onto the closest point of the surface mesh,
+ensuring that all roots lie directly on the surface.</p>
+<dl class="simple">
+<dt>Blend along Curve</dt><dd><p>Blends the deformation or alignment effect gradually along each curve,
+from root to tip, instead of applying it uniformly.</p>
+</dd>
+<dt>Align to Surface Normal</dt><dd><p>Rotates each curve so that its root direction aligns with the surface normal.
+This typically requires guide data or consistent curve orientation to produce
+stable results.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Geometry</dt><dd><p>The resulting geometry with updated curve attachments.</p>
+</dd>
+<dt>Surface UV Coordinate</dt><dd><p>The UV coordinate on the surface mesh corresponding to each curve’s attachment point.</p>
+</dd>
+<dt>Surface Normal</dt><dd><p>The normal vector of the surface mesh evaluated at each curve’s attachment point.</p>
+</dd>
+</dl>
+</section>
+</section>

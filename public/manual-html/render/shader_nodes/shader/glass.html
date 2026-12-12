@@ -1,0 +1,128 @@
+<section id="glass-bsdf">
+<span id="bpy-types-shadernodebsdfglass"></span><h1>Glass BSDF</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Glass BSDF node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeBsdfGlass.webp" />
+</figure>
+<p>The <em>Glass</em> <abbr title="Bidirectional Scattering Distribution Function">BSDF</abbr>
+is used to add a Glass-like shader mixing refraction and reflection at grazing angles.
+Like the transparent shader, only pure white will make it transparent.
+The glass shader tends to cause noise due to caustics.
+Since the Cycles path tracing integrator is not very good at rendering caustics,
+it helps to combine this with a transparent shader for shadows;
+for <a class="reference internal" href="?p=render/cycles/optimizations/reducing_noise.html#render-cycles-reducing-noise-glass-and-transp-shadows" data-mp="render/cycles/optimizations/reducing_noise.html"><span class="std std-ref">more details see here</span></a>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Color</dt><dd><p>Color of the surface, or physically speaking, the probability that light is transmitted for each wavelength.</p>
+</dd>
+<dt>Roughness</dt><dd><p>Influences sharpness of the refraction; perfectly sharp at 0.0 and smoother with higher values.</p>
+</dd>
+<dt>Anisotropy <span class="guilabel">Cycles Only</span></dt><dd><p>Controls the amount the reflection and refraction stretch along the surface of the material.
+A value of 0.0 means isotropic.
+Higher values give elongated highlights orthogonal to the tangent direction;
+negative values give highlights shaped along the tangent direction.</p>
+</dd>
+<dt>Rotation <span class="guilabel">Cycles Only</span></dt><dd><p>Rotation of the anisotropic tangent direction.
+Value 0.0 equals 0° rotation, 0.25 equals 90° and 1.0 equals 360° = 0°.
+This can be used to texture the tangent direction.</p>
+</dd>
+<dt>IOR</dt><dd><p>Index of refraction (<a class="reference internal" href="?p=glossary/index.html#term-IOR" data-mp="glossary/index.html"><span class="xref std std-term">IOR</span></a>) defining how much the ray changes direction. At 1.0
+rays pass straight through like transparent; higher values give more refraction.</p>
+</dd>
+<dt>Normal</dt><dd><p>Normal used for shading; if nothing is connected the default shading normal is used.</p>
+</dd>
+<dt>Tangent</dt><dd><p>Tangent used for shading; if nothing is connected the default shading tangent is used.</p>
+</dd>
+</dl>
+<section id="thin-film-cycles-only">
+<h3>Thin Film <span class="guilabel">Cycles Only</span></h3>
+<p>Thin Film simulates the effect of interference in a thin film sitting on top of the material.
+This causes the specular reflection to be colored in a way which strongly depends on the view
+angle as well as the film thickness and the index of refraction (<a class="reference internal" href="?p=glossary/index.html#term-IOR" data-mp="glossary/index.html"><span class="xref std std-term">IOR</span></a>) of the film and
+the material itself.</p>
+<p>This effect is commonly seen on e.g. oil films, soap bubbles or glass coatings. While its
+influence is more obvious in specular highlights, it also affects transmission.</p>
+<dl class="simple">
+<dt>Thickness</dt><dd><p>The thickness of the film in nanometers. A value of 0 disables the simulation.
+The interference effect is strongest between roughly 100 and 1000 nanometers, since this is
+near the wavelengths of visible light.</p>
+</dd>
+<dt>IOR</dt><dd><p>Index of refraction (<a class="reference internal" href="?p=glossary/index.html#term-IOR" data-mp="glossary/index.html"><span class="xref std std-term">IOR</span></a>) of the thin film.
+The common range for this value is between 1.0 (vacuum and air) and roughly 2.0,
+though some materials can reach higher values.
+The default value of 1.33 is a good approximation for water.
+Note that when the value is set to 1.0 or to the main IOR of the material, the thin film
+effect disappears since the film optically blends into the air or the material.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Distribution</dt><dd><p>Microfacet distribution to use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">GGX<span class="colon">:</span></dt>
+<dd class="field-odd"><p>GGX microfacet distribution.</p>
+</dd>
+<dt class="field-even">Multiscatter GGX<span class="colon">:</span></dt>
+<dd class="field-even"><p>Takes multiple scattering events between microfacets into account.
+This gives more energy conserving results, which would otherwise be visible as excessive darkening.</p>
+</dd>
+<dt class="field-odd">Beckmann<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">Cycles Only</span>
+Beckmann microfacet distribution.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>BSDF</dt><dd><p>Standard shader output.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_glass_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Sharp Glass example.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_glass_behavior-sharp.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_glass_behavior-sharp.svg" style="width: 308px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sharp Glass behavior.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_glass_example-rough.jpg" />
+<figcaption>
+<p><span class="caption-text">Rough Glass example.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_glass_behavior.svg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_shader_glass_behavior.svg" style="width: 308px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Rough Glass behavior.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>

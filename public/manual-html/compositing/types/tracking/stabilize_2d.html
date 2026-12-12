@@ -1,0 +1,67 @@
+<section id="stabilize-2d-node">
+<span id="bpy-types-compositornodestabilize"></span><span id="index-0"></span><h1>Stabilize 2D Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Stabilize 2D Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeStabilize.webp" />
+</figure>
+<p>Stabilizes the footage according to the settings set in
+<span class="menuselection">Movie Clip Editor ‣ Properties ‣ Stabilization ‣ 2D Stabilization</span>.
+For more information,
+see <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/stabilization/index.html" data-mp="movie_clip/tracking/clip/sidebar/stabilization/index.html"><span class="doc">2D Stabilization</span></a>.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Frame</dt><dd><p>Frame from which to evaluate the stabilization data.</p>
+<p>By default, this uses the current scene frame, but it can be driven
+independently when the image is time-remapped, offset in time, or
+otherwise evaluated at a different frame than the scene.</p>
+</dd>
+<dt>Invert</dt><dd><p>Invert the stabilization. If the stabilization calculated is to move the movie clip up by 5 units,
+this will move the movie clip down by 5 units.</p>
+</dd>
+</dl>
+<section id="sampling">
+<h3>Sampling</h3>
+<dl class="simple">
+<dt>Filter</dt><dd><p>Determines how pixel values are interpolated when scaling or transforming images.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Nearest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the value of the closest pixel with no smoothing.
+This is the fastest method and is well-suited for pixel art or low-resolution images
+where sharp, blocky edges are desirable.
+In animations, motion appears in single-pixel steps, which can cause visible jittering.</p>
+</dd>
+<dt class="field-even">Bilinear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Averages the values of surrounding pixels to create a smoother result than <em>Nearest</em>.
+Provides a good balance between performance and visual quality.</p>
+</dd>
+<dt class="field-odd">Bicubic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Computes a weighted average of a larger neighborhood of pixels for even smoother results.
+Ideal for photographic images or gradients where preserving fine detail is important.</p>
+</dd>
+<dt class="field-even">Anisotropic<span class="colon">:</span></dt>
+<dd class="field-even"><p>Adjusts interpolation based on the direction and scale of the transformation.
+Helps reduce blurring or aliasing when scaling at steep angles or uneven resolutions,
+especially useful in textures viewed at oblique angles or in detailed 3D projections.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Movie Clip</dt><dd><p>The <a class="reference internal" href="?p=movie_clip/movie_clips.html#bpy-types-movieclip" data-mp="movie_clip/movie_clips.html"><span class="std std-ref">movie clip</span></a> whose stabilization to use.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+</dl>
+</section>
+</section>

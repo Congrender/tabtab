@@ -1,0 +1,85 @@
+<section id="light-accumulation">
+<span id="bpy-types-shadernodelightaccumulation"></span><h1>Light Accumulation</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Light Accumulation node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeLightAccumulation.webp" />
+</figure>
+<p><span class="guilabel">EEVEE Only</span></p>
+<p>The <em>Light Accumulation</em> node allows authoring how the Material reacts to Lights.
+This can, for example, be used for toon and stylized shading, but also for complex physical effects like iridescence.</p>
+<p>The Light inputs are evaluated once for each light affecting the surface point,
+and scaled by their corresponding light <a class="reference internal" href="?p=render/eevee/light_settings.html#render-eevee-light-settings-influence" data-mp="render/eevee/light_settings.html"><span class="std std-ref">influence</span></a>.
+Each light contribution is calculated as:</p>
+<div class="line-block">
+<div class="line"><em>(diffuse_light * diffuse_color * diffuse_influence) +</em></div>
+<div class="line"><em>(glossy_light * glossy_color * glossy_influence) +</em></div>
+<div class="line"><em>(transmission_light * transmission_color * transmission_influence)</em></div>
+</div>
+<p>The final result is the sum of the calculated contributions from all the lights.
+The accumulated result of each input is also made available in its corresponding
+<a class="reference internal" href="?p=render/layers/passes.html#render-layers-passes-light-eevee" data-mp="render/layers/passes.html"><span class="std std-ref">Compositor Pass</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em>Material Lighting</em> nodes
+(<a class="reference internal" href="?p=render/shader_nodes/input/light_evaluation.html#bpy-types-shadernodelightevaluation" data-mp="render/shader_nodes/input/light_evaluation.html"><span class="std std-ref">Light Evaluation</span></a>,
+<a class="reference internal" href="?p=render/shader_nodes/input/light_info.html#bpy-types-shadernodelightinfo" data-mp="render/shader_nodes/input/light_info.html"><span class="std std-ref">Light Info</span></a>,
+<a class="reference internal" href="?p=render/shader_nodes/input/shadow_raycast.html#bpy-types-shadernodeshadowraycast" data-mp="render/shader_nodes/input/shadow_raycast.html"><span class="std std-ref">Shadow Raycast</span></a>,
+<a class="reference internal" href="?p=render/shader_nodes/input/attribute.html#bpy-types-shadernodeattribute" data-mp="render/shader_nodes/input/attribute.html"><span class="std std-ref">Attribute (Light mode)</span></a>, and
+<a class="reference internal" href="?p=render/shader_nodes/utilities/vector/transform.html#bpy-types-shadernodevectortransform" data-mp="render/shader_nodes/utilities/vector/transform.html"><span class="std std-ref">Vector Transform (Light space)</span></a>)
+must be part of the <em>Light Accumulation</em> input tree, so they are evaluated once for each light.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="Correct Light Accumulation setup." src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_light_accumulation_correct_example.webp" />
+<figcaption>
+<p><span class="caption-text">Correct setup.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="Light Accumulation setup error." src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_light_accumulation_error_example.webp" />
+<figcaption>
+<p><span class="caption-text">Setup error.</span></p>
+</figcaption>
+</figure>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Diffuse Light</dt><dd><p>Color of the diffuse light contribution.</p>
+</dd>
+<dt>Diffuse Color</dt><dd><p>Color tint to scale the diffuse light contribution (albedo / base color).</p>
+</dd>
+<dt>Glossy Light</dt><dd><p>Color of the glossy (specular) light contribution.</p>
+</dd>
+<dt>Glossy Color</dt><dd><p>Color tint to scale the glossy light contribution (specular tint).</p>
+</dd>
+<dt>Transmission Light</dt><dd><p>Color of the transmission light contribution.</p>
+</dd>
+<dt>Transmission Color</dt><dd><p>Color tint to scale the transmission light contribution (transmission tint).</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<p>This node has no properties.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Shader</dt><dd><p>The accumulated result of all the lights.</p>
+</dd>
+</dl>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="Diffuse Halftone Toon Shader." src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_light_accumulation_example.webp" />
+<figcaption>
+<p><span class="caption-text">Diffuse Halftone Toon Shader.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="Diffuse Halftone Toon Shader Nodes." src="https://docs.blender.org/manual/en/5.3/_images/render_shader-nodes_light_accumulation_example_nodes.webp" />
+<figcaption>
+<p><span class="caption-text">Diffuse Halftone Toon Shader setup.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

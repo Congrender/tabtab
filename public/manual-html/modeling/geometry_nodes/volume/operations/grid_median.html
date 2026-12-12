@@ -1,0 +1,43 @@
+<section id="grid-median-node">
+<span id="bpy-types-geometrynodegridmedian"></span><span id="index-0"></span><h1>Grid Median Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Grid Median node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeGridMedian.webp" />
+</figure>
+<p>The <em>Grid Median</em> node applies a median (box) filter to a volume grid.
+For each active voxel, the value is replaced with the median value of
+neighboring voxels within a box-shaped region defined by the filter width.</p>
+<p>Unlike the <a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/grid_mean.html" data-mp="modeling/geometry_nodes/volume/operations/grid_mean.html"><span class="doc">mean filter</span></a>,
+the median filter is more effective at preserving
+sharp features and removing isolated noise or outliers.
+It is commonly used to clean up sparse artifacts while maintaining edges
+in density or level set volumes.</p>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The type of data stored in the grid (for example <em>Float</em>, <em>Integer</em>,
+or <em>Vector</em>). Must match the data type of the input grid.</p>
+</dd>
+</dl>
+</section>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input volume grid to smooth.</p>
+</dd>
+<dt>Width</dt><dd><p>The filter kernel radius in voxels.
+Larger values increase the size of the neighborhood considered,
+resulting in stronger smoothing.</p>
+</dd>
+<dt>Iterations</dt><dd><p>Number of times the median filter is applied.
+Repeated iterations progressively increase the smoothing effect.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The filtered grid with updated voxel values.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,51 @@
+<section id="child-of-constraint">
+<span id="bpy-types-childofconstraint"></span><span id="index-0"></span><h1>Child Of Constraint</h1>
+<p>The <em>Child Of</em> constraint transforms an object or bone as though it were a
+<a class="reference internal" href="?p=scene_layout/object/editing/parent.html" data-mp="scene_layout/object/editing/parent.html"><span class="doc">child</span></a> of another object or bone.</p>
+<p>The main advantage over a regular parent-child relationship is that the
+constraint has an animatable <em>Influence</em>, which makes it possible to switch
+to different parents over time.</p>
+<p>This same <em>Influence</em> can also be used to mix multiple <em>Child Of</em> constraints
+and create a weighted average between multiple parents. However, if those parents
+are bones, the <a class="reference internal" href="?p=animation/constraints/relationship/armature.html" data-mp="animation/constraints/relationship/armature.html"><span class="doc">Armature Constraint</span></a> may be a better choice.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>While this constraint can “parent” a bone to another, it’s not very suited for
+creating <a class="reference internal" href="?p=animation/armatures/structure.html#armature-bone-chain" data-mp="animation/armatures/structure.html"><span class="std std-ref">chains of bones</span></a>. Notably, it can’t
+emulate connected bones (where the tip of the parent always coincides with
+the base of the child).</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_child-of_panel.png" />
+<figcaption>
+<p><span class="caption-text">Child Of constraint.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The parent object or bone.</p>
+</dd>
+<dt>Location</dt><dd><p>The location axes of the child to affect.</p>
+</dd>
+<dt>Rotation</dt><dd><p>The rotation axes of the child to affect.</p>
+</dd>
+<dt>Scale</dt><dd><p>The scale axes of the child to affect.</p>
+</dd>
+<dt>Set Inverse</dt><dd><p>If the child’s transform is correct with the constraint disabled but incorrect with the
+constraint enabled, click this button to fix it.</p>
+</dd>
+<dt>Clear Inverse</dt><dd><p>Tells the constraint that the child’s current transform with the constraint disabled is its
+correct <em>relative</em> transform. Once the constraint is enabled again, this transform will be
+applied as an offset to the parent to determine the child’s final transform.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<div class="peertube_wrapper" style="">
+<iframe loading="lazy" title="Video" allowfullscreen="true" src="https://video.blender.org/videos/embed/9b83a0d6-5a76-4e7d-8c9b-b00e0eac34ae?peertubeLink=0&amp;title=0&amp;warningTitle=0" style="aspect-ratio: 16/9; width: 100%">
+</iframe></div></section>
+</section>

@@ -1,0 +1,101 @@
+<section id="cameras">
+<h1>Cameras</h1>
+<section id="panoramic-cameras">
+<span id="bpy-types-camera-panorama-type"></span><h2>Panoramic Cameras</h2>
+<p>Cycles and EEVEE support several types of panoramic cameras which are described in detail below.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>EEVEE has some restrictions for a panoramic camera,
+see the EEVEE <a class="reference internal" href="?p=render/eevee/limitations/limitations.html#eevee-limitations-panoramic" data-mp="render/eevee/limitations/limitations.html"><span class="std std-ref">Panoramic Camera limitations</span></a>.</p>
+</div>
+<section id="equirectangular">
+<h3>Equirectangular</h3>
+<p>Render a panoramic view of the scenes from the camera location and use an equirectangular projection,
+always rendering the full 360° over the X axis and 180° over the Y axis.</p>
+<p>This projection is compatible with the environment texture as used for world shaders,
+so it can be used to render an environment map. To match the default mapping,
+set the camera object rotation to (90, 0, -90) or pointing along the positive X axis.
+This corresponds to looking at the center of the image using the default environment texture mapping.</p>
+<dl class="simple" id="bpy-types-camera-latitude">
+<dt>Latitude Min, Max</dt><dd><p>Limits of the vertical field of view angles.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-camera-longitude">
+<dt>Longitude Min, Max</dt><dd><p>Limits of the horizontal field of view angles.</p>
+</dd>
+</dl>
+</section>
+<section id="central-cylindrical">
+<span id="cycles-camera-central-cylindrical"></span><h3>Central Cylindrical</h3>
+<p>Projects the scene onto a virtual cylinder surrounding the camera, then unwraps it into a flat image. Useful
+for panoramas displayed on curved screens. Unlike equirectangular projection, vertical positions correspond to
+heights on the cylinder rather than latitude angles. Lines parallel to the cylinder axis remain straight and
+vertical in the image.</p>
+<span id="bpy-types-camera-central-cylindrical-range-v-min"></span><dl class="simple" id="bpy-types-camera-central-cylindrical-range-v-max">
+<dt>Height Min, Max</dt><dd><p>Vertical limits on the cylinder, measured relative to the camera’s height. Negative values extend below the
+camera; positive values extend above it.</p>
+</dd>
+</dl>
+<span id="bpy-types-camera-central-cylindrical-range-u-min"></span><dl class="simple" id="bpy-types-camera-central-cylindrical-range-u-max">
+<dt>Longitude Min, Max</dt><dd><p>Limits of the horizontal field of view. A range from -180° to 180° covers a full panorama.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-camera-central-cylindrical-radius">
+<dt>Cylinder Radius</dt><dd><p>Radius of the cylinder, which determines the vertical field of view together with the height limits. A
+radius of 1 with heights from -1 to 1 gives a vertical field of view of 90°.</p>
+</dd>
+</dl>
+<p>The poles cannot be included at a finite cylinder height.</p>
+</section>
+<section id="equiangular-cubemap-face">
+<h3>Equiangular Cubemap Face</h3>
+<p>Improves on <em>Equirectangular</em> by providing a more uniform distribution of rendered pixel of the spherical environment.
+This results in an image that has little variation in visual resolution for the entire spherical projection.
+This is in contrast to <em>Equirectangular</em> which can lose detail in the poles of the image.
+This is also in contrast to cube map projections which lose detail near the edges of each face.</p>
+<p>This panorama type is great for virtual reality use cases
+where providing as much visual detail for a limited resolution is important.</p>
+<p>A limitation over <em>Equirectangular</em> is that this method does not have longitude or latitude limits.</p>
+</section>
+<section id="fisheye">
+<h3>Fisheye</h3>
+<p>Fisheye lenses are typically wide angle lenses with strong distortion,
+useful for creating panoramic images for e.g. dome projection, or as an artistic effect.</p>
+<p>The <em>Fisheye Equisolid</em> lens will best match real cameras.
+It provides a lens focal length and field of view angle,
+and will also take the sensor dimensions into account.</p>
+<p>The <em>Fisheye Equidistant</em> lens does not correspond to any real lens model;
+it will give a circular fisheye that does not take any sensor information into account
+but rather uses the whole sensor. This is a good lens for full-dome projections.</p>
+<dl class="simple" id="bpy-types-camera-fisheye-lens">
+<dt>Lens</dt><dd><p>Lens focal length in millimeters.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-camera-fisheye-fov">
+<dt>Field of View</dt><dd><p>Field of view angle, going to 360 and more to capture the whole environment.</p>
+</dd>
+</dl>
+</section>
+<section id="fisheye-lens-polynomial">
+<h3>Fisheye Lens Polynomial</h3>
+<p>Match a real world camera by specifying the coordinates of a 4th degree polynomial.</p>
+<p>The projection works as follows.
+Pixels in the image are mapped to positions <span class="math notranslate nohighlight">\((x, y)\)</span> on the camera sensor in mm.
+A position on the sensor is mapped to a direction with spherical coordinates
+<span class="math notranslate nohighlight">\((1, \theta, \phi)\)</span> in radians as follows:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}&amp; r = \sqrt{x^2 + y^2}\\
+&amp; \theta = k_0 + k_1 r + k_2 r^2 + k_3 r^3 + k_4 r^4\\
+&amp; \phi = acos(x/r)\end{split}\]</div>
+</div>
+<p>Incoming light from this direction is then projected onto the corresponding pixel.</p>
+<p>This can be used to model both fisheye and perspective cameras.</p>
+</section>
+<section id="mirror-ball">
+<h3>Mirror Ball</h3>
+<p>Render as if taking a photo of a reflective mirror ball.
+This can be useful in rare cases to compare with a similar photo taken to capture an environment.</p>
+</section>
+</section>
+</section>

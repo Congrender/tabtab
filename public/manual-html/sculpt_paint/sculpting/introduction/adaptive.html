@@ -1,0 +1,118 @@
+<section id="adaptive-resolution">
+<h1>Adaptive Resolution</h1>
+<p>In order for sculpting to give accurate and predictable results, Blender needs enough geometry.
+Instead of starting out with a highly subdivided mesh, add geometry dynamically
+by using either of the following adaptive sculpting methods.</p>
+<section id="voxel-remesher">
+<h2>Voxel Remesher</h2>
+<p>“Voxel remeshing” rebuilds the geometry with a perfectly even distributed topology.
+Depending on the set voxel size, this will lead to a lower or higher resolution.</p>
+<p>This technique is especially useful to block out the initial shape of an object.
+It also has the advantage of removing any overlapping geometry and creating a manifold volume as a result.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_sculpt_voxel_merge.png" />
+</figure>
+<p>Any currently used mask, face sets and color attributes will be re-projected on the remeshed result.
+Reaching high vertex counts should still be achievable with this technique, depending on the used hardware.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This technique will not work on objects that do not have an enclosed volume.
+Make sure to fill any holes in the mesh before remeshing.
+Or avoid any holes in the mesh/volume that are larger than the defined voxel size.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If in doubt, you can fill all holes in edit mode or by using the
+<a class="reference internal" href="?p=sculpt_paint/sculpting/editing/mask.html#bpy-ops-sculpt-paint-mask-slice" data-mp="sculpt_paint/sculpting/editing/mask.html"><span class="std std-ref">Mask Slice and Fill Holes</span></a>
+operation to fill all holes in the mesh. If nothing is masked, it only fills any holes.</p>
+</div>
+<p>To more easily access this feature, use the shortcuts <kbd class="kbd docutils literal notranslate">R</kbd> to define the resolution,
+and <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd> to execute the remeshing.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_sculpt_voxel_grid.png" />
+</figure>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>More information at <a class="reference internal" href="?p=sculpt_paint/sculpting/tool_settings/remesh.html" data-mp="sculpt_paint/sculpting/tool_settings/remesh.html"><span class="doc">Remesh</span></a>.</p>
+</div>
+</section>
+<section id="dyntopo">
+<span id="dyntopo-introduction"></span><h2>Dyntopo</h2>
+<p>Dynamic topology (aka Dyntopo) is a dynamic tessellation
+sculpting method that automatically adds and removes topology under the brush.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_sculpt_dyntopo_example.png" />
+</figure>
+<p>Unlike the Voxel Remesher, this makes it possible to sculpt complex shapes
+without thinking about the resolution or topology.
+It also allows to define a different resolution wherever necessary.
+Much more complex base mesh sculpting is especially useful with this technique.</p>
+<p>The disadvantages of this technique are a slower performance and limited support for some sculpt mode features.
+Custom attributes like Color Attributes, UV Maps and Face Sets are also lost or corrupted when using Dyntopo.</p>
+<p>This feature shares the same shortcuts with voxel remeshing when enabled.
+Use <kbd class="kbd docutils literal notranslate">R</kbd> to define the resolution and <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">R</kbd> to flood fill the resolution (if Constant Detail is used).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because Dyntopo and the Voxel Remesher are mutually exclusive and cannot be used at the same time,
+both use the same shortcut to define the remeshing resolution.</p>
+</div>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_sculpt_dyntopo_detail.png" />
+</figure>
+<p>Brushes like <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/simplify.html" data-mp="sculpt_paint/sculpting/brushes/simplify.html"><span class="doc">Density</span></a>,
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/snake_hook.html" data-mp="sculpt_paint/sculpting/brushes/snake_hook.html"><span class="doc">Snake Hook</span></a>
+and <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/clay_strips.html" data-mp="sculpt_paint/sculpting/brushes/clay_strips.html"><span class="doc">Clay Strips</span></a> work especially well with this feature.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>More information at <a class="reference internal" href="?p=sculpt_paint/sculpting/tool_settings/dyntopo.html" data-mp="sculpt_paint/sculpting/tool_settings/dyntopo.html"><span class="doc">Dyntopo</span></a>.</p>
+</div>
+</section>
+<section id="multiresolution">
+<h2>Multiresolution</h2>
+<p>The Multiresolution Modifier can be used for subdivision based sculpting.
+This means the object will be subdivided, similar to the
+<a class="reference internal" href="?p=modeling/modifiers/generate/subdivision_surface.html" data-mp="modeling/modifiers/generate/subdivision_surface.html"><span class="doc">Subdivision Surface Modifier</span></a>,
+only that the subdivisions can be freely sculpted for very high resolution detailing.</p>
+<figure class="align-default">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_sculpt_multires_example.png" />
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For this technique it is highly recommended to use on a clean topology base mesh.
+This means the base mesh should be only made of quads
+and avoid non-manifold faces, as well as poles with two connected edges.
+More information at <a class="reference internal" href="?p=modeling/meshes/retopology.html#bpy-ops-object-quadriflow-remesh" data-mp="modeling/meshes/retopology.html"><span class="std std-ref">Quad</span></a> Remeshing for an automatic retopology method.</p>
+</div>
+<p>This technique has the advantage of sculpting with multiple resolutions,
+meaning you have the ability to sculpt on any level of subdivision.
+This allows to add a much higher resolution of details for rendering and sculpting,
+while displaying lower resolutions for better viewport performance.
+It also allows sculpting on lower resolutions any time for broader changes.</p>
+<p>As an example, you can sculpt general proportions in subdivision level 1,
+add high resolution details in level 4 and switch back to subdivision 1 to correct the shape further.</p>
+<p>The disadvantages are that you may end up with some mesh distortions
+because the topology is not dynamic like voxel remeshing and dyntopo.
+The topology should also not be changed once already subdivided,
+since any edits to the base mesh will result in corrupted subdivision details.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Pay attention to the topology that you sculpt and how much it gets stretched.
+If more resolution is needed you can always subdivide another time,
+but there will be worse performance and slower level switching once more than 5 subdivisions are used.
+Alternatively use the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/slide_relax.html" data-mp="sculpt_paint/sculpting/brushes/slide_relax.html"><span class="doc">Slide Relax</span></a>
+brush to slide topology to where it is needed.</p>
+</div>
+<p>Additional brushes like the <a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/multires_displacement_eraser.html" data-mp="sculpt_paint/sculpting/brushes/multires_displacement_eraser.html"><span class="doc">Multires Eraser</span></a> and
+<a class="reference internal" href="?p=sculpt_paint/sculpting/brushes/multires_displacement_smear.html" data-mp="sculpt_paint/sculpting/brushes/multires_displacement_smear.html"><span class="doc">Multires Smear</span></a> are recommended for adjustments.</p>
+<p>Here are general shortcuts to use the feature.</p>
+<ul class="simple">
+<li><p>Step up one multires level <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">2</kbd></p></li>
+<li><p>Step down one multires level <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">1</kbd></p></li>
+<li><p>Set multires level / Create multires modifier <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">0</kbd> to <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">5</kbd></p></li>
+</ul>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>More information at <a class="reference internal" href="?p=modeling/modifiers/generate/multiresolution.html" data-mp="modeling/modifiers/generate/multiresolution.html"><span class="doc">Multiresolution Modifier</span></a>.</p>
+</div>
+</section>
+</section>

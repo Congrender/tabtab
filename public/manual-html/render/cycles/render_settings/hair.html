@@ -1,0 +1,61 @@
+<section id="curves">
+<h1>Curves</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Curves</span></p>
+</dd>
+</dl>
+</div>
+<p>These are global settings that apply to all instances of particle hair systems.
+The resolution of the strands is controlled by the step values in particle settings.
+Each hair system uses the material identified in the particle settings.</p>
+<dl id="bpy-types-cyclescurverendersettings-shape">
+<dt>Shape</dt><dd><p>Controls how curves (such as hair strands) are represented during rendering.
+Different methods balance speed and accuracy,
+depending on whether the curves are viewed up close or in the distance.</p>
+<dl class="field-list">
+<dt class="field-odd">Rounded Ribbons<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Render curves as flat ribbon with rounded normals, for fast rendering.
+Curves are subdivided with a fixed number of specified subdivisions.</p>
+<dl class="simple" id="bpy-types-cyclescurverendersettings-subdivisions">
+<dt>Curve Subdivisions</dt><dd><p>Number of subdivisions used in cardinal curve intersection (power of 2).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">3D Curves<span class="colon">:</span></dt>
+<dd class="field-even"><p>Render curves as circular 3D geometry, for accurate results when viewing curves close up.
+Curves are automatically subdivided until the curve is smooth.</p>
+</dd>
+<dt class="field-odd">Linear 3D Curves<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Render curves as 3D circular geometry with linear interpolation between control points.
+This is faster than full 3D curves but less smooth, and may show visible corners at low resolutions.</p>
+<p>This is an optimization to take advantage of hardware accelerated curve intersection on GPUs.
+Results will not look exactly the same on different CPU and GPU devices, so this is not
+suitable for multi device rendering or render farms with mixed hardware.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="viewport-display">
+<h2>Viewport Display</h2>
+<p>These settings control the curve rendering settings used when the 3D viewport is set to
+<a class="reference internal" href="?p=editors/3dview/display/shading.html#dview-shading-material" data-mp="editors/3dview/display/shading.html"><span class="std std-ref">Material Preview</span></a></p>
+<dl class="simple">
+<dt>Shape</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Strand<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Render curves as a thin strand roughly a pixel wide.
+Curve diameter parameters are ignored with this setting.</p>
+</dd>
+<dt class="field-even">Strip<span class="colon">:</span></dt>
+<dd class="field-even"><p>Render curves as a flat ribbon with rounded normals.</p>
+</dd>
+</dl>
+</dd>
+<dt>Additional Subdivisions</dt><dd><p>Additional subdivisions to be applied on top of the curve resolution set in the
+hair system settings. Increasing this value will smooth out the curves of the strands.</p>
+</dd>
+</dl>
+</section>
+</section>

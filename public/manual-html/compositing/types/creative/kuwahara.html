@@ -1,0 +1,214 @@
+<section id="kuwahara-node">
+<span id="bpy-types-compositornodekuwahara"></span><span id="index-0"></span><h1>Kuwahara Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Kuwahara Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeKuwahara.webp" />
+</figure>
+<p>The Kuwahara node implements the Kuwahara filter as well as its anisotropic
+variant. The Kuwahara filter is a smoothing filter that tries to preserve the
+edges in the image. The smoothing effect of the anisotropic variant is similar
+to brush strokes, so the node can be used to create stylized painting effects.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Image</dt><dd><p>Standard color input.</p>
+</dd>
+<dt>Size</dt><dd><p>Controls the size of the smoothing neighborhood. Large values may introduce
+artifacts for highly detailed areas. For the anisotropic method, the larger
+the size, the slower the filter.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_original.webp" />
+<figcaption>
+<p><span class="caption-text">Original.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_size3.webp" />
+<figcaption>
+<p><span class="caption-text">Size: 3.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_size6.webp" />
+<figcaption>
+<p><span class="caption-text">Size: 6.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_size9.webp" />
+<figcaption>
+<p><span class="caption-text">Size: 9.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Type</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Classic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A simple smoothing method that averages the local square
+neighborhood of the image while preserving edges. Produces blocky results
+due to the square neighborhood and provides no tuning parameters, but is
+faster to compute.</p>
+</dd>
+<dt class="field-even">Anisotropic<span class="colon">:</span></dt>
+<dd class="field-even"><p>A complex smoothing method that averages the local
+neighborhood of the image in the direction of the flow of the edges,
+thus preserving the edges in the output. Produces painterly-like results
+and provides multiple tuning parameters, while being slower to compute.</p>
+</dd>
+</dl>
+</dd>
+<dt>Uniformity</dt><dd><p>Controls the uniformity of the directions of the edges of the image. Non
+uniform directions are nearly never desirable, so this should typically be
+increased until the user notices the result is no longer changing in a
+significant way. Further increases would produces worst results and increase
+compute time.</p>
+</dd>
+<dt>Sharpness</dt><dd><p>Controls the sharpness of the edges of the image.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_original.webp" />
+<figcaption>
+<p><span class="caption-text">Original.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_sharpness0.webp" />
+<figcaption>
+<p><span class="caption-text">Sharpness: 0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_sharpness05.webp" />
+<figcaption>
+<p><span class="caption-text">Sharpness: 0.5.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_sharpness1.webp" />
+<figcaption>
+<p><span class="caption-text">Sharpness: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Eccentricity</dt><dd><p>Controls how thin and directional the filter is. Low eccentricity corresponds
+to circular omnidirectional features while high eccentricity corresponds to
+thin directional features.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_original.webp" />
+<figcaption>
+<p><span class="caption-text">Original.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_eccentricity0.webp" />
+<figcaption>
+<p><span class="caption-text">Eccentricity: 0.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_eccentricity1.webp" />
+<figcaption>
+<p><span class="caption-text">Eccentricity: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_eccentricity2.webp" />
+<figcaption>
+<p><span class="caption-text">Eccentricity: 2.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>High Precision <span class="guilabel">Classic</span></dt><dd><p>Uses a more precise but slower method. Use if the output contains undesirable noise.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>Standard color output.</p>
+</dd>
+</dl>
+</section>
+<section id="notes">
+<h2>Notes</h2>
+<dl>
+<dt>Iterations</dt><dd><p>The filter can be applied multiple times by chaining the node multiple times.
+This chaining can produce more flat filtering.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_original.webp" />
+<figcaption>
+<p><span class="caption-text">Original.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id14">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_iterations1.webp" />
+<figcaption>
+<p><span class="caption-text">Iterations: 1.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_iterations2.webp" />
+<figcaption>
+<p><span class="caption-text">Iterations: 2.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_filter_kuwahara-node_iterations3.webp" />
+<figcaption>
+<p><span class="caption-text">Iterations: 3.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Performance</dt><dd><p>The filter can be expensive to compute for high size input and high resolution
+images. To improve performance, consider scaling down the image, applying the
+filter, then scaling it up again. This can work well because the filter
+already attenuates low frequency details.</p>
+</dd>
+</dl>
+</section>
+</section>

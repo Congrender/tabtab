@@ -1,0 +1,70 @@
+<section id="merge">
+<span id="vertex-merging"></span><span id="bpy-ops-mesh-remove-doubles"></span><span id="bpy-ops-mesh-merge"></span><h1>Merge</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Merge</span>,
+<span class="menuselection">Context Menu ‣ Merge</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Merges the selected vertices together. The menu has the following options:</p>
+<dl class="simple">
+<dt>At Center</dt><dd><p>Merge all selected vertices into one vertex placed at their geometric center
+(i.e. the average of their positions, not their bounding box center).</p>
+</dd>
+<dt>At Cursor</dt><dd><p>Merge all selected vertices into one vertex placed at the <a class="reference internal" href="?p=editors/3dview/3d_cursor.html" data-mp="editors/3dview/3d_cursor.html"><span class="doc">3D Cursor</span></a>.</p>
+</dd>
+<dt>Collapse</dt><dd><p>Merge each island of connected vertices into one vertex placed at the average position.</p>
+</dd>
+<dt>At First</dt><dd><p>Merge all selected vertices into the one that was selected first.
+Only available in the <em>Vertex</em> selection mode.</p>
+</dd>
+<dt>At Last</dt><dd><p>Merge all selected vertices into the one that was selected last.
+Only available in the <em>Vertex</em> selection mode.</p>
+</dd>
+<dt>By Distance</dt><dd><p>Merge each cluster of vertices that are closer to each other than a certain distance.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em>At First</em> and <em>At Last</em> depend on the selection order which is easily lost (e.g. by
+changing the selection mode). They should typically be run right after making the selection.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=modeling/modifiers/generate/weld.html" data-mp="modeling/modifiers/generate/weld.html"><span class="doc">Weld Modifier</span></a> merges vertices by distance non-destructively.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<p>After merging, the following options are available in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel:</p>
+<dl class="simple">
+<dt>Type</dt><dd><p>The type of merge to perform.</p>
+</dd>
+<dt>UVs</dt><dd><p>Corrects the <a class="reference internal" href="?p=editors/uv/introduction.html" data-mp="editors/uv/introduction.html"><span class="doc">UV coordinates</span></a> to avoid texture distortion.</p>
+</dd>
+</dl>
+<p><em>Merge By Distance</em> instead has the following options:</p>
+<dl class="simple">
+<dt>Merge Distance</dt><dd><p>Vertices closer than this distance will be merged.</p>
+</dd>
+<dt>Centroid Merge</dt><dd><p>Place each new vertex at the average position of the vertices that were merged together.
+When disabled, the position of the original vertex closest to this average is used.</p>
+</dd>
+<dt>Unselected</dt><dd><p>Allow merging selected vertices with unselected ones.</p>
+</dd>
+<dt>Sharp Edges</dt><dd><p>If the mesh uses <a class="reference internal" href="?p=scene_layout/object/editing/shading.html#bpy-ops-object-shade-smooth" data-mp="scene_layout/object/editing/shading.html"><span class="std std-ref">smooth shading</span></a> and has
+<a class="reference internal" href="?p=modeling/meshes/structure.html#modeling-meshes-normals-custom" data-mp="modeling/meshes/structure.html"><span class="std std-ref">custom split normals</span></a>, this option will add
+<a class="reference internal" href="?p=modeling/meshes/editing/edge/edge_data.html#bpy-ops-mesh-mark-sharp" data-mp="modeling/meshes/editing/edge/edge_data.html"><span class="std std-ref">edge marks</span></a> where needed so that sharp edges will
+remain sharp after merging.</p>
+</dd>
+</dl>
+</section>
+</section>

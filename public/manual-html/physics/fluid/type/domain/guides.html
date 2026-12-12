@@ -1,0 +1,77 @@
+<section id="guides">
+<span id="bpy-types-fluiddomainsettings-use-guide"></span><h1>Guides</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Physics ‣ Fluid ‣ Guides</span></p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>Domain</p>
+</dd>
+</dl>
+</div>
+<p>Fluid guides are used to apply forces onto the simulation. They are like simple external forces
+but also seek to preserve the physically accurate flow of the fluid.
+The <em>Guides</em> panel allows you to adjust guiding forces globally, i.e. for the entire domain.
+Enabling the guides hints the fluid solver to use the more accurate,
+but also computationally more expensive pressure solving step.</p>
+<p>Even when there are no guiding objects baked or there is no guiding domain attached,
+the fluid solver will still perform the more expensive pressure guiding algorithm
+if guiding is enabled. It is
+therefore recommended to only enable <em>Guides</em> when there is a clear intention to
+use guiding in the simulation.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Fluid guiding is an implementation of
+<a class="reference external" href="https://ge.in.tum.de/publications/2017-cgf-eckert/" target="_blank" rel="noopener">Primal-Dual Optimization for Fluids</a>.</p>
+</div>
+<dl class="simple" id="bpy-types-fluiddomainsettings-guide-alpha">
+<dt>Weight</dt><dd><p>Controls the lag of the guiding. A larger value (also known as the ‘alpha’ guiding value)
+results in a greater lag.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-guide-beta">
+<dt>Size</dt><dd><p>This setting determines the size of the vortices that the guiding produces.
+A greater guiding size (also known as the blur radius or ‘beta’ guiding value)
+results in larger vortices.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-guide-vel-factor">
+<dt>Velocity Factor</dt><dd><p>All guiding velocities are multiplied by this factor. That is, every cell of the guiding grid,
+which has the same size as the domain object, is multiplied by this factor.</p>
+</dd>
+</dl>
+<dl id="bpy-types-fluiddomainsettings-guide-source">
+<dt>Velocity Source</dt><dd><p>Guiding velocities can either come from objects that move inside the domain or from other fluid
+domains.</p>
+<dl class="field-list">
+<dt class="field-odd">Effector<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All effector objects inside the domain will be considered for the global guiding velocity grid.
+Once effector objects have been baked it is not possible to change the fluid domain resolution
+anymore.</p>
+</dd>
+<dt class="field-even">Domain<span class="colon">:</span></dt>
+<dd class="field-even"><p>When using another fluid domain as the guiding velocity source this domain may have a different
+resolution and may also be of a different type (e.g. the guiding domain is of type <em>Gas</em>
+while the actual domain with the guiding effect in it is of type <em>Liquid</em>).</p>
+<p>In order to use a domain as the velocity source, this domain needs to be baked already.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fluiddomainsettings-guide-parent">
+<dt>Guide Parent</dt><dd><p>When using <em>Domain</em> as the velocity source, this field serves to select the guiding domain object.</p>
+</dd>
+</dl>
+<span id="bpy-ops-fluid-bake-guides"></span><dl id="bpy-ops-fluid-free-guides">
+<dt>Bake Guides, Free Guides</dt><dd><p>This option is only available when using the <a class="reference internal" href="?p=physics/fluid/type/domain/cache.html#bpy-types-fluiddomainsettings-cache-type" data-mp="physics/fluid/type/domain/cache.html"><span class="std std-ref">Modular</span></a> cache type
+and when using <em>Effector</em> as the <a class="reference internal" href="#bpy-types-fluiddomainsettings-guide-source"><span class="std std-ref">Velocity Source</span></a>.
+<em>Bake Guides</em> writes vertex velocities of effector objects to drive.
+It is meant to be used before baking the fluid simulation.</p>
+<p>The progress will be displayed in the status bar. Pressing <kbd class="kbd docutils literal notranslate">Esc</kbd> will pause the simulation.</p>
+<p>Once the simulation has been baked, the cache can be deleted by pressing <em>Free Guides</em>.
+It is possible to pause or resume a <em>Bake Guides</em> process.</p>
+</dd>
+</dl>
+</section>

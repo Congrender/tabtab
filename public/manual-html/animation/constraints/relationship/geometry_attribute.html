@@ -1,0 +1,92 @@
+<section id="geometry-attribute-constraint">
+<span id="bpy-types-geometryattributeconstraint"></span><span id="index-0"></span><h1>Geometry Attribute Constraint</h1>
+<p>The <em>Geometry Attribute</em> constraint transforms an object or bone according to a target object’s
+sampled geometry attribute data. This allows motion and deformation to be driven directly by
+procedural geometry outputs, such as positions or orientations from Geometry Nodes.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_relationship_geometry-attribute_panel.png" />
+<figcaption>
+<p><span class="caption-text">Geometry Attribute constraint.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#rigging-constraints-interface-common-target" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Target</span></a></dt><dd><p>The target object to retrieve geometry from.
+The supported geometry types are Mesh, Curve, Point Cloud, and Instance.</p>
+</dd>
+<dt>Offset with Target Transform</dt><dd><p>Apply the target object’s world transform on top of the attribute’s transform.</p>
+</dd>
+<dt>Attribute Name</dt><dd><p>Name of the sampled attribute.
+The default attribute name is position.</p>
+</dd>
+<dt>Data Type</dt><dd><p>Data type of the sampled attribute.
+The type will determine which components will be used for transforming the constraint object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Vector<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vector data type, affects the location.</p>
+</dd>
+<dt class="field-even">Quaternion<span class="colon">:</span></dt>
+<dd class="field-even"><p>Quaternion data type, affects the rotation.</p>
+</dd>
+<dt class="field-odd">4x4 Matrix<span class="colon">:</span></dt>
+<dd class="field-odd"><p>4x4 Matrix data type, affects the entire transform.
+Location, Rotation, and Scale components can be toggled separately, but will remove matrix shearing.</p>
+</dd>
+</dl>
+</dd>
+<dt>Domain</dt><dd><p>Domain of the sampled attribute.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Point<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Point domain from a Mesh, Curve, or Point Cloud.</p>
+</dd>
+<dt class="field-even">Edge<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edge domain from a Mesh.</p>
+</dd>
+<dt class="field-odd">Face<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Face domain from a Mesh.</p>
+</dd>
+<dt class="field-even">Face Corner<span class="colon">:</span></dt>
+<dd class="field-even"><p>Face Corner domain from a Mesh.</p>
+</dd>
+<dt class="field-odd">Spline<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Spline domain from a Curve.</p>
+</dd>
+<dt class="field-even">Instance<span class="colon">:</span></dt>
+<dd class="field-even"><p>Instance domain from an Instance.</p>
+</dd>
+</dl>
+</dd>
+<dt>Sample Index</dt><dd><p>Index of the geometry element to sample the attribute.
+Index values are clamped to what is present on the target geometry.</p>
+</dd>
+<dt>Mix Mode</dt><dd><p>Specify how the copied and existing transformations are combined.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Replace<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Replace the original transformation with the transform from the attribute.</p>
+</dd>
+<dt class="field-even">Before Original (Full)<span class="colon">:</span></dt>
+<dd class="field-even"><p>Apply copied transformation before original, using simple matrix multiplication as if
+the constraint target is a parent in Full Inherit Scale mode.
+Will create shear when combining rotation and non-uniform scale.</p>
+</dd>
+<dt class="field-odd">Before Original (Split Channels)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Apply copied transformation before original, handling location, rotation and scale
+separately, similar to a sequence of three Copy constraints.</p>
+</dd>
+<dt class="field-even">After Original Full<span class="colon">:</span></dt>
+<dd class="field-even"><p>Apply copied transformation after original, using simple matrix multiplication as if
+the constraint target is a child in Full Inherit Scale mode.
+Will create shear when combining rotation and non-uniform scale.</p>
+</dd>
+<dt class="field-odd">After Original (Split Channels)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Apply copied transformation after original, handling location, rotation and scale
+separately, similar to a sequence of three Copy constraints.</p>
+</dd>
+</dl>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects the owner.</p>
+</dd>
+</dl>
+</section>
+</section>

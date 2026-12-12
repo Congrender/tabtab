@@ -1,0 +1,105 @@
+<section id="keying-screen-node">
+<span id="bpy-types-compositornodekeyingscreen"></span><span id="index-0"></span><h1>Keying Screen Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Keying Screen node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeKeyingScreen.webp" />
+</figure>
+<p>The Keying Screen node creates plates for use as a color reference for keying nodes.
+It generates gradients from sampled colors on motion tracking points on movie clips.
+It can be used to deal with uneven colors of green screens.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Smoothness</dt><dd><p>Specifies the smoothness of the keying screen.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Movie Clip</dt><dd><p>The selectable <a class="reference internal" href="?p=movie_clip/movie_clips.html#bpy-types-movieclip" data-mp="movie_clip/movie_clips.html"><span class="std std-ref">movie clip</span></a> used as input for the gradient colors.</p>
+</dd>
+<dt>Tracking Object</dt><dd><p>Tracking Object to generate the gradient.
+You will probably want to create new a tracking object
+in the <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/objects.html#movie-clip-tracking-properties-object" data-mp="movie_clip/tracking/clip/sidebar/track/objects.html"><span class="std std-ref">Object</span></a> panel,
+because tracks used for gradients can not actually be used for camera/object tracking.
+After this tracks might be placed in places where gradient colors should be sampled.
+These tracks could be tracked or moved manually,
+so gradients would be updating automatically along the movie.
+Tracks might have an offset for easier tracking of feature-less screens.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Screen</dt><dd><p>Gradient image output.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>Consider a node setup for green screen removal, using
+a <a class="reference internal" href="?p=compositing/types/keying/color_key.html" data-mp="compositing/types/keying/color_key.html"><span class="doc">Color Key</span></a>:</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_key-usage.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_key-usage.png" style="width: 480px;" />
+</a>
+</figure>
+<p>Often, lighting is uneven across the backdrop.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_source.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_source.jpg" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example from the <a class="reference external" href="https://mango.blender.org/" target="_blank" rel="noopener">Mango Open Movie</a>, Tears of Steel.</span></p>
+</figcaption>
+</figure>
+<p>That can result in a bad matte.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_bad.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_bad.jpg" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example of a poor mask: Some of the backdrop is opaque,
+and some parts of the gun in the foreground are transparent.</span></p>
+</figcaption>
+</figure>
+<p>If you increase the tolerances on the Color Key node, it will accept
+more shades of green to mask out. But it may also incorrectly mask out more of
+the foreground.</p>
+<p>Instead of increasing the range of accepted shades to be masked out,
+the Keying Screen node lets you change what shade of green (or other color) to use
+for different parts of the image.</p>
+<p>Start in the <a class="reference internal" href="?p=editors/clip/index.html" data-mp="editors/clip/index.html"><span class="doc">Movie Clip Editor</span></a>.
+Open the Sidebar region and Toolbar to show tracking configuration.
+Tracks used for gradients are not useful for camera solving, because they do not track well.
+So create a new object track in the <em>Objects</em> selector.
+Place tracking markers on the clip to sample different parts of the backdrop.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_trackers.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_trackers.jpg" style="width: 480px;" />
+</a>
+</figure>
+<p>These tracks may be tracked or moved manually, so gradients can be updated
+over time. If the marker is not enabled for a frame, it will not be used creating
+the gradient. (Such as the red-colored marker on the arm in the screenshot above)</p>
+<p>Once the tracks are created, add the node to your compositing setup,
+and select the tracking object used for the backdrop.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_usage.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_usage.png" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Node configuration with <em>Keying Screen</em>’s generated gradient
+plate connected to the Color input of the Keying node.</span></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_generated.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_keying-screen_generated.jpg" style="width: 480px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Gradient plate generated by <em>Keying Screen</em>.</span></p>
+</figcaption>
+</figure>
+<p>The resulting image now has a better matte.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_color-spill_example-after.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_matte_color-spill_example-after.jpg" style="width: 480px;" />
+</a>
+</figure>
+</section>
+</section>

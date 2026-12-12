@@ -1,0 +1,38 @@
+<section id="sdf-grid-mean-node">
+<span id="bpy-types-geometrynodesdfgridmean"></span><span id="index-0"></span><h1>SDF Grid Mean Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="SDF Grid Mean node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSDFGridMean.webp" />
+</figure>
+<p>The <em>SDF Grid Mean</em> node applies mean (box) filter smoothing to a Signed Distance Field (SDF) grid.
+This operation averages voxel values within a local neighborhood to smooth
+out small variations and noise while preserving the overall shape of the field.</p>
+<p>The filter works as a fast, separable averaging operation—sometimes called a
+<em>box filter</em>—and is well suited for general-purpose smoothing or softening of
+SDF data after boolean, voxelization, or other volumetric operations.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The input signed distance field to be smoothed.</p>
+</dd>
+<dt>Width</dt><dd><p>The radius of the smoothing kernel in voxels.
+Larger values result in a broader smoothing effect, producing softer,
+less detailed surfaces. Smaller values restrict smoothing to immediate
+neighbors, retaining more fine detail.</p>
+</dd>
+<dt>Iterations</dt><dd><p>The number of times the mean filter is applied.
+Each iteration increases the smoothness of the surface.
+Multiple passes can approximate a Gaussian-like blur effect.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Grid</dt><dd><p>The resulting SDF grid after mean filtering.
+The surface becomes smoother and more uniform, making it useful for
+refining noisy or rough SDFs before further operations such as
+<a class="reference internal" href="?p=modeling/geometry_nodes/volume/operations/grid_to_mesh.html" data-mp="modeling/geometry_nodes/volume/operations/grid_to_mesh.html"><span class="doc">Grid to Mesh</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>

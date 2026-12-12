@@ -1,0 +1,176 @@
+<section id="armature-modifier">
+<span id="bpy-types-armaturemodifier"></span><span id="index-0"></span><h1>Armature Modifier</h1>
+<p>The <em>Armature</em> modifier is used for building skeletal systems (rigs) for animating
+the poses of characters and anything else which needs to be posed.</p>
+<p>By adding an armature system to an object,
+that object can be deformed accurately so that geometry does not have to be animated by hand.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>For more details on armatures usage, see the <a class="reference internal" href="?p=animation/armatures/index.html" data-mp="animation/armatures/index.html"><span class="doc">armature section</span></a>.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Armature modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Object</dt><dd><p>The name of the armature object used by this modifier.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>A vertex group of the object, whose weights will be used to determine the influence of this
+modifier’s results when mixing it with the results from other <em>Armature</em> ones.</p>
+<p>Only meaningful when having at least two of these modifiers on the same object,
+with <em>Multi Modifier</em> activated.</p>
+<dl class="simple">
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence set by the vertex group defined in previous setting
+(i.e. reverses the weight values of this group).</p>
+</dd>
+</dl>
+</dd>
+<dt>Preserve Volume</dt><dd><p>Use quaternions for preserving volume of object during deformation. It can be better in many situations.</p>
+<p>Without it, rotations at joints tend to scale down the neighboring geometry,
+up to nearly zero at 180 degrees from rest position.
+With it, the geometry is no longer scaled down, but there is a “gap”,
+a discontinuity when reaching 180 degrees from rest position.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Example of <em>Preserve Volume</em> effects.
+Note that the icosphere is deformed using the envelopes weights.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-1.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Initial state.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-2.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">100° rotation, <em>Preserve Volume</em> disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-3.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">180° rotation, <em>Preserve Volume</em> disabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-4.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-4.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">100° rotation, <em>Preserve Volume</em> enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-5.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-5.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">179.9° rotation, <em>Preserve Volume</em> enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-6.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_preserve-volume-6.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">180.1° rotation, <em>Preserve Volume</em> enabled.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl>
+<dt>Multi Modifier</dt><dd><p>Use the same data as a previous modifier (usually also an <em>Armature</em> one) as input.
+This allows you to use several armatures to deform the same object, all based on the “non-deformed” data
+(i.e. this avoids having the second <em>Armature</em> modifier deform the result of the first one…).</p>
+<p>The results of the <em>Armature</em> modifiers are then mixed together, using the weights of
+the <em>Vertex Group</em> as “mixing guides”.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><em>Armature</em> modifiers can quickly be added to objects by <a class="reference internal" href="?p=scene_layout/object/editing/parent.html#bpy-ops-object-parent-set" data-mp="scene_layout/object/editing/parent.html"><span class="std std-ref">parenting</span></a>
+them to an armature.</p>
+</div>
+</dd>
+<dt>Bind to</dt><dd><p>Methods to bind the armature to the mesh.</p>
+<dl>
+<dt>Vertex Groups</dt><dd><p>Meshes and lattices only. When enabled, bones of a given name will deform vertices which belong to
+<a class="reference internal" href="?p=modeling/meshes/properties/vertex_groups/index.html" data-mp="modeling/meshes/properties/vertex_groups/index.html"><span class="doc">vertex groups</span></a> of the same name.
+E.g. a bone named “forearm”, will only affect the vertices in the “forearm” vertex group.</p>
+<p>The influence of one bone on a given vertex is controlled by the weight of this vertex in the relevant group.
+A much more precise method than <em>Bone Envelopes</em>, but also generally longer to set up.</p>
+</dd>
+<dt>Bone Envelopes</dt><dd><p>When enabled, bones will deform vertices or control points near them,
+defined by each bone’s envelope radius and distance.
+This lets <a class="reference internal" href="?p=animation/armatures/bones/properties/deform.html#armature-bones-envelope" data-mp="animation/armatures/bones/properties/deform.html"><span class="std std-ref">bone envelopes</span></a> control the deformation
+(i.e. bones deform vertices in their neighborhood).</p>
+<div class="table-wrapper docutils container" id="id9">
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-text">Example of skinning methods.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-1.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-1.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The weights of the “arm” vertex group.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-2.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-2.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The weights of the “forearm” vertex group.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-3.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-3.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The result when posing the armature.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-4.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_armature_vertex-groups-skinning-4.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The same pose, but using envelopes method rather that vertex groups.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When envelopes are disabled, Blender uses the set of existing vertex group names to
+determine which bones are actually necessary to evaluate the modifier.
+Removing empty vertex groups helps to reduce dependencies, and can be essential
+if the mesh is used during evaluation of other bones in the same armature,
+e.g. as the target of a <a class="reference internal" href="?p=animation/constraints/relationship/shrinkwrap.html" data-mp="animation/constraints/relationship/shrinkwrap.html"><span class="doc">Shrinkwrap</span></a> constraint.</p>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>

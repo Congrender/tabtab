@@ -1,0 +1,82 @@
+<section id="light-probe-sphere">
+<span id="bpy-types-lightprobesphere"></span><h1>Light Probe Sphere</h1>
+<p>A light probe sphere records the light incoming from many directions at a single location.</p>
+<p>They are used for smooth and semi-rough reflections.
+Sphere probes smoothly blend to light probe volume lighting for completely diffuse reflections.</p>
+<p>If <em>Raytracing</em> is turned on, they are used as a fallback if a ray misses.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In both usages, the light probe spheres are shadowed by light probe volume.
+This is done in order to reduce light leaking in shadowed areas and reduce the need to
+setup more light probe spheres.</p>
+</div>
+<p>Adjusting their resolution is done inside the <a class="reference internal" href="?p=render/eevee/scene_settings.html" data-mp="render/eevee/scene_settings.html"><span class="doc">Scene data</span></a> panel.</p>
+<p>The world also has an internal light probe sphere with a resolution that can be adjusted
+in the <a class="reference internal" href="?p=render/eevee/world_settings.html" data-mp="render/eevee/world_settings.html"><span class="doc">World data</span></a> panel.</p>
+<section id="properties">
+<h2>Properties</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Data ‣ Probe</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-types-lightprobesphere-influence-type">
+<dt>Type</dt><dd><p>Shape of the influence volume. Can be set to Sphere or Box.</p>
+</dd>
+<dt>Radius / Size</dt><dd><p>A probe object only influences the lighting of nearby surfaces.
+This influence zone is defined by the size parameter and object scaling.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobesphere-falloff">
+<dt>Falloff</dt><dd><p>Percentage of the influence distance in which the influence of a probe fades linearly.</p>
+</dd>
+</dl>
+<section id="capture">
+<h3>Capture</h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the viewport, capture only happens if an update is detected on the light probe data or position.
+For renders, the capture happens at the start of each frame.</p>
+</div>
+<dl class="simple" id="bpy-types-lightprobesphere-clip-end">
+<dt>Clipping Start, End</dt><dd><p>Define the near and far clip distances when capturing the scene.</p>
+</dd>
+</dl>
+</section>
+<section id="custom-parallax">
+<span id="bpy-types-lightprobesphere-parallax-distance"></span><span id="bpy-types-lightprobesphere-parallax-type"></span><span id="bpy-types-lightprobesphere-use-custom-parallax"></span><h3>Custom Parallax</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Object Data ‣ Custom Parallax</span></p>
+</dd>
+</dl>
+</div>
+<p>By default, the influence volume is also the parallax volume.
+The parallax volume is a volume on which the recorded light is projected.
+It should roughly fit it surrounding area. In some cases it may be better to
+adjust the parallax volume without touching the influence parameters.
+In this case, enable the <em>Custom Parallax</em> and
+change the shape and radius of the parallax volume independently.</p>
+</section>
+<section id="viewport-display">
+<h3>Viewport Display</h3>
+<dl class="simple">
+<dt>Data</dt><dd><p>Show the captured light using a reflective sphere of the given size.</p>
+</dd>
+<dt>Clipping</dt><dd><p>Show the clipping distance in the 3D Viewport.</p>
+</dd>
+<dt>Influence</dt><dd><p>Show the influence bounds in the 3D Viewport. The inner sphere is where the falloff starts.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-lightprobesphere-show-parallax">
+<dt>Parallax</dt><dd><p>Show the <em>Custom Parallax</em> shape in the 3D Viewport.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>

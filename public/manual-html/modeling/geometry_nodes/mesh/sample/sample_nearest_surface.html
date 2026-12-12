@@ -1,0 +1,48 @@
+<section id="sample-nearest-surface-node">
+<span id="bpy-types-geometrynodesamplenearestsurface"></span><span id="index-0"></span><h1>Sample Nearest Surface Node</h1>
+<figure class="align-center">
+<img loading="lazy" decoding="async" alt="Sample Nearest Surface node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeSampleNearestSurface.webp" />
+</figure>
+<p>The <em>Sample Nearest Surface</em> node finds values at the closest points on
+the surface of a source mesh geometry. Non-face attributes are interpolated
+across the surface.</p>
+<p>This node is similar to the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/sample/geometry_proximity.html" data-mp="modeling/geometry_nodes/geometry/sample/geometry_proximity.html"><span class="doc">Geometry Proximity Node</span></a>,
+but it gives the value of any attribute at the closest surface point, not just its position.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Because the node samples the <em>surface</em> of a mesh rather than its edges or vertices,
+values from loose points and edges are ignored.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Mesh</dt><dd><p>The geometry to retrieve the attribute from.</p>
+</dd>
+<dt>Value</dt><dd><p>A field to evaluate on the <em>Source</em> geometry for use with the transfer method.</p>
+</dd>
+<dt>Group ID</dt><dd><p>Is evaluated on the face domain and splits the input mesh into multiple parts, each with its own id.</p>
+</dd>
+<dt>Sample Position</dt><dd><p>The position to start from when finding the closest location on the target mesh.
+By default, this is the same as if the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/position.html" data-mp="modeling/geometry_nodes/geometry/read/position.html"><span class="doc">Position Node</span></a> was connected.</p>
+</dd>
+<dt>Sample Group ID</dt><dd><p>Determines in which group the closest nearest surface is detected.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl class="simple">
+<dt>Data Type</dt><dd><p>The <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-data-types" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">data type</span></a> to use for the retrieved values.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Value</dt><dd><p>The data retrieved and interpolated from the <em>Source</em> geometry, mapped based on the node’s settings and inputs.</p>
+</dd>
+<dt>Is Valid</dt><dd><p>Whether the sampling was successful. It can fail when the sampled group is empty.</p>
+</dd>
+</dl>
+</section>
+</section>

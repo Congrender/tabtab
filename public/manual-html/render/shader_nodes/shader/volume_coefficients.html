@@ -1,0 +1,99 @@
+<section id="volume-coefficients">
+<span id="bpy-types-shadernodevolumecoefficients"></span><h1>Volume Coefficients</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Volume Coefficients node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_ShaderNodeVolumeCoefficients.png" />
+</figure>
+<p>The <em>Volume Coefficients</em> node models three physical processes in a volume:
+Absorption, Scattering and Emission, represented by their coefficients.
+Typical usage is to plug in values from real-world measurements.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<section id="absorption">
+<h3>Absorption</h3>
+<dl class="simple">
+<dt>Coefficients</dt><dd><p>Probability density per color channel that light is absorbed per unit distance traveled in the medium.
+It is equivalent to <span class="math notranslate nohighlight">\((1-\text{Color}) \times \text{Density}\)</span> in
+<a class="reference internal" href="?p=render/shader_nodes/shader/volume_absorption.html#bpy-types-shadernodevolumeabsorption" data-mp="render/shader_nodes/shader/volume_absorption.html"><span class="std std-ref">Volume Absorption</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="scatter">
+<h3>Scatter</h3>
+<dl class="simple">
+<dt>Coefficients</dt><dd><p>Probability density per color channel of an out-scattering event occurring per unit distance traveled in the
+medium. It is equivalent to <span class="math notranslate nohighlight">\(\text{Color} \times \text{Density}\)</span> in
+<a class="reference internal" href="?p=render/shader_nodes/shader/volume_scatter.html#bpy-types-shadernodevolumescatter" data-mp="render/shader_nodes/shader/volume_scatter.html"><span class="std std-ref">Volume Scatter</span></a>.</p>
+</dd>
+<dt>Anisotropy <span class="guilabel">Henyey-Greenstein</span> <span class="guilabel">Draine</span></dt><dd><p>Controls the relative amount of backward and forward scattering.</p>
+</dd>
+<dt>IOR <span class="guilabel">Fournier-Forand</span></dt><dd><p>Refractive index of the scattering particles relative to water. Common ocean waters range between
+1.0 and 1.2, while turbid waters with higher density of particles have higher IORs.</p>
+</dd>
+<dt>Backscatter <span class="guilabel">Fournier-Forand</span></dt><dd><p>Fraction of light that is scattered backwards. Most oceanic particles have backscatter
+values between 0.001 (e.g., very large phytoplankton) and 0.1 (e.g., very small mineral particles),
+pure water has a backscatter of 0.5. Values taken from
+<a class="reference external" href="https://www.oceanopticsbook.info/view/scattering/the-fournier-forand-phase-function" target="_blank" rel="noopener">Ocean Optics Web Book</a>.</p>
+</dd>
+<dt>Alpha <span class="guilabel">Draine</span></dt><dd><p>Blending factor between Henyey-Greenstein (<span class="math notranslate nohighlight">\(\alpha = 0\)</span>)
+and Cornette &amp; Shanks (<span class="math notranslate nohighlight">\(\alpha = 1\)</span>) phase functions.</p>
+</dd>
+<dt>Diameter <span class="guilabel">Mie</span></dt><dd><p>Diameter of the scattering particles in µm.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Above inputs are the same in <a class="reference internal" href="?p=render/shader_nodes/shader/volume_scatter.html#bpy-types-shadernodevolumescatter" data-mp="render/shader_nodes/shader/volume_scatter.html"><span class="std std-ref">Volume Scatter</span></a>.</p>
+</div>
+</section>
+<section id="emission">
+<h3>Emission</h3>
+<dl class="simple">
+<dt>Coefficients</dt><dd><p>Emitted radiance per color channel that is added to a ray per unit distance.
+It is equivalent to <span class="math notranslate nohighlight">\(\text{Color} \times \text{Strength}\)</span> in <a class="reference internal" href="?p=render/shader_nodes/shader/emission.html#bpy-types-shadernodeemission" data-mp="render/shader_nodes/shader/emission.html"><span class="std std-ref">Emission</span></a>.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Phase</dt><dd><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Same as <a class="reference internal" href="?p=render/shader_nodes/shader/volume_scatter.html#bpy-types-shadernodevolumescatter-phase" data-mp="render/shader_nodes/shader/volume_scatter.html"><span class="std std-ref">Phase</span></a> in Volume Scatter.</p>
+</div>
+<p>Volume scattering phase function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Henyey-Greenstein<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Simple and widely used phase function, useful for approximating scattering in biological tissues.</p>
+</dd>
+<dt class="field-even">Fournier-Forand<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Cycles Only</span>
+Suitable for modeling the scattering of light in underwater environments.</p>
+</dd>
+<dt class="field-odd">Draine<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">Cycles Only</span>
+Suitable for modeling the scattering of interstellar dust.</p>
+</dd>
+<dt class="field-even">Rayleigh<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="guilabel">Cycles Only</span>
+Describes the scattering by particles with a size smaller than the wavelength of light,
+such as the scattering of sunlight in earth’s atmosphere.</p>
+</dd>
+<dt class="field-odd">Mie<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="guilabel">Cycles Only</span>
+Describes the scattering by particles with a size larger than the wavelength of light, such as cloud and fog.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>The Volume Shader output must be plugged into the <em>Volume Input</em>
+of the <a class="reference internal" href="?p=render/shader_nodes/output/material.html" data-mp="render/shader_nodes/output/material.html"><span class="doc">Material</span></a>
+or <a class="reference internal" href="?p=render/shader_nodes/output/world.html" data-mp="render/shader_nodes/output/world.html"><span class="doc">World</span></a> Output node.</p>
+</dd>
+</dl>
+</section>
+</section>

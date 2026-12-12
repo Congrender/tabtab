@@ -1,0 +1,95 @@
+<section id="grease-pencil-materials">
+<span id="bpy-types-materialgpencilstyle"></span><h1>Grease Pencil Materials</h1>
+<p>Grease Pencil objects are composed of strokes.
+Each stroke can have a stroke (outline) component, a fill component, or both.
+The appearance of these components is controlled by Grease Pencil materials.</p>
+<p>Each stroke references a single material data-block.
+Within that material, the <em>Stroke</em> and <em>Fill</em> components are defined separately.
+This means that a stroke and its fill can share the same material,
+but their visual properties are configured independently inside that material.</p>
+<p>Materials define the base color, texture, and shading of both the stroke outline
+and the filled area.</p>
+<p>There is always only one active material in the list (the selected one).
+When you draw, new strokes are created using the active material.</p>
+<p>You can override the base material color using tools in
+<a class="reference internal" href="?p=grease_pencil/modes/vertex_paint/introduction.html" data-mp="grease_pencil/modes/vertex_paint/introduction.html"><span class="doc">Vertex Mode</span></a>
+or the Draw and Tint tool in Draw Mode.</p>
+<p>The material remains linked to the strokes.
+Any change made to a material will immediately affect all strokes using it.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/grease-pencil_materials_introduction_sample.png" />
+<figcaption>
+<p><span class="caption-text">Same stroke linked to different materials.</span></p>
+</figcaption>
+</figure>
+<section id="material-shader">
+<h2>Material Shader</h2>
+<p>Grease Pencil materials use a dedicated
+<a class="reference internal" href="?p=grease_pencil/materials/properties.html" data-mp="grease_pencil/materials/properties.html"><span class="doc">shader</span></a>
+to define the appearance of stroke outlines and fills.</p>
+<p>The material contains two independent sections:</p>
+<dl class="simple">
+<dt>Stroke</dt><dd><p>Controls the appearance of the stroke (outline).
+This affects line color, thickness shading behavior, and stroke textures.</p>
+</dd>
+<dt>Fill</dt><dd><p>Controls the appearance of enclosed areas.
+Fill only affects regions defined by closed strokes
+(where the start and end points connect).</p>
+</dd>
+</dl>
+<p>Both components can be enabled or disabled independently
+using the checkbox in each panel header.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Grease Pencil shader is not a standard BSDF shader.
+It is configured in the Material Properties panel
+and does not use the Shader Editor node system.</p>
+</div>
+</section>
+<section id="setting-up-materials">
+<h2>Setting Up Materials</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Drawing Mode</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Material ‣ Material Slots</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">U</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Grease Pencil materials are created and managed in the
+<a class="reference internal" href="?p=editors/properties_editor.html" data-mp="editors/properties_editor.html"><span class="doc">Material properties</span></a>
+like other Blender materials.
+See <a class="reference internal" href="?p=render/materials/assignment.html" data-mp="render/materials/assignment.html"><span class="doc">Material assignment</span></a> for general material usage.</p>
+<p>The 3D Viewport can be set to Material Preview or Rendered shading
+to preview materials interactively.</p>
+<p>Grease Pencil materials are data-blocks that can be
+<a class="reference internal" href="?p=render/materials/assignment.html" data-mp="render/materials/assignment.html"><span class="doc">assigned</span></a>
+to one or more objects.
+Different strokes within the same object can use different materials.</p>
+<p>In Grease Pencil, the <a class="reference internal" href="?p=grease_pencil/modes/draw/brushes/index.html" data-mp="grease_pencil/modes/draw/brushes/index.html"><span class="doc">brush</span></a>
+settings together with the selected material determine
+the final visual appearance of strokes.</p>
+<p><a class="reference internal" href="?p=grease_pencil/materials/properties.html#gp-material-slots" data-mp="grease_pencil/materials/properties.html"><span class="std std-ref">Material slots</span></a> provide additional controls
+for managing and switching materials while drawing or editing strokes.</p>
+</section>
+<section id="properties">
+<h2><a class="reference internal" href="?p=grease_pencil/materials/properties.html" data-mp="grease_pencil/materials/properties.html"><span class="doc">Properties</span></a></h2>
+<div class="toctree-wrapper compound">
+</div>
+<section id="material-slots">
+<h3><a class="reference internal" href="?p=grease_pencil/materials/properties.html#gp-material-slots" data-mp="grease_pencil/materials/properties.html"><span class="std std-ref">Material Slots</span></a></h3>
+</section>
+<section id="surface">
+<h3><a class="reference internal" href="?p=grease_pencil/materials/properties.html#gp-material-surface" data-mp="grease_pencil/materials/properties.html"><span class="std std-ref">Surface</span></a></h3>
+</section>
+<section id="settings">
+<h3><a class="reference internal" href="?p=grease_pencil/materials/properties.html#gp-material-settings" data-mp="grease_pencil/materials/properties.html"><span class="std std-ref">Settings</span></a></h3>
+</section>
+</section>
+</section>

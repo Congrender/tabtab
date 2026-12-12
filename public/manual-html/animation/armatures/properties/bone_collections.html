@@ -1,0 +1,140 @@
+<section id="bone-collections">
+<span id="bpy-types-bonecollection"></span><h1>Bone Collections</h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Bone Collections were introduced in Blender 4.0 as replacement of Armature
+Layers and Bone Groups. <a class="reference internal" href="?p=animation/armatures/bones/properties/display.html#bpy-types-bone-color" data-mp="animation/armatures/bones/properties/display.html"><span class="std std-ref">Bone colors</span></a> are now
+managed directly on the bone.</p>
+</div>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object, Pose, and Edit Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Armature ‣ Bone Collections</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_properties_bonecollections_panel.png" />
+<figcaption>
+<p><span class="caption-text">The Bone Collections panel in the Armature properties.</span></p>
+</figcaption>
+</figure>
+<p>This panel contains a <a class="reference internal" href="?p=interface/controls/templates/tree_view.html#ui-tree-view" data-mp="interface/controls/templates/tree_view.html"><span class="std std-ref">Tree View</span></a> to manage
+<a class="reference internal" href="?p=animation/armatures/bones/bone_collections.html" data-mp="animation/armatures/bones/bone_collections.html"><span class="doc">Bone Collection</span></a>
+From this panel, Bone Collections can be created, deleted, re-arranged, and more.</p>
+<p>Collections can be renamed by double clicking on the name, or right clicking and selecting <em>Rename</em>.
+To nest a collection inside an existing collection, click and drag the name onto another collection’s name.
+Child collection can also be made by <kbd class="kbd docutils literal notranslate">RMB</kbd> and selecting “Add Child Collection”.</p>
+<p>To the right of the name gives a few controls of the collection:</p>
+<dl class="simple" id="bpy-types-bonecollection-is-visible">
+<dt>Visible (Eye)</dt><dd><p>Bones in this collection will be visible in the 3D Viewport.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bonecollection-is-solo">
+<dt>Solo (Star)</dt><dd><p>Show only this bone collection, and others also marked as “solo”.</p>
+</dd>
+</dl>
+<p>Further more, collection that are not empty will have a dot to indicate the collection has bones assigned to it.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The Bone Properties panel gives a slightly different view on the bone’s collections. See
+<a class="reference internal" href="?p=animation/armatures/bones/properties/relations.html" data-mp="animation/armatures/bones/properties/relations.html"><span class="doc">Bone Relations</span></a>.</p>
+</div>
+<section id="specials">
+<h2>Specials</h2>
+<dl class="simple">
+<dt>Show All</dt><dd><p>Unhides any hidden bone collections.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-armature-collection-unsolo-all">
+<dt>Un-Solo All</dt><dd><p>Clear the ‘solo’ setting on all bone collections</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-armature-collection-remove-unused">
+<dt>Remove Unused</dt><dd><p>Remove all bone collections that have neither bones nor children.
+This is done recursively, so bone collections that only have unused children are also removed.</p>
+</dd>
+</dl>
+</section>
+<section id="assign-select">
+<h2>Assign &amp; Select</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pose, and Edit Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Properties ‣ Armature ‣ Bone Collections</span></p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Pose ‣ Bone Collections ‣ …</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-ops-armature-collection-assign">
+<dt>Assign</dt><dd><p>Assigns the selected bones to the active bone collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-armature-collection-unassign">
+<dt>Remove</dt><dd><p>Removes the selected bones from the active bone collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-armature-collection-select">
+<dt>Select</dt><dd><p>Selects the bones in the active bone collection.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-armature-collection-deselect">
+<dt>Deselect</dt><dd><p>Deselects the bones in the active bone collection.</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Individual bones can also be unassigned from their collections via the
+<a class="reference internal" href="?p=animation/armatures/bones/properties/relations.html#bpy-types-posebone-collections" data-mp="animation/armatures/bones/properties/relations.html"><span class="std std-ref">Bone Relations panel</span></a>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For setting up custom selection sets of bones, take a look at the <em>Selection
+Sets</em> add-on. It is bundled with Blender.</p>
+</div>
+</section>
+<section id="moving-bones-between-collections">
+<span id="id3"></span><h2>Moving Bones between Collections</h2>
+<p>Blender should be in <em>Edit Mode</em> or <em>Pose Mode</em> to move bones between collections.
+Note that as with objects, bones can be assigned to in several collections at once.</p>
+<dl id="bpy-ops-armature-move-to-collection">
+<dt>Move to Bone Collection</dt><dd><p>Shows a list of the Armature’s <em>editable</em> bone collections. Choosing a bone
+collection unassign the selected bones from all other bone collections, then
+assigns them to the chosen one.</p>
+<p>Available as <span class="menuselection">Pose ‣ Move to Collection</span> (<em>Pose Mode</em>)
+<span class="menuselection">Armature ‣ Move to Collection</span> (<em>Edit Mode</em>), and <kbd class="kbd docutils literal notranslate">M</kbd> (either mode).</p>
+</dd>
+<dt>Bone Collections</dt><dd><p>Shows a list of the Armature’s <em>editable</em> bone collections. The collections
+that the active bone is assigned to are prefixed with a <code class="docutils literal notranslate"><span class="pre">-</span></code>, and choosing
+those will unassign all selected bones from that collection. Similarly,
+choosing a bone collection prefixed with a <code class="docutils literal notranslate"><span class="pre">+</span></code> will assign all selected bones
+to that collection.</p>
+<p>Available as <span class="menuselection">Pose ‣ Bone Collections</span> (<em>Pose Mode</em>)
+<span class="menuselection">Armature ‣ Bone Collections</span> (<em>Edit Mode</em>), and <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd> (either mode).</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above operators will only show the <em>editable</em> bone collections. When the
+Armature is linked, its bone collections will be <em>read-only</em>. New bone
+collections can still be added via library overrides; only those will be
+editable.</p>
+<p>See <a class="reference internal" href="?p=animation/armatures/bones/bone_collections.html#bone-collections-library-overrides" data-mp="animation/armatures/bones/bone_collections.html"><span class="std std-ref">Library Overrides of Bone Collections</span></a>.</p>
+</div>
+</section>
+<section id="custom-properties">
+<h2>Custom Properties</h2>
+<p>Create and manage your own properties to store data in the Bone Collection’s data-block.
+See the <a class="reference internal" href="?p=files/custom_properties.html#files-data-blocks-custom-properties" data-mp="files/custom_properties.html"><span class="std std-ref">Custom Properties</span></a> page for more information.</p>
+</section>
+</section>

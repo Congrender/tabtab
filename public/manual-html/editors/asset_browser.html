@@ -1,0 +1,386 @@
+<section id="asset-browser">
+<span id="index-0"></span><span id="editors-asset-browser"></span><h1>Asset Browser</h1>
+<p>The <em>Asset Browser</em> is the main interface for organizing and using assets.
+To access it, create a new <a class="reference internal" href="?p=interface/window_system/areas.html" data-mp="interface/window_system/areas.html"><span class="doc">area</span></a>,
+click the <em>Editor Type</em> button in its top left corner, and choose
+<em>Asset Browser</em>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="?p=files/asset_libraries/index.html#asset-libraries-index" data-mp="files/asset_libraries/index.html"><span class="std std-ref">Asset Libraries</span></a></dt><dd><p>For general information on Blender’s asset library system, including how to
+<a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-create" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">create</span></a> and <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-edit" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">edit</span></a> assets, and design choices.</p>
+</dd>
+<dt><a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalogs</span></a></dt><dd><p>For organizing assets.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a></dt><dd><p>Built on top of the Asset Browser.</p>
+</dd>
+</dl>
+</div>
+<section id="interface">
+<span id="bpy-ops-asset-catalog-redo"></span><span id="bpy-ops-asset-catalog-undo"></span><h2>Interface</h2>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-gold-material.png" />
+<figcaption>
+<p><span class="caption-text">Asset Browser, showing materials in an asset library.</span></p>
+</figcaption>
+</figure>
+<section id="header">
+<h3>Header</h3>
+<dl>
+<dt>Asset</dt><dd><p>This menu is always available in the Asset Browser header.
+It contains the following operations:</p>
+<dl class="simple">
+<dt>Clear Asset</dt><dd><p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#bpy-ops-asset-clear" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Removing Assets</span></a>.</p>
+</dd>
+<dt>Clear Asset (Set Fake User)</dt><dd><p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#assets-clear-set-fake-user" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Removing Assets</span></a>.</p>
+</dd>
+<dt>Open Containing Blend File</dt><dd><p>Opens the blend-file that contains the asset in a new Blender instance.</p>
+</dd>
+<dt>Browse Containing Blend File</dt><dd><p>Browses to the blend-file that contains the asset.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="import-settings">
+<h4>Import Settings</h4>
+<dl id="bpy-types-fileassetselectparams-import-method">
+<dt>Import Method</dt><dd><p>Determines how data is managed when an asset is imported.
+This option can be found in the center of the Asset Browser header
+(when an asset library other than <em>Current File</em> or <em>Essentials</em> is selected):</p>
+<dl class="field-list">
+<dt class="field-odd">Follow Asset or Preferences<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the import method set in the <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#bpy-types-userassetlibrary-import-method" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">File Path Preferences</span></a>.</p>
+</dd>
+<dt class="field-even">Link<span class="colon">:</span></dt>
+<dd class="field-even"><p>The asset will be <a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-link" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">linked</span></a> to the current blend-file, and thus be read-only.
+Later changes to the asset file will be reflected in all files that link it.</p>
+</dd>
+<dt class="field-odd">Append<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The asset and all its dependencies will be <a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-append" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">Appended</span></a> (copied) into the current file.
+Dragging a material into the scene three times will result in three independent copies.
+Dragging an object into the scene three times will also result in three independent copies.</p>
+<p>“Dependencies” in this case means everything the asset refers to.
+For an object, this can be its mesh and materials, but also other objects
+used by modifiers, constraints, or drivers.</p>
+<p>Since the file now has its own copy of the asset, later changes to
+the asset file will not be reflected in the file it’s appended from.</p>
+</dd>
+<dt class="field-even">Pack<span class="colon">:</span></dt>
+<dd class="field-even"><p>Imports the asset as <em>linked</em> data and immediately packs it into the current blend-file.
+This ensures that the asset remains available even if the original library data is modified
+or becomes unavailable.</p>
+<p>Useful for maintaining self-contained files that do not rely on external asset library paths.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<span id="bpy-types-fileassetselectparams-instance-collections-on-link"></span><dl id="bpy-types-fileassetselectparams-instance-collections-on-append">
+<dt>Instance Collections – When Linking/Appending</dt><dd><p><em>Mimics the Instance Collections option when</em> <a class="reference internal" href="?p=files/linked_libraries/link_append.html#bpy-ops-wm-append" data-mp="files/linked_libraries/link_append.html"><span class="std std-ref">appending from the file browser</span></a></p>
+<p>Some asset types such as collections can be created as an instanced collection.
+This is done by enabling the <em>Instance</em> option after dragging collection assets into the 3D Viewport.
+By enabling these options, an empty object is added that uses an instance of the collection.
+If this option is disabled, the full collection hierarchy will be added to the scene.</p>
+<p>Collection Assets from the current file will always be instanced.</p>
+</dd>
+</dl>
+</section>
+<section id="display-settings">
+<h4>Display Settings</h4>
+<p>Adjusts how assets are displayed in the asset list.</p>
+<dl class="simple">
+<dt>Display Mode</dt><dd><p>Control how files are displayed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Horizontal List<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Displays files and folders in a horizontal list.</p>
+</dd>
+<dt class="field-even">Thumbnails<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shows <a class="reference internal" href="?p=editors/file_browser.html#file-browser-previews" data-mp="editors/file_browser.html"><span class="std std-ref">previews</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-list-display-size">
+<dt>Preview Size <span class="guilabel">Horizontal List</span></dt><dd><p>Change the size of thumbnails in list views.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-fileselectparams-list-column-size">
+<dt>Column Size <span class="guilabel">Horizontal List</span></dt><dd><p>The width of columns in horizontal list views.</p>
+</dd>
+<dt>Size <span class="guilabel">Thumbnails</span></dt><dd><p>Changes the size of the preview thumbnails.</p>
+</dd>
+<dt>Sort By</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Name<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sort the asset list alphabetically.</p>
+</dd>
+<dt class="field-even">Asset Catalog<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sort the asset list so that assets in the same catalog are kept together.
+Within a single catalog, assets are ordered by name.
+The catalogs are in order of the flattened catalog hierarchy.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="filter">
+<span id="bpy-types-fileassetselectidfilter"></span><h4>Filter</h4>
+<p>Controls which asset types are displayed when browsing an asset library.</p>
+<dl class="simple" id="bpy-types-fileassetselectparams-asset-access">
+<dt>Access</dt><dd><p>Filters assets based on whether they are available locally or must be
+downloaded from an online asset library.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Online and Offline<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows both downloaded assets and assets that are available online.</p>
+</dd>
+<dt class="field-even">Online Only<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shows only assets that are available online and have not yet been
+downloaded.</p>
+</dd>
+<dt class="field-odd">Offline Only<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shows only assets that are already available locally, either from
+local asset libraries or previously downloaded online assets.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+</section>
+<section id="main-region">
+<h3>Main Region</h3>
+<p>The center region of the Asset Browser lists the assets contained in the selected catalog.</p>
+<p>Click <kbd class="kbd docutils literal notranslate">LMB</kbd> to select a single asset. Additionally hold <kbd class="kbd docutils literal notranslate">Ctrl</kbd> to add/remove that asset
+to/from the selection, or <kbd class="kbd docutils literal notranslate">Shift</kbd> to select a range of assets. You can also drag <kbd class="kbd docutils literal notranslate">LMB</kbd>
+to perform a box select.</p>
+<p>The region has a context menu with the following operations:</p>
+<dl class="simple">
+<dt>Refresh Asset Library <kbd class="kbd docutils literal notranslate">R</kbd></dt><dd><p>Refreshes the list.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-asset-library-reload-listing">
+<dt>Refresh Remote Listing</dt><dd><p>Re-downloads the listing of a remote asset library, so changes made on the server show up.</p>
+</dd>
+<dt>Clear Asset</dt><dd><p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#bpy-ops-asset-clear" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Removing Assets</span></a>.</p>
+</dd>
+<dt>Clear Asset (Set Fake User)</dt><dd><p>See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#assets-clear-set-fake-user" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Removing Assets</span></a>.</p>
+</dd>
+<dt>Open Blend File</dt><dd><p>Opens the blend-file containing the asset.</p>
+</dd>
+<dt>View Extension</dt><dd><p>Shows the extension the asset came from in <span class="menuselection">Get Extensions</span>.</p>
+<p>Only available for assets from <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries-extensions" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">extension asset libraries</span></a>.</p>
+</dd>
+<dt>Display Size</dt><dd><p>Changes the size of the preview thumbnails.</p>
+</dd>
+</dl>
+</section>
+<section id="asset-library-region">
+<h3>Asset Library Region</h3>
+<p>The region on the left lets you select an asset library and shows its catalogs.
+You can show/hide this region by pressing <kbd class="kbd docutils literal notranslate">T</kbd>.</p>
+<dl id="bpy-types-fileassetselectparams-asset-library-reference">
+<dt>Asset Library</dt><dd><p>The <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-libraries-introduction" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">asset library</span></a> whose catalogs to show.</p>
+<dl class="field-list simple">
+<dt class="field-odd">All Libraries<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show catalogs from all available libraries.</p>
+</dd>
+<dt class="field-even">Current File<span class="colon">:</span></dt>
+<dd class="field-even"><p>Show the catalogs in the current blend-file (even if that file is not yet part of
+an asset library). See <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-library-current-file" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">The Current File Asset Library</span></a> for more information.</p>
+</dd>
+<dt class="field-odd">Essentials<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Show the catalogs that come bundled with Blender.</p>
+</dd>
+</dl>
+<p>Any libraries that you added in the <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">File Path Preferences</span></a>
+are listed here too.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-asset-bundle-install">
+<dt>Copy Bundle to Asset Library</dt><dd><p>Shown when <em>Asset Library</em> is set to <em>Current File</em> and the current blend-file is an
+<a class="reference internal" href="#asset-bundles"><span class="std std-ref">asset bundle</span></a> that’s not yet part of an asset library.</p>
+<p>Lets you select a target asset library, then opens a File Browser in that library’s root
+folder so you can save the current blend-file there. Once saved, the assets in the blend-file
+become available as part of the library.</p>
+</dd>
+<dt>Catalogs</dt><dd><p><a class="reference internal" href="?p=interface/controls/templates/tree_view.html#ui-tree-view" data-mp="interface/controls/templates/tree_view.html"><span class="std std-ref">Tree View</span></a> that shows the <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">catalogs</span></a> of the selected
+asset library. A catalog is a group of assets; when you select one, only the assets in that
+catalog and its child catalogs will be listed.</p>
+<p>You can rename a catalog by double-clicking it, or assign it to a different parent catalog
+by dragging and dropping.</p>
+</dd>
+</dl>
+<p>Add-ons and features like the <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a>
+can show custom panels here.</p>
+</section>
+<section id="asset-details-region">
+<span id="editing-asset-metadata"></span><span id="bpy-types-assetmetadata"></span><h3>Asset Details Region</h3>
+<p>The region on the right shows the metadata of the active asset.
+You can show/hide this region by pressing <kbd class="kbd docutils literal notranslate">N</kbd> or clicking the gear icon in the header.</p>
+<p><em>Only metadata of assets contained in the current blend-file can be edited</em>.</p>
+<dl class="simple">
+<dt>Name</dt><dd><p>The asset’s name. Unique for the asset data type within the same blend-file.</p>
+</dd>
+</dl>
+<dl id="bpy-types-windowmanager-asset-path-dummy">
+<dt>Source</dt><dd><p>The full path of the blend-file that contains the asset.</p>
+<dl class="simple" id="bpy-ops-asset-open-containing-blend-file">
+<dt>Open Blend File</dt><dd><p>Opens the blend-file that contains the asset in a new Blender instance.
+When this instance is closed, the Asset Browser will be automatically refreshed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-assetmetadata-license">
+<dt>License</dt><dd><p>Optional name of the license under which this asset is distributed.
+Not used by Blender itself.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-assetmetadata-copyright">
+<dt>Copyright</dt><dd><p>Optional copyright notice. Not used by Blender itself.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-assetmetadata-description">
+<dt>Description</dt><dd><p>Optional asset description. Not used by Blender itself.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-assetmetadata-author">
+<dt>Author</dt><dd><p>Optional field for the asset author. Not used by Blender itself.</p>
+</dd>
+</dl>
+<section id="preview">
+<h4>Preview</h4>
+<p>Shows the preview image of the asset. See <a class="reference internal" href="#asset-previews"><span class="std std-ref">Asset Previews</span></a>.</p>
+<dl class="simple" id="bpy-ops-ed-lib-id-load-custom-preview">
+<dt>Load Custom Preview</dt><dd><p>Opens a File Browser where you can select a new image for the asset preview.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-ed-lib-id-generate-preview">
+<dt>Generate Preview</dt><dd><p>Autogenerate a new preview for the asset.</p>
+</dd>
+<dt>Preview</dt><dd><p>Menu of additional preview operators.</p>
+<dl class="simple" id="bpy-ops-ed-lib-id-generate-preview-from-object">
+<dt>Render Active Object</dt><dd><p>Generates a preview based on the 3D Viewport’s <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">Active</span></a> object.
+This is useful for node groups,
+which cannot automatically generate their own preview.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-ed-lib-id-remove-preview">
+<dt>Remove Preview</dt><dd><p>Remove the preview of the asset.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-asset-screenshot-preview">
+<dt>Capture Screenshot Preview</dt><dd><p>Drag-select a rectangle over an area of Blender to capture it as the preview
+image of the asset. See <a class="reference internal" href="#screenshot-preview"><span class="std std-ref">Screenshot Capture for Previews</span></a>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="tags">
+<span id="bpy-types-assetmetadata-active-tag"></span><span id="bpy-ops-asset-tag-remove"></span><span id="bpy-ops-asset-tag-add"></span><h4>Tags</h4>
+<p>Panel for viewing and editing asset tags.
+These do not have any meaning to Blender and can be chosen freely.
+When using the search field to filter the assets, the assets whose tags (partially) match
+the search term will also be shown.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on the current mode of the object and the selected asset types, more panels may be shown.
+For example, see <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a>.</p>
+</div>
+</section>
+<section id="import">
+<h4>Import</h4>
+<dl id="bpy-types-assetmetadata-use-preferred-import-method">
+<dt>Preferred Method</dt><dd><p>Uses the asset’s preferred import method when
+<a class="reference internal" href="#bpy-types-fileassetselectparams-import-method"><span class="std std-ref">Follow Asset or Preferences</span></a>
+is selected in the Asset Browser.</p>
+<p>This allows assets to specify the import method that best suits their
+intended use. For example, a base mesh for sculpting can specify that it
+should always be appended so it is immediately editable after import.</p>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<section id="using-assets">
+<span id="assets-using"></span><h2>Using Assets</h2>
+<p>As a general rule, <strong>an asset can be used by dragging it from the Asset Browser to the desired location</strong>.
+Objects and worlds can be dragged from the Asset Browser into the scene.
+Materials can be dragged onto the object that should use them.
+Geometry nodes can also be dragged onto objects to add a <a class="reference internal" href="?p=modeling/modifiers/geometry_nodes.html" data-mp="modeling/modifiers/geometry_nodes.html"><span class="doc">Geometry Nodes Modifier</span></a>.
+The use of pose assets is different, and is described in <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">Pose Library</span></a>.</p>
+<p>When you drag a collection, it will be added as an
+<a class="reference internal" href="?p=scene_layout/object/properties/instancing/collection.html" data-mp="scene_layout/object/properties/instancing/collection.html"><span class="doc">instance</span></a> – that is, a single object representing
+the entire collection, meaning the contents aren’t visible in the <a class="reference internal" href="?p=editors/outliner/introduction.html" data-mp="editors/outliner/introduction.html"><span class="doc">Outliner</span></a>
+and can’t be edited. You can change this in the following ways:</p>
+<ul class="simple">
+<li><p>Use <a class="reference internal" href="?p=scene_layout/object/editing/apply.html#bpy-ops-object-duplicates-make-real" data-mp="scene_layout/object/editing/apply.html"><span class="std std-ref">Make Instances Real</span></a> to replace the object by the collection contents.</p></li>
+<li><p>Alternatively: delete the object, find the collection in the Outliner’s <em>Blender File</em>
+<a class="reference internal" href="?p=editors/outliner/interface.html#bpy-types-spaceoutliner-display-mode" data-mp="editors/outliner/interface.html"><span class="std std-ref">Display Mode</span></a>, and click <span class="menuselection">Link to Scene</span> in its context menu.</p></li>
+</ul>
+<p>There are several things that can happen when an asset is used,
+depending on the <a class="reference internal" href="#bpy-types-fileassetselectparams-import-method"><span class="std std-ref">Import Method</span></a>.</p>
+<p>Note that all regular Blender operations are available after the asset has been added to the current file.
+For example, you could choose to link an object to the scene; this will also link its mesh and its materials.
+Then you can make the object itself local
+(<span class="menuselection">Object ‣ Relations ‣ Make Local… ‣ Selected Objects</span>),
+while keeping the mesh and materials linked to the asset files. This will result in a local,
+and thus editable, object, and keep the mesh and materials automatically up to date with
+any changes in the asset library.</p>
+</section>
+<section id="asset-previews">
+<span id="id1"></span><h2>Asset Previews</h2>
+<figure class="align-right" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset-browser-preview-panel.png" />
+<figcaption>
+<p><span class="caption-text">Preview panel in the Asset Browser.</span></p>
+</figcaption>
+</figure>
+<p>Preview images are typically generated automatically when you <a class="reference internal" href="?p=files/asset_libraries/introduction.html#bpy-ops-asset-mark" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">mark a data-block as an asset</span></a>. Objects are captured from their local -Y axis, while collections are captured from the global
+-Y axis (as these don’t have a local axis).</p>
+<p>If the auto-generated preview image isn’t sufficient, you can replace it by a custom one.</p>
+<p>For previews of pose assets, see <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html#poselib-preview-images" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="std std-ref">Controlling the Look of Preview Images</span></a>.</p>
+<section id="screenshot-capture-for-previews">
+<span id="screenshot-preview"></span><h3>Screenshot Capture for Previews</h3>
+<p>In case a specific preview is needed, a fast way to create it is with a screenshot.
+The operator to do so is located under the Preview popover, see <a class="reference internal" href="#bpy-ops-asset-screenshot-preview"><span class="std std-ref">Capture Screenshot Preview</span></a>.
+It is only possible to take screenshots for editable assets,
+so assets in the <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-library-current-file" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Current File</span></a>
+and <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-system-files" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Asset System Files</span></a>.</p>
+<p>Once started, you can click and drag a rectangular area over any part of Blender to capture a preview image.
+During dragging it is possible to move the whole capture area or to unlock the aspect ratio.
+See the shortcut help in the status bar for information on which keys to press.</p>
+<p>On a re-run of the operator, the previously captured area will be remembered.
+Simply clicking allows you to easily take the same screenshot again.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Selecting an area that is completely within a single 3D viewport will actually do a background
+render of that section. This allows the background to be transparent, but also means that UI
+elements <em>can not</em> be captured.</p>
+</div>
+</section>
+</section>
+<section id="asset-bundles">
+<span id="id2"></span><h2>Asset Bundles</h2>
+<p><em>Asset bundles</em> are blend-files that do not reference any other file,
+and whose name ends in <code class="docutils literal notranslate"><span class="pre">_bundle.blend</span></code>. Any textures and other external
+files need to be <a class="reference internal" href="?p=files/blend/packed_data.html" data-mp="files/blend/packed_data.html"><span class="doc">packed</span></a> into the current blend-file.</p>
+<p>Asset bundles can be copied to an asset library via the <a class="reference internal" href="#bpy-ops-asset-bundle-install"><span class="std std-ref">Asset Browser</span></a>:</p>
+<ul class="simple">
+<li><p>Open the asset bundle blend-file.</p></li>
+<li><p>Switch its Asset Browser to <em>Current File</em> (if it’s not set to that already).</p></li>
+<li><p>Click on <em>Copy Bundle to Asset Library</em>.</p></li>
+<li><p>Choose the asset library to copy it to.</p></li>
+<li><p>A File Browser will open at the root folder of the selected asset library.
+Choose the desired location of the blend-file, and click the <em>Copy to Asset Library</em> button.</p></li>
+<li><p>The blend-file will be saved at the chosen location, and any <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">catalogs</span></a> of
+the asset bundle will be merged into the target asset library.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Both the word “asset” and the word “bundle” are commonly used,
+and not necessarily with the same meaning as described here.
+Not everything that’s presented as an “asset bundle” will have
+the <em>Copy to Asset Library</em> functionality available; for that,
+the bundle file needs to adhere to the definition above.</p>
+</div>
+</section>
+</section>

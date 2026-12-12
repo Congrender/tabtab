@@ -1,0 +1,72 @@
+<section id="blade-tool">
+<span id="tool-blade"></span><h1>Blade Tool</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Video Sequencer</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Blade</span></p>
+</dd>
+</dl>
+</div>
+<p>The Blade tool cuts a strip in two. It first shortens the strip so it only shows the content
+up to the cut point, then adds a second strip that shows the content after the cut point.</p>
+<p>The tool supports both point-based cuts and a box gesture for quickly removing unwanted sections of strips.</p>
+<p>Holding <kbd class="kbd docutils literal notranslate">C</kbd> in the timeline temporarily activates Blade.
+Releasing <kbd class="kbd docutils literal notranslate">C</kbd> restores the previous tool.
+A line marks the cut position, and tooltips show the affected frame values.
+While dragging a box, a highlighted region shows the area to remove.
+With <a class="reference internal" href="?p=editors/video_sequencer/preview/header.html#bpy-types-spacesequenceeditor-show-transform-preview" data-mp="editors/video_sequencer/preview/header.html"><span class="std std-ref">Preview Edit Point</span></a> enabled,
+hovering over strips also displays the cut frame in the Preview.</p>
+<section id="usage">
+<h2>Usage</h2>
+<ul class="simple">
+<li><p>Click a strip at the time point where it should be split.</p></li>
+<li><p>Click and drag to draw a box. All strip content inside the box is cut out and removed.</p></li>
+</ul>
+<p>Holding <kbd class="kbd docutils literal notranslate">Shift</kbd> while clicking cuts across all channels at that frame.
+Holding <kbd class="kbd docutils literal notranslate">Alt</kbd> while clicking or dragging prevents cuts from propagating to connected strips.</p>
+<p>When using the box gesture, all strip content inside the box area is deleted.
+With <em>Remove Gaps</em> enabled, strips that follow the removed section are moved backward in time
+to close the gap (ripple behavior).</p>
+<p>When rippling, the behavior is applied to all channels that intersect the box area.
+Channels that are not covered by the box remain unchanged, allowing other strips
+to keep their relative timing if desired.</p>
+<p>If the box starts at the beginning or end of a strip, the amount of ripple is
+determined by the distance from the strip handle to the time-side of the box.
+When the box spans gaps between strips, those gaps can also be removed when rippling is enabled.</p>
+</section>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<p>Settings are grouped into <em>Split</em> for click cuts and <em>Box Blade</em> for box gestures.
+Each group has its own split type and selection settings.
+In the tool header, additional settings are available in the <span class="menuselection">…</span> popover.</p>
+<dl class="simple">
+<dt>Type <span class="guilabel">Split</span> <span class="guilabel">Box Blade</span></dt><dd><p>Determines whether cuts preserve access to trimmed content.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Soft<span class="colon">:</span></dt>
+<dd class="field-odd"><p>After splitting, it is still possible to restore the cut content in the new strips
+by dragging their handles.</p>
+</dd>
+<dt class="field-even">Hard<span class="colon">:</span></dt>
+<dd class="field-even"><p>After splitting, it is not possible to restore the cut content by dragging handles.
+However, the content can still be restored by adjusting the
+<a class="reference internal" href="?p=video_editing/edit/montage/strips/strip_properties.html#sequencer-duration-hard" data-mp="video_editing/edit/montage/strips/strip_properties.html"><span class="std std-ref">Hold Offset</span></a> in the Sidebar.</p>
+</dd>
+</dl>
+</dd>
+<dt>All Channels <span class="guilabel">Split</span></dt><dd><p>Cuts strips across all channels at the cut frame rather than only the channel under the pointer.</p>
+</dd>
+<dt>Only Selected <span class="guilabel">Split</span> <span class="guilabel">Box Blade</span></dt><dd><p>Restricts cuts to selected strips. Cuts do not propagate to unselected connected strips.</p>
+</dd>
+<dt>Remove Gaps <span class="guilabel">Box Blade</span></dt><dd><p>In box blade mode, close gaps between cut strips, rippling later strips backward in time.
+Hold <kbd class="kbd docutils literal notranslate">Shift</kbd> before dragging to temporarily disable this option and keep the gap.</p>
+</dd>
+<dt>Ignore Connections <span class="guilabel">Split</span> <span class="guilabel">Box Blade</span></dt><dd><p>Does not propagate the cut to connected strips.
+Unavailable when <em>Only Selected</em> is enabled, or for click cuts when <em>All Channels</em> is enabled.</p>
+</dd>
+</dl>
+</section>
+</section>

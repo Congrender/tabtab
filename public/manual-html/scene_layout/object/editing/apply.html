@@ -1,0 +1,276 @@
+<section id="apply">
+<h1>Apply</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd></p>
+</dd>
+</dl>
+</div>
+<p>These operations lets you apply several transformations to the selected objects.
+The object transformation coordinates are transferred to the object data.
+If the objects have hierarchical descendants, it also applies those transformations to their children.</p>
+<section id="transforms">
+<span id="bpy-ops-object-transform-apply"></span><h2>Transforms</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Location / Rotation / Scale / Rotation &amp; Scale</span></p>
+</dd>
+</dl>
+</div>
+<p>Applying transforms resets an object’s <em>Location</em>, <em>Rotation</em>, or <em>Scale</em> values
+while visually keeping the object in place.
+In practice, this means:</p>
+<ul class="simple">
+<li><p>The object’s origin is moved to the global origin (for location).</p></li>
+<li><p>Rotation values are cleared to zero.</p></li>
+<li><p>Scale values are reset to 1.0.</p></li>
+</ul>
+<p>The geometry itself is adjusted so that the object continues to appear unchanged in the 3D Viewport
+and final render.</p>
+<p>For simple cases you may not notice a difference,
+but applying transforms can affect how modifiers, constraints, and parenting behave,
+since they often depend on an object’s transform values.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Armature Objects</p>
+<p>Applying transforms to armatures is supported, but it does <strong>not</strong> affect pose locations,
+animation curves, or constraints.
+It is recommended to apply transforms before rigging and animation.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>3D Gaussian Splat Point Cloud Objects</p>
+<p>Applying transforms to Point Cloud objects only affects point positions and does not modify
+3D Gaussian Splat attributes for scale, rotation, and spherical harmonics.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>When applying transforms to an object that shares Object Data with other objects,
+the data must first be made a <a class="reference internal" href="?p=files/data_blocks.html#data-system-datablock-make-single-user" data-mp="files/data_blocks.html"><span class="std std-ref">Single User</span></a>.
+Blender will prompt you to confirm this action.</p>
+</div>
+<section id="options">
+<h3>Options</h3>
+<dl class="simple">
+<dt>Location</dt><dd><p>Apply (set) the location of the selection.
+This will make Blender consider the current location to be equivalent to 0 in each plane
+i.e. the selection will not move, the current location will be considered to be the “default location”.
+The object origin will be set to actual (0, 0, 0) (where the colored axis lines intersect in each view).</p>
+</dd>
+<dt>Rotation</dt><dd><p>Apply (set) the rotation of the selection.
+This will make Blender consider the current rotation to be equivalent to 0 degrees in each plane
+i.e. the selection will not rotated, the current rotation will be considered to be the “default rotation”.</p>
+</dd>
+<dt>Scale</dt><dd><p>Apply (set) the scale of the selection.
+This will make Blender consider the current scale to be equivalent to 0 in each plane
+i.e. the selection will not scaled, the current scale will be considered to be the “default scale”.</p>
+</dd>
+<dt>Rotation &amp; Scale</dt><dd><p>Apply (set) the rotation and scale of the selection. Do the above two applications simultaneously.</p>
+</dd>
+<dt>Apply Properties</dt><dd><p>Modify properties such as curve vertex radius, font size and bone envelope
+according to the applied transformation. (Found in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel)</p>
+</dd>
+<dt>Corrective Flip Normals</dt><dd><p>Flips surface normals when applying a negative scale.
+This prevents inverted shading that can occur when objects have negative scaling.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="transforms-to-deltas">
+<span id="bpy-ops-object-transforms-to-deltas"></span><h2>Transforms to Deltas</h2>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Location / Rotation / Scale to Deltas</span></p>
+</dd>
+</dl>
+</div>
+<p>Converts the object’s primary transforms (<em>Location</em>, <em>Rotation</em>, <em>Scale</em>) into
+<a class="reference internal" href="?p=scene_layout/object/properties/transforms.html#bpy-types-object-delta" data-mp="scene_layout/object/properties/transforms.html"><span class="std std-ref">Delta Transforms</span></a>.
+Any existing delta transforms will be added to the new values.</p>
+<p>This allows you to “bake” the current transforms into the delta channels, while leaving the primary
+transform channels free for new adjustments or keyframes.</p>
+<p>Available options:</p>
+<ul class="simple">
+<li><p><strong>Location to Deltas</strong> – Converts the object’s location to <em>Delta Location</em>.</p></li>
+<li><p><strong>Rotation to Deltas</strong> – Converts the object’s rotation to <em>Delta Rotation</em>.</p></li>
+<li><p><strong>Scale to Deltas</strong> – Converts the object’s scale to <em>Delta Scale</em>.</p></li>
+<li><p><strong>All Transforms to Deltas</strong> – Converts all three at once.</p></li>
+</ul>
+<section id="id4">
+<h3>Options</h3>
+<dl>
+<dt>Reset Values</dt><dd><p>Clear primary transform values after transferring to deltas.</p>
+<p>Clears the primary transform values after transferring them to deltas.
+When enabled, the object’s main <em>Location</em>, <em>Rotation</em>, and <em>Scale</em> are reset
+(e.g. to 0 for location/rotation and 1 for scale), while the appearance remains unchanged
+because the deltas now contain the previous values.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="animated-transform-to-deltas">
+<span id="bpy-ops-object-anim-transforms-to-deltas"></span><h2>Animated Transform to Deltas</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Animated Transform to Deltas</span></p>
+</dd>
+</dl>
+</div>
+<p>Converts existing animation keyframes from the object’s primary transforms
+(<em>Location</em>, <em>Rotation</em>, <em>Scale</em>) into <a class="reference internal" href="?p=scene_layout/object/properties/transforms.html#bpy-types-object-delta" data-mp="scene_layout/object/properties/transforms.html"><span class="std std-ref">Delta Transforms</span></a>.</p>
+<p>This means that the animation data is moved from the main transform channels
+to the corresponding delta channels, leaving the main transforms unchanged at their current values.</p>
+</section>
+<section id="visual-transform">
+<span id="bpy-ops-object-visual-transform-apply"></span><h2>Visual Transform</h2>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Visual Transform</span></p>
+</dd>
+</dl>
+</div>
+<p>Apply the result of each selected object’s constraints to that object’s own transformation.
+This will make the objects keep their location, rotation, and scale even if their
+constraints are disabled or deleted.</p>
+</section>
+<section id="visual-geometry-as-mesh">
+<span id="objects-apply-visual-geometry-as-mesh"></span><h2>Visual Geometry as Mesh</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Visual Geometry to Mesh</span></p>
+</dd>
+</dl>
+</div>
+<p>Apply the visual state of all selected objects (modifiers, shape keys, hooks, etc.) to object data.
+This is a way to freeze all object data into static meshes, as well as converts non-mesh types to mesh.</p>
+<p>For details, see the <a class="reference internal" href="?p=scene_layout/object/editing/convert.html#object-convert-to" data-mp="scene_layout/object/editing/convert.html"><span class="std std-ref">Convert</span></a> mesh.</p>
+</section>
+<section id="visual-geometry-to-objects">
+<span id="bpy-ops-object-visual-geometry-to-objects"></span><h2>Visual Geometry to Objects</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Visual Geometry to Objects</span></p>
+</dd>
+</dl>
+</div>
+<p>Creates new objects from the evaluated geometry of the active object,
+including the effects of all modifiers, constraints, and instancing.</p>
+<p>This operator is similar to <a class="reference internal" href="#bpy-ops-object-duplicates-make-real"><span class="std std-ref">Make Instances Real</span></a>,
+but with several key differences:</p>
+<ul class="simple">
+<li><p>Instanced geometry is <strong>not</strong> realized. Instead, shared data is preserved between objects that use it.</p></li>
+<li><p>The original object is <strong>not removed or modified</strong>,
+avoiding unintended disruptions to relationships with other objects.</p></li>
+<li><p>Instancing hierarchies are preserved by creating new objects
+and collections that reflect the evaluated structure.</p></li>
+</ul>
+<p>This operator is useful for extracting visible results of geometry nodes, modifiers, or instancing setups
+without permanently modifying the original scene structure.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Instance attributes (e.g. custom per-instance data) are currently <strong>not</strong> preserved.</p>
+</div>
+</section>
+<section id="make-instances-real">
+<span id="bpy-ops-object-duplicates-make-real"></span><h2>Make Instances Real</h2>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Make Instances Real</span></p>
+</dd>
+</dl>
+</div>
+<p><em>Make Instances Real</em> creates a new object for each
+<a class="reference internal" href="?p=scene_layout/object/properties/instancing/index.html" data-mp="scene_layout/object/properties/instancing/index.html"><span class="doc">instance</span></a> generated by the selected ones,
+and removes any direct instancing from those.</p>
+<p>In the end, each instance becomes a real object.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This applies to both direct (from verts or faces…) and indirect (from particle system…) instancing.
+In case you have tens of thousands of instances (from particles for example),
+this can significantly slow down Blender, which does not always deal well with that many objects in a scene.</p>
+</div>
+<section id="id10">
+<h3>Options</h3>
+<p>By default, new objects will be added to the same collection as the one containing their instancer,
+without keeping any hierarchy relationships. This behavior can be altered with the following options.</p>
+<dl>
+<dt>Parent</dt><dd><p>If <em>Keep Hierarchy</em> is not set, parents all the generated objects to the former instancer.</p>
+<p>Otherwise, parents all the generated objects <em>which are not already parented</em> to their respective instancer,
+or its matching new copy (this is important in case of recursive instancing, see the note below).</p>
+</dd>
+<dt>Keep Hierarchy</dt><dd><p>Preserves internal hierarchies (i.e. parent relationships) in the newly generated objects.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Usually, to get a new hierarchy as close as possible from the instancing one,
+you’ll want to enable both of these options.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Preserving relationships in recursive instancing cases (instancers instancing other instancer objects, etc.)
+is only supported to some extent currently.</p>
+<p>Simple cases (like an empty instancing a collection containing instances of some other collections)
+will usually work, but more complex cases will fail to fully reproduce the whole instancing hierarchy.</p>
+</div>
+</section>
+</section>
+<section id="parent-inverse">
+<span id="bpy-ops-object-parent-inverse-apply"></span><h2>Parent Inverse</h2>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Object Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Object ‣ Apply ‣ Parent Inverse</span></p>
+</dd>
+</dl>
+</div>
+<p>Applies the object’s <a class="reference internal" href="?p=scene_layout/object/editing/parent.html#parent-inverse-matrix" data-mp="scene_layout/object/editing/parent.html"><span class="std std-ref">Parent Inverse</span></a> transform to the object data.</p>
+</section>
+</section>

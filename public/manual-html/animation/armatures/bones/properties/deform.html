@@ -1,0 +1,95 @@
+<section id="deform">
+<span id="bpy-types-editbone-use-deform"></span><span id="bpy-types-bone-use-deform"></span><h1>Deform</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Bone ‣ Deform</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_deform_panel.png" />
+<figcaption>
+<p><span class="caption-text">The Deform panel.</span></p>
+</figcaption>
+</figure>
+<p>In this panel you can set deformation options for each bone.</p>
+<p>Toggling the checkbox in the panel header off,
+prevents the bone from deforming the geometry at all,
+overriding any weights that it might have been assigned before; it mutes its influence.</p>
+<p>It also excludes the active bone in the automatic weight calculation when the mesh is
+parented to the armature using the <em>Armature Deform</em> tool with the <em>With Automatic Weights</em> option.</p>
+<section id="envelope">
+<span id="armature-bones-envelope"></span><h2>Envelope</h2>
+<figure class="align-right" id="id3" style="width: 180px">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_structure_envelope-edit-mode.png" />
+<figcaption>
+<p><span class="caption-text">Bone influence areas for envelopes method.</span></p>
+</figcaption>
+</figure>
+<p>Envelopes is the most general skinning method. It works with all available object types for
+skinning (meshes, lattices, curves, surfaces and texts).
+It is based on proximity between bones and their geometry,
+each bone having two different areas of influence,
+shown in the <em>Envelope</em> visualization:</p>
+<ul class="simple">
+<li><p>The inside area, materialized by the “solid” part of the bone, and controlled by both root and tip radius.</p></li>
+<li><p>The outside area, materialized by the lighter part around the bone,
+and controlled by the <em>Distance</em> setting.</p></li>
+</ul>
+<div class="lead docutils container">
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=animation/armatures/bones/editing/transform.html" data-mp="animation/armatures/bones/editing/transform.html"><span class="doc">editing pages</span></a> for how to edit these properties.</p>
+</div>
+<dl id="bpy-types-bone-envelope-distance">
+<dt>Envelope Distance</dt><dd><p>The Distance defines a volume which is the range within which the bone
+has an influence on vertices of the deformed object.
+The geometry is less and less affected by the bone as it goes away by following a quadratic decay.</p>
+<figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_deform_envelope-distance.png" />
+<figcaption>
+<p><span class="caption-text">Single bone with various envelope sizes.</span></p>
+</figcaption>
+</figure>
+</dd>
+</dl>
+<dl id="bpy-types-bone-envelope-weight">
+<dt>Envelope Weight</dt><dd><p>A bone property, that controls the global influence of the bone over the deformed object,
+when using the envelopes method.</p>
+<p>It is only useful for the parts of geometry that are “shared”,
+influenced by more than one bone (generally, at the joints…) – a bone with a high weight will
+have more influence on the result than one with a low weight…
+Note that when set to 0.0, it has the same effect as disabling the <em>Deform</em> option.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bone-use-envelope-multiply">
+<dt>Envelope Multiply</dt><dd><p>This option controls how the two deforming methods interact, when they are both enabled.
+By default, when they are both active, all vertices belonging to at least one vertex group are only deformed
+through the vertex groups method. The other “orphan” vertices being handled by the envelopes one.
+When you enable this option, the “deformation influence” that this bone would have on a vertex
+(based from its envelope settings) is multiplied with this vertex’s weight in the corresponding vertex group.
+In other words, the vertex groups method is further “weighted” by the envelopes method.</p>
+</dd>
+</dl>
+<span id="bpy-types-bone-head-radius"></span><dl id="bpy-types-bone-tail-radius">
+<dt>Radius Head, Tail</dt><dd><p>Set the radius for the head and the tail of envelope bones.
+Inside this volume, the geometry if fully affected by the bone.</p>
+<figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_deform_envelope-radius.png" />
+<figcaption>
+<p><span class="caption-text">Three Armature Bones all using Envelope Weight.</span></p>
+<div class="legend">
+<p>The 1st with a default radius value, the two others with differing Tail and Head radius values.</p>
+</div>
+</figcaption>
+</figure>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,90 @@
+<section id="rendering-from-the-command-line">
+<span id="command-line-render"></span><h1>Rendering From The Command Line</h1>
+<p>In some situations we want to increase the render speed,
+access Blender remotely to render something or build scripts that use the command line.</p>
+<p>One advantage of using the command line is that we do not need a graphical display
+(no need for X server on Linux for example)
+and consequently we can render via a remote shell (typically SSH).</p>
+<ul class="simple">
+<li><p>See <a class="reference internal" href="?p=advanced/command_line/arguments.html" data-mp="advanced/command_line/arguments.html"><span class="doc">Command Line Arguments</span></a>
+for a full list of arguments
+(for example to specify which scene to render, the end frame number, etc.), or simply run:</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>--help
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>See <a class="reference internal" href="?p=advanced/command_line/launch/index.html#command-line-launch-index" data-mp="advanced/command_line/launch/index.html"><span class="std std-ref">Command Line Launching</span></a>
+for specific instructions on launching Blender from the command line.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Arguments are executed in the order they are given!</p>
+<p>The following command will not work, since the output and extension are set after Blender is told to render:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>-b<span class="w"> </span>file.blend<span class="w"> </span>-a<span class="w"> </span>-x<span class="w"> </span><span class="m">1</span><span class="w"> </span>-o<span class="w"> </span>//render
+</pre></div>
+</div>
+<p>The following command will behave as expected:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>-b<span class="w"> </span>file.blend<span class="w"> </span>-x<span class="w"> </span><span class="m">1</span><span class="w"> </span>-o<span class="w"> </span>//render<span class="w"> </span>-a
+</pre></div>
+</div>
+<p><strong>Always</strong> position <code class="docutils literal notranslate"><span class="pre">-f</span></code> or <code class="docutils literal notranslate"><span class="pre">-a</span></code> as the last arguments.</p>
+</div>
+<section id="single-image">
+<h2>Single Image</h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>-b<span class="w"> </span>file.blend<span class="w"> </span>-f<span class="w"> </span><span class="m">10</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-b</span></code></dt><dd><p>Render in the background (without UI).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">file.blend</span></code></dt><dd><p>Path to the blend-file to render.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">10</span></code></dt><dd><p>Render only the 10th frame.</p>
+</dd>
+</dl>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>-b<span class="w"> </span>file.blend<span class="w"> </span>-o<span class="w"> </span>/project/renders/frame_#####<span class="w"> </span>-F<span class="w"> </span>OPEN_EXR<span class="w"> </span>-f<span class="w"> </span>-2
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">/project/renders/frame_#####</span></code></dt><dd><p>Path of where to save the rendered image, using five padded zeros for the frame number.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-F</span> <span class="pre">OPEN_EXR</span></code></dt><dd><p>Override the image format specified in the blend-file and save to an OpenEXR image.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">-2</span></code></dt><dd><p>Render only the second last frame.</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Arguments are case sensitive! <code class="docutils literal notranslate"><span class="pre">-F</span></code> and <code class="docutils literal notranslate"><span class="pre">-f</span></code> are not the same.</p>
+</div>
+</section>
+<section id="animation">
+<h2>Animation</h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>-b<span class="w"> </span>file.blend<span class="w"> </span>-a
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-a</span></code></dt><dd><p>Render the whole animation using all the settings saved in the blend-file.</p>
+</dd>
+</dl>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>blender<span class="w"> </span>-b<span class="w"> </span>file.blend<span class="w"> </span>-E<span class="w"> </span>CYCLES<span class="w"> </span>-s<span class="w"> </span><span class="m">10</span><span class="w"> </span>-e<span class="w"> </span><span class="m">500</span><span class="w"> </span>-t<span class="w"> </span><span class="m">2</span><span class="w"> </span>-a
+</pre></div>
+</div>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">-E</span> <span class="pre">CYCLES</span></code></dt><dd><p>Use the “Cycles Render” engine.
+For a list of available render engines, run <code class="docutils literal notranslate"><span class="pre">blender</span> <span class="pre">-E</span> <span class="pre">help</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">10</span> <span class="pre">-e</span> <span class="pre">500</span></code></dt><dd><p>Set the start frame to <code class="docutils literal notranslate"><span class="pre">10</span></code> and the end frame to <code class="docutils literal notranslate"><span class="pre">500</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">2</span></code></dt><dd><p>Use only two threads.</p>
+</dd>
+</dl>
+</section>
+<section id="cycles">
+<h2>Cycles</h2>
+<p>In addition to the options above, which apply to all render engines,
+Cycles has additional options to further control its behavior.
+See <a class="reference internal" href="?p=advanced/command_line/arguments.html#command-line-args-cycles-render-options" data-mp="advanced/command_line/arguments.html"><span class="std std-ref">Cycles Render Options</span></a></p>
+</section>
+</section>

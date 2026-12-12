@@ -1,0 +1,38 @@
+<section id="edge-angle-node">
+<span id="bpy-types-geometrynodeinputmeshedgeangle"></span><span id="index-0"></span><h1>Edge Angle Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Edge Angle Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeInputMeshEdgeAngle.webp" />
+</figure>
+<p>The <em>Edge Angle</em> node calculates the angle in radians between two faces that meet at an edge.
+For the Face, Face Corner, and Point <a class="reference internal" href="?p=modeling/geometry_nodes/attributes_reference.html#attribute-domains" data-mp="modeling/geometry_nodes/attributes_reference.html"><span class="std std-ref">domains</span></a>,
+the node uses simple domain interpolation to move values from the mesh’s edges.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The output of this node depends on the density of the mesh. If there are more edges
+closer together and the curvature of the mesh stays the same, the edge angle will
+be different.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<p>This node has no inputs.</p>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl>
+<dt>Unsigned Angle</dt><dd><p>The shortest angle in radians between two faces where they meet at an edge.
+The range of the data is from zero to PI. Flat edges and <a class="reference internal" href="?p=glossary/index.html#term-Non-manifold" data-mp="glossary/index.html"><span class="xref std std-term">Non-manifold</span></a>
+edges have an angle of zero. An edge between two faces completely folded
+back on each other has an angle of PI, or 180 degrees.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Computing this value is slightly faster than the signed angle, so if there is no need to distinguish
+between convex and concave angles, using this value can provide a performance improvement.</p>
+</div>
+</dd>
+<dt>Signed Angle</dt><dd><p>The signed angle in radians between two faces where they meet at an edge. Flat edges
+and Non-manifold edges have an angle of zero. Concave angles are positive and convex
+angles are negative.</p>
+</dd>
+</dl>
+</section>
+</section>

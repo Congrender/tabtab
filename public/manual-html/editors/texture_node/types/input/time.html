@@ -1,0 +1,54 @@
+<span class="target" id="bpy-types-texturenodecurvetime"></span><section id="time-curve-node">
+<h1>Time Curve Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Time Curve Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeTime.webp" />
+</figure>
+<p>The <em>Time Curve node</em> generates a factor value (from 0.0 to 1.0)
+between the scene start and end time, using a curve mapping.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Start/End Frame</dt><dd><p>Start frame and End frame of the range of time specifying the values
+the output should last. This range becomes the X axis of the graph.
+The time input could be reversed by specifying a start frame greater than the end frame.</p>
+</dd>
+</dl>
+</section>
+<section id="properties">
+<h2>Properties</h2>
+<dl>
+<dt>Curve</dt><dd><p>The Y value defined by the curve is the factor output.
+For the curve controls, see <a class="reference internal" href="?p=interface/controls/templates/curve.html#ui-curve-widget" data-mp="interface/controls/templates/curve.html"><span class="std std-ref">Curve widget</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Flipping the curve around reverses the time input, but
+doing so is easily overlooked in the node setup.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>The Y value of the curve at the current frame.</p>
+</dd>
+</dl>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The <a class="reference internal" href="?p=compositing/types/utilities/math/map_range.html" data-mp="compositing/types/utilities/math/map_range.html"><span class="doc">Map Range Node</span></a>
+can be used to map the output to a more appropriate value.
+With some curves, it is possible that the Time Curve node
+may output a number larger than one or less than zero.
+To be safe, use the Min/Max clamping function of the Map Value node to limit output.</p>
+</div>
+</section>
+<section id="example">
+<h2>Example</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_input_time_curve_example.png" />
+<figcaption>
+<p><span class="caption-text">Time controls from left to right: no effect, slow down, freeze, accelerate, reverse.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

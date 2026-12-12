@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, BookOpen, Boxes, ExternalLink, Lightbulb, ListChecks } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BookOpen, Boxes, Library, Lightbulb, ListChecks } from "lucide-react";
 import Icon from "@/components/Icon";
 import ModesView from "@/components/ModesView";
 import TrackVisit from "@/components/TrackVisit";
@@ -9,7 +9,7 @@ import LessonDoneMark from "@/components/LessonDoneMark";
 import { ShortcutText } from "@/components/Kbd";
 import { getLessons, modes, modules } from "@/lib/content";
 import { manualRows, refGroups } from "@/lib/manual";
-import { MANUAL_BASE } from "@/lib/manual-shared";
+import { readerHref } from "@/lib/manual-shared";
 import { getTopics, topicById } from "@/lib/topics";
 import { catalogByPage } from "@/lib/catalog";
 import { catalogTypes } from "@/lib/catalog-shared";
@@ -116,17 +116,16 @@ export default async function TopicPage({ params }: PageProps<"/[lang]/topics/[i
         )}
 
         <section>
-          <H2 icon={ExternalLink}>{t(lang, "topic_manual")}</H2>
+          <H2 icon={Library}>{t(lang, "topic_manual")}</H2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {x.manualRefs.map((p) => (
               <li key={p} className="flex items-stretch gap-1">
-                <a href={MANUAL_BASE + p} target="_blank" rel="noopener" className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-line bg-raised px-3 py-2 text-sm hover:border-line-strong">
+                <Link href={readerHref(lang, p)} className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-line bg-raised px-3 py-2 text-sm hover:border-line-strong">
                   <span className="min-w-0">
                     <span className="block truncate">{titles[p] ?? p}</span>
                     <span className="block truncate font-mono text-[11px] text-muted">{p.replace(/\.html$/, "")}</span>
                   </span>
-                  <ExternalLink size={14} aria-hidden className="shrink-0 text-muted" />
-                </a>
+                </Link>
                 {inCatalog[p] && (
                   <Link
                     href={`/${lang}/catalog/${inCatalog[p].join("/")}/`}

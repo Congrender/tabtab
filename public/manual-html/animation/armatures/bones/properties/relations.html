@@ -1,0 +1,229 @@
+<section id="relations">
+<span id="properties-data-bone-relations"></span><h1>Relations</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>All Modes</p>
+</dd>
+<dt class="field-even">Panel<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Bone ‣ Relations</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_panel.png" />
+<figcaption>
+<p><span class="caption-text">Bone Relations panel.</span></p>
+</figcaption>
+</figure>
+<p>In this panel you can manage the relationship of this bone with its parent bone.
+It also shows the bone collections the bone is assigned to.</p>
+<section id="parenting">
+<h2>Parenting</h2>
+<dl class="simple" id="bpy-types-editbone-parent">
+<dt>Parent</dt><dd><p>A <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-id" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">Data ID</span></a> to select the bone to set as a parent.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-bone-use-relative-parent">
+<dt>Relative Parenting <span class="guilabel">Pose Mode Only</span></dt><dd><p>Changes how transformation of the bone is applied to its child Objects.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-editbone-use-connect">
+<dt>Connected</dt><dd><p>The <em>Connected</em> checkbox sets the head of the bone to be connected with its parent tail.</p>
+</dd>
+</dl>
+<section id="transformations">
+<h3>Transformations</h3>
+<p>Bones relationships have effects on transformations behavior.</p>
+<p>By default, children bones inherit:</p>
+<ul class="simple">
+<li><p>Their parent position, with their own offset of course.</p></li>
+<li><p>Their parent rotation (i.e. they keep a constant rotation relatively to their parent).</p></li>
+<li><p>Their parent scale, here again with their own offset.</p></li>
+</ul>
+<div class="table-wrapper docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Examples of transforming parented/connected bones.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_rest.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_rest.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The armature in its rest position.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_root-rotation.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_root-rotation.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Rotation of a root bone.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_root-scale.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_root-scale.png" style="width: 200px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Scaling of a root bone.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Exactly like standard children objects. You can modify this behavior on a per-bone basis,
+using the Relations panel in the <em>Bones</em> tab:</p>
+<dl class="simple" id="bpy-types-editbone-use-local-location">
+<dt>Local Location</dt><dd><p>When disabled, the location transform property is evaluated in the parent bone’s local space,
+rather than using the bone’s own <em>rest pose</em> local space orientation.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-editbone-use-inherit-rotation">
+<dt>Inherit Rotation</dt><dd><p>When disabled, this will “break” the rotation relationship to the bone’s parent.
+This means that the child will keep its rotation in the armature object space when its parent is rotated.</p>
+</dd>
+</dl>
+<dl id="bpy-types-editbone-inherit-scale">
+<dt>Inherit Scale</dt><dd><p>Specifies which effects of parent scaling the bone inherits:</p>
+<p>These inheriting behaviors propagate along the bones’ hierarchy.
+So when you scale down a bone, all its descendants are by default scaled down accordingly.
+However, if you disable one bone’s <em>Inherit Scale</em> or <em>Inherit Rotation</em>
+property in this “family”, this will break the scaling propagation,
+i.e. this bone <em>and all its descendants</em> will no longer be affected when you scale one of its ancestors.</p>
+<dl class="field-list">
+<dt class="field-odd">Full<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The bone inherits all effects of parent scaling and shear.</p>
+</dd>
+<dt class="field-even">Fix Shear<span class="colon">:</span></dt>
+<dd class="field-even"><p>Full parent effects are applied to the rest state of the child, after which any shear is
+removed in a way that preserves the bone direction, length and volume, and minimally affects
+roll on average. The result is combined with the local transformation of the child.</p>
+<p>If the inherited scale is non-uniform, this does not prevent shear from reappearing due to
+local rotation of the child bone, or of its children.</p>
+</dd>
+<dt class="field-odd">Aligned<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Parent scaling is inherited as if the child was oriented the same as the parent, always
+applying parent X scale over child X scale, and so on.</p>
+</dd>
+<dt class="field-even">Average<span class="colon">:</span></dt>
+<dd class="field-even"><p>Inherits a uniform scaling factor that is the total change in the volume of the parent.</p>
+</dd>
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ignores all scaling and shear of the parent.</p>
+</dd>
+<dt class="field-even">None (Legacy)<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ignores all scaling, provided the parent is not sheared. If it is, there are no guarantees.</p>
+<p>This choice replicates the behavior of the old Inherit Scale checkbox, and may be removed in a future release.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The various <em>Inherit Scale</em> options are provided as tools in avoiding shear that is caused
+by non-uniform scaling combined with parenting and rotation. There is no obvious best way
+to achieve that, so different options are useful for different situations.</p>
+<ul class="simple">
+<li><p><strong>None</strong> –
+Useful for gaining full control over the scaling of the child in order
+to e.g. manually overwrite it with constraints.</p></li>
+<li><p><strong>Average</strong> –
+Useful to block squash and stretch propagation between sub-rigs, while
+allowing uniform changes in the size and volume to pass through.</p></li>
+<li><p><strong>Aligned</strong> –
+Can be used within bone chains, e.g. tentacles, in order to propagate
+lengthwise scaling as lengthwise, and sideways as sideways, no matter
+how the tentacle bends. Similar to using <em>None</em> with
+<a class="reference internal" href="?p=animation/constraints/transform/copy_scale.html" data-mp="animation/constraints/transform/copy_scale.html"><span class="doc">Copy Scale</span></a> from parent.</p></li>
+<li><p><strong>Fix Shear</strong> –
+May be useful at the base of an appendage in order to reallocate squash and stretch
+between axes based on the difference in rest pose orientations of the parent and child.
+It behaves closest to <em>Full</em> while suppressing shear.</p></li>
+</ul>
+</div>
+<div class="table-wrapper docutils container" id="id7">
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Examples of transforming parented/connected bones with Inherit Rotation disabled.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_inherit-rot-disabled.png" />
+<figcaption>
+<p><span class="caption-text">The yellow outlined Inherit Rotation disabled bone in the armature.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_inherit-rot-disabled-descendant.png" />
+<figcaption>
+<p><span class="caption-text">Rotation of a bone with an Inherit Rotation disabled bone among its descendants.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_inherit-rot-disabled-scale.png" />
+<figcaption>
+<p><span class="caption-text">Scaling of a bone with an Inherit Rotation disabled bone among its descendants.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<p>Connected bones have another specificity: they cannot be moved. Indeed,
+as their root must be at their parent’s tip, if you do not move the parent,
+you cannot move the child’s root, but only its tip, which leads to a child rotation.
+This is exactly what happens, when you press <kbd class="kbd docutils literal notranslate">G</kbd> with a connected bone selected,
+Blender automatically switches to rotation operation.</p>
+<p>Bones relationships also have important consequences on how selections of multiple bones
+behave when transformed. There are many different situations which may not be included on this list,
+however, this should give a good idea of the problem:</p>
+<ul>
+<li><p>Non-related selected bones are transformed independently, as usual.</p></li>
+<li><p>When several bones of the same “family” are selected,
+<em>only</em> the “most parent” ones are really transformed –
+the descendants are just handled through the parent relationship process, as if they were not selected
+(see Fig. <a class="reference internal" href="#fig-rig-pose-edit-scale"><span class="std std-ref">Scaling bones, some of them related.</span></a> the third tip bone,
+outlined in yellow, was only scaled down through the parent relationship,
+exactly as the unselected ones, even though it is selected and active.
+Otherwise, it should have been twice smaller!)</p>
+<figure class="align-center" id="id11">
+<span id="fig-rig-pose-edit-scale"></span><a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_scale-related.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_properties_relations_scale-related.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Scaling bones, some of them related.</span></p>
+</figcaption>
+</figure>
+</li>
+<li><p>When connected and unconnected bones are selected,
+and you start a move operation, only the unconnected bones are affected.</p></li>
+<li><p>When a child connected hinge bone is in the selection,
+and the “most parent” selected one is connected, when you press <kbd class="kbd docutils literal notranslate">G</kbd>,
+nothing happens, because Blender remains in move operation, which of course has no effect on a connected bone.</p></li>
+</ul>
+<p>So, when posing a chain of bones, you should always edit its elements from the root bone to the tip bone.
+This process is known as <a class="reference internal" href="?p=glossary/index.html#term-Forward-Kinematics" data-mp="glossary/index.html"><span class="xref std std-term">Forward Kinematics</span></a> (FK).
+We will see in a <a class="reference internal" href="?p=animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html#bone-constraints-inverse-kinematics" data-mp="animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"><span class="std std-ref">later page</span></a>
+that Blender features another pose method, called <a class="reference internal" href="?p=glossary/index.html#term-Inverse-Kinematics" data-mp="glossary/index.html"><span class="xref std std-term">Inverse Kinematics</span></a> (IK),
+which allows you to pose a whole chain just by moving its tip.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This feature is somewhat extended/completed by
+the <a class="reference internal" href="?p=animation/armatures/posing/editing/pose_library.html" data-mp="animation/armatures/posing/editing/pose_library.html"><span class="doc">pose library</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="bone-collections">
+<span id="bpy-types-posebone-collections"></span><span id="bpy-types-editbone-collections"></span><span id="bpy-types-bone-collections"></span><h2>Bone Collections</h2>
+<p>This list shows the <a class="reference internal" href="?p=glossary/index.html#term-Bone-Collection" data-mp="glossary/index.html"><span class="xref std std-term">bone collections</span></a> the bone is assigned to.
+Press the <span class="bl-icons-hide_off"></span> / <span class="bl-icons-hide_on"></span> icons to show or hide the entire bone collection.
+Press the star icon to show only this bone collection, and others also marked as ‘solo’
+Press the X icon to remove the bone from that particular collection.</p>
+<p>To assign the bone to other bone collections, either use the <kbd class="kbd docutils literal notranslate">M</kbd> or <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd> shortcuts
+(see <a class="reference internal" href="?p=animation/armatures/properties/bone_collections.html#moving-bones-between-collections" data-mp="animation/armatures/properties/bone_collections.html"><span class="std std-ref">Moving Bones Between Collections</span></a>)
+or go to the <a class="reference internal" href="?p=animation/armatures/properties/bone_collections.html#bpy-types-bonecollection" data-mp="animation/armatures/properties/bone_collections.html"><span class="std std-ref">Armature properties panel</span></a>.</p>
+</section>
+</section>

@@ -1,0 +1,55 @@
+<section id="lattice-modifier">
+<span id="bpy-types-latticemodifier"></span><span id="index-0"></span><h1>Lattice Modifier</h1>
+<p>The <em>Lattice</em> modifier deforms the base object according to
+the shape of a <a class="reference internal" href="?p=animation/lattice.html" data-mp="animation/lattice.html"><span class="doc">Lattice</span></a> object.
+Objects to be deformed can be meshes, curves,
+surfaces, text, lattices and even particles.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>A <em>Lattice</em> modifier can quickly be added to selected objects by
+<a class="reference internal" href="?p=scene_layout/object/editing/parent.html#bpy-ops-object-parent-set" data-mp="scene_layout/object/editing/parent.html"><span class="std std-ref">parenting</span></a> them using the <em>Lattice Deform</em> option.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_lattice_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_lattice_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Lattice modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Object</dt><dd><p>The <a class="reference internal" href="?p=animation/lattice.html" data-mp="animation/lattice.html"><span class="doc">Lattice</span></a> object with which to deform the base object.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>An optional vertex group name which lets you limit the modifier’s effect to a part of the base mesh.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+<dt>Strength</dt><dd><p>A factor to control blending between original and deformed vertex positions.</p>
+</dd>
+</dl>
+</section>
+<section id="hints">
+<h2>Hints</h2>
+<p>Why would you use a lattice to deform a mesh instead of deforming the mesh itself in Edit Mode?
+There are a couple of reasons for that:</p>
+<ul class="simple">
+<li><p>If your object has a large number of vertices, it would be difficult to edit portions of it quickly in Edit Mode.
+Using a lattice will allow you to deform large portions efficiently.</p></li>
+<li><p>The smooth deformation you get from a <em>Lattice</em> modifier can be hard to achieve manually.</p></li>
+<li><p>Multiple objects can use the same lattice, thus allowing you to edit multiple objects at once.</p></li>
+<li><p>Like all modifiers, it is non-destructive. Meaning all changes happen on top of the original geometry,
+which you can still go back to and edit without affecting the deformation.</p></li>
+<li><p>A lattice does not affect the texture coordinates of a mesh’s surface.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using a lattice to deform particles, order in the <a class="reference internal" href="?p=modeling/modifiers/introduction.html#modifier-stack" data-mp="modeling/modifiers/introduction.html"><span class="std std-ref">modifier stack</span></a> matters.
+You need to place the <em>Lattice</em> modifier after the <em>Particle System</em> one.</p>
+</div>
+</section>
+</section>

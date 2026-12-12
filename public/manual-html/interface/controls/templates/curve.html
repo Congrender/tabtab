@@ -1,0 +1,245 @@
+<section id="curve-widget">
+<span id="ui-curve-widget"></span><h1>Curve Widget</h1>
+<figure class="align-right" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_curve_ui.png" />
+<figcaption>
+<p><span class="caption-text">Curve widget.</span></p>
+</figcaption>
+</figure>
+<p>This widget is used to edit two types of curves:</p>
+<ul class="simple">
+<li><p><em>Profile</em> curves that simply describe a two-dimensional shape.</p></li>
+<li><p><em>Mapping</em> curves that map an input value on the X axis to an output value on the Y axis.</p></li>
+</ul>
+<p>The available options are slightly different depending on this type. Also, unlike profile curves,
+mapping curves can’t have overhang: each X value must correspond to exactly one Y value.</p>
+<section id="control-points">
+<h2>Control Points</h2>
+<p>Like all curves in Blender, the curve in this widget is defined using <em>control points</em>.</p>
+<dl class="simple">
+<dt>Add</dt><dd><p>Click <kbd class="kbd docutils literal notranslate">LMB</kbd> anywhere on the curve where there is not already a control point.</p>
+</dd>
+<dt>Move</dt><dd><p>Drag the point with <kbd class="kbd docutils literal notranslate">LMB</kbd>.</p>
+</dd>
+<dt>Remove</dt><dd><p>Select the point and click the <span class="bl-icons-x"></span> button at the bottom right.
+Alternatively, press <kbd class="kbd docutils literal notranslate">X</kbd>.</p>
+</dd>
+</dl>
+</section>
+<section id="controls">
+<h2>Controls</h2>
+<dl>
+<dt><span class="bl-icons-zoom_in"></span> Zoom In</dt><dd><p>Zoom in to show more details and provide more accurate control.
+To navigate around the curve while zoomed in, click and drag with <kbd class="kbd docutils literal notranslate">LMB</kbd> in an empty area.</p>
+</dd>
+<dt><span class="bl-icons-zoom_out"></span> Zoom Out</dt><dd><p>Zoom out to show fewer details and view the curve as a whole.
+You cannot zoom out further than the clipping region (see <em>Clipping</em> below).</p>
+</dd>
+<dt><span class="bl-icons-arrow_leftright"></span> Reverse Path <span class="guilabel">Profile Curves</span></dt><dd><p>Mirror the curve around the diagonal.</p>
+</dd>
+<dt><span class="bl-icons-clipuv_hlt"></span> Clipping Options <span class="guilabel">Mapping Curves</span></dt><dd><dl class="simple">
+<dt>Use Clipping</dt><dd><p>Force curve points to stay between the specified values.</p>
+</dd>
+<dt>Min X/Y and Max X/Y</dt><dd><p>Set the minimum and maximum bounds of the curve points.</p>
+</dd>
+</dl>
+</dd>
+<dt><span class="bl-icons-downarrow_hlt"></span> Specials</dt><dd><dl>
+<dt>Reset View</dt><dd><p>Zoom the view all the way out.</p>
+</dd>
+<dt>Extend Options <span class="guilabel">Mapping Curves</span></dt><dd><p>Controls how the curve is extended before the first point and after the last point.</p>
+<dl class="simple">
+<dt>Extend Horizontal</dt><dd><p>Causes the curve to “go flat.”</p>
+</dd>
+<dt>Extend Extrapolated</dt><dd><p>Causes the curve to maintain its direction.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_curve_extend-horizontal.png" />
+<figcaption>
+<p><span class="caption-text">Extend Horizontal.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_curve_extend-extrapolate.png" />
+<figcaption>
+<p><span class="caption-text">Extend Extrapolated.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>Reset Curve</dt><dd><p>Resets the curve to the default (removes all added points).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl id="ui-curve-widget-handle-type">
+<dt>Handle Type</dt><dd><p>The handle type of the selected control point.
+This determines the shape of the curve segments around it.</p>
+<dl class="simple">
+<dt><span class="bl-icons-handle_auto"></span> Auto Handle</dt><dd><p>Results in a smooth curve without the need to manually set up handles.</p>
+</dd>
+<dt><span class="bl-icons-handle_vector"></span> Vector Handle</dt><dd><p>Results in straight lines and a sharp corner.</p>
+</dd>
+<dt><span class="bl-icons-handle_free"></span> Free Handle <span class="guilabel">Profile Curves</span></dt><dd><p>Shows freely movable Bézier handles that are independent of each other.
+This can result in a sharp corner at the control point.</p>
+</dd>
+<dt><span class="bl-icons-handle_aligned"></span> Aligned Free Handles <span class="guilabel">Profile Curves</span></dt><dd><p>Shows freely movable Bézier handles that are locked together to always point in opposite directions.
+This ensures the curve is always smooth at the control point.</p>
+</dd>
+<dt><span class="bl-icons-handle_autoclamped"></span> Auto Clamped Handle <span class="guilabel">Mapping Curves</span></dt><dd><p>Like <em>Auto Handle</em>, but also prevents overshoot.</p>
+</dd>
+</dl>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_curve_handle-vector.png" />
+<figcaption>
+<p><span class="caption-text">Vector Handles.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_curve_handle-auto.png" />
+<figcaption>
+<p><span class="caption-text">Auto Handles.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/interface_controls_templates_curve_handle-auto-clamped.png" />
+<figcaption>
+<p><span class="caption-text">Auto Clamped Handles.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt>X, Y</dt><dd><p>The coordinates of the selected control point.</p>
+</dd>
+<dt><span class="bl-icons-x"></span> Delete <kbd class="kbd docutils literal notranslate">X</kbd></dt><dd><p>Remove the selected control point. The first and last points cannot be deleted.</p>
+</dd>
+<dt>Copy/Paste <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></dt><dd><p>The whole curve can be copied from one Curve Widget to another by hovering over
+it and pressing <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd>, <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd>.</p>
+</dd>
+<dt>Presets <span class="guilabel">Brush Curve Widgets Only</span></dt><dd><p>A number of preset curves that the curve can be set to.
+The exact shape depends on whether the default curve for the property has a positive
+or negative slope.</p>
+<div class="table-wrapper docutils container" id="id7">
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-text">Custom Preset Types with Positive Slope.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id8">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_smooth_positive_preset.png" />
+<figcaption>
+<p><span class="caption-text">Smooth</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id9">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_round_positive_preset.png" />
+<figcaption>
+<p><span class="caption-text">Round</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id10">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_root_positive_preset.png" />
+<figcaption>
+<p><span class="caption-text">Root</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id11">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_sharp_positive_preset.png" />
+<figcaption>
+<p><span class="caption-text">Sharp</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id12">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_linear_positive_preset.png" />
+<figcaption>
+<p><span class="caption-text">Linear</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id13">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_constant_preset.png" />
+<figcaption>
+<p><span class="caption-text">Constant</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper docutils container" id="id14">
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-text">Custom Preset Types with Negative Slope.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id15">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_smooth_negative_preset.png" />
+<figcaption>
+<p><span class="caption-text">Smooth</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id16">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_round_negative_preset.png" />
+<figcaption>
+<p><span class="caption-text">Round</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id17">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_root_negative_preset.png" />
+<figcaption>
+<p><span class="caption-text">Root</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id18">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_sharp_negative_preset.png" />
+<figcaption>
+<p><span class="caption-text">Sharp</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id19">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_linear_negative_preset.png" />
+<figcaption>
+<p><span class="caption-text">Linear</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id20">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/curve_constant_preset.png" />
+<figcaption>
+<p><span class="caption-text">Constant</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</section>
+</section>

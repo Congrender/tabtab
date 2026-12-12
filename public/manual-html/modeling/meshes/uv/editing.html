@@ -1,0 +1,1297 @@
+<section id="editing-uvs">
+<h1>Editing UVs</h1>
+<p>After unwrap, you will likely need to arrange the UV maps,
+so that they can be used in texturing or painting. Your goals for editing are:</p>
+<ul class="simple">
+<li><p>Stitch pieces (of UV maps) back together.</p></li>
+<li><p>Minimize wasted space in the image.</p></li>
+<li><p>Enlarge the faces where you want more detail.</p></li>
+<li><p>Re-size/enlarge the faces that are stretched.</p></li>
+<li><p>Shrink the faces that are too grainy and have too much detail.</p></li>
+</ul>
+<p>With a minimum of dead space,
+the most pixels can be dedicated to giving the maximum detail and fineness to the UV texture.
+A UV face can be as small as a pixel (the little dots that make up an image)
+or as large as an entire image. You probably want to make major adjustments first,
+and then tweak the layout.</p>
+<section id="transform">
+<h2>Transform</h2>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Tool<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Toolbar ‣ Move, Rotate, Scale, Transform</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">UV ‣ Transform</span></p>
+</dd>
+</dl>
+</div>
+<ul class="simple">
+<li><p>Move <kbd class="kbd docutils literal notranslate">G</kbd></p></li>
+<li><p>Rotate <kbd class="kbd docutils literal notranslate">R</kbd></p></li>
+<li><p>Scale <kbd class="kbd docutils literal notranslate">S</kbd></p></li>
+<li><p>Shear <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p></li>
+</ul>
+<p class="rubric">Axis Locking</p>
+<p>Transformations can be locked to an axis by pressing <kbd class="kbd docutils literal notranslate">X</kbd> or <kbd class="kbd docutils literal notranslate">Y</kbd> after one of the transform tools.
+Also, holding the <kbd class="kbd docutils literal notranslate">MMB</kbd> will constrain movement to the X or Y axis.</p>
+<section id="vertex-slide">
+<h3>Vertex Slide</h3>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">UV ‣ Transform ‣ Vertex Slide</span></p>
+</dd>
+</dl>
+</div>
+<p>Vertex Slide will transform a vertex along one of its adjacent edges.
+Use <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd> to activate tool.
+The nearest selected vertex to the mouse cursor will be the control one.
+Move the mouse along the direction of the desired edge to specify the vertex position.
+Then press <kbd class="kbd docutils literal notranslate">LMB</kbd> to confirm the transformation.</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Determines the amount of slide performed.
+Negative values correspond to slides toward one vertex, while positive ones, refer to the other one.</p>
+</dd>
+<dt>Even <kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>By default, the offset value of the vertices is a percentage of the edges length along which they move.
+When Even mode is active, the vertices are shifted by an absolute value.</p>
+</dd>
+<dt>Flipped <kbd class="kbd docutils literal notranslate">F</kbd></dt><dd><p>When Flipped is active, vertices move the same distance from adjacent vertices,
+instead of moving from their original position.</p>
+</dd>
+<dt>Clamp <kbd class="kbd docutils literal notranslate">Alt</kbd> or <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Toggle clamping the slide within the edge extents.</p>
+</dd>
+</dl>
+</section>
+<section id="edge-slide">
+<h3>Edge Slide</h3>
+<div class="refbox admonition" id="id3">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">UV ‣ Transform ‣ Edge Slide</span></p>
+</dd>
+</dl>
+</div>
+<p>Slides one or more edges across adjacent faces with a few restrictions involving the selection
+of edges (i.e. the selection <em>must</em> define a valid loop, see below).</p>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Determines the amount of slide performed.
+Negative values correspond to slides toward one face, while positive ones, refer to the other one.</p>
+</dd>
+<dt>Even <kbd class="kbd docutils literal notranslate">E</kbd></dt><dd><p>Forces the edge loop to match the shape of the adjacent edge loop.
+You can flip to the opposite vertex using <kbd class="kbd docutils literal notranslate">F</kbd>.</p>
+</dd>
+<dt>Flipped <kbd class="kbd docutils literal notranslate">F</kbd></dt><dd><p>When Even mode is active, this flips between the two adjacent edge loops the active edge loop will match.</p>
+</dd>
+<dt>Clamp <kbd class="kbd docutils literal notranslate">Alt</kbd> or <kbd class="kbd docutils literal notranslate">C</kbd></dt><dd><p>Toggle clamping the slide within the edge extents.</p>
+</dd>
+<dt>Mirror Editing</dt><dd><p>Lets you propagate the operation to the symmetrical elements of the mesh (if present, in local X direction).</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="randomize">
+<h2>Randomize</h2>
+<div class="refbox admonition" id="id4">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Transform ‣ Randomize</span></p>
+</dd>
+</dl>
+</div>
+<p>Randomize the scale, rotation and offset of selected UV islands.
+The <em>Randomize Transform</em> tool in the UV editor works
+similar to <em>Randomize Transform</em> tool in the 3d view.</p>
+<dl class="simple">
+<dt>Random Seed</dt><dd><p>Changes the random <a class="reference internal" href="?p=glossary/index.html#term-Seed" data-mp="glossary/index.html"><span class="xref std std-term">seed</span></a> used by the pseudo-random number generator,
+producing a different transform result for each seed value.</p>
+</dd>
+<dt>Location</dt><dd><p>Amount to randomize location.</p>
+</dd>
+<dt>Rotation</dt><dd><p>Amount to randomize rotation.</p>
+</dd>
+<dt>Scale Even</dt><dd><p>Apply the same scale to the U coordinate and V coordinate.</p>
+</dd>
+<dt>Scale</dt><dd><p>Amount to randomize scale in U and V coordinates.</p>
+</dd>
+</dl>
+</section>
+<section id="mirror">
+<h2>Mirror</h2>
+<div class="refbox admonition" id="id5">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Mirror</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<p>UVs can be mirrored on the Y axis or the X axis:</p>
+<ul class="simple">
+<li><p>Mirror X</p></li>
+<li><p>Mirror Y</p></li>
+</ul>
+<p>You can also use the hotkeys <kbd class="kbd docutils literal notranslate">X</kbd> or <kbd class="kbd docutils literal notranslate">Y</kbd>,
+or hold the <kbd class="kbd docutils literal notranslate">MMB</kbd> and drag in the mirror direction.</p>
+<section id="copy-mirrored-uv-coordinates">
+<span id="bpy-ops-uv-copy-mirrored-faces"></span><h3>Copy Mirrored UV Coordinates</h3>
+<div class="refbox admonition" id="id6">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Mirror ‣ Copy Mirrored UV Coordinates</span></p>
+</dd>
+</dl>
+</div>
+<p>Copies UV coordinates from one side of a symmetrical mesh to the mirrored side.</p>
+<p>The operator searches for mirrored vertices across the chosen mesh axis and copies
+their UV coordinates to the corresponding selected vertices. This is useful when
+working with symmetrical models where UVs only need to be edited on one side.</p>
+<p>Only selected vertices are affected.</p>
+<dl>
+<dt>Mesh Axis</dt><dd><p>Defines the axis used to find mirrored vertices in the mesh.</p>
+<dl class="field-list simple">
+<dt class="field-odd">-X to +X<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Copy UVs from the negative X side to the positive X side.</p>
+</dd>
+<dt class="field-even">-Y to +Y<span class="colon">:</span></dt>
+<dd class="field-even"><p>Copy UVs from the negative Y side to the positive Y side.</p>
+</dd>
+<dt class="field-odd">-Z to +Z<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Copy UVs from the negative Z side to the positive Z side.</p>
+</dd>
+<dt class="field-even">+X to -X<span class="colon">:</span></dt>
+<dd class="field-even"><p>Copy UVs from the positive X side to the negative X side.</p>
+</dd>
+<dt class="field-odd">+Y to -Y<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Copy UVs from the positive Y side to the negative Y side.</p>
+</dd>
+<dt class="field-even">+Z to -Z<span class="colon">:</span></dt>
+<dd class="field-even"><p>Copy UVs from the positive Z side to the negative Z side.</p>
+</dd>
+</dl>
+</dd>
+<dt>UV Axis</dt><dd><p>Defines the UV axis used when mirroring UV coordinates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">X<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mirror UV coordinates across the horizontal UV axis.</p>
+</dd>
+<dt class="field-even">Y<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mirror UV coordinates across the vertical UV axis.</p>
+</dd>
+</dl>
+</dd>
+<dt>Precision</dt><dd><p>Tolerance used when searching for mirrored vertex pairs.</p>
+<p>Higher values allow matching vertices that are slightly offset from perfect symmetry.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="snap">
+<span id="bpy-ops-uv-snap-cursor"></span><span id="bpy-ops-uv-snap-selected"></span><h2>Snap</h2>
+<div class="refbox admonition" id="id7">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Snap</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">S</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Snapping in the UV Editor is similar to
+<a class="reference internal" href="?p=editors/3dview/controls/snapping.html" data-mp="editors/3dview/controls/snapping.html"><span class="doc">Snapping in 3D</span></a>.
+For the snap to pixel options to work an image has to be loaded.</p>
+<dl class="simple">
+<dt>Selected to Pixels</dt><dd><p>Moves selection to nearest pixel. See also <em>Round to Pixels</em> below.</p>
+</dd>
+<dt>Selected to Cursor</dt><dd><p>Moves selection to 2D cursor location.</p>
+</dd>
+<dt>Selected to Cursor (Offset)</dt><dd><p>Moves selection center to 2D cursor location, while preserving the offset of the vertices from the center.</p>
+</dd>
+<dt>Selected to Adjacent Unselected</dt><dd><p>Moves selection to adjacent unselected element.</p>
+</dd>
+<dt>Cursor to Pixels</dt><dd><p>Snaps the cursor to the nearest pixels.</p>
+</dd>
+<dt>Cursor to Selected</dt><dd><p>Moves the Cursor to the center of the selection.</p>
+</dd>
+<dt>Cursor to Origin</dt><dd><p>Places the cursor to the location (0, 0, 0).</p>
+</dd>
+</dl>
+</section>
+<section id="merge">
+<span id="bpy-ops-uv-weld"></span><h2>Merge</h2>
+<div class="refbox admonition" id="id8">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Merge</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<dl class="simple">
+<dt>At Center</dt><dd><p>Moves selected UVs to their average position.</p>
+</dd>
+<dt>At Cursor</dt><dd><p>Moves selection UVs to 2D cursor location.</p>
+</dd>
+</dl>
+<section id="by-distance">
+<span id="bpy-ops-uv-remove-doubles"></span><h3>By Distance</h3>
+<div class="refbox admonition" id="id9">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Merge ‣ By Distance</span></p>
+</dd>
+</dl>
+</div>
+<p>Merges selected UVs within the specified <em>Merge Distance</em>.</p>
+<dl class="simple">
+<dt>Merge Distance</dt><dd><p>Maximum distance between merged vertices.</p>
+</dd>
+<dt>Unselected</dt><dd><p>Merge selected to other unselected vertices.</p>
+</dd>
+<dt>Shared Vertex</dt><dd><p>Merge UVs that correspond to the same mesh vertex, even if they have different UV coordinates.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="split">
+<span id="bpy-ops-uv-select-split"></span><h2>Split</h2>
+<div class="refbox admonition" id="id10">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Split</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd></p>
+</dd>
+</dl>
+</div>
+<dl>
+<dt>Selection <kbd class="kbd docutils literal notranslate">Y</kbd></dt><dd><p>Splits (disconnects) the selection from the rest of the UV.
+The border edge to any non-selected elements are duplicated.</p>
+<p>Note that the “copy” is left exactly at the same position as the original,
+so you must move it to see it clearly.</p>
+</dd>
+</dl>
+</section>
+<section id="rip-move-uvs">
+<span id="bpy-ops-uv-rip-move"></span><h2>Rip Move UVs</h2>
+<div class="refbox admonition" id="id11">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Rip Move UVs</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Rip Move UVs</em> operator separates selected UV elements (vertices, edges, or faces) from connected components,
+creating a “rip” in the UV map. After the separation, the selection enters move mode,
+allowing precise control over where and how the UV elements are pulled apart.</p>
+<p>This is useful for isolating UV islands or unwrapping overlapping elements
+without affecting surrounding geometry.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id35">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_tools_rip_before.png" />
+<figcaption>
+<p><span class="caption-text">Before.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id36">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_meshes_uv_tools_rip_after.png" />
+<figcaption>
+<p><span class="caption-text">After.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Rip Move UV</em> operator is not compatible with
+<a class="reference internal" href="?p=editors/uv/selecting.html#bpy-types-toolsettings-use-uv-select-sync" data-mp="editors/uv/selecting.html"><span class="std std-ref">Sync Selection</span></a>.
+To use this tool, make sure Sync Selection is disabled in the UV Editor.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/meshes/uv/tools/rip.html" data-mp="modeling/meshes/uv/tools/rip.html"><span class="doc">Rip Region Tool</span></a> – Modal version of the rip operator.</p></li>
+<li><p>Mesh editing <a class="reference internal" href="?p=modeling/meshes/editing/vertex/rip_vertices.html#bpy-ops-mesh-rip-move" data-mp="modeling/meshes/editing/vertex/rip_vertices.html"><span class="std std-ref">Rip</span></a> – Similar functionality for mesh editing in the 3D Viewport.</p></li>
+</ul>
+</div>
+</section>
+<section id="unwrap">
+<h2>Unwrap</h2>
+<div class="refbox admonition" id="id12">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Unwrap</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">U</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Blender offers several ways of mapping UVs.
+The simpler projection methods use formulas that map 3D space onto 2D space,
+by interpolating the position of points toward a point, axis or plane through a surface.
+The more advanced methods can be used with more complex models, and have more specific uses.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-unwrap" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Unwrap</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-smart-project" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Smart UV Project</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-lightmap-pack" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Lightmap Pack</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-follow-active-quads" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Follow Active Quads</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-cube-project" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Cube Projection</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-cylinder-project" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Cylinder Projection</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/meshes/editing/uv.html#bpy-ops-uv-sphere-project" data-mp="modeling/meshes/editing/uv.html"><span class="std std-ref">Sphere Projection</span></a></p></li>
+</ul>
+</section>
+<section id="pin-unpin">
+<span id="bpy-ops-uv-pin"></span><h2>Pin &amp; Unpin</h2>
+<div class="refbox admonition" id="id13">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Pin/Unpin</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">P</kbd>, <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></p>
+</dd>
+</dl>
+</div>
+<p>You can pin UVs so they do not move between multiple unwrap operations.
+When Unwrapping a model it is sometimes useful to “Lock” certain UVs,
+so that parts of a UV layout stay the same shape, and/or in the same place.
+Pinning is done by selecting a UV, then selecting <em>Pin</em> from the <em>UVs</em> menu,
+or the shortcut <kbd class="kbd docutils literal notranslate">P</kbd>. You can <em>Unpin a UV</em> with the shortcut <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd>.</p>
+<p>Pinning is most effective when using the Unwrap method of UV mapping, for organic objects.
+An example is when you are modeling a symmetrical object using
+the <a class="reference internal" href="?p=modeling/modifiers/generate/mirror.html" data-mp="modeling/modifiers/generate/mirror.html"><span class="doc">Mirror Modifier</span></a>.
+Some of the UVs on the mirror axis may be shared across the mirrored counterparts.
+You could pin the UVs that correspond to the midline, then align them on the X axis,
+and they will stay in that location.</p>
+<p>The sculpting tools, <em>Pinch</em> and <em>Relax</em>, will not move any pinned UVs. This allows
+you to pin the borders, or around interior holes, and gives even more control to the
+sculpt tools.</p>
+<p>Pinning also works great with the <em>Live Unwrap</em> tool. If you pin two or more UVs,
+with <em>Live Unwrap</em> on, moving or scaling the pinned UVs will interactively unwrap the model.
+You can even use the <em>Grab</em> sculpting tool to move the pinned UVs.
+This helps with fitting a UV island to a certain shape or region.</p>
+</section>
+<section id="invert-pins">
+<h2>Invert Pins</h2>
+<div class="refbox admonition" id="id14">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Invert Pins</span></p>
+</dd>
+</dl>
+</div>
+<p>Pin all unpinned selected UVs and unpin all currently selected pinned UVs.</p>
+</section>
+<section id="mark-clear-seams">
+<h2>Mark/Clear Seams</h2>
+<div class="refbox admonition" id="id15">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Mark/Clear Seam</span></p>
+</dd>
+</dl>
+</div>
+<p>See <a class="reference internal" href="?p=modeling/meshes/uv/unwrapping/seams.html" data-mp="modeling/meshes/uv/unwrapping/seams.html"><span class="doc">Seams</span></a>.</p>
+</section>
+<section id="seams-from-islands">
+<span id="bpy-ops-uv-seams-from-islands"></span><h2>Seams from Islands</h2>
+<div class="refbox admonition" id="id16">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>View mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">UV ‣ Seams from Islands</span></p>
+</dd>
+</dl>
+</div>
+<p>Adds seams at the boundaries of existing UV islands.
+This is useful when modifying the UVs of already unwrapped meshes.</p>
+</section>
+<section id="pack-islands">
+<span id="bpy-ops-uv-pack-islands"></span><h2>Pack Islands</h2>
+<div class="refbox admonition" id="id17">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Pack Islands</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Pack Islands</em> tool can be used to optimize the UV layout by adjusting existing islands
+to efficiently fill the <a class="reference internal" href="?p=glossary/index.html#term-Texture-Space" data-mp="glossary/index.html"><span class="xref std std-term">Texture Space</span></a>. Based on the options selected,
+the tool will scale, translate and rotate the islands,
+ensuring a specified margin exists between them to maximize the usage of the UV space.
+Pinned islands can have additional restrictions applied to customize the packing process even further.</p>
+<dl class="simple">
+<dt>Shape Method</dt><dd><p>The method to use when considering the shape of each island.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exact Shape (Concave)<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use the complete shape of the island, including filling any holes or concave regions around the island.</p>
+</dd>
+<dt class="field-even">Boundary Shape (Convex)<span class="colon">:</span></dt>
+<dd class="field-even"><p>Takes into account the boundary (Convex Hull) of the island.
+This method will not place islands inside holes.</p>
+</dd>
+<dt class="field-odd">Bounding Box<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the simple bounding box of the island.</p>
+</dd>
+</dl>
+</dd>
+<dt>Scale</dt><dd><p>Scale the islands to fill the unit square, or pack islands towards the lower left corner.</p>
+</dd>
+<dt>Rotate</dt><dd><p>Allows the rotation of islands, as well as translation and scaling, to optimize texture usage.</p>
+</dd>
+<dt>Rotation Method</dt><dd><p>The allowable rotations to use for each island.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Any<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Any rotation which improves the packing is allowed.</p>
+</dd>
+<dt class="field-even">Axis-aligned<span class="colon">:</span></dt>
+<dd class="field-even"><p>The island will first be rotated into a smallest rectangle.
+Additional rotation will only be in 90-degree turns.</p>
+</dd>
+<dt class="field-odd">Cardinal<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Like the four cardinal directions on a compass, North, South, East and West,
+only 90-degree turns will be allowed.</p>
+</dd>
+</dl>
+</dd>
+<dt>Margin Method</dt><dd><p>The method to use when calculating the empty space between islands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Scaled<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Use scale of existing UVs to multiply margin.</p>
+</dd>
+<dt class="field-even">Add<span class="colon">:</span></dt>
+<dd class="field-even"><p>Simple method, just add the margin.</p>
+</dd>
+<dt class="field-odd">Fraction<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Precisely specify the fraction of the UV unit square for margin. (Slower than other two methods.)</p>
+</dd>
+</dl>
+</dd>
+<dt>Margin</dt><dd><p>The scale for the empty space between islands.</p>
+</dd>
+<dt>Lock Pinned Islands</dt><dd><p>An island which has any of its UVs pinned is considered a <em>Pinned Island</em>.
+With this option, <em>Pinned Islands</em> will be unable to move. The other islands will pack around them.</p>
+</dd>
+<dt>Lock Method</dt><dd><p>Change the way <em>Pinned Islands</em> are packed</p>
+<dl class="field-list simple">
+<dt class="field-odd">Scale<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The scale of the <em>Pinned Islands</em> will not change.</p>
+</dd>
+<dt class="field-even">Rotation<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Pinned Islands</em> will not rotate.</p>
+</dd>
+<dt class="field-odd">Rotation and Scale<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>Pinned Islands</em> can translate, but not scale nor rotate.</p>
+</dd>
+</dl>
+</dd>
+<dt>Merge Overlapping</dt><dd><p>Before the main packing operation, overlapping islands are detected and temporarily combined.
+During packing, the relative rotation and position of the merged islands are preserved.</p>
+</dd>
+<dt>Pack To</dt><dd><p>Determines the final placement of UV islands after completing the packing operation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Closest UDIM<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Pack islands to the <a class="reference internal" href="?p=modeling/meshes/uv/workflows/udims.html" data-mp="modeling/meshes/uv/workflows/udims.html"><span class="doc">UDIM</span></a> grid
+nearest to the center of the selection.</p>
+</dd>
+<dt class="field-even">Active UDIM<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pack islands to the active UDIM image tile or, if no image is available,
+the UDIM grid tile where the 2D cursor is located.</p>
+</dd>
+<dt class="field-odd">Original bounding box<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Find the original bounding box of the selection,
+packs the islands, and then moves them back inside the original box.</p>
+</dd>
+<dt class="field-even">Custom Region<span class="colon">:</span></dt>
+<dd class="field-even"><p>Packs islands into a user-defined custom region set with
+<a class="reference internal" href="#bpy-ops-uv-custom-region-set"><span class="std std-ref">Set User Region</span></a>.
+This allows packing islands into arbitrary UV areas, such as reserved atlas regions,
+trim sheet zones, or layout-specific texture slots.
+Requires <a class="reference internal" href="#bpy-types-toolsettings-use-uv-custom-region"><span class="std std-ref">Custom Region</span></a> to be enabled.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The performance of the <em>Pack Islands</em> operator is heavily affected by the options selected,
+and sometimes the options can combine in different ways to produce unexpectedly slower results.</p>
+<p>The fastest results can be obtained by using the “Bounding Box” shape method and the “Add” margin method.</p>
+<p>Although enabling the “Rotate” option slightly impacts performance, it will often enhance efficiency,
+making it a good choice to always keep enabled.</p>
+<p>However the “Fraction” margin method requires significantly more computation to find the exact scale.
+For certain layouts, it may even take up to 10 times longer to complete then using the simpler
+“Add” or “Scaled” methods.</p>
+<p>Similarly, the “Exact shape” and “Boundary shape” methods are much slower than the simple “Bounding Box” method.</p>
+</div>
+</section>
+<section id="average-island-scale">
+<span id="bpy-ops-uv-average-islands-scale"></span><h2>Average Island Scale</h2>
+<div class="refbox admonition" id="id18">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Average Island Scale</span></p>
+</dd>
+</dl>
+</div>
+<p>Using the <em>Average Island Scale</em> tool, will scale each
+UV island so that they are all approximately the same scale.</p>
+<dl class="simple">
+<dt>Non-Uniform</dt><dd><p>Reduces average texture stretching within islands by scaling the U and V axes independently.</p>
+</dd>
+<dt>Shear</dt><dd><p>Reduces average texture shearing within islands by shearing the U axis.</p>
+</dd>
+</dl>
+</section>
+<section id="arrange-align-islands">
+<span id="bpy-ops-uv-arrange-islands"></span><h2>Arrange/Align Islands</h2>
+<div class="refbox admonition" id="id19">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Arrange/Align Islands</span></p>
+</dd>
+</dl>
+</div>
+<p>Arranges the selected UV islands along a straight line on the UV grid.
+This operator can align islands horizontally or vertically, with customizable
+starting positions, alignment reference, sorting order, and spacing.</p>
+<p>This is useful for organizing UV layouts, aligning modular texture pieces, or
+arranging UDIM tiles consistently.</p>
+<dl class="simple">
+<dt>Initial Position</dt><dd><p>Determines the reference point used to calculate the initial alignment.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Bounding Box<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Uses the bounding boxes of the selected islands.</p>
+</dd>
+<dt class="field-even">UV Grid<span class="colon">:</span></dt>
+<dd class="field-even"><p>Aligns islands relative to the UV grid origin (0-1 UV tile).</p>
+</dd>
+<dt class="field-odd">Active UDIM<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns islands based on the active UDIM tile.</p>
+</dd>
+<dt class="field-even">2D Cursor<span class="colon">:</span></dt>
+<dd class="field-even"><p>Uses the current position of the 2D cursor as the origin.</p>
+</dd>
+</dl>
+</dd>
+<dt>Axis</dt><dd><p>The axis along which to arrange UV islands.</p>
+<dl class="field-list simple">
+<dt class="field-odd">X<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Align UV islands horizontally.</p>
+</dd>
+<dt class="field-even">Y<span class="colon">:</span></dt>
+<dd class="field-even"><p>Align UV islands vertically.</p>
+</dd>
+</dl>
+</dd>
+<dt>Align</dt><dd><p>Determines how the islands are aligned relative to each other.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Min<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns islands by their minimum boundary.</p>
+</dd>
+<dt class="field-even">Max<span class="colon">:</span></dt>
+<dd class="field-even"><p>Aligns islands by their maximum boundary.</p>
+</dd>
+<dt class="field-odd">Center<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns islands by the center of the largest island.</p>
+</dd>
+<dt class="field-even">None<span class="colon">:</span></dt>
+<dd class="field-even"><p>Keeps each island’s original offset and alignment.</p>
+</dd>
+</dl>
+</dd>
+<dt>Order</dt><dd><p>Specifies how to order the islands along the chosen axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Largest to Smallest<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Sorts islands by area, from largest to smallest.</p>
+</dd>
+<dt class="field-even">Smallest to Largest<span class="colon">:</span></dt>
+<dd class="field-even"><p>Sorts islands by area, from smallest to largest.</p>
+</dd>
+<dt class="field-odd">Fixed<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Keeps the current selection order.</p>
+</dd>
+</dl>
+</dd>
+<dt>Margin</dt><dd><p>Defines the space between arranged islands, measured in UV units.</p>
+</dd>
+</dl>
+</section>
+<section id="set-user-region">
+<span id="bpy-ops-uv-custom-region-set"></span><h2>Set User Region</h2>
+<div class="refbox admonition" id="id20">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Set User Region</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Defines a rectangular region in the UV Editor to be used as a <em>Custom Region</em>.</p>
+<p>Once defined, this region can be selected as the <em>Pack To</em> target in the <em>Pack Islands</em> operator
+by choosing <strong>Custom Region</strong> and enabling <a class="reference internal" href="#bpy-types-toolsettings-use-uv-custom-region"><span class="std std-ref">Custom Region</span></a>.</p>
+</section>
+<section id="custom-region">
+<span id="bpy-types-toolsettings-use-uv-custom-region"></span><h2>Custom Region</h2>
+<div class="refbox admonition" id="id21">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Custom Region</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">B</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Enables or disables the use of a <em>Custom Region</em> for UV operations such as
+<a class="reference internal" href="#bpy-ops-uv-pack-islands"><span class="std std-ref">Pack Islands</span></a>.</p>
+<p>When enabled, the previously defined user region (created using
+<a class="reference internal" href="#bpy-ops-uv-custom-region-set"><span class="std std-ref">Set User Region</span></a>) becomes active and visible in the UV Editor.
+This region defines the boundaries where UV islands are packed or manipulated.</p>
+<p>Disabling this option restores the default behavior, where UV operations apply to the
+standard unit square or the active UDIM tile.</p>
+</section>
+<section id="minimize-stretch">
+<span id="bpy-ops-uv-minimize-stretch"></span><h2>Minimize Stretch</h2>
+<div class="refbox admonition" id="id22">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Minimize Stretch</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Minimize Stretch</em> tool, reduces UV stretch by minimizing the difference between
+the angles in 3D and the angles in UV space.
+This operation is similar to the <a class="reference internal" href="?p=modeling/meshes/uv/tools/relax.html" data-mp="modeling/meshes/uv/tools/relax.html"><span class="doc">Relax</span></a>
+tool with the <em>Geometry</em> <em>Method</em>, but uses a different algorithm.</p>
+<dl class="simple">
+<dt>Fill Holes</dt><dd><p>Just during <em>minimize stretch</em>, internal holes will be filled with temporary polygons
+to prevent stretching and overlaps of the surrounding UVs.</p>
+</dd>
+<dt>Blend</dt><dd><p>The fraction between 0 and 1 of the original UVs to blend in once the stretch is minimized.
+A blend of 0 is the fully minimized stretch. Blend of 0.5 is halfway between the original UVs
+and the minimize stretch UVs.</p>
+</dd>
+<dt>Iterations</dt><dd><p>More iterations result in smoother UVs, but take longer to process.</p>
+</dd>
+</dl>
+</section>
+<section id="stitch">
+<span id="bpy-ops-uv-stitch"></span><h2>Stitch</h2>
+<div class="refbox admonition" id="id23">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Stitch</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Stitch</em> tool, will join selected UVs that share vertices.
+You set the tool to limit stitching by distance in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel,
+by activating <em>Use Limit</em> and adjusting the <em>Limit Distance</em>.</p>
+</section>
+<section id="align">
+<span id="bpy-ops-uv-align"></span><h2>Align</h2>
+<div class="refbox admonition" id="id24">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Align</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">W</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Moves the selected UV vertices to a line, where that line is specified in different ways by <em>Axis</em>.</p>
+<dl class="simple">
+<dt>Axis</dt><dd><dl class="field-list simple">
+<dt class="field-odd">Straighten<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positions UV vertices along the line defined by the endpoints.</p>
+</dd>
+<dt class="field-even">Straighten X<span class="colon">:</span></dt>
+<dd class="field-even"><p>Positions UV vertices horizontally along the line defined by the endpoints.</p>
+</dd>
+<dt class="field-odd">Straighten Y<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positions UV vertices vertically along the line defined by the endpoints.</p>
+</dd>
+<dt class="field-even">Align Auto<span class="colon">:</span></dt>
+<dd class="field-even"><p>Positions UV vertices automatically chooses the direction based on which is most alignment already.</p>
+</dd>
+<dt class="field-odd">Align Vertically<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Positions UV vertices vertically along the line defined by the midpoint of the selection.</p>
+</dd>
+<dt class="field-even">Align Horizontally<span class="colon">:</span></dt>
+<dd class="field-even"><p>Positions UV vertices horizontally along the line defined by the midpoint of the selection.</p>
+</dd>
+</dl>
+</dd>
+<dt>Position Mode <span class="guilabel">Align Vertically:</span> / <span class="guilabel">Align Horizontally:</span></dt><dd><p>Determines how the final alignment line position is calculated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mean<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns UVs along the average (mean) position of the selection.</p>
+</dd>
+<dt class="field-even">Minimum<span class="colon">:</span></dt>
+<dd class="field-even"><p>Aligns UVs along the smallest coordinate value.</p>
+</dd>
+<dt class="field-odd">Maximum<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Aligns UVs along the largest coordinate value.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="align-rotation">
+<span id="bpy-ops-uv-align-rotation"></span><h2>Align Rotation</h2>
+<div class="refbox admonition" id="id25">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Align Rotation</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Align Rotation</em> tool aligns entire islands to either the U or V axis.</p>
+<p>The tool has three different methods of operation.
+The different methods specify the source for the alignment,
+and also whether to align with both the U and V axes,
+or just the V axis alone.</p>
+<p>When using the <em>Auto</em> method, islands are aligned so that UV edges are aligned
+to either the U axis or the V axis. This method works best with quads
+and meshes representing organic subjects.</p>
+<p>When using the <em>Edge</em> method, only the selected edges are considered,
+and the islands will be aligned such that the selected edges are aligned
+with the V axis. This method works with the selection, so it works best
+when a particular edge, or edge loop, needs to be aligned in UV coordinates.</p>
+<p>When using the <em>Geometry</em> method, the geometry is taken into consideration.
+Either the <em>X</em> axis, the <em>Y</em> axis, or the <em>Z</em> axis can be used. Suppose
+the <em>X</em> axis is chosen. Using this method, edges which have a positive extent
+in the <em>X</em> axis will be rotated in the UV map so that the edge
+extends upwards in the <em>V</em> axis.
+This method works best to align multiple islands which share some common
+geometric property, either in the X, Y or Z axis.</p>
+<p>Note that in the <em>Auto</em> method, edges can end up aligned either up or down or left or right
+depending on the orientation of the island prior to activating the tool.
+In the <em>Edge</em> method, the alignment of selected edges can be either up
+or down in the V axis, whatever is closest to the current orientation of the UV island.
+By comparison, in the <em>Geometry</em> method, the alignment will always be pointing up in the V axis,
+ignoring any previous orientation.</p>
+</section>
+<section id="move-on-axis">
+<span id="bpy-ops-uv-move-on-axis"></span><h2>Move on Axis</h2>
+<div class="refbox admonition" id="id26">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Move on Axis</span></p>
+</dd>
+</dl>
+</div>
+<p>Moves selected UV coordinates along a chosen axis by a specified distance.
+This operator is designed for precise UV adjustments and supports multiple
+movement modes. It is especially useful when combined with the number pad keys
+for quick directional nudging.</p>
+<p>Use the following shortcuts to move UVs directly from the keyboard:</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">Numpad8</kbd> / <kbd class="kbd docutils literal notranslate">Numpad2</kbd>: Move up or down.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Numpad4</kbd> / <kbd class="kbd docutils literal notranslate">Numpad6</kbd>: Move left or right.</p></li>
+</ul>
+<dl class="simple">
+<dt>Type</dt><dd><p>The movement unit type.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Dynamic<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Move using the active grid size.
+Holding <kbd class="kbd docutils literal notranslate">Ctrl</kbd> while pressing a number pad key activates this mode.</p>
+</dd>
+<dt class="field-even">Pixel<span class="colon">:</span></dt>
+<dd class="field-even"><p>Move by pixel increments.
+Holding <kbd class="kbd docutils literal notranslate">Shift</kbd> while pressing a number pad key activates this mode.</p>
+</dd>
+<dt class="field-odd">UDIM<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Move by full UV tiles (1.0 UV unit).
+Using the number pad keys with no modifying keys uses this mode.</p>
+</dd>
+</dl>
+</dd>
+<dt>Axis</dt><dd><p>The axis along which to move the UVs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">X Axis<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Move vertices horizontally.</p>
+</dd>
+<dt class="field-even">Y Axis<span class="colon">:</span></dt>
+<dd class="field-even"><p>Move vertices vertically.</p>
+</dd>
+</dl>
+</dd>
+<dt>Distance</dt><dd><p>The distance to move the UVs, measured in the selected unit type.</p>
+</dd>
+</dl>
+</section>
+<section id="copy-uvs">
+<span id="bpy-ops-uv-copy"></span><h2>Copy UVs</h2>
+<div class="refbox admonition" id="id27">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Copy UVs</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd></p>
+</dd>
+</dl>
+</div>
+<p>For each selected UV island, the <em>Copy UVs</em> tool will copy its topology and UV coordinates into a temporary clipboard
+for later use with the <em>Paste UVs</em> tool.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <em>Copy UVs</em> tool currently uses an internal clipboard which is not shared between instances of blender.</p>
+</div>
+</section>
+<section id="paste-uvs">
+<span id="bpy-ops-uv-paste"></span><h2>Paste UVs</h2>
+<div class="refbox admonition" id="id28">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Paste UVs</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">V</kbd></p>
+</dd>
+</dl>
+</div>
+<p>For each selected UV island, the <em>Paste UVs</em> tool will attempt to match the topology of an island stored in the
+internal clipboard. If a match is found, the UVs stored in the clipboard for the original island will be pasted
+onto the currently selected island.</p>
+<p>For example, if a triangle attached to a quad attached to a quad is in the clipboard, then a different triangle
+&lt;=&gt; quad &lt;=&gt; quad is selected, then the topologies match, and the UVs will be pasted over the current selection.</p>
+<p>For best results, you may want to use the Rip tool, or <span class="menuselection">UV &gt; Split &gt; Selection</span>, prior to using
+<em>Paste UVs</em>.</p>
+</section>
+<section id="show-hide-faces">
+<span id="bpy-ops-uv-reveal"></span><span id="bpy-ops-uv-hide"></span><h2>Show/Hide Faces</h2>
+<div class="refbox admonition" id="id29">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Show/Hide Faces</span></p>
+</dd>
+</dl>
+</div>
+<ul class="simple">
+<li><p>Reveal Hidden <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd></p></li>
+<li><p>Hide Selected <kbd class="kbd docutils literal notranslate">H</kbd></p></li>
+<li><p>Hide Unselected <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">H</kbd></p></li>
+</ul>
+</section>
+<section id="export-uv-layout">
+<span id="bpy-ops-uv-export-layout"></span><h2>Export UV Layout</h2>
+<div class="refbox admonition" id="id30">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UV ‣ Export UV Layout</span></p>
+</dd>
+</dl>
+</div>
+<p>When painting textures in an external application, it is often useful to have
+a reference image showing the UV layout of the mesh.
+The <em>Export UV Layout</em> operator saves the current UV map as an image that can
+be used as a guide while painting textures.</p>
+<p>The exported image contains lines representing the UV edges within the
+standard UV Editor grid (the <code class="docutils literal notranslate"><span class="pre">0-1</span></code> UV space).
+Edges outside this range will not appear in the exported image.</p>
+<p>By default, only UV faces selected in the <em>3D Viewport</em> are exported.
+Selections made only in the UV Editor are ignored.</p>
+<p>The exported image can be opened in a painting application and used as a
+transparent overlay while creating textures. Once the texture is finished,
+it can be imported back into Blender and used in a material.</p>
+<p>For more information on using images as textures, see
+<a class="reference internal" href="?p=render/materials/legacy_textures/types/image_movie.html" data-mp="render/materials/legacy_textures/types/image_movie.html"><span class="doc">Image Textures</span></a>.</p>
+<div class="table-wrapper docutils container">
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id37">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_mesh-uv-layout_uv-editor.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_mesh-uv-layout_uv-editor.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">A UV layout in the UV Editor.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id38">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_mesh-uv-layout_export.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_mesh-uv-layout_export.png" style="width: 320px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The exported layout used as a guide in a painting application.</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="properties">
+<h3>Properties</h3>
+<figure class="align-default" id="id39">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/addons_import-export_mesh-uv-layout_export-panel.png" />
+<figcaption>
+<p><span class="caption-text">Export options.</span></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt>All UVs</dt><dd><p>Export all UVs instead of only the faces selected in the 3D Viewport.</p>
+</dd>
+<dt>Export Tiles</dt><dd><p>Controls which UV tiles are exported.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export only UVs in the [0, 1] range.</p>
+</dd>
+<dt class="field-even">UDIM<span class="colon">:</span></dt>
+<dd class="field-even"><p>Export tiles in the UDIM numbering scheme: <code class="docutils literal notranslate"><span class="pre">1001</span> <span class="pre">+</span> <span class="pre">u_tile</span> <span class="pre">+</span> <span class="pre">10*v_tile</span></code>.</p>
+</dd>
+<dt class="field-odd">UVTILE<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Export tiles in the UVTILE numbering scheme: <code class="docutils literal notranslate"><span class="pre">u(u_tile</span> <span class="pre">+</span> <span class="pre">1)_v(v_tile</span> <span class="pre">+</span> <span class="pre">1)</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt>Modified</dt><dd><p>Export the UVs from the evaluated mesh with modifiers applied.</p>
+</dd>
+<dt>Format</dt><dd><p>The file format used for the export: <code class="docutils literal notranslate"><span class="pre">PNG</span></code>, <code class="docutils literal notranslate"><span class="pre">EPS</span></code>, or <code class="docutils literal notranslate"><span class="pre">SVG</span></code>.</p>
+</dd>
+<dt>Size</dt><dd><p>The resolution of the exported image in pixels.</p>
+</dd>
+<dt>Fill Opacity</dt><dd><p>Sets the opacity of the face fill in the exported image.</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="proportional-editing">
+<h2>Proportional Editing</h2>
+<div class="refbox admonition" id="id31">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Header<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Proportional Editing</span></p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">UV ‣ Proportional Editing</span></p>
+</dd>
+<dt class="field-odd">Shortcut<span class="colon">:</span></dt>
+<dd class="field-odd"><p><kbd class="kbd docutils literal notranslate">O</kbd></p>
+</dd>
+</dl>
+</div>
+<p>Proportional Editing is available in UV editing. The controls are the same as in the 3D Viewport.
+See <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing in 3D</span></a>
+for a full reference.</p>
+</section>
+<section id="uv-options">
+<h2>UV Options</h2>
+<div class="refbox admonition" id="id32">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UV Editor</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">UVs</span></p>
+</dd>
+</dl>
+</div>
+<dl class="simple" id="bpy-types-spaceuveditor-use-live-unwrap">
+<dt>Live Unwrap</dt><dd><p>Continuously unwraps the selected UV islands while transforming pinned vertices.
+Note, this is different than the <a class="reference internal" href="?p=modeling/meshes/tools/tool_settings.html#bpy-types-toolsettings-use-edge-path-live-unwrap" data-mp="modeling/meshes/tools/tool_settings.html"><span class="std std-ref">Live Unwrap</span></a>
+option in the 3D Viewport.</p>
+</dd>
+</dl>
+<dl id="bpy-types-spaceuveditor-pixel-round-mode">
+<dt>Round to Pixels</dt><dd><p>During UV transforms, you can use Round to Pixels to help with matching features in the image
+or ensure your UVs have precise horizontal, vertical or diagonal alignment.</p>
+<p>Note that Round to Pixels is applied after any snapping modes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Disabled<span class="colon">:</span></dt>
+<dd class="field-odd"><p>UVs will not be rounded.</p>
+</dd>
+<dt class="field-even">Corner<span class="colon">:</span></dt>
+<dd class="field-even"><p>Will force the UVs to round to the corner of the nearest pixel of an image if loaded.</p>
+</dd>
+<dt class="field-odd">Center<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Will force the UVs to round to the center of the nearest pixel of an image if loaded.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-spaceuveditor-lock-bounds">
+<dt>Constraining to Image Bounds</dt><dd><p>For standard textures, this option prevents UVs from being moved outside the 0 to 1 UV range.
+For <a class="reference internal" href="?p=modeling/meshes/uv/workflows/udims.html" data-mp="modeling/meshes/uv/workflows/udims.html"><span class="doc">UDIMs</span></a> textures,
+this option prevents UVs from being moved outside the nearest UDIM tile.</p>
+</dd>
+</dl>
+</section>
+<section id="d-viewport">
+<h2>3D Viewport</h2>
+<section id="rotate-uvs">
+<span id="bpy-ops-mesh-uvs-rotate"></span><h3>Rotate UVs</h3>
+<div class="refbox admonition" id="id33">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Face ‣ Face Data ‣ Rotate UVs</span></p>
+</dd>
+</dl>
+</div>
+<p>The orientation of the UV texture is defined by each face.
+If the image is, for example, upside down or laying on its side,
+use the <span class="menuselection">Face ‣ Rotate UVs</span> (in the 3D Viewport in Face Select mode)
+menu to rotate the UVs per face in 90-degree turns.</p>
+</section>
+<section id="reverse-uvs">
+<span id="bpy-ops-mesh-uvs-reverse"></span><h3>Reverse UVs</h3>
+<div class="refbox admonition" id="id34">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Editor<span class="colon">:</span></dt>
+<dd class="field-odd"><p>3D Viewport</p>
+</dd>
+<dt class="field-even">Mode<span class="colon">:</span></dt>
+<dd class="field-even"><p>Edit Mode</p>
+</dd>
+<dt class="field-odd">Menu<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Face ‣ Face Data ‣ Reverse UVs</span></p>
+</dd>
+</dl>
+</div>
+<p>The <span class="menuselection">Face ‣ Reverse UVs</span> tool mirrors the UVs per face,
+which flips the image over, showing you the image reversed.</p>
+</section>
+</section>
+</section>

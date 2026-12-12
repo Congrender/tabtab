@@ -1,0 +1,219 @@
+<section id="pose-library">
+<span id="bpy-ops-poselib"></span><h1>Pose Library</h1>
+<p>This section describes the pose library, which is based on the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>.
+For an overview of the asset system, see the <a class="reference internal" href="?p=files/asset_libraries/index.html#asset-libraries-index" data-mp="files/asset_libraries/index.html"><span class="std std-ref">Asset Libraries</span></a> section.
+The pose library is meant to be used in Pose Mode. In other words, it only works
+when posing an armature, and not for general object animation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The pose library is implemented as an add-on. This add-on is enabled by
+default; disabling it will remove the pose library from Blender’s user
+interface.</p>
+<p>The “building blocks” of the pose library are actually implemented in Blender
+itself. The add-on only contains the user interface and the logic that
+determines what is stored in a pose asset. This was intentionally put into an
+add-on, so that artists or studios who want to change the behavior can do
+so with an add-on of their own.</p>
+</div>
+<section id="what-is-a-pose-asset">
+<h2>What is a Pose Asset?</h2>
+<p>A <em>pose asset</em> is an action that has been <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-create" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">marked as asset</span></a>,
+and that contains exactly <strong>one frame of animation</strong> data.
+Usually these are created via the <em>Create Pose Asset</em> button (see below),
+but any action that is keyed on exactly one frame can be seen as pose asset.</p>
+<p>Each pose in the library is stored in its own action data-block.
+This means that it can get its own name, its own preview image,
+and can be organized in <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Asset Catalogs</span></a>.</p>
+<p>Since a pose asset is just an action, it can also contain
+<a class="reference internal" href="?p=animation/actions.html#animation-actions-slots" data-mp="animation/actions.html"><span class="std std-ref">slots</span></a>. That means a single pose asset
+can contain a pose for more than one armature. When applying
+the pose, the best matching slot for the given armature will be chosen
+to read the pose from. If no good match can be found it will fall back
+to the first slot. For generic pose assets, it is recommended to use single-slot actions.
+That way Blender always uses the first (and only) slot, regardless of which
+character the pose is applied to. If a pose is specific to two
+or more characters, they can be stored in the same asset for convenience.
+For info on how to create such multi-character pose assets see <a class="reference internal" href="#pose-creation">Pose Creation</a>.</p>
+</section>
+<section id="creating-a-pose-library">
+<span id="bpy-ops-poselib-create-pose-asset"></span><h2>Creating a Pose Library</h2>
+<p>A pose library is a bunch of actions that exist in blend-files of an
+<a class="reference internal" href="?p=files/asset_libraries/introduction.html#what-is-asset-library" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Asset Library</span></a>. Such blend-files can either be
+created manually, or by exporting poses to a library.
+If a pose asset is created by exporting to a library, a <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-system-files" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">.asset.blend</span></a>
+file will be created for it which will contain just that one asset, and which cannot be opened
+as a normal blend file to modify it.
+Otherwise there is no restriction on how many pose assets can be contained
+in a blend-file. It is also possible to link in a character, props, etc.,
+which can then not only be used to create the poses,
+but also for <a class="reference internal" href="#poselib-preview-images"><span class="std std-ref">rendering previews</span></a>.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-pose_library_ellie.png" />
+<figcaption>
+<p><span class="caption-text">Example pose library of the Sprite Fright character Ellie.</span></p>
+</figcaption>
+</figure>
+<section id="pose-creation">
+<h3>Pose Creation</h3>
+<p>To create a pose in the library from the Action Editor, <strong>pose the character,
+select the relevant bones</strong>, and click the <em>Create Pose Asset</em> button. The same option
+is available in the 3D Viewport while in Pose Mode under the <em>Pose</em> menu.
+This will create the new pose action, which will contain keys for the current value of
+each bone’s location, rotation, scale, and Bendy Bone properties.
+It doesn’t matter if the character is animated or not, so you can easily create pose assets
+from existing animation.
+You can even create a pose asset containing bones of two or more different armatures.
+To do so, put the armatures in pose mode and select the bones you want to add to the asset.
+Clicking the <em>Create Pose Asset</em> button will then still create a single action,
+but with separate <a class="reference internal" href="?p=animation/actions.html#animation-actions-slots" data-mp="animation/actions.html"><span class="std std-ref">slots</span></a> for each armature.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-pose_library-create_from_action_editor.png" />
+<figcaption>
+<p><span class="caption-text">To create a new pose asset, use the Create Pose Asset button in the Action editor.</span></p>
+</figcaption>
+</figure>
+<p>If the “Current File” library is chosen, the action is created in the current blend file
+and marked as an Asset. If another library is chosen, the pose is extracted
+and a new <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-system-files" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">.asset.blend</span></a> file is created containing the action.</p>
+<p>In case the pose asset has been created in the current file, it can be renamed in the <em>Asset Browser</em>.
+There you can also right click on the thumbnail, then choose
+<em>Assign Action</em> to assign the action to the active Object (see description above).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <strong>Create Pose Asset</strong> button creates a new asset. To make sure that this
+is actually visible in the user interface, so that you know that something happened,
+it tries to make sure that the Asset Shelf is visible in the 3D Viewport.</p>
+</div>
+</section>
+<section id="pose-creation-by-copying-from-other-file">
+<span id="bpy-ops-poselib-copy-as-asset"></span><h3>Pose Creation by Copying from Other File</h3>
+<p>As described in <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-libraries-design-limitations" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Design Limitations</span></a>, Blender only writes
+data to the currently open blend-file or to an <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-system-files" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">.asset.blend</span></a> file.
+To copy a pose from some other file into a pose library file, see the following steps:</p>
+<ul class="simple">
+<li><p>Pose the character and select the relevant bones.</p></li>
+<li><p>Click the <strong>Copy Pose as Asset button</strong>, which is available in the Action Editor. This will create the pose asset
+(including its thumbnail) and store it in a temporary file somewhere.</p></li>
+<li><p>Choose an existing pose asset, and open its context menu. Click the <strong>Open Blend File</strong> option.</p></li>
+<li><p>A new Blender process will start, and automatically open the asset library
+file that contains the chosen pose. By the way, this works for all assets, not just poses!</p></li>
+<li><p>In the Asset Browser, click the <strong>Paste as New Asset button</strong>. This will load that temporary file,
+and load all the assets it can find in there. In our case, it will only find a single pose,
+but future versions of Blender may extend this for other asset types.
+This is why the button is named so generically – it is not pose-specific.</p></li>
+<li><p>Give the pose a name, and click on the “refresh” button in the preview image panel
+to render a new preview if you want.</p></li>
+<li><p><strong>Save the file and quit Blender</strong>.</p></li>
+<li><p>The original Blender is still running in the background and notices that the new Blender has quit.
+It <strong>automatically refreshes the Asset Browser</strong> to show the newly added pose.</p></li>
+</ul>
+</section>
+<section id="controlling-the-look-of-preview-images">
+<span id="poselib-preview-images"></span><h3>Controlling the Look of Preview Images</h3>
+<p>The pose library preview images are rendered with the active <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-camera" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Scene camera</span></a>.
+This approach was preferred over rendering a specific 3D Viewport for two main reasons:</p>
+<ul class="simple">
+<li><p>There is only one scene camera active at any time, making it predictable which camera is used.</p></li>
+<li><p>The camera, as well as the rest of the scene, can be set up specifically for rendering the thumbnails.
+Pose library files are intended for that purpose: to contain the poses and render their preview images.</p></li>
+</ul>
+<p>The preview images are rendered using the <a class="reference internal" href="?p=render/workbench/index.html" data-mp="render/workbench/index.html"><span class="doc">Workbench Engine</span></a>.
+Switch the scene to use that as render engine, and you’ll see various options to influence the look.
+Select a pose asset and press the Generate Preview button to re-render the preview image with the current settings.</p>
+<p>You can also animate settings such as MatCap rendering, light positions, and intensities, etc.
+Use this to your advantage!</p>
+</section>
+</section>
+<section id="modifying-a-pose-asset">
+<h2>Modifying a Pose Asset</h2>
+<p>A pose asset can be modified after it has been created.
+This is only possible for pose assets in the current file or that have been exported into
+an <cite>.asset.blend</cite> file.
+For that, an operator has been created which can be accessed by right clicking a pose asset.
+That operator works on the active object, so updating the asset from selected bones
+of multiple armatures won’t work. It will find the best matching slot, falling back to
+the first one.
+There are 4 modes.</p>
+<dl class="simple" id="bpy-ops-poselib-modify-pose-asset">
+<dt>Adjust Pose</dt><dd><p>Update existing channels in the pose asset from the selected bones,
+but don’t remove or add any channels.</p>
+</dd>
+<dt>Replace</dt><dd><p>Completely replace all channels in the pose asset with the channels of the selected bones.</p>
+</dd>
+<dt>Add</dt><dd><p>Add channels of the selected bones to the pose asset. Existing channels will be updated.</p>
+</dd>
+<dt>Remove</dt><dd><p>Remove channels of the selected bones from the pose asset.</p>
+</dd>
+</dl>
+</section>
+<section id="using-the-pose-library">
+<h2>Using the Pose Library</h2>
+<p>The pose library can be used to pose one or more characters.
+The current bone selection will be used to determine which bones are modified.
+When editing multiple armatures at once, a matching <a class="reference internal" href="?p=animation/actions.html#animation-actions-slots" data-mp="animation/actions.html"><span class="std std-ref">slot</span></a>
+of the pose asset is determined for each armature.
+It is possible to either fully apply a pose or blend it into
+the character’s current pose interactively.
+How exactly these operations work depends on where you use them.
+This section will explain the use from both the Asset Browser and the 3D Viewport.</p>
+<section id="use-from-the-asset-browser">
+<h3>Use from the Asset Browser</h3>
+<p>The pose library can be used directly from the Asset Browser.
+The <strong>Pose Library panels will appear</strong> when the active object is an armature
+and in Pose Mode. The <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">catalog system</span></a>
+and the filter bar at the top can be used to search for specific poses.</p>
+<p>The following operators can be accessed by <kbd class="kbd docutils literal notranslate">RMB</kbd> on a pose:</p>
+<dl class="simple" id="bpy-ops-poselib-apply-pose-asset">
+<dt>Apply Pose</dt><dd><p>Applies the pose to the character. If there are any bones selected,
+the pose will be applied only to those bones. This makes it possible to
+create a “finger guns” pose by applying a fist pose to the hand,
+and then an “open hand” pose for only the index finger and thumb.
+Double-clicking a pose will also apply it.</p>
+</dd>
+<dt>Apply Pose Flipped</dt><dd><p>Will mirror the pose from left to right and vice versa. This makes it
+possible, for example, to apply a left-hand pose to the right hand, reducing
+the number of poses you have to put into the library. This can of course also
+be applied for asymmetrical facial expressions that depend on the camera
+angle. While blending (see below), keep <kbd class="kbd docutils literal notranslate">Ctrl</kbd> pressed to blend the flipped pose.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-poselib-blend-pose-asset">
+<dt>Blend Pose</dt><dd><p>Allows you to gradually blend a pose from the library into the character’s pose.
+Click the button, then move the mouse left/right to determine the desired blend.
+A pose asset can be “subtracted” while blending. Drag to the right to blend as usual, drag to the left to subtract
+the pose. While blending, you can use <kbd class="kbd docutils literal notranslate">Tab</kbd> to toggle between the original and the blended pose.
+As usual in Blender, <kbd class="kbd docutils literal notranslate">LMB</kbd> or press <kbd class="kbd docutils literal notranslate">Return</kbd> to confirm; <kbd class="kbd docutils literal notranslate">RMB</kbd> or press <kbd class="kbd docutils literal notranslate">Esc</kbd> to cancel the
+operator. Blending can also exaggerate a pose, by pressing <kbd class="kbd docutils literal notranslate">E</kbd> (for Extrapolate) and applying a pose for more
+than 100%.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-poselib-pose-asset-select-bones">
+<dt>Select/Deselect Pose Bones</dt><dd><p>Select or deselect the bones that are used in the pose. This can be used to create a selection set,
+or simply show what was part of the pose and what wasn’t.</p>
+</dd>
+</dl>
+</section>
+<section id="use-from-3d-viewport">
+<span id="pose-library-from-viewport"></span><h3>Use from 3D Viewport</h3>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/asset_browser-pose_library-use_from_viewport.png" />
+<figcaption>
+<p><span class="caption-text">The pose library in use from the Asset Shelf.</span></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The pose library previously lived in the Sidebar within the Pose Library panel.
+The panel still exists, but now contains a button to open the asset shelf.</p>
+</div>
+<p>In the 3D viewport, poses can be quickly applied from the <a class="reference internal" href="?p=interface/window_system/regions.html#ui-region-asset-shelf" data-mp="interface/window_system/regions.html"><span class="std std-ref">Asset Shelf</span></a>.
+Contrary to the Asset Browser, the shelf allows you to apply poses quicker.</p>
+<p><strong>Click on a pose to apply it.</strong> A single click is enough.
+You can also select and apply a pose via the cursor keys.
+This allows for fast exploration of the poses,
+to directly see the result on the active character.</p>
+<p><strong>Drag the pose thumbnail left to right to blend it</strong> into the character’s current pose.
+Just release the mouse button to confirm.</p>
+</section>
+</section>
+</section>

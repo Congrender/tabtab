@@ -1,0 +1,53 @@
+<section id="fit-edge-loops-to-annotation">
+<span id="bpy-ops-mesh-fit-edge-loops-to-annotation"></span><h1>Fit Edge Loops To Annotation</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Mesh ‣ Transform ‣ Fit Edge Loops To Annotation</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Fit Edge Loops To Annotation</em> operator reshapes selected edge loops to follow
+<a class="reference internal" href="?p=interface/annotate_tool.html" data-mp="interface/annotate_tool.html"><span class="doc">annotation strokes</span></a>.
+It moves existing vertices without adding or removing geometry.</p>
+<p>Guide strokes can be drawn in the 3D Viewport using the <em>Annotate</em> tool with <em>Placement</em>
+set to <em>3D Cursor</em> or <em>Surface</em>. The operator then fits the edges selected in Edit Mode to these strokes.
+Only 3D strokes with at least two points from the active annotation layer’s active frame are used.
+Strokes drawn with <em>View</em> placement are ignored.</p>
+<p>When several edge loops and strokes are present, strokes that have not yet been assigned
+to a loop are preferred. Among equally used strokes, the stroke whose center is closest
+to the loop’s center is chosen. A stroke can be reused when there are more loops than strokes.</p>
+<p>If no usable annotation strokes are available, a straight line between the first and last
+vertices of each edge chain is used instead.</p>
+<section id="options">
+<h2>Options</h2>
+<dl class="simple">
+<dt>Factor</dt><dd><p>Controls how far the vertices move toward their target positions.
+A value of zero leaves the vertices unchanged; a value of one applies the full adjustment.</p>
+</dd>
+<dt>Method</dt><dd><p>Determines how vertices are fitted to the stroke.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Spread<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distributes vertices along the entire stroke while preserving their relative spacing along the edge loop.</p>
+</dd>
+<dt class="field-even">Spread Evenly<span class="colon">:</span></dt>
+<dd class="field-even"><p>Distributes vertices at equal distances along the entire stroke.</p>
+</dd>
+<dt class="field-odd">Project<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Projects vertices onto the stroke along connected unselected edges that share faces with the selected edges.
+If no suitable projection is found, the vertex normal is used instead.
+The stroke must lie close to these projection lines; vertices without a suitable projection remain unchanged.</p>
+</dd>
+</dl>
+</dd>
+<dt>Delete Strokes</dt><dd><p>Removes the usable 3D annotation strokes from the active layer’s active frame after applying the operator.</p>
+</dd>
+<dt>Lock</dt><dd><p>Prevents changes to vertex coordinates along the enabled X, Y, or Z axes in the object’s local space.</p>
+</dd>
+</dl>
+</section>
+</section>

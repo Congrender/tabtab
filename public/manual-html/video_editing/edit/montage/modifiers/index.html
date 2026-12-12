@@ -1,0 +1,135 @@
+<section id="strip-modifiers">
+<span id="bpy-types-stripmodifier"></span><span id="index-1"></span><span id="index-0"></span><h1>Strip Modifiers</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties Editor ‣ Strip Modifiers</span></p>
+</dd>
+</dl>
+</div>
+<figure class="align-right">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strip_modifiers_panel.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" height="422" src="https://docs.blender.org/manual/en/5.3/_images/video-editing_sequencer_strip_modifiers_panel.webp" width="372" />
+</a>
+</figure>
+<p>Modifiers are used to make adjustments to the image, like contrast,
+brightness, saturation, color balance and applying masks.</p>
+<p>You can add these modifiers directly to a media strip,
+or you can use them within an <a class="reference internal" href="?p=video_editing/edit/montage/strips/adjustment.html" data-mp="video_editing/edit/montage/strips/adjustment.html"><span class="doc">Adjustment Layer</span></a>
+strip, making them apply to several media strips in one go.</p>
+<section id="adding-modifiers">
+<span id="bpy-ops-sequencer-add-strip-modifier-menu"></span><h2>Adding Modifiers</h2>
+<p>To add a modifier, select a strip in the Sequencer and open the
+<span class="menuselection">Properties Editor ‣ Strip Modifiers</span> panel.
+Click <span class="menuselection">Add</span> or press <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">A</kbd> and choose a modifier from the menu.</p>
+<p>The available modifiers depend on the type of the selected strip.
+Image strips provide image-processing modifiers, while sound strips provide
+audio modifiers.</p>
+<p>Multiple modifiers can be added to the same strip. They are evaluated from
+top to bottom in the modifier stack, so the order of modifiers can affect the final result.</p>
+</section>
+<section id="modifier-assets">
+<h2>Modifier Assets</h2>
+<p>Compositor node groups marked as <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Assets</span></a>
+can be used as strip modifiers.</p>
+<p>Asset modifiers appear in the <span class="menuselection">Add</span> menu alongside Blender’s
+built-in modifiers. Assets assigned to <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">Catalogs</span></a> are organized into matching submenus.</p>
+<p>This makes it possible to build reusable modifier libraries and share custom
+effects across multiple projects.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To make a compositor node group available as a strip modifier,
+mark it as an asset by right-clicking its data-block selector and choosing
+<span class="menuselection">Mark as Asset</span>.</p>
+<p>After saving the file, the asset will appear in the modifier
+<span class="menuselection">Add</span> menu. Existing assets created in older Blender versions
+may need to be re-saved before they become available.</p>
+</div>
+</section>
+<section id="common-options">
+<h2>Common Options</h2>
+<p>Each modifier provides several controls in its header:</p>
+<dl class="simple">
+<dt><span class="bl-icons-restrict_view_on"></span> / <span class="bl-icons-restrict_view_off"></span> Viewport</dt><dd><p>Toggles the modifier effect in the Preview region.</p>
+</dd>
+<dt><span class="bl-icons-restrict_render_on"></span> / <span class="bl-icons-restrict_render_off"></span> Render</dt><dd><p>Enables or disables the modifier during rendering and final output.
+This can be useful for comparing the strip with and without the modifier applied.</p>
+</dd>
+</dl>
+<dl id="bpy-ops-sequencer-strip-modifier-duplicate">
+<dt>Extras</dt><dd><dl class="simple">
+<dt>Duplicate <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></dt><dd><p>Creates a duplicate of the modifier just below current one in the stack.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-sequencer-strip-modifier-copy">
+<dt>Copy to Selected</dt><dd><p>Copies the modifier from the <a class="reference internal" href="?p=glossary/index.html#term-Active" data-mp="glossary/index.html"><span class="xref std std-term">Active</span></a> strip to all selected strips.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-sequencer-strip-modifier-move-to-index">
+<dt>Move to First/Last</dt><dd><p>Moves the modifier to the first or last position in the modifier stack.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-sequencercompositormodifierdata-show-group-selector">
+<dt>Show Node Group</dt><dd><p>For <a class="reference internal" href="?p=video_editing/edit/montage/modifiers/compositor.html#bpy-types-sequencercompositormodifierdata" data-mp="video_editing/edit/montage/modifiers/compositor.html"><span class="std std-ref">Compositor Modifiers</span></a>,
+shows or hides the node group selector.</p>
+</dd>
+</dl>
+</dd>
+<dt><span class="bl-icons-x"></span> Remove Strip Modifier</dt><dd><p>Removes the modifier from the modifier stack.</p>
+</dd>
+<dt><span class="bl-icons-grip"></span> Move Strip Modifier</dt><dd><p>Drag to reorder modifiers in the stack.</p>
+<p>Modifiers are evaluated from top to bottom, so changing their order affects the final result.</p>
+</dd>
+</dl>
+</section>
+<section id="types">
+<h2>Types</h2>
+<p>Strip modifiers include built-in image and sound modifiers as well as custom
+compositor modifier assets.</p>
+<section id="image-modifiers">
+<h3>Image Modifiers</h3>
+<div class="toctree-wrapper toc-list compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/brightness_contrast.html" data-mp="video_editing/edit/montage/modifiers/brightness_contrast.html">Brightness/Contrast Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/color_balance.html" data-mp="video_editing/edit/montage/modifiers/color_balance.html">Color Balance Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/compositor.html" data-mp="video_editing/edit/montage/modifiers/compositor.html">Compositor Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/curves.html" data-mp="video_editing/edit/montage/modifiers/curves.html">Curves Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/hue_correct.html" data-mp="video_editing/edit/montage/modifiers/hue_correct.html">Hue Correct Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/mask.html" data-mp="video_editing/edit/montage/modifiers/mask.html">Mask Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/tone_map.html" data-mp="video_editing/edit/montage/modifiers/tone_map.html">Tone Map Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/white_balance.html" data-mp="video_editing/edit/montage/modifiers/white_balance.html">White Balance Modifier</a></li>
+</ul>
+</div>
+<hr class="docutils" />
+<div class="toctree-wrapper toc-list compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/index.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/index.html">Camera &amp; Lens Effects Modifiers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/bloom.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/bloom.html">Bloom Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/chromatic_aberration.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/chromatic_aberration.html">Chromatic Aberration Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/film_grain.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/film_grain.html">Film Grain Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/sensor_noise.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/sensor_noise.html">Sensor Noise Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/camera_lens_effects/vignette.html" data-mp="video_editing/edit/montage/modifiers/camera_lens_effects/vignette.html">Vignette Modifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/creative/index.html" data-mp="video_editing/edit/montage/modifiers/creative/index.html">Creative Modifiers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/creative/sepia.html" data-mp="video_editing/edit/montage/modifiers/creative/sepia.html">Sepia Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/creative/split_toning.html" data-mp="video_editing/edit/montage/modifiers/creative/split_toning.html">Split Toning Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/creative/tune_image.html" data-mp="video_editing/edit/montage/modifiers/creative/tune_image.html">Tune Image Modifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/creative/unsharp_mask.html" data-mp="video_editing/edit/montage/modifiers/creative/unsharp_mask.html">Unsharp Mask Modifier</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="sound-modifiers">
+<h3>Sound Modifiers</h3>
+<div class="toctree-wrapper toc-list compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/echo.html" data-mp="video_editing/edit/montage/modifiers/echo.html">Echo Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/pitch.html" data-mp="video_editing/edit/montage/modifiers/pitch.html">Pitch Modifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="?p=video_editing/edit/montage/modifiers/sound_equalizer.html" data-mp="video_editing/edit/montage/modifiers/sound_equalizer.html">Sound Equalizer Modifier</a></li>
+</ul>
+</div>
+</section>
+</section>
+</section>

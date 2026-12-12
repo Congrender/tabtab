@@ -1,0 +1,150 @@
+<section id="introduction">
+<h1>Introduction</h1>
+<p>Vertex Groups can potentially have a very large number of associated vertices
+and thus a large number of weights (one weight per assigned vertex).
+<em>Weight Painting</em> is a method to maintain large amounts of weight information
+in a very intuitive way.</p>
+<p>It is primarily used for rigging meshes, where the vertex groups are used to
+define the relative bone influences on the mesh. But we use it also for
+controlling particle emission, hair density, many modifiers, shape keys, etc.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_weight-paint_introduction_example.jpg" />
+<figcaption>
+<p><span class="caption-text">Vertex group in Weight Paint Mode.</span></p>
+</figcaption>
+</figure>
+<p>You can enter Weight Paint Mode from the Mode selector <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">Tab</kbd>.
+The selected mesh object is displayed slightly shaded with a rainbow color spectrum.
+The color visualizes the weights associated to each vertex in the active vertex group.
+By default <em>blue</em> means unweighted and <em>red</em> means fully weighted.</p>
+<p>You can assign weights to the vertices of the object by painting on it with weight brushes.
+Starting to paint on a mesh automatically adds weights to the active vertex group
+(a new vertex group is created if needed).</p>
+<p>Vertex Groups can be managed in the palette pop-over in the middle of the header.</p>
+<section id="the-weighting-color-code">
+<h2>The Weighting Color Code</h2>
+<p>Weights are visualized by a gradient using a cold/hot color system,
+such that areas of low value (with weights close to 0.0) are displayed as blue (cold)
+and areas of high value (with weights close to 1.0) are displayed as red (hot).
+And all in-between values are displayed as rainbow colors (blue, green, yellow, orange, red).</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_weight-paint_introduction_color-code.png" />
+<figcaption>
+<p><span class="caption-text">The color spectrum and their respective weights.</span></p>
+</figcaption>
+</figure>
+<p>In addition to the above described color code, Blender has a special visual notation
+(as an option) for unreferenced vertices: They are displayed as black.
+Thus you can see the referenced areas (displayed as cold/hot colors) and
+the unreferenced areas (in black) at the same time.
+This is most useful when you look for weighting errors.
+See <a class="reference internal" href="?p=editors/3dview/display/overlays.html#dview-overlay-weight-paint" data-mp="editors/3dview/display/overlays.html"><span class="std std-ref">Viewport Overlays</span></a>.</p>
+<figure class="align-default" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/sculpt-paint_weight-paint_introduction_color-code-black.png" />
+<figcaption>
+<p><span class="caption-text">Unreferenced vertices example.</span></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can customize the colors in the weight gradient by enabling
+<a class="reference internal" href="?p=editors/preferences/editing.html#bpy-types-preferencesview-use-weight-color-range" data-mp="editors/preferences/editing.html"><span class="std std-ref">Custom Weight Paint Range</span></a> in the <em>Editing</em> tab
+of the <em>Preferences</em>.</p>
+</div>
+</section>
+<section id="normalized-weight-workflow">
+<h2>Normalized Weight Workflow</h2>
+<p>In order to be used for things like deformation, weights usually have to be normalized,
+so that all deforming weights assigned to a single vertex add up to 1.
+The <em>Armature</em> modifier in Blender does this automatically, so it is technically not necessary to
+ensure that weights are normalized at the painting stage.</p>
+<p>However, while more complicated, working with normalized weights has certain advantages,
+because it allows use of certain tools designed for them, and because when weights are normalized,
+understanding the final influence of the current group does not require knowing weights in
+other groups on the same vertex.</p>
+<p>These tools are provided to aid working with normalized weights:</p>
+<dl>
+<dt>Normalize All</dt><dd><p>In order to start working with normalized weights it is first necessary to normalize the existing weights.
+The <a class="reference internal" href="?p=sculpt_paint/weight_paint/editing.html#bpy-ops-object-vertex-group-normalize-all" data-mp="sculpt_paint/weight_paint/editing.html"><span class="std std-ref">Normalize All</span></a> tool can be used for that.
+Make sure to select the right mode and disable <em>Lock Active</em>.</p>
+</dd>
+<dt>Auto Normalize</dt><dd><p>Once the weights are initially normalized,
+the <a class="reference internal" href="?p=sculpt_paint/weight_paint/tool_settings/options.html#bpy-types-toolsettings-use-auto-normalize" data-mp="sculpt_paint/weight_paint/tool_settings/options.html"><span class="std std-ref">Auto Normalize</span></a> option
+can be enabled to automatically maintain normalization as you paint.
+This also tells certain tools that the weights are supposed to be already normalized.</p>
+</dd>
+<dt>Vertex group locking</dt><dd><p>Any vertex group can be locked to prevent changes to it. This can be done via
+the lock icon in the vertex group list, or using bone selection and
+the <a class="reference internal" href="?p=sculpt_paint/weight_paint/editing.html#bpy-ops-object-vertex-group-lock" data-mp="sculpt_paint/weight_paint/editing.html"><span class="std std-ref">locks pie menu</span></a>.</p>
+<p>This setting prevents accidental edits to groups. However,
+since it is also respected by <em>Auto Normalize</em>, in the normalized weight workflow
+it has a more significant meaning of locking the current influence of chosen bones,
+so that when you paint other bones, the weight is redistributed only between the unlocked groups.</p>
+<p>In locations affected by multiple bones, this allows more precise tweaking and re-balancing of
+weights by temporarily focusing on a subset of bones. This can also be aided by
+the <a class="reference internal" href="?p=sculpt_paint/weight_paint/tool_settings/options.html#bpy-types-toolsettings-use-auto-normalize" data-mp="sculpt_paint/weight_paint/tool_settings/options.html"><span class="std std-ref">Lock Relative</span></a> option, which displays unlocked groups as
+though re-normalized with the locked groups deleted, thus making it appear as if the locked groups did not even
+exist.</p>
+</dd>
+<dt>Multi-Paint</dt><dd><p>Finally, the <a class="reference internal" href="?p=sculpt_paint/weight_paint/tool_settings/options.html#bpy-types-toolsettings-use-auto-normalize" data-mp="sculpt_paint/weight_paint/tool_settings/options.html"><span class="std std-ref">Multi-Paint</span></a> option allows treating
+multiple selected bones as if they were one bone, so that the painting operations change
+the combined weight, preserving the ratio within the group. Combined with locking,
+this allows balancing between one set of bones versus the rest, excluding a third set
+that has its influence not affected in any way due to locks.</p>
+<p>Technically, this option does not require the normalized workflow, but since non-normalized
+weights can add to more than 1, the weight display behaves best with <em>Auto Normalize</em> enabled.</p>
+</dd>
+</dl>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For example, when dealing with a bone loop, e.g. mouth or an eye, selecting the loop with
+<em>Multi-Paint</em> exposes the falloff between the loop as a whole and surrounding bones,
+while locking the surrounding bones and using <em>Lock Relative</em> displays the falloff between bones
+within the loop. Thus the complex two-dimensional falloff of each bone can be viewed and
+edited as two independent one-dimensional gradients.</p>
+</div>
+</section>
+<section id="blend-modes">
+<h2>Blend Modes</h2>
+<p>The brush <a class="reference internal" href="?p=glossary/index.html#term-Blend-Modes" data-mp="glossary/index.html"><span class="xref std std-term">Blend Modes</span></a> defines in which way the weight value is
+applied to the vertex group while painting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mix<span class="colon">:</span></dt>
+<dd class="field-odd"><p>In this Blending mode the Weight value defines the <em>target weight</em>
+that will eventually be reached when you paint long enough on the same
+location of the mesh. And the strength determines how many strokes
+you need to place at the target weight. Note that for strength = 1.0
+the target weight is painted immediately and for Weight = 0.0 the brush just does nothing.</p>
+</dd>
+<dt class="field-even">Add<span class="colon">:</span></dt>
+<dd class="field-even"><p>In this Blending mode the specified weight value is <em>added</em> to the vertex weights.
+The strength determines which fraction of the weight gets added per stroke.
+However, the brush will not paint weight values above 1.0.</p>
+</dd>
+<dt class="field-odd">Subtract<span class="colon">:</span></dt>
+<dd class="field-odd"><p>In this Blending mode the specified weight value is <em>subtracted</em> from the vertex weights.
+The strength determines which fraction of the weight gets removed per stroke.
+However, the brush will not paint weight values below 0.0.</p>
+</dd>
+<dt class="field-even">Lighten<span class="colon">:</span></dt>
+<dd class="field-even"><p>In this Blending mode the specified weight value is interpreted as the target weight.
+Very similar to the Mix Blending mode, but only weights below the target weight are affected.
+Weights above the target weight remain unchanged.</p>
+</dd>
+<dt class="field-odd">Darken<span class="colon">:</span></dt>
+<dd class="field-odd"><p>This Blending mode is very similar to the Lighten Blending mode.
+But only weights above the target weight are affected.
+Weights below the target weight remain unchanged.</p>
+</dd>
+<dt class="field-even">Multiply<span class="colon">:</span></dt>
+<dd class="field-even"><p>Multiplies the vertex weights with the specified weight value.
+This is somewhat like subtract, but the amount of removed weight is now
+dependent on the Weight value itself.</p>
+</dd>
+<dt class="field-odd">Blur<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Smooths out the weighting of adjacent vertices. In this mode the Weight
+Value is ignored. The strength defines how much the smoothing is applied.</p>
+</dd>
+</dl>
+</section>
+</section>

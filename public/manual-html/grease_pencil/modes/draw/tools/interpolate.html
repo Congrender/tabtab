@@ -1,0 +1,54 @@
+<section id="interpolate">
+<span id="tool-grease-pencil-draw-interpolate"></span><h1>Interpolate</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Draw Mode</p>
+</dd>
+<dt class="field-even">Tool<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Toolbar ‣ Interpolate</span></p>
+</dd>
+</dl>
+</div>
+<p>The <em>Interpolate</em> tool creates an in-between keyframe
+by interpolating strokes between the previous and next Grease Pencil keyframes.
+When used on a frame between two keyframes, clicking and dragging will add a new <em>breakdown</em> keyframe,
+interpolating the stroke’s shape based on the drag distance.</p>
+<p>This allows artists to manually control how strokes evolve between poses or drawings,
+providing fine control over the interpolation result.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When interpolating between curves of different types, a priority system determines which curve type is used.
+The priority from highest to lowest is: <em>NURBS</em> –&gt; <em>Bézier</em> –&gt; <em>Catmull-Rom</em> –&gt; <em>Polyline</em>.</p>
+</div>
+<section id="usage">
+<h2>Usage</h2>
+<ol class="arabic simple">
+<li><p>Place the timeline playhead between two existing Grease Pencil keyframes.</p></li>
+<li><p>In the 3D Viewport, click and drag left to right to set the desired interpolation factor.</p></li>
+<li><p>Release the mouse button to confirm and create a new <em>breakdown keyframe</em>.</p></li>
+</ol>
+<p>The resulting keyframe contains strokes that are interpolated between the neighboring keyframes
+according to the chosen factor.</p>
+</section>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<dl class="simple">
+<dt>Layer</dt><dd><p>Restrict interpolation to either the <em>Active Layer</em> or <em>All Layers</em>.</p>
+</dd>
+<dt>Only Selected (<span class="guilabel">Edit Mode</span>)</dt><dd><p>When enabled, only selected strokes will be interpolated.</p>
+</dd>
+<dt>Exclude Breakdowns</dt><dd><p>Exclude existing <a class="reference internal" href="?p=animation/keyframes/introduction.html#keyframe-type" data-mp="animation/keyframes/introduction.html"><span class="std std-ref">Breakdown keyframes</span></a> from being used as interpolation extremes.</p>
+</dd>
+<dt>Flip Mode</dt><dd><p>Reverses the interpolation direction, swapping the start and end strokes.
+<em>Automatic</em> mode attempts to determine the correct direction for each stroke automatically.</p>
+</dd>
+<dt>Smooth</dt><dd><p>The amount of smoothing applied to interpolated strokes to reduce jitter or visual noise.</p>
+</dd>
+<dt>Iterations</dt><dd><p>The number of times smoothing is applied to newly created strokes.
+Higher values result in smoother interpolation but may reduce shape fidelity.</p>
+</dd>
+</dl>
+</section>
+</section>

@@ -1,0 +1,40 @@
+<section id="volume-cube-node">
+<span id="bpy-types-geometrynodevolumecube"></span><span id="index-0"></span><h1>Volume Cube Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="The Volume Cube node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_GeometryNodeVolumeCube.webp" />
+</figure>
+<p>The <em>Volume Cube</em> generates a volume by evaluating a density field on a 3D grid.
+The <em>Density</em> field can only depend on the <a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/position.html" data-mp="modeling/geometry_nodes/geometry/read/position.html"><span class="doc">Position Node</span></a>.
+The grid points are equally spaced between the <em>Min</em> and <em>Max</em> bounds of the grid.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>Density</dt><dd><p>The value for the new grid at each voxel.</p>
+</dd>
+<dt>Background</dt><dd><p>The value of the grid outside the <em>Min</em>..*Max* grid bounds.
+Voxels with a density equal to the background are pruned, which can lead to more memory-efficient volumes.</p>
+</dd>
+<dt>Min</dt><dd><p>Location of the left-most grid point and lower bound of the voxel volume.</p>
+</dd>
+<dt>Max</dt><dd><p>Location of the right-most grid point and upper bound of the voxel volume.</p>
+</dd>
+<dt>Resolution X,Y,Z</dt><dd><p>The number of grid points on each axis.
+The grid contains one less full voxel on each axis than there are grid points.
+For example a <em>Volume Cube</em> with resolution 10 has 9 voxels between the left and right grid points.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Changing these values can have a significant impact on performance. For example, the default values
+of 32 mean the input field will be evaluated about 33 thousand times. Increasing the values to 100
+will give 1 million evaluations, and 1000 would give 1 billion.</p>
+</div>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Volume</dt><dd><p>Geometry containing the generated volume.</p>
+</dd>
+</dl>
+</section>
+</section>

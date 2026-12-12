@@ -1,0 +1,94 @@
+<section id="node-based-tools">
+<span id="bpy-types-geometrynodetree"></span><span id="index-0"></span><h1>Node-Based Tools</h1>
+<p>Geometry <a class="reference internal" href="?p=interface/controls/nodes/groups.html" data-mp="interface/controls/nodes/groups.html"><span class="doc">node groups</span></a> can not just be applied to
+an object using a modifier. It’s also possible to turn them into tools that can be invoked
+from the Blender menu.</p>
+<p>You can create such tools in the <a class="reference internal" href="#tool-context"><span class="std std-ref">Tool Context</span></a>, after which they appear in the
+<em>Non-Assets</em> menu of the 3D Viewport. If you want to move them to a different menu,
+reuse them in other blend-files, or share them with someone else, you need to turn
+them into an asset as described below.</p>
+<figure class="align-center" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_geometry-nodes_tools.png" />
+<figcaption>
+<p><span class="caption-text">Node group tools integrated in the Curves menu.</span></p>
+</figcaption>
+</figure>
+<section id="tool-context">
+<span id="id1"></span><h2>Tool Context</h2>
+<p>Because tool node groups have different settings than modifier node groups, you need to change
+the <a class="reference internal" href="?p=editors/geometry_node.html#bpy-types-spacenodeeditor-node-tree-sub-type" data-mp="editors/geometry_node.html"><span class="std std-ref">Node Tree Sub-Type</span></a> in the Geometry Node Editor’s header
+to <em>Tool</em> in order to edit them.</p>
+<p>When this type is selected, the <a class="reference internal" href="?p=interface/controls/templates/data_block.html#ui-data-block" data-mp="interface/controls/templates/data_block.html"><span class="std std-ref">data-block menu</span></a> in the editor’s
+header will only show the node groups that have the
+<a class="reference internal" href="?p=interface/controls/nodes/groups.html#bpy-types-geometrynodetree-is-tool" data-mp="interface/controls/nodes/groups.html"><span class="std std-ref">Tool Usage</span></a> enabled.</p>
+<ul class="simple">
+<li><p>If you create a new node group while in the <em>Tool</em> editor type, the <em>Tool</em> Usage will be
+enabled automatically.</p></li>
+<li><p>If you want to convert an existing modifier node group, you need to manually enable the
+<em>Tool</em> Usage in the Sidebar (and optionally disable the <em>Modifier</em> Usage) before switching
+to the <em>Tool</em> editor type. Also make sure to set up the <a class="reference internal" href="#modeling-geometry-nodes-tools-contexts"><span class="std std-ref">Supported Modes &amp; Object Types</span></a>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <a class="reference internal" href="?p=modeling/geometry_nodes/inspection.html" data-mp="modeling/geometry_nodes/inspection.html"><span class="doc">inspection</span></a>
+features are not supported in the <em>Tool</em> context.</p>
+</div>
+</section>
+<section id="asset">
+<h2>Asset</h2>
+<p>If you want to move a tool into a menu of your choice, reuse it in other blend-files,
+or share it with other people, you need to turn it into an
+<a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-libraries-introduction" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">asset</span></a>. Simply right-click the node group name
+in the Geometry Node Editor’s header and choose <em>Mark as Asset</em>.</p>
+<p>Once this is done, the node group will appear in the <a class="reference internal" href="?p=editors/asset_browser.html#editors-asset-browser" data-mp="editors/asset_browser.html"><span class="std std-ref">Asset Browser</span></a>’s
+<em>Unassigned</em> <a class="reference internal" href="?p=files/asset_libraries/catalogs.html#asset-libraries-catalogs" data-mp="files/asset_libraries/catalogs.html"><span class="std std-ref">catalog</span></a>. You can then move it into a catalog
+named after a menu to make it appear at the end of that menu.</p>
+<p>Finally, you can save the blend-file as an <a class="reference internal" href="?p=editors/asset_browser.html#asset-bundles" data-mp="editors/asset_browser.html"><span class="std std-ref">asset bundle</span></a> and copy it into
+an asset library (described on linked page). From then on, the tool will be available in any
+blend-file you work with. You can also share the asset bundle file with others.</p>
+</section>
+<section id="tool-settings">
+<h2>Tool Settings</h2>
+<p>If your tool requires any input from the user apart from the geometry to transform,
+you can <a class="reference internal" href="?p=interface/controls/nodes/groups.html#bpy-ops-node-interface-item-new" data-mp="interface/controls/nodes/groups.html"><span class="std std-ref">add sockets</span></a> to the <em>Group Input</em> node.
+These will be exposed in the <a class="reference internal" href="?p=interface/undo_redo.html#bpy-ops-screen-redo-last" data-mp="interface/undo_redo.html"><span class="std std-ref">Adjust Last Operation</span></a> panel when running the tool.</p>
+</section>
+<section id="supported-modes-object-types">
+<span id="modeling-geometry-nodes-tools-contexts"></span><h2>Supported Modes &amp; Object Types</h2>
+<p>Node groups must specify which modes and object types they support.
+This can be configured using the popover menus in the header of the
+<a class="reference internal" href="?p=editors/geometry_node.html#editors-geometry-nodes-tool-context" data-mp="editors/geometry_node.html"><span class="std std-ref">Geometry Node Editor</span></a>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>For mesh objects, <a class="reference internal" href="?p=animation/shape_keys/introduction.html" data-mp="animation/shape_keys/introduction.html"><span class="doc">shape keys</span></a> are not supported.
+They will be removed if you run a node tool on the object.</p>
+</div>
+</section>
+<section id="tool-specific-nodes">
+<h2>Tool-specific Nodes</h2>
+<p>The following nodes are only supported in the <em>Tool</em> context:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/3d_cursor.html" data-mp="modeling/geometry_nodes/input/scene/3d_cursor.html"><span class="doc">3D Cursor Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/mouse_position.html" data-mp="modeling/geometry_nodes/input/scene/mouse_position.html"><span class="doc">Mouse Position Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/viewport_transform.html" data-mp="modeling/geometry_nodes/input/scene/viewport_transform.html"><span class="doc">Viewport Transform Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/active_element.html" data-mp="modeling/geometry_nodes/geometry/read/active_element.html"><span class="doc">Active Element Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/geometry/read/selection.html" data-mp="modeling/geometry_nodes/geometry/read/selection.html"><span class="doc">Selection Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/geometry/write/set_selection.html" data-mp="modeling/geometry_nodes/geometry/write/set_selection.html"><span class="doc">Set Selection Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/mesh/read/face_set.html" data-mp="modeling/geometry_nodes/mesh/read/face_set.html"><span class="doc">Face Set Node</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/mesh/write/set_face_set.html" data-mp="modeling/geometry_nodes/mesh/write/set_face_set.html"><span class="doc">Set Face Set Node</span></a></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <a class="reference internal" href="?p=modeling/geometry_nodes/input/scene/self_object.html" data-mp="modeling/geometry_nodes/input/scene/self_object.html"><span class="doc">Self Object</span></a>
+node returns the Active object when inside a <em>Tool</em> node group.</p>
+</div>
+</section>
+<section id="non-supported-nodes">
+<h2>Non-supported Nodes</h2>
+<p>These nodes are only supported in the <em>Modifier</em> context:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/simulation/simulation_zone.html" data-mp="modeling/geometry_nodes/simulation/simulation_zone.html"><span class="doc">Simulation Zone</span></a></p></li>
+<li><p><a class="reference internal" href="?p=modeling/geometry_nodes/output/viewer.html" data-mp="modeling/geometry_nodes/output/viewer.html"><span class="doc">Viewer Node</span></a></p></li>
+</ul>
+</section>
+</section>

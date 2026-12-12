@@ -1,0 +1,60 @@
+<section id="split-node">
+<span id="bpy-types-compositornodesplit"></span><span id="index-0"></span><h1>Split Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="Split Node" src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeSplit.webp" />
+</figure>
+<p>The <em>Split</em> node combines two input images into a single output image,
+displaying them side by side or along a rotated split line.
+This is useful for comparing two versions of an image, such as before and after
+a color correction, compositing effect, or render adjustment.</p>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl class="simple">
+<dt>Position</dt><dd><p>A 2D vector that defines the location of the split line in normalized coordinates.
+The <em>X</em> and <em>Y</em> values range from 0 to 1, where (0.5, 0.5) places the split line
+at the center of the image.</p>
+</dd>
+<dt>Rotation</dt><dd><p>Adjusts the angle of the split line in degrees.</p>
+</dd>
+<dt>Image</dt><dd><p>The first image input, displayed on one side of the split.</p>
+</dd>
+<dt>Image</dt><dd><p>The second image input, displayed on the opposite side of the split.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Image</dt><dd><p>The combined image showing both inputs divided by the split line.</p>
+</dd>
+</dl>
+</section>
+<section id="gizmos">
+<h2>Gizmos</h2>
+<p>The <em>Split</em> node provides an interactive gizmo in the Node Editor.
+To enable it, make sure <a class="reference internal" href="?p=editors/compositor.html#bpy-types-spacenodeeditor-show-gizmo-active-node" data-mp="editors/compositor.html"><span class="std std-ref">Active Node Gizmo</span></a>
+is turned on, then select the <em>Split</em> node.</p>
+<p>The gizmo displays a split line with draggable handles:</p>
+<ul class="simple">
+<li><p>Drag the line to adjust the split <em>position</em> horizontally or vertically.</p></li>
+<li><p>Use the circular handle at the center to adjust the <em>rotation</em> interactively.</p></li>
+</ul>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p>The <em>Split</em> node is typically used for comparing two images directly in the compositor.
+It can be connected to a <a class="reference internal" href="?p=compositing/types/output/viewer.html" data-mp="compositing/types/output/viewer.html"><span class="doc">Viewer Node</span></a>
+to preview before-and-after results, such as comparing an ungraded render against
+a color-corrected version.</p>
+<p>It can also be used to align transitions between scenes or shots by displaying
+the last frame of one scene alongside the first frame of another,
+helping ensure visual consistency.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_gamma_example.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_color_gamma_example.jpg" style="width: 700px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Comparing two images using the Split node.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

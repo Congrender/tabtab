@@ -1,0 +1,84 @@
+<section id="warp-modifier">
+<span id="bpy-types-warpmodifier"></span><span id="index-0"></span><h1>Warp Modifier</h1>
+<p>The <em>Warp</em> modifier can be used to warp parts of a mesh to a new location in
+a very flexible way, by using two objects to select the “from” and “to” regions.</p>
+<figure class="align-center" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_warp_example.png" />
+<figcaption>
+<p><span class="caption-text">A Warp modifier applied to a grid mesh.</span></p>
+</figcaption>
+</figure>
+<p>This modifier is a bit tricky to understand at first.
+It requires two points, specified by the two target objects’ origins.
+The “from” point designates a point in space that is pulled toward the “to” point.
+It is akin to using
+the <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a> in Edit Mode.</p>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-right" id="id2">
+<a class="reference internal image-reference" href="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_warp_panel.png" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_warp_panel.png" style="width: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The Warp modifier.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Object From</dt><dd><p>The object defining the origin transformation of the warp.</p>
+</dd>
+<dt>Object To</dt><dd><p>The object defining the destination transformation of the warp.</p>
+</dd>
+<dt>Preserve Volume</dt><dd><p>Enables volume preservation when rotating one of the transforms.</p>
+</dd>
+<dt>Strength</dt><dd><p>Sets how strong the effect is.</p>
+</dd>
+<dt>Vertex Group</dt><dd><p>The name of a vertex group which is used to control the influence of the modifier.
+If left empty, the modifier affects all vertices equally.</p>
+<dl>
+<dt><span class="bl-icons-arrow_leftright"></span> Invert</dt><dd><p>Inverts the influence of the selected vertex group, meaning that the group
+now represents vertices that will not be deformed by the modifier.</p>
+<p>The setting reverses the weight values of the group.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<section id="falloff">
+<h3>Falloff</h3>
+<dl class="simple">
+<dt>Falloff Type</dt><dd><p>Sets the way the strength of the warp change as it goes from the center of the transform to the <em>Radius</em> value.
+See <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a>
+for descriptions of the falloff types.</p>
+</dd>
+<dt>Radius</dt><dd><p>Sets the distance from the transforms that can be warped by the transform handles.</p>
+</dd>
+</dl>
+</section>
+<section id="texture">
+<h3>Texture</h3>
+<dl class="simple">
+<dt>Texture</dt><dd><p>You can finely control which vertices are affected by the warp,
+and to what extent, using a texture.</p>
+</dd>
+</dl>
+<p>See <a class="reference internal" href="?p=modeling/modifiers/common_options.html#modifiers-common-options-masking" data-mp="modeling/modifiers/common_options.html"><span class="std std-ref">common masking options</span></a> for a complete reference.</p>
+</section>
+</section>
+<section id="usage">
+<h2>Usage</h2>
+<p>The <em>Warp</em> modifier can be awkward to use sometimes, and its use case is rather small,
+but there are a few still. For example, it can be used to have
+an interactive <a class="reference internal" href="?p=editors/3dview/controls/proportional_editing.html" data-mp="editors/3dview/controls/proportional_editing.html"><span class="doc">Proportional Editing</span></a>
+that can be used for animations.</p>
+<p>Another way to use this modifier is similar to
+the <a class="reference internal" href="?p=modeling/modifiers/deform/mesh_deform.html" data-mp="modeling/modifiers/deform/mesh_deform.html"><span class="doc">Deform Modifier</span></a>.
+This allows you to deform parts of the mesh without having to make a vertex group.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<figure class="align-center" id="id3">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/modeling_modifiers_deform_warp_example-curve-falloff.png" />
+<figcaption>
+<p><span class="caption-text">Warp Modifier with a custom falloff curve.</span></p>
+</figcaption>
+</figure>
+</section>
+</section>

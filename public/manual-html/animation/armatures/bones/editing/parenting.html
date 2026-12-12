@@ -1,0 +1,130 @@
+<section id="parenting">
+<span id="bpy-ops-armature-parent-clear"></span><span id="bpy-ops-armature-parent-set"></span><h1>Parenting</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Parent</span></p>
+</dd>
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Properties ‣ Bones ‣ Relations</span></p>
+</dd>
+<dt class="field-even">Shortcut<span class="colon">:</span></dt>
+<dd class="field-even"><p><kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd>, <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></p>
+</dd>
+</dl>
+</div>
+<p>You can edit the relationships between bones (and hence create/modify the chains of bones)
+both from the 3D Viewport and the Properties. Whatever method you prefer,
+it’s always a matter of deciding, for each bone, if it has to be parented to another one,
+and if so, if it should be connected to it.</p>
+<p>To parent and/or connect bones, you can:</p>
+<p>In the <em>3D Viewport</em>, select the bone and <em>then</em> its future parent, and press <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd>
+(or <span class="menuselection">Armature ‣ Parent ‣ Make Parent…</span>).
+In the small <em>Make Parent</em> menu that pops up, choose <em>Connected</em>
+if you want the child to be connected to its parent, else click on <em>Keep Offset</em>.
+If you have selected more than two bones, they will all be parented to the last selected one.
+If you only select one already-parented bone, or all selected bones are already parented to the last selected one,
+your only choice is to connect them, if not already done.
+If you select only one non-parented bone, you will get the <em>Need selected bone(s)</em> error message…</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With this method, the newly-children bones will not be scaled nor rotated –
+they will just be moved if you choose to connect them to their parent’s tip.</p>
+</div>
+<p>In the <em>Properties</em>, Bones tab, for each selected bone,
+you can select its parent in the <em>Parent</em> data ID to the upper right corner of its Relations panel.
+If you want them to be connected, just enable the checkbox to the right of the list.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With this method, the tip of the child bone will never be moved –
+so if <em>Connected</em> is enabled, the child bone will be completely transformed by the operation.</p>
+</div>
+<div class="table-wrapper docutils container" id="id3">
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Parenting example.</span></caption>
+<tbody>
+<tr class="row-odd"><td><figure class="align-default" id="id4">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_parenting_start.png" />
+<figcaption>
+<p><span class="caption-text">The starting armature, with Bone.005 parented and connected to Bone.004.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id5">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_parenting_unconnected.png" />
+<figcaption>
+<p><span class="caption-text">Bone.005 re-parented to Bone.002, but not connected to it
+(same result, using either <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd> <kbd class="kbd docutils literal notranslate">2</kbd> in 3D Viewport, or the Bones tab settings).</span></p>
+</figcaption>
+</figure>
+</td>
+</tr>
+<tr class="row-even"><td><figure class="align-default" id="id6">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_parenting_connected.png" />
+<figcaption>
+<p><span class="caption-text">Bone.005 parented and connected to Bone.002, using <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd> <kbd class="kbd docutils literal notranslate">1</kbd> in 3D Viewport.</span></p>
+</figcaption>
+</figure>
+</td>
+<td><figure class="align-default" id="id7">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_armatures_bones_editing_parenting_data-id.png" />
+<figcaption>
+<p><span class="caption-text">Bone.005 parented and connected to Bone.002.</span></p>
+<div class="legend">
+<p>Using the Parent data ID of Bone.005 Relations panel.</p>
+</div>
+</figcaption>
+</figure>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To disconnect and/or free bones, you can:</p>
+<ul class="simple">
+<li><p>In a 3D Viewport, select the desired bones, and press <kbd class="kbd docutils literal notranslate">Alt</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd>
+(or <span class="menuselection">Armature ‣ Parent ‣ Clear Parent…</span>).
+In the small <em>Clear Parent</em> menu that pops up, choose <em>Clear Parent</em> to completely free all selected bones,
+or <em>Disconnect Bone</em> if you just want to break their connections.</p></li>
+<li><p>In the Properties, <em>Bones</em> tab, for each selected bone, you can select no parent
+in the <em>Parent</em> data ID of its Relations panel, to free it completely.
+If you just want to disconnect it from its parent, disable the <em>Connected</em> checkbox.</p></li>
+</ul>
+<p>Note that relationships with non-selected children are never modified.</p>
+<section id="bone-collections">
+<span id="bpy-ops-armature-assign-to-collection"></span><h2>Bone Collections</h2>
+<div class="refbox admonition" id="id2">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Mode<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Edit Mode, Pose Mode</p>
+</dd>
+<dt class="field-even">Menu<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="menuselection">Armature ‣ Bone Collections</span>, <span class="menuselection">Pose ‣ Bone Collections</span></p>
+</dd>
+</dl>
+</div>
+<p>Manages the <a class="reference internal" href="?p=animation/armatures/properties/bone_collections.html#bpy-types-bonecollection" data-mp="animation/armatures/properties/bone_collections.html"><span class="std std-ref">Bone Collections</span></a> the bone is assigned to.</p>
+<dl class="simple">
+<dt>Move to Collection <kbd class="kbd docutils literal notranslate">M</kbd></dt><dd><p>Move bones to a collection.</p>
+</dd>
+<dt>Assign to Collection <kbd class="kbd docutils literal notranslate">Shift</kbd>-<kbd class="kbd docutils literal notranslate">M</kbd></dt><dd><p>Assign all selected bones to a collection, or unassign them,
+depending on whether the active bone is already assigned or not.</p>
+</dd>
+</dl>
+<hr class="docutils" />
+<dl class="simple" id="bpy-ops-armature-collection-show-all">
+<dt>Show All <kbd class="kbd docutils literal notranslate">Ctrl</kbd>-<kbd class="kbd docutils literal notranslate">AccentGrave</kbd></dt><dd><p>Unhides any hidden bone collections.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-ops-armature-collection-create-and-assign">
+<dt>Assign to new Collection</dt><dd><p>Assigns the selected bones to a new collection named “New Collection”.
+This collection can be renamed in the <a class="reference internal" href="?p=animation/armatures/properties/bone_collections.html#bpy-types-bonecollection" data-mp="animation/armatures/properties/bone_collections.html"><span class="std std-ref">Bone Collections</span></a> panel of the Armature properties.</p>
+</dd>
+</dl>
+</section>
+</section>

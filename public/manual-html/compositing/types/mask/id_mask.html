@@ -1,0 +1,60 @@
+<section id="bpy-types-compositornodeidmask">
+<span id="index-0"></span><span id="id-mask-node"></span><h1>ID Mask Node</h1>
+<figure class="align-right">
+<img loading="lazy" decoding="async" alt="ID Mask Node." src="https://docs.blender.org/manual/en/5.3/_images/node-types_CompositorNodeIDMask.webp" />
+</figure>
+<p>The <em>ID Mask Node</em> creates a mask for a particular object or material in the render.
+It relies on the <em>Object Index</em> or <em>Material Index</em> <a class="reference internal" href="?p=render/layers/passes.html" data-mp="render/layers/passes.html"><span class="doc">render pass</span></a>,
+which is only available when rendering with Cycles.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>This node is superseded by the <a class="reference internal" href="?p=compositing/types/mask/cryptomatte.html" data-mp="compositing/types/mask/cryptomatte.html"><span class="doc">Cryptomatte Node</span></a>.
+Cryptomatte is more versatile and is supported by both Cycles and EEVEE.</p>
+</div>
+<section id="inputs">
+<h2>Inputs</h2>
+<dl>
+<dt>ID Value</dt><dd><p>Input for the <em>Object Index</em> or <em>Material Index</em> render pass.
+Once a pass is enabled, it can be accessed through the <em>IndexOB</em> or <em>IndexMA</em> slot of the
+<a class="reference internal" href="?p=compositing/types/input/scene/render_layers.html" data-mp="compositing/types/input/scene/render_layers.html"><span class="doc">Render Layers Node</span></a>.</p>
+</dd>
+<dt>Index</dt><dd><p>The index for which to create a mask. This index can be configured for objects at
+<span class="menuselection">Properties ‣ Object ‣ Relations ‣ Pass Index</span>,
+and for materials at <span class="menuselection">Properties ‣ Material ‣ Settings ‣ Pass Index</span>.</p>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_id-mask_relations-panel.png" />
+<figcaption>
+<p><span class="caption-text">Object Pass Index.</span></p>
+</figcaption>
+</figure>
+</dd>
+<dt><a class="reference internal" href="?p=glossary/index.html#term-Anti-Aliasing" data-mp="glossary/index.html"><span class="xref std std-term">Anti-Aliasing</span></a></dt><dd><p>Whether to smooth the mask edges.</p>
+</dd>
+</dl>
+</section>
+<section id="outputs">
+<h2>Outputs</h2>
+<dl class="simple">
+<dt>Alpha</dt><dd><p>A grayscale image that’s white where the object exists and black where it does not.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p>In the example below, the left and right cubes are assigned a <em>Pass Index</em> of 1 and 2 respectively.
+We extract a mask for the left cube, then use it to turn that cube red with a
+<a class="reference internal" href="?p=compositing/types/color/mix_color.html" data-mp="compositing/types/color/mix_color.html"><span class="doc">Mix Color Node</span></a>. The masks for the other Pass Indexes are also shown.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/compositing_types_converter_id-mask_example.png" />
+<figcaption>
+<p><span class="caption-text">ID Mask node example.</span></p>
+</figcaption>
+</figure>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="?p=modeling/volumes/introduction.html" data-mp="modeling/volumes/introduction.html"><span class="doc">Volume Objects</span></a> are not supported.</p></li>
+</ul>
+</section>
+</section>

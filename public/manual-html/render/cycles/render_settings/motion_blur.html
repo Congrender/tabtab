@@ -1,0 +1,86 @@
+<section id="motion-blur">
+<span id="bpy-types-rendersettings-use-motion-blur"></span><h1>Motion Blur</h1>
+<div class="refbox admonition" id="id1">
+<p class="admonition-title">Reference</p>
+<dl class="field-list simple">
+<dt class="field-odd">Panel<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="menuselection">Render ‣ Motion Blur</span></p>
+</dd>
+</dl>
+</div>
+<p>Blender’s animations are by default rendered as a sequence of <em>perfectly still</em> images.
+While great for stop-motion and time-lapses, this is unrealistic, since fast-moving
+objects do appear to be blurred in the direction of motion,
+both in a movie frame and in a photograph from a real-world camera.</p>
+<figure class="align-default" id="id2">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/render_cycles_render-settings_motion-blur_example-cubes.jpg" />
+<figcaption>
+<p><span class="caption-text">Motion blur example.
+(<a class="reference external" href="https://archive.blender.org/wiki/2015/uploads/0/03/Blender2.65_motion_blur.blend" target="_blank" rel="noopener">blend-file</a>)</span></p>
+</figcaption>
+</figure>
+<dl class="simple" id="bpy-types-rendersettings-motion-blur-position">
+<dt>Position</dt><dd><p>Controls at what point the shutter opens in relation to the current frame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Start on Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shutter is starting to open at the current frame.</p>
+</dd>
+<dt class="field-even">Center on Frame<span class="colon">:</span></dt>
+<dd class="field-even"><p>Shutter is fully opened at the current frame.</p>
+</dd>
+<dt class="field-odd">End on Frame<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shutter is fully closed at the current frame.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-rendersettings-motion-blur-shutter">
+<dt>Shutter</dt><dd><p>Time (in frames) between when the shutter starts to open and fully closed.
+For example, shutter time 1.0 blurs over the length of 1 frame.</p>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-rolling-shutter-type">
+<dt>Rolling Shutter</dt><dd><p>Creates a <a class="reference internal" href="?p=glossary/index.html#term-Rolling-Shutter" data-mp="glossary/index.html"><span class="xref std std-term">Rolling Shutter</span></a> effect.</p>
+<dl class="field-list simple">
+<dt class="field-odd">None<span class="colon">:</span></dt>
+<dd class="field-odd"><p>No rolling shutter effect.</p>
+</dd>
+<dt class="field-even">Top-Bottom<span class="colon">:</span></dt>
+<dd class="field-even"><p>Renders rolling shutter from the top of the image to the bottom.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="simple" id="bpy-types-cyclesrendersettings-rolling-shutter-duration">
+<dt>Rolling Shutter Duration</dt><dd><p>Controls balance between pure rolling shutter effect (if the value is zero)
+and pure motion blur effect (if the value is one).</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If there are particles or other physics system in a scene,
+be sure to bake them before rendering,
+otherwise you might not get correct or consistent motion blur.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>Each object has its own settings to control motion blur.
+These options can be found in the Object tab of the Properties.
+See <a class="reference internal" href="?p=render/cycles/object_settings/object_data.html#bpy-types-cyclesobjectsettings-use-motion-blur" data-mp="render/cycles/object_settings/object_data.html"><span class="std std-ref">object setting</span></a> for more information.</p>
+</div>
+<section id="shutter-curve">
+<span id="bpy-ops-render-shutter-curve-preset"></span><h2>Shutter Curve</h2>
+<p>Curve defining how the shutter opens and closes.
+The X axis is time, Y values of 0 mean fully closed shutter, Y values of 1 mean fully opened shutter.
+The default mapping is set to when shutter opens and closes instantly.</p>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<ul class="simple">
+<li><p>Camera motion blur does not work for <a class="reference internal" href="?p=render/cameras.html" data-mp="render/cameras.html"><span class="doc">Orthographic Cameras</span></a>.</p></li>
+<li><p>Motion blur does not take into account the movement of <a class="reference internal" href="?p=render/lights/light_object.html" data-mp="render/lights/light_object.html"><span class="doc">Lights</span></a>
+in world coordinates, which means lights are essentially stationary during rendering of this frame,
+and moving the camera together with lights will wrongly produce motion blur.</p></li>
+</ul>
+</section>
+</section>

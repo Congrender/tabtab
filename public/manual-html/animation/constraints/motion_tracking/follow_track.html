@@ -1,0 +1,78 @@
+<section id="follow-track-constraint">
+<span id="bpy-types-followtrackconstraint"></span><span id="index-0"></span><h1>Follow Track Constraint</h1>
+<p>The <em>Follow Track</em> constraint makes an object imitate the movement of a
+<a class="reference internal" href="?p=movie_clip/tracking/clip/marker.html" data-mp="movie_clip/tracking/clip/marker.html"><span class="doc">motion tracking marker</span></a>. This makes the object appear at the
+same position in the render as where the marker appears in the motion-tracked video.</p>
+<p>By default, the object follows the 2D motion of the marker in the video on a plane in the 3D world.
+However, it’s also possible to make the object follow the reconstructed 3D position of the marker.
+The latter requires setting up at least eight markers and clicking <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/track.html#bpy-ops-clip-solve-camera" data-mp="movie_clip/tracking/clip/editing/track.html"><span class="std std-ref">Solve Camera/Object Motion</span></a>.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/reconstruction.html#bpy-ops-clip-track-to-empty" data-mp="movie_clip/tracking/clip/editing/reconstruction.html"><span class="std std-ref">Link Empty to Track</span></a> button in the Movie Clip Editor creates an
+<a class="reference internal" href="?p=modeling/empties.html" data-mp="modeling/empties.html"><span class="doc">Empty</span></a> and assigns it this constraint in one click.</p>
+</div>
+<section id="options">
+<h2>Options</h2>
+<figure class="align-default" id="id1">
+<img loading="lazy" decoding="async" alt="" src="https://docs.blender.org/manual/en/5.3/_images/animation_constraints_motion-tracking_follow-track_panel.png" />
+<figcaption>
+<p><span class="caption-text">Follow Track constraint.</span></p>
+</figcaption>
+</figure>
+<dl>
+<dt>Active Clip</dt><dd><p>Whether the tracking marker is in the scene’s <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-active-clip" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">Active Clip</span></a>.
+If unchecked, a selector appears for choosing another clip.</p>
+</dd>
+<dt>3D Position</dt><dd><p>Whether to use the tracking marker’s reconstructed world position (instead of its position
+in the flat video).</p>
+</dd>
+<dt>Undistort</dt><dd><p>Whether to use the tracking marker’s video position after compensating for lens distortion
+(see <a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/camera.html#motion-tracking-camera-lens" data-mp="movie_clip/tracking/clip/sidebar/track/camera.html"><span class="std std-ref">Lens settings</span></a>).
+Not available when <em>3D Position</em> is checked.</p>
+</dd>
+<dt>Frame Method</dt><dd><p>How to handle a difference in aspect ratio between the tracked video footage and the rendered image.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Stretch<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The object is positioned as though the video were stretched to exactly match the size of the
+rendered image.</p>
+</dd>
+<dt class="field-even">Fit<span class="colon">:</span></dt>
+<dd class="field-even"><p>The object is positioned as though the video were made as large as possible while still keeping
+its original aspect ratio and fitting inside the rendered image along both axes.</p>
+</dd>
+<dt class="field-odd">Crop<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The object is positioned as though the video were made as large as possible while still keeping
+its original aspect ratio and fitting inside the rendered image along one axis.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>The <a class="reference internal" href="?p=movie_clip/tracking/clip/editing/clip.html#bpy-ops-clip-set-viewport-background" data-mp="movie_clip/tracking/clip/editing/clip.html"><span class="std std-ref">Set as Background</span></a> button in the Movie Clip Editor sets the video
+as the background for the camera. This background can then be resized by setting the same
+<em>Frame Method</em> in the <a class="reference internal" href="?p=render/cameras.html#bpy-types-camerabackgroundimage" data-mp="render/cameras.html"><span class="std std-ref">Background Images</span></a> panel of the camera’s properties.</p>
+</div>
+</dd>
+<dt>Object</dt><dd><p>The physical object containing the tracking marker to follow. See the
+<a class="reference internal" href="?p=movie_clip/tracking/clip/sidebar/track/objects.html" data-mp="movie_clip/tracking/clip/sidebar/track/objects.html"><span class="doc">Objects Panel</span></a> in the Movie Clip Editor.
+If left empty, <em>Track</em> will list the markers used to reconstruct the physical camera.</p>
+</dd>
+<dt>Track</dt><dd><p>The tracking marker to follow.</p>
+</dd>
+<dt>Camera</dt><dd><p>The Blender camera in whose field of view the constrained object should appear.
+If left empty, the scene’s <a class="reference internal" href="?p=scene_layout/scene/properties.html#bpy-types-scene-camera" data-mp="scene_layout/scene/properties.html"><span class="std std-ref">active camera</span></a> is used.</p>
+</dd>
+<dt>Depth Object</dt><dd><p>If this object is set, the constrained object will be projected onto its surface.
+This can be used to create a facial makeup effect, for example.
+Not available when <em>3D Position</em> is checked.</p>
+</dd>
+<dt>Constraint to F-Curve</dt><dd><p>Replaces the constraint by a set of equivalent <a class="reference internal" href="?p=animation/keyframes/introduction.html" data-mp="animation/keyframes/introduction.html"><span class="doc">keyframes</span></a>.</p>
+</dd>
+<dt><a class="reference internal" href="?p=animation/constraints/interface/common.html#bpy-types-constraint-influence" data-mp="animation/constraints/interface/common.html"><span class="std std-ref">Influence</span></a></dt><dd><p>How strongly the constraint affects its owner.</p>
+</dd>
+</dl>
+</section>
+<section id="example">
+<h2>Example</h2>
+<p><a class="reference external" href="https://www.youtube.com/watch?v=KZalGrjGKSA" target="_blank" rel="noopener">Follow Track Example Video</a></p>
+</section>
+</section>

@@ -1,0 +1,172 @@
+<section id="asset-libraries">
+<span id="index-0"></span><span id="extensions-asset-libraries"></span><h1>Asset Libraries</h1>
+<p>An <em>Asset Library</em> extension adds a <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-libraries-remote" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">Remote Asset Library</span></a>
+to the <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">Asset Libraries</span></a> preferences when installed.</p>
+<p>The extension is simply a manifest referencing the URL of the remote-asset-library.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following steps assume the remote-asset-library is already hosted,
+see <a class="reference internal" href="#hosting-the-asset-library">Hosting the Asset Library</a>.</p>
+</div>
+<section id="creating-an-asset-library-extension">
+<h2>Creating an Asset Library Extension</h2>
+<p>An extension is defined by a <a class="reference internal" href="?p=advanced/extensions/getting_started.html#extensions-manifest" data-mp="advanced/extensions/getting_started.html"><span class="std std-ref">blender_manifest.toml</span></a>,
+which Blender builds into a ZIP file for re-distribution.</p>
+<section id="manifest">
+<h3>Manifest</h3>
+<p>Values shared by all extensions (<code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">license</span></code>, etc.)
+are described in the <a class="reference internal" href="?p=advanced/extensions/getting_started.html#extensions-manifest" data-mp="advanced/extensions/getting_started.html"><span class="std std-ref">manifest</span></a> reference.</p>
+<p>A minimal manifest for an asset-library-extension:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">schema_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span>
+<span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;my_assets&quot;</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span>
+<span class="c1"># Used as the library name in the preferences.</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;My Assets&quot;</span>
+<span class="n">tagline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Materials for architectural visualization&quot;</span>
+<span class="n">maintainer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Your Name&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;asset-library&quot;</span>
+<span class="c1"># Older versions don&#39;t support asset-library-extensions.</span>
+<span class="n">blender_version_min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;5.3.0&quot;</span>
+<span class="n">license</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">&quot;SPDX:CC0-1.0&quot;</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="k">[asset_library]</span>
+<span class="n">remote_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://example.com/my-assets/&quot;</span>
+</pre></div>
+</div>
+<dl>
+<dt>Permissions</dt><dd><p>Asset libraries only support the <code class="docutils literal notranslate"><span class="pre">scripts</span></code> permission,
+declare it when assets run Python scripts (Python drivers for example).</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[permissions]</span>
+<span class="n">scripts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Rig controls use Python drivers&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The value is a short reason why scripts are needed, as with add-on permissions.</p></li>
+<li><p>It’s shown in the extension details, so users know before installing.</p></li>
+<li><p>It’s intended for hosting services, which may validate assets that run scripts,
+Blender doesn’t enforce it.</p></li>
+</ul>
+</dd>
+<dt>Authentication</dt><dd><p>This section can be skipped unless you intend to restrict access to the library using access tokens.</p>
+<p>Declare an <code class="docutils literal notranslate"><span class="pre">[asset_library.auth]</span></code> table when the library accepts an access token.</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[asset_library.auth]</span>
+<span class="n">required</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="n">auth_method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;TOKEN&quot;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">required</span></code>: set to <code class="docutils literal notranslate"><span class="pre">true</span></code> when the library can’t be used without a token.
+Currently this is informative, Blender doesn’t check it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">auth_method</span></code>: only <code class="docutils literal notranslate"><span class="pre">&quot;TOKEN&quot;</span></code> is supported,
+the same bearer token used by <a class="reference internal" href="?p=advanced/extensions/creating_repository/dynamic_repository.html#access-token" data-mp="advanced/extensions/creating_repository/dynamic_repository.html"><span class="std std-ref">extension repositories</span></a>.</p></li>
+</ul>
+<p>Without this table, the library won’t receive the repository’s access token (see <a class="reference internal" href="#access-token">Access Token</a>).</p>
+</dd>
+</dl>
+</section>
+<section id="access-token">
+<h3>Access Token</h3>
+<p>Which token an asset library uses is set by the extension repository, not the manifest.</p>
+<dl>
+<dt>Library Access Token</dt><dd><p>Each library has its own <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-library-access-token" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">access token</span></a>,
+entered in the library’s settings in the <a class="reference internal" href="?p=editors/preferences/asset_libraries.html#prefs-asset-libraries" data-mp="editors/preferences/asset_libraries.html"><span class="std std-ref">Asset Libraries</span></a> preferences.
+This is the default.</p>
+<p>Use this when the assets are hosted separately from the extension repository,
+so the library’s service manages its own tokens.</p>
+</dd>
+<dt>Repository Access Token</dt><dd><p>The asset library simply uses the extension repository’s access token,
+so users only need to enter the token once.</p>
+<p>This is useful when the repository &amp; the assets are hosted by the same service,
+it applies to all of the repository’s asset libraries that declare <code class="docutils literal notranslate"><span class="pre">[asset_library.auth]</span></code>.</p>
+<p>Static repositories enable this using <code class="docutils literal notranslate"><span class="pre">--assetlib-auth-method=FROM_REPOSITORY</span></code>,
+see <a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extension-server-generate" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">server-generate</span></a>.</p>
+</dd>
+</dl>
+</section>
+<section id="building">
+<h3>Building</h3>
+<p>The extension only contains the manifest:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my_assets/
+└─ blender_manifest.toml
+</pre></div>
+</div>
+<p>Build from the directory containing the manifest:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>my_assets
+blender<span class="w"> </span>--command<span class="w"> </span>extension<span class="w"> </span>build
+</pre></div>
+</div>
+<p>This creates <code class="docutils literal notranslate"><span class="pre">{id}-{version}.zip</span></code>, ready to install or publish.</p>
+<p>Building checks the asset library values,
+so mistakes are reported before the extension is shared, e.g.:</p>
+<ul class="simple">
+<li><p>A missing <code class="docutils literal notranslate"><span class="pre">[asset_library]</span></code> table.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">remote_url</span></code> that doesn’t start with <code class="docutils literal notranslate"><span class="pre">http://</span></code> or <code class="docutils literal notranslate"><span class="pre">https://</span></code>.</p></li>
+<li><p>Permissions other than <code class="docutils literal notranslate"><span class="pre">scripts</span></code>.</p></li>
+</ul>
+<p>See <a class="reference internal" href="?p=advanced/command_line/extension_arguments.html#command-line-args-extension-build" data-mp="advanced/command_line/extension_arguments.html"><span class="std std-ref">build</span></a>.</p>
+</section>
+<section id="publishing">
+<h3>Publishing</h3>
+<p>The ZIP is published the same as any other extension:</p>
+<ul class="simple">
+<li><p>Shared directly, users install it by dragging the ZIP into Blender.</p></li>
+<li><p>Hosted on an <a class="reference internal" href="?p=advanced/extensions/creating_repository/index.html" data-mp="advanced/extensions/creating_repository/index.html"><span class="doc">extension repository</span></a>,
+users install it from <span class="menuselection">Preferences ‣ Get Extensions</span>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At the time of writing, the <a class="reference external" href="https://extensions.blender.org" target="_blank" rel="noopener">Blender Extensions Platform</a>
+doesn’t host asset-library-extensions (support is planned),
+use your own repository or share the ZIP directly.</p>
+</div>
+</section>
+<section id="releasing-updates">
+<h3>Releasing Updates</h3>
+<p>Updating the assets isn’t managed via the extension,
+it’s done on the server by updating the files &amp; re-generating the listing.</p>
+<ul class="simple">
+<li><p>Blender re-downloads the listing periodically.</p></li>
+<li><p>Users can also <a class="reference internal" href="?p=editors/asset_browser.html#bpy-ops-asset-library-reload-listing" data-mp="editors/asset_browser.html"><span class="std std-ref">Refresh Remote Listing</span></a>.</p></li>
+</ul>
+<p>Releasing a new version of the extension only makes sense when its metadata changes.</p>
+</section>
+</section>
+<section id="hosting-the-asset-library">
+<h2>Hosting the Asset Library</h2>
+<p>An asset-library-extension just needs a generated listing and a URL to point to,
+this section covers the minimum to set these up, including testing locally.</p>
+<p>A remote-asset-library is a directory of blend-files along with a listing (JSON files)
+describing the assets it contains.</p>
+<ul class="simple">
+<li><p>For making assets see <a class="reference internal" href="?p=files/asset_libraries/introduction.html#asset-create" data-mp="files/asset_libraries/introduction.html"><span class="std std-ref">Creating an Asset</span></a>.</p></li>
+<li><p>For the requirements of remote-asset-libraries
+see <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-libraries-remote" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">Remote Asset Libraries</span></a>.</p></li>
+</ul>
+<p>Generate the listing &amp; edit <code class="docutils literal notranslate"><span class="pre">_asset-library-meta.json</span></code>,
+see <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-library-creating" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">Creating a Remote Asset Library</span></a>.
+It’s best to use the same name as the extension.</p>
+<p>To test your remote-asset-library as an extension:</p>
+<ol class="arabic simple">
+<li><p>Serve the library directory, see <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-library-serving" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">Serving a Remote Asset Library</span></a>.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">remote_url</span> <span class="pre">=</span> <span class="pre">&quot;http://127.0.0.1:8000/&quot;</span></code> in the manifest &amp; build the extension.</p></li>
+<li><p>Drag &amp; drop the ZIP into Blender, this installs the extension &amp; enables the library.</p></li>
+<li><p>Check the assets show in the Asset Browser.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="?p=editors/preferences/system.html#bpy-types-preferencessystem-use-online-access" data-mp="editors/preferences/system.html"><span class="std std-ref">Online Access</span></a> must be enabled,
+even when the server runs on your own computer.</p>
+</div>
+<p>To publish, upload the same directory to a web server
+that meets the <a class="reference internal" href="?p=files/asset_libraries/remote_asset_libraries.html#asset-library-server-requirements" data-mp="files/asset_libraries/remote_asset_libraries.html"><span class="std std-ref">requirements</span></a>,
+then rebuild the extension with its URL, so the library no longer points to <code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>.</p>
+</section>
+<section id="limitations">
+<h2>Limitations</h2>
+<ul class="simple">
+<li><p>Each extension defines a single asset library.</p></li>
+<li><p>Assets can’t be bundled with extensions, they’re always downloaded from the server.</p></li>
+</ul>
+</section>
+</section>

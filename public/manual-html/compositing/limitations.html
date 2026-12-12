@@ -1,0 +1,27 @@
+<section id="limitations">
+<span id="id1"></span><h1>Limitations</h1>
+<section id="hardware-limitations">
+<h2>Hardware Limitations</h2>
+<p>General hardware limitations apply when using the GPU compositor.
+See also <a class="reference internal" href="?p=troubleshooting/gpu/index.html#troubleshooting-gpu-index" data-mp="troubleshooting/gpu/index.html"><span class="std std-ref">Troubleshooting Graphics Hardware</span></a>.</p>
+<p>Blender uses the same GPU resources for the UI as well as for the GPU compositor.
+This has a number of consequences, each of which is described in one of the following sections.</p>
+<section id="resolution">
+<h3>Resolution</h3>
+<p>Images with resolution larger than 8k are not supported and are cropped/scaled.</p>
+</section>
+<section id="ui-freezes">
+<h3>UI Freezes</h3>
+<p>Unlike rendering with Cycles, the UI might become irresponsive when using the GPU compositor for some slower GPUs.</p>
+</section>
+<section id="tdr-on-windows">
+<h3>TDR on Windows</h3>
+<p>Timeout Detection Recovery
+(<a class="reference external" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/display/timeout-detection-and-recovery" target="_blank" rel="noopener">TDR</a>)
+resets the GPU driver if a GPU compositing task takes longer than the default 2 second limit.
+This is especially common with older GPUs when using expensive nodes like
+<a class="reference internal" href="?p=compositing/types/filter/blur/bokeh_blur.html#bpy-types-compositornodebokehblur" data-mp="compositing/types/filter/blur/bokeh_blur.html"><span class="std std-ref">Bokeh Blur</span></a> node.
+To prevent unexpected resets, it is recommended to increase the TDR timeout.</p>
+</section>
+</section>
+</section>
