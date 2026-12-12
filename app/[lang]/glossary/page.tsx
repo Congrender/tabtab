@@ -26,7 +26,7 @@ export default async function GlossaryPage({ params }: PageProps<"/[lang]/glossa
   return (
     <div>
       <p className="text-sm font-semibold text-accent-ink">{t(lang, "gl_eyebrow")}</p>
-      <h1 className="mt-1 text-[28px] font-bold leading-9">{t(lang, "gl_title")}</h1>
+      <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "gl_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "gl_sub", { n: glossary.length })}</p>
       <GlossaryView lang={lang} terms={glossary} rows={softwareTerms} labels={labels} />
       <p className="mt-8 max-w-3xl text-[12px] leading-[18px] text-muted">{t(lang, "cat_credit")}</p>

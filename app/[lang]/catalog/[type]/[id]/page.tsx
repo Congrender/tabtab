@@ -50,7 +50,7 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
           <Link href={`/${lang}/catalog/${type}/`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
             <ArrowLeft size={14} aria-hidden /> {x.title[lang]} · {catLabel(e.cat, lang)}
           </Link>
-          <h1 className="mt-2 text-[28px] font-bold leading-9 sm:text-[34px] sm:leading-[42px]">{e.name}</h1>
+          <h1 className="mt-2 text-[28px] font-extrabold leading-9 tracking-tight sm:text-[34px] sm:leading-[42px]">{e.name}</h1>
           {lang === "vi" && e.vi && <p className="mt-2 text-lg leading-[28px]">{e.vi}</p>}
         </header>
 

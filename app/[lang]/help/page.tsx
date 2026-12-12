@@ -14,7 +14,7 @@ export default async function HelpPage({ params }: PageProps<"/[lang]/help">) {
   const lessons = getLessons(lang);
   return (
     <div className="max-w-3xl">
-      <h1 className="text-[28px] font-bold leading-9">{t(lang, "help_title")}</h1>
+      <h1 className="text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "help_title")}</h1>
       <p className="mt-2 text-muted">{t(lang, "help_sub")}</p>
       <div className="mt-8 space-y-3">
         {troubles.map((h) => {

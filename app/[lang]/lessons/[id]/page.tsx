@@ -80,7 +80,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
             {mod.id} · {mod.title[lang]}
           </Link>
         </nav>
-        <h1 className="mt-2 text-[28px] font-bold leading-9 sm:text-[32px] sm:leading-10">
+        <h1 className="mt-2 text-[28px] font-extrabold leading-9 tracking-tight sm:text-[32px] sm:leading-10">
           <span className="mr-2 text-accent-ink">{lesson.id}</span>
           {fm?.title ?? lesson.title[lang]}
         </h1>

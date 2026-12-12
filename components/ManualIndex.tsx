@@ -81,7 +81,7 @@ export default function ManualIndex({ lang, groups, stats, byPage, lessonTitles,
   return (
     <div>
       <p className="text-sm font-semibold text-accent-ink">{t(lang, "manual_eyebrow")}</p>
-      <h1 className="mt-1 text-[28px] font-bold leading-9">{t(lang, "manual_title")}</h1>
+      <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "manual_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "manual_sub", { n: total.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") })}</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">

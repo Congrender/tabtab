@@ -18,7 +18,7 @@ export default async function TopicsPage({ params }: PageProps<"/[lang]/topics">
   return (
     <div>
       <p className="text-sm font-semibold text-accent-ink">{t(lang, "topics_eyebrow")}</p>
-      <h1 className="mt-1 text-[28px] font-bold leading-9">{t(lang, "topics_title")}</h1>
+      <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "topics_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "topics_sub", { n: topics.length })}</p>
       <nav aria-label={t(lang, "manual_groups")} className="mt-5 flex flex-wrap gap-2">
         {refGroups.map((g) => (

@@ -17,7 +17,7 @@ export default function PathView({ lang, lessons, modules, tracks }: { lang: Lan
 
   return (
     <div>
-      <h1 className="text-[28px] font-bold leading-9">{t(lang, "path_title")}</h1>
+      <h1 className="text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "path_title")}</h1>
       <p className="mt-2 max-w-2xl text-muted">{t(lang, "path_sub")}</p>
       {track && (
         <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm">
