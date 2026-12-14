@@ -1,0 +1,99 @@
+---
+id: L7.5
+module: M7
+lang: vi
+title: "Dyntopo: chi tiết động"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.4]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "R", action: "Đặt độ chi tiết Dyntopo (khi Dyntopo bật)" }
+  - { keys: "Ctrl + R", action: "Detail Flood Fill (với Constant hoặc Manual Detail)" }
+manualRefs:
+  - sculpt_paint/sculpting/tool_settings/dyntopo.html
+  - sculpt_paint/sculpting/introduction/adaptive.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Bật **Dyntopo** để cọ tự thêm (và bớt) mặt ngay dưới nét vẽ, chọn kiểu chi tiết phù hợp, và biết khi nào **không** nên dùng nó.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_dyntopo_example.png" caption="Dyntopo: lưới được chia nhỏ ngay dưới cọ, chỗ khác giữ nguyên." />
+
+## Hiểu
+
+**Dynamic Topology** (Dyntopo) chia nhỏ lưới **trong lúc** bạn vẽ. Bạn không phải lo trước độ phân giải: kéo sừng dài bằng Snake Hook mà lưới không giãn, và chỗ cần chi tiết có thể dày hơn chỗ khác.
+
+Bật bằng ô tick **Dyntopo** ở **Sidebar ‣ Tool ‣ Dyntopo** (hoặc trong header của Sculpt Mode).
+
+### Kiểu chi tiết (Detailing)
+
+| Kiểu | Độ chi tiết dựa trên | Khi nào dùng |
+| --- | --- | --- |
+| **Relative Detail** | Số pixel trên màn hình | Phóng xa cho khối lớn, phóng gần cho chi tiết nhỏ |
+| **Constant Detail** | Một giá trị cố định trên toàn vật | Muốn lưới đều khắp nơi |
+| **Brush Detail** | Kích thước cọ | Cọ to tạo mặt to, cọ nhỏ tạo mặt nhỏ |
+| **Manual Detail** | Phần trăm cố định | Chỉ áp dụng khi chạy Flood Fill |
+
+- <Kbd>R</Kbd>: chỉnh độ chi tiết, có xem trước mật độ trong Viewport.
+- <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: **Detail Flood Fill**, phủ cùng một độ chi tiết lên cả vật (Constant hoặc Manual).
+
+<Callout type="note" title="Cùng phím với Voxel Remesh">
+Dyntopo và Voxel Remesh không dùng cùng lúc được, nên chúng chia sẻ phím <Kbd>R</Kbd> và <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>. Khi Dyntopo bật, hai phím này điều khiển Dyntopo.
+</Callout>
+
+<Figure src="images/sculpt-paint_sculpt_dyntopo_detail.png" caption="Chỗ được nặn kỹ có nhiều mặt nhỏ hơn hẳn phần còn lại." />
+
+### Refine Method
+
+- **Subdivide Edges**: chỉ chia nhỏ cạnh dài hơn độ chi tiết.
+- **Collapse Edges**: gộp cạnh ngắn hơn độ chi tiết, làm lưới thưa lại.
+- **Subdivide Collapse**: làm cả hai (mặc định hợp lý nhất).
+
+**Topology Rake** (trong cài đặt cọ) xếp cạnh theo hướng nét cọ, giúp cạnh sắc sạch hơn nhưng khá nặng.
+
+<Figure src="images/sculpt-paint_sculpting_tool-settings_dyntopo_topology-rake.jpg" caption="Topology Rake: cạnh xếp theo hướng nét, cạnh sắc gọn hơn." />
+
+<Callout type="warning" title="Cái giá của Dyntopo">
+Dyntopo chậm hơn trên lưới lớn và **làm mất hoặc hỏng Color Attributes, UV Map và Face Sets**. Dùng nó để dựng khối, sau đó chuyển sang Voxel Remesh hoặc retopology. Nếu Viewport ì dần, dùng **Sculpt ‣ Rebuild BVH**.
+</Callout>
+
+Cọ hợp với Dyntopo: **Snake Hook**, **Clay Strips**, **Density**.
+
+## Làm thử
+
+1. Thêm quả cầu UV mới, vào Sculpt Mode, tick **Dyntopo**.
+2. Chọn **Constant Detail**, bấm <Kbd>R</Kbd> chọn độ chi tiết vừa, rồi <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: cả quả cầu có lưới tam giác đều.
+3. Bật Wireframe overlay. Dùng <Kbd>K</Kbd> kéo một xúc tu thật dài: mặt mới mọc theo, không giãn.
+4. Đổi sang **Relative Detail**, phóng gần đầu xúc tu, vẽ <Kbd>V</Kbd>: mặt nhỏ hơn hẳn chỗ khác.
+
+**Tự kiểm tra:** xúc tu dài nhưng lưới vẫn đều, không có mặt bị kéo dài.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Kiểu chi tiết nào khiến phóng gần thì tạo mặt nhỏ hơn?
+    <Option id="a">Constant Detail</Option>
+    <Option id="b">Relative Detail</Option>
+    <Option id="c">Manual Detail</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Dữ liệu nào bị mất hoặc hỏng khi dùng Dyntopo?
+    <Option id="a">Vị trí Origin</Option>
+    <Option id="b">Tên object</Option>
+    <Option id="c">UV Map, Color Attributes và Face Sets</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+R">Với Constant Detail, phím nào phủ độ chi tiết lên toàn vật?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Dyntopo](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/dyntopo.html)
+- [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html): so sánh Voxel, Dyntopo và Multires.
+- Bài tiếp theo: **L7.6** Multiresolution: nặn trên nhiều tầng chi tiết.

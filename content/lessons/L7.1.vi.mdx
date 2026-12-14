@@ -1,0 +1,101 @@
+---
+id: L7.1
+module: M7
+lang: vi
+title: "Sculpt Mode: nặn hình bằng cọ"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L1.3, L2.5]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Menu tròn chọn chế độ (Object, Edit, Sculpt…)" }
+  - { keys: "Ctrl + A", action: "Object Mode: Apply Scale trước khi điêu khắc" }
+  - { keys: "LMB", action: "Kéo trên bề mặt để điêu khắc" }
+  - { keys: "Shift + Space", action: "Bảng chọn cọ (brush asset)" }
+  - { keys: "Alt + MMB", action: "Lấy điểm dưới chuột làm tâm xoay khung nhìn" }
+manualRefs:
+  - sculpt_paint/sculpting/index.html
+  - sculpt_paint/sculpting/introduction/brush.html
+  - sculpt_paint/navigation.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **Sculpt Mode** khác Edit Mode ra sao, vào chế độ điêu khắc và tạo những nét nặn đầu tiên.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpting_introduction_example.png" caption="Sculpt Mode: hình được nặn bằng cọ như đất sét, không chỉnh từng đỉnh." />
+
+## Hiểu
+
+**Edit Mode** sửa từng đỉnh, cạnh, mặt. **Sculpt Mode** cũng thay đổi hình dáng lưới nhưng bằng **cọ**: bạn kéo chuột (hoặc bút vẽ) trên bề mặt và cả một vùng bị đẩy, kéo, làm phồng, làm mượt, như nặn đất sét.
+
+| Hợp với Sculpt | Hợp với Edit Mode |
+| --- | --- |
+| Hình hữu cơ: nhân vật, sinh vật, đá, vải | Hình cứng chính xác: đồ nội thất, máy móc |
+| Chi tiết nhỏ: nếp nhăn, vảy, vết nứt | Số đo, cạnh thẳng, góc vuông |
+
+### Vào Sculpt Mode
+
+- Menu chế độ trên đầu Viewport ‣ **Sculpt Mode**, hoặc <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> ‣ **Sculpt Mode**.
+- Hoặc mở workspace **Sculpting** (tab trên cùng): giao diện đã sắp sẵn cho điêu khắc.
+
+Khi vào Sculpt Mode, con trỏ thành **vòng tròn cọ**, Toolbar và thanh Tool Settings đổi sang công cụ điêu khắc. Dưới Viewport có **Asset Shelf**: dãy cọ để chọn nhanh.
+
+<Figure src="images/sculpt-paint_sculpting_introduction_brush.jpg" caption="Vòng cọ bám theo bề mặt; vòng trong cho biết lực (Strength)." />
+
+<Callout type="warning" title="Apply Scale trước khi nặn">
+Nếu vật đã bị scale ở Object Mode, cọ sẽ hoạt động không đều. Trở về Object Mode, <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** rồi mới vào Sculpt Mode.
+</Callout>
+
+### Lưới cần đủ dày
+
+Cọ chỉ di chuyển được những đỉnh có sẵn. Một khối lập phương 8 đỉnh thì gần như không nặn được gì. Các bài L7.4–L7.6 giới thiệu ba cách có đủ chi tiết: **Voxel Remesh**, **Dyntopo**, **Multiresolution**. Trong bài này, ta dùng lưới đã chia sẵn.
+
+<Callout type="tip" title="Bút vẽ (tablet)">
+Manual khuyên dùng **bảng vẽ** (graphics tablet): lực nhấn bút điều khiển được độ mạnh và kích thước cọ, nặn tự nhiên hơn chuột nhiều.
+</Callout>
+
+## Làm thử
+
+1. File mới ‣ **General**. Xóa khối lập phương, thêm **Mesh ‣ UV Sphere**.
+2. Ở bảng **Adjust Last Operation** (góc dưới trái) đặt **Segments** 128, **Rings** 64 cho lưới dày.
+3. Mở workspace **Sculpting** (tab trên cùng), hoặc <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> ‣ **Sculpt Mode**.
+4. Chọn cọ **Draw** ở Asset Shelf (hoặc bấm <Kbd>V</Kbd>). Kéo <Kbd>LMB</Kbd> trên quả cầu: bề mặt nhô lên theo nét.
+5. Giữ <Kbd>Ctrl</Kbd> khi kéo: bề mặt lõm xuống.
+6. Giữ <Kbd>Shift</Kbd> khi kéo: vùng đó được làm mượt.
+7. Xoay quanh vật bằng chuột giữa như bình thường. <Kbd>Alt</Kbd> + <Kbd>MMB</Kbd> lên một điểm trên bề mặt để lấy điểm đó làm tâm xoay.
+
+**Tự kiểm tra:** bạn vẽ được một nét lồi, một nét lõm và xóa mượt chúng mà không đổi chế độ.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Sculpt Mode khác Edit Mode chủ yếu ở điểm nào?
+    <Option id="a">Sculpt Mode không đổi hình dáng lưới</Option>
+    <Option id="b">Sculpt Mode thay đổi cả vùng bằng cọ thay vì chỉnh từng đỉnh</Option>
+    <Option id="c">Sculpt Mode chỉ dùng để tô màu</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Trước khi điêu khắc một vật đã scale ở Object Mode, nên làm gì?
+    <Option id="a">Ctrl + A ‣ Scale (Apply Scale)</Option>
+    <Option id="b">Đổi sang Workbench</Option>
+    <Option id="c">Xóa vật liệu</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Giữ phím nào khi kéo cọ để làm mượt tạm thời?
+    <Option id="a">Ctrl</Option>
+    <Option id="b">Alt</Option>
+    <Option id="c">Shift</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Sculpting](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/index.html) và [The Brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/brush.html)
+- [Navigating in Paint Modes](https://docs.blender.org/manual/en/latest/sculpt_paint/navigation.html)
+- Bài tiếp theo: **L7.2** Điều khiển cọ.

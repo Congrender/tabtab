@@ -1,0 +1,102 @@
+---
+id: L7.9
+module: M7
+lang: en
+title: "Transforming and posing: Pivot, Pose, Cloth"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.8]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Shift + RMB", action: "Place the Sculpt Pivot under the cursor" }
+  - { keys: "Shift + A", action: "Expand Mask (also sets the pivot at the mask border)" }
+  - { keys: "Ctrl", action: "Pose brush: hold to twist (Rotate/Twist) or move (Scale/Translate)" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/transforming.html
+  - sculpt_paint/sculpting/brushes/pose.html
+  - sculpt_paint/sculpting/brushes/cloth.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Rotate, move and scale **part** of a model right in Sculpt Mode (bend an arm, turn a head, curl a tail) without a rig, and make quick folds with simple cloth simulation.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_cloth_example.png" caption="Cloth sculpting: fabric folds simulated right in Sculpt Mode." />
+
+## Understand
+
+### Move, Rotate, Scale and the Sculpt Pivot
+
+The Sculpt Mode toolbar has **Move**, **Rotate**, **Scale** and **Transform**. They affect the **unmasked** part around the **Sculpt Pivot**.
+
+- The Sculpt Pivot is **separate** from the object's Origin. When you enter Sculpt Mode, the pivot is at the Origin.
+- <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd>: place the pivot on the surface under the cursor (e.g. at a shoulder joint).
+- **Sculpt ‣ Set Pivot** menu: put the pivot at the Origin, the active vertex, the center of unmasked vertices, or the **mask border**.
+- **Expand Mask** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>) sets the pivot at the mask border automatically: mask the body, invert, rotate the arm, done.
+- **Transform Mode = Elastic**: an elastic transform limited to the brush radius.
+
+### The Pose brush
+
+The **Pose** brush mimics a bone (armature): it finds an origin point (the white line on the cursor) and **rotates the whole segment** like bending a joint.
+
+| Deformation | Plain drag | Hold <Kbd>Ctrl</Kbd> |
+| --- | --- | --- |
+| **Rotate/Twist** | Rotate around the origin | Twist |
+| **Scale/Translate** | Scale from the origin | Move |
+| **Squash/Stretch** | Uneven squash/stretch | |
+
+- **Rotation Origins = Face Sets**: each Face Set becomes one segment, for the most accurate results.
+- **Pose IK Segments** > 1: soft curves, like tails and hair clumps.
+
+Other transform brushes: **Boundary** (bends along open mesh borders), **Elastic Grab** (an elastic pull).
+
+### Cloth sculpting
+
+Blender has a **simplified** cloth simulation right in Sculpt Mode, good for big folds, draped cloths and rough capes.
+
+- **Cloth Brush**: simulates cloth under the brush (Drag, Push, Grab, Inflate…). **Keep the brush small**; large sizes are very slow.
+- **Cloth Filter** (toolbar): simulates the whole mesh. Drag away from the object for a positive effect, toward it to reverse. Types include **Gravity**, **Inflate**, **Expand**, **Pinch**, **Scale**.
+- **Masked vertices are pinned** in place. Mesh density sets the fold size, so the mesh should be **even**.
+
+## Try it
+
+1. Open the two-horned monster head. Point at the base of one horn and press <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> to place the pivot.
+2. <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> to lasso-mask the head, leaving the horn out (or mask the horn and <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>).
+3. Pick the **Rotate** tool and tilt the horn backward. <Kbd>Alt</Kbd> + <Kbd>M</Kbd> to clear the mask.
+4. Pick the **Pose** brush, place it in the middle of the other horn and drag: the horn bends like a joint. Raise **Pose IK Segments** to 3 and try again: the horn curves softly.
+5. Add a **Plane**, subdivide it in Edit Mode (Subdivide, about 30 cuts). In Sculpt Mode, mask one edge, pick **Cloth Filter** with type **Gravity** and drag: the cloth hangs down while the masked edge stays put.
+
+**Self-check:** you changed the pose of part of the model without re-sculpting it.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    How do you place the Sculpt Pivot?
+    <Option id="a">Ctrl + LMB</Option>
+    <Option id="b">Shift + RMB</Option>
+    <Option id="c">Alt + MMB</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    The Pose brush is most accurate when Rotation Origins is set to what?
+    <Option id="a">Face Sets</Option>
+    <Option id="b">Topology</Option>
+    <Option id="c">It doesn't matter</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What makes the Cloth Brush simulate faster?
+    <Option id="a">A very large brush</Option>
+    <Option id="b">Turning on Dyntopo</Option>
+    <Option id="c">A small brush</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Transforming](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/transforming.html)
+- [Pose brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/pose.html), [Cloth brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/cloth.html), [Cloth Filter](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/cloth_filter.html)
+- Next lesson: **L7.10** Painting color attributes: Sculpt Paint and Vertex Paint.

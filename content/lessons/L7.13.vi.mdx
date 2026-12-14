@@ -1,0 +1,114 @@
+---
+id: L7.13
+module: M7
+lang: vi
+title: "Texture cho cọ, Stencil và Mask"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.12]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "RMB", action: "Stencil: dời" }
+  - { keys: "Shift + RMB", action: "Stencil: co giãn (X/Y khóa trục)" }
+  - { keys: "Ctrl + RMB", action: "Stencil: xoay (thêm Alt cho Texture Mask)" }
+  - { keys: "Ctrl + F", action: "Xoay góc texture của cọ" }
+manualRefs:
+  - sculpt_paint/brush/texture.html
+  - sculpt_paint/texture_paint/tool_settings/mask.html
+  - sculpt_paint/texture_paint/tool_settings/options.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gắn **texture vào cọ** để vẽ hoa văn, vết bẩn, vân đá; dùng **Stencil** như tấm giấy đục lỗ áp lên mô hình; và **che** vùng không muốn vẽ bằng Stencil Mask, Cavity Mask, Occlude.
+
+## Xem
+
+<Figure src="images/sculpt-paint_brush_texture_ui-example.jpg" caption="Bảng Texture của cọ và một nét vẽ dùng texture." />
+
+## Hiểu
+
+### Texture và Texture Mask
+
+- **Texture**: trong chế độ vẽ, texture là **nguồn màu** của nét (trong Sculpt, nó quyết định **độ mạnh**).
+- **Texture Mask**: chỉ điều khiển **độ mạnh** của cọ, màu vẫn là màu cọ.
+- Dùng được ảnh hoặc texture procedural. Nên nạp sẵn ảnh vào Blender để chọn nhanh trong popup.
+
+### Mapping: texture được áp thế nào
+
+| Mapping | Hành vi | Hợp cho |
+| --- | --- | --- |
+| **View Plane** | Chiếu theo góc nhìn hiện tại | Vẽ chiếu (projection painting) |
+| **Area Plane** | Chiếu theo pháp tuyến bề mặt, không bị kéo giãn ở chỗ dốc | Mặc định tốt cho hầu hết cọ |
+| **Tiled** | Lặp texture cố định trên màn hình | Ảnh lặp liền (tileable) |
+| **3D** | Dùng tọa độ đỉnh 3D | Texture procedural (không có cho Texture Mask) |
+| **Random** | Lấy mẫu ngẫu nhiên mỗi chấm | Vết lốm đốm tự nhiên |
+| **Stencil** | Tấm texture nằm trên màn hình, chỉ vẽ được bên trong nó | **Đóng dấu** hoa văn, decal |
+
+**Angle** (<Kbd>Ctrl</Kbd> + <Kbd>F</Kbd>) xoay texture. **Rake**: texture xoay theo hướng nét. **Random** angle: mỗi chấm một góc.
+
+### Stencil
+
+Stencil hiện như một lớp phủ trên Viewport. Chỉ phần nằm **trong** stencil mới được vẽ.
+
+- <Kbd>RMB</Kbd>: dời stencil.
+- <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd>: co giãn (bấm <Kbd>X</Kbd> hoặc <Kbd>Y</Kbd> để khóa một trục).
+- <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>: xoay.
+- Thêm <Kbd>Alt</Kbd> vào các phím trên để điều khiển stencil của **Texture Mask**.
+- **Image Aspect** trả lại tỉ lệ ảnh gốc, **Reset Transform** đưa stencil về chỗ cũ.
+
+### Che vùng khi vẽ (Tool Settings ‣ Mask)
+
+<Figure src="images/sculpt-paint_texture-paint_tool-settings_mask_panel.png" caption="Bảng Mask trong Texture Paint." />
+
+- **Stencil Mask**: một ảnh đen trắng làm mask, vẽ bằng cọ **Mask**. Vùng bị che không nhận màu. Có **Invert**.
+- **Cavity Mask**: tự che theo chỗ lõm hoặc chỗ lồi của bề mặt (dựa theo đỉnh). Hợp để vẽ bụi bẩn vào kẽ.
+
+### Options đáng nhớ
+
+- **Bleed**: tràn màu ra ngoài mép đảo UV vài pixel để không lộ đường nối.
+- **Occlude**: chỉ vẽ lên phần thấy được, không xuyên qua vật.
+- **Backface Culling**: chỉ vẽ lên mặt trước.
+- **Quick Edit**: chụp góc nhìn, sửa trong phần mềm vẽ ngoài (Krita, GIMP…), rồi **Apply** chiếu ngược lên vật.
+
+## Làm thử
+
+1. Khối lập phương có ảnh Base Color, workspace **Texture Paint**, cọ **Paint Hard**.
+2. Mở bảng **Texture** của cọ, bấm **New**. Trong Properties ‣ Texture đổi Type sang **Voronoi** (hoặc **Clouds**).
+3. Đặt **Mapping = Area Plane**, vẽ: nét có vân. Thử **Random**: vân lốm đốm hơn.
+4. Đổi **Mapping = Stencil**. <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> phóng to stencil, <Kbd>RMB</Kbd> đặt lên một mặt, <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> xoay nghiêng. Vẽ quét qua: hoa văn được đóng lên đúng chỗ stencil.
+5. Trong **Mask**, bật **Cavity Mask** và vẽ màu tối lên một mô hình đã nặn: màu chỉ bám vào kẽ.
+6. Lưu ảnh (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>).
+
+**Tự kiểm tra:** bạn đóng được một hoa văn đúng vị trí và góc mong muốn bằng Stencil.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Mapping nào giống tấm giấy đục lỗ áp lên màn hình, chỉ vẽ bên trong nó?
+    <Option id="a">Tiled</Option>
+    <Option id="b">Area Plane</Option>
+    <Option id="c">Stencil</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Khi dùng Stencil, thao tác nào xoay stencil?
+    <Option id="a">Shift + RMB</Option>
+    <Option id="b">Ctrl + RMB</Option>
+    <Option id="c">Alt + LMB</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Tùy chọn nào tràn màu qua mép đảo UV để tránh lộ đường nối?
+    <Option id="a">Bleed</Option>
+    <Option id="b">Occlude</Option>
+    <Option id="c">Dither</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Texture & Texture Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/texture.html)
+- [Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/tool_settings/mask.html), [Options](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/tool_settings/options.html)
+- Bài tiếp theo: **L7.14** Dự án: nặn và tô màu chú quái vật nhỏ.

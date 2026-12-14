@@ -1,0 +1,102 @@
+---
+id: L7.9
+module: M7
+lang: vi
+title: "Biến đổi và tạo dáng: Pivot, Pose, Cloth"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.8]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Shift + RMB", action: "Đặt Sculpt Pivot tại điểm dưới con trỏ" }
+  - { keys: "Shift + A", action: "Expand Mask (đồng thời đặt pivot ở mép mask)" }
+  - { keys: "Ctrl", action: "Cọ Pose: giữ để xoắn (Rotate/Twist) hoặc dời (Scale/Translate)" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/transforming.html
+  - sculpt_paint/sculpting/brushes/pose.html
+  - sculpt_paint/sculpting/brushes/cloth.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Xoay, dời, co giãn **một phần** của mô hình ngay trong Sculpt Mode (gập tay, xoay đầu, uốn đuôi) mà không cần rig, và tạo nếp vải nhanh bằng mô phỏng vải đơn giản.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_cloth_example.png" caption="Cloth sculpting: nếp gấp vải được mô phỏng ngay trong Sculpt Mode." />
+
+## Hiểu
+
+### Move, Rotate, Scale và Sculpt Pivot
+
+Thanh công cụ của Sculpt Mode có **Move**, **Rotate**, **Scale**, **Transform**. Chúng tác động lên **phần không bị mask**, quanh **Sculpt Pivot**.
+
+- Sculpt Pivot **khác** Origin của vật. Khi vào Sculpt Mode, pivot nằm ở Origin.
+- <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd>: đặt pivot lên bề mặt dưới con trỏ (ví dụ đặt vào khớp vai).
+- Menu **Sculpt ‣ Set Pivot**: đặt pivot ở Origin, đỉnh đang hoạt động, trung tâm phần không mask, hoặc **mép mask**.
+- **Expand Mask** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>) tự đặt pivot ở mép mask: mask thân, đảo mask, xoay tay là xong.
+- **Transform Mode = Elastic**: biến đổi có độ đàn hồi, chỉ trong bán kính cọ.
+
+### Cọ Pose
+
+Cọ **Pose** mô phỏng xương (armature): nó tự tìm điểm gốc (vạch trắng trên con trỏ) và **xoay cả đoạn** như gập khớp.
+
+| Deformation | Kéo thường | Giữ <Kbd>Ctrl</Kbd> |
+| --- | --- | --- |
+| **Rotate/Twist** | Xoay quanh gốc | Xoắn |
+| **Scale/Translate** | Co giãn từ gốc | Dời |
+| **Squash/Stretch** | Ép/kéo dài không đều | |
+
+- **Rotation Origins = Face Sets**: mỗi Face Set thành một đoạn xương, cho kết quả chính xác nhất.
+- **Pose IK Segments** > 1: uốn cong mềm như đuôi, lọn tóc.
+
+Các cọ biến đổi khác: **Boundary** (uốn theo mép lưới hở), **Elastic Grab** (kéo có độ đàn hồi).
+
+### Cloth sculpting
+
+Blender có mô phỏng vải **đơn giản** ngay trong Sculpt Mode, hợp để tạo nếp vải lớn, khăn phủ, áo choàng thô.
+
+- **Cloth Brush**: mô phỏng vải dưới cọ (Drag, Push, Grab, Inflate…). **Giữ cọ nhỏ**, cọ to rất chậm.
+- **Cloth Filter** (thanh công cụ): mô phỏng cho cả lưới. Kéo ra xa vật để tăng, kéo vào để đảo. Có **Gravity**, **Inflate**, **Expand**, **Pinch**, **Scale**.
+- Đỉnh bị **mask được ghim** đứng yên. Độ dày lưới quyết định kích thước nếp, nên lưới cần **đều**.
+
+## Làm thử
+
+1. Mở đầu quái vật có hai sừng. Trỏ vào gốc một sừng, bấm <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> đặt pivot.
+2. Dùng <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> lasso mask phần đầu, chừa sừng ra (hoặc mask sừng rồi <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>).
+3. Chọn công cụ **Rotate**, xoay sừng ngả về sau. <Kbd>Alt</Kbd> + <Kbd>M</Kbd> xóa mask.
+4. Chọn cọ **Pose**, đặt cọ ở giữa sừng còn lại, kéo: sừng gập lại như có khớp. Tăng **Pose IK Segments** lên 3 và thử lại: sừng cong mềm.
+5. Thêm một **Plane**, vào Edit Mode chia nhỏ (Subdivide, khoảng 30 cuts). Vào Sculpt Mode, mask một cạnh, chọn **Cloth Filter** loại **Gravity**, kéo: tấm vải rủ xuống, cạnh bị mask đứng yên.
+
+**Tự kiểm tra:** bạn đổi được tư thế một phần mô hình mà không phải nặn lại.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Sculpt Pivot đặt bằng thao tác nào?
+    <Option id="a">Ctrl + LMB</Option>
+    <Option id="b">Shift + RMB</Option>
+    <Option id="c">Alt + MMB</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Cọ Pose cho kết quả chính xác nhất khi Rotation Origins đặt là gì?
+    <Option id="a">Face Sets</Option>
+    <Option id="b">Topology</Option>
+    <Option id="c">Không quan trọng</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Khi dùng Cloth Brush, điều gì giúp mô phỏng nhanh hơn?
+    <Option id="a">Cọ thật to</Option>
+    <Option id="b">Bật Dyntopo</Option>
+    <Option id="c">Cọ nhỏ</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Transforming](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/transforming.html)
+- [Pose brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/pose.html), [Cloth brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/cloth.html), [Cloth Filter](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/cloth_filter.html)
+- Bài tiếp theo: **L7.10** Tô màu theo đỉnh: Paint trong Sculpt và Vertex Paint.

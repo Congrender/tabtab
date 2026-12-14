@@ -1,0 +1,104 @@
+---
+id: L7.7
+module: M7
+lang: vi
+title: "Mask, ẩn hiện và Face Sets"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L7.6]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "M", action: "Cọ Mask" }
+  - { keys: "A", action: "Pie menu Mask" }
+  - { keys: "Ctrl + I", action: "Đảo mask" }
+  - { keys: "Alt + M", action: "Xóa mask" }
+  - { keys: "B", action: "Box Mask" }
+  - { keys: "Shift + A", action: "Expand Mask theo topology" }
+  - { keys: "H", action: "Ẩn Face Set dưới con trỏ" }
+  - { keys: "Shift + H", action: "Chỉ hiện Face Set dưới con trỏ (hoặc hiện tất cả)" }
+  - { keys: "Alt + W", action: "Pie menu Face Sets" }
+  - { keys: "Shift + W", action: "Expand Face Set" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html
+  - sculpt_paint/sculpting/editing/mask.html
+  - sculpt_paint/sculpting/editing/face_sets.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Khoanh vùng để **chỉ nặn đúng chỗ cần nặn**: phủ **Mask** để bảo vệ, **ẩn** phần che khuất, và chia lưới thành **Face Sets** để ẩn hiện nhanh.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpting_editing_mask_example.jpg" caption="Vùng bị mask (tối) không bị cọ tác động." />
+
+## Hiểu
+
+### Mask: ngược với chọn
+
+Trong Sculpt Mode không có "chọn đỉnh" như Edit Mode. Thay vào đó là **Mask**: vùng có mask **bị khóa**, không nặn hay tô được. Mask có thể mờ dần (giá trị 0–1), nên mép mask mềm.
+
+- Cọ **Mask** (<Kbd>M</Kbd>): <Kbd>LMB</Kbd> thêm mask, <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> bớt mask. <Kbd>Shift</Kbd> vẫn là làm mượt (ở đây là làm mượt mép mask).
+- <Kbd>B</Kbd>: mask hình chữ nhật. <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>: mask tự do bằng lasso (rất hay dùng).
+- <Kbd>A</Kbd>: pie menu Mask, có **Invert** (<Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>), **Clear** (<Kbd>Alt</Kbd> + <Kbd>M</Kbd>), làm sắc/mờ mép mask…
+
+<Figure src="images/sculpt-paint_sculpting_editing_mask_pie.png" caption="Pie menu Mask (phím A)." />
+
+**Mẹo:** muốn nặn **chỉ một vùng nhỏ**, mask vùng đó rồi **Invert**: giờ mọi chỗ khác bị khóa.
+
+### Expand: phủ mask theo bề mặt
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> **Expand Mask by Topology**: mask lan ra từ điểm dưới con trỏ theo khoảng cách trên bề mặt, di chuột để chỉnh, <Kbd>LMB</Kbd> xác nhận. Đưa chuột ra ngoài vật thì mask cả khối rời. Giữ <Kbd>Ctrl</Kbd> để bám theo Face Set.
+
+<Figure src="images/sculpt-paint_sculpting_expand_example.png" caption="Expand Mask by Topology: mask lan đều trên bề mặt." />
+
+### Ẩn hiện
+
+Mặt bị ẩn không nặn được, và Viewport nhẹ hơn.
+
+- <Kbd>H</Kbd>: ẩn Face Set dưới con trỏ.
+- <Kbd>Shift</Kbd> + <Kbd>H</Kbd>: chỉ giữ Face Set dưới con trỏ (bấm lần nữa để hiện tất cả).
+- <Kbd>Alt</Kbd> + <Kbd>W</Kbd>: pie menu Face Sets, có đảo ẩn hiện và hiện tất cả.
+
+### Face Sets
+
+**Face Sets** chia lưới thành các nhóm mặt có màu khác nhau (đầu, thân, tay…). Tạo bằng:
+
+- Cọ **Draw Face Sets**, hoặc **Face Sets ‣ Face Set from Masked / from Visible**.
+- **Face Sets ‣ Initialize Face Sets**: tự chia theo các mảnh rời, theo UV seam, theo vật liệu…
+- <Kbd>Shift</Kbd> + <Kbd>W</Kbd>: Expand Face Set. <Kbd>Ctrl</Kbd> + <Kbd>W</Kbd> / <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>W</Kbd>: nới rộng / thu hẹp Face Set.
+
+<Figure src="images/sculpt-paint_sculpting_editing_face_set_example.png" caption="Face Sets: mỗi vùng một màu, ẩn hiện bằng H và Shift+H." />
+
+**Auto-Masking** (pie <Kbd>Alt</Kbd> + <Kbd>A</Kbd>) tự giới hạn cọ, ví dụ chỉ tác động lên Face Set đang bắt đầu nét, hoặc chỉ phần lưới liền với chỗ đặt cọ. Hợp dùng cùng Face Sets.
+
+## Làm thử
+
+1. Cái đầu quái vật từ các bài trước. Bấm <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> khoanh một vòng quanh miệng.
+2. <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd> đảo mask: chỉ miệng nặn được. Dùng Draw kéo môi dày lên mà không ảnh hưởng má.
+3. <Kbd>Alt</Kbd> + <Kbd>M</Kbd> xóa mask.
+4. Mask hai sừng, rồi **Face Sets ‣ Face Set from Masked**. Xóa mask.
+5. Trỏ vào sừng, <Kbd>H</Kbd>: sừng biến mất. <Kbd>Shift</Kbd> + <Kbd>H</Kbd> trên đầu rồi bấm lại: tất cả hiện lại.
+
+**Tự kiểm tra:** bạn sửa được một vùng nhỏ mà không làm hỏng vùng bên cạnh.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+I">Phím nào đảo mask?</Question>
+  <Question kind="choice" answer="b">
+    Vùng có mask trong Sculpt Mode thì sao?
+    <Option id="a">Chỉ vùng đó nặn được</Option>
+    <Option id="b">Vùng đó bị khóa, cọ không tác động</Option>
+    <Option id="c">Vùng đó bị xóa khỏi lưới</Option>
+  </Question>
+  <Question kind="keys" answer="H">Phím nào ẩn Face Set dưới con trỏ?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Visibility, Masking & Face Sets](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html)
+- [Mask Menu](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/mask.html), [Face Sets Menu](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/face_sets.html), [Expand](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/expand.html)
+- Bài tiếp theo: **L7.8** Gesture Trim, Line Project và Mesh Filter.

@@ -1,0 +1,104 @@
+---
+id: L7.7
+module: M7
+lang: en
+title: "Masks, hiding and Face Sets"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L7.6]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "M", action: "Mask brush" }
+  - { keys: "A", action: "Mask pie menu" }
+  - { keys: "Ctrl + I", action: "Invert mask" }
+  - { keys: "Alt + M", action: "Clear mask" }
+  - { keys: "B", action: "Box Mask" }
+  - { keys: "Shift + A", action: "Expand Mask by Topology" }
+  - { keys: "H", action: "Hide the Face Set under the cursor" }
+  - { keys: "Shift + H", action: "Isolate the Face Set under the cursor (or show all)" }
+  - { keys: "Alt + W", action: "Face Sets pie menu" }
+  - { keys: "Shift + W", action: "Expand Face Set" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html
+  - sculpt_paint/sculpting/editing/mask.html
+  - sculpt_paint/sculpting/editing/face_sets.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Isolate areas so you **only sculpt where you mean to**: paint a **Mask** to protect, **hide** what's in the way, and split the mesh into **Face Sets** for quick hiding and showing.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpting_editing_mask_example.jpg" caption="Masked (dark) areas are not affected by the brush." />
+
+## Understand
+
+### Masks: the opposite of selection
+
+Sculpt Mode has no "select vertices" like Edit Mode. Instead there is the **Mask**: masked areas are **locked** and can't be sculpted or painted. Masks can fade (values 0–1), so mask edges can be soft.
+
+- **Mask** brush (<Kbd>M</Kbd>): <Kbd>LMB</Kbd> adds mask, <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> removes it. <Kbd>Shift</Kbd> still smooths (here, it smooths the mask edge).
+- <Kbd>B</Kbd>: rectangular mask. <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>: free-form lasso mask (used a lot).
+- <Kbd>A</Kbd>: the Mask pie menu, with **Invert** (<Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>), **Clear** (<Kbd>Alt</Kbd> + <Kbd>M</Kbd>), sharpen/blur mask edges…
+
+<Figure src="images/sculpt-paint_sculpting_editing_mask_pie.png" caption="The Mask pie menu (A key)." />
+
+**Tip:** to sculpt **only a small area**, mask it and **Invert**: now everything else is locked.
+
+### Expand: masks that follow the surface
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> **Expand Mask by Topology**: the mask grows from the point under the cursor by distance along the surface; move the mouse to adjust, <Kbd>LMB</Kbd> to confirm. Moving the cursor off the object masks the whole connected piece. Hold <Kbd>Ctrl</Kbd> to snap to Face Sets.
+
+<Figure src="images/sculpt-paint_sculpting_expand_example.png" caption="Expand Mask by Topology: the mask spreads evenly across the surface." />
+
+### Hiding
+
+Hidden faces can't be sculpted, and the Viewport gets faster.
+
+- <Kbd>H</Kbd>: hide the Face Set under the cursor.
+- <Kbd>Shift</Kbd> + <Kbd>H</Kbd>: keep only the Face Set under the cursor (press again to show everything).
+- <Kbd>Alt</Kbd> + <Kbd>W</Kbd>: the Face Sets pie, with invert visibility and show all.
+
+### Face Sets
+
+**Face Sets** split the mesh into colored groups of faces (head, body, arms…). Create them with:
+
+- The **Draw Face Sets** brush, or **Face Sets ‣ Face Set from Masked / from Visible**.
+- **Face Sets ‣ Initialize Face Sets**: automatic split by loose parts, UV seams, materials…
+- <Kbd>Shift</Kbd> + <Kbd>W</Kbd>: Expand Face Set. <Kbd>Ctrl</Kbd> + <Kbd>W</Kbd> / <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>W</Kbd>: grow / shrink a Face Set.
+
+<Figure src="images/sculpt-paint_sculpting_editing_face_set_example.png" caption="Face Sets: one color per area, hide and show with H and Shift+H." />
+
+**Auto-Masking** (pie <Kbd>Alt</Kbd> + <Kbd>A</Kbd>) limits the brush automatically, e.g. only the Face Set where the stroke starts, or only mesh connected to where the brush lands. It works well with Face Sets.
+
+## Try it
+
+1. Take the monster head from earlier lessons. <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> to lasso around the mouth.
+2. <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd> to invert the mask: only the mouth can be sculpted. Use Draw to thicken the lips without touching the cheeks.
+3. <Kbd>Alt</Kbd> + <Kbd>M</Kbd> to clear the mask.
+4. Mask both horns, then **Face Sets ‣ Face Set from Masked**. Clear the mask.
+5. Point at a horn, press <Kbd>H</Kbd>: the horns disappear. <Kbd>Shift</Kbd> + <Kbd>H</Kbd> over the head, then again: everything is back.
+
+**Self-check:** you can edit a small area without damaging the area next to it.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+I">Which key inverts the mask?</Question>
+  <Question kind="choice" answer="b">
+    What happens to a masked area in Sculpt Mode?
+    <Option id="a">Only that area can be sculpted</Option>
+    <Option id="b">It is locked; brushes don't affect it</Option>
+    <Option id="c">It is deleted from the mesh</Option>
+  </Question>
+  <Question kind="keys" answer="H">Which key hides the Face Set under the cursor?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Visibility, Masking & Face Sets](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html)
+- [Mask Menu](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/mask.html), [Face Sets Menu](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/face_sets.html), [Expand](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/editing/expand.html)
+- Next lesson: **L7.8** Trim gestures, Line Project and Mesh Filter.

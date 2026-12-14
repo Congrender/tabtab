@@ -1,0 +1,101 @@
+---
+id: L7.1
+module: M7
+lang: en
+title: "Sculpt Mode: shaping with brushes"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L1.3, L2.5]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Mode pie menu (Object, Edit, Sculpt…)" }
+  - { keys: "Ctrl + A", action: "Object Mode: Apply Scale before sculpting" }
+  - { keys: "LMB", action: "Drag over the surface to sculpt" }
+  - { keys: "Shift + Space", action: "Brush asset popup" }
+  - { keys: "Alt + MMB", action: "Make the point under the mouse the orbit center" }
+manualRefs:
+  - sculpt_paint/sculpting/index.html
+  - sculpt_paint/sculpting/introduction/brush.html
+  - sculpt_paint/navigation.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand how **Sculpt Mode** differs from Edit Mode, enter it and make your first sculpted strokes.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpting_introduction_example.png" caption="Sculpt Mode: the shape is modeled with brushes like clay, not by moving individual vertices." />
+
+## Understand
+
+**Edit Mode** changes individual vertices, edges and faces. **Sculpt Mode** also changes the mesh shape, but with **brushes**: you drag the mouse (or a pen) over the surface and a whole area is pushed, pulled, inflated or smoothed, like modeling clay.
+
+| Suits Sculpt | Suits Edit Mode |
+| --- | --- |
+| Organic shapes: characters, creatures, rocks, cloth | Precise hard shapes: furniture, machines |
+| Fine detail: wrinkles, scales, cracks | Measurements, straight edges, right angles |
+
+### Entering Sculpt Mode
+
+- The mode menu in the Viewport header ‣ **Sculpt Mode**, or <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> ‣ **Sculpt Mode**.
+- Or open the **Sculpting** workspace (top tabs): the interface is already arranged for sculpting.
+
+In Sculpt Mode the cursor becomes a **brush circle**, and the Toolbar and Tool Settings switch to sculpt tools. Below the Viewport is the **Asset Shelf**: a row of brushes to pick from.
+
+<Figure src="images/sculpt-paint_sculpting_introduction_brush.jpg" caption="The brush circle follows the surface; the inner ring shows the strength." />
+
+<Callout type="warning" title="Apply Scale before sculpting">
+If the object was scaled in Object Mode, brushes behave unevenly. Go back to Object Mode, press <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**, then enter Sculpt Mode.
+</Callout>
+
+### The mesh needs enough density
+
+Brushes can only move vertices that exist. An 8-vertex cube can barely be sculpted. Lessons L7.4–L7.6 cover three ways to get enough detail: **Voxel Remesh**, **Dyntopo** and **Multiresolution**. In this lesson we use a mesh that is already dense.
+
+<Callout type="tip" title="Use a pen tablet">
+The manual recommends a **graphics tablet**: pen pressure can drive brush strength and size, which feels far more natural than a mouse.
+</Callout>
+
+## Try it
+
+1. New file ‣ **General**. Delete the cube and add a **Mesh ‣ UV Sphere**.
+2. In the **Adjust Last Operation** panel (bottom left) set **Segments** 128 and **Rings** 64 for a dense mesh.
+3. Open the **Sculpting** workspace (top tabs), or <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> ‣ **Sculpt Mode**.
+4. Pick the **Draw** brush in the Asset Shelf (or press <Kbd>V</Kbd>). Drag <Kbd>LMB</Kbd> over the sphere: the surface rises along the stroke.
+5. Hold <Kbd>Ctrl</Kbd> while dragging: the surface dents in.
+6. Hold <Kbd>Shift</Kbd> while dragging: that area is smoothed.
+7. Orbit with the middle mouse button as usual. <Kbd>Alt</Kbd> + <Kbd>MMB</Kbd> on a point of the surface makes it the orbit center.
+
+**Self-check:** you can draw a raised stroke and a dented stroke and smooth them away without changing modes.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What is the main difference between Sculpt Mode and Edit Mode?
+    <Option id="a">Sculpt Mode doesn't change the mesh shape</Option>
+    <Option id="b">Sculpt Mode changes whole areas with brushes instead of individual vertices</Option>
+    <Option id="c">Sculpt Mode is only for painting color</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Before sculpting an object that was scaled in Object Mode, what should you do?
+    <Option id="a">Ctrl + A ‣ Scale (Apply Scale)</Option>
+    <Option id="b">Switch to Workbench</Option>
+    <Option id="c">Delete its material</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which key do you hold while dragging to smooth temporarily?
+    <Option id="a">Ctrl</Option>
+    <Option id="b">Alt</Option>
+    <Option id="c">Shift</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Sculpting](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/index.html) and [The Brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/brush.html)
+- [Navigating in Paint Modes](https://docs.blender.org/manual/en/latest/sculpt_paint/navigation.html)
+- Next lesson: **L7.2** Brush control.

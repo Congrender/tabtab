@@ -1,0 +1,114 @@
+---
+id: L7.13
+module: M7
+lang: en
+title: "Brush textures, stencils and masks"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.12]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "RMB", action: "Stencil: move" }
+  - { keys: "Shift + RMB", action: "Stencil: scale (X/Y to constrain)" }
+  - { keys: "Ctrl + RMB", action: "Stencil: rotate (add Alt for the Texture Mask)" }
+  - { keys: "Ctrl + F", action: "Rotate the brush texture angle" }
+manualRefs:
+  - sculpt_paint/brush/texture.html
+  - sculpt_paint/texture_paint/tool_settings/mask.html
+  - sculpt_paint/texture_paint/tool_settings/options.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Add a **texture to the brush** to paint patterns, grime and stone grain; use a **Stencil** like a cut-out sheet laid over the model; and **protect** areas with Stencil Mask, Cavity Mask and Occlude.
+
+## Watch
+
+<Figure src="images/sculpt-paint_brush_texture_ui-example.jpg" caption="The brush Texture panel and a textured stroke." />
+
+## Understand
+
+### Texture and Texture Mask
+
+- **Texture**: in paint modes the texture is the stroke's **color source** (in Sculpt it controls **strength**).
+- **Texture Mask**: only controls the brush **strength**; the color is still the brush color.
+- Images or procedural textures both work. Load images into Blender ahead of time so you can pick them quickly in the popup.
+
+### Mapping: how the texture is applied
+
+| Mapping | Behavior | Good for |
+| --- | --- | --- |
+| **View Plane** | Projects from the current view | Projection painting |
+| **Area Plane** | Projects along the surface normal, no stretching on steep areas | A good default for most brushes |
+| **Tiled** | Repeats the texture fixed to the screen | Tileable images |
+| **3D** | Uses 3D vertex coordinates | Procedural textures (not for Texture Mask) |
+| **Random** | Random sample per dab | Natural, blotchy marks |
+| **Stencil** | A texture sheet on screen; you only paint inside it | **Stamping** patterns and decals |
+
+**Angle** (<Kbd>Ctrl</Kbd> + <Kbd>F</Kbd>) rotates the texture. **Rake**: the texture follows the stroke direction. **Random** angle: a new angle per dab.
+
+### Stencil
+
+A stencil shows as an overlay on the Viewport. Only what lies **inside** it gets painted.
+
+- <Kbd>RMB</Kbd>: move the stencil.
+- <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd>: scale (press <Kbd>X</Kbd> or <Kbd>Y</Kbd> to constrain to one axis).
+- <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>: rotate.
+- Add <Kbd>Alt</Kbd> to those to control the **Texture Mask** stencil.
+- **Image Aspect** restores the image's original ratio; **Reset Transform** puts the stencil back.
+
+### Protecting areas (Tool Settings ‣ Mask)
+
+<Figure src="images/sculpt-paint_texture-paint_tool-settings_mask_panel.png" caption="The Mask panel in Texture Paint." />
+
+- **Stencil Mask**: a black-and-white image used as a mask, painted with the **Mask** brush. Masked areas get no color. Has **Invert**.
+- **Cavity Mask**: masks automatically by cavities or bumps on the surface (vertex-based). Great for painting grime into crevices.
+
+### Options worth knowing
+
+- **Bleed**: extends paint a few pixels past UV island edges so seams don't show.
+- **Occlude**: only paints what is visible, not through the object.
+- **Backface Culling**: only paints front-facing faces.
+- **Quick Edit**: grabs the view, edit it in an external paint program (Krita, GIMP…), then **Apply** projects it back onto the object.
+
+## Try it
+
+1. Cube with a Base Color image, **Texture Paint** workspace, **Paint Hard** brush.
+2. Open the brush **Texture** panel and click **New**. In Properties ‣ Texture set Type to **Voronoi** (or **Clouds**).
+3. Set **Mapping = Area Plane** and paint: the stroke has grain. Try **Random**: blotchier.
+4. Switch to **Mapping = Stencil**. <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> to enlarge the stencil, <Kbd>RMB</Kbd> to place it over a face, <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> to tilt it. Paint across it: the pattern is stamped exactly where the stencil is.
+5. In **Mask**, enable **Cavity Mask** and paint a dark color on a sculpted model: the color only settles into the crevices.
+6. Save the image (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>).
+
+**Self-check:** you can stamp a pattern exactly where and at the angle you want with a Stencil.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Which Mapping acts like a cut-out sheet on the screen, painting only inside it?
+    <Option id="a">Tiled</Option>
+    <Option id="b">Area Plane</Option>
+    <Option id="c">Stencil</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    With a Stencil, which action rotates it?
+    <Option id="a">Shift + RMB</Option>
+    <Option id="b">Ctrl + RMB</Option>
+    <Option id="c">Alt + LMB</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which option spreads paint past UV island edges so seams don't show?
+    <Option id="a">Bleed</Option>
+    <Option id="b">Occlude</Option>
+    <Option id="c">Dither</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Texture & Texture Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/texture.html)
+- [Mask](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/tool_settings/mask.html), [Options](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/tool_settings/options.html)
+- Next lesson: **L7.14** Project: sculpt and paint a little monster.

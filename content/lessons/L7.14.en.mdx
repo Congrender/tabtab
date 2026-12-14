@@ -1,0 +1,117 @@
+---
+id: L7.14
+module: M7
+lang: en
+title: "Project: sculpt and paint a little monster"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 30 min
+prerequisites: [L7.4, L7.7, L7.9, L7.10]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Ctrl + J", action: "Object Mode: join shapes into one object" }
+  - { keys: "Ctrl + R", action: "Voxel Remesh" }
+  - { keys: "Alt + Q", action: "Transfer Sculpt Mode to the object under the cursor" }
+  - { keys: "Shift + RMB", action: "Place the Sculpt Pivot" }
+  - { keys: "Ctrl + X", action: "Color Filter: fill" }
+  - { keys: "F12", action: "Render image" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/adaptive.html
+  - sculpt_paint/sculpting/introduction/multiple_objects.html
+  - sculpt_paint/sculpting/brushes/brushes.html
+  - sculpt_paint/sculpting/introduction/painting.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Put all of Module 7 together into one piece: **a little monster** that stands, with horns, arms and eyes, **painted** and **rendered** to an image.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_joined_object_example.png" caption="Several shapes joined into one object; each part gets its own Face Set." />
+
+## Understand
+
+A common character sculpting workflow goes from **rough to refined**:
+
+| Step | Task | Tools | Review |
+| --- | --- | --- | --- |
+| 1 | Block out from primitives | Add mesh, <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>, Voxel Remesh | L7.4 |
+| 2 | Overall shape | Grab, Clay Strips, Snake Hook, X symmetry | L7.3–L7.4 |
+| 3 | Pose | Mask, Pivot, Rotate, Pose | L7.7, L7.9 |
+| 4 | Details | Crease, Pinch, Draw Sharp, finer remesh | L7.3–L7.5 |
+| 5 | Color | Color Filter, Paint, Cavity | L7.10 |
+| 6 | Material and render | Color Attribute node, 3 lights, Cycles | L5.3, L6.14 |
+
+<Callout type="tip" title="Eyes are separate objects">
+For perfectly round eyes, keep them as **separate objects** (UV Spheres), not joined to the body. Press <Kbd>Alt</Kbd> + <Kbd>Q</Kbd> over another object to transfer Sculpt Mode to it without going back to Object Mode.
+</Callout>
+
+## Try it
+
+**1. Block out (5 min)**
+
+1. New file, delete the Cube. Add a **UV Sphere** for the body, <Kbd>S</Kbd> <Kbd>Z</Kbd> to stretch it into an egg. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+2. Add two small **Spheres** as feet at the bottom and a thin **Cylinder** as an arm sticking out to the right (one side is enough). Apply Scale on each.
+3. Select all (body last so it is active), <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>. Put the Origin in the middle of the body, at X = 0.
+
+**2. Merge and shape (8 min)**
+
+4. Enter Sculpt Mode, turn on Symmetry **X**. Press <Kbd>R</Kbd> to pick a medium voxel size, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: the shapes become one. No left arm yet? Use **Symmetrize** (Direction **+X to −X** or the reverse, whichever matches your side).
+5. <Kbd>G</Kbd> to shape: round belly, slightly big head. <Kbd>C</Kbd> to build cheeks, belly and the backs of the hands.
+6. <Kbd>K</Kbd> to pull two horns from the head. If the mesh stretches, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> to remesh again.
+
+**3. Pose (4 min)**
+
+7. <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> to mask the whole body except one arm. <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> to place the pivot at the shoulder. Turn X symmetry off for a moment and use **Rotate** to raise the arm in a wave. <Kbd>Alt</Kbd> + <Kbd>M</Kbd> to clear the mask, turn X back on.
+
+**4. Details (5 min)**
+
+8. Lower the Voxel Size (<Kbd>R</Kbd>) and remesh one last time for a denser mesh.
+9. <Kbd>Shift</Kbd> + <Kbd>C</Kbd> to draw a smile and finger grooves. <Kbd>P</Kbd> to sharpen the lip edges and horn tips. <Kbd>S</Kbd> to clean up bumps.
+10. Add two small **UV Spheres** for eyes and set them in the sockets (carve the sockets first with Draw while holding <Kbd>Ctrl</Kbd>).
+
+**5. Color (5 min)**
+
+11. On the body: pick a main color, **Color Filter** ‣ **Fill**, <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd>. Use **Paint Soft** for a lighter belly, cream horns, pink cheeks. Hold <Kbd>Shift</Kbd> to blur the borders.
+12. Eyes: their own material, white Base Color, low Roughness. Make pupils with a smaller black sphere, or paint them in Vertex Paint.
+
+**6. Material and render (3 min)**
+
+13. Body material: **Color Attribute** node ‣ **Base Color**, Roughness around 0.5.
+14. Set up the camera and three Area lights as in L6.14, render with <Kbd>F12</Kbd>, save the image.
+
+**Self-check:**
+
+- The monster is symmetric, with horns, a waving arm, a mouth and eyes.
+- The colors show in the render with smooth borders.
+- No visibly stretched faces on the surface.
+
+<Callout type="note" title="Bonus: texture painting">
+To take it to a game: add **Multiresolution** on a retopologized mesh, bake a Normal map, then paint the Base Color with **Texture Paint** (L7.11–L7.13) using **Cavity Mask** to add grime in the crevices.
+</Callout>
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    You just joined the body, feet and arm with Ctrl + J. Which step turns them into one solid?
+    <Option id="a">Turn on Dyntopo</Option>
+    <Option id="b">Voxel Remesh (Ctrl + R)</Option>
+    <Option id="c">Add Multiresolution</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+Q">While sculpting the body, which key transfers Sculpt Mode to the eye under the cursor?</Question>
+  <Question kind="choice" answer="a">
+    Which order is right?
+    <Option id="a">Big forms, pose, details, color</Option>
+    <Option id="b">Details, big forms, color, pose</Option>
+    <Option id="c">Color, details, big forms, pose</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html), [Multiple Objects](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/multiple_objects.html)
+- [Mesh Sculpt Brush Assets](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/brushes.html), [Painting](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/painting.html)
+- Module 7 complete. Next up: **Module 8** animation.

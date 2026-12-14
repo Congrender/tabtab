@@ -1,0 +1,101 @@
+---
+id: L7.4
+module: M7
+lang: en
+title: "Symmetry and Voxel Remesh"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.3]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "R", action: "Set Voxel Size (drag over the grid overlay)" }
+  - { keys: "Ctrl + R", action: "Voxel Remesh: rebuild an even mesh" }
+manualRefs:
+  - sculpt_paint/sculpting/tool_settings/symmetry.html
+  - sculpt_paint/sculpting/tool_settings/remesh.html
+  - sculpt_paint/sculpting/introduction/adaptive.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Sculpt **one side, get both** with Symmetry, and use **Voxel Remesh** to rebuild an even mesh when it gets stretched or when you merge several shapes.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_voxel_merge.png" caption="Voxel Remesh merges overlapping shapes into one solid with even topology." />
+
+## Understand
+
+### Symmetry
+
+Found in the Viewport header (the butterfly icon) and in **Sidebar ‣ Tool ‣ Symmetry**.
+
+| Option | What it does |
+| --- | --- |
+| **Mirror X / Y / Z** | Strokes are mirrored across the object's local axes. Faces and creatures usually use **X** |
+| **Lock X / Y / Z** | Stops vertices from moving along that axis |
+| **Tiling** | Repeats strokes as a pattern along an axis |
+| **Radial X / Y / Z** | Repeats the stroke N times in 360° around an axis; good for flowers, gears, starfish |
+| **Symmetrize** | Copies one half to the other (pick a **Direction**, e.g. −X to +X) when the sides have drifted apart |
+
+<Callout type="warning" title="Axes are local">
+Mirror uses the object's **local** axes. If the object was rotated in Object Mode, the mirror plane rotates with it. To change axis directions, rotate the mesh in **Edit Mode**. The object's Origin should also sit in the middle of the model.
+</Callout>
+
+### Voxel Remesh
+
+Sculpting needs **enough vertices**, **evenly spread**. When you pull an area out with Grab or Snake Hook, faces stretch and the brush runs out of detail. Voxel Remesh rebuilds the whole mesh as even cells based on the object's **volume**.
+
+- <Kbd>R</Kbd>: shows a grid overlay to pick the **Voxel Size**. Moving the mouse toward the grid center makes cells smaller. Hold <Kbd>Shift</Kbd> for fine control.
+- <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: run the remesh.
+- Smaller Voxel Size means a denser mesh that keeps finer detail, but is heavier.
+
+Options in **Sidebar ‣ Tool ‣ Remesh**:
+
+- **Adaptivity**: fewer faces on flat areas (adds triangles). Above 0 it disables **Fix Poles**.
+- **Fix Poles**: tries to reduce poles for nicer flow, a bit slower.
+- **Preserve Volume / Paint Mask / Face Sets / Color Attributes**: keep the volume and reproject the mask, Face Sets and colors onto the new mesh.
+
+<Figure src="images/sculpt-paint_sculpt_voxel_grid.png" caption="Press R: the grid shows the voxel size before remeshing." />
+
+<Callout type="note" title="Limits">
+The object must be a **closed volume** (no holes larger than the Voxel Size). Remesh ignores modifiers and shape keys and **does not work with Multiresolution**. UVs and other data on the old mesh are lost.
+</Callout>
+
+**A typical blockout loop:** join a few primitives (spheres, cylinders) into one object, remesh to merge them, sculpt roughly, remesh again when the mesh stretches, repeat with a smaller Voxel Size.
+
+## Try it
+
+1. In Sculpt Mode, check that **X** in the Symmetry group of the header is on.
+2. Use Clay Strips on one cheek of the sphere: the other cheek grows too.
+3. Use Snake Hook to pull out a long horn, and turn on **Overlays ‣ Wireframe** to see the stretched faces.
+4. Press <Kbd>R</Kbd>, pick a medium cell size, <Kbd>LMB</Kbd>. Then <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: the mesh is even again.
+5. On a new sphere, set **Radial Z** = 6 and stroke with Draw: the stroke repeats 6 times around the axis.
+
+**Self-check:** after remeshing, the horn has even topology and you can keep sculpting on it.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+R">Which shortcut runs Voxel Remesh?</Question>
+  <Question kind="choice" answer="b">
+    The two sides of the face have drifted apart. What copies the left half to the right?
+    <Option id="a">Lock X</Option>
+    <Option id="b">Symmetrize</Option>
+    <Option id="c">Tiling</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    When does Voxel Remesh NOT work?
+    <Option id="a">The object is made of several overlapping shapes</Option>
+    <Option id="b">The mesh is stretched after using Snake Hook</Option>
+    <Option id="c">The object has a Multiresolution modifier</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Symmetry](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/symmetry.html)
+- [Remesh](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/remesh.html) and [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html)
+- Next lesson: **L7.5** Dyntopo: dynamic detail.

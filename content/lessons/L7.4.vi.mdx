@@ -1,0 +1,101 @@
+---
+id: L7.4
+module: M7
+lang: vi
+title: "Đối xứng và Voxel Remesh"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.3]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "R", action: "Đặt Voxel Size (kéo chuột trên lưới ô vuông)" }
+  - { keys: "Ctrl + R", action: "Voxel Remesh: dựng lại lưới đều" }
+manualRefs:
+  - sculpt_paint/sculpting/tool_settings/symmetry.html
+  - sculpt_paint/sculpting/tool_settings/remesh.html
+  - sculpt_paint/sculpting/introduction/adaptive.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Nặn **một bên, ra cả hai bên** bằng Symmetry, và dùng **Voxel Remesh** để làm lại lưới đều khi lưới bị giãn hoặc khi gộp nhiều khối.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_voxel_merge.png" caption="Voxel Remesh gộp các khối chồng lên nhau thành một khối liền, lưới đều." />
+
+## Hiểu
+
+### Symmetry (đối xứng)
+
+Nằm ở header của Viewport (biểu tượng cánh bướm) và **Sidebar ‣ Tool ‣ Symmetry**.
+
+| Tùy chọn | Làm gì |
+| --- | --- |
+| **Mirror X / Y / Z** | Nét cọ được lặp đối xứng qua trục cục bộ của vật. Mặt người, con vật thường bật **X** |
+| **Lock X / Y / Z** | Khóa không cho đỉnh di chuyển theo trục đó |
+| **Tiling** | Lặp nét cọ thành hoa văn theo trục |
+| **Radial X / Y / Z** | Lặp nét quanh trục N lần trong 360°, hợp cho hoa, bánh răng, sao biển |
+| **Symmetrize** | Chép một nửa sang nửa kia (chọn **Direction**, ví dụ −X sang +X) khi hai bên đã lệch nhau |
+
+<Callout type="warning" title="Trục là trục cục bộ">
+Mirror dùng trục **cục bộ** của vật. Nếu vật bị xoay trong Object Mode, mặt phẳng đối xứng xoay theo. Muốn đổi hướng trục, xoay lưới trong **Edit Mode**. Tâm vật (Origin) cũng nên nằm giữa mô hình.
+</Callout>
+
+### Voxel Remesh
+
+Sculpt cần **đủ đỉnh** và **đỉnh phân bố đều**. Khi kéo dài một vùng bằng Grab hay Snake Hook, các mặt bị giãn ra và cọ không còn đủ chi tiết. Voxel Remesh xây lại toàn bộ lưới thành các ô đều nhau dựa trên **thể tích** của vật.
+
+- <Kbd>R</Kbd>: hiện lưới ô vuông để chọn **Voxel Size**. Chuột gần tâm lưới thì ô nhỏ hơn. Giữ <Kbd>Shift</Kbd> để chỉnh tinh.
+- <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: thực hiện remesh.
+- Voxel Size càng nhỏ, lưới càng dày, giữ được chi tiết nhỏ hơn nhưng nặng máy hơn.
+
+Tùy chọn trong **Sidebar ‣ Tool ‣ Remesh**:
+
+- **Adaptivity**: giảm số mặt ở chỗ phẳng (tạo tam giác). Lớn hơn 0 thì tắt **Fix Poles**.
+- **Fix Poles**: cố giảm số pole để lưới chảy đẹp hơn, chậm hơn một chút.
+- **Preserve Volume / Paint Mask / Face Sets / Color Attributes**: giữ thể tích và chiếu lại mask, Face Sets, màu lên lưới mới.
+
+<Figure src="images/sculpt-paint_sculpt_voxel_grid.png" caption="Bấm R: lưới ô vuông cho thấy kích thước voxel trước khi remesh." />
+
+<Callout type="note" title="Giới hạn">
+Vật phải là **khối kín** (không lỗ thủng lớn hơn Voxel Size). Remesh bỏ qua modifier, shape key và **không dùng được với Multiresolution**. UV và dữ liệu khác trên lưới cũ sẽ mất.
+</Callout>
+
+**Quy trình dựng khối điển hình:** ghép vài khối cơ bản (cầu, trụ) thành một object, remesh để gộp, nặn thô, remesh lại khi lưới giãn, lặp lại với Voxel Size nhỏ dần.
+
+## Làm thử
+
+1. Trong Sculpt Mode, kiểm tra nút **X** trong nhóm Symmetry ở header đang bật.
+2. Dùng Clay Strips đắp một bên má quả cầu: má bên kia mọc theo.
+3. Dùng Snake Hook kéo dài một chiếc sừng thật dài, nhìn ở chế độ **Wireframe overlay** (Overlays ‣ Wireframe) thấy mặt bị giãn.
+4. Bấm <Kbd>R</Kbd>, chọn ô cỡ vừa, <Kbd>LMB</Kbd>. Rồi <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: lưới đều trở lại.
+5. Thử bật **Radial Z** = 6 trên một quả cầu mới, vẽ bằng Draw: nét lặp 6 lần quanh trục.
+
+**Tự kiểm tra:** sừng sau khi remesh có lưới đều, và bạn nặn tiếp được trên đó.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+R">Phím tắt thực hiện Voxel Remesh?</Question>
+  <Question kind="choice" answer="b">
+    Hai bên mặt đã lệch nhau sau một lúc nặn. Dùng gì để chép nửa trái sang nửa phải?
+    <Option id="a">Lock X</Option>
+    <Option id="b">Symmetrize</Option>
+    <Option id="c">Tiling</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Voxel Remesh KHÔNG dùng được trong trường hợp nào?
+    <Option id="a">Vật được ghép từ nhiều khối chồng lên nhau</Option>
+    <Option id="b">Lưới bị giãn sau khi dùng Snake Hook</Option>
+    <Option id="c">Vật đang có Multiresolution modifier</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Symmetry](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/symmetry.html)
+- [Remesh](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/remesh.html) và [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html)
+- Bài tiếp theo: **L7.5** Dyntopo: chi tiết động.

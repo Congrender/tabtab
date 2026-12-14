@@ -1,0 +1,98 @@
+---
+id: L7.10
+module: M7
+lang: vi
+title: "Tô màu theo đỉnh: Paint trong Sculpt và Vertex Paint"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.9]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Shift", action: "Giữ khi tô: làm nhòe màu" }
+  - { keys: "Shift + X", action: "Vertex Paint: lấy mẫu màu dưới con trỏ" }
+  - { keys: "Ctrl + X", action: "Vertex Paint: tô kín (Set Vertex Colors); Color Filter: tô kín bằng màu hiện tại" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/painting.html
+  - sculpt_paint/sculpting/brushes/paint.html
+  - sculpt_paint/vertex_paint/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tô màu **trực tiếp lên đỉnh** của lưới đã nặn, không cần UV, rồi đưa màu đó vào vật liệu để render.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_paint_example.png" caption="Tô màu ngay trong Sculpt Mode bằng cọ Paint." />
+
+## Hiểu
+
+### Color Attribute: màu lưu trên đỉnh
+
+Màu kiểu này được lưu trong một **Color Attribute** (trước đây gọi là Vertex Colors): mỗi đỉnh một màu, mặt ở giữa được pha trộn mượt. Vì vậy:
+
+- **Không cần UV**, rất hợp với lưới vừa nặn bằng Voxel Remesh.
+- Độ nét của màu **phụ thuộc số đỉnh**: lưới thưa thì màu nhòe. Lưới sculpt dày thì tô rất chi tiết.
+- Quản lý Color Attribute trong pop-over bảng màu ở giữa header, hoặc **Properties ‣ Data ‣ Color Attributes**.
+
+### Cách 1: tô ngay trong Sculpt Mode
+
+Sculpt Mode có sẵn công cụ tô, để bạn không phải đổi chế độ:
+
+- Cọ **Paint** (nhiều biến thể: Paint Hard, Paint Soft, Airbrush, Blend…) và cọ **Smear** (kéo nhòe màu như ngón tay).
+- Giữ <Kbd>Shift</Kbd>: làm nhòe màu trong bán kính cọ.
+- **Color Filter** (thanh công cụ): chỉnh màu cả lưới cùng lúc: **Fill**, **Hue**, **Saturation**, **Brightness**, **Contrast**… <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd> tô kín bằng màu hiện tại.
+- **Mask by Color**: bấm vào một màu để tạo mask từ vùng màu đó (rồi nặn riêng vùng đó).
+- Mask và Face Sets vẫn có tác dụng khi tô.
+
+<Callout type="note" title="Viewport tự đổi sang Attribute">
+Lần đầu dùng công cụ tô, Viewport Shading tự chuyển sang màu **Attribute** để bạn thấy màu đã tô. Muốn tự bật: Solid Shading ‣ Color ‣ **Attribute**.
+</Callout>
+
+### Cách 2: Vertex Paint Mode
+
+**Vertex Paint** là chế độ riêng (đổi trong menu Mode ở header) với các cọ Paint, **Blur**, **Average**, **Smear**.
+
+- <Kbd>Shift</Kbd> + <Kbd>X</Kbd>: lấy mẫu màu dưới con trỏ.
+- <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd>: **Set Vertex Colors**, tô kín Color Attribute bằng màu hiện tại.
+- Menu **Paint** có chỉnh Hue/Saturation/Value, Brightness/Contrast, Levels, Invert.
+
+### Đưa màu vào vật liệu
+
+Trong **Shader Editor**, thêm node **Color Attribute** (chọn đúng tên attribute), nối **Color** vào **Base Color** của Principled BSDF. Giờ EEVEE và Cycles render ra màu đã tô.
+
+## Làm thử
+
+1. Đầu quái vật trong Sculpt Mode. Chọn cọ **Paint Hard**, chọn màu xanh lá, Color Filter loại **Fill**, bấm <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd>: cả đầu thành xanh lá.
+2. Đổi màu vàng, dùng **Paint Soft** tô hai sừng. Giữ <Kbd>Shift</Kbd> tô qua chân sừng cho màu chuyển mượt.
+3. Chọn màu đỏ sẫm, tô trong miệng. Thử **Smear** kéo màu ra một chút.
+4. Chọn **Color Filter**, loại **Saturation**, kéo nhẹ sang phải: màu rực hơn.
+5. Mở Shader Editor, thêm node **Color Attribute**, nối vào **Base Color**. Bấm <Kbd>Z</Kbd> chọn Material Preview: màu hiện trong vật liệu.
+
+**Tự kiểm tra:** chú quái vật có màu, và màu hiện cả trong Material Preview.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Màu tô trong Sculpt Mode và Vertex Paint được lưu ở đâu?
+    <Option id="a">Một ảnh texture theo UV</Option>
+    <Option id="b">Một Color Attribute trên đỉnh</Option>
+    <Option id="c">Trong World</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Vì sao màu bị nhòe khi tô lên một khối lập phương 8 đỉnh?
+    <Option id="a">Màu lưu theo đỉnh, lưới quá thưa</Option>
+    <Option id="b">Thiếu UV</Option>
+    <Option id="c">Cọ quá nhỏ</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+X">Trong Vertex Paint, phím nào lấy mẫu màu dưới con trỏ?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Painting trong Sculpt Mode](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/painting.html), [Paint brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/paint.html), [Color Filter](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/color_filter.html)
+- [Vertex Paint](https://docs.blender.org/manual/en/latest/sculpt_paint/vertex_paint/introduction.html)
+- Bài tiếp theo: **L7.11** Texture Paint: chuẩn bị UV và ảnh.

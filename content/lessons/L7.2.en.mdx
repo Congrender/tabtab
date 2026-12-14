@@ -1,0 +1,99 @@
+---
+id: L7.2
+module: M7
+lang: en
+title: "Brush control: size, strength, invert, smooth"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.1]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "F", action: "Change brush size (move the mouse, then LMB)" }
+  - { keys: "Shift + F", action: "Change brush strength" }
+  - { keys: "[", action: "Shrink the brush (] to grow it)" }
+  - { keys: "Ctrl", action: "Hold while dragging: invert the brush (raise becomes dent)" }
+  - { keys: "Shift", action: "Hold while dragging: smooth temporarily" }
+  - { keys: "Shift + Space", action: "Brush popup" }
+manualRefs:
+  - sculpt_paint/brush/introduction.html
+  - sculpt_paint/brush/brush_settings.html
+  - sculpt_paint/brush/falloff.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Control the brush quickly with shortcuts: **size**, **strength**, **invert**, **smooth**, and understand how **Falloff** makes strokes soft or sharp.
+
+## Watch
+
+<Figure src="images/sculpt-paint_brush_introduction_brush-asset-shelf.png" caption="The Asset Shelf below the Viewport: click a brush to use it right away." />
+
+## Understand
+
+### Picking a brush
+
+Brushes in Blender are **assets** (reusable items), stored in the bundled **Essentials** library. Pick a brush from:
+
+- The **Asset Shelf** at the bottom of the Viewport.
+- <Kbd>Shift</Kbd> + <Kbd>Space</Kbd>: the brush popup at the mouse.
+- Each brush's own shortcut (lesson L7.3). Right-click a brush ‣ **Assign Shortcut** to add your own.
+
+### Five controls you'll use constantly
+
+| Control | Keys | Notes |
+| --- | --- | --- |
+| **Size** | <Kbd>F</Kbd>, or <Kbd>[</Kbd> <Kbd>]</Kbd> | Press F, move the mouse left/right, <Kbd>LMB</Kbd> to confirm. You can type a number |
+| **Strength** | <Kbd>Shift</Kbd> + <Kbd>F</Kbd> | For sculpt brushes, strength is how much each step of the stroke adds |
+| **Invert** | Hold <Kbd>Ctrl</Kbd> | Draw raise becomes dent, Inflate becomes Deflate… |
+| **Smooth** | Hold <Kbd>Shift</Kbd> | Temporarily uses the Smooth brush; release to return |
+| **Cancel** while adjusting with F | <Kbd>RMB</Kbd> or <Kbd>Esc</Kbd> | Restores the old value |
+
+The **Direction** setting in Tool Settings (**Add** / **Subtract**) sets the brush's default direction.
+
+**Size** is measured in screen pixels by default (**View**): zoom in and the brush gets "smaller" relative to the object. Set **Size Unit** = **Scene** to keep a real-world size regardless of zoom.
+
+### Falloff: soft or sharp strokes
+
+**Falloff** is the curve that reduces strength from the brush center to its edge.
+
+<BeforeAfter
+  before="images/sculpt-paint_brush_falloff_smooth.png"
+  after="images/sculpt-paint_brush_falloff_sharp.png"
+  caption="Before: Smooth falloff, a soft rounded stroke. After: Sharp falloff, a pointed stroke focused at the center." />
+
+Pick a **preset** in the **Falloff** panel (Smooth, Sphere, Root, Sharp, Linear, Constant…) or draw your own curve.
+
+<Callout type="warning" title="Brush tweaks are temporary">
+Changes to a brush asset's settings are **lost when Blender closes**. To keep them: **Save Changes to Asset**, or **Duplicate Asset** to make your own brush.
+</Callout>
+
+## Try it
+
+1. Use the dense sphere from L7.1 with the **Draw** brush.
+2. Press <Kbd>F</Kbd>, drag until the brush is half the sphere's size, <Kbd>LMB</Kbd>. Draw a stroke. Press <Kbd>[</Kbd> a few times for a small brush and draw thin strokes.
+3. <Kbd>Shift</Kbd> + <Kbd>F</Kbd>, lower strength to about 0.2. Draw: the stroke barely rises. Raise to 1: it rises strongly.
+4. Hold <Kbd>Ctrl</Kbd> to dent, hold <Kbd>Shift</Kbd> to smooth it back.
+5. Open the **Falloff** panel, pick the **Sharp** preset and draw a stroke; pick **Constant** and draw another. Compare their edges.
+
+**Self-check:** you can change brush size and strength without touching the properties panels.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="F">Which key changes the brush size?</Question>
+  <Question kind="keys" answer="Shift+F">Which keys change the brush strength?</Question>
+  <Question kind="choice" answer="b">
+    You tweaked the Draw brush's Strength, and the next day it's back to default. Why?
+    <Option id="a">Blender has a bug</Option>
+    <Option id="b">Brush tweaks are temporary; use Save Changes to Asset or Duplicate Asset</Option>
+    <Option id="c">You must enable Dyntopo</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Brushes Introduction](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/introduction.html): the Asset Shelf, assigning shortcuts.
+- [Brush Settings](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/brush_settings.html) and [Falloff](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/falloff.html)
+- Next lesson: **L7.3** The essential brushes.

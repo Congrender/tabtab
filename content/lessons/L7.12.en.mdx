@@ -1,0 +1,97 @@
+---
+id: L7.12
+module: M7
+lang: en
+title: "Texture paint brushes and strokes"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.11]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "X", action: "Swap primary and secondary colors" }
+  - { keys: "Ctrl", action: "Hold while painting: use the secondary color" }
+  - { keys: "Shift + X", action: "Sample the color under the cursor" }
+  - { keys: "Alt + E", action: "Pick a Stroke Method" }
+  - { keys: "Shift + S", action: "Enable Stabilize Stroke" }
+  - { keys: "Ctrl + LMB", action: "Clone brush (3D): set the source point" }
+manualRefs:
+  - sculpt_paint/texture_paint/brushes.html
+  - sculpt_paint/brush/stroke.html
+  - sculpt_paint/brush/brush_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the right **brush type** for textures (paint, erase, blur, smear, clone, fill) and choose a **Stroke Method** for straight lines, curves, dashed lines and steady strokes.
+
+## Watch
+
+<Figure src="images/sculpt-paint_brush_stroke_stroke-panel.png" caption="The Stroke panel: Stroke Method and stroke options." />
+
+## Understand
+
+### Texture brush types
+
+| Brush Type | Essentials brushes | What it does |
+| --- | --- | --- |
+| **Draw** | Paint Hard/Soft (with Pressure), Erase Hard/Soft, Paint/Erase Pixel Art | Paints color or erases to transparent |
+| **Soften** | Blur | Blurs (or set Direction to **Sharpen** to sharpen) |
+| **Smear** | Smear | Drags colors in the direction of the mouse |
+| **Clone** | Clone | Copies color from elsewhere. 3D: <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> sets the source. 2D: drag the source image with <Kbd>RMB</Kbd> |
+| **Fill** | Fill | Fills areas of similar color, or drag to fill a gradient |
+
+### Primary and secondary colors
+
+Each brush has a **Primary Color** and a **Secondary Color**. Hold <Kbd>Ctrl</Kbd> while painting to use the secondary color, press <Kbd>X</Kbd> to swap them. <Kbd>Shift</Kbd> + <Kbd>X</Kbd> samples a color right off the model. You can also use a **Gradient** as the color source and **Randomize Color** for more natural strokes.
+
+### Stroke Method (<Kbd>Alt</Kbd> + <Kbd>E</Kbd>)
+
+| Method | Behavior |
+| --- | --- |
+| **Space** | A series of dots spaced by **Spacing** (the common default) |
+| **Dots** | One dab per mouse move: slower strokes build up more |
+| **Drag Dot** | A single dab you drag into place |
+| **Airbrush** | Keeps spraying while the button is held, by **Rate** |
+| **Anchored** | One dab; drag to resize it (patterns, decals) |
+| **Line** | Drag to draw a straight line. Hold <Kbd>Alt</Kbd> for 45° steps |
+| **Curve** | Paint along a Bézier curve (<Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> adds points, <Kbd>Enter</Kbd> paints) |
+
+Useful stroke options:
+
+- **Dash Ratio / Dash Length**: dashed lines, like stitches.
+- **Jitter**: jitters each dab's position for a natural, rough stroke.
+- **Stabilize Stroke** (<Kbd>Shift</Kbd> + <Kbd>S</Kbd>): the stroke lags behind the cursor and is smoothed, great with a mouse.
+
+**Falloff** (lesson L7.2) still decides whether the stroke is soft or hard.
+
+## Try it
+
+1. Open the cube with the Base Color image from the previous lesson, in the **Texture Paint** workspace.
+2. Pick the **Fill** brush, a light blue, and click the cube: the face is filled.
+3. Pick **Paint Hard**, <Kbd>Alt</Kbd> + <Kbd>E</Kbd> ‣ **Line**, draw a few straight stripes. Hold <Kbd>Alt</Kbd> to snap the angle.
+4. Set the Stroke Method back to **Space**, set **Dash Ratio** to about 0.5: draw a dashed stitch line.
+5. Pick the **Clone** brush, <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> on a stripe to set the source, then paint elsewhere: the stripe is copied.
+6. Pick **Blur** and soften one stripe edge. Remember **Image ‣ Save** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>).
+
+**Self-check:** the cube has a base color, straight stripes, a stitch line and a cloned area.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+E">Which key opens the Stroke Method list?</Question>
+  <Question kind="choice" answer="b">
+    To paint a perfectly straight line with a texture brush, which Stroke Method do you use?
+    <Option id="a">Airbrush</Option>
+    <Option id="b">Line</Option>
+    <Option id="c">Dots</Option>
+  </Question>
+  <Question kind="keys" answer="X">Which key swaps the primary and secondary colors?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Texture Paint Brushes](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/brushes.html)
+- [Stroke](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/stroke.html), [Brush Settings: Color](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/brush_settings.html)
+- Next lesson: **L7.13** Brush textures, stencils and masks.

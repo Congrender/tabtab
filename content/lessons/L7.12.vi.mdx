@@ -1,0 +1,97 @@
+---
+id: L7.12
+module: M7
+lang: vi
+title: "Cọ vẽ texture và Stroke"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.11]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "X", action: "Đổi màu chính và màu phụ" }
+  - { keys: "Ctrl", action: "Giữ khi vẽ: dùng màu phụ" }
+  - { keys: "Shift + X", action: "Lấy mẫu màu dưới con trỏ" }
+  - { keys: "Alt + E", action: "Chọn Stroke Method" }
+  - { keys: "Shift + S", action: "Bật Stabilize Stroke" }
+  - { keys: "Ctrl + LMB", action: "Cọ Clone (3D): đặt điểm nguồn" }
+manualRefs:
+  - sculpt_paint/texture_paint/brushes.html
+  - sculpt_paint/brush/stroke.html
+  - sculpt_paint/brush/brush_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng đúng **loại cọ** cho texture (vẽ, xóa, làm mờ, nhòe, nhân bản, tô kín) và chọn **kiểu nét** (Stroke Method) để vẽ đường thẳng, đường cong, nét chấm, nét đều tay.
+
+## Xem
+
+<Figure src="images/sculpt-paint_brush_stroke_stroke-panel.png" caption="Bảng Stroke: chọn Stroke Method và các tùy chọn nét." />
+
+## Hiểu
+
+### Các loại cọ texture
+
+| Loại (Brush Type) | Cọ trong Essentials | Làm gì |
+| --- | --- | --- |
+| **Draw** | Paint Hard/Soft (có Pressure), Erase Hard/Soft, Paint/Erase Pixel Art | Vẽ màu hoặc xóa về trong suốt |
+| **Soften** | Blur | Làm mờ (hoặc đổi Direction sang **Sharpen** để làm nét) |
+| **Smear** | Smear | Kéo nhòe màu theo hướng chuột |
+| **Clone** | Clone | Chép màu từ chỗ khác. 3D: <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> đặt điểm nguồn. 2D: kéo ảnh nguồn bằng <Kbd>RMB</Kbd> |
+| **Fill** | Fill | Tô kín vùng màu giống nhau, hoặc kéo để tô gradient |
+
+### Màu chính và màu phụ
+
+Mỗi cọ có **Primary Color** và **Secondary Color**. Giữ <Kbd>Ctrl</Kbd> khi vẽ để dùng tạm màu phụ, bấm <Kbd>X</Kbd> để đổi chỗ hai màu. <Kbd>Shift</Kbd> + <Kbd>X</Kbd> lấy mẫu màu ngay trên mô hình. Có thể dùng **Gradient** làm nguồn màu và **Randomize Color** để nét tự nhiên hơn.
+
+### Stroke Method (<Kbd>Alt</Kbd> + <Kbd>E</Kbd>)
+
+| Kiểu | Hành vi |
+| --- | --- |
+| **Space** | Chuỗi chấm cách đều theo **Spacing** (mặc định phổ biến) |
+| **Dots** | Một chấm mỗi lần chuột di chuyển: đi chậm thì đậm hơn |
+| **Drag Dot** | Chỉ một chấm, kéo để đặt vị trí |
+| **Airbrush** | Phun liên tục khi giữ chuột, theo **Rate** |
+| **Anchored** | Một chấm, kéo để đổi kích thước (vẽ hoa văn, decal) |
+| **Line** | Kéo để kẻ đường thẳng. Giữ <Kbd>Alt</Kbd> khóa góc 45° |
+| **Curve** | Vẽ theo đường cong Bézier (<Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> thêm điểm, <Kbd>Enter</Kbd> để vẽ) |
+
+Tùy chọn nét hữu ích:
+
+- **Dash Ratio / Dash Length**: nét đứt, như đường chỉ may.
+- **Jitter**: rung vị trí từng chấm, cho nét lởm chởm tự nhiên.
+- **Stabilize Stroke** (<Kbd>Shift</Kbd> + <Kbd>S</Kbd>): nét đi trễ sau con trỏ và được làm mượt, hợp khi vẽ bằng chuột.
+
+**Falloff** (bài L7.2) vẫn quyết định nét mềm hay cứng.
+
+## Làm thử
+
+1. Mở khối lập phương có ảnh Base Color ở bài trước, workspace **Texture Paint**.
+2. Chọn cọ **Fill**, màu xanh dương nhạt, bấm vào khối: cả mặt được tô kín.
+3. Chọn **Paint Hard**, <Kbd>Alt</Kbd> + <Kbd>E</Kbd> ‣ **Line**, kẻ vài sọc thẳng. Giữ <Kbd>Alt</Kbd> để sọc thẳng góc.
+4. Đổi Stroke Method về **Space**, đặt **Dash Ratio** khoảng 0.5: vẽ một đường chỉ may đứt quãng.
+5. Chọn cọ **Clone**, <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> lên một sọc để đặt nguồn, rồi vẽ ở chỗ khác: sọc được chép sang.
+6. Chọn **Blur**, làm mờ một mép sọc. Nhớ **Image ‣ Save** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>).
+
+**Tự kiểm tra:** khối có nền, sọc thẳng, đường chỉ may và một vùng được chép.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+E">Phím nào mở danh sách Stroke Method?</Question>
+  <Question kind="choice" answer="b">
+    Muốn kẻ đường thẳng tuyệt đối bằng cọ texture, chọn Stroke Method nào?
+    <Option id="a">Airbrush</Option>
+    <Option id="b">Line</Option>
+    <Option id="c">Dots</Option>
+  </Question>
+  <Question kind="keys" answer="X">Phím nào đổi màu chính và màu phụ?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Texture Paint Brushes](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/brushes.html)
+- [Stroke](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/stroke.html), [Brush Settings: Color](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/brush_settings.html)
+- Bài tiếp theo: **L7.13** Texture cho cọ, Stencil và Mask.
