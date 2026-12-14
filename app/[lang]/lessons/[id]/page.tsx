@@ -13,7 +13,7 @@ import Kbd, { ShortcutText } from "@/components/Kbd";
 import Figure from "@/components/mdx/Figure";
 import BeforeAfter from "@/components/mdx/BeforeAfter";
 import Callout from "@/components/mdx/Callout";
-import Demo from "@/components/mdx/Demo";
+import Sandbox from "@/components/sandbox/Sandbox";
 import { Quiz, Question, Option } from "@/components/mdx/Quiz";
 import LessonActions from "@/components/LessonActions";
 import TrackVisit from "@/components/TrackVisit";
@@ -64,8 +64,9 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
         Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
         Question,
         Option,
-        NavDemo: () => <Demo lang={lang} name="NavDemo" />,
-        GRSDemo: () => <Demo lang={lang} name="GRSDemo" />,
+        NavDemo: () => <Sandbox lang={lang} name="NavDemo" />,
+        GRSDemo: () => <Sandbox lang={lang} name="GRSDemo" />,
+        SubdivDemo: () => <Sandbox lang={lang} name="SubdivDemo" />,
       },
     });
     content = compiled.content;

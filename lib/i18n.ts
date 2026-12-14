@@ -42,7 +42,6 @@ const dict = {
   },
   shortcuts_in_lesson: { vi: "Phím tắt trong bài", en: "Shortcuts in this lesson" },
   prerequisites: { vi: "Nên học trước", en: "Learn first" },
-  sandbox_soon: { vi: "Sandbox 3D tương tác sẽ có ở bản 1.0.", en: "The interactive 3D sandbox arrives in version 1.0." },
   quiz_check: { vi: "Kiểm tra", en: "Check" },
   quiz_correct: { vi: "Chính xác!", en: "Correct!" },
   quiz_wrong: { vi: "Chưa đúng, thử lại nhé.", en: "Not quite, try again." },
