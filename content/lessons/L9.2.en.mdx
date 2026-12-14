@@ -1,0 +1,100 @@
+---
+id: L9.2
+module: M9
+lang: en
+title: "Adding and extruding bones in Edit Mode"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.1]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Edit Mode: add a new bone" }
+  - { keys: "E", action: "Extrude: grow a new bone from the selected tip" }
+  - { keys: "Shift + E", action: "Mirror extrude (needs X-Axis Mirror on)" }
+  - { keys: "F", action: "Fill Between Joints: create a bone between two joints" }
+  - { keys: "Shift + N", action: "Recalculate Roll: recompute the roll around the bone's axis" }
+  - { keys: "Shift + D", action: "Duplicate selected bones" }
+  - { keys: "X", action: "Delete selected bones" }
+manualRefs:
+  - animation/armatures/bones/add_bones.html
+  - animation/armatures/bones/editing/extrude.html
+  - animation/armatures/bones/editing/fill_between_joints.html
+  - animation/armatures/bones/editing/bone_roll.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Build a chain of bones with **Add**, **Extrude** and **Fill Between Joints**, and learn what **bone roll** is so bones rotate the right way when you pose them.
+
+## Watch
+
+<Figure src="images/animation_armatures_bones_editing_extrude_example-1.png" caption="An armature in Edit Mode: three orange bone tips are selected, ready to Extrude." />
+
+## Understand
+
+In Edit Mode the bone tools are a lot like mesh editing. Remember: a bone's **root** and **tip** behave like **vertices**, and the bone itself like an **edge**.
+
+### Adding bones
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> adds a new bone. By default it is 1 unit long, points up the Z axis, has its **root at the 3D cursor**, has no parent, and has **Deform** on.
+
+<Figure src="images/animation_armatures_add_bone_redo_panel.png" caption="The Add Bone panel: name, space, alignment, length and Deform." />
+
+In the redo panel you can change **Name**, **Space** (Object or World), **Align** (Up, Axes, 3D Cursor, Viewport), **Length** and **Deform**.
+
+### Extrude: the fastest way to build
+
+<Kbd>E</Kbd> creates a new bone **from each selected tip**. The new bone is a **child** of the bone that owned the tip and is **connected** to it. After extruding only the new bone's tip is selected, so you drag it anywhere. To build an arm: one bone, then <Kbd>E</Kbd> twice for upper arm, forearm, hand.
+
+- <Kbd>E</Kbd> <Kbd>R</Kbd> or <Kbd>E</Kbd> <Kbd>S</Kbd> extrude with rotation or scaling, and you can lock to an axis as with meshes.
+- <Kbd>Shift</Kbd> + <Kbd>E</Kbd> is **mirror extrude**. With **X-Axis Mirror** on (Sidebar ‣ Tool ‣ Options) it creates `.L` and `.R` bones together, symmetric across X.
+
+### Fill Between Joints
+
+Select two joints and press <Kbd>F</Kbd>: Blender makes **one bone connecting them**, just like creating an edge between two vertices. With one root and one tip selected, the new bone attaches to that tip and is parented and connected to the bone that owns it.
+
+### Other editing tools
+
+- <Kbd>G</Kbd>, <Kbd>R</Kbd>, <Kbd>S</Kbd> move, rotate, scale as usual. **Connected** bones always keep the parent's tip joined to the child's root.
+- <Kbd>Shift</Kbd> + <Kbd>D</Kbd> duplicates, <Kbd>X</Kbd> deletes (children of a deleted bone get re-parented to its parent, but no longer connected).
+- **Subdivide** (Armature menu) splits one bone into several connected bones. **Switch Direction** (<Kbd>Alt</Kbd> + <Kbd>F</Kbd>) swaps root and tip. **Split** (<Kbd>Y</Kbd>) detaches bones from their chain.
+
+### Bone roll: rotation around the bone itself
+
+**Roll** is the bone's rotation around its own **length**. It decides where the bone's X and Z axes point, so it affects whether rotating on a local axis in Pose Mode bends an elbow the right way. Use <Kbd>Shift</Kbd> + <Kbd>N</Kbd> (**Recalculate Roll**) to recompute roll from a global axis, local axis, the active bone, the view, or the 3D cursor. **Flip Axis** reverses the result by 180°.
+
+## Try it
+
+1. New armature (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Armature ‣ Single Bone). Front view (<Kbd>Numpad 1</Kbd>), enter **Edit Mode**.
+2. Select the bone tip, <Kbd>E</Kbd> and drag right, <Kbd>Enter</Kbd>. Repeat twice for a horizontal chain of three bones. Press <Kbd>Shift</Kbd> + <Kbd>A</Kbd> to add a loose bone and move it elsewhere.
+3. Select the third bone's tip and the loose bone's root (<Kbd>Shift</Kbd>-click), press <Kbd>F</Kbd>: one bone now joins them.
+4. Select all (<Kbd>A</Kbd>), <Kbd>Shift</Kbd> + <Kbd>N</Kbd> ‣ **Global ‣ -Z Axis**. Turn on Armature ‣ Viewport Display ‣ **Axes** to see every bone's Z axis face the same way.
+5. Press <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> a few times, then try <Kbd>Shift</Kbd> + <Kbd>D</Kbd> to duplicate the chain and <Kbd>X</Kbd> to delete.
+
+**Self-check:** you have a connected chain of three bones, all with the same roll.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="E">Which key grows a new bone from the selected tip?</Question>
+  <Question kind="choice" answer="a">
+    Where is the root of a bone added with Shift + A placed by default?
+    <Option id="a">At the 3D cursor</Option>
+    <Option id="b">At the world origin</Option>
+    <Option id="c">At the center of the selected object</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What is bone roll?
+    <Option id="a">The length of the bone</Option>
+    <Option id="b">The number of Bendy Bone segments</Option>
+    <Option id="c">The bone's rotation around its own length</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Adding Bones](https://docs.blender.org/manual/en/latest/animation/armatures/bones/add_bones.html), [Extrude](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/extrude.html)
+- [Fill Between Joints](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/fill_between_joints.html), [Bone Roll](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/bone_roll.html)
+- Next lesson: **L9.3** Bone chains, parenting, naming and Symmetrize.

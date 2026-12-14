@@ -1,0 +1,93 @@
+---
+id: L9.6
+module: M9
+lang: vi
+title: "Skinning: gắn mesh vào xương"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.5]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Chọn mesh rồi armature (active), mở menu Set Parent To ‣ Armature Deform" }
+manualRefs:
+  - animation/armatures/skinning/introduction.html
+  - animation/armatures/skinning/parenting.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gắn một mesh vào armature để xương **kéo biến dạng** mesh: dùng **Armature Deform** với **Empty Groups**, **Automatic Weights** hoặc **Envelope Weights**, và hiểu cái gì thực sự được tạo ra khi bạn bấm <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>.
+
+## Xem
+
+<Figure src="images/animation_armatures_skinning_introduction_example.png" caption="Một mesh người đã được skin vào armature (các xương xanh nằm bên trong)." />
+
+## Hiểu
+
+Có một bộ xương tốt chưa đủ: bạn muốn "thịt" của nhân vật chuyển động theo. Việc gắn mesh vào armature gọi là **skinning**. Blender có hai cách:
+
+1. **Parent / Constraint object vào xương**: object con đi theo xương đúng như quan hệ cha con thường, nhưng **không bị biến dạng**. Hợp cho vật cứng như thanh kiếm cầm trong tay, đồng hồ trên cổ tay.
+2. **Armature Modifier + Vertex Group**: xương **kéo từng đỉnh** của mesh, đây là cách duy nhất làm biến dạng thật. Cách này mạnh và phức tạp hơn, và là nội dung của bài này.
+
+### Armature Deform: thiết lập bằng <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>
+
+1. Ở **Object Mode**, chọn **mesh** trước, chọn **armature sau cùng** (active).
+2. <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ chọn một kiểu **Armature Deform**.
+
+Kết quả: armature là **cha** của mesh, mesh có thêm **Armature Modifier** với ô Object trỏ về armature. Ba kiểu khác nhau ở **cách tạo weight**:
+
+<Figure src="images/animation_armatures_skinning_parenting_bone-empty-groups.png" caption="With Empty Groups: mesh có sẵn các vertex group trùng tên xương, nhưng còn rỗng." />
+
+- **With Empty Groups**: tạo **vertex group rỗng**, mỗi nhóm trùng tên một xương biến dạng. Bạn tự gán đỉnh và weight (L9.7, L9.8). Dùng khi bạn đã có sẵn vertex group.
+- **With Automatic Weights**: tạo nhóm **và tự tính weight** theo khoảng cách đỉnh tới xương (thuật toán "bone heat"). Dễ nhất, và thường là bước khởi đầu tốt. Nhưng với mesh phức tạp, các xương có thể "tranh" nhau đỉnh, khiến một phần mesh biến dạng sai khi tạo dáng. Khi đó bạn phải sửa weight bằng tay.
+- **With Envelope Weights**: tính weight theo **vùng ảnh hưởng (envelope)** của xương. Đỉnh thêm vào sau hoặc envelope sửa sau sẽ **không** tự cập nhật, phải parent lại.
+
+<Figure src="images/animation_armatures_skinning_parenting_envelope-influence.png" caption="Envelope: vùng sáng quanh mỗi xương là vùng xương đó ảnh hưởng đến mesh." />
+
+<Callout type="warning" title="Vertex group trùng tên bị ghi đè">
+Nếu mesh đã có vertex group trùng tên với xương, **Automatic Weights** và **Envelope Weights** sẽ **ghi đè** chúng hoàn toàn. Nếu bạn đã tô weight kỹ, hãy chọn **With Empty Groups** để giữ nguyên.
+</Callout>
+
+Chỉ **xương có Deform bật** mới được tạo vertex group. Xương điều khiển (Deform tắt) sẽ không có nhóm.
+
+## Làm thử
+
+1. Thêm **Cylinder** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>), vào Edit Mode, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> cắt 5 vòng ngang để có đủ đỉnh uốn. Cho cao 3 đơn vị.
+2. Thêm armature: chuỗi ba xương dọc, nằm trong ống (L9.2). Bật **Viewport Display ‣ In Front** (L9.4).
+3. Ở Object Mode chọn Cylinder, rồi <Kbd>Shift</Kbd> + chọn Armature. <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **With Automatic Weights**.
+4. Chọn Cylinder, mở **Object Data ‣ Vertex Groups**: có ba nhóm tên xương. Tab **Modifiers** có **Armature**.
+5. Chọn armature, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> vào Pose Mode, xoay xương giữa: ống uốn cong theo.
+6. Hoàn tác (<Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>) và thử lại với **With Empty Groups**: xương xoay mà mesh đứng yên vì chưa có weight.
+
+**Tự kiểm tra:** bạn giải thích được vì sao Empty Groups không uốn gì cả, còn Automatic Weights thì có.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Trước khi bấm Ctrl + P, thứ tự chọn nào đúng cho Armature Deform?
+    <Option id="a">Armature trước, mesh sau cùng</Option>
+    <Option id="b">Mesh trước, armature sau cùng (active)</Option>
+    <Option id="c">Chỉ cần chọn mesh</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    With Empty Groups tạo ra gì?
+    <Option id="a">Vertex group đã có weight tự động</Option>
+    <Option id="b">Một armature rỗng</Option>
+    <Option id="c">Vertex group trùng tên xương biến dạng nhưng chưa gán đỉnh nào</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bạn đã tô weight kỹ và muốn parent lại mà không mất weight. Chọn kiểu nào?
+    <Option id="a">With Empty Groups</Option>
+    <Option id="b">With Automatic Weights</Option>
+    <Option id="c">With Envelope Weights</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Skinning: giới thiệu](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/introduction.html)
+- [Armature Deform Parent](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html)
+- Bài tiếp theo: **L9.7** Vertex Group: nhóm đỉnh có trọng số.

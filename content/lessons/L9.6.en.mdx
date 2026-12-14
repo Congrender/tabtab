@@ -1,0 +1,93 @@
+---
+id: L9.6
+module: M9
+lang: en
+title: "Skinning: attaching a mesh to bones"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.5]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Select mesh then armature (active), open Set Parent To ‣ Armature Deform" }
+manualRefs:
+  - animation/armatures/skinning/introduction.html
+  - animation/armatures/skinning/parenting.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Attach a mesh to an armature so bones **deform** it: use **Armature Deform** with **Empty Groups**, **Automatic Weights** or **Envelope Weights**, and understand what actually gets created when you press <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>.
+
+## Watch
+
+<Figure src="images/animation_armatures_skinning_introduction_example.png" caption="A human mesh skinned to an armature (the blue bones sit inside it)." />
+
+## Understand
+
+A good skeleton isn't the goal on its own: you want the character's "flesh" to move with it. Attaching a mesh to an armature is called **skinning**. Blender has two ways:
+
+1. **Parent / Constrain an object to a bone**: the child object follows the bone just like ordinary parenting, but is **never deformed**. Good for rigid things like a sword held in a hand or a watch on a wrist.
+2. **Armature Modifier + Vertex Groups**: bones **pull individual vertices**, the only way to truly deform geometry. More powerful and more complex, and the subject of this lesson.
+
+### Armature Deform: set up with <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>
+
+1. In **Object Mode** select the **mesh** first, the **armature last** (active).
+2. <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ pick an **Armature Deform** variant.
+
+Result: the armature becomes the mesh's **parent**, and the mesh gains an **Armature Modifier** whose Object field points to the armature. The three variants differ in **how weights are made**:
+
+<Figure src="images/animation_armatures_skinning_parenting_bone-empty-groups.png" caption="With Empty Groups: the mesh gets vertex groups named after the bones, but they're empty." />
+
+- **With Empty Groups**: creates **empty vertex groups**, one per deforming bone, named after it. You assign vertices and weights yourself (L9.7, L9.8). Use it when you already have your vertex groups.
+- **With Automatic Weights**: creates the groups **and computes weights** from each vertex's distance to the bones (the "bone heat" algorithm). Easiest, and usually a good starting point. But on complex meshes bones can "fight" over vertices, so parts of the mesh deform wrongly when posed. Then you must fix weights by hand.
+- **With Envelope Weights**: computes weights from each bone's **envelope** influence volume. Vertices added later or envelopes edited later are **not** picked up; you must parent again.
+
+<Figure src="images/animation_armatures_skinning_parenting_envelope-influence.png" caption="Envelopes: the lighter volume around each bone is where that bone influences the mesh." />
+
+<Callout type="warning" title="Same-named vertex groups get overwritten">
+If the mesh already has vertex groups named like the bones, **Automatic Weights** and **Envelope Weights** **overwrite** them completely. If you've carefully painted weights, choose **With Empty Groups** to keep them.
+</Callout>
+
+Only bones with **Deform enabled** get vertex groups. Control bones (Deform off) get none.
+
+## Try it
+
+1. Add a **Cylinder** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>), enter Edit Mode, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> to add 5 horizontal loops so it has vertices to bend. Make it 3 units tall.
+2. Add an armature: a vertical chain of three bones inside the tube (L9.2). Enable **Viewport Display ‣ In Front** (L9.4).
+3. In Object Mode select the Cylinder, then <Kbd>Shift</Kbd>-select the Armature. <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **With Automatic Weights**.
+4. Select the Cylinder, open **Object Data ‣ Vertex Groups**: three groups named after the bones. The **Modifiers** tab has an **Armature** modifier.
+5. Select the armature, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> into Pose Mode, rotate the middle bone: the tube bends with it.
+6. Undo (<Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>) and retry with **With Empty Groups**: the bone turns but the mesh stays still because there are no weights yet.
+
+**Self-check:** you can explain why Empty Groups bends nothing while Automatic Weights does.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Before pressing Ctrl + P, which selection order is right for Armature Deform?
+    <Option id="a">Armature first, mesh last</Option>
+    <Option id="b">Mesh first, armature last (active)</Option>
+    <Option id="c">Only the mesh needs to be selected</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does With Empty Groups create?
+    <Option id="a">Vertex groups with automatic weights</Option>
+    <Option id="b">An empty armature</Option>
+    <Option id="c">Vertex groups named after deforming bones, with no vertices assigned</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    You've painted weights carefully and want to re-parent without losing them. Which variant?
+    <Option id="a">With Empty Groups</Option>
+    <Option id="b">With Automatic Weights</Option>
+    <Option id="c">With Envelope Weights</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Skinning: introduction](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/introduction.html)
+- [Armature Deform Parent](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html)
+- Next lesson: **L9.7** Vertex Groups: vertex sets with weights.

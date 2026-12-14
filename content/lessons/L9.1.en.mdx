@@ -1,0 +1,95 @@
+---
+id: L9.1
+module: M9
+lang: en
+title: "Armatures and bones: the skeleton of a rig"
+blenderVersion: "5.3"
+level: Advanced
+duration: 8 min
+prerequisites: [L8.14]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Armature ‣ Single Bone (add the first bone)" }
+  - { keys: "Tab", action: "Enter/exit the armature's Edit Mode" }
+  - { keys: "Ctrl + Tab", action: "Switch between Object Mode and Pose Mode" }
+manualRefs:
+  - animation/armatures/introduction.html
+  - animation/armatures/structure.html
+  - animation/armatures/bones/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what a **rig** is, what an **Armature** is made of, and tell apart the **Object / Edit / Pose** modes and the two kinds of bones: **deforming bones** and **control bones**.
+
+## Watch
+
+<Figure src="images/animation_armatures_structure_armature-example.png" caption="A very basic armature placed inside a character: the orange bones sit inside the mesh." />
+
+## Understand
+
+### Rig and Armature
+
+A **rig** is the set of strings and controls that moves a marionette. In Blender a rig is built from an **Armature** object, made of **bones** like a real skeleton. Move a bone and everything attached to it moves and deforms with it.
+
+An armature is a regular object: it has an origin, location, rotation and scale. It has its own Object Data that you edit in Edit Mode. But animation in **Object Mode** only moves the **whole armature**, never individual bones. To pose bones you need **Pose Mode**.
+
+### Three modes, three jobs
+
+| Mode | What it's for |
+|---|---|
+| **Edit Mode** | Build and edit the **rest position**: the bones' default placement |
+| **Pose Mode** | Rotate, move, scale bones to **pose** or **animate** |
+| **Object Mode** | Move the whole armature as one object |
+
+In the **rest position** every bone has Location and Rotation at 0 and Scale at 1 (in its own local space). Every pose you make in Pose Mode is an **offset** from that rest position.
+
+<Callout type="warning" title="Lock the rest pose before skinning">
+If you edit bones in Edit Mode **after** skinning and posing, every existing pose changes too. Finish the skeleton first, then attach the mesh and animate.
+</Callout>
+
+### Chains of bones
+
+<Figure src="images/animation_armatures_structure_chains-of-bones.png" caption="Two bone chains: the tip of a parent bone meets the root of its child." />
+
+Bones are most useful **chained together**: the **tip** of the parent joins the **root** of the child. Think thigh, shin, foot. Rotate the thigh and the shin and foot follow. A bone can have several children (five fingers on one hand bone). The first bone of a chain is the **root bone**, the last is the **tip bone**.
+
+### Two kinds of bones
+
+- **Deforming bone**: **Deform** is on, so it drags mesh vertices along. For example the upper arm and forearm bones.
+- **Control bone**: **Deform** is off, so it drags no vertices. It drives other bones, for example a "hand" bone that pulls the whole arm through IK (L9.10).
+
+## Try it
+
+1. New file, delete everything. <Kbd>Shift</Kbd> + <Kbd>C</Kbd> puts the 3D cursor at the origin, <Kbd>Numpad 1</Kbd> for Front view.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Armature ‣ Single Bone**. <Kbd>Numpad .</Kbd> to zoom in.
+3. <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> into **Pose Mode**. Select the bone and press <Kbd>R</Kbd>: it only moves away from the rest position.
+4. <Kbd>Alt</Kbd> + <Kbd>R</Kbd> restores the pose. Enter **Edit Mode** (<Kbd>Tab</Kbd> from Object Mode) and rotate again: this time you change the rest position itself.
+5. Open **Properties ‣ Armature**, switch **Pose Position** to **Rest Position**, go back to Pose Mode: the pose is ignored and the bone shows at rest.
+
+**Self-check:** you can explain why rotating in Edit Mode differs from rotating in Pose Mode.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which mode do you use to pose individual bones of an armature?
+    <Option id="a">Object Mode</Option>
+    <Option id="b">Pose Mode</Option>
+    <Option id="c">Edit Mode</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    How does a control bone differ from a deforming bone?
+    <Option id="a">It is always red</Option>
+    <Option id="b">It has no parent bone</Option>
+    <Option id="c">Deform is off, so it drags no vertices of the mesh</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+Tab">Which shortcut switches an armature between Object Mode and Pose Mode?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Armatures: introduction](https://docs.blender.org/manual/en/latest/animation/armatures/introduction.html), [Structure](https://docs.blender.org/manual/en/latest/animation/armatures/structure.html)
+- [Bones: introduction](https://docs.blender.org/manual/en/latest/animation/armatures/bones/introduction.html)
+- Next lesson: **L9.2** Adding and extruding bones in Edit Mode.

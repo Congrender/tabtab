@@ -1,0 +1,105 @@
+---
+id: L9.4
+module: M9
+lang: en
+title: "Bone Collections and bone display"
+blenderVersion: "5.3"
+level: Advanced
+duration: 8 min
+prerequisites: [L9.3]
+tracks: [character, animation]
+manualRefs:
+  - animation/armatures/bones/bone_collections.html
+  - animation/armatures/properties/display.html
+  - animation/armatures/properties/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Group bones into **Bone Collections** so you can show/hide whole sets, and tune how bones are drawn (**Display As**, **In Front**, **Axes**, **Names**) to work comfortably when bones hide inside a mesh.
+
+## Watch
+
+<Figure src="images/animation_armatures_properties_bonecollections_panel.png" caption="The Bone Collections panel: each collection has an eye (show/hide) button, and collections can be nested." />
+
+## Understand
+
+### Bone Collections: named groups of bones
+
+A character rig quickly gets dozens of bones: controls, deforming bones, fingers, face. **Bone Collections** group them into sets like "Left Arm", "IK Controls", "Face". Collections belong to the **armature**, so they exist in every mode.
+
+Bone Collections arrived in Blender 4.0, replacing the old Armature Layers and Bone Groups. Bone colors are now set directly on each bone.
+
+Manage them in **Properties ‣ Armature ‣ Bone Collections**:
+
+- The **+** button creates a collection. Double-click to rename. Drag onto another collection to nest it, or right-click ‣ **Add Child Collection**.
+- Select bones and click **Assign** to add them to the active collection, **Remove** to take them out. **Select** / **Deselect** selects or deselects every bone in the collection.
+- **Eye**: show/hide the collection. **Star (Solo)**: show only this collection (and others also soloed).
+- A dot next to the name means the collection has bones.
+
+Visibility rules: a bone is visible when it's in **at least one** visible collection. A bone **in no collection is always visible** (otherwise you couldn't select it to assign it). Hiding a parent collection hides its children. A bone marked Hidden is hidden regardless of collections.
+
+<Callout type="tip" title="Name collections by how you animate">
+A common pattern: "Controls" (bones you actually drag while animating), "Deform" (bones bound to the mesh, usually hidden), "Extras". Animators only need to open the Controls group.
+</Callout>
+
+### How bones are drawn
+
+In **Properties ‣ Armature ‣ Viewport Display**:
+
+<Figure src="images/animation_armatures_properties_display_panel.png" caption="The armature's Viewport Display panel." />
+
+- **Display As**: how all bones are drawn.
+  - **Octahedral** (default): shows root, tip, thickness proportional to length, and roll. Best for building bones.
+  - **Stick**: thin sticks, least obstructive, but no roll or size information.
+  - **B-Bone**: shows the curved segments of Bendy Bones (L9.9).
+  - **Envelope**: shows each bone's influence volume.
+  - **Wire**: a simple wire line.
+- **Names**: show each bone's name.
+- **Bone Colors**: draw bones in their assigned colors.
+- **In Front**: bones always draw **on top of** the mesh, so you can select them even inside the body. Essential for skinning and Weight Paint.
+- **Axes**: show each bone's local axes (Edit and Pose Mode), handy when adjusting roll.
+
+### Pose Position or Rest Position
+
+In **Properties ‣ Armature ‣ Pose**, **Pose Position** shows the pose you're making, while **Rest Position** always shows the default (Edit Mode always shows rest). Use Rest Position to check whether a mesh problem comes from the pose or from the weights.
+
+## Try it
+
+1. Use the three-bone armature from L9.2, or quickly build a chain with <Kbd>E</Kbd>.
+2. Open **Properties ‣ Armature ‣ Bone Collections**, click **+**, rename it `Controls`. In Pose Mode select the third bone and click **Assign**.
+3. Create a second collection `Deform`, select the other two bones and **Assign**.
+4. Click the eye to hide `Deform`: only the `Controls` bone remains. Click the Solo star on `Deform`: only that group shows.
+5. In **Viewport Display** enable **Names**, **Axes** and **In Front**. Switch **Display As** between Octahedral, Stick and Envelope to compare.
+
+**Self-check:** you can hide the whole group of deform bones with a single click.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    What happens to a bone that belongs to no collection?
+    <Option id="a">It is always hidden</Option>
+    <Option id="b">It only shows in Edit Mode</Option>
+    <Option id="c">It is always visible, so you can still select and assign it</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which option keeps bones drawn over the mesh even when they sit inside the character?
+    <Option id="a">In Front</Option>
+    <Option id="b">Axes</Option>
+    <Option id="c">Names</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which display style shows a bone's roll and its thickness proportional to length?
+    <Option id="a">Stick</Option>
+    <Option id="b">Octahedral</Option>
+    <Option id="c">Wire</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Bone Collections](https://docs.blender.org/manual/en/latest/animation/armatures/bones/bone_collections.html), [Armature: Bone Collections](https://docs.blender.org/manual/en/latest/animation/armatures/properties/bone_collections.html)
+- [Viewport Display](https://docs.blender.org/manual/en/latest/animation/armatures/properties/display.html), [Armature Properties](https://docs.blender.org/manual/en/latest/animation/armatures/properties/introduction.html)
+- Next lesson: **L9.5** Pose Mode: posing a rig.

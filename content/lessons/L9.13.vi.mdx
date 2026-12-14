@@ -1,0 +1,123 @@
+---
+id: L9.13
+module: M9
+lang: vi
+title: "Dự án: cánh tay robot có IK và bắp nở"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 35 phút
+prerequisites: [L9.12]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Armature Deform ‣ With Automatic Weights" }
+  - { keys: "Shift + I", action: "Pose Mode: Add IK to Bone" }
+  - { keys: "Ctrl + D", action: "Rê chuột lên Value của shape key: thêm Driver" }
+  - { keys: "Ctrl + Tab", action: "Chuyển Pose Mode / Object Mode" }
+manualRefs:
+  - animation/armatures/skinning/parenting.html
+  - animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html
+  - animation/shape_keys/workflow.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình minh họa: TabTab."
+---
+
+## Mục tiêu
+
+Làm trọn một rig nhỏ từ đầu đến cuối: dựng **hai xương biến dạng**, **skin** cánh tay robot, thêm **IK** điều khiển bằng một xương, sửa **weight** ở khuỷu và tạo **shape key bắp nở** được **driver** điều khiển theo góc gập khuỷu.
+
+## Xem
+
+<Figure src="images/tabtab_robot-arm-rig.svg" caption="Kế hoạch: hai xương biến dạng (xanh), một xương điều khiển IK (cam), shape key bắp nở được driver lấy góc xoay của xương cẳng." />
+
+## Hiểu
+
+Dự án này gom gần như mọi thứ của Module 9 và một phần Module 8:
+
+| Bước | Bài |
+|---|---|
+| Dựng xương, đặt tên, parent | L9.2, L9.3 |
+| Skin bằng Automatic Weights, sửa bằng Weight Paint | L9.6 đến L9.8 |
+| Xương điều khiển (Deform tắt) và IK | L9.9, L9.10 |
+| Shape key và driver | L9.11, L8.13 |
+
+Ý tưởng: animator chỉ cần **kéo một xương** (`ik_ban_tay`) là cả cánh tay uốn theo, và bắp tay **tự nở** khi khuỷu gập, nhờ driver.
+
+## Làm thử
+
+**Phần 1: mesh**
+
+1. File mới, xóa Cube. Thêm **Cylinder**: Radius 0.3, Depth 4. Trong <Kbd>Tab</Kbd> (Edit Mode), dời nó lên để đáy chạm Z = 0 (<Kbd>G</Kbd> <Kbd>Z</Kbd> 2).
+2. <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>, lăn chuột hoặc dùng bảng redo đặt **Number of Cuts** = 15 để có nhiều vòng đỉnh ngang. Thoát Edit Mode.
+
+**Phần 2: xương**
+
+3. Thêm armature: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Armature ‣ Single Bone**, đặt tên `bap`. Trong Edit Mode: gốc ở (0, 0, 0), đầu ở Z = 2 (Sidebar ‣ Item hoặc <Kbd>G</Kbd>).
+4. <Kbd>E</Kbd> kéo xương `cang` lên Z = 4 (connected). Tiếp theo chọn khớp khuỷu (giữa `bap` và `cang`), dời nhẹ **−0.15 theo Y** (<Kbd>G</Kbd> <Kbd>Y</Kbd> −0.15): hơi gập để IK biết hướng.
+5. Thêm xương thứ ba bằng <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, đặt tên `ik_ban_tay`, đưa nó đến đầu trên của `cang` (độ dài khoảng 0.5). Bone ‣ Relations: để ô **Parent trống**, xương điều khiển này không là con của chuỗi tay.
+6. **Properties ‣ Bone ‣ Deform**: **tắt Deform** cho `ik_ban_tay` (xương điều khiển, L9.9).
+
+**Phần 3: skin**
+
+7. Ra Object Mode. Chọn Cylinder, <Kbd>Shift</Kbd> + chọn Armature (active). <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **With Automatic Weights**.
+8. Kiểm tra **Vertex Groups** của Cylinder: chỉ có `bap` và `cang` (không có `ik_ban_tay` vì đã tắt Deform).
+9. Vào Pose Mode, xoay `cang` quanh khuỷu để thử: cẳng bẻ cong. Bật **In Front** (L9.4) để xương không bị che.
+
+**Phần 4: IK**
+
+10. Ở Pose Mode chọn `ik_ban_tay`, rồi <Kbd>Shift</Kbd> + chọn `cang` (active). <Kbd>Shift</Kbd> + <Kbd>I</Kbd> ‣ **Target Selected Bone**.
+11. Mở **Bone Constraints** của `cang`, đặt **Chain Length** = 2.
+12. Kéo `ik_ban_tay` (<Kbd>G</Kbd>): cánh tay uốn theo. Nếu khuỷu gập ngược chiều, thêm **Pole Target** hoặc đổi hướng gập ở bước 4.
+
+**Phần 5: sửa weight ở khuỷu**
+
+13. Đưa `ik_ban_tay` xuống để khuỷu gập khoảng 90°. Nếu chỗ khuỷu bị móp hoặc gãy gập, vào **Weight Paint** (L9.8), chọn xương bằng <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd>, dùng **Blur** quanh vòng đỉnh ở khuỷu để chuyển weight mượt.
+
+**Phần 6: shape key bắp nở**
+
+14. Đưa `ik_ban_tay` về vị trí ban đầu (<Kbd>Alt</Kbd> + <Kbd>G</Kbd>) để cánh tay thẳng. Chọn Cylinder, **Object Data ‣ Shape Keys**: **+** (Basis) rồi **+** (đặt tên `Bap_no`).
+15. Chọn `Bap_no`, <Kbd>Tab</Kbd> vào Edit Mode. Chọn mấy vòng đỉnh ở giữa `bap` (Z từ 0.7 đến 1.3), <Kbd>S</Kbd> <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> 1.4 để nở theo X và Y (không đổi Z). Thoát Edit Mode.
+16. Thử kéo **Value** của `Bap_no` từ 0 đến 1: bắp phình ra.
+
+**Phần 7: driver**
+
+17. Rê chuột lên **Value** của `Bap_no`, <Kbd>Ctrl</Kbd> + <Kbd>D</Kbd>. Trong popover: **Type = Averaged Value**, biến kiểu **Transform Channel**, Object = **Armature**, Bone = `cang`, Type = **X Rotation**, Space = **Local Space**.
+18. Kéo `ik_ban_tay` để gập khuỷu và xem Value đổi. Nếu Value **âm** khi gập (bắp co thay vì nở), đổi Type thành **Scripted Expression** và gõ `-var` (tên biến là `var`).
+19. Góc đo bằng **radian**, mà Value tối đa là 1, nên bắp nở hết cỡ khi khuỷu gập khoảng 1 radian (xấp xỉ 57°).
+
+**Phần 8: animate**
+
+20. Ở khung 1 đặt `ik_ban_tay` thẳng lên, <Kbd>I</Kbd>. Khung 24 kéo xuống gập khuỷu, <Kbd>I</Kbd>. Khung 48 về lại, <Kbd>I</Kbd>. Phát: cánh tay gập, bắp nở theo mà **không có keyframe nào cho shape key**.
+
+<Callout type="tip" title="Nâng cấp">
+Thêm **Pole Target** cho IK, tắt/bật **Influence** để chuyển IK sang FK, hoặc dựng bàn tay bằng thêm một xương. Muốn rig nhân vật có sẵn, thử **Rigify** (L9.12).
+</Callout>
+
+**Tự kiểm tra:** chỉ kéo một xương mà cánh tay uốn mượt và bắp tự nở khi khuỷu gập.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Vì sao phải tắt Deform ở xương ik_ban_tay trước khi parent mesh?
+    <Option id="a">Để nó không bị ẩn</Option>
+    <Option id="b">Để nó có thể xoay</Option>
+    <Option id="c">Để nó là xương điều khiển, không tạo vertex group và không kéo đỉnh</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Chain Length bằng bao nhiêu để IK chỉ ảnh hưởng cẳng và bắp tay?
+    <Option id="a">2</Option>
+    <Option id="b">1</Option>
+    <Option id="c">3</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Value của shape key được lấy từ đâu trong dự án này?
+    <Option id="a">Từ keyframe đặt tay</Option>
+    <Option id="b">Từ driver đọc góc xoay của xương cẳng</Option>
+    <Option id="c">Từ vertex group</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Armature Deform Parent](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html), [Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html)
+- [Shape Keys Workflow](https://docs.blender.org/manual/en/latest/animation/shape_keys/workflow.html), [Drivers](https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html)
+- Hoàn thành Module 9. Tiếp theo: **Module 10** Grease Pencil và 2D.

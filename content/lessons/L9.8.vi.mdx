@@ -1,0 +1,123 @@
+---
+id: L9.8
+module: M9
+lang: vi
+title: "Weight Paint: tô trọng số cho khớp"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L9.7]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Armature: vào Pose Mode (để chọn xương khi tô)" }
+  - { keys: "Alt + LMB", action: "Weight Paint: chọn xương dưới con trỏ (hoặc Shift + Ctrl + LMB)" }
+  - { keys: "LMB", action: "Tô weight bằng brush đang chọn" }
+manualRefs:
+  - sculpt_paint/weight_paint/introduction.html
+  - sculpt_paint/weight_paint/usage.html
+  - sculpt_paint/weight_paint/brushes.html
+  - sculpt_paint/weight_paint/editing.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Weight Paint Mode** để tô weight cho từng xương, đọc **bảng màu lạnh/nóng**, sửa lỗi quanh khớp bằng **Blur**, **Gradient** và các công cụ **Normalize**, **Mirror**, **Clean**.
+
+## Xem
+
+<Figure src="images/sculpt-paint_weight-paint_introduction_example.jpg" caption="Weight Paint Mode: mesh tô bằng phổ màu cầu vồng cho weight của xương đang chọn." />
+
+## Hiểu
+
+### Đọc màu weight
+
+Vào Weight Paint từ bộ chọn chế độ hoặc <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> trên mesh. Mesh được tô màu theo weight của **vertex group đang active**:
+
+<Figure src="images/sculpt-paint_weight-paint_introduction_color-code.png" caption="Thang màu: 0.0 là xanh dương (lạnh), 1.0 là đỏ (nóng)." />
+
+- **Xanh dương**: weight gần **0** (xương không kéo đỉnh này).
+- **Đỏ**: weight gần **1** (xương kéo hết sức).
+- Xanh lá, vàng, cam: ở giữa.
+
+Khi bật tùy chọn trong **Viewport Overlays**, đỉnh **chưa thuộc nhóm nào** hiện **màu đen**, rất tiện để dò lỗi weight.
+
+### Quy trình tô weight cho xương
+
+1. Chọn **armature**, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> vào **Pose Mode**.
+2. Ở thanh trên, bỏ chọn **Edit ‣ Lock Object Modes**.
+3. Chọn **mesh**, vào **Weight Paint Mode**. Bật **Bone Selection** ở header viewport.
+4. Chọn xương bằng <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> (hoặc <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd>) trên xương. Mesh hiện weight của xương đó. Chỉ chọn được **một xương một lần**.
+5. Tô bằng <Kbd>LMB</Kbd>. Nếu xương chưa có vertex group, Blender tạo tự động.
+
+<Callout type="tip" title="Xương bị che trong mesh">
+Xương nằm trong thân mesh nên khó chọn. Bật **In Front** cho armature (L9.4).
+</Callout>
+
+### Brush và công cụ
+
+- **Set Weight**: tô đúng giá trị **Weight** bạn đặt. **Add Weight**: cộng dồn nhẹ nhàng, tô nhiều lần thì tăng dần.
+- **Blur**: làm **mượt** chênh lệch weight giữa đỉnh kề nhau, rất hay dùng quanh khớp.
+- **Average**: tô bằng trung bình weight dưới brush. **Smear**: vuốt weight như vuốt sơn.
+- **Gradient**: tạo dải weight tuyến tính hoặc tròn, hữu ích khi tô tay khó mượt.
+- **Sample Weight**: hút weight dưới con trỏ vào ô Weight của brush.
+- **Size** và **Strength** chỉnh như brush khác.
+
+### Normalize: tổng weight bằng 1
+
+Các weight biến dạng của một đỉnh nên cộng lại bằng 1, để các xương chia nhau "quyền kéo". Armature Modifier tự chuẩn hóa nên kể cả khi chưa đúng bạn vẫn không hỏng, nhưng làm việc với weight đã chuẩn hóa dễ hơn.
+
+- **Weights ‣ Normalize All**: chuẩn hóa mọi nhóm của đỉnh (trừ nhóm bị khóa).
+- **Auto Normalize** (Options): giữ chuẩn hóa **trong khi tô**.
+- **Khóa (lock)** một nhóm để giữ nguyên ảnh hưởng của xương đó. Khi bạn tô xương khác, weight chỉ được chia lại giữa các nhóm **chưa khóa**. **Lock-Relative** hiển thị như thể nhóm khóa không tồn tại.
+- **Multi-Paint**: tô cùng lúc nhiều nhóm (chọn nhiều xương) và giữ nguyên tỉ lệ giữa chúng.
+
+### Menu Weights: các công cụ sửa hàng loạt
+
+<Figure src="images/sculpt-paint_weight-paint_editing_panel.png" caption="Menu Weights trong Weight Paint Mode và Edit Mode." />
+
+- **Normalize**: kéo giãn weight của nhóm active để giá trị cao nhất thành 1.0.
+- **Mirror**: lật weight từ bên này sang bên kia của mesh **đối xứng hoàn hảo** theo X. Chỉ copy weight, **không** đổi sang nhóm xương đối ứng. Để copy sang xương bên kia, xóa nhóm đích, nhân đôi nhóm nguồn, đổi tên thành tên nhóm đích rồi dùng Mirror.
+- **Invert**: đảo weight (1 thành 0, 0.5 vẫn 0.5, 0 thành 1).
+- **Clean**: bỏ các đỉnh có weight dưới ngưỡng **Limit**.
+- **Smooth**, **Quantize**, **Levels**, **Limit Total** (giới hạn số xương ảnh hưởng mỗi đỉnh) cũng có ở đây.
+
+## Làm thử
+
+1. Dùng Cylinder đã skin ở L9.6. Chọn armature, vào Pose Mode, rồi chọn Cylinder và vào **Weight Paint Mode** (bật **Bone Selection**).
+2. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> lên xương giữa: ống hiện weight của xương đó.
+3. Tìm chỗ đỏ lan sang vùng không mong muốn. Chọn brush **Blur**, tô quanh vòng cắt giữa các xương để chuyển weight mượt hơn.
+4. Chọn brush **Set Weight**, Weight **0**, tô sạch phần đáy khỏi xương giữa. Chọn xương dưới, kiểm tra nó hiện đỏ ở đáy.
+5. Vào Pose Mode, xoay xương giữa 60°: ống uốn cong tự nhiên, không bị gập góc.
+6. Menu **Weights ‣ Normalize All**, rồi **Weights ‣ Clean** với Limit 0.05.
+
+**Tự kiểm tra:** khi uốn 60°, chỗ khớp cong mượt và hai đầu ống không bị méo.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Trong Weight Paint, màu đỏ nghĩa là gì?
+    <Option id="a">Weight 0: xương không ảnh hưởng đỉnh</Option>
+    <Option id="b">Đỉnh bị lỗi</Option>
+    <Option id="c">Weight gần 1: xương ảnh hưởng mạnh nhất</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Brush nào làm mượt chênh lệch weight quanh khớp?
+    <Option id="a">Blur</Option>
+    <Option id="b">Set Weight</Option>
+    <Option id="c">Smear</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Công cụ Mirror trong menu Weights copy weight sang đâu?
+    <Option id="a">Sang nhóm của xương đối xứng, tự đổi tên nhóm</Option>
+    <Option id="b">Sang đỉnh đối xứng ở bên kia mesh, trong cùng một nhóm</Option>
+    <Option id="c">Sang một object khác</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Weight Paint: giới thiệu](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/introduction.html), [Using Vertex Groups](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/usage.html)
+- [Brushes](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/brushes.html), [Editing Weight Paint](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/editing.html), [Options](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/tool_settings/options.html)
+- Bài tiếp theo: **L9.9** Thuộc tính xương: Deform, Relations, Bendy Bones.

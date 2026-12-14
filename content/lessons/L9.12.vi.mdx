@@ -1,0 +1,116 @@
+---
+id: L9.12
+module: M9
+lang: vi
+title: "Rigify: tạo rig nhân vật bằng một nút"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.11]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Armature: thêm meta-rig có sẵn của Rigify" }
+  - { keys: "Ctrl + A", action: "Pose Mode: menu Apply, có Pose as Rest Pose" }
+  - { keys: "N", action: "Mở Sidebar, tab Item: bảng điều khiển của rig đã tạo" }
+manualRefs:
+  - addons/rigify/introduction.html
+  - addons/rigify/basics.html
+  - addons/rigify/rig_features.html
+  - addons/rigify/metarigs.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Rigify**, add-on tự dựng rig hoàn chỉnh (FK, IK, bảng điều khiển) từ một **meta-rig** đơn giản: bật add-on, thêm meta-rig, chỉnh khớp với nhân vật, bấm **Generate Rig**.
+
+## Xem
+
+<Figure src="images/addons_rigging_rigify_metarigs_split-samples.png" caption="Meta-rig người chia theo các sub-rig (chân, tay, cột sống, mặt…). Mỗi khối là một mẫu có sẵn." />
+
+## Hiểu
+
+### Rigify làm gì
+
+Tự dựng một rig đầy đủ cho nhân vật mất hàng giờ: xương biến dạng, xương điều khiển, IK/FK, constraint, bảng nút. **Rigify** làm việc đó trong vài giây, theo kiểu **ghép khối**: rig hoàn chỉnh được dựng từ các **sub-rig** nhỏ như tay, chân, cột sống, ngón tay, mặt. Cần nhân vật năm tay một chân? Ghép các khối là xong.
+
+Hai điều cần biết:
+
+- Rigify chỉ **tạo xương và điều khiển**. Nó **không gắn rig vào mesh**: bạn vẫn phải skin bằng L9.6 đến L9.8.
+- Rig tạo xong **không còn cần Rigify** nữa. Bạn gửi file cho người không cài add-on vẫn dùng được.
+
+### Bật add-on
+
+**Edit ‣ Preferences ‣ Add-ons**, tìm "Rigify" và tích để bật. Rigify là add-on đi kèm Blender.
+
+### Quy trình cơ bản
+
+1. **Thêm meta-rig**: **Add ‣ Armature**, chọn một mẫu có sẵn: **Basic Human** (không có mặt và ngón tay), **Basic Quadruped**, **Human**, **Cat**, **Wolf**, **Horse**, **Shark**.
+2. **Chỉnh xương cho khớp nhân vật**: dời xương meta-rig vào đúng vị trí trong mesh (xem bên dưới).
+3. **Generate**: ở **Properties ‣ Armature ‣ Rigify**, bấm **Generate Rig**.
+
+Meta-rig chứa nhiều thông tin hơn những gì bạn thấy: mỗi chuỗi xương mang một thuộc tính cho biết **loại sub-rig**, và lúc Generate, Rigify dựng toàn bộ xương điều khiển, công tắc và xương biến dạng.
+
+### Chỉnh meta-rig cho khớp nhân vật
+
+- **Tỉ lệ**: Rigify coi **1 đơn vị = 1 mét**, nên người cao khoảng **2 đơn vị**. Nếu mesh của bạn khác kích thước, hãy scale mesh trong Object Mode rồi **Apply Scale** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>) trước khi chỉnh xương.
+- **Chân và tay**: giữ chân thẳng nhất có thể khi nhìn từ trước, nhưng cho **đầu gối và khuỷu tay gập nhẹ** để Rigify biết chúng chỉ về đâu.
+- **Thân**: giữ cột sống thẳng khi nhìn từ trước. Xương cuối của cột sống là đầu, hai xương kế tiếp là cổ: nên giữ cổ thẳng hàng.
+- **Mặt**: chỉnh xương mặt khá khó, và gần như vô dụng nếu bạn định làm biểu cảm bằng **shape key** (L9.11). Nếu không cần, hãy xóa: xương mặt nằm trong bone collection **Face**, hiện riêng collection đó, chọn hết rồi xóa ở Edit Mode.
+- Có hai cách chỉnh: **Edit Mode** (dời từng xương) hoặc **Pose Mode** (xoay, dời, co giãn rồi **Ctrl + A ‣ Pose as Rest Pose**).
+
+### Rig sau khi tạo
+
+Một armature mới tên **rig** xuất hiện trong scene, kèm một script tạo các bảng ở **Sidebar ‣ Item** khi chọn xương của rig:
+
+<Figure src="images/addons_rigging_rigify_rig-features_rig-ui-panels.png" caption="Bảng điều khiển của rig đã tạo: Rig Bake Settings, Rig Main Properties, Rig Layers." />
+
+- **Rig Main Properties**: thanh trượt **IK-FK**, nút snap giữa IK và FK, IK Stretch, Parent Switch (đổi cha cho xương điều khiển, ví dụ bàn tay chuyển từ gắn thân sang gắn vật khác).
+- **Rig Layers**: các nút bật/tắt từng nhóm xương (bone collection): mặt, thân, ngón tay, tay trái, chân phải…
+- **Rig Bake Settings**: dùng khi snap hoặc chuyển nhiều keyframe cùng lúc.
+- **Root**: xương gốc của rig, cha của mọi xương khác.
+- **Tweak control**: xương hình cầu xanh, lớp điều khiển cuối cùng phía trên xương biến dạng, cho phép uốn, xoắn, co giãn riêng từng đoạn chi.
+
+### Generate lại không mất animation
+
+Nếu sau đó bạn muốn thêm tính năng (thêm một đuôi chẳng hạn), bạn sửa meta-rig rồi **Generate lại** mà **không mất** các tính năng và dữ liệu animation đã làm.
+
+## Làm thử
+
+1. File mới. **Edit ‣ Preferences ‣ Add-ons**, bật **Rigify**.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Armature ‣ Basic Human (Meta-Rig)**. Meta-rig người xuất hiện, cao khoảng 2 đơn vị.
+3. Vào **Pose Mode**, xoay và dời vài xương (cánh tay, đầu gối) để làm quen. Bấm <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Pose as Rest Pose** để chốt, hoặc <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để bỏ.
+4. Chọn meta-rig, mở **Properties ‣ Armature**, cuộn tới bảng **Rigify**, bấm **Generate Rig**.
+5. Chọn armature **rig** mới, vào Pose Mode, mở **Sidebar ‣ Item**: kéo thanh **IK-FK** của tay và kéo xương điều khiển bàn tay.
+6. Mở **Rig Layers** và tắt/bật vài nhóm xương để xem rig được tổ chức thế nào.
+
+**Tự kiểm tra:** bạn thấy cả bộ điều khiển rig đầy đủ chỉ sau một cú bấm Generate.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Rigify có tự gắn rig vào mesh của bạn không?
+    <Option id="a">Có, nó tự skin luôn</Option>
+    <Option id="b">Không, bạn vẫn phải tự skin mesh vào rig</Option>
+    <Option id="c">Chỉ khi bật Auto Skin</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Rigify coi 1 đơn vị trong Blender là bao nhiêu?
+    <Option id="a">1 centimet</Option>
+    <Option id="b">1 inch</Option>
+    <Option id="c">1 mét</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Dùng rig do Rigify tạo ra thì người nhận file có cần cài Rigify không?
+    <Option id="a">Không, rig đã tạo hoạt động độc lập</Option>
+    <Option id="b">Có, nếu không sẽ lỗi</Option>
+    <Option id="c">Chỉ cần cài khi animate</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Rigify: giới thiệu](https://docs.blender.org/manual/en/latest/addons/rigify/introduction.html), [Basic Usage](https://docs.blender.org/manual/en/latest/addons/rigify/basics.html)
+- [Generated Rig Features](https://docs.blender.org/manual/en/latest/addons/rigify/rig_features.html), [Creating Meta-rigs](https://docs.blender.org/manual/en/latest/addons/rigify/metarigs.html)
+- Bài tiếp theo: **L9.13** Dự án: cánh tay robot có IK và bắp nở.

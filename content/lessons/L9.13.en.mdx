@@ -1,0 +1,123 @@
+---
+id: L9.13
+module: M9
+lang: en
+title: "Project: a robot arm with IK and a bulging muscle"
+blenderVersion: "5.3"
+level: Advanced
+duration: 35 min
+prerequisites: [L9.12]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Armature Deform ‣ With Automatic Weights" }
+  - { keys: "Shift + I", action: "Pose Mode: Add IK to Bone" }
+  - { keys: "Ctrl + D", action: "Hovering a shape key's Value: add a Driver" }
+  - { keys: "Ctrl + Tab", action: "Toggle Pose Mode / Object Mode" }
+manualRefs:
+  - animation/armatures/skinning/parenting.html
+  - animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html
+  - animation/shape_keys/workflow.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Diagram: TabTab."
+---
+
+## Goal
+
+Build a small rig end to end: make **two deform bones**, **skin** a robot arm, add **IK** controlled by one bone, fix **weights** at the elbow, and create a **bulging-muscle shape key** driven by the elbow's bend angle through a **driver**.
+
+## Watch
+
+<Figure src="images/tabtab_robot-arm-rig.en.svg" caption="The plan: two deform bones (blue), one IK control bone (orange), and a bulge shape key whose driver reads the forearm bone's rotation." />
+
+## Understand
+
+This project pulls together almost everything in Module 9 and part of Module 8:
+
+| Step | Lesson |
+|---|---|
+| Build bones, name, parent | L9.2, L9.3 |
+| Skin with Automatic Weights, fix with Weight Paint | L9.6 to L9.8 |
+| Control bone (Deform off) and IK | L9.9, L9.10 |
+| Shape key and driver | L9.11, L8.13 |
+
+The idea: the animator only **drags one bone** (`ik_hand`) and the whole arm bends, and the bicep **bulges by itself** when the elbow bends, thanks to the driver.
+
+## Try it
+
+**Part 1: the mesh**
+
+1. New file, delete the Cube. Add a **Cylinder**: Radius 0.3, Depth 4. In <Kbd>Tab</Kbd> (Edit Mode) move it up so its bottom touches Z = 0 (<Kbd>G</Kbd> <Kbd>Z</Kbd> 2).
+2. <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>, scroll the wheel or use the redo panel to set **Number of Cuts** = 15 for plenty of horizontal vertex loops. Exit Edit Mode.
+
+**Part 2: the bones**
+
+3. Add an armature: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Armature ‣ Single Bone**, name it `upper`. In Edit Mode: root at (0, 0, 0), tip at Z = 2 (Sidebar ‣ Item or <Kbd>G</Kbd>).
+4. <Kbd>E</Kbd> to extrude the `forearm` bone up to Z = 4 (connected). Then select the elbow joint (between `upper` and `forearm`) and nudge it **−0.15 on Y** (<Kbd>G</Kbd> <Kbd>Y</Kbd> −0.15): a slight bend so IK knows the direction.
+5. Add a third bone with <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, name it `ik_hand`, and move it to the top of `forearm` (about 0.5 long). In Bone ‣ Relations leave **Parent empty**: this control bone is not a child of the arm chain.
+6. **Properties ‣ Bone ‣ Deform**: **turn Deform off** for `ik_hand` (a control bone, L9.9).
+
+**Part 3: skinning**
+
+7. Back in Object Mode. Select the Cylinder, then <Kbd>Shift</Kbd>-select the Armature (active). <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **With Automatic Weights**.
+8. Check the Cylinder's **Vertex Groups**: only `upper` and `forearm` (no `ik_hand`, since Deform is off).
+9. Enter Pose Mode and rotate `forearm` about the elbow to test: the forearm bends. Enable **In Front** (L9.4) so bones aren't hidden.
+
+**Part 4: IK**
+
+10. In Pose Mode select `ik_hand`, then <Kbd>Shift</Kbd>-select `forearm` (active). <Kbd>Shift</Kbd> + <Kbd>I</Kbd> ‣ **Target Selected Bone**.
+11. Open `forearm`'s **Bone Constraints** and set **Chain Length** = 2.
+12. Drag `ik_hand` (<Kbd>G</Kbd>): the arm bends along. If the elbow bends the wrong way, add a **Pole Target** or change the bend direction from step 4.
+
+**Part 5: fix the elbow weights**
+
+13. Move `ik_hand` down so the elbow bends about 90°. If the elbow dents or kinks, go into **Weight Paint** (L9.8), select a bone with <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd>, and use **Blur** around the elbow's vertex loops for a smooth weight transition.
+
+**Part 6: the bulge shape key**
+
+14. Return `ik_hand` to its start position (<Kbd>Alt</Kbd> + <Kbd>G</Kbd>) so the arm is straight. Select the Cylinder, **Object Data ‣ Shape Keys**: **+** (Basis) then **+** (name it `Bulge`).
+15. Select `Bulge`, <Kbd>Tab</Kbd> into Edit Mode. Select a few vertex loops in the middle of `upper` (Z from 0.7 to 1.3), <Kbd>S</Kbd> <Kbd>Shift</Kbd> + <Kbd>Z</Kbd> 1.4 to swell in X and Y (leaving Z). Exit Edit Mode.
+16. Drag `Bulge`'s **Value** from 0 to 1: the muscle swells.
+
+**Part 7: the driver**
+
+17. Hover `Bulge`'s **Value** and press <Kbd>Ctrl</Kbd> + <Kbd>D</Kbd>. In the popover: **Type = Averaged Value**, a **Transform Channel** variable, Object = **Armature**, Bone = `forearm`, Type = **X Rotation**, Space = **Local Space**.
+18. Drag `ik_hand` to bend the elbow and watch Value change. If Value goes **negative** when bending (the muscle shrinks instead of swelling), change Type to **Scripted Expression** and enter `-var` (the variable is named `var`).
+19. The angle is measured in **radians** and Value maxes out at 1, so the muscle is fully swollen when the elbow bends about 1 radian (roughly 57°).
+
+**Part 8: animate**
+
+20. At frame 1 set `ik_hand` straight up, <Kbd>I</Kbd>. At frame 24 drag it down to bend the elbow, <Kbd>I</Kbd>. At frame 48 return it, <Kbd>I</Kbd>. Play: the arm bends and the bicep swells with it, with **no keyframes on the shape key**.
+
+<Callout type="tip" title="Level up">
+Add a **Pole Target** to the IK, switch IK to FK by animating **Influence**, or build a hand from another bone. For a ready-made character rig try **Rigify** (L9.12).
+</Callout>
+
+**Self-check:** you drag one bone, the arm bends smoothly, and the bicep bulges by itself when the elbow bends.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Why turn off Deform on the ik_hand bone before parenting the mesh?
+    <Option id="a">So it isn't hidden</Option>
+    <Option id="b">So it can rotate</Option>
+    <Option id="c">So it's a control bone: no vertex group is created and it drags no vertices</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What Chain Length makes the IK affect only the forearm and upper arm?
+    <Option id="a">2</Option>
+    <Option id="b">1</Option>
+    <Option id="c">3</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Where does the shape key's Value come from in this project?
+    <Option id="a">From hand-placed keyframes</Option>
+    <Option id="b">From a driver that reads the forearm bone's rotation</Option>
+    <Option id="c">From a vertex group</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Armature Deform Parent](https://docs.blender.org/manual/en/latest/animation/armatures/skinning/parenting.html), [Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html)
+- [Shape Keys Workflow](https://docs.blender.org/manual/en/latest/animation/shape_keys/workflow.html), [Drivers](https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html)
+- Module 9 complete. Next up: **Module 10** Grease Pencil and 2D.

@@ -1,0 +1,110 @@
+---
+id: L9.7
+module: M9
+lang: en
+title: "Vertex Groups: vertex sets with weights"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.6]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Tab", action: "Enter the mesh's Edit Mode to assign vertices to a group" }
+  - { keys: "Alt + A", action: "Deselect all vertices" }
+manualRefs:
+  - modeling/meshes/properties/vertex_groups/introduction.html
+  - modeling/meshes/properties/vertex_groups/assigning_vertex_group.html
+  - modeling/meshes/properties/vertex_groups/vertex_groups.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Create and use **Vertex Groups**: mark which part of a mesh belongs to "arm", "finger" or "table leg", assign **weights from 0 to 1**, and see why this is the foundation of skinning.
+
+## Watch
+
+<Figure src="images/modeling_meshes_properties_vertex-groups_assigning-vertex-group_assign.png" caption="Assigning vertices to a group: (1) pick the group, (2) set the Weight, (3) click Assign." />
+
+## Understand
+
+### What a Vertex Group is
+
+A **vertex group** tags the vertices that belong to a specific part of a mesh or Lattice: chair legs, door hinges, a character's arms, hands, head. Each vertex in the group has a **weight from 0 to 1**, which is why vertex groups are also called **weight groups**.
+
+A vertex can belong to **several groups**, each with its own weight.
+
+Vertex groups are most used for **skinning**: a vertex's weight in the "upper_arm" group says how strongly the upper-arm bone pulls it. They're also used for Shape Keys (L9.11), modifiers, particles and physics. Only meshes and lattices have vertex groups.
+
+### Two kinds of groups
+
+- **Deform groups**: the ones bones use to know which vertices they pull (groups named after bones, L9.6). The deform weights on one vertex normally add up to 1.
+- **Other groups**: used for shape keys, modifiers and other things.
+
+### The Vertex Groups panel
+
+Found in **Properties ‣ Object Data ‣ Vertex Groups** (the green triangle tab).
+
+- **+** creates an empty group (default name "Group"), **−** deletes the active group. Deleting a group only removes the assignments; it does **not** delete vertices.
+- Double-click a name to rename. A newly created group becomes **active**.
+- **Padlock icon**: locks the group so its weights can't change (it can still be renamed or deleted).
+- The **Specials** menu (down arrow): Sort by Name, Duplicate, Mirror Vertex Group, Remove from All Groups, Clear Active Group, Delete All Groups.
+
+### Assigning vertices to a group (Edit Mode)
+
+<Figure src="images/modeling_meshes_properties_vertex-groups_introduction_panel.png" caption="The Vertex Groups panel with groups named after bones." />
+
+1. Click a group in the list to make it **active**.
+2. Select the vertices to add.
+3. Set **Weight** (default 1.0).
+4. Click **Assign**.
+
+Three things to remember:
+
+- **Assign is additive**: it only adds the selected vertices to the group and doesn't remove old ones. It also **sets the weight of every selected vertex** to the Weight field's value.
+- **Remove** takes the selected vertices out of the group.
+- **Select** and **Deselect** select or deselect every vertex in the group, adding to the current selection. Tip: press <Kbd>Alt</Kbd> + <Kbd>A</Kbd> to deselect all first, then click **Select** to see exactly what the group contains.
+
+### Seeing one vertex's weights
+
+In Edit Mode, open the Sidebar (<Kbd>N</Kbd>) ‣ **Item** tab ‣ **Vertex Weights**. It lists every group of the **active** vertex with its weight, and you can edit them right there.
+
+## Try it
+
+1. Add a **Cube**, <Kbd>Tab</Kbd> into Edit Mode, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> to add a middle loop so you have top, middle and bottom vertices.
+2. **Object Data ‣ Vertex Groups**, click **+**, rename it `Top`. Select the top vertices, set Weight **1.0**, **Assign**.
+3. Click **+** again, name it `Bottom`, select the bottom vertices, **Assign**.
+4. Select the middle-loop vertices, choose the `Top` group, set Weight **0.5**, **Assign**. Do the same for `Bottom` (0.5).
+5. Select one middle vertex and open **Sidebar ‣ Item ‣ Vertex Weights**: you'll see `Top` 0.5 and `Bottom` 0.5.
+6. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, choose `Top`, click **Select**: only that group's vertices light up. Try **Deselect**.
+
+**Self-check:** the middle vertices belong to both groups with half weight each.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What does clicking Assign do to the selected vertices?
+    <Option id="a">Moves them to a new group and removes them from the others</Option>
+    <Option id="b">Adds them to the active group and sets their weight to the Weight field</Option>
+    <Option id="c">Creates a new group automatically</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What range can a vertex's weight in a vertex group take?
+    <Option id="a">0 to 1</Option>
+    <Option id="b">-1 to 1</Option>
+    <Option id="c">0 to 100</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    You delete a vertex group with the − button. What happens to its vertices?
+    <Option id="a">They are deleted from the mesh</Option>
+    <Option id="b">They are hidden</Option>
+    <Option id="c">They stay; only their link to the group is lost</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Vertex Groups: introduction](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/introduction.html), [Assigning a Vertex Group](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/assigning_vertex_group.html)
+- [Vertex Groups panel](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_groups.html), [Vertex Weights](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_weights.html)
+- Next lesson: **L9.8** Weight Paint: painting weights around joints.

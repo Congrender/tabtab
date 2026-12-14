@@ -1,0 +1,108 @@
+---
+id: L9.10
+module: M9
+lang: vi
+title: "IK: kéo bàn tay, cả cánh tay đi theo"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L9.9]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + I", action: "Pose Mode: Add IK to Bone (thêm constraint IK cho xương active)" }
+  - { keys: "Ctrl + Alt + I", action: "Pose Mode: Remove IK" }
+  - { keys: "Page Up / Page Down", action: "Khi kéo xương với Auto IK: tăng/giảm độ dài chuỗi" }
+manualRefs:
+  - animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html
+  - animation/constraints/tracking/ik_solver.html
+  - animation/armatures/posing/editing/inverse_kinematics.html
+  - animation/armatures/posing/tool_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Inverse Kinematics (IK)** để đặt **xương cuối** của chuỗi (bàn tay, bàn chân) và để các xương còn lại **tự xoay** theo, dùng constraint **IK** với **Target**, **Pole Target** và **Chain Length**, cùng **Auto IK** để tạo dáng nhanh.
+
+## Xem
+
+<Figure src="images/animation_constraints_tracking_ik-solver_panel.png" caption="Constraint Inverse Kinematics: Target, Pole Target, Chain Length, Use Tail, Stretch." />
+
+## Hiểu
+
+### FK và IK
+
+Cách tạo dáng bạn đã làm ở L9.5 gọi là **FK** (Forward Kinematics): xoay từ xương **gốc** xuống ngọn, xương con thừa hưởng. Muốn đặt bàn tay đúng một chỗ, bạn phải chỉnh bắp tay, rồi cẳng tay, rồi lại bắp tay… vất vả vì sai số dồn xuống cuối chuỗi.
+
+**IK** làm ngược lại: bạn **đặt xương cuối chuỗi** vào chỗ cần, **các xương trước đó tự xoay** để với tới. Giống như kéo ngón tay một người thì cả cánh tay phải theo. IK giúp tạo dáng và animate nhanh hơn rất nhiều, nhất là cho tay chạm vật và chân đứng trên sàn.
+
+### Constraint Inverse Kinematics
+
+IK làm bằng **bone constraint** (tab **Bone Constraints**). Cách nhanh: ở Pose Mode chọn xương cuối (ví dụ bàn tay), <Kbd>Shift</Kbd> + <Kbd>I</Kbd> ‣ **Add IK to Bone**, rồi chọn Target:
+
+- **Without Target**: không có target; đầu chuỗi tự do, chỉ các xương cha bị ràng buộc.
+- **Target New Empty Object**: tạo một **Empty** ở đuôi xương làm target.
+- **Target Selected Bone** hoặc **Selected Object**: dùng xương hoặc object đang chọn.
+
+<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>I</Kbd> gỡ IK. Xương có IK hiện **màu vàng** ở Pose Mode.
+
+Thông số chính:
+
+- **Target**: vật hoặc xương mà chuỗi **với tới**.
+- **Pole Target**: vật hoặc xương quyết định **hướng gập của chuỗi**, tức vị trí của **khuỷu tay** (hoặc đầu gối). Không có nó, khuỷu có thể gập sai hướng hoặc lật.
+- **Chain Length**: số xương bị ảnh hưởng, **tính từ xương chủ** đi ngược lên. 1 chỉ xoay xương đó, 2 là xương đó và cha, và cứ thế. **0** là cả chuỗi lên tới gốc.
+- **Use Tail**: dùng **đuôi** xương làm đầu mút chuỗi (bỏ tích thì dùng đầu).
+- **Stretch**: cho xương co giãn để với tới (chỉ với xương có **IK Stretch** > 0).
+- **Weight Position / Rotation**: khớp vị trí, và tùy chọn khớp cả xoay của target.
+- **Influence**: độ mạnh, tạo keyframe được (bật/tắt IK khi animate).
+
+<Callout type="note" title="IK chạy sau cùng">
+Constraint IK ảnh hưởng nhiều xương nên **bỏ qua vị trí trong stack** và luôn chạy **sau** các constraint khác của những xương đó.
+</Callout>
+
+### Xương điều khiển cho IK
+
+Mẫu quen thuộc: **xương điều khiển** (Deform tắt) làm Target, đặt ở vị trí bàn tay và **không là con** của chuỗi tay. Animator chỉ kéo xương này. Một xương điều khiển nữa làm **Pole Target** đặt phía sau khuỷu. Bắp tay và cẳng tay là xương biến dạng.
+
+### Giới hạn xoay từng xương
+
+Ở **Properties ‣ Bone ‣ Inverse Kinematics** (Pose Mode) bạn đặt **Lock IK X/Y/Z** (không cho xoay trục đó) và **Limit** (Min, Max) cho từng trục, để khuỷu chỉ gập một chiều như thật. Nhớ rằng **IK Stretch** cũng ở đây.
+
+### Auto IK: IK nhanh không cần constraint
+
+Trong **Sidebar ‣ Tool ‣ Pose Options** bật **Auto IK**: khi bạn **kéo** một xương, các xương cha tự xoay theo (chỉ qua các xương **connected**). Dùng <Kbd>Page Up</Kbd> / <Kbd>Page Down</Kbd> hoặc lăn chuột để tăng giảm độ dài chuỗi khi kéo. Ít tùy chỉnh hơn constraint nhưng rất tiện để tạo dáng nhanh.
+
+## Làm thử
+
+1. Dựng chuỗi ba xương **connected** (vai, cẳng, bàn) như cánh tay. Hơi gập "khuỷu" bằng cách kéo ở Edit Mode để chuỗi không thẳng tuyệt đối (IK cần biết hướng gập).
+2. Pose Mode, chọn xương bàn, <Kbd>Shift</Kbd> + <Kbd>I</Kbd> ‣ **Target New Empty Object**. Một Empty xuất hiện ở đuôi xương bàn.
+3. Mở **Bone Constraints**: IK, đặt **Chain Length** = **2**. Kéo Empty (<Kbd>G</Kbd>): bàn và cẳng xoay đuổi theo, xương vai đứng yên.
+4. Đổi Chain Length thành **3** rồi **0**, so sánh. Đặt lại **2**.
+5. Thêm một Empty thứ hai làm **Pole Target** (kéo nó vào ô **Pole Target**). Di chuyển Empty này để xoay hướng khuỷu.
+6. Gỡ IK (<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>I</Kbd>), bật **Auto IK** rồi kéo xương bàn bằng <Kbd>G</Kbd> và lăn chuột để đổi độ dài chuỗi.
+
+**Tự kiểm tra:** bạn dịch được Empty và cả cánh tay uốn theo, không cần xoay từng xương.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+I">Phím nào thêm IK cho xương active ở Pose Mode?</Question>
+  <Question kind="choice" answer="b">
+    Pole Target dùng để làm gì?
+    <Option id="a">Quyết định chuỗi IK dài bao nhiêu xương</Option>
+    <Option id="b">Quyết định hướng gập của chuỗi, tức vị trí khuỷu tay hoặc đầu gối</Option>
+    <Option id="c">Tắt biến dạng của xương</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Chain Length = 2 trên xương bàn tay nghĩa là gì?
+    <Option id="a">IK xoay xương bàn tay và xương cha của nó</Option>
+    <Option id="b">IK chỉ xoay xương bàn tay</Option>
+    <Option id="c">IK xoay cả cánh tay tới tận xương gốc</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html), [IK Constraint](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html)
+- [Add IK to Bone](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/inverse_kinematics.html), [Pose Tool Settings](https://docs.blender.org/manual/en/latest/animation/armatures/posing/tool_settings.html)
+- Bài tiếp theo: **L9.11** Shape Key: biến dạng mesh bằng thanh trượt.

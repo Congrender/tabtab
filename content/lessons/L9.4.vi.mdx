@@ -1,0 +1,105 @@
+---
+id: L9.4
+module: M9
+lang: vi
+title: "Bone Collections và cách hiển thị xương"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 8 phút
+prerequisites: [L9.3]
+tracks: [character, animation]
+manualRefs:
+  - animation/armatures/bones/bone_collections.html
+  - animation/armatures/properties/display.html
+  - animation/armatures/properties/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gom xương vào **Bone Collection** để ẩn/hiện từng nhóm, và chỉnh cách vẽ xương (**Display As**, **In Front**, **Axes**, **Names**) để làm việc dễ hơn khi xương nằm lẫn trong mesh.
+
+## Xem
+
+<Figure src="images/animation_armatures_properties_bonecollections_panel.png" caption="Bảng Bone Collections: mỗi collection có nút mắt (hiện/ẩn); có thể lồng collection vào nhau." />
+
+## Hiểu
+
+### Bone Collection: nhóm xương có tên
+
+Rig nhân vật nhanh chóng có hàng chục xương: xương điều khiển, xương biến dạng, ngón tay, mặt. **Bone Collection** cho phép gom chúng thành nhóm như "Tay trái", "Điều khiển IK", "Mặt". Collection thuộc về **armature**, nên dùng được ở mọi chế độ.
+
+Bone Collection xuất hiện từ Blender 4.0, thay cho Armature Layers và Bone Groups kiểu cũ. Màu xương giờ được đặt thẳng trên từng xương.
+
+Quản lý ở **Properties ‣ Armature ‣ Bone Collections**:
+
+- Nút **+** tạo collection. Nhấp đúp để đổi tên. Kéo thả để lồng collection vào collection khác, hoặc chuột phải ‣ **Add Child Collection**.
+- Chọn xương rồi bấm **Assign** để thêm xương vào collection đang active, **Remove** để bỏ ra. **Select** / **Deselect** chọn hoặc bỏ chọn mọi xương trong collection.
+- **Mắt**: hiện/ẩn collection. **Ngôi sao (Solo)**: chỉ hiện collection này (và các collection khác cũng bật Solo).
+- Chấm cạnh tên cho biết collection có xương.
+
+Quy tắc hiển thị: xương thấy được khi nó nằm trong **ít nhất một** collection đang hiện. Xương **không thuộc collection nào luôn hiện** (nếu không bạn sẽ không chọn được nó để gán). Ẩn collection cha thì collection con cũng ẩn. Xương bị đánh dấu Hidden thì ẩn bất kể collection.
+
+<Callout type="tip" title="Đặt tên collection theo cách bạn animate">
+Một mẫu hay dùng: "Điều khiển" (xương bạn thực sự kéo khi animate), "Biến dạng" (xương gắn với mesh, thường ẩn đi), "Phụ". Animator chỉ cần mở nhóm Điều khiển.
+</Callout>
+
+### Cách vẽ xương
+
+Ở **Properties ‣ Armature ‣ Viewport Display**:
+
+<Figure src="images/animation_armatures_properties_display_panel.png" caption="Bảng Viewport Display của armature." />
+
+- **Display As**: kiểu vẽ toàn bộ xương.
+  - **Octahedral** (mặc định): có thể thấy gốc, đầu, độ dày theo chiều dài và cả roll. Hợp nhất để dựng xương.
+  - **Stick**: que mảnh, ít che mesh, nhưng không hiện roll hay kích thước.
+  - **B-Bone**: hiện các đoạn cong của Bendy Bone (L9.9).
+  - **Envelope**: hiện vùng ảnh hưởng của xương.
+  - **Wire**: đường dây đơn giản.
+- **Names**: hiện tên mỗi xương.
+- **Bone Colors**: vẽ xương theo màu đã đặt.
+- **In Front**: xương luôn vẽ **đè lên** mesh, nên chọn được dù nằm trong người. Rất cần khi skin và Weight Paint.
+- **Axes**: hiện trục cục bộ của xương (Edit và Pose Mode), hữu ích khi chỉnh roll.
+
+### Pose Position hay Rest Position
+
+Ở **Properties ‣ Armature ‣ Pose**, **Pose Position** cho thấy dáng đang tạo, còn **Rest Position** luôn hiện dáng gốc (Edit Mode luôn hiện rest). Dùng Rest Position để kiểm tra mesh có sai vì dáng hay vì weight.
+
+## Làm thử
+
+1. Dùng armature ba xương ở L9.2 hoặc dựng nhanh một chuỗi bằng <Kbd>E</Kbd>.
+2. Mở **Properties ‣ Armature ‣ Bone Collections**, bấm **+**, đổi tên `Dieu_khien`. Chọn xương thứ ba trong Pose Mode, bấm **Assign**.
+3. Tạo collection thứ hai `Bien_dang`, chọn hai xương còn lại và **Assign**.
+4. Bấm mắt tắt `Bien_dang`: chỉ còn xương `Dieu_khien`. Bấm ngôi sao Solo trên `Bien_dang`: chỉ nhóm đó hiện.
+5. Ở **Viewport Display**, bật **Names**, **Axes** và **In Front**. Đổi **Display As** giữa Octahedral, Stick và Envelope để so sánh.
+
+**Tự kiểm tra:** bạn ẩn được cả nhóm xương biến dạng chỉ với một cú bấm.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Một xương không thuộc collection nào thì sao?
+    <Option id="a">Luôn bị ẩn</Option>
+    <Option id="b">Chỉ hiện ở Edit Mode</Option>
+    <Option id="c">Luôn hiện, để bạn còn chọn và gán được</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Tùy chọn nào làm xương luôn hiện trên mesh, dù nằm trong người nhân vật?
+    <Option id="a">In Front</Option>
+    <Option id="b">Axes</Option>
+    <Option id="c">Names</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Kiểu hiển thị nào cho thấy cả roll của xương và độ dày theo chiều dài?
+    <Option id="a">Stick</Option>
+    <Option id="b">Octahedral</Option>
+    <Option id="c">Wire</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Bone Collections](https://docs.blender.org/manual/en/latest/animation/armatures/bones/bone_collections.html), [Armature: Bone Collections](https://docs.blender.org/manual/en/latest/animation/armatures/properties/bone_collections.html)
+- [Viewport Display](https://docs.blender.org/manual/en/latest/animation/armatures/properties/display.html), [Armature Properties](https://docs.blender.org/manual/en/latest/animation/armatures/properties/introduction.html)
+- Bài tiếp theo: **L9.5** Pose Mode: tạo dáng cho rig.

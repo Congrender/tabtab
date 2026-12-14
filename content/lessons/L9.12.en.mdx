@@ -1,0 +1,116 @@
+---
+id: L9.12
+module: M9
+lang: en
+title: "Rigify: generating a character rig with one click"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.11]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Armature: add a ready-made Rigify meta-rig" }
+  - { keys: "Ctrl + A", action: "Pose Mode: the Apply menu, including Pose as Rest Pose" }
+  - { keys: "N", action: "Open the Sidebar, Item tab: the generated rig's control panels" }
+manualRefs:
+  - addons/rigify/introduction.html
+  - addons/rigify/basics.html
+  - addons/rigify/rig_features.html
+  - addons/rigify/metarigs.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Rigify**, the add-on that builds a complete rig (FK, IK, control panels) from a simple **meta-rig**: enable the add-on, add a meta-rig, fit it to your character, and click **Generate Rig**.
+
+## Watch
+
+<Figure src="images/addons_rigging_rigify_metarigs_split-samples.png" caption="The human meta-rig split into sub-rigs (legs, arms, spine, face…). Each block is a ready-made sample." />
+
+## Understand
+
+### What Rigify does
+
+Building a full character rig by hand takes hours: deform bones, control bones, IK/FK, constraints, button panels. **Rigify** does it in seconds, in a **building-block** way: a complete rig is assembled from small **sub-rigs** such as arms, legs, spines, fingers, faces. Need a character with five arms and one leg? Combine the blocks.
+
+Two things to know:
+
+- Rigify only **creates the bones and controls**. It **does not attach the rig to the mesh**: you still skin with L9.6 to L9.8.
+- Once generated, the rig **no longer needs Rigify**. You can send the file to someone without the add-on and it still works.
+
+### Enable the add-on
+
+**Edit ‣ Preferences ‣ Add-ons**, search "Rigify" and tick it. Rigify ships with Blender.
+
+### Basic workflow
+
+1. **Add a meta-rig**: **Add ‣ Armature**, pick a ready-made one: **Basic Human** (no face or fingers), **Basic Quadruped**, **Human**, **Cat**, **Wolf**, **Horse**, **Shark**.
+2. **Fit the bones to your character**: move the meta-rig's bones into place inside the mesh (see below).
+3. **Generate**: in **Properties ‣ Armature ‣ Rigify**, click **Generate Rig**.
+
+A meta-rig holds more information than you see: each bone chain carries a property naming its **sub-rig type**, and at Generate time Rigify builds all the controls, switches and deform bones.
+
+### Fitting the meta-rig to the character
+
+- **Scale**: Rigify assumes **1 unit = 1 meter**, so a human is about **2 units tall**. If your mesh differs, scale the mesh in Object Mode and **Apply Scale** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>) before positioning bones.
+- **Legs and arms**: keep legs as straight as possible in front view, but give the **knees and elbows a slight bend** so Rigify knows which way they point.
+- **Torso**: keep the spine straight in front view. The spine's last bone is the head, the next two are the neck: keep the neck aligned.
+- **Face**: face bones are tricky to place, and nearly useless if you plan facial animation with **shape keys** (L9.11). If you don't need them, delete them: they're in the **Face** bone collection; show only that collection, select all, and delete in Edit Mode.
+- Two ways to fit: **Edit Mode** (move individual bones) or **Pose Mode** (rotate, move, scale, then **Ctrl + A ‣ Pose as Rest Pose**).
+
+### The generated rig
+
+A new armature named **rig** appears in the scene, with a script that builds panels in **Sidebar ‣ Item** when a bone of the rig is selected:
+
+<Figure src="images/addons_rigging_rigify_rig-features_rig-ui-panels.png" caption="The generated rig's panels: Rig Bake Settings, Rig Main Properties, Rig Layers." />
+
+- **Rig Main Properties**: the **IK-FK** slider, snap buttons between IK and FK, IK Stretch, Parent Switch (changing a control's parent, for example a hand moving from the body to another object).
+- **Rig Layers**: buttons toggling each bone collection: face, torso, fingers, left arm, right leg…
+- **Rig Bake Settings**: used when snapping or converting many keyframes at once.
+- **Root**: the rig's base bone, parent of all the others.
+- **Tweak controls**: blue sphere bones, the final control layer above the deform bones, letting you bend, twist and scale each limb segment individually.
+
+### Re-generating without losing animation
+
+If you later want more features (a tail, say), edit the meta-rig and **Generate again** **without losing** the features and animation data you've already made.
+
+## Try it
+
+1. New file. **Edit ‣ Preferences ‣ Add-ons**, enable **Rigify**.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Armature ‣ Basic Human (Meta-Rig)**. A human meta-rig appears, about 2 units tall.
+3. Enter **Pose Mode**, rotate and move a few bones (an arm, a knee) to get the feel. Press <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Pose as Rest Pose** to commit, or <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to discard.
+4. Select the meta-rig, open **Properties ‣ Armature**, scroll to the **Rigify** panel, click **Generate Rig**.
+5. Select the new **rig** armature, enter Pose Mode, open **Sidebar ‣ Item**: drag the arm's **IK-FK** slider and drag the hand control bone.
+6. Open **Rig Layers** and toggle a few bone collections to see how the rig is organized.
+
+**Self-check:** a full rig with controls appears after a single click on Generate.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Does Rigify attach the rig to your mesh automatically?
+    <Option id="a">Yes, it skins the mesh too</Option>
+    <Option id="b">No, you still have to skin the mesh to the rig yourself</Option>
+    <Option id="c">Only with Auto Skin enabled</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    How big does Rigify assume 1 Blender unit is?
+    <Option id="a">1 centimeter</Option>
+    <Option id="b">1 inch</Option>
+    <Option id="c">1 meter</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Does the recipient of a file with a Rigify-generated rig need Rigify installed?
+    <Option id="a">No, the generated rig works on its own</Option>
+    <Option id="b">Yes, otherwise it errors</Option>
+    <Option id="c">Only when animating</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Rigify: introduction](https://docs.blender.org/manual/en/latest/addons/rigify/introduction.html), [Basic Usage](https://docs.blender.org/manual/en/latest/addons/rigify/basics.html)
+- [Generated Rig Features](https://docs.blender.org/manual/en/latest/addons/rigify/rig_features.html), [Creating Meta-rigs](https://docs.blender.org/manual/en/latest/addons/rigify/metarigs.html)
+- Next lesson: **L9.13** Project: a robot arm with IK and a bulging muscle.

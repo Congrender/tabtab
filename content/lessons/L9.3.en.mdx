@@ -1,0 +1,100 @@
+---
+id: L9.3
+module: M9
+lang: en
+title: "Bone chains, parenting, naming and Symmetrize"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.2]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Edit Mode: parent selected bones to the active bone (Connected or Keep Offset)" }
+  - { keys: "Alt + P", action: "Edit Mode: clear parent" }
+manualRefs:
+  - animation/armatures/bones/editing/parenting.html
+  - animation/armatures/bones/editing/naming.html
+  - animation/armatures/bones/editing/symmetrize.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Join bones into chains with **parenting** (Connected and Keep Offset), name them with the **left/right** convention, and use **Symmetrize** to mirror half a skeleton onto the other half.
+
+## Watch
+
+<Figure src="images/animation_armatures_bones_editing_naming_example.png" caption="Left/right naming: Shoulder_R and Shoulder_L, Arm_R and Arm_L, Hand_R and Hand_L." />
+
+## Understand
+
+### Parenting bones
+
+Every bone can have a **parent bone**. There are two levels of relationship:
+
+- **Parented**: the child follows the parent when you pose (Pose Mode), but its placement is still **free** in Edit Mode.
+- **Connected**: the child's root is always **glued to the parent's tip**. In Edit Mode, moving the parent's tip drags the child's root along.
+
+In the viewport (Edit Mode): select the child bone, then the parent **last** (active), press <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> and choose:
+
+- **Connected**: the child is moved so its root meets the parent's tip.
+- **Keep Offset**: the child stays where it is; only the relationship is created.
+
+Select several children and the parent last to parent them all at once. <Kbd>Alt</Kbd> + <Kbd>P</Kbd> clears the parent.
+
+Alternative: **Properties ‣ Bone ‣ Relations**, pick **Parent** in the top field, tick **Connected** to join them.
+
+### Naming: more than convenience
+
+Names help you find bones, and more importantly, Blender uses them to know that **two bones are a symmetric pair**. With correct names, tools like **X-Axis Mirror**, **Symmetrize**, **Paste Pose Flipped** and **Mirror Vertex Group** work properly.
+
+The convention: a meaningful base name (`arm`, `leg`, `finger`) plus a left/right suffix. Valid separators include `_`, `.`, `-` and a space:
+
+- `hand_L` and `hand_R`
+- `hand.l` and `hand.r`
+- `hand-l` and `hand-r`
+- `handLeft` and `handRight`
+
+Upper or lower case both work. The short **L**/**R** codes need a separator (`handL` is not valid). Pick one style and stay consistent. Blender strips number extensions like `.001` before matching pairs.
+
+Rename with the **Name** field in Bone Properties, or double-click in the Outliner. The **Armature ‣ Names** menu has **Auto-Name Left/Right**: it adds `.L` to bones whose root has positive X and `.R` to negative X. **Flip Names** swaps `.L` and `.R`.
+
+### Symmetrize: build half a rig, mirror it
+
+**Armature ‣ Symmetrize** takes the selected bones and **mirrors them across the X axis**, creating the opposite-named bones if missing (and overwriting existing ones). Bones that can't be identified as left or right are ignored. Bone and constraint properties are mirrored correctly. Drivers are not created or changed.
+
+The standard workflow: build the **left** side carefully, name it `.L`, select those bones, **Symmetrize**.
+
+## Try it
+
+1. Build an arm on the character's **left** (positive X): bones `shoulder`, `upper_arm`, `forearm`, `hand` using <Kbd>E</Kbd> (L9.2), extending toward +X.
+2. Select all four bones, then **Armature ‣ Names ‣ Auto-Name Left/Right**. Check the Outliner: all have the `.L` suffix.
+3. Select `upper_arm.L` then `shoulder.L` (active) and <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Connected**. Open **Bone ‣ Relations** to see **Parent**.
+4. Select the whole `.L` chain and run **Armature ‣ Symmetrize**. The `.R` arm appears on the other side.
+5. Enter **Pose Mode**, enable **X-Axis Mirror** (Sidebar ‣ Tool ‣ Options), and rotate `upper_arm.L`: the `.R` bone rotates symmetrically.
+
+**Self-check:** rotating one side automatically rotates the other symmetrically.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which bone name pair will NOT be recognized by Blender as left/right?
+    <Option id="a">hand_L / hand_R</Option>
+    <Option id="b">handL / handR</Option>
+    <Option id="c">hand.l / hand.r</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+P">In Edit Mode, which shortcut parents the selected bones to the active bone?</Question>
+  <Question kind="choice" answer="a">
+    How does Connected differ from Keep Offset?
+    <Option id="a">Connected moves the child so its root meets the parent's tip</Option>
+    <Option id="b">Connected only works in Pose Mode</Option>
+    <Option id="c">Keep Offset removes the link between child and parent</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Parenting](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/parenting.html), [Naming](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/naming.html)
+- [Symmetrize](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/symmetrize.html)
+- Next lesson: **L9.4** Bone Collections and bone display.

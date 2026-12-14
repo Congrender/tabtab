@@ -1,0 +1,123 @@
+---
+id: L9.8
+module: M9
+lang: en
+title: "Weight Paint: painting weights around joints"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L9.7]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Armature: enter Pose Mode (to pick bones while painting)" }
+  - { keys: "Alt + LMB", action: "Weight Paint: select the bone under the cursor (or Shift + Ctrl + LMB)" }
+  - { keys: "LMB", action: "Paint weight with the active brush" }
+manualRefs:
+  - sculpt_paint/weight_paint/introduction.html
+  - sculpt_paint/weight_paint/usage.html
+  - sculpt_paint/weight_paint/brushes.html
+  - sculpt_paint/weight_paint/editing.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Weight Paint Mode** to paint weights per bone, read the **cold/hot color scale**, fix trouble around joints with **Blur**, **Gradient** and the **Normalize**, **Mirror**, **Clean** tools.
+
+## Watch
+
+<Figure src="images/sculpt-paint_weight-paint_introduction_example.jpg" caption="Weight Paint Mode: the mesh is shaded with a rainbow spectrum for the selected bone's weights." />
+
+## Understand
+
+### Reading weight colors
+
+Enter Weight Paint from the mode selector or with <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> on the mesh. The mesh is colored by the weights of the **active vertex group**:
+
+<Figure src="images/sculpt-paint_weight-paint_introduction_color-code.png" caption="The color scale: 0.0 is blue (cold), 1.0 is red (hot)." />
+
+- **Blue**: weight near **0** (the bone doesn't pull this vertex).
+- **Red**: weight near **1** (the bone pulls fully).
+- Green, yellow, orange: in between.
+
+With the option enabled in **Viewport Overlays**, vertices **not in the group at all** show **black**, great for spotting weight errors.
+
+### Workflow for bone weights
+
+1. Select the **armature**, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> into **Pose Mode**.
+2. In the top bar, uncheck **Edit ‣ Lock Object Modes**.
+3. Select the **mesh** and enter **Weight Paint Mode**. Enable **Bone Selection** in the viewport header.
+4. Select a bone with <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> (or <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd>) on it. The mesh shows that bone's weights. You can only select **one bone at a time**.
+5. Paint with <Kbd>LMB</Kbd>. If the bone has no vertex group yet, Blender creates one automatically.
+
+<Callout type="tip" title="Bones hidden inside the mesh">
+Bones inside the body are hard to select. Enable **In Front** on the armature (L9.4).
+</Callout>
+
+### Brushes and tools
+
+- **Set Weight**: paints exactly the **Weight** value you set. **Add Weight**: adds gently, repeated strokes build up.
+- **Blur**: **smooths** weight differences between neighboring vertices, constantly used around joints.
+- **Average**: paints the average weight under the brush. **Smear**: smudges weights like wet paint.
+- **Gradient**: a linear or radial weight ramp, useful when hand-painting won't come out smooth.
+- **Sample Weight**: picks the weight under the cursor into the brush's Weight field.
+- **Size** and **Strength** work like any brush.
+
+### Normalize: weights summing to 1
+
+A vertex's deform weights should add up to 1 so bones share the "pulling power". The Armature Modifier normalizes on its own, so un-normalized weights won't break the result, but working with normalized weights is easier.
+
+- **Weights ‣ Normalize All**: normalizes every group on each vertex (except locked groups).
+- **Auto Normalize** (Options): keeps normalization **while painting**.
+- **Lock** a group to freeze that bone's influence. When you paint other bones, weight is redistributed only among **unlocked** groups. **Lock-Relative** displays things as if locked groups didn't exist.
+- **Multi-Paint**: paint several groups at once (select several bones), keeping their ratio.
+
+### The Weights menu: bulk fixes
+
+<Figure src="images/sculpt-paint_weight-paint_editing_panel.png" caption="The Weights menu in Weight Paint Mode and Edit Mode." />
+
+- **Normalize**: scales the active group's weights so the highest becomes 1.0.
+- **Mirror**: copies weights from one side of a **perfectly symmetric** mesh to the other across X. It copies weights only; it does **not** switch to the opposite bone's group. To copy to the opposite bone: delete the target group, duplicate the source group, rename the duplicate to the target's name, then use Mirror.
+- **Invert**: flips weights (1 becomes 0, 0.5 stays 0.5, 0 becomes 1).
+- **Clean**: drops vertices whose weight is below the **Limit**.
+- **Smooth**, **Quantize**, **Levels**, **Limit Total** (caps how many bones influence each vertex) are here too.
+
+## Try it
+
+1. Use the Cylinder skinned in L9.6. Select the armature, enter Pose Mode, then select the Cylinder and enter **Weight Paint Mode** (enable **Bone Selection**).
+2. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the middle bone: the tube shows that bone's weights.
+3. Find red bleeding into areas it shouldn't. Pick the **Blur** brush and paint around the loop between bones for a smoother transition.
+4. Pick **Set Weight**, Weight **0**, and paint the bottom end clean of the middle bone. Select the lower bone and check it shows red at the bottom.
+5. Go to Pose Mode and rotate the middle bone 60°: the tube bends naturally, without creasing.
+6. Run **Weights ‣ Normalize All**, then **Weights ‣ Clean** with Limit 0.05.
+
+**Self-check:** at a 60° bend the joint curves smoothly and the tube's ends aren't distorted.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    In Weight Paint, what does red mean?
+    <Option id="a">Weight 0: the bone doesn't affect the vertex</Option>
+    <Option id="b">The vertex has an error</Option>
+    <Option id="c">Weight near 1: the bone influences it fully</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which brush smooths weight differences around a joint?
+    <Option id="a">Blur</Option>
+    <Option id="b">Set Weight</Option>
+    <Option id="c">Smear</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Where does the Weights ‣ Mirror tool copy weights to?
+    <Option id="a">To the opposite bone's group, renaming the group automatically</Option>
+    <Option id="b">To the mirrored vertices on the other side of the mesh, within the same group</Option>
+    <Option id="c">To another object</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Weight Paint: introduction](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/introduction.html), [Using Vertex Groups](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/usage.html)
+- [Brushes](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/brushes.html), [Editing Weight Paint](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/editing.html), [Options](https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/tool_settings/options.html)
+- Next lesson: **L9.9** Bone properties: Deform, Relations, Bendy Bones.
