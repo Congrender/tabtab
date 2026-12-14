@@ -1,0 +1,99 @@
+---
+id: L9.5
+module: M9
+lang: en
+title: "Pose Mode: posing a rig"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.4]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Enter/exit Pose Mode" }
+  - { keys: "G / R / S", action: "Pose Mode: move / rotate / scale bones (R Y Y: rotate around local Y)" }
+  - { keys: "Alt + G / R / S", action: "Clear Location / Rotation / Scale back to the rest pose" }
+  - { keys: "Ctrl + C", action: "Copy Pose" }
+  - { keys: "Ctrl + V", action: "Paste Pose" }
+  - { keys: "Shift + Ctrl + V", action: "Paste Pose Flipped (mirror across X)" }
+  - { keys: "I", action: "Keyframe the current pose" }
+manualRefs:
+  - animation/armatures/posing/introduction.html
+  - animation/armatures/posing/editing/transform.html
+  - animation/armatures/posing/editing/clear.html
+  - animation/armatures/posing/editing/copy_paste.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Pose an armature in **Pose Mode**: rotate bones around local axes, return to the rest pose with **Clear Transform**, and use **Copy/Paste Pose** (including left/right flipping) to build symmetric poses quickly.
+
+## Watch
+
+<Figure src="images/animation_armatures_posing_editing_introduction_local-rotation.png" caption="Rotation locked to the local Y axis with two bones selected: each bone turns around its own axis." />
+
+## Understand
+
+### What Pose Mode does
+
+In **Edit Mode** you change the **default** shape. To **bend** the character you transform bones in **Pose Mode**: each bone has its own Location, Rotation, Scale, stored as an **offset** from the rest position. That's why a pose can be keyframed like any property (<Kbd>I</Kbd>), exactly as you did with objects in Module 8.
+
+Bone colors show state: **gray** (default), **blue wire outline** (in Pose Mode), **green** (has a constraint), **yellow** (has an IK solver), **orange** (targetless solver).
+
+### Transforming bones
+
+<Kbd>G</Kbd>, <Kbd>R</Kbd>, <Kbd>S</Kbd> work as with objects but follow the **bone hierarchy**:
+
+- Transforming a parent moves **all its children**.
+- Each bone uses **its own local coordinate system**. <Kbd>R</Kbd> <Kbd>Y</Kbd> <Kbd>Y</Kbd> (press Y twice) rotates around the **local Y axis**, so you can twist several bones at once, each around its own axis.
+- For a single bone the default pivot is its **root**. With several selected it defaults to the median point (depending on the Pivot setting).
+- In Pose Mode you can only select **whole bones**, not roots or tips separately as in Edit Mode.
+
+### Clear Transform: back to rest
+
+When you want to undo a pose experiment: <Kbd>Alt</Kbd> + <Kbd>G</Kbd> clears location, <Kbd>Alt</Kbd> + <Kbd>R</Kbd> clears rotation, <Kbd>Alt</Kbd> + <Kbd>S</Kbd> clears scale (menu **Pose ‣ Clear Transform**). **All** clears all three. **Only Selected** limits it to selected bones. **Reset Unkeyed** returns to the nearest keyframed value.
+
+### Copy and Paste Pose
+
+Poses go through a **temporary buffer**:
+
+- <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd>: **Copy Pose**, copies only the selected bones.
+- <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: **Paste Pose** onto bones with the **same name**.
+- <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: **Paste Pose Flipped**, mirrored across X, perfect for copying a left-arm pose to the right arm. It relies on the `.L`/`.R` naming from L9.3.
+- **On Selected Only** pastes only onto selected bones; **Factor** blends the old pose with the pasted one.
+
+To **turn the current pose into the new rest pose**: <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Pose as Rest Pose**. Handy when you fit a rig to a mesh by posing it, for example Rigify's meta-rig (L9.12).
+
+## Try it
+
+1. Use the symmetric armature from L9.3 (left `.L` and right `.R` arms). <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> into Pose Mode.
+2. Select `upper_arm.L`, <Kbd>R</Kbd> <Kbd>Y</Kbd> <Kbd>Y</Kbd> to rotate around local Y, then try <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd>. Notice the forearm and hand following.
+3. With the left arm bones selected press <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd>. Select the right arm bones and press <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: the right arm takes the mirrored pose.
+4. <Kbd>A</Kbd> to select all, <Kbd>Alt</Kbd> + <Kbd>G</Kbd>, <Kbd>Alt</Kbd> + <Kbd>R</Kbd>, <Kbd>Alt</Kbd> + <Kbd>S</Kbd> to return everything to rest.
+5. Make a "raise arms" pose at frame 1 and press <Kbd>I</Kbd>; at frame 24 make a different pose, <Kbd>I</Kbd>. Play: the rig moves.
+
+**Self-check:** you can pose one side, then paste it flipped onto the other with two shortcuts.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+R">Which shortcut clears the selected bones' rotation back to rest?</Question>
+  <Question kind="choice" answer="b">
+    What does Paste Pose Flipped use to know which bones are mirror pairs?
+    <Option id="a">The bones' position in the hierarchy</Option>
+    <Option id="b">The left/right bone names (.L and .R)</Option>
+    <Option id="c">The bone colors</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    You rotate a parent bone in Pose Mode. What happens to its children?
+    <Option id="a">They follow the parent</Option>
+    <Option id="b">They stay put</Option>
+    <Option id="c">Their pose is cleared</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Posing: introduction](https://docs.blender.org/manual/en/latest/animation/armatures/posing/introduction.html), [Transform](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/transform.html)
+- [Clear Transform](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/clear.html), [Copy/Paste Pose](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/copy_paste.html)
+- Next lesson: **L9.6** Skinning: attaching a mesh to bones.

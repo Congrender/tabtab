@@ -1,0 +1,107 @@
+---
+id: L9.9
+module: M9
+lang: en
+title: "Bone properties: Deform, Relations, Bendy Bones"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L9.8]
+tracks: [character, animation]
+manualRefs:
+  - animation/armatures/bones/properties/deform.html
+  - animation/armatures/bones/properties/relations.html
+  - animation/armatures/bones/properties/bendy_bones.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Know three important panels in **Properties ‣ Bone**: **Deform** (does the bone pull vertices), **Relations** (parent, inheriting rotation/scale) and **Bendy Bones** (curved multi-segment bones).
+
+## Watch
+
+<Figure src="images/animation_armatures_bones_properties_bendy-bones_b-bones-3.png" caption="A chain of Bendy Bones in Object Mode: the segments blend smoothly into a curve." />
+
+## Understand
+
+Select a bone (in any mode), then open **Properties ‣ Bone**. This is where you tune bones one at a time.
+
+### Deform: does it pull the mesh?
+
+<Figure src="images/animation_armatures_bones_properties_deform_panel.png" caption="The Deform panel: the checkbox in its header turns deformation on or off for the bone." />
+
+The checkbox in the **Deform** panel header decides whether the bone deforms the mesh.
+
+- **Deform off**: the bone drags no vertices, **no matter what weights are painted**. It's also excluded from the **Automatic Weights** calculation when you parent a mesh (L9.6). This is how you mark a **control bone**.
+- **Deform on**: the bone takes part in skinning normally.
+
+The **Envelope** settings (Distance, Weight, Radius Head/Tail) only matter when skinning with **envelopes**, a distance-based method that works on every object type (mesh, lattice, curve, surface, text). Each bone has an inner volume (solid, from head and tail radius) and an outer one (light, from **Distance**). Influence fades quadratically away from the bone. In practice most people skin with **vertex groups**, so you only need to know envelopes exist.
+
+### Relations: the bone's parent
+
+<Figure src="images/animation_armatures_bones_properties_relations_panel.png" caption="The Relations panel: Parent, Connected, Inherit Rotation, Inherit Scale and the Bone Collections list." />
+
+The **Relations** panel lets you change the parent and how a bone inherits:
+
+- **Parent**: choose the parent bone from a list. **Connected**: the root is glued to the parent's tip.
+- By default a child **inherits** its parent's location, rotation and scale. Three options break that relationship:
+  - **Inherit Rotation** off: the child **keeps its orientation** in armature space when the parent rotates.
+  - **Inherit Scale**: choose how scale is inherited: **Full**, **Fix Shear**, **Aligned**, **Average** or **None** (ignore the parent's scale entirely).
+  - **Local Location** off: Location is evaluated in the parent's local space instead of the bone's own rest-pose space.
+- The **Bone Collections** section lists the collections containing the bone (L9.4).
+
+Turning off Inherit Rotation or Inherit Scale on a bone **breaks propagation** to all its descendants. Handy for eye bones or wheels that should keep their orientation.
+
+### Bendy Bones: curved multi-segment bones
+
+**Bendy Bones** (B-Bones) replace a long chain of many small rigid bones with **one curved bone**. Good for spines, tails, tentacles or facial lines.
+
+Blender treats the bone as a section of a **Bézier curve** passing through the joints. The bone is divided into **Segments**, and each segment bends and rolls to follow that curve.
+
+<Figure src="images/animation_armatures_bones_properties_bendy-bones_options.png" caption="The Bendy Bones panel: Segments, Display Size, Vertex Mapping, Curve In/Out, Roll, Scale, Ease." />
+
+- **Segments**: the number of segments. More is smoother but heavier to compute.
+- To **see** the curved segments set **Display As = B-Bone** (L9.4). Otherwise the bone still draws as a rigid stick, but **still deforms the mesh smoothly**.
+- The shape is controlled by **Curve In/Out**, **Roll**, **Scale**, **Ease** at both ends, and indirectly by the parent and first child bones.
+- There are **two sets** of values: one for **Edit Mode** (the rest shape) and one for **Pose Mode**, added or multiplied together.
+
+## Try it
+
+1. Select a bone in an armature and open **Properties ‣ Bone**.
+2. In **Relations** change the **Parent**, and toggle **Connected**. In Edit Mode see whether the child is glued to its parent.
+3. Build a connected chain of three bones. In Pose Mode select the middle bone and turn off **Inherit Rotation**. Rotate the first bone: the middle bone **keeps its orientation**, while the last bone follows the middle one. Turn it back on.
+4. Select the first bone and in **Bendy Bones** set **Segments** = 8. Change **Armature ‣ Viewport Display ‣ Display As** to **B-Bone**.
+5. In Pose Mode adjust **Curve In/Out X** under Bendy Bones: the bone bends into a soft curve.
+6. Select the last bone (or any bone), **turn off Deform** in the Deform panel. Check the skinned mesh (if you have one) to see that this bone's influence is gone.
+
+**Self-check:** you can say how "Deform off" differs from "weight of 0".
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    What happens to a bone with Deform turned off?
+    <Option id="a">It is hidden from the viewport</Option>
+    <Option id="b">It can't be rotated in Pose Mode</Option>
+    <Option id="c">It drags no vertices of the mesh, even if it has weights</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    You want a child bone to keep its orientation when its parent rotates. What do you change?
+    <Option id="a">Turn off Inherit Rotation</Option>
+    <Option id="b">Turn off Connected</Option>
+    <Option id="c">Set Segments = 1</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What are Bendy Bones for?
+    <Option id="a">Converting bones into a mesh</Option>
+    <Option id="b">Replacing a chain of many small bones with one curved multi-segment bone</Option>
+    <Option id="c">Creating IK automatically</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Deform](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/deform.html), [Relations](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/relations.html)
+- [Bendy Bones](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/bendy_bones.html)
+- Next lesson: **L9.10** IK: move the hand and the whole arm follows.

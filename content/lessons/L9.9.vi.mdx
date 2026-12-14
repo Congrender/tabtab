@@ -1,0 +1,107 @@
+---
+id: L9.9
+module: M9
+lang: vi
+title: "Thuộc tính xương: Deform, Relations, Bendy Bones"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.8]
+tracks: [character, animation]
+manualRefs:
+  - animation/armatures/bones/properties/deform.html
+  - animation/armatures/bones/properties/relations.html
+  - animation/armatures/bones/properties/bendy_bones.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết ba bảng quan trọng trong **Properties ‣ Bone**: **Deform** (xương có kéo đỉnh không), **Relations** (cha, kế thừa xoay/tỉ lệ) và **Bendy Bones** (xương cong nhiều đoạn).
+
+## Xem
+
+<Figure src="images/animation_armatures_bones_properties_bendy-bones_b-bones-3.png" caption="Một chuỗi Bendy Bone ở Object Mode: các đoạn nối mượt nhau thành đường cong." />
+
+## Hiểu
+
+Chọn một xương (ở bất kỳ chế độ nào), rồi mở **Properties ‣ Bone**. Đây là nơi chỉnh từng xương một.
+
+### Deform: có kéo mesh hay không
+
+<Figure src="images/animation_armatures_bones_properties_deform_panel.png" caption="Bảng Deform: hộp tích ở tiêu đề bật/tắt biến dạng cho xương." />
+
+Hộp tích ở tiêu đề của bảng **Deform** quyết định xương có làm biến dạng mesh hay không.
+
+- **Tắt Deform**: xương không kéo đỉnh nào, **bất kể weight đã tô**. Nó cũng bị loại khỏi phép tính **Automatic Weights** khi bạn parent mesh (L9.6). Đây là cách đánh dấu **xương điều khiển**.
+- **Bật Deform**: xương tham gia skinning bình thường.
+
+Các thông số **Envelope** (Distance, Weight, Radius Head/Tail) chỉ dùng khi skin bằng **envelope**, một phương pháp dựa trên khoảng cách và dùng được cho mọi loại object (mesh, lattice, curve, surface, text). Mỗi xương có vùng trong (đặc, theo bán kính gốc và đầu) và vùng ngoài (nhạt, theo **Distance**). Ảnh hưởng yếu dần theo hàm bậc hai khi ra xa. Trong thực tế đa số người dùng skin bằng **vertex group**, nên bạn chỉ cần biết envelope tồn tại.
+
+### Relations: quan hệ với xương cha
+
+<Figure src="images/animation_armatures_bones_properties_relations_panel.png" caption="Bảng Relations: Parent, Connected, Inherit Rotation, Inherit Scale và danh sách Bone Collections." />
+
+Bảng **Relations** cho bạn đổi xương cha và cách kế thừa:
+
+- **Parent**: chọn xương cha trong danh sách. **Connected**: gốc dính vào đầu xương cha.
+- Mặc định xương con **kế thừa** vị trí, xoay và tỉ lệ của cha. Ba tùy chọn để phá bớt quan hệ đó:
+  - **Inherit Rotation** tắt: xương con **giữ hướng** của nó trong không gian armature khi cha xoay.
+  - **Inherit Scale**: chọn kế thừa tỉ lệ kiểu **Full**, **Fix Shear**, **Aligned**, **Average** hoặc **None** (bỏ qua hoàn toàn tỉ lệ của cha).
+  - **Local Location** tắt: Location được tính theo không gian cục bộ của cha thay vì rest pose của chính xương.
+- Phần **Bone Collections** liệt kê các collection chứa xương (L9.4).
+
+Tắt Inherit Rotation hay Inherit Scale ở một xương sẽ **ngắt** việc truyền xuống cả nhánh con cháu của nó. Cách này hay dùng cho xương mắt hoặc xương bánh xe luôn muốn giữ hướng.
+
+### Bendy Bones: xương cong nhiều đoạn
+
+**Bendy Bones** (B-Bone) thay thế một chuỗi dài nhiều xương nhỏ cứng bằng **một xương cong**. Hợp cho cột sống, đuôi, xúc tu hay đường nét mặt.
+
+Blender coi xương như đoạn của **đường cong Bézier** đi qua các khớp. Xương được chia thành **Segments** (đoạn), mỗi đoạn uốn và xoay theo đường cong đó.
+
+<Figure src="images/animation_armatures_bones_properties_bendy-bones_options.png" caption="Bảng Bendy Bones: Segments, Display Size, Vertex Mapping, Curve In/Out, Roll, Scale, Ease." />
+
+- **Segments**: số đoạn. Càng nhiều càng cong mượt nhưng tính toán nặng hơn.
+- Để **thấy** các đoạn cong, đặt **Display As = B-Bone** (L9.4). Nếu không, xương vẫn vẽ như que cứng nhưng **vẫn uốn mesh mượt**.
+- Hình dạng được điều khiển bằng **Curve In/Out**, **Roll**, **Scale**, **Ease** ở hai đầu, và gián tiếp qua xương cha, xương con đầu tiên.
+- Có **hai bộ** thông số: một cho **Edit Mode** (dáng gốc) và một cho **Pose Mode**, cộng hoặc nhân với nhau.
+
+## Làm thử
+
+1. Chọn một xương trong armature, mở **Properties ‣ Bone**.
+2. Ở **Relations**, đổi **Parent**, thử bật/tắt **Connected**. Vào Edit Mode xem xương con có dính vào cha không.
+3. Dựng chuỗi ba xương nối liền. Trong Pose Mode, chọn xương giữa, tắt **Inherit Rotation**. Xoay xương đầu: xương giữa **giữ hướng**, còn xương cuối đi theo xương giữa. Bật lại.
+4. Chọn xương đầu, ở **Bendy Bones** đặt **Segments** = 8. Đổi **Armature ‣ Viewport Display ‣ Display As** thành **B-Bone**.
+5. Trong Pose Mode, chỉnh **Curve In/Out X** trong Bendy Bones: xương uốn cong thành đường mềm.
+6. Chọn xương điều khiển cuối cùng (hoặc xương bất kỳ), **tắt Deform** ở bảng Deform. Nhìn Armature modifier của mesh (nếu đã skin) để kiểm tra ảnh hưởng của xương này biến mất.
+
+**Tự kiểm tra:** bạn nói được khác biệt giữa "tắt Deform" và "weight bằng 0".
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Một xương được tắt Deform thì sao?
+    <Option id="a">Bị ẩn khỏi viewport</Option>
+    <Option id="b">Không xoay được ở Pose Mode</Option>
+    <Option id="c">Không kéo đỉnh nào của mesh, dù đã có weight</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Muốn xương con giữ nguyên hướng khi xương cha xoay, bạn chỉnh gì?
+    <Option id="a">Tắt Inherit Rotation</Option>
+    <Option id="b">Tắt Connected</Option>
+    <Option id="c">Đặt Segments = 1</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Bendy Bone dùng để làm gì?
+    <Option id="a">Chuyển xương thành mesh</Option>
+    <Option id="b">Thay một chuỗi nhiều xương nhỏ bằng một xương cong nhiều đoạn</Option>
+    <Option id="c">Tự động tạo IK</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Deform](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/deform.html), [Relations](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/relations.html)
+- [Bendy Bones](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/bendy_bones.html)
+- Bài tiếp theo: **L9.10** IK: kéo bàn tay, cả cánh tay đi theo.

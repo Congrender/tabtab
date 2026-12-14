@@ -1,0 +1,95 @@
+---
+id: L9.1
+module: M9
+lang: vi
+title: "Armature và xương: khung xương của rig"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 8 phút
+prerequisites: [L8.14]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Armature ‣ Single Bone (thêm xương đầu tiên)" }
+  - { keys: "Tab", action: "Vào/ra Edit Mode của armature" }
+  - { keys: "Ctrl + Tab", action: "Chuyển giữa Object Mode và Pose Mode" }
+manualRefs:
+  - animation/armatures/introduction.html
+  - animation/armatures/structure.html
+  - animation/armatures/bones/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **rig** là gì, một **Armature** gồm những gì, và phân biệt ba chế độ **Object / Edit / Pose** cùng hai loại xương: **xương biến dạng** (Deform) và **xương điều khiển** (Control).
+
+## Xem
+
+<Figure src="images/animation_armatures_structure_armature-example.png" caption="Một armature rất đơn giản đặt trong một nhân vật: các xương cam nằm bên trong mesh." />
+
+## Hiểu
+
+### Rig và Armature
+
+**Rig** là bộ "dây và cần điều khiển" của con rối. Trong Blender, rig làm bằng một loại object là **Armature**, gồm nhiều **xương** (bone) giống như bộ xương thật. Di chuyển xương thì mọi thứ gắn với nó cũng chuyển động và biến dạng theo.
+
+Armature là object bình thường: có origin, vị trí, xoay, tỉ lệ. Nó có dữ liệu riêng (Object Data) chỉnh được trong Edit Mode. Nhưng animation ở **Object Mode** chỉ làm chuyển **cả armature**, không tác động từng xương. Muốn tạo dáng từng xương bạn cần **Pose Mode**.
+
+### Ba chế độ, ba việc
+
+| Chế độ | Làm gì |
+|---|---|
+| **Edit Mode** | Dựng và sửa **rest position**: vị trí mặc định của các xương |
+| **Pose Mode** | Xoay, dời, co giãn xương để **tạo dáng** hoặc **làm animation** |
+| **Object Mode** | Di chuyển cả armature như một vật |
+
+Ở **rest position**, mọi xương có Location và Rotation bằng 0, Scale bằng 1 (trong hệ tọa độ riêng của xương). Mọi dáng bạn tạo ở Pose Mode đều là độ **lệch** so với rest position đó.
+
+<Callout type="warning" title="Chốt rest pose trước khi skin">
+Nếu bạn sửa xương trong Edit Mode **sau khi** đã skin và tạo dáng, mọi dáng cũ cũng bị đổi theo. Hãy làm xong bộ xương rồi mới gắn mesh và animate.
+</Callout>
+
+### Chuỗi xương
+
+<Figure src="images/animation_armatures_structure_chains-of-bones.png" caption="Hai chuỗi xương: đầu (tip) của xương cha nối với gốc (root) của xương con." />
+
+Xương hữu ích nhất khi **nối thành chuỗi** (chain): đầu **tip** của xương cha dính vào gốc **root** của xương con. Ví dụ đùi, cẳng chân, bàn chân. Xoay đùi thì cẳng chân và bàn chân đi theo. Một xương có thể có nhiều con (năm ngón tay gắn vào một xương bàn tay). Xương đầu chuỗi gọi là **root bone**, xương cuối là **tip bone**.
+
+### Hai loại xương
+
+- **Deforming bone** (xương biến dạng): bật **Deform**, kéo các đỉnh của mesh đi theo. Ví dụ xương bắp tay và cẳng tay.
+- **Control bone** (xương điều khiển): tắt **Deform**, không kéo đỉnh nào. Dùng để điều khiển xương khác, ví dụ một xương "bàn tay" để kéo cả cánh tay bằng IK (L9.10).
+
+## Làm thử
+
+1. Mở file mới, xóa hết object. <Kbd>Shift</Kbd> + <Kbd>C</Kbd> đưa con trỏ 3D về gốc, <Kbd>Numpad 1</Kbd> nhìn trước.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Armature ‣ Single Bone**. <Kbd>Numpad .</Kbd> để zoom vào.
+3. <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> vào **Pose Mode**. Chọn xương, <Kbd>R</Kbd> xoay nó: xương chỉ lệch khỏi rest position.
+4. <Kbd>Alt</Kbd> + <Kbd>R</Kbd> trả về dáng gốc. Vào **Edit Mode** (<Kbd>Tab</Kbd> từ Object Mode) và xoay lần nữa: lần này bạn đổi rest position.
+5. Mở **Properties ‣ Armature**, đổi **Pose Position** sang **Rest Position**, quay lại Pose Mode: dáng bị bỏ qua và xương hiện ở rest.
+
+**Tự kiểm tra:** bạn nói được vì sao xoay ở Edit Mode khác xoay ở Pose Mode.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Muốn tạo dáng từng xương của một armature, nên dùng chế độ nào?
+    <Option id="a">Object Mode</Option>
+    <Option id="b">Pose Mode</Option>
+    <Option id="c">Edit Mode</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Xương điều khiển (Control bone) khác xương biến dạng ở điểm nào?
+    <Option id="a">Nó luôn có màu đỏ</Option>
+    <Option id="b">Nó không có xương cha</Option>
+    <Option id="c">Deform bị tắt nên nó không kéo đỉnh nào của mesh</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+Tab">Phím nào chuyển armature giữa Object Mode và Pose Mode?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Armature: giới thiệu](https://docs.blender.org/manual/en/latest/animation/armatures/introduction.html), [Cấu trúc](https://docs.blender.org/manual/en/latest/animation/armatures/structure.html)
+- [Bones: giới thiệu](https://docs.blender.org/manual/en/latest/animation/armatures/bones/introduction.html)
+- Bài tiếp theo: **L9.2** Thêm và kéo xương trong Edit Mode.

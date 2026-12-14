@@ -1,0 +1,110 @@
+---
+id: L9.7
+module: M9
+lang: vi
+title: "Vertex Group: nhóm đỉnh có trọng số"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.6]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Tab", action: "Vào Edit Mode của mesh để gán đỉnh vào nhóm" }
+  - { keys: "Alt + A", action: "Bỏ chọn tất cả đỉnh" }
+manualRefs:
+  - modeling/meshes/properties/vertex_groups/introduction.html
+  - modeling/meshes/properties/vertex_groups/assigning_vertex_group.html
+  - modeling/meshes/properties/vertex_groups/vertex_groups.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo và dùng **Vertex Group**: đánh dấu phần nào của mesh thuộc về "cánh tay", "ngón tay" hay "cái chân bàn", gán **weight từ 0 đến 1**, và hiểu vì sao đây là nền tảng của skinning.
+
+## Xem
+
+<Figure src="images/modeling_meshes_properties_vertex-groups_assigning-vertex-group_assign.png" caption="Gán đỉnh vào nhóm: (1) chọn nhóm, (2) đặt Weight, (3) bấm Assign." />
+
+## Hiểu
+
+### Vertex Group là gì
+
+**Vertex group** gắn nhãn cho những đỉnh thuộc một phần cụ thể của mesh hay Lattice: chân bàn, bản lề cửa, tay, bàn tay, đầu của nhân vật. Mỗi đỉnh trong nhóm có một **weight từ 0 đến 1**, nên vertex group còn gọi là **weight group**.
+
+Một đỉnh có thể thuộc **nhiều nhóm**, mỗi nhóm một weight riêng.
+
+Vertex group dùng nhiều nhất cho **skinning**: weight của đỉnh trong nhóm "bap_tay" cho biết xương bắp tay kéo đỉnh đó mạnh đến đâu. Ngoài ra còn dùng cho Shape Key (L9.11), modifier, hạt (particle), mô phỏng vật lý. Chỉ có mesh và lattice mới có vertex group.
+
+### Hai loại nhóm
+
+- **Deform group**: nhóm mà xương dùng để biết đỉnh nào nó kéo (nhóm trùng tên xương, L9.6). Tổng weight biến dạng của một đỉnh thường cần bằng 1.
+- **Nhóm khác**: dùng cho shape key, modifier và việc khác.
+
+### Bảng Vertex Groups
+
+Nằm ở **Properties ‣ Object Data ‣ Vertex Groups** (tab xanh lá hình tam giác).
+
+- **+** tạo nhóm rỗng (tên mặc định "Group"), **−** xóa nhóm đang active. Xóa nhóm chỉ bỏ liên kết, **không** xóa đỉnh.
+- Nhấp đúp tên để đổi. Nhóm vừa tạo tự trở thành **active**.
+- **Biểu tượng ổ khóa**: khóa nhóm, không sửa weight được (vẫn đổi tên và xóa được).
+- Menu **Specials** (mũi tên xuống): Sort by Name, Duplicate, Mirror Vertex Group, Remove from All Groups, Clear Active Group, Delete All Groups.
+
+### Gán đỉnh vào nhóm (Edit Mode)
+
+<Figure src="images/modeling_meshes_properties_vertex-groups_introduction_panel.png" caption="Bảng Vertex Groups với các nhóm tên theo xương." />
+
+1. Chọn nhóm trong danh sách để nó thành **active**.
+2. Chọn các đỉnh muốn thêm.
+3. Đặt **Weight** (mặc định 1.0).
+4. Bấm **Assign**.
+
+Ba điều cần nhớ:
+
+- **Assign là cộng thêm**: nó chỉ thêm đỉnh đang chọn vào nhóm, không bỏ đỉnh cũ. Nó cũng **đặt weight của mọi đỉnh đang chọn** bằng giá trị trong ô Weight.
+- **Remove** bỏ các đỉnh đang chọn khỏi nhóm.
+- **Select** và **Deselect** chọn/bỏ chọn mọi đỉnh trong nhóm, cộng dồn với lựa chọn hiện có. Mẹo: <Kbd>Alt</Kbd> + <Kbd>A</Kbd> bỏ chọn hết trước rồi bấm **Select** để xem nhóm gồm những đỉnh nào.
+
+### Xem weight từng đỉnh
+
+Ở Edit Mode, mở Sidebar (<Kbd>N</Kbd>) ‣ tab **Item** ‣ **Vertex Weights**. Bảng cho thấy mọi nhóm của đỉnh **active** cùng weight, và bạn sửa được ngay tại đó.
+
+## Làm thử
+
+1. Thêm **Cube**, <Kbd>Tab</Kbd> vào Edit Mode, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> cắt thêm vòng giữa để có tám đỉnh phía trên, giữa, dưới đều có.
+2. **Object Data ‣ Vertex Groups**, bấm **+**, đổi tên `Tren`. Chọn các đỉnh phía trên, đặt Weight **1.0**, **Assign**.
+3. Bấm **+** lần nữa, tên `Duoi`, chọn đỉnh phía dưới, **Assign**.
+4. Chọn các đỉnh vòng giữa, chọn nhóm `Tren`, đặt Weight **0.5**, **Assign**. Làm tương tự với nhóm `Duoi` (0.5).
+5. Chọn một đỉnh vòng giữa, mở **Sidebar ‣ Item ‣ Vertex Weights**: thấy `Tren` 0.5 và `Duoi` 0.5.
+6. <Kbd>Alt</Kbd> + <Kbd>A</Kbd>, chọn `Tren`, bấm **Select**: chỉ các đỉnh nhóm đó sáng lên. Thử **Deselect**.
+
+**Tự kiểm tra:** đỉnh giữa thuộc cả hai nhóm, mỗi nhóm một nửa weight.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Bấm Assign sẽ làm gì với các đỉnh đang chọn?
+    <Option id="a">Chuyển chúng sang nhóm mới và xóa khỏi các nhóm khác</Option>
+    <Option id="b">Thêm vào nhóm active và đặt weight bằng giá trị ô Weight</Option>
+    <Option id="c">Tạo một nhóm mới tự động</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Weight của một đỉnh trong vertex group nằm trong khoảng nào?
+    <Option id="a">0 đến 1</Option>
+    <Option id="b">-1 đến 1</Option>
+    <Option id="c">0 đến 100</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Xóa một vertex group bằng nút − thì điều gì xảy ra với các đỉnh?
+    <Option id="a">Bị xóa luôn khỏi mesh</Option>
+    <Option id="b">Bị ẩn</Option>
+    <Option id="c">Vẫn còn, chỉ mất liên kết với nhóm</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Vertex Groups: giới thiệu](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/introduction.html), [Assigning a Vertex Group](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/assigning_vertex_group.html)
+- [Bảng Vertex Groups](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_groups.html), [Vertex Weights](https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_weights.html)
+- Bài tiếp theo: **L9.8** Weight Paint: tô trọng số cho khớp.

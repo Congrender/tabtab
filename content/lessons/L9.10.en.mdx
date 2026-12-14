@@ -1,0 +1,108 @@
+---
+id: L9.10
+module: M9
+lang: en
+title: "IK: move the hand and the whole arm follows"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L9.9]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + I", action: "Pose Mode: Add IK to Bone (adds an IK constraint to the active bone)" }
+  - { keys: "Ctrl + Alt + I", action: "Pose Mode: Remove IK" }
+  - { keys: "Page Up / Page Down", action: "While dragging a bone with Auto IK: lengthen/shorten the chain" }
+manualRefs:
+  - animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html
+  - animation/constraints/tracking/ik_solver.html
+  - animation/armatures/posing/editing/inverse_kinematics.html
+  - animation/armatures/posing/tool_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Inverse Kinematics (IK)** to place the **last bone** of a chain (hand, foot) and let the rest **rotate automatically**, using the **IK** constraint with **Target**, **Pole Target** and **Chain Length**, plus **Auto IK** for quick posing.
+
+## Watch
+
+<Figure src="images/animation_constraints_tracking_ik-solver_panel.png" caption="The Inverse Kinematics constraint: Target, Pole Target, Chain Length, Use Tail, Stretch." />
+
+## Understand
+
+### FK vs IK
+
+The posing you did in L9.5 is **FK** (Forward Kinematics): you rotate from the **root** down, and children inherit. To put a hand exactly somewhere you must tweak the upper arm, then the forearm, then the upper arm again… tedious, because errors pile up at the end of the chain.
+
+**IK** works backwards: you **place the end bone** where you want it, and **the earlier bones rotate** to reach it. Like moving someone's finger and having their arm follow. IK makes posing and animating much faster, especially for hands touching objects and feet planted on the floor.
+
+### The Inverse Kinematics constraint
+
+IK is a **bone constraint** (the **Bone Constraints** tab). Quick way: in Pose Mode select the end bone (say the hand), <Kbd>Shift</Kbd> + <Kbd>I</Kbd> ‣ **Add IK to Bone**, then pick a target:
+
+- **Without Target**: no target; the chain tip is free, only its ancestors are constrained.
+- **Target New Empty Object**: creates an **Empty** at the bone's tail as the target.
+- **Target Selected Bone** or **Selected Object**: uses the selected bone or object.
+
+<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>I</Kbd> removes IK. Bones with IK show **yellow** in Pose Mode.
+
+Main settings:
+
+- **Target**: the object or bone the chain **reaches** for.
+- **Pole Target**: the object or bone that decides the chain's **bend direction**, i.e. where the **elbow** (or knee) points. Without it the elbow may bend the wrong way or flip.
+- **Chain Length**: how many bones are affected, **counting from the owner bone** up its ancestors. 1 rotates only that bone, 2 that bone and its parent, and so on. **0** means the whole chain up to the root.
+- **Use Tail**: use the bone's **tail** as the chain's end (untick to use the head).
+- **Stretch**: let bones scale to reach the target (only bones with **IK Stretch** > 0).
+- **Weight Position / Rotation**: match the target's position, and optionally its rotation.
+- **Influence**: strength, keyframable (switch IK on and off while animating).
+
+<Callout type="note" title="IK runs last">
+The IK constraint affects several bones, so it **ignores its position in the stack** and always runs **after** the other constraints on those bones.
+</Callout>
+
+### Control bones for IK
+
+A familiar pattern: a **control bone** (Deform off) is the Target, placed at the hand and **not a child** of the arm chain. The animator only drags this bone. Another control bone serves as the **Pole Target** placed behind the elbow. The upper arm and forearm are the deforming bones.
+
+### Limiting each bone's rotation
+
+In **Properties ‣ Bone ‣ Inverse Kinematics** (Pose Mode) you set **Lock IK X/Y/Z** (prevent rotation on that axis) and **Limit** (Min, Max) per axis, so an elbow only bends one way like a real one. **IK Stretch** lives here too.
+
+### Auto IK: quick IK without a constraint
+
+In **Sidebar ‣ Tool ‣ Pose Options** enable **Auto IK**: when you **drag** a bone, its parents rotate to follow (only through **connected** bones). Use <Kbd>Page Up</Kbd> / <Kbd>Page Down</Kbd> or the mouse wheel to lengthen or shorten the chain while dragging. It has fewer options than the constraint but is very handy for quick poses.
+
+## Try it
+
+1. Build a chain of three **connected** bones (shoulder, forearm, hand) like an arm. Bend the "elbow" slightly in Edit Mode so the chain isn't perfectly straight (IK needs to know the bend direction).
+2. Pose Mode, select the hand bone, <Kbd>Shift</Kbd> + <Kbd>I</Kbd> ‣ **Target New Empty Object**. An Empty appears at the hand bone's tail.
+3. Open **Bone Constraints**: IK, set **Chain Length** = **2**. Drag the Empty (<Kbd>G</Kbd>): the hand and forearm chase it, the shoulder bone stays.
+4. Change Chain Length to **3** then **0** and compare. Set it back to **2**.
+5. Add a second Empty as the **Pole Target** (drag it into the **Pole Target** field). Move this Empty to swing the elbow's direction.
+6. Remove IK (<Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>I</Kbd>), enable **Auto IK**, and drag the hand bone with <Kbd>G</Kbd> while scrolling the wheel to change the chain length.
+
+**Self-check:** you move the Empty and the whole arm bends along, without rotating individual bones.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+I">Which shortcut adds IK to the active bone in Pose Mode?</Question>
+  <Question kind="choice" answer="b">
+    What is the Pole Target for?
+    <Option id="a">It decides how many bones the IK chain has</Option>
+    <Option id="b">It decides the chain's bend direction, i.e. where the elbow or knee points</Option>
+    <Option id="c">It turns off the bone's deformation</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What does Chain Length = 2 on the hand bone mean?
+    <Option id="a">IK rotates the hand bone and its parent</Option>
+    <Option id="b">IK only rotates the hand bone</Option>
+    <Option id="c">IK rotates the whole arm up to the root bone</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Inverse Kinematics](https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html), [IK Constraint](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html)
+- [Add IK to Bone](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/inverse_kinematics.html), [Pose Tool Settings](https://docs.blender.org/manual/en/latest/animation/armatures/posing/tool_settings.html)
+- Next lesson: **L9.11** Shape Keys: deforming a mesh with sliders.

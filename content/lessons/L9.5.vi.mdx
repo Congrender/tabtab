@@ -1,0 +1,99 @@
+---
+id: L9.5
+module: M9
+lang: vi
+title: "Pose Mode: tạo dáng cho rig"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.4]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Vào/ra Pose Mode" }
+  - { keys: "G / R / S", action: "Pose Mode: di chuyển / xoay / co giãn xương (R Y Y: xoay quanh trục cục bộ Y)" }
+  - { keys: "Alt + G / R / S", action: "Xóa Location / Rotation / Scale về dáng gốc" }
+  - { keys: "Ctrl + C", action: "Copy Pose" }
+  - { keys: "Ctrl + V", action: "Paste Pose" }
+  - { keys: "Shift + Ctrl + V", action: "Paste Pose Flipped (lật đối xứng trục X)" }
+  - { keys: "I", action: "Tạo keyframe cho dáng hiện tại" }
+manualRefs:
+  - animation/armatures/posing/introduction.html
+  - animation/armatures/posing/editing/transform.html
+  - animation/armatures/posing/editing/clear.html
+  - animation/armatures/posing/editing/copy_paste.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo dáng cho armature ở **Pose Mode**: xoay xương quanh trục cục bộ, đưa về dáng gốc bằng **Clear Transform**, và dùng **Copy/Paste Pose** (kể cả lật trái phải) để tạo dáng đối xứng nhanh.
+
+## Xem
+
+<Figure src="images/animation_armatures_posing_editing_introduction_local-rotation.png" caption="Xoay giới hạn trục Y cục bộ khi chọn hai xương: mỗi xương xoay quanh trục của chính nó." />
+
+## Hiểu
+
+### Pose Mode làm gì
+
+Trong **Edit Mode** bạn sửa dáng **gốc**. Muốn **uốn** nhân vật, bạn biến đổi xương ở **Pose Mode**: mỗi xương có Location, Rotation, Scale riêng, tính là **độ lệch** so với rest position. Vì vậy dáng ở Pose Mode có thể keyframe như mọi thuộc tính (<Kbd>I</Kbd>), đúng như bạn đã làm với vật trong Module 8.
+
+Màu xương cho biết trạng thái: **xám** (mặc định), **viền xanh dương** (đang ở Pose Mode), **xanh lá** (có constraint), **vàng** (có IK), **cam** (IK không target).
+
+### Biến đổi xương
+
+<Kbd>G</Kbd>, <Kbd>R</Kbd>, <Kbd>S</Kbd> hoạt động như với vật, nhưng chạy theo **cây xương**:
+
+- Biến đổi xương cha thì **mọi xương con** đi theo.
+- Mỗi xương dùng **hệ tọa độ cục bộ của chính nó**. <Kbd>R</Kbd> <Kbd>Y</Kbd> <Kbd>Y</Kbd> (nhấn Y hai lần) xoay quanh trục **Y cục bộ**, cho phép xoắn nhiều xương cùng lúc, mỗi xương quanh trục riêng.
+- Với một xương, tâm xoay mặc định là **gốc** của nó. Chọn nhiều xương thì mặc định là điểm trung vị (tùy Pivot).
+- Trong Pose Mode bạn chỉ chọn được **cả xương**, không chọn riêng gốc hay đầu như ở Edit Mode.
+
+### Clear Transform: về dáng gốc
+
+Sau khi thử dáng mà muốn quay lại: <Kbd>Alt</Kbd> + <Kbd>G</Kbd> xóa vị trí, <Kbd>Alt</Kbd> + <Kbd>R</Kbd> xóa xoay, <Kbd>Alt</Kbd> + <Kbd>S</Kbd> xóa tỉ lệ (menu **Pose ‣ Clear Transform**). Mục **All** xóa cả ba. Chọn **Only Selected** để chỉ xử lý xương đang chọn. **Reset Unkeyed** đưa về giá trị keyframe gần nhất.
+
+### Copy và Paste Pose
+
+Dáng được lưu vào một **bộ đệm tạm**:
+
+- <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd>: **Copy Pose**, chỉ copy các xương đang chọn.
+- <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: **Paste Pose** lên xương **cùng tên**.
+- <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: **Paste Pose Flipped**, lật qua trục X, rất tiện để copy dáng tay trái sang tay phải. Việc này dựa vào quy ước tên `.L`/`.R` ở L9.3.
+- **On Selected Only** chỉ dán lên xương đang chọn, **Factor** trộn dáng cũ với dáng dán.
+
+Muốn **biến dáng hiện tại thành dáng gốc mới**: <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Pose as Rest Pose**. Hữu ích khi bạn chỉnh rig bằng cách tạo dáng cho khớp mesh, ví dụ meta-rig của Rigify (L9.12).
+
+## Làm thử
+
+1. Dùng armature đối xứng ở L9.3 (hai tay `.L` và `.R`). <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> vào Pose Mode.
+2. Chọn `bap_tay.L`, <Kbd>R</Kbd> <Kbd>Y</Kbd> <Kbd>Y</Kbd> xoay quanh trục Y cục bộ, rồi thử <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd>. Chú ý cẳng tay và bàn tay đi theo.
+3. <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> khi đang chọn các xương tay trái. Chọn các xương tay phải, bấm <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: tay phải có dáng đối xứng.
+4. <Kbd>A</Kbd> chọn hết, <Kbd>Alt</Kbd> + <Kbd>G</Kbd>, <Kbd>Alt</Kbd> + <Kbd>R</Kbd>, <Kbd>Alt</Kbd> + <Kbd>S</Kbd> trả mọi thứ về rest.
+5. Tạo dáng "giơ tay" ở khung 1, bấm <Kbd>I</Kbd>; sang khung 24 tạo dáng khác, <Kbd>I</Kbd>. Phát: rig chuyển động.
+
+**Tự kiểm tra:** bạn tạo được dáng ở một bên rồi dán lật sang bên kia chỉ với hai phím.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+R">Phím nào xóa xoay của xương đang chọn về dáng gốc?</Question>
+  <Question kind="choice" answer="b">
+    Paste Pose Flipped dựa vào điều gì để biết xương nào là cặp đối xứng?
+    <Option id="a">Vị trí của xương trong cây</Option>
+    <Option id="b">Tên xương theo quy ước trái/phải (.L và .R)</Option>
+    <Option id="c">Màu xương</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Xoay xương cha ở Pose Mode thì xương con sẽ thế nào?
+    <Option id="a">Đi theo xương cha</Option>
+    <Option id="b">Đứng yên</Option>
+    <Option id="c">Bị xóa dáng</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Posing: giới thiệu](https://docs.blender.org/manual/en/latest/animation/armatures/posing/introduction.html), [Transform](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/transform.html)
+- [Clear Transform](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/clear.html), [Copy/Paste Pose](https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/copy_paste.html)
+- Bài tiếp theo: **L9.6** Skinning: gắn mesh vào xương.

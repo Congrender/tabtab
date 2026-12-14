@@ -1,0 +1,100 @@
+---
+id: L9.3
+module: M9
+lang: vi
+title: "Chuỗi xương, parent, đặt tên và Symmetrize"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.2]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Edit Mode: parent xương đã chọn vào xương active (Connected hoặc Keep Offset)" }
+  - { keys: "Alt + P", action: "Edit Mode: gỡ parent" }
+manualRefs:
+  - animation/armatures/bones/editing/parenting.html
+  - animation/armatures/bones/editing/naming.html
+  - animation/armatures/bones/editing/symmetrize.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Nối các xương thành chuỗi bằng **parent** (Connected và Keep Offset), đặt tên theo quy ước **trái/phải** và dùng **Symmetrize** để nhân đôi nửa bộ xương sang nửa kia.
+
+## Xem
+
+<Figure src="images/animation_armatures_bones_editing_naming_example.png" caption="Đặt tên trái/phải: Shoulder_R và Shoulder_L, Arm_R và Arm_L, Hand_R và Hand_L." />
+
+## Hiểu
+
+### Parent xương
+
+Mỗi xương có thể có **xương cha**. Có hai mức quan hệ:
+
+- **Parented**: xương con đi theo xương cha khi bạn tạo dáng (Pose Mode), nhưng vị trí vẫn **tự do** trong Edit Mode.
+- **Connected**: gốc của xương con luôn **dính vào đầu** xương cha. Trong Edit Mode, kéo đầu cha thì gốc con đi theo.
+
+Cách làm trong viewport (Edit Mode): chọn xương con, rồi chọn xương cha **sau cùng** (active), <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>, rồi chọn:
+
+- **Connected**: con được dời để gốc dính vào đầu cha.
+- **Keep Offset**: giữ nguyên vị trí hiện tại, chỉ tạo quan hệ cha con.
+
+Chọn nhiều xương con rồi chọn xương cha cuối cùng là parent hết một lần. <Kbd>Alt</Kbd> + <Kbd>P</Kbd> gỡ parent.
+
+Cách khác: **Properties ‣ Bone ‣ Relations**, chọn **Parent** ở ô trên cùng, tích **Connected** nếu muốn nối.
+
+### Đặt tên: không chỉ để dễ nhìn
+
+Tên xương giúp bạn tìm xương nhanh, và quan trọng hơn: Blender dùng tên để biết **hai xương là cặp đối xứng**. Nếu bạn đặt tên đúng quy ước, các công cụ như **X-Axis Mirror**, **Symmetrize**, **Paste Pose Flipped** và **Mirror Vertex Group** sẽ chạy đúng.
+
+Quy ước: tên cơ sở có nghĩa (`arm`, `leg`, `finger`) cộng hậu tố trái/phải. Dấu phân cách hợp lệ gồm `_`, `.`, `-`, khoảng trắng:
+
+- `hand_L` và `hand_R`
+- `hand.l` và `hand.r`
+- `hand-l` và `hand-r`
+- `handLeft` và `handRight`
+
+Chữ hoa hay thường đều được. Chữ **L**, **R** ngắn phải có dấu phân cách (`handL` không hợp lệ). Chọn một kiểu và dùng nhất quán. Blender bỏ phần số như `.001` trước khi so sánh cặp tên.
+
+Đổi tên: ô **Name** trong Bone Properties, hoặc nhấp đúp trong Outliner. Menu **Armature ‣ Names** có **Auto-Name Left/Right**: thêm `.L` cho xương có gốc ở X dương, `.R` cho X âm. **Flip Names** đổi `.L` thành `.R` và ngược lại.
+
+### Symmetrize: dựng nửa rig, nhân đôi sang nửa kia
+
+**Armature ‣ Symmetrize** lấy các xương đang chọn và **lật đối xứng qua trục X**, tạo xương có tên đối ứng nếu chưa có (ghi đè nếu có rồi). Xương không xác định được trái hay phải thì bị bỏ qua. Thuộc tính xương và constraint cũng được lật cho đúng. Driver thì không được tạo hay sửa.
+
+Cách làm chuẩn: dựng **bên trái** cho đẹp, đặt tên `.L`, chọn các xương đó, **Symmetrize**.
+
+## Làm thử
+
+1. Dựng một cánh tay bên **trái nhân vật** (X dương): xương `vai`, `bap_tay`, `cang_tay`, `ban_tay` bằng <Kbd>E</Kbd> (L9.2), ở tay trái nằm về X dương.
+2. Chọn cả bốn xương, menu **Armature ‣ Names ‣ Auto-Name Left/Right**. Kiểm tra tên trong Outliner: tất cả có hậu tố `.L`.
+3. Chọn xương `bap_tay.L` rồi xương `vai.L` (active) và <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Connected**. Mở **Bone ‣ Relations** để xem **Parent**.
+4. Chọn cả chuỗi `.L`, menu **Armature ‣ Symmetrize**. Cánh tay `.R` xuất hiện ở bên kia.
+5. Vào **Pose Mode**, bật **X-Axis Mirror** (Sidebar ‣ Tool ‣ Options), xoay `bap_tay.L`: xương `.R` xoay đối xứng theo.
+
+**Tự kiểm tra:** xoay một bên thì bên kia tự xoay đối xứng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Tên xương nào KHÔNG hợp lệ để Blender hiểu là cặp trái/phải?
+    <Option id="a">hand_L / hand_R</Option>
+    <Option id="b">handL / handR</Option>
+    <Option id="c">hand.l / hand.r</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+P">Trong Edit Mode, phím nào parent xương đã chọn vào xương active?</Question>
+  <Question kind="choice" answer="a">
+    Connected khác Keep Offset ở điểm nào?
+    <Option id="a">Connected dời xương con để gốc dính vào đầu xương cha</Option>
+    <Option id="b">Connected chỉ dùng được ở Pose Mode</Option>
+    <Option id="c">Keep Offset làm xương con mất liên hệ với xương cha</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Parenting](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/parenting.html), [Naming](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/naming.html)
+- [Symmetrize](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/symmetrize.html)
+- Bài tiếp theo: **L9.4** Bone Collections và cách hiển thị xương.

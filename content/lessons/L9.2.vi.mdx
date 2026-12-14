@@ -1,0 +1,100 @@
+---
+id: L9.2
+module: M9
+lang: vi
+title: "Thêm và kéo xương trong Edit Mode"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L9.1]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Edit Mode: thêm xương mới" }
+  - { keys: "E", action: "Extrude: kéo xương mới từ đầu (tip) đang chọn" }
+  - { keys: "Shift + E", action: "Extrude đối xứng (cần bật X-Axis Mirror)" }
+  - { keys: "F", action: "Fill Between Joints: tạo xương giữa hai khớp" }
+  - { keys: "Shift + N", action: "Recalculate Roll: tính lại độ xoay quanh trục xương" }
+  - { keys: "Shift + D", action: "Nhân bản xương đang chọn" }
+  - { keys: "X", action: "Xóa xương đang chọn" }
+manualRefs:
+  - animation/armatures/bones/add_bones.html
+  - animation/armatures/bones/editing/extrude.html
+  - animation/armatures/bones/editing/fill_between_joints.html
+  - animation/armatures/bones/editing/bone_roll.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dựng một chuỗi xương bằng **Add**, **Extrude** và **Fill Between Joints**, và biết **bone roll** là gì để xương xoay đúng chiều khi tạo dáng.
+
+## Xem
+
+<Figure src="images/animation_armatures_bones_editing_extrude_example-1.png" caption="Armature đang ở Edit Mode: ba đầu xương (tip) màu cam đang chọn, sẵn sàng Extrude." />
+
+## Hiểu
+
+Trong Edit Mode, bộ công cụ xương khá giống sửa mesh. Hãy nhớ: **gốc (root)** và **đầu (tip)** của xương giống như các **đỉnh**, còn bản thân xương giống một **cạnh**.
+
+### Thêm xương
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> thêm một xương mới. Mặc định xương dài 1 đơn vị, chỉ lên trục Z, **gốc đặt tại con trỏ 3D**, chưa có cha, và bật **Deform**.
+
+<Figure src="images/animation_armatures_add_bone_redo_panel.png" caption="Bảng Add Bone: tên, hệ tọa độ, hướng, độ dài và Deform." />
+
+Trong bảng redo, bạn chỉnh **Name**, **Space** (Object hoặc World), **Align** (Up, Axes, 3D Cursor, Viewport), **Length** và **Deform**.
+
+### Extrude: cách dựng nhanh nhất
+
+<Kbd>E</Kbd> tạo một xương mới **từ mỗi đầu (tip) đang chọn**. Xương mới là **con** của xương chứa đầu đó và **nối liền** với nó. Sau khi extrude, chỉ đầu của xương mới được chọn, bạn kéo nó đi đâu tùy ý. Dựng cánh tay: một xương, rồi <Kbd>E</Kbd> hai lần để có bắp tay, cẳng tay, bàn tay.
+
+- <Kbd>E</Kbd> <Kbd>R</Kbd> hoặc <Kbd>E</Kbd> <Kbd>S</Kbd> kéo kèm xoay hoặc co giãn, và có thể khóa theo trục như với mesh.
+- <Kbd>Shift</Kbd> + <Kbd>E</Kbd> **extrude đối xứng**. Khi bật **X-Axis Mirror** (Sidebar ‣ Tool ‣ Options), nó tạo hai xương `.L` và `.R` cùng lúc, đối xứng qua trục X.
+
+### Fill Between Joints
+
+Chọn hai khớp rồi bấm <Kbd>F</Kbd>: Blender tạo **một xương nối hai khớp** đó, giống tạo cạnh giữa hai đỉnh. Nếu chọn một gốc và một đầu, xương mới nối đúng vào đầu đó và được parent + connect vào xương chứa nó.
+
+### Các thao tác sửa khác
+
+- <Kbd>G</Kbd>, <Kbd>R</Kbd>, <Kbd>S</Kbd> di chuyển, xoay, co giãn như thường. Xương **connected** luôn giữ đầu cha khớp với gốc con.
+- <Kbd>Shift</Kbd> + <Kbd>D</Kbd> nhân bản, <Kbd>X</Kbd> xóa (xương con của xương bị xóa được gắn lại vào cha của nó, nhưng không còn connected).
+- **Subdivide** (menu Armature) chia một xương thành nhiều xương nối liền. **Switch Direction** (<Kbd>Alt</Kbd> + <Kbd>F</Kbd>) đổi chiều gốc và đầu. **Split** (<Kbd>Y</Kbd>) tách xương khỏi chuỗi.
+
+### Bone roll: xoay quanh chính xương
+
+**Roll** là độ xoay của xương quanh **chiều dài** của nó. Nó quyết định trục X, Z của xương hướng đi đâu, nên ảnh hưởng đến việc xoay trục cục bộ trong Pose Mode có bẻ đúng chiều khuỷu tay hay không. Dùng <Kbd>Shift</Kbd> + <Kbd>N</Kbd> (**Recalculate Roll**) để tính lại roll theo trục thế giới, trục cục bộ, xương đang active, góc nhìn hoặc con trỏ 3D. Tùy chọn **Flip Axis** đảo kết quả 180°.
+
+## Làm thử
+
+1. Armature mới (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Armature ‣ Single Bone). Nhìn từ trước (<Kbd>Numpad 1</Kbd>), vào **Edit Mode**.
+2. Chọn đầu xương, <Kbd>E</Kbd> kéo sang phải, <Kbd>Enter</Kbd>. Làm lại hai lần để có chuỗi ba xương ngang. Bấm <Kbd>Shift</Kbd> + <Kbd>A</Kbd> thêm một xương lẻ và dời nó đi chỗ khác.
+3. Chọn đầu xương thứ ba và gốc của xương lẻ (<Kbd>Shift</Kbd> + chọn), bấm <Kbd>F</Kbd>: một xương nối hai khớp.
+4. Chọn tất cả (<Kbd>A</Kbd>), <Kbd>Shift</Kbd> + <Kbd>N</Kbd> ‣ **Global ‣ -Z Axis**. Bật hiển thị trục trong Armature ‣ Viewport Display ‣ **Axes** để thấy trục Z của các xương hướng cùng chiều.
+5. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> vài lần, thử <Kbd>Shift</Kbd> + <Kbd>D</Kbd> nhân bản chuỗi và <Kbd>X</Kbd> xóa.
+
+**Tự kiểm tra:** bạn có một chuỗi ba xương nối liền, tất cả cùng roll.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="E">Phím nào kéo xương mới từ đầu (tip) đang chọn?</Question>
+  <Question kind="choice" answer="a">
+    Xương vừa thêm bằng Shift + A mặc định có gốc đặt ở đâu?
+    <Option id="a">Tại con trỏ 3D</Option>
+    <Option id="b">Tại gốc tọa độ thế giới</Option>
+    <Option id="c">Tại tâm của vật đang chọn</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bone roll là gì?
+    <Option id="a">Độ dài của xương</Option>
+    <Option id="b">Số đoạn của Bendy Bone</Option>
+    <Option id="c">Độ xoay của xương quanh chính chiều dài của nó</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Adding Bones](https://docs.blender.org/manual/en/latest/animation/armatures/bones/add_bones.html), [Extrude](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/extrude.html)
+- [Fill Between Joints](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/fill_between_joints.html), [Bone Roll](https://docs.blender.org/manual/en/latest/animation/armatures/bones/editing/bone_roll.html)
+- Bài tiếp theo: **L9.3** Chuỗi xương, parent, đặt tên và Symmetrize.

@@ -1,0 +1,113 @@
+---
+id: L9.11
+module: M9
+lang: en
+title: "Shape Keys: deforming a mesh with sliders"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L9.10]
+tracks: [character, animation]
+shortcuts:
+  - { keys: "I", action: "Hovering a shape key's Value: insert a keyframe" }
+  - { keys: "Tab", action: "Enter Edit Mode to edit the selected shape key" }
+manualRefs:
+  - animation/shape_keys/introduction.html
+  - animation/shape_keys/shape_keys_panel.html
+  - animation/shape_keys/workflow.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Shape Keys** to store alternative shapes of the same mesh (a smile, a blink, a bulging bicep) and **blend** them with **Value** sliders, then keyframe them or hook them to a driver.
+
+## Watch
+
+<Figure src="images/animation_shape-keys_workflow_relative.png" caption="From left to right: Basis, Key 1, Key 2, and a mix of Key 1 (1.0) with Key 2 (0.8)." />
+
+## Understand
+
+### What a Shape Key is
+
+A **Shape Key** (also called a morph target or blend shape) lets a mesh **change into another shape** for animation. Most used for **facial expressions** (mouth shapes, smiles) and **refining a rig**, such as a muscle bulging when an arm bends. Shape keys work on every object type with vertices: meshes, curves, surfaces, lattices.
+
+Unlike bones (rotating around joints), a shape key **moves individual vertices directly**, so it can make shapes bones can't.
+
+### Relative and Absolute
+
+Each object has a **stack** of shape keys. There are two kinds:
+
+- **Relative** (the default, for animation): each shape is defined relative to the **Basis** (or another shape). The result you see (the **Mix**) is the sum of each key's effect by its **Value**. **Value 0.0** is the original shape, **1.0** the key's shape. You can go above 1 or below 0 to exaggerate or invert.
+- **Absolute**: keys are laid out in time, each tied to an **Evaluation Time**, and the mesh interpolates between neighboring keys. Good for sequential morphs (blob to sphere to cube).
+
+The **Basis** is the first key, holding the original vertex positions. It has no Value and can't be keyframed.
+
+### The Shape Keys panel
+
+In **Properties ‣ Object Data ‣ Shape Keys**:
+
+- **+** adds a new key. The new key is **a copy of the Basis**, not a copy of what you currently see.
+- **Value**: the blend slider. A checkbox to **mute**. A padlock to lock against accidental edits.
+- Below the list (Relative): **Range Min/Max** limit the slider, **Vertex Group** restricts the key to that group of vertices (L9.7), **Relative To** picks the reference key.
+- The X button (Clear Shape Keys) sets every Value to 0.
+- The **Specials** menu: **New Shape from Mix** (new key from the currently visible result), **Duplicate**, **Mirror Shape Key** (mirror across X, needs a perfectly symmetric mesh), **Make Basis**, **Apply All**, **Delete All**.
+
+### Workflow for making shape keys
+
+1. In Object Mode click **+** to create the **Basis** (first time), then **+** again to create **Key 1**.
+2. Select **Key 1** in the list, **Tab** into Edit Mode, **move vertices** into the new shape.
+3. Back in Object Mode, drag Key 1's **Value** from 0 to 1: the mesh turns into that shape.
+4. Click **+** for another key (it starts from the Basis) and edit likewise.
+
+<Callout type="warning" title="Don't add or delete vertices after making shape keys">
+A shape key only stores **positions** of existing vertices; you **can't add or remove vertices** within a shape key. **Finalize the topology** (vertex count and connections) **before** creating shape keys.
+</Callout>
+
+### A tip for facial expressions
+
+A good technique is to first make an **extreme** key (anger, surprise), then **break it down** into smaller parts: assign a temporary vertex group to the complex key, then use **New Shape from Mix** to create a copy containing only that part. This avoids two keys stacking effects ("double effect").
+
+### Animating shape keys
+
+**Value** can be keyframed like any property (<Kbd>I</Kbd> while hovering). Or link it to a **driver** (L8.13): for example the "bulge" key's Value taken from the elbow bone's rotation. You'll do exactly that in this module's final project.
+
+## Try it
+
+1. Add a **UV Sphere**. Open **Object Data ‣ Shape Keys**, click **+** (creates **Basis**) then **+** (creates **Key 1**). Rename it `Tall`.
+2. Select **Tall**, <Kbd>Tab</Kbd>, select all (<Kbd>A</Kbd>), <Kbd>S</Kbd> <Kbd>Z</Kbd> 1.8 to stretch along Z. <Kbd>Tab</Kbd> to exit.
+3. Drag `Tall`'s **Value** from 0 to 1: the sphere stretches and returns.
+4. Click **+** to add `Flat`. In Edit Mode, <Kbd>S</Kbd> <Kbd>Z</Kbd> 0.4 then <Kbd>S</Kbd> 1.3 for a flat, wide shape. Exit.
+5. Try **Tall** = 0.5 and **Flat** = 0.5 together: the shape blends in between.
+6. At frame 1 set `Flat` = 0 and press <Kbd>I</Kbd> while hovering Value. At frame 24 set it to 1, <Kbd>I</Kbd>. Play to see the sphere flatten.
+
+**Self-check:** the Value slider gives blended shapes and can be keyframed.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    A key made with the + button starts from which shape?
+    <Option id="a">The currently displayed mix</Option>
+    <Option id="b">A copy of the Basis</Option>
+    <Option id="c">The key just above it in the list</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which of these can you NOT do with shape keys?
+    <Option id="a">Blend several keys with Value</Option>
+    <Option id="b">Limit a key to a vertex group</Option>
+    <Option id="c">Add or remove vertices in just one key</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How do Absolute shape keys differ from Relative ones?
+    <Option id="a">Keys are laid out in time (Evaluation Time), interpolating between neighbors</Option>
+    <Option id="b">They have no Basis</Option>
+    <Option id="c">They only work on curves</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Shape Keys: introduction](https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html), [Shape Keys Panel](https://docs.blender.org/manual/en/latest/animation/shape_keys/shape_keys_panel.html)
+- [Workflow](https://docs.blender.org/manual/en/latest/animation/shape_keys/workflow.html)
+- Next lesson: **L9.12** Rigify: generating a character rig with one click.
