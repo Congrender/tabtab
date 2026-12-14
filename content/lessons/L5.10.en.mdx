@@ -1,0 +1,130 @@
+---
+id: L5.10
+module: M5
+lang: en
+title: "Procedural textures: Noise, Voronoi, Color Ramp"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 15 min
+prerequisites: [L5.3]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add a texture node (Texture ‣ Noise, Voronoi…)" }
+  - { keys: "Ctrl + Shift + LMB", action: "Node Wrangler: preview the clicked node's output (add-on required)" }
+manualRefs:
+  - render/shader_nodes/textures/noise.html
+  - render/shader_nodes/textures/voronoi.html
+  - render/shader_nodes/color/color_ramp.html
+  - render/shader_nodes/utilities/vector/mapping.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Make patterns **without images or UVs**: stone, tiles, blotches, varying gloss, using **Noise**, **Voronoi** and **Color Ramp**.
+
+## Watch
+
+<BeforeAfter
+  before="images/render_shader-nodes_textures_voronoi_smoothness-color-zero.png"
+  after="images/render_shader-nodes_textures_voronoi_distance-to-edge.png"
+  caption="Voronoi: Before, the F1 Color output (one color per cell). After: Distance to Edge (the borders between cells)." />
+
+## Understand
+
+**Procedural** textures are computed from 3D coordinates with a formula, so:
+
+- Unlimited resolution: sharp at any zoom.
+- No UVs, no seams (they use **Generated** coordinates by default).
+- Tweaked with a few numbers, easy to vary.
+
+The downside: hard to place detail in a specific spot (a scratch on one exact corner), and they don't export to game engines without baking.
+
+### Noise Texture: natural noise
+
+| Input | Does |
+| --- | --- |
+| **Scale** | Pattern size. Higher = smaller, denser |
+| **Detail** | Number of layered octaves |
+| **Roughness** | Smooth or gritty |
+| **Distortion** | Warps the pattern for a flowing, smeared look |
+| **Type** | fBM (even), Multifractal, Hybrid, Ridged (sharp peaks like mountains)… |
+
+Outputs **Fac** (grayscale) and **Color**.
+
+### Voronoi Texture: cells
+
+Splits space into cells around random points. Great for paving stones, scales, cells, foam, terrazzo.
+
+| Input | Does |
+| --- | --- |
+| **Feature** | **F1** (distance to the nearest point), **F2**, **Smooth F1**, **Distance to Edge** (cell borders), **N-Sphere Radius** |
+| **Scale** | Number of cells |
+| **Randomness** | 0 = cells on a regular grid, 1 = fully random |
+| Outputs | **Distance**, **Color** (a random color per cell), **Position** |
+
+<Figure src="images/render_shader-nodes_textures_voronoi_randomness-half.png" caption="Voronoi with Randomness 0.5." />
+
+### Color Ramp: turn numbers into colors
+
+**Color Ramp** takes a number from 0 to 1 (**Fac**) and returns a color from a gradient. It's the node you'll use most with procedural textures:
+
+- Click **+** to add a color stop; drag stops to squeeze or widen transitions.
+- Set interpolation to **Constant** for hard edges like paint patches.
+- Push two stops close together to raise contrast.
+- Plug the output into **Roughness** instead of Base Color for patchy gloss (fingerprints, water marks).
+
+### Mapping: move, rotate, stretch patterns
+
+**Texture Coordinate ‣ Object** → **Mapping** → the texture's **Vector** input. A larger X than Y Scale stretches the pattern into streaks, handy for wood grain or brushed metal.
+
+<Callout type="tip" title="Other procedural textures">
+**Brick**, **Checker**, **Wave** (waves, simple wood), **Gradient**, **Magic**, **Gabor**, **White Noise**. All under <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Texture**.
+</Callout>
+
+## Try it
+
+### Paving stones
+
+1. New file, select the Cube, **Shading** workspace.
+2. Add a **Voronoi Texture**, **Feature** = **Distance to Edge**, **Scale** = 4.
+3. Add a **Color Ramp** and wire Voronoi **Distance** → Color Ramp **Fac** → Principled **Base Color**.
+4. In the Color Ramp: left stop dark gray (mortar), drag the right stop to about 0.05 and make it beige (stone). Set interpolation to **Constant**: crisp stones with mortar lines.
+
+### Patchy gloss
+
+5. Add a **Noise Texture** (**Scale** 8, **Detail** 6) and a second **Color Ramp**. Wire Noise **Fac** → Color Ramp → **Roughness**.
+6. Put the left stop at 0.2 and the right at 0.7 (dark gray to light gray). Orbit the Viewport: the stone's reflections are glossy in places, matte in others.
+7. Add **Texture Coordinate** + **Mapping** and wire **Object** → Mapping → the Voronoi's Vector. Change the Mapping **Scale** to resize the stones.
+
+**Self-check:** the cube looks like paving stones with mortar and uneven reflections, with no images or UVs.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Which Voronoi Feature gives the borders between cells?
+    <Option id="a">F1</Option>
+    <Option id="b">Smooth F1</Option>
+    <Option id="c">Distance to Edge</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    For hard color boundaries instead of smooth blends in a Color Ramp, what do you change?
+    <Option id="a">Interpolation to Constant</Option>
+    <Option id="b">Raise Detail</Option>
+    <Option id="c">Randomness = 0</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    The biggest advantage of procedural textures?
+    <Option id="a">They export directly to any game engine</Option>
+    <Option id="b">No UVs needed and no pixelation when zooming in</Option>
+    <Option id="c">They render faster than images</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Noise Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/noise.html)
+- [Voronoi Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/voronoi.html): pictures of every Feature and Distance Metric.
+- [Color Ramp](https://docs.blender.org/manual/en/latest/render/shader_nodes/color/color_ramp.html) and [Mapping](https://docs.blender.org/manual/en/latest/render/shader_nodes/utilities/vector/mapping.html)
+- Next lesson: **L5.11** Bump, Normal Map and Displacement.

@@ -1,0 +1,100 @@
+---
+id: L5.5
+module: M5
+lang: en
+title: "What UVs are; the UV Editor"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L5.3, L3.2]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "MMB", action: "Pan the UV Editor" }
+  - { keys: "Wheel", action: "Zoom the UV Editor" }
+  - { keys: "Numpad .", action: "Frame the selected UVs" }
+  - { keys: "L", action: "Select the island under the mouse (UV Editor)" }
+  - { keys: "Ctrl + L", action: "Select all UVs linked to the selection" }
+manualRefs:
+  - editors/uv/introduction.html
+  - editors/uv/navigating.html
+  - editors/uv/selecting.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what a **UV map** is, why images need UVs to go on objects, and get comfortable with the **UV Editor**.
+
+## Watch
+
+<Figure src="images/editors_uv_introduction_3d-uv-space.png" caption="A dome in 3D space (XYZ) flattened into a disc in UV space." />
+
+## Understand
+
+Images are 2D, objects are 3D. To know **which point of the image** goes **where on the object**, we need a map: the **UV map**.
+
+The manual's analogy: take scissors and cut a cardboard box along some edges, then spread it flat on a table. Lay the flattened box on a poster, cut the poster to match, glue it on and fold the box back up: a 3D box carrying a 2D image. That flattened layout is the UV map.
+
+- **U** is the image's horizontal axis, **V** the vertical one. The letters avoid confusion with 3D X, Y, Z.
+- Every mesh **vertex** has a UV point, every **face** a matching UV face.
+- A connected group of UV faces is an **island**.
+- The square from (0, 0) to (1, 1) is the image area. UVs outside it repeat the image.
+
+### Distortion
+
+Flattening a curved object always stretches something. In the picture above the checker squares are equal on the image, but on the dome the ones at the base are smaller than at the top. The goals when unwrapping: **little distortion**, **few seams**, and seams placed where they're hidden (lesson L5.6).
+
+<Callout type="note" title="You don't always need UVs">
+Procedural textures (Noise, Voronoi, Brick…) are generated from 3D coordinates and need no UVs. UVs are needed for **images** (photographed wood, bottle labels, hand-painted textures) or for baking.
+</Callout>
+
+### The UV Editor
+
+Open the **UV Editing** workspace: the **UV Editor** on the left, a Viewport in Edit Mode on the right. The UV Editor only shows UVs of the **faces selected** in the Viewport.
+
+| Part | Does |
+| --- | --- |
+| **Sync Selection** (two-arrow button in the header) | Off: the UV Editor shows UVs of faces selected in 3D. On: selecting on one side selects on the other, and all faces' UVs are shown |
+| **Selection Mode** | Select by Vertex, Edge, Face or **Island** |
+| **UV** menu | Unwrap and UV editing commands |
+| **Image** field | Pick or create an image to show behind the UVs |
+| Pan, zoom | <Kbd>MMB</Kbd>, scroll; <Kbd>Numpad .</Kbd> frames the selection |
+
+In the UV Editor you use <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> just like in the Viewport. <Kbd>L</Kbd> selects the island under the mouse, <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> selects everything linked to the selection.
+
+## Try it
+
+1. New file. The default Cube already has a UV map. Click the **UV Editing** workspace tab.
+2. In the Viewport press <Kbd>A</Kbd>: the UV Editor shows the cube's 6 faces laid out as a cross, like an opened cardboard box.
+3. Press <Kbd>3</Kbd> and select only the top face: the UV Editor shows a single square.
+4. Turn on **Sync Selection**: all 6 faces show, with the top highlighted. Turn it off again.
+5. <Kbd>A</Kbd> in the Viewport. Hover the UV Editor, select one square, <Kbd>G</Kbd> and move it elsewhere, <Kbd>LMB</Kbd>.
+6. In the UV Editor header click **New** in the Image field, set **Generated Type** = **UV Grid**, **OK**. A test grid image appears behind the UVs.
+7. In the Viewport press <Kbd>Z</Kbd> ‣ **Material Preview**: the cube doesn't show the image yet because the material doesn't use it. You'll wire it up in lesson L5.9.
+
+**Self-check:** you can see the Cube's cross-shaped UVs, toggle Sync Selection, and you've created a UV Grid image.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What do U and V stand for in "UV"?
+    <Option id="a">Two kinds of texture</Option>
+    <Option id="b">The horizontal and vertical axes of the 2D image</Option>
+    <Option id="c">Two Viewport modes</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    The UV Editor is empty. Most common reason?
+    <Option id="a">No faces are selected in the Viewport (with Sync Selection off)</Option>
+    <Option id="b">Material Preview is off</Option>
+    <Option id="c">The object has no material</Option>
+  </Question>
+  <Question kind="keys" answer="L">In the UV Editor, which key selects the island under the mouse?</Question>
+</Quiz>
+
+## Go deeper
+
+- [UV Editor: Introduction](https://docs.blender.org/manual/en/latest/editors/uv/introduction.html)
+- [UV Editor: Navigating](https://docs.blender.org/manual/en/latest/editors/uv/navigating.html): 2D Cursor, gizmos.
+- [UV Editor: Selecting](https://docs.blender.org/manual/en/latest/editors/uv/selecting.html): Sync Selection, Sticky Selection Mode.
+- Next lesson: **L5.6** Seams and Unwrap.

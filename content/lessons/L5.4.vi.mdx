@@ -1,0 +1,86 @@
+---
+id: L5.4
+module: M5
+lang: vi
+title: "Nhiều vật liệu trên một đối tượng"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L5.1, L3.2]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Tab", action: "Vào Edit Mode để gán vật liệu cho mặt" }
+  - { keys: "3", action: "Chế độ chọn mặt (Edit Mode)" }
+  - { keys: "Alt + A", action: "Bỏ chọn tất cả" }
+manualRefs:
+  - render/materials/assignment.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gán nhiều vật liệu cho các phần khác nhau của **cùng một lưới** (thân cốc trắng, quai đỏ; tường sơn, khung cửa gỗ) bằng **material slot**.
+
+## Xem
+
+<Figure src="images/render_materials_assignment_panel-edit-mode.png" caption="Danh sách Material Slots trong Edit Mode, có thêm các nút Assign, Select, Deselect." />
+
+## Hiểu
+
+Mặc định một vật có **một slot** vật liệu, áp cho toàn bộ vật. Muốn các phần khác nhau mang vật liệu khác nhau, bạn tạo thêm slot rồi **gán mặt** cho từng slot.
+
+| Nút trong bảng Material Slots | Tác dụng |
+| --- | --- |
+| **+** / **−** | Thêm, bớt slot |
+| **Assign** (Edit Mode) | Gán slot đang chọn cho các mặt đang chọn |
+| **Select / Deselect** (Edit Mode) | Chọn hoặc bỏ chọn mọi mặt thuộc slot đang chọn: cách kiểm tra nhanh |
+| Menu **v** ‣ **Copy Material to Selected** | Chép cách gán vật liệu sang các vật đang chọn |
+| Menu **v** ‣ **Remove Unused Slots** | Dọn các slot không còn mặt nào dùng |
+
+**Slot khác vật liệu.** Slot là "ngăn kéo" trên vật; vật liệu là thứ bỏ vào ngăn kéo. Hai slot có thể chứa cùng một vật liệu, và một vật liệu có thể nằm trong slot của nhiều vật.
+
+**Link: Data hay Object.** Ô nhỏ cạnh tên vật liệu quyết định vật liệu gắn vào **dữ liệu lưới** (mặc định) hay **đối tượng**. Nếu nhiều vật dùng chung một lưới (Duplicate Linked, <Kbd>Alt</Kbd> + <Kbd>D</Kbd>) mà bạn muốn mỗi bản có màu khác, đổi sang **Object**.
+
+<Callout type="tip" title="Chuyển màu mượt thì dùng Mix Shader">
+Slot cho ranh giới **sắc** đúng theo cạnh lưới. Muốn hai chất liệu hòa dần vào nhau (gỉ loang trên sơn, rêu trên đá), hãy trộn hai shader bằng **Mix Shader** với một texture làm mặt nạ.
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube, <Kbd>Z</Kbd> ‣ **Material Preview**. Vật liệu "Material" đã có ở slot 1. Đặt Base Color trắng.
+2. Bấm **+** để thêm slot 2, bấm **New**, đặt Base Color đỏ, đổi tên `Do`. Khối vẫn trắng vì chưa mặt nào dùng slot 2.
+3. <Kbd>Tab</Kbd>, bấm <Kbd>3</Kbd>, chọn mặt trên cùng. Chọn slot 2 trong danh sách, bấm **Assign**: mặt trên đỏ.
+4. Chọn thêm mặt trước, **Assign** tiếp.
+5. <Kbd>Alt</Kbd> + <Kbd>A</Kbd> bỏ chọn hết. Chọn slot 1, bấm **Select**: mọi mặt trắng được chọn. Bấm **Deselect**.
+6. Thêm slot 3, chọn vật liệu có sẵn `Do` từ nút quả cầu cạnh **New** (không tạo mới). Gán cho mặt bên phải. Tên `Do` hiện số 2: hai slot dùng chung.
+7. <Kbd>Tab</Kbd> ra.
+
+**Tự kiểm tra:** khối có 3 mặt đỏ, 3 mặt trắng; bấm Select ở mỗi slot chọn đúng những mặt đó.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Thêm slot mới và chọn vật liệu đỏ nhưng khối không đổi màu. Vì sao?
+    <Option id="a">Chưa bật Material Preview cho slot đó</Option>
+    <Option id="b">Chưa gán mặt nào cho slot đó bằng Assign</Option>
+    <Option id="c">Phải Apply Scale trước</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Hai vật dùng chung một lưới (Alt D) nhưng cần màu khác nhau. Làm gì?
+    <Option id="a">Đổi Link của vật liệu sang Object</Option>
+    <Option id="b">Thêm Mix Shader</Option>
+    <Option id="c">Xóa một slot</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn gỉ sét loang dần trên lớp sơn, cách nào hợp hơn?
+    <Option id="a">Nhiều material slot</Option>
+    <Option id="b">Copy Material to Selected</Option>
+    <Option id="c">Mix Shader với texture làm mặt nạ</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Material Assignment](https://docs.blender.org/manual/en/latest/render/materials/assignment.html): tái sử dụng vật liệu, xóa vật liệu, Fake User.
+- Bài tiếp theo: **L5.5** UV là gì; UV Editor.

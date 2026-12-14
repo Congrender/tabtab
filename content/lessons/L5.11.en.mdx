@@ -1,0 +1,118 @@
+---
+id: L5.11
+module: M5
+lang: en
+title: "Bump, Normal Map and Displacement"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 14 min
+prerequisites: [L5.9, L5.10]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add Vector ‣ Bump, Normal Map, Displacement nodes" }
+  - { keys: "Ctrl + 2", action: "Add Subdivision so the mesh is dense enough for true displacement" }
+manualRefs:
+  - render/shader_nodes/displacement/bump.html
+  - render/shader_nodes/displacement/normal_map.html
+  - render/shader_nodes/displacement/displacement.html
+  - render/eevee/material_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Make a surface **bumpy** (mortar between bricks, scratches, wood grain, scaly skin) without modeling every detail, using **Bump**, **Normal Map** or **Displacement**.
+
+## Watch
+
+<Figure src="images/render_materials_components_displacement_example.jpg" caption="From left: bump only, displacement only, and both." />
+
+## Understand
+
+There are two ways to give a surface depth:
+
+| Method | What it does | Pros and cons |
+| --- | --- | --- |
+| **Bump / Normal Map** | Only changes the **normal direction** used for lighting; the shape stays the same | Very light. Seen at a grazing angle or at the silhouette it is obviously flat |
+| **Displacement** | **Moves the actual vertices** along the normal | Real shape change, real bumpy silhouette. Needs a dense mesh, heavier |
+
+### Bump: from a height image or gray texture
+
+```
+Texture (Fac / Color) ──► Bump (Height) ──► Principled BSDF (Normal)
+```
+
+- **Strength**: 0 = none, 1 = full.
+- **Distance**: multiplies the height, controlling depth.
+- **Invert**: dents inward instead of bulging out.
+
+Bump suits procedural textures (Noise, Voronoi) or grayscale height images. Set a height Image Texture to **Cubic** interpolation for smoothness.
+
+### Normal Map: the blue-purple image
+
+A **normal map** image (usually purple-blue) stores normal directions directly. It often comes with PBR texture sets or is baked from a detailed mesh.
+
+```
+Image Texture (Non-Color) ──► Normal Map (Color) ──► Principled BSDF (Normal)
+```
+
+- The Image Texture **must** be **Non-Color**.
+- **Space**: usually **Tangent** (needs UVs that match the image).
+- **Convention**: Blender uses **OpenGL** (green channel points up). Images from **DirectX** tools (many game engines) need DirectX, otherwise bumps become dents.
+
+<Figure src="images/render_shader-nodes_vector_normal-map_strength.jpg" caption="Normal Map with Strength 0, 0.5, 1, 2." />
+
+### Displacement: moving real vertices
+
+```
+Texture ──► Displacement (Height) ──► Material Output (Displacement)
+```
+
+- **Midlevel** (default 0.5): the value that does not move. Lower sinks in, higher pushes out.
+- **Scale**: the strength.
+- Enable it in **Properties ‣ Material ‣ Settings ‣ Displacement** = **Displacement and Bump** (the default is Bump Only).
+- The mesh must be **dense enough**: add Subdivision Surface (high Levels, or Simple) so there are vertices to move.
+
+<Callout type="tip" title="Start with Bump">
+For beginners, Bump and Normal Map cover 90% of cases. Use Displacement only when the silhouette must really be bumpy (a brick wall seen side-on, ground close to the camera).
+</Callout>
+
+## Try it
+
+1. Use the paving stones from L5.10 (Voronoi Distance to Edge → Color Ramp → Base Color).
+2. Add a **Bump** node. Connect the Color Ramp **Color** output (or Voronoi **Distance**) to Bump **Height**, and Bump **Normal** to Principled BSDF **Normal**.
+3. Set **Strength** = 0.6, **Distance** = 0.5: the mortar now looks sunken between the stones. Try toggling **Invert**.
+4. For extra roughness: add a **Noise Texture** (Scale 30) into the **Height** of a second **Bump** node, connect the first Bump's **Normal** into the second Bump's **Normal**, then the second Bump into Principled. Two layers of detail stack up.
+5. Try Displacement: <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>, then raise Levels Viewport to 5. Connect Voronoi **Distance** → **Displacement ‣ Height**, and Displacement → **Material Output ‣ Displacement**. Set **Material ‣ Settings ‣ Displacement** = **Displacement and Bump**, **Scale** = 0.1. The block's silhouette is now really bumpy.
+
+**Self-check:** the lighting clearly shows the mortar grooves; with displacement, a side view shows the block's edges are no longer straight.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    What does Bump change?
+    <Option id="a">Only the normal direction used for lighting; the shape is unchanged</Option>
+    <Option id="b">The real position of the vertices</Option>
+    <Option id="c">The number of faces in the mesh</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    A normal map from a DirectX-convention tool turns bumps into dents. Where do you fix it?
+    <Option id="a">Change the Color Space to sRGB</Option>
+    <Option id="b">Set the Normal Map node's Convention to DirectX</Option>
+    <Option id="c">Enable Invert on a Bump node</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    You connected Displacement but the shape doesn't change. What is missing?
+    <Option id="a">The Image Texture isn't set to Closest</Option>
+    <Option id="b">Coat isn't enabled</Option>
+    <Option id="c">Material Settings is still Bump Only, or the mesh is too sparse</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Bump Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/bump.html)
+- [Normal Map Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/normal_map.html)
+- [Displacement Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/displacement.html) and [EEVEE Material Settings](https://docs.blender.org/manual/en/latest/render/eevee/material_settings.html)
+- Next lesson: **L5.12** Node Wrangler.

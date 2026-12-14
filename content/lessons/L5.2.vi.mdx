@@ -1,0 +1,104 @@
+---
+id: L5.2
+module: M5
+lang: vi
+title: "Principled BSDF: màu, kim loại, độ nhám"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 15 phút
+prerequisites: [L5.1]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Z", action: "Chuyển sang Material Preview để xem vật liệu" }
+  - { keys: "Ctrl + Space", action: "Phóng to khung đang trỏ chuột (xem bảng thuộc tính rộng hơn)" }
+manualRefs:
+  - render/shader_nodes/shader/principled.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Làm chủ các thông số chính của **Principled BSDF** để tạo nhựa, kim loại, gốm, cao su, kính chỉ bằng vài con số.
+
+## Xem
+
+<Figure src="images/render_shader-nodes_shader_principled-metallic.webp" caption="Metallic từ 0 đến 1." />
+
+<Figure src="images/render_shader-nodes_shader_principled-roughness.webp" caption="Roughness từ 0 đến 1." />
+
+## Hiểu
+
+**Principled BSDF** là shader "tất cả trong một", dựa trên mô hình OpenPBR. Tên thông số giống các phần mềm khác (Substance Painter, Disney, Standard Surface), nên texture xuất từ đó cắm thẳng vào được.
+
+Bên trong nó là nhiều lớp: lớp nền (kim loại, khuếch tán, tán xạ dưới bề mặt, truyền sáng), lớp phản chiếu, lớp **Coat** (sơn bóng phủ ngoài), lớp **Sheen** (lông tơ, bụi) và **Emission** (phát sáng).
+
+### Bốn thông số quan trọng nhất
+
+| Thông số | Ý nghĩa | Gợi ý |
+| --- | --- | --- |
+| **Base Color** | Màu chính của vật | Màu sơn, màu gỗ, màu kim loại |
+| **Metallic** | 0 = vật không phải kim loại (nhựa, gỗ, đá, vải), 1 = kim loại | Gần như luôn là **0 hoặc 1**, ít khi ở giữa |
+| **Roughness** | 0 = bóng như gương, 1 = mờ hoàn toàn | Gương 0, nhựa bóng 0.2, gỗ 0.5, cao su 0.8 |
+| **IOR** | Chỉ số khúc xạ, quyết định độ phản chiếu và độ bẻ cong ánh sáng | Mặc định 1.5 (kính). Nước 1.33 |
+
+### Các nhóm khác
+
+| Nhóm | Dùng cho |
+| --- | --- |
+| **Alpha** | Độ trong suốt dạng "khoét lỗ": 1 = đục, 0 = vô hình. Hay nối với Alpha của ảnh (lá cây, ren) |
+| **Subsurface ‣ Weight, Radius, Scale** | Ánh sáng lọt vào dưới da rồi tán ra: da người, sáp, sữa, ngọc |
+| **Specular ‣ IOR Level, Tint** | Tăng giảm phản chiếu; Tint pha màu cho phản chiếu (vàng, đồng) |
+| **Transmission ‣ Weight** | Ánh sáng xuyên qua: kính, nước, nhựa trong (bài L5.13) |
+| **Coat ‣ Weight, Roughness** | Lớp sơn bóng: sơn xe hơi, đồ gỗ đánh véc-ni |
+| **Sheen ‣ Weight** | Ánh mềm ở viền như nhung, vải; cũng làm lớp bụi mỏng |
+| **Emission ‣ Color, Strength** | Phát sáng: màn hình, đèn LED (bài L5.13) |
+| **Thin Wall** | Vật mỏng không có độ dày: giấy, lá, tấm kính cửa sổ |
+
+<Figure src="images/render_shader-nodes_shader_principled-coat-weight.webp" caption="Coat Weight từ 0 đến 1: lớp phủ bóng trên nền." />
+
+<Callout type="tip" title="Kim loại: màu nằm ở phản chiếu">
+Khi Metallic = 1, không còn lớp khuếch tán: **Base Color** trở thành màu của ánh phản chiếu. Vàng là Base Color vàng cam, đồng là cam đỏ, nhôm là xám sáng. Độ "cũ" của kim loại chủ yếu nằm ở **Roughness**.
+</Callout>
+
+<Callout type="note" title="Một số thông số chỉ chạy trong Cycles">
+Manual ghi chú "Cycles Only" cho vài thông số như **Diffuse Roughness**, các kiểu Subsurface **Random Walk**, **Anisotropic**. Trong EEVEE (Material Preview) chúng không có tác dụng.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube. Thêm 4 **UV Sphere** xếp hàng (<Kbd>Shift</Kbd> + <Kbd>D</Kbd>, <Kbd>X</Kbd> <Kbd>2.5</Kbd>). Chọn cả 4, chuột phải ‣ **Shade Smooth**. <Kbd>Z</Kbd> ‣ **Material Preview**.
+2. **Nhựa đỏ bóng**: quả 1, New, Base Color đỏ, Roughness 0.2.
+3. **Vàng**: quả 2, New, Base Color vàng cam, **Metallic** 1, Roughness 0.25.
+4. **Cao su đen**: quả 3, New, Base Color gần đen, Roughness 0.85.
+5. **Sơn xe**: quả 4, New, Base Color xanh dương, Roughness 0.5, **Coat ‣ Weight** 1, **Coat ‣ Roughness** 0.05.
+6. Mở menu **Viewport Shading** (mũi tên nhỏ bên phải bốn nút chế độ hiển thị, góc trên phải Viewport), bấm vào ảnh HDRI và chọn vài ảnh khác để xem vật liệu dưới ánh sáng khác nhau.
+
+**Tự kiểm tra:** bốn quả cầu trông rõ ràng là bốn chất liệu khác nhau dù cùng một hình.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Gỗ, nhựa, vải nên đặt Metallic bao nhiêu?
+    <Option id="a">0</Option>
+    <Option id="b">0.5</Option>
+    <Option id="c">1</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn bề mặt bóng như gương thì chỉnh gì?
+    <Option id="a">IOR = 0</Option>
+    <Option id="b">Alpha = 0</Option>
+    <Option id="c">Roughness gần 0</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Nhóm thông số nào hợp với da người, sáp nến?
+    <Option id="a">Sheen</Option>
+    <Option id="b">Subsurface</Option>
+    <Option id="c">Coat</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html): ảnh so sánh cho từng thông số, Thin Film, Dispersion.
+- Bài tiếp theo: **L5.3** Shader Editor và cách nối node.

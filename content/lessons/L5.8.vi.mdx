@@ -1,0 +1,106 @@
+---
+id: L5.8
+module: M5
+lang: vi
+title: "Chỉnh và xếp UV: island, Pack, checker"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 14 phút
+prerequisites: [L5.6, L5.7]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "L", action: "Chọn island dưới chuột (UV Editor)" }
+  - { keys: "G / R / S", action: "Di chuyển, xoay, co giãn UV" }
+  - { keys: "P", action: "Pin: ghim UV không cho Unwrap dời" }
+  - { keys: "Alt + P", action: "Bỏ ghim" }
+  - { keys: "V", action: "Rip: xé UV đang chọn ra khỏi phần còn lại" }
+  - { keys: "Shift + W", action: "Align: căn thẳng hàng UV" }
+manualRefs:
+  - modeling/meshes/uv/editing.html
+  - modeling/meshes/uv/tools/relax.html
+  - modeling/meshes/uv/workflows/layout.html
+  - editors/uv/overlays.html
+  - modeling/meshes/uv/applying_image.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Sau khi unwrap, **kiểm tra** UV bằng ảnh bàn cờ, **sửa méo**, cho các island **cùng tỉ lệ** và **xếp gọn** trong ô UV.
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_meshes_uv_workflows_layout_combining-uv-maps-1.png"
+  after="images/modeling_meshes_uv_workflows_layout_combining-uv-maps-4.png"
+  caption="Trước: trải cả đầu một lần, tai và cổ bị méo. Sau: trải từng phần rồi xếp lại." />
+
+## Hiểu
+
+Một UV map tốt có bốn đặc điểm:
+
+1. **Ít méo**: ô bàn cờ trên vật vuông vức, không bị kéo dài.
+2. **Mật độ đều** (texel density): các island có tỉ lệ giống nhau, để ảnh nét đều trên mọi phần.
+3. **Không chồng lên nhau**, trừ khi cố ý dùng chung ảnh (hai nửa đối xứng).
+4. **Tận dụng ô UV**, có khoảng trống nhỏ giữa các island.
+
+### Kiểm tra bằng mắt
+
+- **Ảnh lưới kiểm tra**: trong UV Editor bấm **New**, đặt **Generated Type** = **UV Grid** hoặc **Color Grid**. Nối ảnh này vào vật liệu (bài L5.9) để thấy ô vuông trên vật.
+- **Display Stretch**: menu **Overlays** của UV Editor ‣ bật **Display Stretch**. Màu **xanh** = ít méo, **đỏ** = méo nhiều. Có thể chọn đo theo **Angle** hoặc **Area**.
+
+### Công cụ chỉnh
+
+| Công cụ | Tác dụng |
+| --- | --- |
+| <Kbd>L</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd>, chế độ chọn **Island** | Chọn nguyên một island |
+| <Kbd>G</Kbd> / <Kbd>R</Kbd> / <Kbd>S</Kbd> | Dời, xoay, co giãn như trong 3D |
+| **UV ‣ Average Island Scale** | Co giãn các island về cùng mật độ |
+| **UV ‣ Pack Islands** | Tự xoay, co giãn, xếp mọi island vào ô UV với **Margin** đặt sẵn |
+| **UV ‣ Minimize Stretch** | Giảm méo bằng cách so góc 3D với góc UV |
+| **Relax** (Toolbar) | Cọ kéo các điểm UV cho đều. Manual gợi ý: Unwrap → Minimize Stretch → Relax |
+| <Kbd>P</Kbd> / <Kbd>Alt</Kbd> + <Kbd>P</Kbd> | **Pin**: ghim điểm UV. Khi Unwrap lại, điểm ghim đứng yên, phần còn lại trải theo |
+| <Kbd>V</Kbd> | **Rip**: xé phần đang chọn ra khỏi island |
+| **UV ‣ Stitch** (<Kbd>Alt</Kbd> + <Kbd>V</Kbd>) | Khâu hai mép island lại |
+| <Kbd>Shift</Kbd> + <Kbd>W</Kbd> | **Align**: căn các điểm thẳng hàng |
+
+<Callout type="tip" title="Thứ tự làm quen thuộc">
+**Unwrap → Average Island Scale → Pack Islands**. Sau đó xem bàn cờ trên vật, chỗ nào méo thì thêm seam hoặc Minimize Stretch, rồi Pack lại.
+</Callout>
+
+## Làm thử
+
+1. Mở lại file Cylinder ở bài L5.6 (hoặc làm lại: seam hai viền nắp + một cạnh dọc, <Kbd>U</Kbd> ‣ **Unwrap Angle Based**).
+2. Workspace **UV Editing**, <Kbd>A</Kbd> trong Viewport. Trong UV Editor tạo ảnh **New** ‣ **Color Grid**.
+3. Mở **Overlays** của UV Editor ‣ bật **Display Stretch**: phần lớn xanh dương. Tắt lại.
+4. Rê chuột lên một nắp tròn, bấm <Kbd>L</Kbd>, <Kbd>S</Kbd> phóng to gấp đôi: hai nắp giờ có tỉ lệ khác thân ống.
+5. <Kbd>A</Kbd> trong UV Editor, **UV ‣ Average Island Scale**: các island về cùng tỉ lệ.
+6. **UV ‣ Pack Islands**, trong Adjust Last Operation đặt **Margin** = 0.02: ba island xếp gọn trong ô.
+7. Chọn island thân ống, <Kbd>R</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>: xoay để vân ảnh chạy dọc ống. Chạy **Pack Islands** lại nếu bị tràn.
+
+**Tự kiểm tra:** ba island không chồng nhau, cùng tỉ lệ, nằm gọn trong ô UV, Display Stretch gần như toàn xanh.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Lệnh nào tự xếp mọi island vào ô UV, có khoảng cách?
+    <Option id="a">Average Island Scale</Option>
+    <Option id="b">Pack Islands</Option>
+    <Option id="c">Seams from Islands</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bật Display Stretch, vùng màu đỏ nghĩa là gì?
+    <Option id="a">UV bị méo nhiều ở đó</Option>
+    <Option id="b">Mặt bị lật normal</Option>
+    <Option id="c">Island đang được chọn</Option>
+  </Question>
+  <Question kind="keys" answer="P">Phím nào ghim điểm UV để Unwrap lại không dời nó?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Editing UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/editing.html): Align, Stitch, Rip, Pack Islands (Shape Method, Rotation).
+- [Relax](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/tools/relax.html)
+- [Layout Workflow](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/layout.html): trải từng phần rồi ghép lại.
+- Bài tiếp theo: **L5.9** Image Texture.

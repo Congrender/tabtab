@@ -1,0 +1,104 @@
+---
+id: L5.2
+module: M5
+lang: en
+title: "Principled BSDF: color, metal, roughness"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 15 min
+prerequisites: [L5.1]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Z", action: "Switch to Material Preview to see materials" }
+  - { keys: "Ctrl + Space", action: "Maximize the area under the mouse (wider property panels)" }
+manualRefs:
+  - render/shader_nodes/shader/principled.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Master the main settings of the **Principled BSDF** to make plastic, metal, ceramic, rubber and glass with just a few numbers.
+
+## Watch
+
+<Figure src="images/render_shader-nodes_shader_principled-metallic.webp" caption="Metallic from 0 to 1." />
+
+<Figure src="images/render_shader-nodes_shader_principled-roughness.webp" caption="Roughness from 0 to 1." />
+
+## Understand
+
+The **Principled BSDF** is an all-in-one shader based on the OpenPBR model. Its input names match other software (Substance Painter, Disney, Standard Surface), so textures exported from there plug straight in.
+
+Inside it stacks several layers: a base layer (metal, diffuse, subsurface, transmission), a specular layer, a **Coat** (clear lacquer on top), **Sheen** (fuzz, dust) and **Emission** (glow).
+
+### The four most important inputs
+
+| Input | Meaning | Hints |
+| --- | --- | --- |
+| **Base Color** | The object's main color | Paint, wood, metal color |
+| **Metallic** | 0 = non-metal (plastic, wood, stone, cloth), 1 = metal | Almost always **0 or 1**, rarely in between |
+| **Roughness** | 0 = mirror-sharp, 1 = fully matte | Mirror 0, glossy plastic 0.2, wood 0.5, rubber 0.8 |
+| **IOR** | Index of refraction: how much it reflects and bends light | Default 1.5 (glass). Water 1.33 |
+
+### Other groups
+
+| Group | Use for |
+| --- | --- |
+| **Alpha** | "Cut-out" transparency: 1 = opaque, 0 = invisible. Often linked to an image's Alpha (leaves, lace) |
+| **Subsurface ‣ Weight, Radius, Scale** | Light entering below the surface and scattering: skin, wax, milk, jade |
+| **Specular ‣ IOR Level, Tint** | Boost or reduce reflection; Tint colors reflections (gold, copper) |
+| **Transmission ‣ Weight** | Light passing through: glass, water, clear plastic (lesson L5.13) |
+| **Coat ‣ Weight, Roughness** | A glossy clear coat: car paint, varnished wood |
+| **Sheen ‣ Weight** | Soft edge highlight like velvet or cloth; also a thin layer of dust |
+| **Emission ‣ Color, Strength** | Glow: screens, LEDs (lesson L5.13) |
+| **Thin Wall** | Thin objects with no thickness: paper, leaves, window panes |
+
+<Figure src="images/render_shader-nodes_shader_principled-coat-weight.webp" caption="Coat Weight from 0 to 1: a glossy layer over the base." />
+
+<Callout type="tip" title="Metals: the color is in the reflection">
+With Metallic = 1 there is no diffuse layer: **Base Color** becomes the color of the reflection. Gold is a yellow-orange Base Color, copper orange-red, aluminium light gray. How "worn" a metal looks lives mostly in **Roughness**.
+</Callout>
+
+<Callout type="note" title="Some inputs are Cycles only">
+The manual marks a few inputs "Cycles Only", such as **Diffuse Roughness**, the **Random Walk** subsurface methods and **Anisotropic**. They have no effect in EEVEE (Material Preview).
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube. Add 4 **UV Spheres** in a row (<Kbd>Shift</Kbd> + <Kbd>D</Kbd>, <Kbd>X</Kbd> <Kbd>2.5</Kbd>). Select all 4, right-click ‣ **Shade Smooth**. <Kbd>Z</Kbd> ‣ **Material Preview**.
+2. **Glossy red plastic**: sphere 1, New, Base Color red, Roughness 0.2.
+3. **Gold**: sphere 2, New, Base Color yellow-orange, **Metallic** 1, Roughness 0.25.
+4. **Black rubber**: sphere 3, New, Base Color near black, Roughness 0.85.
+5. **Car paint**: sphere 4, New, Base Color blue, Roughness 0.5, **Coat ‣ Weight** 1, **Coat ‣ Roughness** 0.05.
+6. Open the **Viewport Shading** dropdown (the small arrow right of the four shading buttons, top right of the Viewport), click the HDRI image and try a few others to see the materials under different light.
+
+**Self-check:** the four spheres clearly read as four different materials even though they have the same shape.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    What Metallic value fits wood, plastic and cloth?
+    <Option id="a">0</Option>
+    <Option id="b">0.5</Option>
+    <Option id="c">1</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    How do you make a surface mirror-sharp?
+    <Option id="a">IOR = 0</Option>
+    <Option id="b">Alpha = 0</Option>
+    <Option id="c">Roughness close to 0</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which group suits human skin and candle wax?
+    <Option id="a">Sheen</Option>
+    <Option id="b">Subsurface</Option>
+    <Option id="c">Coat</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html): comparison images for every input, Thin Film, Dispersion.
+- Next lesson: **L5.3** The Shader Editor and connecting nodes.

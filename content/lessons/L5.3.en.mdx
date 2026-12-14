@@ -1,0 +1,104 @@
+---
+id: L5.3
+module: M5
+lang: en
+title: "The Shader Editor and connecting nodes"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L5.2]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add a node (start typing to search)" }
+  - { keys: "Ctrl + RMB", action: "Drag a line to cut links" }
+  - { keys: "M", action: "Mute: temporarily disable the selected node" }
+  - { keys: "X", action: "Delete nodes" }
+  - { keys: "Shift + D", action: "Duplicate nodes" }
+  - { keys: "Ctrl + H", action: "Hide or show unconnected sockets" }
+  - { keys: "Home", action: "Frame all nodes" }
+manualRefs:
+  - editors/shader_editor.html
+  - render/shader_nodes/introduction.html
+  - interface/controls/nodes/editing.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Read and edit materials as **nodes** in the **Shader Editor**: add, connect, cut and mute nodes, and understand socket colors.
+
+## Watch
+
+<Figure src="images/editors_shader-editor_main.png" caption="The Shader Editor with the default node tree: Principled BSDF into Material Output." />
+
+## Understand
+
+The **Material** tab in Properties and the **Shader Editor** are **two views of the same material**. Properties is handy for typing values; the Shader Editor shows the whole **node tree**, where data flows left to right into the **Material Output** node.
+
+To open it: use the **Shading** workspace, or switch any area's type to **Shader Editor**. The **Slot** field in its header picks which of the object's materials you're editing.
+
+### Nodes, sockets, links
+
+- **Node**: a box that does one job (make noise, read an image, mix shaders…).
+- **Socket**: the dots on a node's sides. **Right** side = outputs, **left** side = inputs.
+- **Link**: a wire from one node's output to another node's input.
+
+Socket colors tell the data type:
+
+| Color | Type | Example |
+| --- | --- | --- |
+| Yellow | Color | Base Color, a texture's Color output |
+| Gray | Value (float) | Roughness, Metallic, a Fac output |
+| Purple-blue | Vector | Normal, texture coordinates |
+| Green | Shader | A BSDF output, the Surface input |
+
+Shaders (green) can only be combined with **Mix Shader** or **Add Shader**; they can't go into a color input. Plugging a value into a color input (or the other way round) converts automatically.
+
+### Basic operations
+
+| To | Do |
+| --- | --- |
+| Add a node | <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, type to search |
+| Connect | Drag from one socket to another with <Kbd>LMB</Kbd> |
+| Insert into a link | Drag a node onto a wire: it slots in |
+| Cut links | Hold <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> and draw across the wire |
+| Mute a node | <Kbd>M</Kbd>: links pass straight through, drawn red |
+| Delete, duplicate | <Kbd>X</Kbd>, <Kbd>Shift</Kbd> + <Kbd>D</Kbd> |
+| Tidy | <Kbd>Ctrl</Kbd> + <Kbd>H</Kbd> hides unused sockets, <Kbd>H</Kbd> collapses a node |
+| Navigate | Drag <Kbd>MMB</Kbd>, scroll to zoom, <Kbd>Home</Kbd> to see everything |
+
+<Callout type="tip" title="Default coordinates">
+Procedural textures (Noise, Voronoi…) use **Generated** coordinates by default (based on the object's bounding box), while **Image Texture** uses **UV** by default. That's why procedural textures show up even before an object has UVs.
+</Callout>
+
+## Try it
+
+1. New file, select the Cube, open the **Shading** workspace. The default material is already there; if not, click **New** in the Shader Editor header.
+2. With the mouse over the Shader Editor, <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, type `noise`, choose **Noise Texture** and click to place it left of the Principled BSDF.
+3. Drag from the Noise's **Color** socket (yellow) into **Base Color**: the cube gets a multicolored blotchy look.
+4. Drag the Noise's **Fac** socket (gray) into **Base Color** instead: now it's black and white.
+5. <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, add a **Color Ramp** and drop it onto the wire between Noise and Principled: it slots in. Set the two ends of the gradient to dark brown and beige: the cube looks like stone.
+6. Select the Color Ramp and press <Kbd>M</Kbd>: the effect disappears and the wire turns red. Press <Kbd>M</Kbd> again.
+7. Hold <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> and draw across the wire into Base Color: the link is cut and the cube is plain again. Press <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to bring it back.
+
+**Self-check:** the tree reads Noise Texture → Color Ramp → Principled BSDF → Material Output, and the cube shows a brown-beige stone pattern.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+A">Which shortcut adds a node in the Shader Editor?</Question>
+  <Question kind="choice" answer="c">
+    What data type does a green socket carry?
+    <Option id="a">Color</Option>
+    <Option id="b">Value</Option>
+    <Option id="c">Shader</Option>
+  </Question>
+  <Question kind="keys" answer="M">Which key temporarily disables the selected node without deleting it?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Shader Editor](https://docs.blender.org/manual/en/latest/editors/shader_editor.html)
+- [Shader Nodes: Introduction](https://docs.blender.org/manual/en/latest/render/shader_nodes/introduction.html)
+- [Editing Nodes](https://docs.blender.org/manual/en/latest/interface/controls/nodes/editing.html): Swap, Mute Links, Duplicate Linked.
+- Next lesson: **L5.4** Several materials on one object.

@@ -1,0 +1,104 @@
+---
+id: L5.9
+module: M5
+lang: en
+title: "Image Texture: putting images on objects"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 14 min
+prerequisites: [L5.3, L5.8]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add an Image Texture node (Shader Editor)" }
+  - { keys: "Ctrl + T", action: "Node Wrangler: add Texture Coordinate + Mapping to the selected texture (add-on required, lesson L5.12)" }
+manualRefs:
+  - render/shader_nodes/textures/image.html
+  - modeling/meshes/uv/applying_image.html
+  - render/shader_nodes/input/texture_coordinate.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Put an **image** (wood grain, a bottle label, a test grid) on an object with the **Image Texture** node, choosing the right **Color Space** and projection.
+
+## Watch
+
+<Figure src="images/modeling_meshes_uv_applying-image_test-grid-geometry.png" caption="The test grid on the object once it's wired into the material." />
+
+## Understand
+
+An image in the UV Editor isn't enough: for it to render, the **material** must read it with an **Image Texture** node and feed it into the Principled BSDF.
+
+```
+Image Texture (Color) ──► Principled BSDF (Base Color) ──► Material Output
+```
+
+### Image Texture options
+
+| Option | Meaning |
+| --- | --- |
+| **Image** | The image: **Open** a file, or pick an existing one (e.g. the UV Grid from the last lesson) |
+| **Interpolation** | **Linear** (default), **Cubic** (smoother, best for bump), **Closest** (no blur, for pixel art) |
+| **Projection** | **Flat** (uses UVs, default), **Box** (projects from 6 sides, with **Blend** to soften seams), **Sphere**, **Tube** |
+| **Extension** | Outside 0–1: **Repeat** (tile), **Extend** (stretch edge pixels), **Clip** (transparent), **Mirror** (flip-tile) |
+| **Color Space** | Images carrying **color** (Base Color): **sRGB**. Images carrying **data** (Roughness, Metallic, Normal, Height): **Non-Color** |
+
+<Callout type="warning" title="Wrong Color Space is the most common mistake">
+A Roughness or Normal Map image left on sRGB gives wrong glossiness or skewed lighting. Rule: **only color images are sRGB; everything else is Non-Color**.
+</Callout>
+
+### Coordinates: UV or something else?
+
+With the **Vector** input empty, Image Texture uses the active UV map. To change that, add a **Texture Coordinate** node and plug one of its outputs into Vector:
+
+| Output | Use when |
+| --- | --- |
+| **UV** | You've unwrapped carefully (default) |
+| **Generated** | No UVs yet; 0–1 coordinates over the bounding box |
+| **Object** | The texture is fixed to the object; pairs well with Box projection |
+
+Insert a **Mapping** node between Texture Coordinate and Image Texture to **move, rotate, scale** the image: Scale 2 repeats it twice (smaller).
+
+<Figure src="images/render_shader-nodes_textures_image_projection-box.png" caption="Box projection with Object coordinates: the image is projected from each side without UVs." />
+
+## Try it
+
+1. Use the unwrapped Cylinder from lesson L5.8 (with its **Color Grid** image). Open the **Shading** workspace.
+2. In the Shader Editor: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Texture ‣ Image Texture**. In its image field pick the existing **Color Grid**.
+3. Connect the Image Texture's **Color** to **Base Color**. The Viewport (Material Preview) shows the colored grid on the tube: squares are nearly square, letters readable.
+4. Add **Texture Coordinate** and **Mapping**. Wire **UV** → Mapping **Vector** → Image Texture **Vector**. Set Mapping **Scale** = 2, 2, 2: the image repeats twice.
+5. Switch the wire to **Generated**, then **Object**, and compare. Go back to **UV**.
+6. Download a free wood texture (for example from a CC0 library such as ambientCG or Poly Haven), click **Open** on the Image Texture to replace the grid with wood. Keep **Color Space** at **sRGB**.
+
+**Self-check:** the tube wears the wood image, and changing the Mapping Scale makes the grain bigger or smaller.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which Color Space for a Roughness image?
+    <Option id="a">sRGB</Option>
+    <Option id="b">Non-Color</Option>
+    <Option id="c">Doesn't matter</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    With its Vector input empty, which coordinates does Image Texture use?
+    <Option id="a">The active UV map</Option>
+    <Option id="b">Generated</Option>
+    <Option id="c">World</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    A pixel-art texture looks blurry up close. What do you change?
+    <Option id="a">Extension = Clip</Option>
+    <Option id="b">Projection = Box</Option>
+    <Option id="c">Interpolation = Closest</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Image Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html): movies, Alpha, UDIMs.
+- [Applying Images to UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/applying_image.html)
+- [Texture Coordinate Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html)
+- Next lesson: **L5.10** Procedural textures.

@@ -1,0 +1,104 @@
+---
+id: L5.1
+module: M5
+lang: en
+title: "What materials are; Material Preview"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L1.6, L4.1]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Z", action: "Shading pie: Solid, Material Preview, Rendered" }
+  - { keys: "Ctrl + L", action: "Link Materials: copy the active object's materials to the selected objects" }
+manualRefs:
+  - render/materials/introduction.html
+  - render/materials/preview.html
+  - render/materials/settings.html
+  - editors/3dview/display/shading.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what a **material** is, create your first one and view it properly in **Material Preview**.
+
+## Watch
+
+<Figure src="images/render_shader-nodes_shader_principled-base-color.webp" caption="The same red Base Color on several material types, from matte to metal." />
+
+## Understand
+
+A **material** decides what an object is made of: its color, how shiny it is, metal or plastic, transparent or opaque, how light interacts with it. The mesh is only the shape; the material is the "skin".
+
+A material has three parts, plugged into the **Material Output** node:
+
+| Part | Controls |
+| --- | --- |
+| **Surface** | The surface: color, reflection, roughness. The part you edit most |
+| **Volume** | The inside: smoke, fire, cloudy glass |
+| **Displacement** | Makes the surface bumpy (lesson L5.11) |
+
+<Figure src="images/render_materials_introduction_shaders.svg" caption="The three components of a material: Surface, Volume, Displacement." />
+
+### Creating a material
+
+Select an object, open **Properties ‣ Material** (the red sphere) and click **New**. Blender creates a material called "Material" using the **Principled BSDF** shader: an all-in-one node that can do plastic, metal, glass, cloth and skin (lesson L5.2).
+
+A material is a **data-block**: several objects can share one material. Edit it in one place and every object using it changes. The small number next to the material name shows how many users it has. To copy a material to several objects: select them, select the object with the source material last, and press <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> ‣ **Link Materials**.
+
+### Where to see materials
+
+Press <Kbd>Z</Kbd> in the Viewport for the shading pie:
+
+| Mode | Shows | Use when |
+| --- | --- | --- |
+| **Solid** | Gray, or the material's **Viewport Display** color | Modeling, fastest |
+| **Material Preview** | Rendered with EEVEE and a built-in HDRI environment | **Editing materials** |
+| **Rendered** | The scene's real render engine with the scene's lights | Checking final lighting |
+
+The **Shading** workspace (tab at the top) sets up a Viewport in Material Preview, a Shader Editor and a file browser: the most comfortable place for material work.
+
+<Callout type="tip" title="Colors in Solid mode">
+Each material has **Settings ‣ Viewport Display** (Color, Metallic, Roughness) used only in Solid mode. Setting a color there helps tell objects apart while modeling, without turning on Material Preview.
+</Callout>
+
+<Callout type="note" title="Energy-conserving materials">
+Blender's materials are physically based (PBR): a surface shouldn't reflect more light than it receives. Keep colors between 0 and 1 and blend shaders with **Mix Shader**, and materials will behave well under any lighting.
+</Callout>
+
+## Try it
+
+1. New file. Select the Cube, open **Properties ‣ Material**, click **New**.
+2. Press <Kbd>Z</Kbd> ‣ **Material Preview**. In the **Surface** panel set **Base Color** to red: the cube turns red at once.
+3. Rename the material `Red_Plastic` (double-click the name).
+4. Add a **UV Sphere** (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd>). Select the Sphere, then <Kbd>Shift</Kbd>-click the Cube (Cube is active). <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> ‣ **Link Materials**: the sphere turns red too, and the material shows **2** users.
+5. Change Base Color to blue: both objects change.
+6. Press <Kbd>Z</Kbd> ‣ **Solid**: both are gray. Open **Settings ‣ Viewport Display** and set **Color** to blue: now Solid shows the color too.
+
+**Self-check:** both objects share one material (2 next to its name); changing the color in one place changes both.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Z">Which key opens the Solid / Material Preview / Rendered pie?</Question>
+  <Question kind="choice" answer="b">
+    Which mode is best for editing materials?
+    <Option id="a">Solid</Option>
+    <Option id="b">Material Preview</Option>
+    <Option id="c">Wireframe</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does a "3" next to a material's name mean?
+    <Option id="a">The material has 3 nodes</Option>
+    <Option id="b">It is the 3rd version</Option>
+    <Option id="c">3 users share this material</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Materials: Introduction](https://docs.blender.org/manual/en/latest/render/materials/introduction.html)
+- [Material Settings](https://docs.blender.org/manual/en/latest/render/materials/settings.html): Viewport Display, Pass Index.
+- [Viewport Shading](https://docs.blender.org/manual/en/latest/editors/3dview/display/shading.html): HDRI, Scene Lights, Scene World.
+- Next lesson: **L5.2** Principled BSDF.

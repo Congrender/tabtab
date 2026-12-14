@@ -1,0 +1,106 @@
+---
+id: L5.8
+module: M5
+lang: en
+title: "Editing and packing UVs: islands, Pack, checker"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 14 min
+prerequisites: [L5.6, L5.7]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "L", action: "Select the island under the mouse (UV Editor)" }
+  - { keys: "G / R / S", action: "Move, rotate, scale UVs" }
+  - { keys: "P", action: "Pin: keep UVs fixed when unwrapping" }
+  - { keys: "Alt + P", action: "Unpin" }
+  - { keys: "V", action: "Rip: tear the selected UVs away" }
+  - { keys: "Shift + W", action: "Align UVs in a line" }
+manualRefs:
+  - modeling/meshes/uv/editing.html
+  - modeling/meshes/uv/tools/relax.html
+  - modeling/meshes/uv/workflows/layout.html
+  - editors/uv/overlays.html
+  - modeling/meshes/uv/applying_image.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+After unwrapping, **check** the UVs with a checker image, **fix distortion**, give islands **matching scale** and **pack** them neatly into the UV square.
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_meshes_uv_workflows_layout_combining-uv-maps-1.png"
+  after="images/modeling_meshes_uv_workflows_layout_combining-uv-maps-4.png"
+  caption="Before: the whole head unwrapped at once, ear and neck distorted. After: unwrapped piece by piece and arranged." />
+
+## Understand
+
+A good UV map has four qualities:
+
+1. **Low distortion**: checker squares stay square on the object.
+2. **Even density** (texel density): islands share the same scale, so the image is equally sharp everywhere.
+3. **No overlaps**, unless deliberate (two symmetrical halves sharing an image).
+4. **Uses the UV square well**, with a small gap between islands.
+
+### Checking by eye
+
+- **Test image**: in the UV Editor click **New** and set **Generated Type** = **UV Grid** or **Color Grid**. Plug it into the material (lesson L5.9) to see the squares on the object.
+- **Display Stretch**: in the UV Editor's **Overlays** menu enable **Display Stretch**. **Blue** = little distortion, **red** = a lot. It can measure by **Angle** or **Area**.
+
+### Editing tools
+
+| Tool | Does |
+| --- | --- |
+| <Kbd>L</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd>, **Island** select mode | Select a whole island |
+| <Kbd>G</Kbd> / <Kbd>R</Kbd> / <Kbd>S</Kbd> | Move, rotate, scale as in 3D |
+| **UV ‣ Average Island Scale** | Scale islands to the same density |
+| **UV ‣ Pack Islands** | Rotate, scale and arrange all islands in the UV square with a set **Margin** |
+| **UV ‣ Minimize Stretch** | Reduce distortion by comparing 3D angles with UV angles |
+| **Relax** (Toolbar) | Brush that evens out UV points. The manual suggests: Unwrap → Minimize Stretch → Relax |
+| <Kbd>P</Kbd> / <Kbd>Alt</Kbd> + <Kbd>P</Kbd> | **Pin** UV points. When you unwrap again, pinned points stay put and the rest follows |
+| <Kbd>V</Kbd> | **Rip** the selection away from its island |
+| **UV ‣ Stitch** (<Kbd>Alt</Kbd> + <Kbd>V</Kbd>) | Sew two island edges together |
+| <Kbd>Shift</Kbd> + <Kbd>W</Kbd> | **Align** points in a line |
+
+<Callout type="tip" title="A familiar order">
+**Unwrap → Average Island Scale → Pack Islands**. Then look at the checker on the object; where it's distorted, add a seam or Minimize Stretch, and pack again.
+</Callout>
+
+## Try it
+
+1. Reopen the Cylinder from lesson L5.6 (or redo it: seams on both rims plus one vertical edge, <Kbd>U</Kbd> ‣ **Unwrap Angle Based**).
+2. **UV Editing** workspace, <Kbd>A</Kbd> in the Viewport. In the UV Editor create a **New** ‣ **Color Grid** image.
+3. Open the UV Editor's **Overlays** ‣ enable **Display Stretch**: mostly blue. Turn it off.
+4. Hover a round cap, press <Kbd>L</Kbd>, <Kbd>S</Kbd> to double its size: the caps no longer match the tube's scale.
+5. <Kbd>A</Kbd> in the UV Editor, **UV ‣ Average Island Scale**: islands return to one scale.
+6. **UV ‣ Pack Islands**; in Adjust Last Operation set **Margin** = 0.02: the three islands pack neatly.
+7. Select the tube island, <Kbd>R</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd> so the image runs along the tube. Run **Pack Islands** again if it spills out.
+
+**Self-check:** three non-overlapping islands at the same scale, inside the UV square, with Display Stretch almost all blue.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which command arranges all islands in the UV square with gaps?
+    <Option id="a">Average Island Scale</Option>
+    <Option id="b">Pack Islands</Option>
+    <Option id="c">Seams from Islands</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    With Display Stretch on, what does a red area mean?
+    <Option id="a">The UVs are heavily distorted there</Option>
+    <Option id="b">The faces have flipped normals</Option>
+    <Option id="c">The island is selected</Option>
+  </Question>
+  <Question kind="keys" answer="P">Which key pins UV points so a re-unwrap won't move them?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Editing UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/editing.html): Align, Stitch, Rip, Pack Islands (Shape Method, Rotation).
+- [Relax](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/tools/relax.html)
+- [Layout Workflow](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/workflows/layout.html): unwrap piece by piece, then combine.
+- Next lesson: **L5.9** Image Texture.

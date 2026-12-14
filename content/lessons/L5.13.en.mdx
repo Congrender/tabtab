@@ -1,0 +1,127 @@
+---
+id: L5.13
+module: M5
+lang: en
+title: "Glass, emission and transparency"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 15 min
+prerequisites: [L5.2, L5.3]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Z", action: "Viewport Shading pie: switch to Rendered to see glass and light" }
+  - { keys: "Shift + A", action: "Add Shader ‣ Glass BSDF, Emission, Mix Shader" }
+manualRefs:
+  - render/shader_nodes/shader/principled.html
+  - render/shader_nodes/shader/glass.html
+  - render/shader_nodes/shader/emission.html
+  - render/shader_nodes/shader/mix.html
+  - render/eevee/material_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Build three common "special" materials: **glass/water** (transmission, refraction), **glowing objects** (LEDs, screens), and **cut-out surfaces** driven by an image (leaves, mesh fences, paper cut-outs).
+
+## Watch
+
+<Figure src="images/render_shader-nodes_shader_principled-transmission-weight.webp" caption="Principled BSDF: Transmission Weight from 0 to 1, from opaque to glass." />
+
+## Understand
+
+### 1. Glass and liquids
+
+The simplest way: just use the **Principled BSDF**.
+
+| Setting | Clear glass | Notes |
+| --- | --- | --- |
+| **Transmission ‣ Weight** | 1 | 0 = opaque, 1 = fully transmissive |
+| **Roughness** | 0 | Raise to 0.2–0.4 for frosted glass |
+| **IOR** | 1.5 | Water 1.33, diamond about 2.4 |
+| **Base Color** | white | A light tint for colored glass (beer bottle, green glass) |
+
+There is also a separate **Glass BSDF** node with just Color, Roughness and IOR. Note: only **pure white** is fully transparent; the darker the color, the murkier the glass.
+
+**Thin Wall** (in Principled) treats the surface as a sheet with zero thickness, good for window panes modeled as a single plane, paper or leaves.
+
+<Figure src="images/render_shader-nodes_shader_principled_thin_glass.webp" caption="Transmission = 1, Thin Wall off and on." />
+
+### Glass in EEVEE needs two more settings
+
+Cycles computes refraction on its own. **EEVEE** needs:
+
+1. **Properties ‣ Render**: enable **Raytracing**.
+2. **Properties ‣ Material ‣ Settings ‣ Render Method** = **Dithered**, with **Raytraced Transmission** enabled.
+
+Without them EEVEE only takes the color from light probes, so the glass looks like it shows the sky rather than the objects behind it.
+
+### 2. Emission
+
+In the Principled BSDF's **Emission** section, set **Color** (the light color) and **Strength**.
+
+- **Strength = 1**: the object shows exactly the Color, unaffected by lighting ("shadeless"). Good for a screen showing an image.
+- **Higher Strength** (5, 10, 50…): the object glows and lights up its surroundings (most visible in Cycles).
+
+The separate **Emission** node does the same but only emits; it doesn't reflect anything.
+
+<Figure src="images/render_shader-nodes_shader_principled-emission-strength.webp" caption="Emission Strength increasing." />
+
+### 3. Image-based transparency (Alpha)
+
+For a PNG with a transparent channel (leaves, chain-link fence): connect the Image Texture's **Alpha** to the Principled BSDF's **Alpha**. Where alpha = 0 the surface becomes a hole.
+
+<Figure src="images/render_shader-nodes_shader_principled-alpha.webp" caption="Alpha from 0 to 1." />
+
+In EEVEE, the **Render Method**:
+
+- **Dithered** (default): each pixel is either shown or hidden, which reads as translucent from a distance. Works with raytracing and render passes. Use it for most cases, especially foliage.
+- **Blended**: smoother colored transparency, but **not** compatible with raytracing or render passes, and layers can sort in the wrong order when several overlap.
+
+### Mixing two shaders: Mix Shader
+
+**Mix Shader** blends two shaders by **Factor**: 0 = the top shader, 1 = the bottom one. Drive Factor with a texture to blend by region (rust patches on metal), or with **Fresnel** / **Layer Weight** to blend by viewing angle.
+
+<Callout type="tip" title="Mix colors, not shaders">
+If only the color differs and roughness is the same, blend colors with a **Mix** (Color) node first and feed one Principled BSDF. Mixing shaders makes Cycles noisier.
+</Callout>
+
+## Try it
+
+1. Add **Mesh ‣ Monkey** in front of a cube with an orange material. Press <Kbd>Z</Kbd> and choose **Rendered**.
+2. **Glass:** new material on Suzanne, **Transmission Weight** = 1, **Roughness** = 0, **IOR** = 1.5. In EEVEE enable Raytracing and Raytraced Transmission as above: the orange cube behind bends through the glass.
+3. Raise **Roughness** to 0.3: frosted glass. Change Base Color to a light green: a glass bottle.
+4. **Emission:** add a plane, new material, **Emission Color** blue, **Strength** = 10. In Cycles, the plane casts blue light onto Suzanne.
+5. **Cut-out:** select the cube, add a **Checker Texture** (Scale 6), connect **Fac** to the Principled **Alpha**. Half the squares disappear.
+
+**Self-check:** you see the orange cube through Suzanne, the glowing plane has no dark shading, and the cube becomes a checkerboard with holes.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    For clear glass with the Principled BSDF, which setting matters most?
+    <Option id="a">Metallic = 1</Option>
+    <Option id="b">Transmission Weight = 1, low Roughness</Option>
+    <Option id="c">Alpha = 0</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Glass in EEVEE shows only the sky color, not the objects behind it. What do you enable?
+    <Option id="a">Switch Render Method to Blended</Option>
+    <Option id="b">Raise Emission Strength</Option>
+    <Option id="c">Raytracing in Render, and Raytraced Transmission in Material Settings</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What does Emission Strength = 1 mean on a material?
+    <Option id="a">The object shows exactly the Color, unaffected by lighting</Option>
+    <Option id="b">The object turns off</Option>
+    <Option id="c">The object is as bright as the sun</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Principled BSDF: Transmission, Emission, Alpha](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)
+- [Glass BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/glass.html), [Emission](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/emission.html), [Mix Shader](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/mix.html)
+- [EEVEE Material Settings](https://docs.blender.org/manual/en/latest/render/eevee/material_settings.html): Render Method, Thickness.
+- Next lesson: **L5.14** Project: materials for a mug and a wooden tabletop.

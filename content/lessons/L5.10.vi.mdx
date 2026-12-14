@@ -1,0 +1,130 @@
+---
+id: L5.10
+module: M5
+lang: vi
+title: "Texture procedural: Noise, Voronoi, Color Ramp"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 15 phút
+prerequisites: [L5.3]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Thêm node texture (Texture ‣ Noise, Voronoi…)" }
+  - { keys: "Ctrl + Shift + LMB", action: "Node Wrangler: xem nhanh đầu ra của node bấm vào (cần bật add-on)" }
+manualRefs:
+  - render/shader_nodes/textures/noise.html
+  - render/shader_nodes/textures/voronoi.html
+  - render/shader_nodes/color/color_ramp.html
+  - render/shader_nodes/utilities/vector/mapping.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo vân **không cần ảnh, không cần UV**: đá, gạch men, vết loang, độ bóng thay đổi, bằng **Noise**, **Voronoi** và **Color Ramp**.
+
+## Xem
+
+<BeforeAfter
+  before="images/render_shader-nodes_textures_voronoi_smoothness-color-zero.png"
+  after="images/render_shader-nodes_textures_voronoi_distance-to-edge.png"
+  caption="Voronoi: Trước, đầu ra Color của F1 (mỗi ô một màu). Sau: Distance to Edge (đường viền giữa các ô)." />
+
+## Hiểu
+
+Texture **procedural** được tính bằng công thức theo tọa độ 3D, nên:
+
+- Không giới hạn độ phân giải: phóng to bao nhiêu cũng nét.
+- Không cần UV, không có đường nối (mặc định dùng tọa độ **Generated**).
+- Chỉnh bằng vài con số, dễ tạo biến thể.
+
+Điểm yếu: khó vẽ chi tiết ở một chỗ nhất định (vết xước đúng góc cạnh) và không xuất sang game engine được nếu chưa bake.
+
+### Noise Texture: nhiễu tự nhiên
+
+| Thông số | Tác dụng |
+| --- | --- |
+| **Scale** | Kích thước vân. Lớn = vân nhỏ, dày |
+| **Detail** | Số lớp chi tiết chồng lên (octave) |
+| **Roughness** | Mịn hay sần |
+| **Distortion** | Bóp méo vân, tạo cảm giác chảy loang |
+| **Type** | fBM (đều), Multifractal, Hybrid, Ridged (đỉnh nhọn như núi)… |
+
+Đầu ra **Fac** (đen trắng, xám) và **Color** (màu).
+
+### Voronoi Texture: ô và tế bào
+
+Chia không gian thành các ô quanh những điểm ngẫu nhiên. Hợp với đá lát, vảy, tế bào, bọt, gạch terrazzo.
+
+| Thông số | Tác dụng |
+| --- | --- |
+| **Feature** | **F1** (khoảng cách tới điểm gần nhất), **F2**, **Smooth F1**, **Distance to Edge** (viền ô), **N-Sphere Radius** |
+| **Scale** | Số lượng ô |
+| **Randomness** | 0 = ô xếp thẳng hàng như lưới, 1 = ngẫu nhiên hoàn toàn |
+| Đầu ra | **Distance**, **Color** (mỗi ô một màu ngẫu nhiên), **Position** |
+
+<Figure src="images/render_shader-nodes_textures_voronoi_randomness-half.png" caption="Voronoi với Randomness 0.5." />
+
+### Color Ramp: biến số thành màu
+
+**Color Ramp** nhận một số từ 0 đến 1 (**Fac**) và trả về màu theo thanh chuyển màu. Đây là node bạn dùng nhiều nhất cùng texture procedural:
+
+- Bấm **+** thêm điểm màu, kéo điểm để dồn hoặc giãn vùng chuyển.
+- Đổi nội suy sang **Constant** để có ranh giới sắc như vết sơn.
+- Kéo hai điểm sát nhau để tăng tương phản.
+- Nối đầu ra vào **Roughness** thay vì Base Color để làm độ bóng loang lổ (vết vân tay, vết nước).
+
+### Mapping: dời, xoay, kéo dãn vân
+
+**Texture Coordinate ‣ Object** → **Mapping** → ô **Vector** của texture. Scale X lớn hơn Y sẽ kéo vân thành sọc, hữu ích cho vân gỗ, kim loại xước.
+
+<Callout type="tip" title="Các texture procedural khác">
+**Brick** (gạch), **Checker** (bàn cờ), **Wave** (sóng, vân gỗ đơn giản), **Gradient** (chuyển màu), **Magic**, **Gabor**, **White Noise**. Tất cả nằm trong <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Texture**.
+</Callout>
+
+## Làm thử
+
+### Gạch đá lát
+
+1. File mới, chọn Cube, workspace **Shading**.
+2. Thêm **Voronoi Texture**, **Feature** = **Distance to Edge**, **Scale** = 4.
+3. Thêm **Color Ramp**, nối Voronoi **Distance** → Color Ramp **Fac** → Principled **Base Color**.
+4. Trong Color Ramp: điểm trái màu xám đậm (vữa), kéo điểm phải sát lại khoảng 0.05 và đặt màu be (đá). Đổi nội suy sang **Constant**: ô đá viền vữa rõ.
+
+### Độ bóng loang
+
+5. Thêm **Noise Texture** (**Scale** 8, **Detail** 6) và một **Color Ramp** thứ hai. Nối Noise **Fac** → Color Ramp → **Roughness**.
+6. Đặt điểm trái 0.2, điểm phải 0.7 (đen xám tới xám sáng). Xoay Viewport: ánh phản chiếu trên đá chỗ bóng chỗ mờ.
+7. Thêm **Texture Coordinate** + **Mapping**, nối **Object** → Mapping → Vector của Voronoi. Đổi **Scale** của Mapping để chỉnh cỡ ô đá.
+
+**Tự kiểm tra:** khối trông như lát đá có vữa, phản chiếu không đều, mà không dùng ảnh hay UV nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Feature nào của Voronoi cho đường viền giữa các ô?
+    <Option id="a">F1</Option>
+    <Option id="b">Smooth F1</Option>
+    <Option id="c">Distance to Edge</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Muốn ranh giới màu sắc gọn thay vì chuyển mượt trong Color Ramp, đổi gì?
+    <Option id="a">Nội suy sang Constant</Option>
+    <Option id="b">Tăng Detail</Option>
+    <Option id="c">Randomness = 0</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Ưu điểm lớn nhất của texture procedural?
+    <Option id="a">Xuất thẳng sang mọi game engine</Option>
+    <Option id="b">Không cần UV và không bị vỡ khi phóng to</Option>
+    <Option id="c">Render nhanh hơn ảnh</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Noise Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/noise.html)
+- [Voronoi Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/voronoi.html): ảnh minh họa từng Feature và Distance Metric.
+- [Color Ramp](https://docs.blender.org/manual/en/latest/render/shader_nodes/color/color_ramp.html) và [Mapping](https://docs.blender.org/manual/en/latest/render/shader_nodes/utilities/vector/mapping.html)
+- Bài tiếp theo: **L5.11** Bump, Normal Map và Displacement.

@@ -1,0 +1,101 @@
+---
+id: L5.6
+module: M5
+lang: en
+title: "Seams and Unwrap"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 14 min
+prerequisites: [L5.5]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Ctrl + E", action: "Edge menu ‣ Mark Seam / Clear Seam (Edit Mode)" }
+  - { keys: "U", action: "Unwrap menu (Edit Mode or UV Editor)" }
+  - { keys: "Alt + LMB", action: "Select a whole edge loop" }
+  - { keys: "Ctrl + L", action: "Select faces linked up to seams, to check a seam is closed" }
+manualRefs:
+  - modeling/meshes/uv/unwrapping/introduction.html
+  - modeling/meshes/uv/unwrapping/seams.html
+  - modeling/meshes/editing/uv.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Mark **seams** in the right places and **Unwrap** to flatten an object into clean, low-distortion UVs.
+
+## Watch
+
+<Figure src="images/modeling_meshes_uv_unwrapping_seams_cylinder.png" caption="A simple seam on a cylinder: cut along one edge and the tube unrolls into a rectangle." />
+
+## Understand
+
+A **seam** is like a sewing seam on a shirt, or the knife cut when peeling an orange: the place where the UVs **split apart**. **Unwrap** cuts the mesh along its seams, flattens each piece and lays it out on the UV map.
+
+The workflow the manual suggests:
+
+1. **Mark Seam** on the edges to cut.
+2. Select the faces to unwrap (usually all, <Kbd>A</Kbd>) and **Unwrap**.
+3. Check with a test image, adjust seams, repeat.
+4. Tweak the UVs by hand if needed (lesson L5.8).
+
+### Marking seams
+
+In Edit Mode, select edges and press <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Mark Seam** (or **Edge ‣ Mark Seam**). Seams show **red**. Remove them with **Clear Seam**. For an already unwrapped object, **UV ‣ Seams from Islands** creates seams along the existing island borders.
+
+**Where to put seams:**
+
+- **Hidden** places: the back, the underside, along folds, behind ears, under the chin.
+- **Sharp direction changes**: the rim of a box lid, where a sleeve meets the body.
+- **Symmetrical** objects: cut down the middle so both halves can overlap in UV space and share one image.
+- More seams mean less distortion but more visible joins. Balance the two.
+
+<Figure src="images/modeling_meshes_uv_unwrapping_seams_suzanne.png" caption="Suzanne with seams around the ears and down the back of the head, so each side flattens out." />
+
+### Unwrap (U)
+
+Blender 5.3 splits Unwrap into three methods in the <Kbd>U</Kbd> menu:
+
+| Method | Notes |
+| --- | --- |
+| **Unwrap Angle Based** | Preserves angles well and gives a nice layout. The default choice for organic objects |
+| **Unwrap Conformal** | Faster, less accurate, fine for simple objects |
+| **Unwrap Minimum Stretch** | Minimizes both area and angle distortion (SLIM), with **Iterations** |
+
+In Adjust Last Operation: **Fill Holes** (temporarily fill holes to avoid overlaps), **Use Subdivision Surface** (use the shape after Subdivision), **Margin** (space between islands).
+
+<Callout type="tip" title="Is the seam closed?">
+In face select mode, select one face and press <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd>: the selection stops at seams. If it spills into areas you didn't expect, your seam has a gap.
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube, add a **Cylinder**. Open the **UV Editing** workspace. In the UV Editor create a **New ‣ UV Grid** image as in the last lesson.
+2. <Kbd>Tab</Kbd>, press <Kbd>2</Kbd>. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> on an edge of the top rim to select the whole loop. <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> to add the bottom rim loop.
+3. <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Mark Seam**: both loops turn red.
+4. Select **one** vertical edge on the back of the tube and **Mark Seam**.
+5. <Kbd>A</Kbd>, <Kbd>U</Kbd> ‣ **Unwrap Angle Based**. The UV Editor shows 3 islands: a rectangle (the tube) and two circles (the caps).
+6. Try <Kbd>U</Kbd> ‣ **Unwrap Minimum Stretch** to compare.
+7. Try clearing the vertical seam (<Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Clear Seam**) and unwrapping again: the tube gets squashed because it has nowhere to "open". Mark the seam again.
+
+**Self-check:** the Cylinder has 3 tidy islands; the tube is an even rectangle.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+E">Which shortcut opens the Edge menu with Mark Seam in Edit Mode?</Question>
+  <Question kind="keys" answer="U">Which key opens the Unwrap menu?</Question>
+  <Question kind="choice" answer="c">
+    Where should seams go on a bottle?
+    <Option id="a">Right in the middle of the front, where the label goes</Option>
+    <Option id="b">No seams needed</Option>
+    <Option id="c">Down the back and around the base and neck rims</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Unwrapping: Introduction](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/introduction.html)
+- [Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html)
+- [UV Operators ‣ Unwrap](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/uv.html): every option of the three methods.
+- Next lesson: **L5.7** Smart UV Project and projections.
