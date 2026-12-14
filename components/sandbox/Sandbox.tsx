@@ -1,0 +1,56 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { Box } from "lucide-react";
+import type { Lang } from "@/lib/types";
+import { hasWebGL } from "@/lib/sandbox/viewport";
+
+const Loading = () => <div className="my-6 h-[520px] animate-pulse rounded-lg border border-line bg-sunken" aria-hidden />;
+
+const DEMOS = {
+  NavDemo: dynamic(() => import("./NavDemo"), { ssr: false, loading: Loading }),
+  GRSDemo: dynamic(() => import("./GRSDemo"), { ssr: false, loading: Loading }),
+  SubdivDemo: dynamic(() => import("./SubdivDemo"), { ssr: false, loading: Loading }),
+};
+
+export type DemoName = keyof typeof DEMOS;
+
+const NO_GL = {
+  vi: "Trình duyệt này chưa bật WebGL nên không chạy được sandbox 3D. Hãy làm phần Làm thử ngay trong Blender.",
+  en: "This browser has WebGL turned off, so the 3D sandbox cannot run. Do the Try it steps in Blender instead.",
+};
+
+/** Lazy-loads a Three.js sandbox only when it scrolls near the screen. */
+export default function Sandbox({ lang, name }: { lang: Lang; name: DemoName }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"idle" | "show" | "nogl">("idle");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setState(hasWebGL() ? "show" : "nogl");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const Demo = DEMOS[name];
+  return (
+    <div ref={ref} data-demo={name}>
+      {state === "idle" && <Loading />}
+      {state === "nogl" && (
+        <div className="my-6 flex min-h-32 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-line-strong bg-sunken p-4 text-center text-sm text-muted">
+          <Box size={28} aria-hidden className="text-accent-ink" />
+          {NO_GL[lang]}
+        </div>
+      )}
+      {state === "show" && <Demo lang={lang} />}
+    </div>
+  );
+}
