@@ -1,0 +1,96 @@
+---
+id: L6.1
+module: M6
+lang: en
+title: "What rendering is; EEVEE, Cycles and Workbench"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L5.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Z", action: "Viewport Shading pie: Solid, Material Preview, Rendered" }
+  - { keys: "F12", action: "Render a still image from the camera" }
+manualRefs:
+  - render/introduction.html
+  - render/render_engines.html
+  - editors/3dview/viewport_render.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what **rendering** is, how Blender's three built-in **render engines** differ, and pick the right one for the job.
+
+## Watch
+
+<Figure src="images/editors_3dview_viewport-render_example-workbench-render.jpg" caption="Workbench: fast, shows shapes and flat colors only. (Model: © 2016 pokedstudio.com)" />
+
+<Figure src="images/editors_3dview_viewport-render_example-eevee-render.jpg" caption="EEVEE: real time, with approximate lighting, shadows and reflections. (Model: © 2016 pokedstudio.com)" />
+
+<Figure src="images/editors_3dview_viewport-render_example-cycles-render.jpg" caption="Cycles: path tracing, the most accurate bounced light but the slowest. (Model: © 2016 pokedstudio.com)" />
+
+## Understand
+
+**Rendering** turns a 3D scene into a **2D image**. That image is shaped by four things:
+
+| Component | Lessons |
+| --- | --- |
+| **Camera**: viewpoint, framing, lens | L6.5–L6.7 |
+| **Lights**: light hitting the objects | L6.2–L6.3 |
+| **Materials**: how surfaces react to light | Module 5 |
+| **World**: sky and surrounding environment | L6.4 |
+
+### Three render engines
+
+| Engine | Approach | Strengths | Use it for |
+| --- | --- | --- | --- |
+| **EEVEE** | Real-time rasterization | Fast, interactive, many modern effects | Animation, previews, stylized work |
+| **Cycles** | Path tracing (following light paths) | Realistic light, shadows and materials | Final images, photorealism, VFX |
+| **Workbench** | Basic rasterization | Very fast | Modeling, layout, technical previews |
+
+Pick the engine in **Properties ‣ Render ‣ Render Engine**. Each engine has its own settings, so the options below change when you switch.
+
+<Callout type="tip" title="Choose your engine early">
+Materials and lighting can look different between EEVEE and Cycles. Decide on the engine early in a project so you don't have to re-tune everything.
+</Callout>
+
+### Seeing the render in the Viewport
+
+Press <Kbd>Z</Kbd> ‣ **Rendered**: the Viewport draws the scene with the active engine, so light and material changes show up immediately. **Material Preview** always uses EEVEE with a built-in HDRI, not your scene lights (unless Scene Lights is enabled).
+
+A "real" render (<Kbd>F12</Kbd>) looks through the scene's **camera** and uses the render quality settings, which are usually higher than the Viewport's.
+
+## Try it
+
+1. Open a new file (General). It has a cube, a Point light and a camera.
+2. Press <Kbd>Z</Kbd> ‣ **Rendered**. This is EEVEE (the default engine).
+3. In **Properties ‣ Render**, switch **Render Engine** to **Cycles**. The Viewport starts grainy and gradually clears up: Cycles is accumulating samples.
+4. Switch to **Workbench**: the scene appears instantly, without real shadows.
+5. Go back to **EEVEE** and press <Kbd>F12</Kbd>. A render window shows the image from the camera. Close it to return.
+
+**Self-check:** you can say which engine is fastest, which is most realistic, and where to switch engines.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    For the most realistic final image (bounced light, accurate soft shadows), which engine do you pick?
+    <Option id="a">Workbench</Option>
+    <Option id="b">Cycles</Option>
+    <Option id="c">EEVEE</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Where do you switch the render engine?
+    <Option id="a">Properties ‣ Render ‣ Render Engine</Option>
+    <Option id="b">Edit ‣ Preferences ‣ Viewport</Option>
+    <Option id="c">Properties ‣ Object ‣ Visibility</Option>
+  </Question>
+  <Question kind="keys" answer="F12">Which key renders a still image from the camera?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Rendering Introduction](https://docs.blender.org/manual/en/latest/render/introduction.html) and [Render Engines](https://docs.blender.org/manual/en/latest/render/render_engines.html)
+- [Viewport Render](https://docs.blender.org/manual/en/latest/editors/3dview/viewport_render.html)
+- Next lesson: **L6.2** The four light types.

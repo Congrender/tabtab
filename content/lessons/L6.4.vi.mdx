@@ -1,0 +1,93 @@
+---
+id: L6.4
+module: M6
+lang: vi
+title: "World: màu nền, HDRI và Sky Texture"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.2, L5.12]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Z", action: "Rendered để thấy ánh sáng từ World" }
+  - { keys: "Ctrl + T", action: "Node Wrangler: thêm Mapping để xoay HDRI" }
+manualRefs:
+  - render/lights/world.html
+  - render/shader_nodes/textures/environment.html
+  - render/shader_nodes/textures/sky.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **World** (môi trường bao quanh cảnh) để vừa làm nền vừa chiếu sáng: một màu đơn, một ảnh **HDRI**, hoặc bầu trời **Sky Texture** tự sinh.
+
+## Xem
+
+<Figure src="images/render_shader-nodes_textures_sky_example.webp" caption="Sky Texture: bầu trời và mặt trời tự sinh, ánh sáng và bóng đổ đều đến từ World." />
+
+## Hiểu
+
+World giống một quả cầu khổng lồ, ở rất xa, bao quanh cảnh. Nó **phát sáng vào cảnh** và hiện ra ở những chỗ không có vật nào (nền). Chỉnh ở **Properties ‣ World ‣ Surface**. Shader duy nhất ở đây là node **Background** với **Color** và **Strength**.
+
+### Ba kiểu World hay dùng
+
+| Kiểu | Cách làm | Hợp với |
+| --- | --- | --- |
+| **Màu đơn** | Đặt **Color** của Background, Strength 0.5–1 | Ảnh sản phẩm nền sạch, ánh sáng phụ nhẹ |
+| **HDRI** | Bấm chấm tròn cạnh **Color** ‣ **Environment Texture** ‣ **Open** một ảnh `.hdr` hoặc `.exr` | Ánh sáng và phản chiếu chân thực, nhanh nhất để có ảnh đẹp |
+| **Sky Texture** | Chấm tròn cạnh **Color** ‣ **Sky Texture** | Ngoài trời, đổi giờ trong ngày bằng **Sun Elevation**, **Sun Rotation** |
+
+**HDRI** là ảnh toàn cảnh 360° lưu độ sáng thật (rất sáng ở mặt trời, đèn). Vì vậy nó chiếu sáng cảnh rất tự nhiên. Có nhiều thư viện HDRI miễn phí giấy phép CC0 trên mạng.
+
+- Luôn dùng **Environment Texture**, không dùng Image Texture, để ảnh bọc đúng quanh cảnh.
+- Xoay HDRI: mở **Shader Editor**, đổi kiểu thành **World**, chọn node Environment Texture, <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd> (Node Wrangler) rồi chỉnh **Rotation Z** của node Mapping.
+
+**Sky Texture** trong 5.3 có kiểu **Multiple Scattering** (chính xác nhất, mặc định nên dùng). Các kiểu Preetham, Hosek/Wilkie đã cũ và sẽ bị bỏ. Trời kiểu này rất sáng, nên giảm **Color Management ‣ Exposure** (bài L6.11) về số âm cho tới khi ảnh hết cháy sáng.
+
+<Callout type="tip" title="Muốn nền trong suốt">
+Muốn chiếu sáng bằng HDRI nhưng xuất ảnh không có nền (để ghép lên trang web, slide): bật **Properties ‣ Render ‣ Film ‣ Transparent**. World vẫn chiếu sáng, chỉ có nền là trong suốt.
+</Callout>
+
+<Callout type="note" title="EEVEE và Cycles">
+EEVEE lưu ánh sáng World vào một light probe nội bộ nên kém chính xác hơn Cycles một chút, nhất là bóng đổ từ mặt trời trong HDRI.
+</Callout>
+
+## Làm thử
+
+1. Dùng cảnh Suzanne từ L6.3. Ẩn cả ba đèn (biểu tượng con mắt). <Kbd>Z</Kbd> ‣ **Rendered**: cảnh gần như tối, chỉ còn ánh xám mờ của World mặc định.
+2. **Properties ‣ World ‣ Surface**: đặt **Color** xanh trời nhạt, **Strength** 1. Cảnh sáng đều, không có bóng rõ.
+3. Bấm chấm tròn cạnh **Color** ‣ **Sky Texture**. Giảm **Color Management ‣ Exposure** đến khi ảnh không bị cháy sáng. Chỉnh **Sun Elevation** xuống 5° để có ánh hoàng hôn, bóng dài.
+4. Nếu có một ảnh HDRI: đổi sang **Environment Texture** ‣ **Open**. Xoay HDRI bằng Mapping như trên, xem bóng và phản chiếu trên Suzanne đổi theo.
+5. Bật **Film ‣ Transparent**, <Kbd>F12</Kbd>: nền ô cờ (trong suốt), Suzanne vẫn được chiếu sáng.
+
+**Tự kiểm tra:** bạn chiếu sáng được cảnh mà không cần đèn nào, và đổi được hướng ánh sáng bằng cách xoay World.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Để bọc một ảnh HDRI quanh cảnh đúng cách, dùng node nào?
+    <Option id="a">Environment Texture</Option>
+    <Option id="b">Image Texture</Option>
+    <Option id="c">Sky Texture</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Dùng Sky Texture Multiple Scattering, ảnh cháy trắng. Sửa thế nào?
+    <Option id="a">Tăng Strength của Background</Option>
+    <Option id="b">Đổi sang Workbench</Option>
+    <Option id="c">Giảm Color Management ‣ Exposure</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Muốn ánh sáng từ HDRI nhưng ảnh xuất ra không có nền, bật gì?
+    <Option id="a">World ‣ Viewport Display</Option>
+    <Option id="b">Render ‣ Film ‣ Transparent</Option>
+    <Option id="c">Xóa World</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [World Environment](https://docs.blender.org/manual/en/latest/render/lights/world.html)
+- [Environment Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/environment.html) và [Sky Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html)
+- Bài tiếp theo: **L6.5** Camera: thêm, nhìn qua và đặt khung hình.

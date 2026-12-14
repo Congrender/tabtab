@@ -1,0 +1,106 @@
+---
+id: L6.13
+module: M6
+lang: vi
+title: "Render hoạt hình: chuỗi ảnh và video"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.12]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Ctrl + F12", action: "Render Animation: render toàn bộ khoảng khung hình" }
+  - { keys: "Ctrl + F11", action: "View Animation: phát lại các khung đã render" }
+  - { keys: "I", action: "Rê chuột lên một thuộc tính: chèn keyframe" }
+  - { keys: "Esc", action: "Dừng render giữa chừng" }
+manualRefs:
+  - render/output/animation.html
+  - render/output/properties/frame_range.html
+  - render/output/properties/output.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Render một đoạn hoạt hình ra **chuỗi ảnh** an toàn, rồi ghép thành **video MP4**, với khoảng khung hình và tốc độ khung đúng ý.
+
+## Xem
+
+<Figure src="images/render_output_properties_frame_range_panel.png" caption="Bảng Frame Range: khung bắt đầu, khung kết thúc, bước nhảy." />
+
+## Hiểu
+
+Hoạt hình là chuỗi ảnh tĩnh nối nhau. Ba thứ quyết định độ dài:
+
+- **Properties ‣ Output ‣ Frame Range**: **Frame Start**, **End** (mặc định 1 tới 250), **Step** (lớn hơn 1 thì bỏ bớt khung).
+- **Properties ‣ Output ‣ Format ‣ Frame Rate**: số khung mỗi giây (24, 25, 30, 60 fps).
+- Thời lượng = số khung ÷ fps. Ví dụ 250 khung ở 25 fps là 10 giây.
+
+Khác ảnh tĩnh, render hoạt hình (<Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>) **tự ghi file** vào **Output ‣ File Path**.
+
+### File Path
+
+- Mặc định `/tmp/`. Nên đổi thành `//render/canh_` : dấu `//` nghĩa là "cùng thư mục với file `.blend`".
+- Số khung được thêm vào cuối tên: `canh_0001.png`, `canh_0002.png`… Muốn tự đặt số chữ số, dùng dấu `#`: `canh_###` cho ra `canh_001`.
+
+### Hai cách xuất
+
+| Cách | Media Type | Ưu | Nhược |
+| --- | --- | --- | --- |
+| **Chuỗi ảnh** (khuyên dùng) | **Image**, định dạng PNG hoặc OpenEXR | Bị tắt máy giữa chừng thì chỉ cần render tiếp từ khung cuối; chất lượng không mất | Nhiều file, cần bước ghép video |
+| **Video trực tiếp** | **Video** (FFmpeg) | Ra ngay một file MP4 | Hỏng giữa chừng là phải render lại từ đầu |
+
+Manual khuyên: nếu tổng thời gian render quá **một giờ**, hãy render chuỗi ảnh.
+
+### Cài đặt video
+
+Chọn **Media Type** = **Video**, mở bảng **Encoding**:
+
+- **Container**: **MPEG-4** (file `.mp4`, mở được ở hầu hết nơi).
+- **Video Codec**: **H.264** (tương thích rộng nhất), H.265 hoặc AV1 cho file nhỏ hơn.
+- **Output Quality**: chọn mức có sẵn (ví dụ High quality), hoặc tự đặt **CRF** (số nhỏ hơn thì đẹp hơn, file to hơn).
+
+### Ghép chuỗi ảnh thành video
+
+1. Lưu file đang làm. **File ‣ New ‣ Video Editing**: một file mới chuyên để dựng video.
+2. **Add ‣ Image/Sequence**, chọn tất cả ảnh đã render (<Kbd>A</Kbd> trong hộp thoại).
+3. Đặt **Frame Rate** và **Frame Range** khớp với số ảnh, **Media Type** = **Video**, MPEG-4 / H.264, đặt File Path, <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>.
+
+<Callout type="tip" title="Render nháp trước">
+Trước khi render cả đoạn: đặt **Step** = 5 hoặc giảm **%** về 50 để xem nhanh chuyển động và ánh sáng. Hoặc dùng **View ‣ Render Playblast** trong Viewport (chỉ Workbench và EEVEE).
+</Callout>
+
+## Làm thử
+
+1. Cảnh Suzanne có camera và đèn. **Frame Range**: Start 1, End 48. **Frame Rate** 24 fps (2 giây).
+2. Ở khung 1, chọn Suzanne, rê chuột lên ô **Rotation Z** (Sidebar <Kbd>N</Kbd>), bấm <Kbd>I</Kbd>. Sang khung 48, gõ 360, bấm <Kbd>I</Kbd>. Suzanne xoay một vòng.
+3. **Output ‣ File Path** = `//render/xoay_`, **Media Type** = **Image**, **PNG**.
+4. Giảm **%** về 50 để nhanh. <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>. Xong thì <Kbd>Ctrl</Kbd> + <Kbd>F11</Kbd> để xem lại.
+5. Mở thư mục `render` cạnh file `.blend`: có 48 ảnh `xoay_0001.png` tới `xoay_0048.png`.
+6. Ghép thành MP4 như hướng dẫn ở trên.
+
+**Tự kiểm tra:** bạn có một file MP4 dài 2 giây, Suzanne quay đúng một vòng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+F12">Phím nào render toàn bộ hoạt hình?</Question>
+  <Question kind="choice" answer="b">
+    Vì sao nên render chuỗi ảnh thay vì video trực tiếp cho đoạn dài?
+    <Option id="a">Chuỗi ảnh render nhanh hơn</Option>
+    <Option id="b">Nếu dừng giữa chừng, có thể render tiếp từ khung cuối mà không mất gì</Option>
+    <Option id="c">Video không có màu</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    File Path là //render/canh_ thì ảnh được lưu ở đâu?
+    <Option id="a">Thư mục /tmp</Option>
+    <Option id="b">Thư mục cài Blender</Option>
+    <Option id="c">Thư mục render nằm cạnh file .blend</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Rendering Animations](https://docs.blender.org/manual/en/latest/render/output/animation.html): so sánh hai cách xuất.
+- [Frame Range](https://docs.blender.org/manual/en/latest/render/output/properties/frame_range.html) và [Output ‣ Encoding](https://docs.blender.org/manual/en/latest/render/output/properties/output.html)
+- Bài tiếp theo: **L6.14** Dự án: chiếu sáng và render cảnh cái cốc.

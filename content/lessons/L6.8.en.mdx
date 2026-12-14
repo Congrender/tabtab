@@ -1,0 +1,107 @@
+---
+id: L6.8
+module: M6
+lang: en
+title: "Rendering with EEVEE"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.1, L6.4]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "F12", action: "Render an image" }
+  - { keys: "Esc", action: "Cancel a running render" }
+  - { keys: "Z", action: "Rendered to preview with the Viewport settings" }
+manualRefs:
+  - render/eevee/render_settings/sampling.html
+  - render/eevee/render_settings/raytracing.html
+  - render/eevee/render_settings/film.html
+  - render/eevee/light_probes/index.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Know the EEVEE settings that really affect quality: **Samples**, **Raytracing**, **Shadows**, **Film**, and when you need a **Light Probe**.
+
+## Watch
+
+<Figure src="images/render_eevee_introduction_final-render.png" caption="A final EEVEE render: volumetric light, soft shadows, reflections." />
+
+## Understand
+
+EEVEE draws images with **rasterization**, like a game: very fast, but bounced (indirect) light and reflections are **approximations**. All settings are in **Properties ‣ Render** when the Render Engine is EEVEE.
+
+### Sampling
+
+- **Viewport Samples**: samples used in Rendered view. 0 = keep sampling continuously.
+- **Render Samples**: for the final image. Each sample smooths aliasing, soft shadows and blur. 64 is enough for most images; raise to 128–256 for lots of soft shadows, DOF or motion blur.
+- **Shadows ‣ Rays / Steps**: raise these when soft shadows look speckled.
+
+### Raytracing
+
+Enable **Raytracing** for more accurate reflections, refraction and indirect light (needed for glass in lesson L5.13).
+
+- **Method**: **Screen-Trace** traces against the screen image and falls back to light probes when a ray leaves the frame. **Light Probe** is fastest but relies on probes you place.
+- **Resolution**: lower is faster but blurrier.
+- **Fast GI Approximation**: bounce light for rough surfaces, computed quickly with less noise. Method **Global Illumination** for light bouncing between objects, **Ambient Occlusion** for the fastest result.
+
+With Raytracing off, EEVEE uses only light probes: faster and more stable, but less accurate.
+
+### Film
+
+- **Filter Size**: small is sharper, large is softer with less aliasing.
+- **Transparent**: transparent background (lesson L6.4).
+
+### Light Probes: when you need them
+
+Add one with <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Light Probe**. They only affect EEVEE.
+
+| Probe | Use for |
+| --- | --- |
+| **Sphere** | Reflections in an area (a room, shiny objects) |
+| **Plane** | Mirror-like planar reflections: mirrors, glossy floors, water |
+| **Volume** | Indirect light in enclosed rooms. Needs **Bake** |
+
+<Callout type="tip" title="Viewport vs final render">
+The Viewport uses **Viewport Samples**, F12 uses **Render Samples**. If the Viewport looks fine but the final image is speckled (or the reverse), check those two numbers. Light **Jitter** shadows are always on in final renders.
+</Callout>
+
+## Try it
+
+1. Open the Suzanne scene with three lights from L6.3, Render Engine = **EEVEE**.
+2. Add a plane as the floor with a material at Roughness 0.1. Enable **Raytracing**: the floor reflects Suzanne. Turn it off to compare.
+3. Set **Render Samples** = 16 and press <Kbd>F12</Kbd>. Then 128 and <Kbd>F12</Kbd>. Compare the soft shadows and edges.
+4. Raise the Key light's **Size** to 3 m and check whether the soft shadow looks speckled. If so, raise **Shadows ‣ Rays**.
+5. Press <Kbd>Esc</Kbd> during a render to try cancelling.
+
+**Self-check:** you know what to enable for real reflections, and what to raise when shadows or edges aren't smooth.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    A glossy floor in EEVEE doesn't reflect the objects around it. What do you enable first?
+    <Option id="a">Film ‣ Transparent</Option>
+    <Option id="b">Raytracing</Option>
+    <Option id="c">Lower Render Samples</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    The F12 image is speckled in soft shadow areas but the Viewport looks fine. What do you check?
+    <Option id="a">Render Samples and Shadows ‣ Rays</Option>
+    <Option id="b">Resolution %</Option>
+    <Option id="c">Focal Length</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which Light Probe needs to be baked?
+    <Option id="a">Sphere</Option>
+    <Option id="b">Plane</Option>
+    <Option id="c">Volume</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [EEVEE Sampling](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/sampling.html) and [Raytracing](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/raytracing.html)
+- [Film](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/film.html), [Light Probes](https://docs.blender.org/manual/en/latest/render/eevee/light_probes/index.html)
+- Next lesson: **L6.9** Rendering with Cycles.

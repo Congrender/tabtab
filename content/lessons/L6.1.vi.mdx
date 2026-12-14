@@ -1,0 +1,96 @@
+---
+id: L6.1
+module: M6
+lang: vi
+title: "Render là gì; EEVEE, Cycles và Workbench"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L5.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Z", action: "Menu tròn Viewport Shading: Solid, Material Preview, Rendered" }
+  - { keys: "F12", action: "Render ảnh tĩnh từ camera" }
+manualRefs:
+  - render/introduction.html
+  - render/render_engines.html
+  - editors/3dview/viewport_render.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **render** là gì, ba **render engine** có sẵn trong Blender khác nhau ra sao, và chọn engine phù hợp cho việc mình làm.
+
+## Xem
+
+<Figure src="images/editors_3dview_viewport-render_example-workbench-render.jpg" caption="Workbench: nhanh, chỉ thấy hình khối và màu phẳng. (Mô hình: © 2016 pokedstudio.com)" />
+
+<Figure src="images/editors_3dview_viewport-render_example-eevee-render.jpg" caption="EEVEE: thời gian thực, có ánh sáng, bóng, phản chiếu gần đúng. (Mô hình: © 2016 pokedstudio.com)" />
+
+<Figure src="images/editors_3dview_viewport-render_example-cycles-render.jpg" caption="Cycles: dò tia (path tracing), ánh sáng nảy chính xác nhất nhưng chậm nhất. (Mô hình: © 2016 pokedstudio.com)" />
+
+## Hiểu
+
+**Render** là bước biến cảnh 3D thành một **ảnh 2D**. Ảnh đó được quyết định bởi bốn thứ:
+
+| Thành phần | Bài |
+| --- | --- |
+| **Camera**: nhìn từ đâu, khung hình, ống kính | L6.5–L6.7 |
+| **Đèn**: ánh sáng chiếu vào vật | L6.2–L6.3 |
+| **Vật liệu**: bề mặt phản ứng với ánh sáng ra sao | Module 5 |
+| **World**: bầu trời, môi trường xung quanh | L6.4 |
+
+### Ba render engine
+
+| Engine | Cách làm | Mạnh ở | Dùng khi |
+| --- | --- | --- | --- |
+| **EEVEE** | Rasterization thời gian thực | Nhanh, tương tác, nhiều hiệu ứng hiện đại | Hoạt hình, xem trước, phong cách hóa |
+| **Cycles** | Path tracing (dò đường đi của tia sáng) | Ánh sáng, bóng, vật liệu chân thực | Ảnh cuối, ảnh chân thực, VFX |
+| **Workbench** | Rasterization đơn giản | Rất nhanh | Dựng hình, bố cục, xem kỹ thuật |
+
+Chọn engine ở **Properties ‣ Render ‣ Render Engine**. Mỗi engine có bảng cài đặt riêng, nên khi đổi engine thì danh sách tùy chọn bên dưới cũng đổi.
+
+<Callout type="tip" title="Chọn engine sớm">
+Vật liệu và ánh sáng có thể trông khác nhau giữa EEVEE và Cycles. Nên quyết định engine sớm trong dự án để không phải chỉnh lại từ đầu.
+</Callout>
+
+### Xem render ngay trong Viewport
+
+Bấm <Kbd>Z</Kbd> ‣ **Rendered**: Viewport dùng engine đang chọn để vẽ cảnh, chỉnh đèn hay vật liệu là thấy ngay. **Material Preview** thì luôn dùng EEVEE với một HDRI có sẵn, không dùng đèn của cảnh (trừ khi bật Scene Lights).
+
+Render "thật" (<Kbd>F12</Kbd>) thì nhìn qua **camera** của cảnh và dùng cài đặt chất lượng dành cho render, thường cao hơn Viewport.
+
+## Làm thử
+
+1. Mở file mới (General). Cảnh có sẵn một khối lập phương, một đèn Point và một camera.
+2. Bấm <Kbd>Z</Kbd> ‣ **Rendered**. Đây là EEVEE (engine mặc định).
+3. **Properties ‣ Render**, đổi **Render Engine** sang **Cycles**. Viewport bắt đầu "lấm tấm" rồi mịn dần: đó là Cycles đang cộng dồn sample.
+4. Đổi sang **Workbench**: cảnh hiện ngay, không có bóng đổ thật.
+5. Trở lại **EEVEE**, bấm <Kbd>F12</Kbd>. Một cửa sổ render hiện ảnh nhìn từ camera. Đóng cửa sổ đó để quay lại.
+
+**Tự kiểm tra:** bạn nói được engine nào nhanh nhất, engine nào chân thực nhất, và đổi engine ở đâu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Muốn ảnh cuối chân thực nhất (ánh sáng nảy, bóng mềm chính xác), chọn engine nào?
+    <Option id="a">Workbench</Option>
+    <Option id="b">Cycles</Option>
+    <Option id="c">EEVEE</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Đổi render engine ở đâu?
+    <Option id="a">Properties ‣ Render ‣ Render Engine</Option>
+    <Option id="b">Edit ‣ Preferences ‣ Viewport</Option>
+    <Option id="c">Properties ‣ Object ‣ Visibility</Option>
+  </Question>
+  <Question kind="keys" answer="F12">Phím nào render một ảnh tĩnh từ camera?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Rendering Introduction](https://docs.blender.org/manual/en/latest/render/introduction.html) và [Render Engines](https://docs.blender.org/manual/en/latest/render/render_engines.html)
+- [Viewport Render](https://docs.blender.org/manual/en/latest/editors/3dview/viewport_render.html)
+- Bài tiếp theo: **L6.2** Bốn loại đèn.

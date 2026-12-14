@@ -1,0 +1,99 @@
+---
+id: L6.10
+module: M6
+lang: vi
+title: "Giảm nhiễu và đốm sáng trong Cycles"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L6.9]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "F12", action: "Render để so kết quả" }
+  - { keys: "J", action: "Cửa sổ render: chuyển qua lại giữa các render slot đã có ảnh" }
+manualRefs:
+  - render/cycles/optimizations/reducing_noise.html
+  - render/cycles/render_settings/light_paths.html
+  - render/cycles/light_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Diệt **đốm sáng li ti** (fireflies) và nhiễu khó chịu trong Cycles bằng vài "mẹo" chấp nhận hy sinh một chút độ chính xác vật lý để đổi lấy ảnh sạch, render nhanh.
+
+## Xem
+
+<BeforeAfter
+  before="images/render_cycles_optimizations_reducing-noise_no-clamp.jpg"
+  after="images/render_cycles_optimizations_reducing-noise_clamp4.jpg"
+  caption="Trước: không clamp, đầy đốm sáng trắng li ti. Sau: Clamp = 4, đốm sáng gần như biến mất." />
+
+## Hiểu
+
+**Fireflies** là những điểm ảnh sáng chói lẻ loi. Chúng xuất hiện khi một vài tia "may mắn" tìm được đường tới nguồn sáng rất mạnh mà các tia khác bỏ lỡ, thường qua phản chiếu bóng hoặc kính (gọi là **caustics**). Tăng sample giúp rất chậm. Các mẹo trong **Properties ‣ Render ‣ Light Paths** hiệu quả hơn nhiều.
+
+### Bốn mẹo chính
+
+| Mẹo | Ở đâu | Tác dụng | Cái giá |
+| --- | --- | --- | --- |
+| **Clamping ‣ Indirect Light** | Light Paths ‣ Clamping | Giới hạn độ sáng tối đa của tia đã nảy. Thử 3–10 | Phản chiếu sáng gián tiếp hơi tối đi |
+| **Filter Glossy** | Light Paths ‣ Caustics | Làm mờ phản chiếu bóng sau các lần nảy mờ. 1.0 là mức khởi đầu tốt | Mất chút độ sắc của highlight |
+| **Tắt Caustics** | Light Paths ‣ Caustics ‣ Reflective, Refractive | Bỏ ánh hội tụ qua kính, gương | Bóng của kính tối hơn thật |
+| **Giảm Max Bounces** | Light Paths ‣ Max Bounces | Ít lần nảy hơn thì ít nhiễu và nhanh hơn | Cảnh nội thất tối hơn một chút |
+
+<Figure src="images/render_cycles_optimizations_reducing-noise_filter-glossy.jpg" caption="Filter Glossy lớn hơn 0: nhiễu trên bề mặt bóng giảm rõ." />
+
+**Clamp Direct Light** nên để 0 (tắt): clamp tia trực tiếp làm tối cả những điểm sáng bạn muốn giữ. Chỉ clamp **Indirect**.
+
+Bảng **Light Paths** có menu **preset** ở đầu bảng (ví dụ Limited Global Illumination) đặt sẵn số lần nảy hợp lý cho từng loại.
+
+### Thói quen tốt từ khâu dựng cảnh
+
+- Màu vật liệu **không nên trắng tuyệt đối**: giữ Base Color tối đa khoảng 0.8, tăng đèn thay vì tăng màu. Màu 1.0 làm ánh sáng nảy mãi không yếu đi, gây nhiễu.
+- Nguồn sáng **nhỏ và mạnh** gây nhiều đốm sáng hơn nguồn **to và dịu**. Tăng Size đèn nếu được.
+- Nội thất có cửa sổ: đặt một đèn **Area** vừa khít ô cửa và bật **Portal** (Cycles) để tia tìm ánh sáng bầu trời nhanh hơn.
+- Vật phát sáng chỉ để trang trí (đèn LED nhỏ): tắt **Multiple Importance** trong cài đặt vật liệu để Cycles không lãng phí tia vào chúng.
+
+<Callout type="tip" title="So bằng render slot">
+Trong cửa sổ render, chọn một slot trống ở menu **Slot** trên thanh đầu trước khi render lại. Sau đó bấm <Kbd>J</Kbd> (hoặc <Kbd>Alt</Kbd> + <Kbd>J</Kbd>) để chuyển qua lại giữa các slot đã có ảnh, so trước và sau khi đổi cài đặt.
+</Callout>
+
+## Làm thử
+
+1. Cảnh Suzanne trên sàn. Thêm một quả cầu (UV Sphere) vật liệu **Metallic 1, Roughness 0**, đặt cạnh Suzanne. Giảm đèn Key xuống còn **Radius / Size** rất nhỏ (0.05 m) và **Power** cao.
+2. Cycles, **Max Samples** 128, **Denoise tắt**, <Kbd>F12</Kbd>: thấy đốm sáng trên sàn và trên Suzanne.
+3. Chọn **Slot 2** ở thanh đầu cửa sổ render. **Clamping ‣ Indirect Light** = 5, <Kbd>F12</Kbd>. <Kbd>J</Kbd> để so.
+4. Thêm **Filter Glossy** = 1, render lại.
+5. Tăng **Size** của đèn Key lên 1 m: nhiễu giảm thêm mà không phải chỉnh gì khác.
+
+**Tự kiểm tra:** ảnh ở 128 sample không còn đốm sáng rõ, chỉ còn nhiễu hạt nhẹ (để denoise xử lý nốt).
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Nên clamp loại tia nào để diệt đốm sáng mà ít ảnh hưởng điểm sáng chính?
+    <Option id="a">Direct Light</Option>
+    <Option id="b">Indirect Light</Option>
+    <Option id="c">Cả hai về 0.1</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Vì sao không nên để Base Color trắng tuyệt đối (1.0)?
+    <Option id="a">Ánh sáng nảy gần như không yếu đi, gây thêm nhiễu</Option>
+    <Option id="b">Cycles không render được màu trắng</Option>
+    <Option id="c">Làm hỏng UV</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Cảnh nội thất nhiễu vì ánh sáng trời chỉ vào qua cửa sổ. Thử gì?
+    <Option id="a">Tắt World</Option>
+    <Option id="b">Giảm Noise Threshold xuống 0</Option>
+    <Option id="c">Đặt đèn Area khít cửa sổ, bật Portal</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Reducing Noise](https://docs.blender.org/manual/en/latest/render/cycles/optimizations/reducing_noise.html): mẹo kính tạo bóng màu bằng Light Path.
+- [Light Paths](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html) và [Light Settings (Cycles)](https://docs.blender.org/manual/en/latest/render/cycles/light_settings.html): Portal.
+- Bài tiếp theo: **L6.11** Color Management.

@@ -1,0 +1,109 @@
+---
+id: L6.6
+module: M6
+lang: en
+title: "Lens: focal length, Orthographic, depth of field"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.5]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Numpad 0", action: "Camera View: lens effects only show correctly here" }
+  - { keys: "E", action: "Hover over Focus Distance: pick the focus point with the depth picker" }
+manualRefs:
+  - render/cameras.html
+  - render/eevee/render_settings/depth_of_field.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Pick a **focal length** that suits the shot, know when to use **Orthographic**, and get a nicely blurred background with **Depth of Field**.
+
+## Watch
+
+<BeforeAfter
+  before="images/render_cameras_traintracks-perspective-BI.jpg"
+  after="images/render_cameras_traintracks-perspective-telephoto-BI.jpg"
+  caption="Before: 35 mm, a wide view with strongly converging rails. After: 210 mm, the scene is pulled in and the perspective flattens." />
+
+## Understand
+
+All lens settings are in the camera's **Properties ‣ Object Data** (the green camera icon) ‣ **Lens**.
+
+### Focal Length
+
+| Focal length | Feel | Typical use |
+| --- | --- | --- |
+| 14–24 mm | Very wide, strong perspective distortion | Tight interiors, epic shots |
+| 35–50 mm (default 50) | Close to the human eye | Most shots |
+| 85–135 mm | Pulled in, flattering faces | Portraits, products |
+| 200 mm and up | Very flat; the background seems right behind the subject | Close-ups from far away |
+
+**Dolly zoom** trick: move the camera toward the subject while lowering the focal length (or the reverse). The subject keeps its size while the background "breathes".
+
+### Type: Perspective, Orthographic, Panoramic
+
+- **Perspective**: like eyes and real cameras, distant things look smaller.
+- **Orthographic**: no perspective, parallel lines stay parallel. Size it with **Orthographic Scale**. Good for isometric art, technical drawings, 2.5D games.
+- **Panoramic**: 360° and fisheye images. Supported by Cycles and EEVEE (EEVEE with limitations).
+
+<Figure src="images/render_cameras_traintracks-orthographic-BI.jpg" caption="Same camera angle, Orthographic: the rails stay parallel and never converge." />
+
+**Shift X/Y** moves the frame without rotating the camera, so the vertical edges of a building stay vertical. Very common in architecture.
+
+### Depth of Field
+
+<Figure src="images/render_cameras_dof-bokeh.jpg" caption="Background blur (bokeh) with Depth of Field enabled." />
+
+Enable the **Depth of Field** checkbox in the camera properties, then:
+
+- **Focus Object**: pick an object to focus on; focus follows it even when it moves. Or use **Focus Distance** (meters).
+- **F-Stop**: the **smaller** the number (1.4, 2), the **blurrier the background**; large numbers (8, 16) keep almost everything sharp.
+- **Blades**: aperture blade count; set 5–8 for polygonal bokeh highlights.
+
+In EEVEE, DOF in the Viewport **only shows in Camera View**.
+
+<Callout type="tip" title="Depth picker">
+Hover over the **Focus Distance** field and press <Kbd>E</Kbd>, then click a point in the Viewport: Blender measures the distance from the camera to that point.
+</Callout>
+
+## Try it
+
+1. Use a scene with Suzanne. Duplicate her into three copies in a diagonal row receding from the camera.
+2. <Kbd>Numpad 0</Kbd>. **Lens ‣ Focal Length** = 24 mm: the whole row is visible with strong perspective. Change to 135 mm and pull the camera back (<Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd>) to fit the frame: the Suzannes look stacked together.
+3. Switch **Type** to **Orthographic** and adjust **Orthographic Scale** to fit. Switch back to **Perspective**, 85 mm.
+4. Enable **Depth of Field**, **Focus Object** = the nearest Suzanne, **F-Stop** 1.4. <Kbd>Z</Kbd> ‣ **Rendered**: the two Suzannes behind go soft.
+5. Set **Focus Object** to the farthest Suzanne: focus moves to the back. Raise F-Stop to 8: the blur almost disappears.
+
+**Self-check:** you can explain why 135 mm makes the background look closer, and control background blur with F-Stop.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    With Depth of Field on, how do you get a blurrier background?
+    <Option id="a">Lower the F-Stop (e.g. 1.4)</Option>
+    <Option id="b">Raise the F-Stop (e.g. 16)</Option>
+    <Option id="c">F-Stop doesn't affect blur</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    For an isometric drawing with no perspective, which Type do you choose?
+    <Option id="a">Perspective 14 mm</Option>
+    <Option id="b">Panoramic</Option>
+    <Option id="c">Orthographic</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Shooting a building, you want vertical edges to stay straight while fitting the roof in frame. What do you use?
+    <Option id="a">Tilt the camera upward</Option>
+    <Option id="b">The lens Shift Y</Option>
+    <Option id="c">Raise Clip End</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html): Sensor, Clip Start/End, Safe Areas.
+- [Depth of Field (EEVEE)](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/depth_of_field.html)
+- Next lesson: **L6.7** Image size and composition.

@@ -1,0 +1,101 @@
+---
+id: L6.5
+module: M6
+lang: vi
+title: "Camera: thêm, nhìn qua và đặt khung hình"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Numpad 0", action: "Nhìn qua camera đang hoạt động (bấm lại để thoát)" }
+  - { keys: "Ctrl + Numpad 0", action: "Đặt vật đang chọn làm camera hoạt động" }
+  - { keys: "Ctrl + Alt + Numpad 0", action: "Đưa camera hoạt động về đúng góc nhìn hiện tại" }
+  - { keys: "Home", action: "Trong Camera View: phóng khung camera vừa màn hình" }
+  - { keys: "N", action: "Sidebar ‣ View ‣ Lock Camera to View" }
+manualRefs:
+  - editors/3dview/navigate/camera_view.html
+  - render/cameras.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Đặt camera nhanh và chính xác: nhìn qua camera, căn camera theo góc nhìn bạn thích, và điều khiển camera như đang cầm máy quay.
+
+## Xem
+
+<Figure src="images/editors_3dview_navigate_camera-view_example.png" caption="Camera View: vùng bên trong khung nét đứt là phần sẽ có trong ảnh render." />
+
+## Hiểu
+
+Camera là một vật **vô hình khi render**: nó chỉ quyết định nhìn từ đâu và thấy những gì. Một cảnh có thể có nhiều camera, nhưng chỉ **camera hoạt động** (active camera) được dùng khi render.
+
+<Figure src="images/editors_3dview_navigate_camera-view_cameras.png" caption="Camera hoạt động (bên trái) có tam giác đặc phía trên." />
+
+### Các thao tác chính
+
+| Việc | Cách làm |
+| --- | --- |
+| Thêm camera | <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Camera** |
+| Nhìn qua camera | <Kbd>Numpad 0</Kbd>, bấm lại để về góc nhìn cũ |
+| Đặt camera khác làm camera hoạt động | Chọn camera, <Kbd>Ctrl</Kbd> + <Kbd>Numpad 0</Kbd> |
+| **Đưa camera về góc nhìn hiện tại** | Xoay Viewport tới góc đẹp, rồi <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Numpad 0</Kbd> |
+| Khung camera vừa màn hình | <Kbd>Home</Kbd> khi đang trong Camera View |
+
+### Lock Camera to View
+
+Mở Sidebar (<Kbd>N</Kbd>) ‣ tab **View** ‣ **View Lock**, bật **Camera to View**. Giờ khi đang ở Camera View, mọi thao tác xoay, kéo, phóng Viewport sẽ **di chuyển chính camera**. Đây là cách tự nhiên nhất để căn khung hình. Nhớ **tắt** sau khi xong, kẻo lỡ tay làm lệch camera.
+
+### Điều khiển như máy quay thật
+
+Chọn camera, vào Camera View rồi dùng phím biến đổi:
+
+| Chuyển động | Phím |
+| --- | --- |
+| **Dolly** (tiến, lùi theo hướng nhìn) | <Kbd>G</Kbd> rồi <Kbd>Z</Kbd> <Kbd>Z</Kbd> |
+| **Track** (trượt ngang, dọc) | <Kbd>G</Kbd> rồi <Kbd>X</Kbd> <Kbd>X</Kbd> hoặc <Kbd>Y</Kbd> <Kbd>Y</Kbd> |
+| **Pan** (quay trái, phải) | <Kbd>R</Kbd> rồi <Kbd>Y</Kbd> <Kbd>Y</Kbd> |
+| **Tilt** (ngước, cúi) | <Kbd>R</Kbd> rồi <Kbd>X</Kbd> <Kbd>X</Kbd> |
+| **Roll** (nghiêng khung) | <Kbd>R</Kbd> rồi <Kbd>Z</Kbd> <Kbd>Z</Kbd> |
+
+Bấm trục **hai lần** là khóa theo trục cục bộ (local) của camera thay vì trục thế giới.
+
+<Callout type="tip" title="Camera luôn nhìn vào vật">
+Giống đèn ở bài L6.3: chọn camera, chọn vật sau cùng, **Object ‣ Track ‣ Track To Constraint**. Camera di chuyển đi đâu cũng giữ vật ở giữa khung, rất tiện cho cảnh quay vòng quanh vật.
+</Callout>
+
+## Làm thử
+
+1. File mới. Thêm Suzanne, đặt cạnh khối lập phương.
+2. Xoay Viewport tới một góc chéo nhìn xuống bạn thấy đẹp. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Numpad 0</Kbd>: camera nhảy tới đúng góc đó.
+3. <Kbd>N</Kbd> ‣ **View** ‣ bật **Camera to View**. Dùng chuột giữa và con lăn để căn Suzanne vào khung. Tắt **Camera to View**.
+4. Thêm camera thứ hai (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Camera**), đặt nhìn thẳng từ phía trước. Chọn nó, <Kbd>Ctrl</Kbd> + <Kbd>Numpad 0</Kbd>. <Kbd>F12</Kbd>: ảnh render dùng camera mới.
+5. Ở camera thứ hai, thử <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd> để dolly vào gần và <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd> để nghiêng khung.
+
+**Tự kiểm tra:** bạn đặt được camera theo đúng góc nhìn mong muốn trong chưa tới 10 giây.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Numpad0">Phím nào nhìn qua camera đang hoạt động?</Question>
+  <Question kind="choice" answer="b">
+    Đã xoay Viewport tới một góc đẹp, cách nhanh nhất để đặt camera vào đó?
+    <Option id="a">Kéo tay camera bằng G cho tới khi khớp</Option>
+    <Option id="b">Ctrl + Alt + Numpad 0</Option>
+    <Option id="c">Ctrl + Numpad 0</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bật Lock Camera to View có tác dụng gì?
+    <Option id="a">Khóa không cho camera di chuyển</Option>
+    <Option id="b">Ẩn camera khỏi Viewport</Option>
+    <Option id="c">Thao tác điều hướng Viewport trong Camera View sẽ di chuyển chính camera</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Camera View](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/camera_view.html): Fly/Walk navigation, Roll, Flip View.
+- [Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html)
+- Bài tiếp theo: **L6.6** Ống kính: tiêu cự, Orthographic, độ sâu trường ảnh.

@@ -1,0 +1,108 @@
+---
+id: L6.9
+module: M6
+lang: en
+title: "Rendering with Cycles: samples, denoising, GPU"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L6.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "F12", action: "Render an image" }
+  - { keys: "Z", action: "Rendered: watch Cycles accumulate samples in the Viewport" }
+manualRefs:
+  - render/cycles/render_settings/sampling.html
+  - render/cycles/gpu_rendering.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Render with Cycles **fast and clean**: enable the **GPU**, understand **Samples** and **Noise Threshold**, and use **Denoise** to save thousands of samples.
+
+## Watch
+
+<BeforeAfter
+  before="images/render_layers_denoising_example1.jpg"
+  after="images/render_layers_denoising_example2.jpg"
+  caption="Before: a Cycles render with grainy noise. After: the same render denoised." />
+
+## Understand
+
+Cycles shoots rays from the camera into the scene and lets them bounce off surfaces until they reach a light source. Each **sample** does this once per pixel. Few samples give a **grainy, noisy** image; many samples give a smooth one but take longer.
+
+### 1. Enable the GPU
+
+1. **Edit ‣ Preferences ‣ System ‣ Cycles Render Devices**: pick the backend for your graphics card and tick the card.
+
+| Vendor | Choose |
+| --- | --- |
+| NVIDIA | **OptiX** (RTX cards, fastest) or CUDA |
+| AMD | **HIP** (RDNA1 or newer, i.e. Radeon RX 5000 and up) |
+| Intel Arc | **oneAPI** |
+| Apple Silicon Mac | **Metal** |
+
+2. **Properties ‣ Render ‣ Device** = **GPU Compute**.
+
+Without a supported GPU you can still render on the **CPU**, just more slowly.
+
+### 2. Sampling
+
+**Properties ‣ Render ‣ Sampling**:
+
+- **Viewport / Render Max Samples**: the maximum samples for the Viewport and the final image.
+- **Noise Threshold** (adaptive sampling): Cycles **stops early in areas that are already clean** and keeps going only where noise remains. 0.1 is fast and draft-quality; 0.01 is good quality; 0.001 is very smooth but slow.
+- **Time Limit**: stops after a set number of seconds even if the samples aren't done. Handy for fixed-time drafts.
+
+### 3. Denoise
+
+Enable **Denoise** for **Viewport** and **Render**:
+
+- **Denoiser**: **OpenImageDenoise** (usually the highest quality, GPU-accelerated where supported), **OptiX** (NVIDIA). For the Viewport there is also **DLSS** on supported NVIDIA cards.
+- **Passes**: **Albedo + Normal** keeps detail best. **None** tends to smear details.
+
+Thanks to denoising, many scenes need only 128–512 samples instead of thousands.
+
+<Callout type="warning" title="Denoising isn't magic">
+With too few samples, denoising makes surfaces look waxy and loses fine detail (wood grain, text). Raise samples until the image before denoising has only light noise.
+</Callout>
+
+## Try it
+
+1. Open the Suzanne scene with lights and a floor. Render Engine = **Cycles**. Enable the GPU as above if you have one.
+2. <Kbd>Z</Kbd> ‣ **Rendered**, turn off Viewport **Denoise**: watch the image go from grainy to smooth.
+3. Render: **Max Samples** 64, **Denoise** off, <Kbd>F12</Kbd>. Note the time at the top of the render window.
+4. Enable **Denoise**, Passes = **Albedo + Normal**, <Kbd>F12</Kbd>. Compare the smoothness.
+5. **Max Samples** 1024, **Noise Threshold** 0.01, Denoise on, <Kbd>F12</Kbd>. Compare quality and time.
+
+**Self-check:** you have found a Samples and Noise Threshold pair that gives a clean image in an acceptable time on your machine.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    You picked OptiX in Preferences but Cycles still renders on the CPU. What's missing?
+    <Option id="a">Enable Denoise</Option>
+    <Option id="b">Raise the Noise Threshold</Option>
+    <Option id="c">Properties ‣ Render ‣ Device = GPU Compute</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What does Noise Threshold do?
+    <Option id="a">Stops sampling early in areas that are clean enough</Option>
+    <Option id="b">Blurs the whole image</Option>
+    <Option id="c">Limits how many times rays bounce</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which denoiser Passes usually keep detail best?
+    <Option id="a">None</Option>
+    <Option id="b">Albedo + Normal</Option>
+    <Option id="c">Albedo only</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Cycles Sampling](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html): Denoising, DLSS, Path Guiding.
+- [GPU Rendering](https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html): card and driver requirements.
+- Next lesson: **L6.10** Reducing noise and fireflies in Cycles.

@@ -1,0 +1,99 @@
+---
+id: L6.10
+module: M6
+lang: en
+title: "Reducing noise and fireflies in Cycles"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L6.9]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "F12", action: "Render to compare results" }
+  - { keys: "J", action: "Render window: cycle between render slots that hold an image" }
+manualRefs:
+  - render/cycles/optimizations/reducing_noise.html
+  - render/cycles/render_settings/light_paths.html
+  - render/cycles/light_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Get rid of **fireflies** (tiny bright specks) and stubborn noise in Cycles with a few tricks that trade a little physical accuracy for clean, faster renders.
+
+## Watch
+
+<BeforeAfter
+  before="images/render_cycles_optimizations_reducing-noise_no-clamp.jpg"
+  after="images/render_cycles_optimizations_reducing-noise_clamp4.jpg"
+  caption="Before: no clamping, full of tiny white specks. After: Clamp = 4, the fireflies are nearly gone." />
+
+## Understand
+
+**Fireflies** are isolated, extremely bright pixels. They appear when a few "lucky" rays find a path to a very strong light that other rays miss, usually through glossy reflections or glass (**caustics**). More samples help only very slowly. The tricks in **Properties ‣ Render ‣ Light Paths** work much better.
+
+### Four main tricks
+
+| Trick | Where | Effect | Cost |
+| --- | --- | --- | --- |
+| **Clamping ‣ Indirect Light** | Light Paths ‣ Clamping | Caps the brightness of bounced rays. Try 3–10 | Bright indirect reflections dim slightly |
+| **Filter Glossy** | Light Paths ‣ Caustics | Blurs glossy reflections after blurry bounces. 1.0 is a good start | Highlights lose a little sharpness |
+| **Disable Caustics** | Light Paths ‣ Caustics ‣ Reflective, Refractive | Drops light focused through glass and mirrors | Glass shadows are darker than reality |
+| **Lower Max Bounces** | Light Paths ‣ Max Bounces | Fewer bounces, less noise, faster | Interiors get a bit darker |
+
+<Figure src="images/render_cycles_optimizations_reducing-noise_filter-glossy.jpg" caption="Filter Glossy above 0: noticeably less noise on glossy surfaces." />
+
+Leave **Clamp Direct Light** at 0 (off): clamping direct rays dims highlights you want to keep. Clamp only **Indirect**.
+
+The **Light Paths** panel has a **preset** menu in its header (for example Limited Global Illumination) with sensible bounce counts per type.
+
+### Good habits while building the scene
+
+- **Avoid pure white** materials: keep Base Color at about 0.8 at most and make lights brighter instead. Values of 1.0 let light bounce forever without fading, which adds noise.
+- **Small, strong** lights cause more fireflies than **large, soft** ones. Increase light Size when you can.
+- Interiors with windows: place an **Area** light that fits the window and enable **Portal** (Cycles) so rays find the sky light faster.
+- Emissive objects that are only decorative (small LEDs): disable **Multiple Importance** in the material settings so Cycles doesn't waste rays on them.
+
+<Callout type="tip" title="Compare with render slots">
+In the render window, pick an empty slot from the **Slot** menu in the header before rendering again. Then press <Kbd>J</Kbd> (or <Kbd>Alt</Kbd> + <Kbd>J</Kbd>) to cycle between slots that hold an image and compare before and after a change.
+</Callout>
+
+## Try it
+
+1. Suzanne on a floor. Add a UV Sphere with a **Metallic 1, Roughness 0** material next to her. Make the Key light very small (**Radius / Size** 0.05 m) and raise its **Power**.
+2. Cycles, **Max Samples** 128, **Denoise off**, <Kbd>F12</Kbd>: fireflies appear on the floor and on Suzanne.
+3. Pick **Slot 2** in the render window header. **Clamping ‣ Indirect Light** = 5, <Kbd>F12</Kbd>. Press <Kbd>J</Kbd> to compare.
+4. Add **Filter Glossy** = 1 and render again.
+5. Raise the Key light's **Size** to 1 m: noise drops further without touching anything else.
+
+**Self-check:** at 128 samples there are no obvious fireflies left, only light grain (for the denoiser to finish off).
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which rays should you clamp to kill fireflies while barely affecting the main highlights?
+    <Option id="a">Direct Light</Option>
+    <Option id="b">Indirect Light</Option>
+    <Option id="c">Both at 0.1</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Why avoid a pure white (1.0) Base Color?
+    <Option id="a">Bounced light hardly fades, which adds noise</Option>
+    <Option id="b">Cycles can't render white</Option>
+    <Option id="c">It breaks the UVs</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    An interior is noisy because sky light only enters through a window. What do you try?
+    <Option id="a">Disable the World</Option>
+    <Option id="b">Set Noise Threshold to 0</Option>
+    <Option id="c">Fit an Area light to the window and enable Portal</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Reducing Noise](https://docs.blender.org/manual/en/latest/render/cycles/optimizations/reducing_noise.html): the Light Path trick for glass with colored shadows.
+- [Light Paths](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html) and [Light Settings (Cycles)](https://docs.blender.org/manual/en/latest/render/cycles/light_settings.html): Portal.
+- Next lesson: **L6.11** Color Management.

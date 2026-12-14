@@ -1,0 +1,92 @@
+---
+id: L6.2
+module: M6
+lang: en
+title: "The four light types: Point, Sun, Spot, Area"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Light ‣ Point, Sun, Spot, Area" }
+  - { keys: "Z", action: "Switch to Rendered to see real lighting" }
+  - { keys: "R", action: "Rotate a Sun, Spot or Area light to change its direction" }
+manualRefs:
+  - render/lights/light_object.html
+  - render/eevee/light_settings.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Know Blender's four light types, which real-world source each one imitates, and adjust the three key settings: **Power**, **color** and **size**.
+
+## Watch
+
+<Figure src="images/render_lights_light-object_shadow-spotlight.png" caption="A Spot light: the edge of the lit area is soft (Blend), but the object's shadow stays sharp because the source is small." />
+
+## Understand
+
+Add a light: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Light**. Edit it in **Properties ‣ Object Data** (the green bulb icon).
+
+| Light | Real-world equivalent | Main controls |
+| --- | --- | --- |
+| **Point** | Light bulb, candle | **Power** (W), **Radius** |
+| **Sun** | The sun: uniform, parallel light from very far away | **Strength** (W/m²), **Angle**. Only its **rotation** matters, not its position |
+| **Spot** | Stage light, flashlight: a cone of light | **Power**, **Radius**, **Angle** (cone width), **Blend** (edge softness) |
+| **Area** | Window, screen, tube light, softbox | **Power**, **Shape** (Square, Rectangle, Disk, Ellipse), **Size** |
+
+<Figure src="images/render_lights_light-object_size45.png" caption="A Spot light with a 45° cone." />
+
+### Three shared settings
+
+- **Power / Strength**: intensity. Point, Spot and Area use **W**; Sun uses **W/m²**. Point and Spot fall off with distance: farther objects are darker.
+- **Color** or **Temperature**: the light's color. Temperature is in Kelvin, about 2700 K for warm incandescent yellow, about 6500 K for neutral daylight.
+- **Size** (Radius, Angle, Size): **the bigger the light, the softer the shadows**; small lights give sharp shadows.
+
+<Figure src="images/render_lights_light-object-area-spread.png" caption="An Area light with Spread at different angles (Cycles only): wide angles fan out, narrow ones focus like a gridded softbox." />
+
+<Callout type="note" title="Power reference">
+From the manual: a candle is about 0.05 W, an 800 lm LED bulb about 2.1 W, a 1500 lm floodlight about 4 W (Area Disk), a clear-sky Sun about 1000 W/m². These "real" values often look too bright or too dark because our eyes adapt and a renderer does not. Compensate with **Color Management ‣ Exposure** (lesson L6.11).
+</Callout>
+
+## Try it
+
+1. New file, delete the cube, add a **Mesh ‣ Monkey** (add a Subdivision modifier to smooth it) and a large **Plane** as the floor.
+2. <Kbd>Z</Kbd> ‣ **Rendered**. Select the existing Point light and change **Power** from 1000 W down to 300 W, then up to 3000 W.
+3. Raise **Radius** to 1 m: Suzanne's shadow on the floor becomes much softer.
+4. Change **Type** to **Sun** and set **Strength** to 3. Move the light far away (<Kbd>G</Kbd>): the lighting doesn't change. Rotate it (<Kbd>R</Kbd>): the shadow direction changes.
+5. Switch to **Spot** and rotate it so the cone points at Suzanne. Adjust **Angle** and **Blend** (Beam Shape section) to see a hard or soft edge on the lit area.
+6. Switch to **Area**, **Shape** = Rectangle, Size X 2 m, Y 0.5 m: it now looks like a tube light.
+
+**Self-check:** you can pick the right light type for outdoor sunlight, light through a window, a desk lamp and a stage light.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    With a Sun light, which change affects the lighting in the scene?
+    <Option id="a">Moving the light closer to the object</Option>
+    <Option id="b">Moving the light farther away</Option>
+    <Option id="c">Rotating the light</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How do you get softer shadows?
+    <Option id="a">Increase the light's size (Radius, Size, Angle)</Option>
+    <Option id="b">Lower the Power</Option>
+    <Option id="c">Change the light color</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    To imitate light coming through a window, which light fits best?
+    <Option id="a">Point</Option>
+    <Option id="b">Rectangle Area light</Option>
+    <Option id="c">Narrow Spot</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Light Objects](https://docs.blender.org/manual/en/latest/render/lights/light_object.html): the full Power reference table.
+- [Light Settings (EEVEE)](https://docs.blender.org/manual/en/latest/render/eevee/light_settings.html): shadows, Jitter, Resolution Limit.
+- Next lesson: **L6.3** Three-point lighting.

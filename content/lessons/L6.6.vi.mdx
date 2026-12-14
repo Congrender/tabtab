@@ -1,0 +1,109 @@
+---
+id: L6.6
+module: M6
+lang: vi
+title: "Ống kính: tiêu cự, Orthographic, độ sâu trường ảnh"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.5]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Numpad 0", action: "Camera View: hiệu ứng ống kính chỉ thấy đúng ở đây" }
+  - { keys: "E", action: "Rê chuột lên Focus Distance: chọn điểm lấy nét bằng ống hút độ sâu" }
+manualRefs:
+  - render/cameras.html
+  - render/eevee/render_settings/depth_of_field.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chọn **tiêu cự** hợp với cảnh, biết khi nào dùng **Orthographic**, và làm nền mờ đẹp bằng **Depth of Field** (độ sâu trường ảnh).
+
+## Xem
+
+<BeforeAfter
+  before="images/render_cameras_traintracks-perspective-BI.jpg"
+  after="images/render_cameras_traintracks-perspective-telephoto-BI.jpg"
+  caption="Trước: tiêu cự 35 mm, thấy rộng, đường ray hội tụ mạnh. Sau: 210 mm, cảnh bị kéo gần, phối cảnh dẹt lại." />
+
+## Hiểu
+
+Mọi thiết lập ống kính nằm ở **Properties ‣ Object Data** của camera (biểu tượng máy quay xanh lá) ‣ **Lens**.
+
+### Focal Length (tiêu cự)
+
+| Tiêu cự | Cảm giác | Hay dùng cho |
+| --- | --- | --- |
+| 14–24 mm | Rất rộng, méo phối cảnh mạnh | Nội thất chật, cảnh hoành tráng |
+| 35–50 mm (mặc định 50) | Gần mắt người | Đa số cảnh |
+| 85–135 mm | Kéo gần, khuôn mặt cân đối | Chân dung, sản phẩm |
+| 200 mm trở lên | Rất dẹt, nền như sát vào vật | Cận cảnh từ xa |
+
+Mẹo **dolly zoom**: vừa dời camera lại gần vật vừa giảm tiêu cự (hoặc ngược lại), vật giữ cỡ nhưng nền "co giãn".
+
+### Type: Perspective, Orthographic, Panoramic
+
+- **Perspective**: như mắt và máy ảnh thật, vật xa nhỏ đi.
+- **Orthographic**: không có phối cảnh, đường song song luôn song song. Chỉnh cỡ bằng **Orthographic Scale**. Hợp cho ảnh isometric, bản vẽ kỹ thuật, game 2.5D.
+- **Panoramic**: ảnh 360°, fisheye. Cả Cycles và EEVEE đều hỗ trợ (EEVEE có giới hạn).
+
+<Figure src="images/render_cameras_traintracks-orthographic-BI.jpg" caption="Cùng góc camera nhưng Orthographic: đường ray song song, không hội tụ." />
+
+**Shift X/Y** dời khung hình mà không xoay camera, giữ cho các cạnh đứng của tòa nhà vẫn thẳng đứng. Rất hay dùng trong kiến trúc.
+
+### Depth of Field
+
+<Figure src="images/render_cameras_dof-bokeh.jpg" caption="Nền mờ (bokeh) khi bật Depth of Field." />
+
+Bật ô **Depth of Field** trong thuộc tính camera, rồi:
+
+- **Focus Object**: chọn vật để lấy nét, camera tự giữ nét trên vật đó kể cả khi nó di chuyển. Hoặc dùng **Focus Distance** (mét).
+- **F-Stop**: số **càng nhỏ** (1.4, 2) thì **nền càng mờ**; số lớn (8, 16) thì gần như mọi thứ đều nét.
+- **Blades**: số lá khẩu, đặt 5–8 cho đốm bokeh hình đa giác.
+
+Ở EEVEE, DOF trong Viewport **chỉ hiện trong Camera View**.
+
+<Callout type="tip" title="Ống hút độ sâu">
+Rê chuột lên ô **Focus Distance** rồi bấm <Kbd>E</Kbd>, sau đó bấm vào một điểm trong Viewport: Blender đo khoảng cách từ camera tới điểm đó.
+</Callout>
+
+## Làm thử
+
+1. Dùng cảnh có Suzanne. Nhân bản Suzanne ra ba bản xếp thành hàng chéo ra xa camera.
+2. <Kbd>Numpad 0</Kbd>. **Lens ‣ Focal Length** = 24 mm: cả hàng thấy rõ, phối cảnh mạnh. Đổi 135 mm rồi lùi camera ra (<Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd>) cho vừa khung: các Suzanne như sát vào nhau.
+3. Đổi **Type** sang **Orthographic**, chỉnh **Orthographic Scale** cho vừa khung. Đổi lại **Perspective**, 85 mm.
+4. Bật **Depth of Field**, **Focus Object** = Suzanne gần nhất, **F-Stop** 1.4. <Kbd>Z</Kbd> ‣ **Rendered**: hai Suzanne phía sau mờ đi.
+5. Đổi **Focus Object** sang Suzanne xa nhất: điểm nét chuyển ra sau. Tăng F-Stop lên 8: gần như hết mờ.
+
+**Tự kiểm tra:** bạn giải thích được vì sao 135 mm làm nền "sát lại", và chỉnh được độ mờ nền bằng F-Stop.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Muốn nền mờ hơn khi bật Depth of Field, chỉnh F-Stop thế nào?
+    <Option id="a">Giảm F-Stop (ví dụ 1.4)</Option>
+    <Option id="b">Tăng F-Stop (ví dụ 16)</Option>
+    <Option id="c">F-Stop không ảnh hưởng độ mờ</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Làm bản vẽ isometric không có phối cảnh, chọn Type nào?
+    <Option id="a">Perspective 14 mm</Option>
+    <Option id="b">Panoramic</Option>
+    <Option id="c">Orthographic</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Chụp tòa nhà, muốn các cạnh đứng vẫn thẳng mà vẫn đưa nóc nhà vào khung, dùng gì?
+    <Option id="a">Xoay camera ngước lên</Option>
+    <Option id="b">Shift Y của ống kính</Option>
+    <Option id="c">Tăng Clip End</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html): Sensor, Clip Start/End, Safe Areas.
+- [Depth of Field (EEVEE)](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/depth_of_field.html)
+- Bài tiếp theo: **L6.7** Kích thước ảnh và bố cục.
