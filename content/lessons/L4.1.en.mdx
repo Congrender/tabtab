@@ -1,0 +1,121 @@
+---
+id: L4.1
+module: M4
+lang: en
+title: "What modifiers are: stack, order, apply"
+blenderVersion: "5.3"
+level: Basic
+duration: 12 min
+prerequisites: [L2.10, L3.1]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + A", action: "Add a modifier (mouse over the Modifiers tab)" }
+  - { keys: "Ctrl + A", action: "Apply the modifier under the mouse" }
+  - { keys: "Shift + D", action: "Duplicate the modifier under the mouse" }
+  - { keys: "X", action: "Delete the modifier under the mouse" }
+  - { keys: "Ctrl + 1", action: "Quick-add Subdivision Surface (Object Mode)" }
+manualRefs:
+  - modeling/modifiers/introduction.html
+  - modeling/modifiers/common_options.html
+  - modeling/modifiers/index.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what a **modifier** is, why it is called **non-destructive**, read a **modifier stack**, and know when to **Apply**.
+
+## Watch
+
+<Figure src="images/modeling_modifiers_introduction_panel-layout.png" caption="A modifier panel (Subdivision Surface here): name, toggle buttons, dropdown menu and the grip used to reorder it." />
+
+## Understand
+
+A **modifier** is an automatic operation attached to an object. It changes what is **displayed and rendered**, while the base mesh you edit in Edit Mode **stays untouched**. Don't want the effect any more? Disable or delete the modifier and the original mesh is still there. That is what **non-destructive** means.
+
+Example: an 8-vertex box plus a Subdivision Surface modifier looks like a smooth pebble with thousands of faces, yet you only edit 8 vertices.
+
+### Where to add modifiers
+
+Open **Properties ‣ Modifiers** (the blue wrench icon) and click **Add Modifier**, or hover over that tab and press <Kbd>Shift</Kbd> + <Kbd>A</Kbd>. Modifiers come in groups:
+
+| Group | What it does | Examples |
+| --- | --- | --- |
+| **Generate** | Adds or removes geometry, changes topology | Subdivision Surface, Mirror, Array, Bevel, Boolean, Solidify |
+| **Deform** | Only changes the shape, no new vertices | Simple Deform, Curve, Lattice, Shrinkwrap |
+| **Edit** | Edits other data such as vertex groups, UVs | Data Transfer, UV Project |
+| **Normals** | Controls shading | Smooth by Angle, Weighted Normal |
+| **Physics** | Marks where a simulation sits in the stack | Cloth, Fluid |
+
+### The modifier header
+
+Every modifier has the same row of controls (left to right): collapse, type icon, **name**, then the buttons:
+
+- **Edit Mode**: show the result while in Edit Mode.
+- **On Cage**: edit directly on the modified shape. You are still editing the original mesh, which can get confusing; turn it off if things look odd.
+- **Realtime** (monitor): toggle the effect in the Viewport.
+- **Render** (camera): toggle the effect in renders.
+
+The dropdown (small arrow) holds **Apply**, **Duplicate**, **Copy to Selected**, **Move to First/Last**, **Pin to Last** and **Delete**.
+
+### The stack: order decides the result
+
+Modifiers pile up into a **stack** and are evaluated **top to bottom**. New modifiers are always added at the **bottom**. Reorder them by dragging the grip (dots) on the right.
+
+<BeforeAfter
+  before="images/modeling_modifiers_introduction_mirror-subdiv2.png"
+  after="images/modeling_modifiers_introduction_mirror-subdiv1.png"
+  caption="Before: Mirror is last, so each half is smoothed separately and the seam shows. After: Mirror comes before Subdivision, so the halves become one surface." />
+
+Rule of thumb: **build shape first (Mirror, Array, Boolean), smooth next (Subdivision), shading last (Smooth by Angle, Weighted Normal)**.
+
+### Apply: turn the effect into real mesh
+
+**Apply** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> with the mouse over the modifier panel) writes the result into the mesh and removes the modifier. Its settings can no longer be changed.
+
+<Callout type="warning" title="Applying a modifier that is not first">
+Applying a modifier from the middle of the stack evaluates it **as if it were first**, ignoring the order. The result may differ from what you see. If you must apply, go top to bottom.
+</Callout>
+
+Only apply when you really need to: exporting to software that doesn't understand modifiers, hand-editing the generated geometry, or before sculpting. Otherwise keep the modifier so you can keep tweaking.
+
+<Callout type="tip" title="Apply Scale first">
+Many modifiers (Bevel, Solidify, Array) work in local size. If the object is stretched unevenly, the effect gets distorted. Run <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** in the Viewport first (lesson L2.10).
+</Callout>
+
+## Try it
+
+1. New file, select the Cube. Open **Properties ‣ Modifiers** (wrench).
+2. **Add Modifier ‣ Generate ‣ Subdivision Surface**. Set **Levels Viewport** = 2: the box turns into a rounded blob.
+3. Press <Kbd>Tab</Kbd>: you still see the 8 original vertices, a cage around the smooth shape. Move a vertex (<Kbd>G</Kbd>) and the smooth shape follows. <Kbd>Tab</Kbd> out.
+4. Turn off the modifier's **Realtime** (monitor) button: the plain Cube is back. Turn it on again.
+5. **Add Modifier ‣ Deform ‣ Simple Deform**, **Twist**, **Angle** = 90°. Current order: Subdivision then Simple Deform, a smoothly twisted blob.
+6. Drag Simple Deform **above** Subdivision: now the 8-vertex box is twisted first and smoothed afterwards. Compare the two results.
+7. Hover over Simple Deform and press <Kbd>X</Kbd> to delete it. Hover over Subdivision and press <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> to apply. <Kbd>Tab</Kbd> in: the mesh now has hundreds of real vertices.
+
+**Self-check:** after step 7 the Modifiers tab is empty and Edit Mode shows a dense mesh.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+A">With the mouse over a modifier panel, which key applies it?</Question>
+  <Question kind="choice" answer="b">
+    The stack has Mirror on top and Subdivision Surface below. Which is evaluated first?
+    <Option id="a">Subdivision Surface, because it is lower</Option>
+    <Option id="b">Mirror, because the stack runs top to bottom</Option>
+    <Option id="c">Both at once, order doesn't matter</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does "non-destructive" mean?
+    <Option id="a">Modifiers never slow the computer down</Option>
+    <Option id="b">Modifiers cannot be deleted</Option>
+    <Option id="c">The base mesh stays intact; you can disable or tweak the modifier any time</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Modifiers: Introduction](https://docs.blender.org/manual/en/latest/modeling/modifiers/introduction.html)
+- [Common Modifier Options](https://docs.blender.org/manual/en/latest/modeling/modifiers/common_options.html): vertex groups and textures to limit the effect.
+- [List of all modifiers](https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html)
+- Next lesson: **L4.2** Subdivision Surface.

@@ -1,0 +1,96 @@
+---
+id: L4.3
+module: M4
+lang: vi
+title: "Mirror: dựng một nửa, được cả hai"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 12 phút
+prerequisites: [L4.1, L3.5, L3.11]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + R", action: "Loop Cut: cắt đôi lưới ở giữa" }
+  - { keys: "X", action: "Xóa đỉnh nửa bên kia (Edit Mode)" }
+  - { keys: "Shift + S", action: "Snap: Cursor to Selected" }
+manualRefs:
+  - modeling/modifiers/generate/mirror.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dựng vật đối xứng (nhân vật, xe, ghế, chai lọ) bằng cách chỉ làm **một nửa**, nửa kia do modifier **Mirror** tự cập nhật theo thời gian thực.
+
+## Xem
+
+<Figure src="images/modeling_modifiers_generate_mirror_panel.png" caption="Bảng modifier Mirror: trục, Bisect, Flip, Mirror Object, Clipping và Merge." />
+
+## Hiểu
+
+**Mirror** lật lưới qua một mặt phẳng đi qua **Origin** của đối tượng, theo trục **cục bộ** X, Y hoặc Z. Bạn sửa nửa gốc, nửa phản chiếu chạy theo ngay. Khác với **Symmetrize** trong Edit Mode (bài L3.11) vốn chép một lần rồi thôi, Mirror luôn sống động cho tới khi bạn Apply.
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Axis X / Y / Z** | Trục vuông góc với mặt phẳng gương. Chọn 2 trục được 4 bản, 3 trục được 8 bản |
+| **Bisect** | Nếu lưới nằm cả hai bên gương, cắt bỏ một bên rồi mới phản chiếu |
+| **Flip** | Đi kèm Bisect: giữ bên âm thay vì bên dương |
+| **Mirror Object** | Dùng vị trí và hướng của đối tượng khác (thường là Empty) làm gương |
+| **Clipping** | Không cho đỉnh vượt qua mặt gương khi sửa trong Edit Mode |
+| **Merge** | Hàn đỉnh nằm sát gương với bản sao của nó (trong **Merge Distance**) |
+
+<Callout type="tip" title="Bật Clipping gần như luôn luôn">
+Với Clipping, đỉnh ở đường giữa bị **dính** vào mặt gương: bạn kéo thoải mái mà không làm hở khe hay chồng lưới ở giữa. Muốn kéo một đỉnh rời khỏi gương thì tạm tắt Clipping.
+</Callout>
+
+### Gương nằm ở đâu?
+
+Gương đi qua **Origin** (chấm cam). Nếu Origin lệch, nửa kia sẽ bị đặt sai chỗ. Cách đặt chính xác (theo manual):
+
+1. Trong Edit Mode chọn cạnh hoặc mặt nằm đúng trên trục đối xứng.
+2. <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Cursor to Selected**.
+3. <Kbd>Tab</Kbd> ra Object Mode, **Object ‣ Set Origin ‣ Origin to 3D Cursor**.
+
+Hoặc đặt một **Empty** vào đúng chỗ rồi chọn nó làm **Mirror Object**.
+
+### Thứ tự trong stack
+
+Đặt Mirror **trên** Subdivision Surface. Nếu Subdivision đứng trước, hai nửa được làm mượt riêng và lộ đường nối ở giữa (xem hình so sánh ở bài L4.1).
+
+## Làm thử
+
+1. File mới, chọn Cube. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>, rê lên một cạnh **song song trục X** để vòng cắt chạy dọc mặt phẳng YZ, <Kbd>LMB</Kbd>, rồi <Kbd>RMB</Kbd> để vòng nằm đúng giữa.
+2. <Kbd>Numpad1</Kbd>, bật **X-Ray** (<Kbd>Alt</Kbd> + <Kbd>Z</Kbd>), bấm <Kbd>1</Kbd> (chọn đỉnh) và kéo khung chọn mọi đỉnh nửa **bên trái** (X âm). <Kbd>X</Kbd> ‣ **Vertices**. Tắt X-Ray.
+3. <Kbd>Tab</Kbd> ra. **Add Modifier ‣ Generate ‣ Mirror**. Trục mặc định là **X**: khối đầy đủ trở lại. Bật **Clipping**.
+4. <Kbd>Tab</Kbd> vào lại. Chọn một đỉnh ở mép ngoài, <Kbd>G</Kbd> <Kbd>X</Kbd> kéo ra: bên kia giãn theo. Thử kéo một đỉnh ở đường giữa theo X: nó không vượt qua gương.
+5. Chọn mặt ngoài cùng bên phải, <Kbd>E</Kbd> kéo ra thêm một khúc: bên trái cũng mọc ra.
+6. <Kbd>Tab</Kbd> ra, <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd> để thêm Subdivision **dưới** Mirror. Đường giữa liền mạch.
+
+**Tự kiểm tra:** chỉ có một nửa lưới thật, nhưng vật hiện đủ hai bên, mượt và không có khe ở giữa.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Mirror lấy mặt phẳng gương ở đâu?
+    <Option id="a">Ở vị trí 3D Cursor</Option>
+    <Option id="b">Qua Origin của đối tượng (hoặc Mirror Object nếu có)</Option>
+    <Option id="c">Luôn ở gốc thế giới (0, 0, 0)</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Tùy chọn nào giữ các đỉnh ở đường giữa không bị kéo vượt qua gương?
+    <Option id="a">Clipping</Option>
+    <Option id="b">Bisect</Option>
+    <Option id="c">Flip UV</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Lưới bị hở hoặc lộ đường nối ở giữa sau khi thêm Subdivision. Nguyên nhân hay gặp nhất?
+    <Option id="a">Chưa bật Shade Smooth</Option>
+    <Option id="b">Mirror dùng trục Y</Option>
+    <Option id="c">Subdivision đứng trên Mirror trong stack</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Mirror Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/mirror.html): Flip UV, UV Offsets, mirror vertex group theo tên .L/.R.
+- Bài tiếp theo: **L4.4** Solidify.

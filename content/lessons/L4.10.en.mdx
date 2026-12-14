@@ -1,0 +1,112 @@
+---
+id: L4.10
+module: M4
+lang: en
+title: "Bézier curves: points, handles, shapes"
+blenderVersion: "5.3"
+level: Basic
+duration: 15 min
+prerequisites: [L2.3, L3.1]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Curve ‣ Bézier, Bézier Circle, Path…" }
+  - { keys: "E", action: "Extrude: add a point from an endpoint (Edit Mode)" }
+  - { keys: "Ctrl + RMB", action: "Place a new point at the mouse" }
+  - { keys: "V", action: "Set handle type: Automatic, Vector, Aligned, Free" }
+  - { keys: "Alt + C", action: "Close or open the curve (Toggle Cyclic)" }
+  - { keys: "F", action: "Make Segment: join two endpoints" }
+  - { keys: "Alt + S", action: "Radius: tube thickness at a point" }
+  - { keys: "Ctrl + T", action: "Tilt: twist at a point" }
+manualRefs:
+  - modeling/curves/introduction.html
+  - modeling/curves/structure.html
+  - modeling/curves/primitives.html
+  - modeling/curves/editing/curve.html
+  - modeling/curves/editing/control_points.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Draw and edit **Bézier curves**: add points, drag handles, change handle types and close the curve. This is the base for tubes, cables, logos and 3D text in the next lessons.
+
+## Watch
+
+<Figure src="images/modeling_curves_structure_control-points-handles.png" caption="A Bézier curve in Edit Mode: control points in the middle, a handle on each side, arrows showing the curve normals." />
+
+## Understand
+
+A **Curve** is a different object type from a mesh. Instead of storing every vertex, Blender stores a few **control points** and computes a smooth curve between them. Less data, easy to edit, always smooth. A Curve object can hold several **splines**, like a mesh with several loose parts.
+
+| Spline type | Notes |
+| --- | --- |
+| **Bézier** | Points + 2 handles. Most intuitive, passes exactly through your points. For logos, text, paths |
+| **NURBS** | Points only, each with a **Weight**. Represents exact shapes (a true circle, for example) |
+| **Poly** | Straight lines between points, no interpolation. Common when converting a mesh to a curve |
+
+### Adding curves
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Curve**: **Bézier** (open, 2 points), **Bézier Circle** (closed, 4 points), **NURBS Curve**, **NURBS Circle**, **Path** (5 aligned NURBS points, often used as a camera path).
+
+### Editing in Edit Mode
+
+Select and <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> points and handles like mesh vertices. Rotating or scaling a point rotates or scales its pair of handles.
+
+| Key | Does |
+| --- | --- |
+| <Kbd>E</Kbd> | Extrude a new point from the selected endpoint |
+| <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> | Place a new point at the mouse |
+| <Kbd>F</Kbd> | Join two endpoints with a new segment |
+| <Kbd>Alt</Kbd> + <Kbd>C</Kbd> | Close or open the curve (Cyclic) |
+| <Kbd>X</Kbd> | Delete points (**Vertices**) or segments (**Segments**) |
+| <Kbd>Alt</Kbd> + <Kbd>S</Kbd> | **Radius**: tube thickness at a point (next lesson) |
+| <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd> | **Tilt**: twist the curve at a point |
+| **Segments ‣ Subdivide** | Split the selected segment to add points in between |
+
+### Four handle types (<Kbd>V</Kbd>)
+
+<Figure src="images/modeling_curves_structure_bezier-handle-types.png" caption="Bézier handle types." />
+
+| Type | Behavior | Use for |
+| --- | --- | --- |
+| **Automatic** | Blender picks direction and length for the smoothest curve. Dragging a handle turns it Aligned | Quick sketching |
+| **Vector** | Handles point straight at the neighboring point: straight segments, sharp corners. Dragging turns it Free | Corners, straight edges |
+| **Aligned** | Both handles stay in line: a continuous smooth curve | Deliberate smooth curves |
+| **Free** | Handles move independently | Curved kinks |
+
+<Callout type="tip" title="2D or 3D curves">
+Bézier Circle and Bézier Curve start as 2D: points stay in their local XY plane. For curves that wind through space (cables, rails), set **Properties ‣ Data ‣ Shape** to **3D**.
+</Callout>
+
+## Try it
+
+1. New file, delete the Cube. <Kbd>Numpad7</Kbd> (top view). <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Curve ‣ Bézier**.
+2. <Kbd>Tab</Kbd>. Select the right point (click its center dot), <Kbd>E</Kbd>, drag right and up, <Kbd>LMB</Kbd>. Repeat twice for a long S shape.
+3. Hold <Kbd>Ctrl</Kbd> and click <Kbd>RMB</Kbd> in a few empty spots: the curve extends to each new point.
+4. Select a point in the middle, <Kbd>V</Kbd> ‣ **Vector**: that spot becomes a sharp corner. <Kbd>V</Kbd> ‣ **Automatic** to smooth it again.
+5. Select a handle (the dot at its end) and <Kbd>G</Kbd>: the curve bends. Select a whole point and <Kbd>S</Kbd>: the handles lengthen and the curve bulges.
+6. <Kbd>A</Kbd>, <Kbd>Alt</Kbd> + <Kbd>C</Kbd>: the curve closes into a loop. Press again to open it.
+7. <Kbd>Tab</Kbd> out. Add a **Bézier Circle**, <Kbd>Tab</Kbd>, select the top point and <Kbd>G</Kbd> <Kbd>Y</Kbd> to pull it down, then set the bottom point's handles to **Vector**: you get a heart.
+
+**Self-check:** you have a smooth S curve with an optional sharp corner, and a closed heart made from a Bézier Circle.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="V">Which key opens the Bézier handle type menu?</Question>
+  <Question kind="keys" answer="Alt+C">Which key closes or opens a curve?</Question>
+  <Question kind="choice" answer="b">
+    Which handle type gives straight segments and sharp corners?
+    <Option id="a">Automatic</Option>
+    <Option id="b">Vector</Option>
+    <Option id="c">Aligned</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Curves: Introduction](https://docs.blender.org/manual/en/latest/modeling/curves/introduction.html)
+- [Curve Structure](https://docs.blender.org/manual/en/latest/modeling/curves/structure.html): splines, handle types, NURBS weight.
+- [Curve Editing](https://docs.blender.org/manual/en/latest/modeling/curves/editing/curve.html) and [Control Points](https://docs.blender.org/manual/en/latest/modeling/curves/editing/control_points.html)
+- Blender also has a newer **Curves** object type (used for hair and fur) with its own tools; the manual notes the older curves will gradually move to that system.
+- Next lesson: **L4.11** Curves as tubes and the Curve modifier.

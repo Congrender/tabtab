@@ -1,0 +1,108 @@
+---
+id: L4.9
+module: M4
+lang: en
+title: "Weld and normals: clean shading"
+blenderVersion: "5.3"
+level: Basic
+duration: 12 min
+prerequisites: [L4.5, L3.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "M", action: "Merge vertices in Edit Mode (destructive, for comparison)" }
+  - { keys: "Shift + N", action: "Recalculate Outside" }
+manualRefs:
+  - modeling/modifiers/generate/weld.html
+  - modeling/modifiers/normals/smooth_by_angle.html
+  - modeling/modifiers/normals/weighted_normal.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Clean up meshes with duplicate vertices using **Weld**, and get clean hard-surface shading with two Normals modifiers: **Smooth by Angle** and **Weighted Normal**.
+
+## Watch
+
+<Figure src="images/modeling_modifiers_modify_weighted-normal_panel.png" caption="The Weighted Normal modifier panel." />
+
+## Understand
+
+### Weld: merge duplicate vertices
+
+Downloaded meshes, meshes exported from other software, or meshes whose faces were split often have **duplicate vertices**: two vertices in the same spot that aren't connected. Symptoms: visible cracks with Shade Smooth, Subdivision pulling apart, Solidify leaving gaps.
+
+**Weld** merges vertices closer than **Distance** into one, without touching the base mesh.
+
+| Option | Meaning |
+| --- | --- |
+| **Mode: All** | Merge every vertex, including between loose parts |
+| **Mode: Connected** | Only merge vertices within the same connected piece; loose parts stay apart |
+| **Distance** | Maximum distance for two vertices to be merged |
+
+Weld also works well **after Array** to join the copies into one solid piece.
+
+### Smooth by Angle
+
+This is the modifier that **Shade Auto Smooth** adds (lesson L3.10). Edges whose face angle is below **Angle** shade smoothly; sharper ones stay crisp. **Ignore Sharpness** also smooths edges marked Sharp. It is a geometry nodes asset from the bundled **Essentials** library, so in the stack it looks like a Geometry Nodes modifier.
+
+### Weighted Normal
+
+On hard-surface objects with large flat faces and small bevels, Shade Smooth often makes the large faces look **blotchy**. **Weighted Normal** recomputes normals so **large faces win**: they stay perfectly flat while the small bevel faces take the shading transition.
+
+| Option | Meaning |
+| --- | --- |
+| **Weighting Mode** | **Face Area** (bigger faces weigh more), **Corner Angle**, or both |
+| **Weight** | 50 = uniform. Above 50 favors large faces even more |
+| **Keep Sharp** | Respect edges marked Sharp |
+| **Face Influence** | Use the face strength set by Bevel |
+
+<Callout type="tip" title="Stack order for hard-surface objects">
+A common stack: **Mirror → Boolean → Bevel → Weighted Normal**, with Smooth by Angle (if any) pinned last. Normals always go last, because every modifier above changes the shape.
+</Callout>
+
+## Try it
+
+### Weld
+
+1. New file, select the Cube, <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>, right-click ‣ **Shade Smooth**. Turn on **Overlays ‣ Statistics**.
+2. <Kbd>Tab</Kbd>, <Kbd>A</Kbd>, **Mesh ‣ Split ‣ Faces by Edges**. <Kbd>Tab</Kbd> out: the block breaks into 6 separate smooth pieces (the base mesh now has 24 vertices).
+3. **Add Modifier ‣ Generate ‣ Weld** and drag it to the **top** of the stack. The block is whole again. Try Mode **Connected**: it breaks again, because the 6 faces are now 6 loose pieces. Set it back to **All**.
+
+### Weighted Normal
+
+4. Add a **Cylinder** elsewhere (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd>). Add **Bevel**, **Width** = 0.05 m, **Segments** = 2, **Limit Method** = **Angle**. Right-click ‣ **Shade Smooth**: the round caps get gray blotches.
+5. **Add Modifier ‣ Normals ‣ Weighted Normal**, **below** Bevel. **Weighting Mode** = **Face Area**. The caps go flat; only the bevel carries the shading.
+6. Toggle Weighted Normal's Realtime button to compare.
+
+**Self-check:** the Cube is one solid piece although its base mesh is split; the Cylinder's caps shade flat and the bevels are smooth.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    A downloaded mesh shows cracks with Shade Smooth even though it looks joined. Which modifier fixes it non-destructively?
+    <Option id="a">Smooth by Angle</Option>
+    <Option id="b">Weld</Option>
+    <Option id="c">Solidify</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What does Weighted Normal with Weighting Mode = Face Area do?
+    <Option id="a">Lets large faces decide the normals, so large faces shade flat</Option>
+    <Option id="b">Deletes small faces</Option>
+    <Option id="c">Flips normals inward</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which command adds the Smooth by Angle modifier automatically?
+    <Option id="a">Shade Flat</Option>
+    <Option id="b">Recalculate Outside</Option>
+    <Option id="c">Shade Auto Smooth</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Weld Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/weld.html)
+- [Smooth by Angle Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/normals/smooth_by_angle.html)
+- [Weighted Normal Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/normals/weighted_normal.html)
+- Next lesson: **L4.10** Bézier curves.

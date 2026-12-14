@@ -1,0 +1,121 @@
+---
+id: L4.1
+module: M4
+lang: vi
+title: "Modifier là gì: stack, thứ tự, Apply"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 12 phút
+prerequisites: [L2.10, L3.1]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + A", action: "Thêm modifier (khi chuột ở tab Modifiers)" }
+  - { keys: "Ctrl + A", action: "Apply modifier dưới chuột" }
+  - { keys: "Shift + D", action: "Nhân đôi modifier dưới chuột" }
+  - { keys: "X", action: "Xóa modifier dưới chuột" }
+  - { keys: "Ctrl + 1", action: "Thêm nhanh Subdivision Surface (Object Mode)" }
+manualRefs:
+  - modeling/modifiers/introduction.html
+  - modeling/modifiers/common_options.html
+  - modeling/modifiers/index.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **modifier** là gì, vì sao nó được gọi là **không phá hủy**, đọc được một **modifier stack** và biết lúc nào nên **Apply**.
+
+## Xem
+
+<Figure src="images/modeling_modifiers_introduction_panel-layout.png" caption="Bảng của một modifier (ví dụ Subdivision Surface): tên, các nút bật tắt, menu thả xuống và tay nắm để kéo đổi thứ tự." />
+
+## Hiểu
+
+**Modifier** là một phép biến đổi tự động gắn lên đối tượng. Nó thay đổi thứ **hiển thị và render** ra, còn lưới gốc bạn sửa trong Edit Mode **vẫn nguyên**. Muốn bỏ hiệu ứng? Tắt hoặc xóa modifier, lưới gốc vẫn còn đó. Đó là ý nghĩa của **không phá hủy** (non-destructive).
+
+Ví dụ: một khối hộp 8 đỉnh + modifier Subdivision Surface trông như hòn đá tròn có hàng nghìn mặt, nhưng bạn vẫn chỉ phải sửa 8 đỉnh.
+
+### Thêm modifier ở đâu
+
+Mở **Properties ‣ Modifiers** (biểu tượng cờ lê xanh) rồi bấm **Add Modifier**, hoặc rê chuột vào tab đó và bấm <Kbd>Shift</Kbd> + <Kbd>A</Kbd>. Modifier được chia nhóm:
+
+| Nhóm | Làm gì | Ví dụ |
+| --- | --- | --- |
+| **Generate** | Tạo thêm hoặc bớt hình học, đổi topology | Subdivision Surface, Mirror, Array, Bevel, Boolean, Solidify |
+| **Deform** | Chỉ đổi hình dạng, không thêm đỉnh | Simple Deform, Curve, Lattice, Shrinkwrap |
+| **Edit** | Sửa dữ liệu khác như vertex group, UV | Data Transfer, UV Project |
+| **Normals** | Chỉnh cách tô bóng | Smooth by Angle, Weighted Normal |
+| **Physics** | Đánh dấu vị trí của mô phỏng trong stack | Cloth, Fluid |
+
+### Đầu bảng modifier
+
+Mỗi modifier có một hàng nút giống nhau (từ trái sang phải): thu gọn, biểu tượng loại, **tên**, rồi các nút:
+
+- **Edit Mode**: hiện kết quả khi đang ở Edit Mode.
+- **On Cage**: cho sửa trực tiếp trên hình đã biến đổi. Bạn vẫn đang sửa lưới gốc, nên đôi lúc gây rối; tắt đi nếu thấy lạ.
+- **Realtime** (màn hình): bật tắt hiệu ứng trong Viewport.
+- **Render** (máy ảnh): bật tắt hiệu ứng khi render.
+
+Menu thả xuống (mũi tên nhỏ) có **Apply**, **Duplicate**, **Copy to Selected**, **Move to First/Last**, **Pin to Last** và **Delete**.
+
+### Modifier stack: thứ tự quyết định kết quả
+
+Các modifier xếp chồng thành **stack** và được tính **từ trên xuống dưới**. Modifier mới luôn được thêm ở **cuối**. Đổi thứ tự bằng cách kéo tay nắm (dấu chấm) ở góc phải.
+
+<BeforeAfter
+  before="images/modeling_modifiers_introduction_mirror-subdiv2.png"
+  after="images/modeling_modifiers_introduction_mirror-subdiv1.png"
+  caption="Trước: Mirror đứng cuối, hai nửa bo riêng nên lộ đường nối. Sau: Mirror đứng trước Subdivision, hai nửa thành một bề mặt liền." />
+
+Quy tắc dễ nhớ: **dựng hình trước (Mirror, Array, Boolean), làm mượt sau (Subdivision), tô bóng cuối cùng (Smooth by Angle, Weighted Normal)**.
+
+### Apply: biến hiệu ứng thành lưới thật
+
+**Apply** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> khi chuột nằm trên bảng modifier) chép kết quả vào lưới và xóa modifier. Không thể chỉnh tham số được nữa.
+
+<Callout type="warning" title="Apply modifier không nằm đầu stack">
+Apply một modifier ở giữa stack sẽ tính nó **như thể nó đứng đầu**, bỏ qua thứ tự. Kết quả có thể khác thứ bạn đang thấy. Nếu cần Apply, hãy Apply từ trên xuống.
+</Callout>
+
+Chỉ Apply khi thật cần: xuất file sang phần mềm không hiểu modifier, cần sửa tay phần hình được tạo ra, hoặc trước khi sculpt. Còn lại cứ giữ modifier để còn chỉnh được.
+
+<Callout type="tip" title="Nhớ Apply Scale trước">
+Nhiều modifier (Bevel, Solidify, Array) tính theo kích thước cục bộ. Nếu đối tượng bị kéo giãn không đều, hiệu ứng sẽ méo. Chạy <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** trong Viewport trước (bài L2.10).
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube. Mở **Properties ‣ Modifiers** (cờ lê).
+2. **Add Modifier ‣ Generate ‣ Subdivision Surface**. Đặt **Levels Viewport** = 2: khối hộp thành khối tròn.
+3. Bấm <Kbd>Tab</Kbd>: bạn vẫn thấy 8 đỉnh gốc, khung lồng bao quanh hình mượt. Kéo một đỉnh (<Kbd>G</Kbd>), hình mượt chạy theo. <Kbd>Tab</Kbd> ra.
+4. Tắt nút **Realtime** (màn hình) của modifier: Cube hiện lại nguyên vẹn. Bật lại.
+5. **Add Modifier ‣ Deform ‣ Simple Deform**, **Twist**, **Angle** = 90°. Thứ tự hiện tại: Subdivision rồi Simple Deform, khối bị xoắn mượt.
+6. Kéo Simple Deform lên **trên** Subdivision: bây giờ khối 8 đỉnh bị xoắn trước rồi mới làm mượt. So sánh hai kết quả.
+7. Rê chuột lên Simple Deform, bấm <Kbd>X</Kbd> để xóa. Rê lên Subdivision, <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> để Apply. Vào <Kbd>Tab</Kbd>: giờ lưới có hàng trăm đỉnh thật.
+
+**Tự kiểm tra:** sau bước 7, tab Modifiers trống, còn Edit Mode cho thấy lưới dày đặc.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+A">Rê chuột lên bảng modifier, phím nào để Apply nó?</Question>
+  <Question kind="choice" answer="b">
+    Stack có Mirror ở trên và Subdivision Surface ở dưới. Blender tính modifier nào trước?
+    <Option id="a">Subdivision Surface, vì nó nằm dưới</Option>
+    <Option id="b">Mirror, vì stack tính từ trên xuống</Option>
+    <Option id="c">Tính cùng lúc, thứ tự không quan trọng</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    "Không phá hủy" nghĩa là gì?
+    <Option id="a">Modifier không bao giờ làm chậm máy</Option>
+    <Option id="b">Modifier không thể bị xóa</Option>
+    <Option id="c">Lưới gốc giữ nguyên, có thể tắt hoặc chỉnh modifier bất cứ lúc nào</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Modifiers: Introduction](https://docs.blender.org/manual/en/latest/modeling/modifiers/introduction.html)
+- [Common Modifier Options](https://docs.blender.org/manual/en/latest/modeling/modifiers/common_options.html): vertex group và texture để giới hạn vùng ảnh hưởng.
+- [Danh sách mọi modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/index.html)
+- Bài tiếp theo: **L4.2** Subdivision Surface.

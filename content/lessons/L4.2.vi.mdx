@@ -1,0 +1,115 @@
+---
+id: L4.2
+module: M4
+lang: vi
+title: "Subdivision Surface: bo mượt có kiểm soát"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 15 phút
+prerequisites: [L4.1, L3.5, L3.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + 1", action: "Thêm Subdivision Surface với Levels Viewport = 1 (Ctrl + 2, Ctrl + 3… cho mức cao hơn)" }
+  - { keys: "Ctrl + 0", action: "Đặt Levels Viewport về 0" }
+  - { keys: "Shift + E", action: "Edge Crease: làm cứng cạnh (Edit Mode)" }
+  - { keys: "Ctrl + R", action: "Loop Cut: thêm support loop" }
+manualRefs:
+  - modeling/modifiers/generate/subdivision_surface.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Subdivision Surface** để biến lưới thô ít mặt thành bề mặt mượt, rồi điều khiển độ sắc của cạnh bằng **support loop** và **crease**.
+
+## Xem
+
+<SubdivDemo />
+
+<Figure src="images/modeling_modifiers_generate_subdivision-surface_grid.png" caption="Levels 0 đến 3, hàng trên Shade Flat, hàng dưới Shade Smooth." />
+
+## Hiểu
+
+Modifier **Subdivision Surface** (gọi tắt "Subsurf", "Subdiv") chia mỗi mặt thành 4 mặt nhỏ hơn, rồi kéo các đỉnh mới về vị trí trung bình để bề mặt tròn dần. Bạn dựng một **lồng (cage)** thô, Blender lo phần mượt.
+
+**Thêm nhanh:** ở Object Mode chọn đối tượng, bấm <Kbd>Ctrl</Kbd> + <Kbd>1</Kbd> (hoặc 2, 3…). Nếu đã có Subdivision, phím này chỉ đổi số Levels. Cách này không đổi Levels Render.
+
+### Các tùy chọn chính
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Catmull-Clark** | Chia và làm mượt. Dùng gần như mọi lúc |
+| **Simple** | Chỉ chia nhỏ, không bo tròn. Dùng khi cần thêm mặt cho displacement |
+| **Levels Viewport** | Số lần chia trong Viewport. Để thấp (1–2) cho máy nhẹ |
+| **Render** | Số lần chia khi render. Không nên thấp hơn Viewport |
+| **Optimal Display** | Ở chế độ wireframe chỉ vẽ cạnh của lưới gốc |
+
+Mỗi level nhân số mặt lên **4 lần**: một Cube 6 mặt ở level 3 có 384 mặt, ở level 6 có 24.576 mặt.
+
+<Callout type="warning" title="Level cao dễ treo máy">
+Level cao tốn RAM và bộ nhớ card đồ họa rất nhanh. Viewport nên để 1–2, Render 2–3 là đủ cho phần lớn vật thể.
+</Callout>
+
+<Callout type="note" title="Subdivision khác Shade Smooth">
+**Shade Smooth** chỉ làm bóng đổ mượt, hình dáng và số mặt giữ nguyên. **Subdivision** thêm mặt thật và làm tròn hình. Thường dùng cả hai cùng lúc.
+</Callout>
+
+### Giữ cạnh sắc: support loop và crease
+
+Catmull-Clark làm tròn mọi thứ, nên Cube thành gần như quả cầu. Hai cách giữ góc cạnh:
+
+1. **Support loop** (loop đỡ cạnh): thêm vòng cạnh sát cạnh cần sắc bằng <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>. Vòng càng gần, góc càng sắc. Đây là cách ổn định nhất, dùng cho mọi phần mềm.
+2. **Edge Crease**: chọn cạnh, bấm <Kbd>Shift</Kbd> + <Kbd>E</Kbd> rồi kéo hoặc gõ số từ 0 đến 1. Giá trị 1 làm cạnh sắc hẳn. Giá trị cũng chỉnh được ở ô **Mean Crease** trong **Sidebar ‣ Item ‣ Transform**.
+
+<Figure src="images/modeling_modifiers_generate_subdivision-surface_cube-with-edge-loops.png" caption="Cube level 2, rồi thêm 1 và 6 support loop." />
+
+<Figure src="images/modeling_modifiers_generate_subdivision-surface_withcrease.png" caption="Cạnh được crease ở Sidebar (ô Mean Crease)." />
+
+Đây là lý do topology tốt (bài L3.14) quan trọng: lưới toàn tứ giác, loop chạy đều thì Subdivision cho kết quả đẹp và dễ đoán.
+
+<Callout type="tip" title="Bóng lỗi sau khi Subdivision">
+Nếu có vùng bị gãy hoặc nhăn, thường là normal bị lật ngược. Vào Edit Mode, <Kbd>A</Kbd> rồi <Kbd>Shift</Kbd> + <Kbd>N</Kbd> (Recalculate Outside).
+</Callout>
+
+## Làm thử
+
+Trong sandbox ở trên:
+
+1. Kéo thanh **Levels** lên 1 rồi 3, xem số mặt tăng.
+2. Bật **Shade Smooth**.
+3. Bấm nút **Loop đỡ** cho tới **xa cạnh** rồi **sát cạnh**: góc khối sắc dần. Đường cam (cage) cho thấy lưới gốc vẫn chỉ là một khối hộp có thêm vài vòng cạnh.
+4. Tắt **Hiện cage** để nhìn riêng kết quả.
+
+Trong Blender:
+
+5. File mới, chọn Cube, bấm <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>. Chuột phải ‣ **Shade Smooth**.
+6. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> rê lên một cạnh đứng, <Kbd>LMB</Kbd>, rồi trượt vòng mới sát lên mặt trên và <Kbd>LMB</Kbd>. Mép trên sắc hơn hẳn mép dưới.
+7. Bấm <Kbd>2</Kbd> (chọn cạnh), xoay nhìn từ dưới và chọn 4 cạnh đáy (<Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>). <Kbd>Shift</Kbd> + <Kbd>E</Kbd>, gõ <Kbd>1</Kbd>, <Kbd>Enter</Kbd>: mép đáy cũng sắc.
+8. <Kbd>Tab</Kbd> ra. Trong modifier đặt **Render** = 3.
+
+**Tự kiểm tra:** khối có mặt trên và đáy phẳng, góc sắc, các cạnh đứng vẫn bo tròn.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+2">Ở Object Mode, phím nào thêm Subdivision Surface với Levels = 2?</Question>
+  <Question kind="keys" answer="Shift+E">Phím nào chỉnh Edge Crease cho cạnh đang chọn?</Question>
+  <Question kind="choice" answer="a">
+    Một Cube 6 mặt ở Levels 2 có bao nhiêu mặt?
+    <Option id="a">96</Option>
+    <Option id="b">24</Option>
+    <Option id="c">48</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Muốn góc khối sắc hơn mà vẫn mượt, bạn làm gì?
+    <Option id="a">Giảm Levels về 0</Option>
+    <Option id="b">Thêm support loop sát cạnh đó</Option>
+    <Option id="c">Đổi sang Shade Flat</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Subdivision Surface Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html): Use Limit Surface, UV Smooth, Boundary Smooth, Adaptive Subdivision (Cycles).
+- Muốn sculpt trên lưới đã chia: dùng modifier **Multiresolution** (học ở module Sculpt).
+- Bài tiếp theo: **L4.3** Mirror.

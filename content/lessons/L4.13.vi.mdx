@@ -1,0 +1,111 @@
+---
+id: L4.13
+module: M4
+lang: vi
+title: "Dự án: đèn bàn không phá hủy"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 30 phút
+prerequisites: [L4.5, L4.6, L4.7, L4.8, L4.11]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + 2", action: "Thêm Subdivision Surface Levels 2" }
+  - { keys: "Ctrl + A", action: "Apply Scale (Viewport) hoặc Apply modifier (tab Modifiers)" }
+  - { keys: "E", action: "Extrude đỉnh profile hoặc điểm curve" }
+  - { keys: "H", action: "Ẩn vật cắt Boolean" }
+manualRefs:
+  - modeling/modifiers/generate/screw.html
+  - modeling/modifiers/generate/solidify.html
+  - modeling/modifiers/generate/array.html
+  - modeling/modifiers/generate/booleans.html
+  - modeling/curves/properties/geometry.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dựng trọn một chiếc **đèn bàn** chỉ bằng modifier và curve, để cuối cùng mọi chi tiết (độ vát, độ dày, số chân, dáng chụp đèn) vẫn chỉnh lại được bằng một con số.
+
+## Xem
+
+<Figure src="images/modeling_modifiers_introduction_stack-example-3.png" caption="Ví dụ trong manual: một khối hộp chia nhỏ trở thành vật phức tạp nhờ một chồng modifier." />
+
+## Hiểu
+
+Kế hoạch: bốn bộ phận, mỗi bộ phận một chồng modifier riêng.
+
+| Bộ phận | Bắt đầu từ | Stack (trên xuống dưới) | Bài |
+| --- | --- | --- | --- |
+| **Đế** | Cylinder | Boolean (lỗ công tắc) → Bevel → Weighted Normal | L4.5, L4.7, L4.9 |
+| **Chân cao su** | UV Sphere nhỏ | Array (Circle) | L4.6 |
+| **Cần đèn** | Curve Bézier 3D | Geometry ‣ Bevel (ống tròn) | L4.11 |
+| **Chụp đèn** | Một đường profile | Screw → Solidify → Subdivision | L4.8, L4.4, L4.2 |
+
+Mẹo khi làm dự án nhiều vật:
+
+- Đặt tên rõ cho từng vật trong Outliner (bấm đúp vào tên): `De`, `Chan`, `Can`, `Chup`, `Cat_CongTac`.
+- Luôn **Apply Scale** sau khi đổi kích thước bằng Dimensions.
+- Chưa cần Apply modifier nào. Giữ nguyên để còn chỉnh.
+
+## Làm thử
+
+### 1. Đế đèn
+
+1. File mới, xóa Cube. Thêm **Cylinder**, ở Adjust Last Operation đặt **Vertices** = 48, **Radius** = 0.6 m, **Depth** = 0.1 m. <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>0.05</Kbd> <Kbd>Enter</Kbd> để đế nằm trên sàn.
+2. Thêm **Bevel**: **Width** = 0.02 m, **Segments** = 3, **Limit Method** = **Angle**. Chuột phải ‣ **Shade Auto Smooth**. Thêm **Weighted Normal** (**Face Area**) ngay dưới Bevel.
+
+### 2. Lỗ công tắc bằng Boolean
+
+3. Thêm một **Cylinder** nhỏ: **Radius** = 0.06 m, **Depth** = 0.1 m. Đặt nó ở **Location** = 0.35, 0, 0.1 m (nửa chìm vào mặt đế). Đổi **Display As** = **Wire**.
+4. Chọn đế, thêm **Boolean** (**Difference**, Object = cylinder nhỏ) và kéo nó lên **đầu** stack: mép lỗ được Bevel vát luôn. Chọn cylinder nhỏ, <Kbd>H</Kbd>.
+
+### 3. Chân cao su
+
+5. Thêm **UV Sphere**, **Radius** = 0.05 m, đặt ở **Location** = 0, 0, 0. Thêm **Array**: **Shape** = **Circle**, **Count** = 3, **Radius** = 0.5 m, **Central Axis** = Z. Ba chân nằm đều dưới đế.
+
+### 4. Cần đèn
+
+6. Thêm **Curve ‣ Bézier**, **Data ‣ Shape** = **3D**. <Kbd>Tab</Kbd>: đặt điểm đầu ở tâm đế (gõ tọa độ ở Sidebar, ví dụ -0.3, 0, 0.1), dùng <Kbd>E</Kbd> vẽ thêm 2–3 điểm đi lên khoảng 1.2 m rồi cong ra phía trước.
+7. **Data ‣ Geometry ‣ Bevel**: **Round**, **Depth** = 0.025 m, **Resolution** = 4, **Fill Caps**.
+
+### 5. Chụp đèn
+
+8. Đặt 3D Cursor ở đầu cần đèn (Edit Mode của curve, chọn điểm cuối, <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Cursor to Selected**), <Kbd>Tab</Kbd> ra.
+9. Thêm **Plane** (nó xuất hiện ở 3D Cursor), ở Adjust Last Operation đặt **Size** = 0.4 m. Như bài L4.8: giữ lại một cạnh, <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd>, rồi <Kbd>E</Kbd> vẽ profile hình chuông: hẹp ở trên, loe rộng ở dưới, đỉnh trên cùng kéo vào sát trục giữa.
+10. Thêm **Screw** (**Axis** Z, **Angle** 360°, **Merge**, **Smooth Shading**, **Steps Viewport** 32), **Solidify** (**Thickness** 0.01 m), rồi <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>.
+11. Dùng <Kbd>S</Kbd> và <Kbd>R</Kbd> ở Object Mode để chỉnh cỡ và nghiêng chụp đèn cho khớp với đầu cần. Thêm một **UV Sphere** nhỏ bên trong làm bóng đèn.
+
+### 6. Thử "không phá hủy"
+
+12. Chọn chân, đổi **Count** = 4. Chọn đế, đổi Bevel **Width** = 0.04 m. Chọn chụp đèn, <Kbd>Tab</Kbd>, kéo một đỉnh profile: cả chụp đổi dáng. Chọn cần đèn, <Kbd>Tab</Kbd>, dời một điểm: cần uốn theo.
+
+**Tự kiểm tra:** đèn có đế bo cạnh với lỗ công tắc, 3–4 chân, cần cong tròn và chụp đèn có độ dày. Tab Modifiers của mỗi vật vẫn còn đủ modifier, chưa Apply cái nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Vì sao kéo Boolean lên đầu stack của đế đèn?
+    <Option id="a">Để Bevel đứng sau vát luôn cả mép lỗ khoét</Option>
+    <Option id="b">Vì Boolean bắt buộc phải đứng đầu</Option>
+    <Option id="c">Để Weighted Normal không chạy</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn đèn có 5 chân thay vì 3, làm gì nhanh nhất?
+    <Option id="a">Nhân đôi chân bằng Shift D hai lần</Option>
+    <Option id="b">Apply Array rồi thêm chân</Option>
+    <Option id="c">Đổi Count của Array thành 5</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Chụp đèn được tạo từ đâu?
+    <Option id="a">Một UV Sphere cắt đôi</Option>
+    <Option id="b">Một đường profile xoay bằng Screw, làm dày bằng Solidify</Option>
+    <Option id="c">Một Text object</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Modifiers: Introduction ‣ Example](https://docs.blender.org/manual/en/latest/modeling/modifiers/introduction.html): file mẫu một stack modifier phức tạp.
+- [Screw](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/screw.html), [Solidify](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html), [Array](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/array.html), [Boolean](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html)
+- Bạn đã xong Module 4. Tiếp theo: **Module 5** UV, vật liệu & shader.

@@ -1,0 +1,99 @@
+---
+id: L4.12
+module: M4
+lang: vi
+title: "Chữ 3D: Text object"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 12 phút
+prerequisites: [L4.11]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Text" }
+  - { keys: "Tab", action: "Vào hoặc ra chế độ gõ chữ" }
+  - { keys: "Backspace", action: "Xóa ký tự trước con trỏ" }
+  - { keys: "Ctrl + V", action: "Dán chữ từ clipboard (tiện cho tiếng Việt có dấu)" }
+  - { keys: "Alt + ←/→", action: "Giảm, tăng khoảng cách ký tự tại con trỏ" }
+manualRefs:
+  - modeling/texts/introduction.html
+  - modeling/texts/editing.html
+  - modeling/texts/properties.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo **chữ 3D** có độ dày và vát cạnh, đổi font, căn giữa, cho chữ chạy theo đường cong, và chuyển chữ thành mesh khi cần.
+
+## Xem
+
+<Figure src="images/modeling_texts_introduction_examples.jpg" caption="Chữ 3D được Extrude và Bevel." />
+
+## Hiểu
+
+**Text** cùng họ với Curve: mỗi chữ cái là các đường cong lấy từ font. Vì vậy mọi thứ ở bài L4.11 (Extrude, Bevel, Taper) đều dùng được cho chữ.
+
+### Gõ chữ
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Text** thêm chữ "Text". Bấm <Kbd>Tab</Kbd> để vào chế độ sửa: giờ bàn phím dùng để **gõ chữ**, hầu hết phím tắt Blender không còn tác dụng. <Kbd>Backspace</Kbd> xóa, các phím mũi tên di chuyển con trỏ, <Kbd>Shift</Kbd> + mũi tên chọn chữ. <Kbd>Tab</Kbd> để ra (phím này không chèn ký tự tab).
+
+<Callout type="tip" title="Gõ tiếng Việt">
+Gõ trực tiếp bằng bộ gõ có thể không ổn định. Cách chắc chắn: soạn câu ở chỗ khác, sao chép, rồi trong chế độ sửa chữ bấm <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>. Nếu dấu hiện thành ô vuông, font đang dùng không có ký tự tiếng Việt: nạp một font hỗ trợ tiếng Việt (xem phần Font dưới).
+</Callout>
+
+### Thuộc tính chữ (Properties ‣ Data)
+
+| Bảng | Tùy chọn hay dùng |
+| --- | --- |
+| **Geometry** | **Extrude** (độ dày), **Bevel ‣ Depth** và **Resolution** (vát cạnh), **Offset** (làm nét chữ mập hoặc gầy, dễ lỗi nếu quá tay) |
+| **Font** | Nạp font khác bằng nút thư mục ở ô **Regular** (và Bold, Italic, Bold Italic). **Size**, **Shear** (nghiêng) |
+| **Font ‣ Transform** | **Text on Curve**: chọn một curve cho chữ chạy theo |
+| **Paragraph ‣ Alignment** | Căn trái, giữa, phải, hai bên. **Character / Word / Line Spacing** |
+| **Shape ‣ Fill Solver** | Nên chọn **Delaunay**: chịu được đường viền tự cắt, mà hầu hết font đều có |
+
+<Callout type="note" title="Font in đậm, in nghiêng">
+Nút Bold, Italic của Blender không tự làm đậm font. Nó chỉ đổi sang ô font **Bold** hoặc **Italic** mà bạn đã nạp. Muốn chữ đậm thật, hãy nạp file font đậm vào ô Bold.
+</Callout>
+
+<Figure src="images/modeling_texts_properties_curved-lowres-example.png" caption="Chữ chạy theo đường cong bằng Text on Curve." />
+
+### Chuyển chữ thành mesh
+
+Khi cần sửa từng đỉnh, dùng Boolean với chữ, hoặc xuất file: ở Object Mode chọn **Object ‣ Convert ‣ Mesh**. Sau đó không gõ lại chữ được nữa, nên hãy nhân đôi (<Kbd>Shift</Kbd> + <Kbd>D</Kbd>) giữ một bản gốc.
+
+## Làm thử
+
+1. File mới, xóa Cube. <Kbd>Numpad7</Kbd>. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Text**.
+2. <Kbd>Tab</Kbd>, bấm <Kbd>Backspace</Kbd> 4 lần để xóa chữ "Text", gõ **TabTab**. <Kbd>Tab</Kbd> ra.
+3. **Data ‣ Paragraph ‣ Alignment ‣ Horizontal** = **Center**: chữ căn giữa quanh Origin.
+4. **Data ‣ Geometry**: **Extrude** = 0.1 m, **Bevel ‣ Depth** = 0.02 m, **Resolution** = 3. <Kbd>Numpad1</Kbd> rồi xoay góc nhìn để thấy chữ dày có vát.
+5. **Shape ‣ Fill Solver** = **Delaunay**.
+6. Thêm **Curve ‣ Bézier Circle**, **Radius** = 3 m. Chọn lại chữ, **Font ‣ Transform ‣ Text on Curve** chọn BezierCircle. Chữ uốn theo vòng tròn.
+7. Chọn chữ, <Kbd>Shift</Kbd> + <Kbd>D</Kbd>, <Kbd>RMB</Kbd> để có bản sao tại chỗ, rồi **Object ‣ Convert ‣ Mesh**. <Kbd>Tab</Kbd>: bản sao giờ là lưới đỉnh, cạnh, mặt thường.
+
+**Tự kiểm tra:** chữ TabTab dày, vát cạnh, cong theo vòng tròn, và có một bản mesh để sửa tay.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Tab">Phím nào để vào và ra chế độ gõ chữ?</Question>
+  <Question kind="choice" answer="b">
+    Chữ tiếng Việt hiện dấu thành ô vuông. Nguyên nhân?
+    <Option id="a">Chưa bật Extrude</Option>
+    <Option id="b">Font đang dùng không có ký tự tiếng Việt</Option>
+    <Option id="c">Fill Solver đang là Delaunay</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Tùy chọn nào làm chữ uốn theo một đường cong?
+    <Option id="a">Text on Curve</Option>
+    <Option id="b">Shear</Option>
+    <Option id="c">Word Spacing</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Text: Introduction](https://docs.blender.org/manual/en/latest/modeling/texts/introduction.html)
+- [Editing Text](https://docs.blender.org/manual/en/latest/modeling/texts/editing.html): kerning, chữ hoa, chèn ký tự Unicode.
+- [Text Properties](https://docs.blender.org/manual/en/latest/modeling/texts/properties.html): Text Boxes (khung chữ nhiều cột), Object Font.
+- Bài tiếp theo: **L4.13** Dự án: đèn bàn không phá hủy.

@@ -1,0 +1,102 @@
+---
+id: L4.5
+module: M4
+lang: vi
+title: "Bevel modifier: vát cạnh không phá hủy"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 12 phút
+prerequisites: [L4.1, L3.6, L2.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + A", action: "Apply Scale trước khi Bevel (Viewport)" }
+  - { keys: "Ctrl + B", action: "Bevel trong Edit Mode (cách phá hủy, để so sánh)" }
+  - { keys: "N", action: "Sidebar: xem Bevel Weight của cạnh (Edit Mode)" }
+manualRefs:
+  - modeling/modifiers/generate/bevel.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Vát mọi cạnh sắc của vật cứng bằng **Bevel modifier**, chọn cạnh nào được vát bằng **Limit Method**, để vật bắt sáng như đồ thật.
+
+## Xem
+
+<BeforeAfter
+  before="images/modeling_modifiers_generate_bevel_square-not.png"
+  after="images/modeling_modifiers_generate_bevel_square.png"
+  caption="Nhìn ngang một khối hộp: trước và sau Bevel modifier." />
+
+## Hiểu
+
+Ngoài đời không có cạnh nào sắc tuyệt đối. Một đường vát nhỏ bắt ánh sáng, làm vật trông thật hơn hẳn. Ở bài L3.6 bạn đã vát bằng <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> trong Edit Mode: nhanh nhưng phá hủy. **Bevel modifier** làm cùng việc đó mà chỉnh lại được bất cứ lúc nào.
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Affect: Edges / Vertices** | Vát cạnh, hoặc chỉ vát quanh đỉnh |
+| **Width Type** | Cách hiểu con số Width: **Offset** (khoảng cách tới cạnh gốc), Width, Depth, **Percent**, Absolute |
+| **Width** | Độ rộng vát |
+| **Segments** | Số vòng cạnh trên mặt vát. 1 = vát thẳng, 3 trở lên = bo tròn |
+| **Limit Method** | Cạnh nào được vát (xem dưới) |
+| **Profile ‣ Shape** | Từ lõm tới lồi. Có tác dụng khi Segments từ 2 |
+| **Geometry ‣ Clamp Overlap** | Giới hạn độ rộng để mặt vát không chồng lên nhau |
+| **Shading ‣ Harden Normals** | Giữ mặt phẳng xung quanh phẳng, chỉ mặt vát chuyển bóng mượt |
+
+<Figure src="images/modeling_modifiers_generate_bevel_cubes.png" caption="Ba khối hộp với Width 0.1, 0.3 và 0.5." />
+
+### Limit Method: chọn cạnh nào được vát
+
+| Limit Method | Dùng khi |
+| --- | --- |
+| **None** | Vát hết mọi cạnh |
+| **Angle** | Chỉ vát cạnh gắt hơn góc đặt sẵn. Hợp với hầu hết vật cứng: cạnh trên mặt cong mượt không bị đụng tới |
+| **Weight** | Chỉ vát cạnh có **Bevel Weight** lớn hơn 0. Đặt trong Edit Mode: chọn cạnh, **Edge ‣ Edge Bevel Weight** rồi gõ số, hoặc ô **Mean Bevel Weight** trong **Sidebar ‣ Item ‣ Transform** |
+| **Vertex Group** | Chỉ vát cạnh có cả hai đỉnh nằm trong vertex group |
+
+<Callout type="warning" title="Vát méo, chỗ rộng chỗ hẹp">
+Bevel đo Width theo kích thước cục bộ. Đối tượng bị scale không đều thì vát sẽ méo. Đây chính là chuyện ở bài L2.10: <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** trước.
+</Callout>
+
+<Callout type="tip" title="Bevel + Shade Auto Smooth">
+Với vật cứng, kết hợp **Bevel** (Segments 2–3) với **Shade Auto Smooth**. Bật thêm **Harden Normals** để mặt phẳng lớn không bị loang bóng.
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube. Ở Sidebar (<Kbd>N</Kbd>) đặt **Dimensions** = 2, 1, 0.5 m. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+2. **Add Modifier ‣ Generate ‣ Bevel**. Đặt **Width** = 0.05 m, **Segments** = 3. Mọi cạnh được bo tròn nhẹ.
+3. Thử Width = 0.5 m rồi bật, tắt **Clamp Overlap**: khi tắt, mặt vát chồng lên nhau và lộ lỗi. Đặt lại 0.05 m.
+4. Chuột phải ‣ **Shade Auto Smooth**. Trong Bevel bật **Shading ‣ Harden Normals**.
+5. Đổi **Limit Method** sang **Weight**: mọi đường vát biến mất.
+6. <Kbd>Tab</Kbd>, bấm <Kbd>2</Kbd>, chọn 4 cạnh của mặt trên. **Edge ‣ Edge Bevel Weight**, gõ <Kbd>1</Kbd> <Kbd>Enter</Kbd>. <Kbd>Tab</Kbd> ra: chỉ mép trên được vát.
+
+**Tự kiểm tra:** chỉ 4 cạnh trên được bo tròn, các mặt lớn phẳng và bóng sạch.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Limit Method nào chỉ vát các cạnh gắt và bỏ qua cạnh trên bề mặt cong mượt?
+    <Option id="a">None</Option>
+    <Option id="b">Angle</Option>
+    <Option id="c">Vertex Group</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Profile Shape không có tác dụng gì. Vì sao?
+    <Option id="a">Segments đang là 1</Option>
+    <Option id="b">Width quá nhỏ</Option>
+    <Option id="c">Chưa Apply Scale</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Đường vát chỗ rộng chỗ hẹp dù Width chỉ một con số. Sửa thế nào?
+    <Option id="a">Tăng Segments</Option>
+    <Option id="b">Đổi Width Type sang Percent</Option>
+    <Option id="c">Apply Scale cho đối tượng</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Bevel Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html): Custom Profile, Miter Inner/Outer, Intersections, Mark Seams/Sharp, Face Strength.
+- Bài tiếp theo: **L4.6** Array.

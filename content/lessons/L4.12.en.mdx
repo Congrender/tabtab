@@ -1,0 +1,99 @@
+---
+id: L4.12
+module: M4
+lang: en
+title: "3D text: the Text object"
+blenderVersion: "5.3"
+level: Basic
+duration: 12 min
+prerequisites: [L4.11]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Text" }
+  - { keys: "Tab", action: "Enter or leave text editing" }
+  - { keys: "Backspace", action: "Delete the character before the cursor" }
+  - { keys: "Ctrl + V", action: "Paste text from the clipboard (handy for accented text)" }
+  - { keys: "Alt + ←/→", action: "Decrease or increase kerning at the cursor" }
+manualRefs:
+  - modeling/texts/introduction.html
+  - modeling/texts/editing.html
+  - modeling/texts/properties.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Create **3D text** with depth and beveled edges, change the font, center it, make it follow a curve, and convert it to a mesh when needed.
+
+## Watch
+
+<Figure src="images/modeling_texts_introduction_examples.jpg" caption="3D text with Extrude and Bevel." />
+
+## Understand
+
+**Text** belongs to the Curve family: every letter is made of curves taken from the font. So everything from lesson L4.11 (Extrude, Bevel, Taper) works on text too.
+
+### Typing
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Text** adds the word "Text". Press <Kbd>Tab</Kbd> to edit: now the keyboard **types**, and most Blender shortcuts do nothing. <Kbd>Backspace</Kbd> deletes, arrow keys move the cursor, <Kbd>Shift</Kbd> + arrows select. <Kbd>Tab</Kbd> leaves (it doesn't insert a tab character).
+
+<Callout type="tip" title="Accented and non-Latin text">
+Typing through an input method may be unreliable. The safe way: write the text elsewhere, copy it, and press <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd> while editing the text. If accents show up as boxes, the current font lacks those characters: load a font that supports them (see Font below).
+</Callout>
+
+### Text properties (Properties ‣ Data)
+
+| Panel | Common options |
+| --- | --- |
+| **Geometry** | **Extrude** (depth), **Bevel ‣ Depth** and **Resolution** (beveled edges), **Offset** (thicker or thinner strokes; easy to break if overdone) |
+| **Font** | Load another font with the folder button in the **Regular** slot (and Bold, Italic, Bold Italic). **Size**, **Shear** (slant) |
+| **Font ‣ Transform** | **Text on Curve**: pick a curve for the text to follow |
+| **Paragraph ‣ Alignment** | Left, center, right, justify. **Character / Word / Line Spacing** |
+| **Shape ‣ Fill Solver** | Pick **Delaunay**: it handles self-intersecting outlines, which most fonts contain |
+
+<Callout type="note" title="Bold and italic">
+Blender's Bold and Italic buttons don't embolden the font themselves. They switch to the **Bold** or **Italic** font slot you have loaded. For real bold text, load the bold font file into the Bold slot.
+</Callout>
+
+<Figure src="images/modeling_texts_properties_curved-lowres-example.png" caption="Text following a curve with Text on Curve." />
+
+### Converting text to mesh
+
+When you need to edit vertices, use the text in a Boolean, or export it: in Object Mode choose **Object ‣ Convert ‣ Mesh**. You can no longer retype it afterwards, so duplicate it first (<Kbd>Shift</Kbd> + <Kbd>D</Kbd>) to keep an editable original.
+
+## Try it
+
+1. New file, delete the Cube. <Kbd>Numpad7</Kbd>. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Text**.
+2. <Kbd>Tab</Kbd>, press <Kbd>Backspace</Kbd> 4 times to delete "Text", type **TabTab**. <Kbd>Tab</Kbd> out.
+3. **Data ‣ Paragraph ‣ Alignment ‣ Horizontal** = **Center**: the text centers on its Origin.
+4. **Data ‣ Geometry**: **Extrude** = 0.1 m, **Bevel ‣ Depth** = 0.02 m, **Resolution** = 3. <Kbd>Numpad1</Kbd> and orbit to see thick, beveled letters.
+5. **Shape ‣ Fill Solver** = **Delaunay**.
+6. Add **Curve ‣ Bézier Circle**, **Radius** = 3 m. Select the text again, **Font ‣ Transform ‣ Text on Curve** and pick BezierCircle. The text bends around the circle.
+7. Select the text, <Kbd>Shift</Kbd> + <Kbd>D</Kbd>, <Kbd>RMB</Kbd> to keep the copy in place, then **Object ‣ Convert ‣ Mesh**. <Kbd>Tab</Kbd>: the copy is now ordinary vertices, edges and faces.
+
+**Self-check:** the word TabTab is thick, beveled and curved around a circle, and you have a mesh copy to edit by hand.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Tab">Which key enters and leaves text editing?</Question>
+  <Question kind="choice" answer="b">
+    Accented letters show up as boxes. Why?
+    <Option id="a">Extrude is off</Option>
+    <Option id="b">The current font lacks those characters</Option>
+    <Option id="c">Fill Solver is set to Delaunay</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which option makes text follow a curve?
+    <Option id="a">Text on Curve</Option>
+    <Option id="b">Shear</Option>
+    <Option id="c">Word Spacing</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Text: Introduction](https://docs.blender.org/manual/en/latest/modeling/texts/introduction.html)
+- [Editing Text](https://docs.blender.org/manual/en/latest/modeling/texts/editing.html): kerning, case changes, inserting Unicode characters.
+- [Text Properties](https://docs.blender.org/manual/en/latest/modeling/texts/properties.html): Text Boxes (multi-column frames), Object Font.
+- Next lesson: **L4.13** Project: a non-destructive desk lamp.

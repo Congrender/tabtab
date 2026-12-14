@@ -1,0 +1,98 @@
+---
+id: L4.7
+module: M4
+lang: vi
+title: "Boolean: cộng, trừ, giao khối"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 14 phút
+prerequisites: [L4.1, L3.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "H", action: "Ẩn vật cắt trong Viewport (Boolean vẫn chạy)" }
+  - { keys: "Alt + H", action: "Hiện lại mọi thứ đã ẩn" }
+  - { keys: "Alt + Z", action: "X-Ray: nhìn xuyên để thấy vật cắt" }
+manualRefs:
+  - modeling/modifiers/generate/booleans.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Khoét lỗ, ghép khối và lấy phần giao của hai vật bằng modifier **Boolean**, giữ được vật cắt để dời và chỉnh sau.
+
+## Xem
+
+<Figure src="images/modeling_modifiers_generate_booleans_union-intersect-difference-examples.png" caption="Một quả cầu với khối hộp: Intersect, Union và Difference (khối hộp đã được ẩn)." />
+
+## Hiểu
+
+**Boolean** kết hợp lưới của đối tượng đang có modifier với một **vật cắt** (cutter) theo ba phép:
+
+| Operation | Kết quả | Ví dụ |
+| --- | --- | --- |
+| **Difference** | Khoét vật cắt ra khỏi vật chính | Lỗ ốc, cửa sổ trên tường, rãnh |
+| **Union** | Gộp hai khối, xóa phần mặt nằm bên trong | Ghép tay cầm vào thân |
+| **Intersect** | Chỉ giữ phần chung của hai khối | Con xúc xắc: khối hộp giao quả cầu |
+
+**Operand Type**: chọn **Object** (một vật cắt) hoặc **Collection** (mọi vật trong một collection, tiện khi có nhiều lỗ).
+
+**Solver** (thuật toán):
+
+| Solver | Đặc điểm |
+| --- | --- |
+| **Exact** | Chính xác nhất, xử lý tốt mặt chồng nhau, nhưng chậm nhất |
+| **Float** | Nhanh, nhưng dễ lỗi khi mặt hai vật trùng khít nhau. Không dùng Intersect với Collection |
+| **Manifold** | Thường nhanh nhất, nhưng chỉ chạy với lưới **kín** (manifold) |
+
+<Callout type="warning" title="Lưới phải kín">
+Chỉ lưới **manifold** (kín như quả bóng, không lỗ, không mặt thừa) mới chắc chắn cho kết quả đúng. Lưới hở thường vẫn chạy nhưng có thể sinh lỗi lạ. Kiểm tra bằng **Select ‣ Select All by Trait ‣ Non Manifold** trong Edit Mode, và đảm bảo normal hướng ra ngoài (<Kbd>Shift</Kbd> + <Kbd>N</Kbd>).
+</Callout>
+
+### Quản lý vật cắt
+
+Vật cắt vẫn là một đối tượng bình thường, nên bạn dời, xoay, đổi cỡ nó và lỗ khoét chạy theo ngay. Để nó không che mất vật chính:
+
+- **Properties ‣ Object ‣ Viewport Display ‣ Display As = Wire**: vật cắt chỉ còn khung dây.
+- Hoặc ẩn hẳn bằng <Kbd>H</Kbd>: modifier vẫn chạy.
+- Trong Outliner tắt biểu tượng **máy ảnh** (render) của vật cắt để nó không hiện khi render.
+
+<Callout type="tip" title="Boolean + Bevel">
+Đặt **Bevel** (Limit Method = Angle) **dưới** Boolean: mép lỗ khoét cũng được vát, trông như gia công thật.
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube. Thêm **Cylinder** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>), ở **Adjust Last Operation** đặt **Radius** = 0.4 m, **Depth** = 3 m.
+2. Chọn lại Cube. **Add Modifier ‣ Generate ‣ Boolean**. **Operation** = **Difference**, ở ô **Object** dùng ống hút chọn Cylinder.
+3. Chọn Cylinder, **Properties ‣ Object ‣ Viewport Display ‣ Display As** = **Wire**. Giờ thấy một lỗ xuyên qua Cube.
+4. Với Cylinder đang chọn: <Kbd>R</Kbd> <Kbd>Y</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>, rồi <Kbd>G</Kbd> <Kbd>Z</Kbd> kéo lên xuống: lỗ chạy theo.
+5. Chọn Cube, đổi **Operation** sang **Union** rồi **Intersect** để xem khác biệt. Trả về **Difference**.
+6. Thêm **Bevel** modifier dưới Boolean, **Width** = 0.03 m, **Segments** = 2, **Limit Method** = **Angle**. Mép lỗ được vát.
+7. Chọn Cylinder, bấm <Kbd>H</Kbd>: vật cắt biến mất, lỗ vẫn còn.
+
+**Tự kiểm tra:** Cube có lỗ tròn, mép lỗ vát nhẹ; dời Cylinder (sau khi <Kbd>Alt</Kbd> + <Kbd>H</Kbd>) thì lỗ dời theo.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Muốn khoét lỗ cửa sổ trên bức tường, chọn Operation nào?
+    <Option id="a">Difference</Option>
+    <Option id="b">Union</Option>
+    <Option id="c">Intersect</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Solver nào thường nhanh nhất nhưng chỉ chạy với lưới kín?
+    <Option id="a">Exact</Option>
+    <Option id="b">Float</Option>
+    <Option id="c">Manifold</Option>
+  </Question>
+  <Question kind="keys" answer="H">Phím nào ẩn vật cắt khỏi Viewport mà Boolean vẫn chạy?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Boolean Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html): Self Intersection, Hole Tolerant, Materials (Transfer).
+- Muốn cắt một lần trong Edit Mode: **Face ‣ Intersect (Boolean)**.
+- Bài tiếp theo: **L4.8** Screw và Simple Deform.

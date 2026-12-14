@@ -1,0 +1,98 @@
+---
+id: L4.7
+module: M4
+lang: en
+title: "Boolean: union, difference, intersect"
+blenderVersion: "5.3"
+level: Basic
+duration: 14 min
+prerequisites: [L4.1, L3.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "H", action: "Hide the cutter in the Viewport (Boolean still works)" }
+  - { keys: "Alt + H", action: "Reveal everything hidden" }
+  - { keys: "Alt + Z", action: "X-Ray: see through to the cutter" }
+manualRefs:
+  - modeling/modifiers/generate/booleans.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Cut holes, merge shapes and keep only the overlap of two objects with the **Boolean** modifier, while keeping the cutter around to move and adjust later.
+
+## Watch
+
+<Figure src="images/modeling_modifiers_generate_booleans_union-intersect-difference-examples.png" caption="A sphere with a cube: Intersect, Union and Difference (the cube is hidden)." />
+
+## Understand
+
+**Boolean** combines the mesh of the object carrying the modifier with a **cutter** using one of three operations:
+
+| Operation | Result | Example |
+| --- | --- | --- |
+| **Difference** | Cut the cutter out of the main object | Screw holes, windows in a wall, grooves |
+| **Union** | Merge the two shapes, removing interior faces | Attaching a handle to a body |
+| **Intersect** | Keep only the shared volume | A die: a cube intersected with a sphere |
+
+**Operand Type**: **Object** (one cutter) or **Collection** (every object in a collection, handy for many holes).
+
+**Solver** (algorithm):
+
+| Solver | Notes |
+| --- | --- |
+| **Exact** | Most accurate, handles overlapping faces, but slowest |
+| **Float** | Fast, but struggles when faces of the two objects overlap exactly. No Intersect with Collection |
+| **Manifold** | Usually fastest, but only works on **closed** (manifold) meshes |
+
+<Callout type="warning" title="Meshes must be closed">
+Only **manifold** meshes (closed like a ball, no holes, no stray faces) are guaranteed to work. Open meshes often still work but may produce odd glitches. Check with **Select ‣ Select All by Trait ‣ Non Manifold** in Edit Mode, and make sure normals point outward (<Kbd>Shift</Kbd> + <Kbd>N</Kbd>).
+</Callout>
+
+### Managing the cutter
+
+The cutter is still a normal object, so you can move, rotate and scale it and the cut follows. To keep it from hiding the main object:
+
+- **Properties ‣ Object ‣ Viewport Display ‣ Display As = Wire**: the cutter shows as a wireframe.
+- Or hide it with <Kbd>H</Kbd>: the modifier keeps working.
+- In the Outliner, turn off the cutter's **camera** (render) icon so it doesn't show in renders.
+
+<Callout type="tip" title="Boolean + Bevel">
+Put a **Bevel** (Limit Method = Angle) **below** the Boolean: the hole's rim gets beveled too, like a machined part.
+</Callout>
+
+## Try it
+
+1. New file, select the Cube. Add a **Cylinder** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>); in **Adjust Last Operation** set **Radius** = 0.4 m, **Depth** = 3 m.
+2. Select the Cube again. **Add Modifier ‣ Generate ‣ Boolean**. **Operation** = **Difference**; in the **Object** field use the eyedropper to pick the Cylinder.
+3. Select the Cylinder, **Properties ‣ Object ‣ Viewport Display ‣ Display As** = **Wire**. Now you see a hole through the Cube.
+4. With the Cylinder selected: <Kbd>R</Kbd> <Kbd>Y</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>, then <Kbd>G</Kbd> <Kbd>Z</Kbd> and move it up and down: the hole follows.
+5. Select the Cube, switch **Operation** to **Union** and then **Intersect** to compare. Set it back to **Difference**.
+6. Add a **Bevel** modifier below Boolean, **Width** = 0.03 m, **Segments** = 2, **Limit Method** = **Angle**. The hole's rim is beveled.
+7. Select the Cylinder and press <Kbd>H</Kbd>: the cutter disappears, the hole stays.
+
+**Self-check:** the Cube has a round hole with a softly beveled rim; moving the Cylinder (after <Kbd>Alt</Kbd> + <Kbd>H</Kbd>) moves the hole.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which Operation cuts a window into a wall?
+    <Option id="a">Difference</Option>
+    <Option id="b">Union</Option>
+    <Option id="c">Intersect</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which solver is usually fastest but only works on closed meshes?
+    <Option id="a">Exact</Option>
+    <Option id="b">Float</Option>
+    <Option id="c">Manifold</Option>
+  </Question>
+  <Question kind="keys" answer="H">Which key hides the cutter from the Viewport while the Boolean keeps working?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Boolean Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html): Self Intersection, Hole Tolerant, Materials (Transfer).
+- For a one-off cut in Edit Mode: **Face ‣ Intersect (Boolean)**.
+- Next lesson: **L4.8** Screw and Simple Deform.

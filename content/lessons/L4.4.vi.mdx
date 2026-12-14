@@ -1,0 +1,99 @@
+---
+id: L4.4
+module: M4
+lang: vi
+title: "Solidify: cho bề mặt độ dày"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 10 phút
+prerequisites: [L4.1, L3.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + A", action: "Apply Scale trước khi Solidify (Viewport, Object Mode)" }
+  - { keys: "Shift + N", action: "Recalculate Outside: sửa hướng normal" }
+  - { keys: "Alt + Z", action: "Bật tắt X-Ray để chọn xuyên lưới" }
+manualRefs:
+  - modeling/modifiers/generate/solidify.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biến một bề mặt mỏng như tờ giấy (bát, áo, tường, lá cây) thành vật có **độ dày** thật, chỉnh được bất cứ lúc nào.
+
+## Xem
+
+<Figure src="images/modeling_modifiers_generate_solidify_panel-simple.png" caption="Modifier Solidify ở chế độ Simple." />
+
+## Hiểu
+
+Lưới trong Blender không có độ dày: một Plane chỉ là một mặt phẳng mỏng tuyệt đối. **Solidify** đùn toàn bộ bề mặt theo hướng **normal** để tạo vỏ trong, vỏ ngoài và viền nối hai lớp (**rim**).
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Mode: Simple** | Mặc định, nhanh. Không xử lý được cạnh có hơn 2 mặt dính vào |
+| **Mode: Complex** | Chậm hơn nhưng xử lý mọi trường hợp, ví dụ sơ đồ tường giao nhau hình chữ T |
+| **Thickness** | Độ dày (mét) |
+| **Offset** | Từ -1 đến 1: lớp mới nằm phía trong (-1), chính giữa (0) hay phía ngoài (1) so với bề mặt gốc. Trong, ngoài tính theo normal |
+| **Even Thickness** | Giữ độ dày đều ở góc gắt |
+| **Fill Rim** | Tạo mặt nối hai lớp ở mép hở. Tắt nếu chỉ cần hai lớp |
+| **Only Rim** | Chỉ giữ lại phần viền |
+| **Materials ‣ Material Offset, Rim** | Cho mặt trong hoặc viền dùng vật liệu khác |
+
+<Callout type="warning" title="Độ dày không đều? Kiểm tra Scale">
+Solidify tính độ dày theo **tọa độ cục bộ**. Nếu đối tượng bị scale không đều, mỗi bên sẽ dày một kiểu. Hãy <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** trước.
+</Callout>
+
+<Callout type="note" title="Simple bị hở ở chỗ nối">
+Ở chế độ Simple, nếu normal các mặt cạnh nhau chĩa ngược chiều, chỗ nối sẽ không được làm dày. Sửa bằng <Kbd>Shift</Kbd> + <Kbd>N</Kbd> trong Edit Mode, hoặc đổi sang **Complex**.
+</Callout>
+
+<Figure src="images/modeling_modifiers_generate_solidify_thickness-mode.png" caption="Chế độ Complex: ba kiểu Thickness Mode (Fixed, Even, Constraints) trên cùng một lưới không kín." />
+
+Thứ tự hay dùng: **Solidify trước, Subdivision sau**, để cả mép dày cũng được bo mượt.
+
+## Làm thử
+
+### Cái bát
+
+1. File mới, xóa Cube. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Mesh ‣ UV Sphere**.
+2. <Kbd>Tab</Kbd>, <Kbd>Numpad1</Kbd>, bật **X-Ray** (<Kbd>Alt</Kbd> + <Kbd>Z</Kbd>). Bấm <Kbd>1</Kbd>, kéo khung chọn mọi đỉnh ở **nửa trên** (trên đường xích đạo). <Kbd>X</Kbd> ‣ **Vertices**. Tắt X-Ray, <Kbd>Tab</Kbd> ra.
+3. **Add Modifier ‣ Generate ‣ Solidify**. Đặt **Thickness** = 0.05 m. Bật **Even Thickness**.
+4. Đổi **Offset** giữa -1, 0 và 1: xem thành bát dày vào trong hay ra ngoài. Để lại -1.
+5. Bấm <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd> để thêm Subdivision **dưới** Solidify, chuột phải ‣ **Shade Smooth**. Miệng bát bo tròn mềm.
+
+### Bức tường
+
+6. Thêm một **Plane**, <Kbd>Tab</Kbd>, xóa mặt nhưng giữ cạnh: <Kbd>X</Kbd> ‣ **Only Faces**. Còn lại 4 cạnh là sơ đồ tường.
+7. <Kbd>A</Kbd>, <Kbd>E</Kbd> <Kbd>Z</Kbd> gõ <Kbd>1</Kbd> <Kbd>Enter</Kbd>: 4 bức tường mỏng cao 1 m (Plane mặc định rộng 2 m).
+8. <Kbd>Tab</Kbd> ra, thêm **Solidify**, **Thickness** = 0.2 m, **Even Thickness**. Bạn có một căn phòng có tường dày thật, chỉnh độ dày chỉ bằng một con số.
+
+**Tự kiểm tra:** cái bát có thành dày đều, miệng bo tròn; căn phòng có tường dày 0.2 m ở mọi phía.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Solidify đùn lớp mới theo hướng nào?
+    <Option id="a">Theo normal của mặt</Option>
+    <Option id="b">Luôn theo trục Z thế giới</Option>
+    <Option id="c">Hướng về 3D Cursor</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Thành bát dày ở một bên, mỏng ở bên kia. Nguyên nhân có khả năng nhất?
+    <Option id="a">Thickness để số âm</Option>
+    <Option id="b">Chưa bật Fill Rim</Option>
+    <Option id="c">Đối tượng bị scale không đều, chưa Apply Scale</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Sơ đồ tường có chỗ giao hình chữ T (một cạnh dính 3 mặt). Chọn Mode nào?
+    <Option id="a">Simple</Option>
+    <Option id="b">Complex</Option>
+    <Option id="c">Không làm được bằng Solidify</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Solidify Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html): Thickness Clamp, Edge Data (crease cho lớp trong, ngoài), Output Vertex Groups.
+- Bài tiếp theo: **L4.5** Bevel modifier.
