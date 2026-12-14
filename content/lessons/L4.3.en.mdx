@@ -1,0 +1,96 @@
+---
+id: L4.3
+module: M4
+lang: en
+title: "Mirror: model half, get both"
+blenderVersion: "5.3"
+level: Basic
+duration: 12 min
+prerequisites: [L4.1, L3.5, L3.11]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + R", action: "Loop Cut: split the mesh down the middle" }
+  - { keys: "X", action: "Delete the other half's vertices (Edit Mode)" }
+  - { keys: "Shift + S", action: "Snap: Cursor to Selected" }
+manualRefs:
+  - modeling/modifiers/generate/mirror.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Build symmetrical objects (characters, cars, chairs, bottles) by modeling only **one half** while the **Mirror** modifier updates the other half live.
+
+## Watch
+
+<Figure src="images/modeling_modifiers_generate_mirror_panel.png" caption="The Mirror modifier panel: axes, Bisect, Flip, Mirror Object, Clipping and Merge." />
+
+## Understand
+
+**Mirror** flips the mesh across a plane through the object's **Origin**, along its **local** X, Y or Z axis. You edit the original half and the mirrored half follows instantly. Unlike **Symmetrize** in Edit Mode (lesson L3.11), which copies once, Mirror stays live until you apply it.
+
+| Option | Meaning |
+| --- | --- |
+| **Axis X / Y / Z** | The axis perpendicular to the mirror plane. Two axes give 4 copies, three give 8 |
+| **Bisect** | If the mesh crosses the mirror, cut away one side before mirroring |
+| **Flip** | With Bisect: keep the negative side instead of the positive one |
+| **Mirror Object** | Use another object's position and rotation (usually an Empty) as the mirror |
+| **Clipping** | Stop vertices from crossing the mirror plane while editing |
+| **Merge** | Weld vertices close to the mirror with their copies (within **Merge Distance**) |
+
+<Callout type="tip" title="Turn Clipping on almost always">
+With Clipping, center vertices **stick** to the mirror plane: you can move them freely without opening a gap or overlapping in the middle. To pull a vertex off the mirror, turn Clipping off temporarily.
+</Callout>
+
+### Where is the mirror?
+
+The mirror passes through the **Origin** (orange dot). If the Origin is off, the other half lands in the wrong place. The precise way to place it (from the manual):
+
+1. In Edit Mode select an edge or face that lies exactly on the symmetry line.
+2. <Kbd>Shift</Kbd> + <Kbd>S</Kbd> ‣ **Cursor to Selected**.
+3. <Kbd>Tab</Kbd> to Object Mode, **Object ‣ Set Origin ‣ Origin to 3D Cursor**.
+
+Or place an **Empty** exactly there and pick it as the **Mirror Object**.
+
+### Order in the stack
+
+Put Mirror **above** Subdivision Surface. If Subdivision comes first, each half is smoothed separately and a seam shows in the middle (see the comparison in lesson L4.1).
+
+## Try it
+
+1. New file, select the Cube. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> over an edge **parallel to the X axis** so the cut runs along the YZ plane, <Kbd>LMB</Kbd>, then <Kbd>RMB</Kbd> to keep the loop centered.
+2. <Kbd>Numpad1</Kbd>, turn on **X-Ray** (<Kbd>Alt</Kbd> + <Kbd>Z</Kbd>), press <Kbd>1</Kbd> (vertex select) and box-select every vertex on the **left** half (negative X). <Kbd>X</Kbd> ‣ **Vertices**. Turn X-Ray off.
+3. <Kbd>Tab</Kbd> out. **Add Modifier ‣ Generate ‣ Mirror**. The default axis is **X**: the full block is back. Enable **Clipping**.
+4. <Kbd>Tab</Kbd> back in. Select a vertex on the outer side, <Kbd>G</Kbd> <Kbd>X</Kbd> and drag out: the other side stretches too. Try dragging a center vertex along X: it won't cross the mirror.
+5. Select the far right face, <Kbd>E</Kbd> and pull out another section: it grows on the left too.
+6. <Kbd>Tab</Kbd> out, <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd> to add Subdivision **below** Mirror. The middle is seamless.
+
+**Self-check:** only half the mesh is real, yet the object shows both sides, smooth, with no gap in the middle.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Where does Mirror put the mirror plane?
+    <Option id="a">At the 3D Cursor</Option>
+    <Option id="b">Through the object's Origin (or the Mirror Object if set)</Option>
+    <Option id="c">Always at the world origin (0, 0, 0)</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which option keeps center vertices from being dragged across the mirror?
+    <Option id="a">Clipping</Option>
+    <Option id="b">Bisect</Option>
+    <Option id="c">Flip UV</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    After adding Subdivision the mesh shows a gap or seam in the middle. Most common cause?
+    <Option id="a">Shade Smooth is off</Option>
+    <Option id="b">Mirror uses the Y axis</Option>
+    <Option id="c">Subdivision sits above Mirror in the stack</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Mirror Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/mirror.html): Flip UV, UV Offsets, mirroring vertex groups named .L/.R.
+- Next lesson: **L4.4** Solidify.

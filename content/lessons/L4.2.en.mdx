@@ -1,0 +1,115 @@
+---
+id: L4.2
+module: M4
+lang: en
+title: "Subdivision Surface: controlled smoothing"
+blenderVersion: "5.3"
+level: Basic
+duration: 15 min
+prerequisites: [L4.1, L3.5, L3.10]
+tracks: [modeling, character, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + 1", action: "Add Subdivision Surface with Levels Viewport = 1 (Ctrl + 2, Ctrl + 3… for higher)" }
+  - { keys: "Ctrl + 0", action: "Set Levels Viewport to 0" }
+  - { keys: "Shift + E", action: "Edge Crease: stiffen edges (Edit Mode)" }
+  - { keys: "Ctrl + R", action: "Loop Cut: add a support loop" }
+manualRefs:
+  - modeling/modifiers/generate/subdivision_surface.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Subdivision Surface** to turn a rough low-poly mesh into a smooth surface, then control edge sharpness with **support loops** and **creases**.
+
+## Watch
+
+<SubdivDemo />
+
+<Figure src="images/modeling_modifiers_generate_subdivision-surface_grid.png" caption="Levels 0 to 3, top row Shade Flat, bottom row Shade Smooth." />
+
+## Understand
+
+The **Subdivision Surface** modifier ("Subsurf", "Subdiv") splits every face into 4 smaller ones and pulls the new vertices toward averaged positions so the surface rounds off. You build a rough **cage**, Blender does the smoothing.
+
+**Quick add:** in Object Mode select the object and press <Kbd>Ctrl</Kbd> + <Kbd>1</Kbd> (or 2, 3…). If a Subdivision modifier already exists, this only changes its level. It does not change the Render level.
+
+### Main options
+
+| Option | Meaning |
+| --- | --- |
+| **Catmull-Clark** | Subdivide and smooth. Use it almost always |
+| **Simple** | Subdivide without rounding. Useful to add faces for displacement |
+| **Levels Viewport** | Subdivisions in the Viewport. Keep it low (1–2) for speed |
+| **Render** | Subdivisions at render time. Should not be lower than Viewport |
+| **Optimal Display** | In wireframe, draw only the original mesh's edges |
+
+Each level multiplies the face count by **4**: a 6-face Cube has 384 faces at level 3 and 24,576 at level 6.
+
+<Callout type="warning" title="High levels can freeze your computer">
+High levels eat RAM and video memory fast. Viewport 1–2 and Render 2–3 are enough for most objects.
+</Callout>
+
+<Callout type="note" title="Subdivision is not Shade Smooth">
+**Shade Smooth** only smooths the shading; shape and face count stay the same. **Subdivision** adds real faces and rounds the shape. You usually use both.
+</Callout>
+
+### Keeping edges crisp: support loops and creases
+
+Catmull-Clark rounds everything, so a Cube becomes almost a sphere. Two ways to keep corners:
+
+1. **Support loops**: add edge loops close to the edge you want sharp with <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>. The closer the loop, the sharper the corner. This is the most robust method and works in every package.
+2. **Edge Crease**: select edges, press <Kbd>Shift</Kbd> + <Kbd>E</Kbd> and drag or type a value from 0 to 1. A value of 1 makes the edge fully sharp. You can also set it in the **Mean Crease** field in **Sidebar ‣ Item ‣ Transform**.
+
+<Figure src="images/modeling_modifiers_generate_subdivision-surface_cube-with-edge-loops.png" caption="A level 2 Cube, then with 1 and 6 support loops." />
+
+<Figure src="images/modeling_modifiers_generate_subdivision-surface_withcrease.png" caption="Edge crease set in the Sidebar (Mean Crease field)." />
+
+This is why good topology (lesson L3.14) matters: an all-quad mesh with evenly flowing loops gives clean, predictable subdivision.
+
+<Callout type="tip" title="Broken shading after subdividing">
+If some areas look creased or pinched, normals are usually flipped. In Edit Mode press <Kbd>A</Kbd> then <Kbd>Shift</Kbd> + <Kbd>N</Kbd> (Recalculate Outside).
+</Callout>
+
+## Try it
+
+In the sandbox above:
+
+1. Drag **Levels** to 1, then 3, and watch the face count grow.
+2. Turn on **Shade Smooth**.
+3. Click **Support loops** until it says **far**, then **close**: the corners get crisper. The orange cage shows the base mesh is still just a box with a few extra loops.
+4. Turn off **Show cage** to see only the result.
+
+In Blender:
+
+5. New file, select the Cube, press <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>. Right-click ‣ **Shade Smooth**.
+6. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> over a vertical edge, <Kbd>LMB</Kbd>, slide the new loop close to the top face and <Kbd>LMB</Kbd>. The top rim is now much sharper than the bottom.
+7. Press <Kbd>2</Kbd> (edge select), orbit to look from below and select the 4 bottom edges (<Kbd>Shift</Kbd> + <Kbd>LMB</Kbd>). <Kbd>Shift</Kbd> + <Kbd>E</Kbd>, type <Kbd>1</Kbd>, <Kbd>Enter</Kbd>: the bottom rim is sharp too.
+8. <Kbd>Tab</Kbd> out. In the modifier set **Render** = 3.
+
+**Self-check:** the block has a flat top and bottom with crisp rims, while the vertical edges stay rounded.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+2">In Object Mode, which shortcut adds Subdivision Surface at level 2?</Question>
+  <Question kind="keys" answer="Shift+E">Which shortcut sets Edge Crease on the selected edges?</Question>
+  <Question kind="choice" answer="a">
+    How many faces does a 6-face Cube have at Levels 2?
+    <Option id="a">96</Option>
+    <Option id="b">24</Option>
+    <Option id="c">48</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    You want a crisper corner but still a smooth surface. What do you do?
+    <Option id="a">Drop Levels to 0</Option>
+    <Option id="b">Add a support loop close to that edge</Option>
+    <Option id="c">Switch to Shade Flat</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Subdivision Surface Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html): Use Limit Surface, UV Smooth, Boundary Smooth, Adaptive Subdivision (Cycles).
+- To sculpt on the subdivided mesh, use the **Multiresolution** modifier (covered in the Sculpt module).
+- Next lesson: **L4.3** Mirror.

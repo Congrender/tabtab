@@ -1,0 +1,112 @@
+---
+id: L4.10
+module: M4
+lang: vi
+title: "Curve Bézier: điểm, tay cầm, hình dạng"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 15 phút
+prerequisites: [L2.3, L3.1]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Curve ‣ Bézier, Bézier Circle, Path…" }
+  - { keys: "E", action: "Extrude: kéo thêm điểm từ đầu mút (Edit Mode)" }
+  - { keys: "Ctrl + RMB", action: "Đặt điểm mới tại vị trí chuột" }
+  - { keys: "V", action: "Đổi kiểu tay cầm: Automatic, Vector, Aligned, Free" }
+  - { keys: "Alt + C", action: "Đóng hoặc mở đường cong (Toggle Cyclic)" }
+  - { keys: "F", action: "Make Segment: nối hai điểm đầu mút" }
+  - { keys: "Alt + S", action: "Radius: độ to của ống tại điểm" }
+  - { keys: "Ctrl + T", action: "Tilt: xoay xoắn tại điểm" }
+manualRefs:
+  - modeling/curves/introduction.html
+  - modeling/curves/structure.html
+  - modeling/curves/primitives.html
+  - modeling/curves/editing/curve.html
+  - modeling/curves/editing/control_points.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Vẽ và chỉnh **đường cong Bézier**: thêm điểm, kéo tay cầm, đổi kiểu tay cầm, đóng kín đường. Đây là nền tảng cho ống, dây điện, logo và chữ 3D ở các bài sau.
+
+## Xem
+
+<Figure src="images/modeling_curves_structure_control-points-handles.png" caption="Đường Bézier trong Edit Mode: điểm điều khiển nằm giữa, hai tay cầm hai bên, mũi tên là hướng normal của đường." />
+
+## Hiểu
+
+**Curve** là một loại đối tượng khác với mesh. Thay vì lưu từng đỉnh, Blender lưu vài **điểm điều khiển** và tính đường cong mượt giữa chúng. Ít dữ liệu, dễ sửa, luôn mượt. Mỗi đối tượng Curve có thể chứa nhiều **spline** (đường con), giống một mesh có nhiều mảnh rời.
+
+| Kiểu spline | Đặc điểm |
+| --- | --- |
+| **Bézier** | Điểm + 2 tay cầm. Trực quan nhất, đi qua đúng các điểm bạn đặt. Dùng cho logo, chữ, đường đi |
+| **NURBS** | Chỉ có điểm, mỗi điểm có **Weight**. Biểu diễn hình chính xác (ví dụ vòng tròn thật) |
+| **Poly** | Nối thẳng giữa các điểm, không nội suy. Thường có khi chuyển mesh thành curve |
+
+### Thêm curve
+
+<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Curve**: **Bézier** (đường hở 2 điểm), **Bézier Circle** (vòng kín 4 điểm), **NURBS Curve**, **NURBS Circle**, **Path** (đường NURBS 5 điểm thẳng hàng, hay dùng làm đường bay camera).
+
+### Sửa trong Edit Mode
+
+Bạn chọn và <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> điểm và tay cầm như đỉnh mesh. Xoay hoặc co giãn một điểm sẽ xoay, co giãn cặp tay cầm của nó.
+
+| Phím | Tác dụng |
+| --- | --- |
+| <Kbd>E</Kbd> | Kéo thêm điểm mới từ điểm đầu mút đang chọn |
+| <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> | Đặt điểm mới ngay chỗ chuột |
+| <Kbd>F</Kbd> | Nối hai điểm đầu mút bằng một đoạn mới |
+| <Kbd>Alt</Kbd> + <Kbd>C</Kbd> | Đóng kín hoặc mở đường (Cyclic) |
+| <Kbd>X</Kbd> | Xóa điểm (**Vertices**) hoặc đoạn (**Segments**) |
+| <Kbd>Alt</Kbd> + <Kbd>S</Kbd> | **Radius**: độ to của ống tại điểm (dùng ở bài sau) |
+| <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd> | **Tilt**: xoay xoắn đường tại điểm |
+| **Segments ‣ Subdivide** | Chia đoạn đang chọn để thêm điểm ở giữa |
+
+### Bốn kiểu tay cầm (<Kbd>V</Kbd>)
+
+<Figure src="images/modeling_curves_structure_bezier-handle-types.png" caption="Các kiểu tay cầm Bézier." />
+
+| Kiểu | Hành vi | Dùng cho |
+| --- | --- | --- |
+| **Automatic** | Blender tự đặt hướng và độ dài cho đường mượt nhất. Kéo tay cầm thì nó chuyển thành Aligned | Phác nhanh |
+| **Vector** | Tay cầm chĩa thẳng vào điểm kế bên: đoạn thẳng, góc nhọn. Kéo thì chuyển thành Free | Góc nhọn, cạnh thẳng |
+| **Aligned** | Hai tay cầm luôn thẳng hàng: đường mượt liên tục | Đường cong mềm có chủ ý |
+| **Free** | Hai tay cầm độc lập | Chỗ gãy khúc có cong |
+
+<Callout type="tip" title="Curve 2D hay 3D">
+Bézier Circle và Bézier Curve mặc định là 2D: điểm chỉ chạy trong mặt phẳng XY cục bộ. Muốn đường uốn lượn trong không gian (dây điện, đường ray) thì đặt **Properties ‣ Data ‣ Shape** sang **3D**.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube. <Kbd>Numpad7</Kbd> (nhìn từ trên). <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Curve ‣ Bézier**.
+2. <Kbd>Tab</Kbd>. Chọn điểm bên phải (bấm vào chấm giữa), <Kbd>E</Kbd> kéo sang phải và lên trên, <Kbd>LMB</Kbd>. Lặp lại 2 lần để có đường hình chữ S dài.
+3. Giữ <Kbd>Ctrl</Kbd> và bấm <Kbd>RMB</Kbd> ở vài chỗ trống: đường tự kéo tới điểm mới.
+4. Chọn một điểm ở giữa, <Kbd>V</Kbd> ‣ **Vector**: chỗ đó thành góc nhọn. <Kbd>V</Kbd> ‣ **Automatic** để mượt lại.
+5. Chọn một tay cầm (chấm ở đầu) và <Kbd>G</Kbd>: đường cong uốn theo. Chọn cả điểm và <Kbd>S</Kbd>: tay cầm dài ra, đường cong phình hơn.
+6. <Kbd>A</Kbd>, <Kbd>Alt</Kbd> + <Kbd>C</Kbd>: đường khép kín thành vòng. Bấm lại để mở.
+7. <Kbd>Tab</Kbd> ra. Thêm **Bézier Circle**, <Kbd>Tab</Kbd>, chọn điểm trên cùng và <Kbd>G</Kbd> <Kbd>Y</Kbd> kéo xuống, đổi tay cầm điểm dưới cùng sang **Vector**: bạn được hình trái tim.
+
+**Tự kiểm tra:** có một đường chữ S mượt có một góc nhọn tùy ý, và một trái tim kín từ Bézier Circle.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="V">Phím nào mở menu đổi kiểu tay cầm Bézier?</Question>
+  <Question kind="keys" answer="Alt+C">Phím nào đóng kín hoặc mở một đường cong?</Question>
+  <Question kind="choice" answer="b">
+    Kiểu tay cầm nào cho đoạn thẳng và góc nhọn?
+    <Option id="a">Automatic</Option>
+    <Option id="b">Vector</Option>
+    <Option id="c">Aligned</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Curves: Introduction](https://docs.blender.org/manual/en/latest/modeling/curves/introduction.html)
+- [Curve Structure](https://docs.blender.org/manual/en/latest/modeling/curves/structure.html): spline, handle types, NURBS weight.
+- [Curve Editing](https://docs.blender.org/manual/en/latest/modeling/curves/editing/curve.html) và [Control Points](https://docs.blender.org/manual/en/latest/modeling/curves/editing/control_points.html)
+- Blender cũng có loại đối tượng **Curves** mới (dùng cho tóc, lông) với bộ công cụ riêng; manual cho biết các curve cũ sẽ dần chuyển sang hệ này.
+- Bài tiếp theo: **L4.11** Curve thành ống và Curve modifier.

@@ -1,0 +1,111 @@
+---
+id: L4.11
+module: M4
+lang: vi
+title: "Curve thành ống và Curve modifier"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 15 phút
+prerequisites: [L4.10, L4.1]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Alt + S", action: "Radius: ống to nhỏ tại từng điểm (Edit Mode)" }
+  - { keys: "Ctrl + T", action: "Tilt: xoay dải ruy băng tại điểm" }
+  - { keys: "Shift + S", action: "Snap: đặt Origin hai vật trùng nhau" }
+manualRefs:
+  - modeling/curves/properties/geometry.html
+  - modeling/modifiers/deform/curve.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biến một đường cong thành **dải ruy băng** hoặc **ống tròn** (dây điện, ống nước, khung tranh), rồi dùng **Curve modifier** để uốn một vật mesh chạy dọc theo đường cong.
+
+## Xem
+
+<Figure src="images/modeling_curves_properties_geometry_intro.png" caption="Cùng một đường cong: chưa có hình (vạch cam), có Offset và Extrude (dải xanh), có thêm Bevel (ống xám)." />
+
+## Hiểu
+
+### Bảng Geometry của curve
+
+Chọn curve, mở **Properties ‣ Data** (biểu tượng đường cong) ‣ **Geometry**.
+
+| Tùy chọn | Tác dụng |
+| --- | --- |
+| **Offset** | Dời đường theo hướng normal của nó |
+| **Extrude** | Kéo đường sang hai bên thành **dải ruy băng** |
+| **Bevel ‣ Round ‣ Depth** | Bán kính mặt cắt tròn: đường thành **ống** |
+| **Bevel ‣ Resolution** | Số đỉnh của mặt cắt. Thấp thì ống có cạnh, cao thì tròn |
+| **Fill Caps** | Bịt kín hai đầu ống |
+| **Bevel ‣ Object** | Dùng một curve khác làm **mặt cắt** (phẳng trong mặt XY của nó). Ví dụ khung tranh, gờ tường |
+| **Bevel ‣ Profile** | Vẽ một phần tư mặt cắt bằng widget, không cần curve riêng |
+| **Taper Object** | Một curve khác điều khiển độ to nhỏ dọc chiều dài |
+| **Start & End Mapping ‣ Factor Start/End** | Chỉ tạo ống trên một đoạn của đường, ví dụ 0 tới 0.5. Animate được: ống "mọc" dần |
+
+Độ to tại từng điểm còn chỉnh được bằng **Radius** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>), độ xoay dải bằng **Tilt** (<Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>).
+
+<BeforeAfter
+  before="images/modeling_curves_properties_geometry_bevel-depth.png"
+  after="images/modeling_curves_properties_geometry_bevel.png"
+  caption="Cùng một đường cong: Bevel Depth nhỏ (Trước) và lớn (Sau)." />
+
+### Curve modifier: uốn mesh theo đường
+
+**Curve modifier** (nhóm Deform) uốn một vật mesh dọc theo đối tượng curve, như toa tàu chạy trên ray. Vật chạy theo trục chính (**Deformation Axis**, mặc định X): dời vật theo X là nó trượt dọc đường cong.
+
+<Callout type="warning" title="Ba điều kiện để Curve modifier chạy đúng">
+1. Modifier tính trong **không gian thế giới**: đặt Origin của mesh **trùng** Origin của curve (dùng <Kbd>Shift</Kbd> + <Kbd>S</Kbd>).
+2. Origin của mesh nên ở **giữa** hình (Object ‣ Set Origin ‣ Origin to Geometry).
+3. Mesh cần **nhiều vòng cạnh** dọc trục X để uốn mượt.
+</Callout>
+
+<Figure src="images/modeling_modifiers_deform_curve_example-monkeyoncurve2.png" caption="Đầu khỉ Suzanne biến dạng khi trượt dọc đường cong nhờ Curve modifier." />
+
+<Callout type="tip" title="Nhiều bản sao dọc đường cong">
+Muốn rải nhiều vật dọc đường (hạt cườm, mắt xích): dùng **Array** với **Shape = Curve** (bài L4.6). Muốn một vật dài uốn theo đường (rắn, ống mềm): dùng Curve modifier.
+</Callout>
+
+## Làm thử
+
+### Dây cáp
+
+1. File mới, xóa Cube. Thêm **Curve ‣ Bézier**. **Data ‣ Shape** = **3D**.
+2. <Kbd>Tab</Kbd>, dùng <Kbd>E</Kbd> kéo thêm vài điểm, nâng một điểm lên bằng <Kbd>G</Kbd> <Kbd>Z</Kbd> để dây võng trong không gian.
+3. **Data ‣ Geometry ‣ Bevel**: **Round**, **Depth** = 0.05 m, **Resolution** = 4, bật **Fill Caps**.
+4. Chọn một điểm giữa, <Kbd>Alt</Kbd> + <Kbd>S</Kbd> kéo cho dây phình to ở đó.
+5. Thử **Factor End** = 0.5: dây chỉ hiện nửa đầu. Trả về 1.
+
+### Con rắn bằng Curve modifier
+
+6. <Kbd>Tab</Kbd> ra. Thêm **Cube** ở gốc (0, 0, 0), **Dimensions** = 2, 0.2, 0.2 m, <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+7. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> rê lên một cạnh **dài**, lăn chuột tới khoảng 30 vòng, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>. <Kbd>Tab</Kbd> ra.
+8. **Add Modifier ‣ Deform ‣ Curve**, chọn đường dây cáp ở ô **Curve Object**. Khối uốn theo dây.
+9. <Kbd>G</Kbd> <Kbd>X</Kbd> và rê chuột: khối trượt dọc đường cong như rắn bò. Nếu khối lệch hẳn khỏi đường, kiểm tra Origin hai vật đã trùng nhau chưa.
+
+**Tự kiểm tra:** có một dây cáp tròn, kín hai đầu, phình ở giữa; khối dài uốn và trượt theo đường cong.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Thông số nào biến đường cong thành ống tròn?
+    <Option id="a">Bevel ‣ Round ‣ Depth</Option>
+    <Option id="b">Offset</Option>
+    <Option id="c">Taper Radius</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+S">Phím nào chỉnh độ to của ống tại điểm đang chọn?</Question>
+  <Question kind="choice" answer="c">
+    Khối gắn Curve modifier nằm lệch xa đường cong. Kiểm tra gì trước?
+    <Option id="a">Resolution của curve</Option>
+    <Option id="b">Fill Caps</Option>
+    <Option id="c">Origin của mesh và curve có trùng nhau không</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Curve Geometry](https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html): Taper Object, Taper Radius, Bevel Profile, Map Taper.
+- [Curve Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/curve.html)
+- Bài tiếp theo: **L4.12** Chữ 3D.

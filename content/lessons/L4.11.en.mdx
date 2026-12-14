@@ -1,0 +1,111 @@
+---
+id: L4.11
+module: M4
+lang: en
+title: "Curves as tubes and the Curve modifier"
+blenderVersion: "5.3"
+level: Basic
+duration: 15 min
+prerequisites: [L4.10, L4.1]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Alt + S", action: "Radius: tube thickness per point (Edit Mode)" }
+  - { keys: "Ctrl + T", action: "Tilt: rotate the ribbon at a point" }
+  - { keys: "Shift + S", action: "Snap: line up the two objects' Origins" }
+manualRefs:
+  - modeling/curves/properties/geometry.html
+  - modeling/modifiers/deform/curve.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Turn a curve into a **ribbon** or a **round tube** (cables, pipes, picture frames), then use the **Curve modifier** to bend a mesh object along a curve.
+
+## Watch
+
+<Figure src="images/modeling_curves_properties_geometry_intro.png" caption="The same curve: no geometry (orange line), with Offset and Extrude (blue ribbon), and with Bevel added (gray tube)." />
+
+## Understand
+
+### The curve's Geometry panel
+
+Select the curve and open **Properties ‣ Data** (curve icon) ‣ **Geometry**.
+
+| Option | Does |
+| --- | --- |
+| **Offset** | Moves the curve along its normals |
+| **Extrude** | Pushes the curve out to both sides into a **ribbon** |
+| **Bevel ‣ Round ‣ Depth** | Radius of a round cross section: the curve becomes a **tube** |
+| **Bevel ‣ Resolution** | Vertices in the cross section. Low = faceted, high = round |
+| **Fill Caps** | Close both ends of the tube |
+| **Bevel ‣ Object** | Use another curve as the **cross section** (flat in its XY plane). For frames, moldings |
+| **Bevel ‣ Profile** | Draw a quarter cross section in a widget, no extra curve needed |
+| **Taper Object** | Another curve controls the thickness along the length |
+| **Start & End Mapping ‣ Factor Start/End** | Build geometry on only part of the curve, e.g. 0 to 0.5. Animate it to make the tube "grow" |
+
+You can also set thickness per point with **Radius** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>) and rotate the ribbon with **Tilt** (<Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>).
+
+<BeforeAfter
+  before="images/modeling_curves_properties_geometry_bevel-depth.png"
+  after="images/modeling_curves_properties_geometry_bevel.png"
+  caption="The same curve: small Bevel Depth (Before) and large (After)." />
+
+### Curve modifier: bend a mesh along a curve
+
+The **Curve modifier** (Deform group) bends a mesh object along a curve object, like a train on rails. The object travels along its main axis (**Deformation Axis**, X by default): moving it along X slides it along the curve.
+
+<Callout type="warning" title="Three conditions for a correct Curve modifier">
+1. It works in **world space**: put the mesh's Origin **on** the curve's Origin (use <Kbd>Shift</Kbd> + <Kbd>S</Kbd>).
+2. The mesh's Origin should sit in the **middle** of its geometry (Object ‣ Set Origin ‣ Origin to Geometry).
+3. The mesh needs **plenty of edge loops** along X to bend smoothly.
+</Callout>
+
+<Figure src="images/modeling_modifiers_deform_curve_example-monkeyoncurve2.png" caption="Suzanne the monkey deforms as it slides along the curve with the Curve modifier." />
+
+<Callout type="tip" title="Many copies along a curve">
+To scatter many objects along a curve (beads, chain links), use **Array** with **Shape = Curve** (lesson L4.6). To bend one long object along a curve (a snake, a hose), use the Curve modifier.
+</Callout>
+
+## Try it
+
+### A cable
+
+1. New file, delete the Cube. Add **Curve ‣ Bézier**. **Data ‣ Shape** = **3D**.
+2. <Kbd>Tab</Kbd>, add a few points with <Kbd>E</Kbd> and raise one with <Kbd>G</Kbd> <Kbd>Z</Kbd> so the cable sags through space.
+3. **Data ‣ Geometry ‣ Bevel**: **Round**, **Depth** = 0.05 m, **Resolution** = 4, enable **Fill Caps**.
+4. Select a middle point, <Kbd>Alt</Kbd> + <Kbd>S</Kbd> and drag so the cable bulges there.
+5. Try **Factor End** = 0.5: only the first half shows. Set it back to 1.
+
+### A snake with the Curve modifier
+
+6. <Kbd>Tab</Kbd> out. Add a **Cube** at the origin (0, 0, 0), **Dimensions** = 2, 0.2, 0.2 m, <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+7. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> over a **long** edge, scroll to about 30 cuts, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>. <Kbd>Tab</Kbd> out.
+8. **Add Modifier ‣ Deform ‣ Curve** and pick the cable in **Curve Object**. The block bends along the cable.
+9. <Kbd>G</Kbd> <Kbd>X</Kbd> and move the mouse: the block slides along the curve like a crawling snake. If it sits far off the curve, check that the two Origins coincide.
+
+**Self-check:** you have a round cable with closed ends and a bulge in the middle; the long block bends and slides along the curve.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which setting turns a curve into a round tube?
+    <Option id="a">Bevel ‣ Round ‣ Depth</Option>
+    <Option id="b">Offset</Option>
+    <Option id="c">Taper Radius</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+S">Which key changes the tube thickness at the selected point?</Question>
+  <Question kind="choice" answer="c">
+    An object with a Curve modifier sits far away from the curve. What do you check first?
+    <Option id="a">The curve's Resolution</Option>
+    <Option id="b">Fill Caps</Option>
+    <Option id="c">Whether the mesh and curve Origins coincide</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Curve Geometry](https://docs.blender.org/manual/en/latest/modeling/curves/properties/geometry.html): Taper Object, Taper Radius, Bevel Profile, Map Taper.
+- [Curve Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/curve.html)
+- Next lesson: **L4.12** 3D text.

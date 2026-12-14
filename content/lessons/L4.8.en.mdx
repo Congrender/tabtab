@@ -1,0 +1,110 @@
+---
+id: L4.8
+module: M4
+lang: en
+title: "Screw and Simple Deform: lathe, bend, twist"
+blenderVersion: "5.3"
+level: Basic
+duration: 15 min
+prerequisites: [L4.1, L3.3, L3.5]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "E", action: "Extrude vertices to draw the profile (Edit Mode)" }
+  - { keys: "Ctrl + I", action: "Invert selection" }
+  - { keys: "Ctrl + R", action: "Loop Cut: add loops so bends stay smooth" }
+manualRefs:
+  - modeling/modifiers/generate/screw.html
+  - modeling/modifiers/deform/simple_deform.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Make round objects (vases, glasses, lamp stands) from a **profile** line with **Screw**, then **twist**, **bend** and **taper** shapes with **Simple Deform**.
+
+## Watch
+
+<Figure src="images/modeling_modifiers_deform_simple-deform_twist.png" caption="Simple Deform, Twist around X (180°) on 3D text." />
+
+<Figure src="images/modeling_modifiers_deform_simple-deform_bend.png" caption="Bend around Z (180°)." />
+
+## Understand
+
+### Screw: lathe a shape from a line
+
+Like a potter's wheel: you draw **half of the cross section**, and **Screw** spins it around an axis into a round solid. Add height per turn and you get springs and threads.
+
+| Option | Meaning |
+| --- | --- |
+| **Angle** | Rotation of one revolution. 360° = a full turn |
+| **Screw** | Height gained per revolution. 0 = lathe, above 0 = spring |
+| **Iterations** | Number of revolutions |
+| **Axis** | The (local) rotation axis, through the Origin |
+| **Steps Viewport / Render** | Steps per revolution. More = rounder |
+| **Merge** | Weld vertices lying on the axis to close the bottom or top |
+| **Smooth Shading** | Smooth-shade the result |
+
+<Figure src="images/modeling_modifiers_generate_screw_align.png" caption="Aligning the profile with the object's axes matters." />
+
+### Simple Deform: four quick deformations
+
+| Mode | Does | Setting |
+| --- | --- | --- |
+| **Twist** | Twists around the axis | Angle |
+| **Bend** | Bends | Angle |
+| **Taper** | Shrinks toward one end | Factor |
+| **Stretch** | Stretches and squeezes the middle | Factor |
+
+The deformation works in **local axes** and is measured from the **Origin**: vertices farther from the Origin deform more. You can use an **Empty** as a separate **Origin** (the Deform ‣ Origin field) to control it. **Limits** restricts the affected range along the axis.
+
+<Callout type="warning" title="You need enough edge loops">
+Simple Deform only moves existing vertices; it adds none. Twisting an 8-vertex box gives a lumpy mess. Add plenty of edge loops with <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> (scroll to add more cuts) before bending or twisting.
+</Callout>
+
+## Try it
+
+### A vase with Screw
+
+1. New file, delete the Cube. Add a **Plane**. <Kbd>Tab</Kbd>, press <Kbd>1</Kbd>, select the 2 vertices of the **right** edge (positive X). <Kbd>Ctrl</Kbd> + <Kbd>I</Kbd>, <Kbd>X</Kbd> ‣ **Vertices**. One edge remains.
+2. <Kbd>A</Kbd>, <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd> <Kbd>Enter</Kbd>: the edge stands upright, 1 m from the Z axis. <Kbd>Numpad1</Kbd>.
+3. Select the top vertex, <Kbd>E</Kbd> and drag up and slightly inward for the neck; repeat a few times for a flared lip. Select the bottom vertex, <Kbd>E</Kbd> <Kbd>X</Kbd> and drag in to the center axis (X = 0) for the base.
+4. <Kbd>Tab</Kbd> out. **Add Modifier ‣ Generate ‣ Screw**. **Axis** = Z, **Angle** = 360°, **Screw** = 0. Enable **Merge** to close the base and **Smooth Shading**. Set **Steps Viewport** = 32.
+5. Add **Solidify** (Thickness 0.05 m), then <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>. <Kbd>Tab</Kbd> in and move profile vertices: the whole vase reshapes.
+
+### A twisted column with Simple Deform
+
+6. Add a **Cube**, **Dimensions** = 0.5, 0.5, 3 m, <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**. <Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd> <Kbd>Enter</Kbd> to move it aside.
+7. <Kbd>Tab</Kbd>, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> over a vertical edge, scroll to about 20 cuts, <Kbd>LMB</Kbd>, <Kbd>RMB</Kbd>. <Kbd>Tab</Kbd> out.
+8. **Add Modifier ‣ Deform ‣ Simple Deform**. **Twist**, **Axis** = Z, **Angle** = 180°. The column twists evenly.
+9. Switch to **Taper**, **Factor** = 0.5: a tapering tower. Switch to **Bend**, **Axis** = X, **Angle** = 90°: the column arcs like a rainbow. Go back to Twist.
+
+**Self-check:** you have a round vase with a closed base and thick walls, plus a smoothly twisted column; editing the profile reshapes the vase instantly.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    To make Screw produce a spring instead of a lathed shape, what do you change?
+    <Option id="a">Raise Steps Viewport</Option>
+    <Option id="b">Set Screw above 0 and raise Iterations</Option>
+    <Option id="c">Enable Merge</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Twisting an 8-vertex box with Simple Deform looks lumpy. Fix?
+    <Option id="a">Add many edge loops along the twist axis</Option>
+    <Option id="b">Raise Angle to 720°</Option>
+    <Option id="c">Switch to Shade Flat</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Where does Simple Deform measure its deformation from?
+    <Option id="a">The 3D Cursor</Option>
+    <Option id="b">The world origin</Option>
+    <Option id="c">The object's Origin (or an Empty set as Origin)</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Screw Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/screw.html)
+- [Simple Deform Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/deform/simple_deform.html): detailed pictures of how to pick axes for Bend.
+- Next lesson: **L4.9** Weld and normals.

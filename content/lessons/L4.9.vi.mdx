@@ -1,0 +1,108 @@
+---
+id: L4.9
+module: M4
+lang: vi
+title: "Weld và pháp tuyến: bóng đổ sạch"
+blenderVersion: "5.3"
+level: Cơ bản
+duration: 12 phút
+prerequisites: [L4.5, L3.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "M", action: "Merge đỉnh trong Edit Mode (cách phá hủy, để so sánh)" }
+  - { keys: "Shift + N", action: "Recalculate Outside" }
+manualRefs:
+  - modeling/modifiers/generate/weld.html
+  - modeling/modifiers/normals/smooth_by_angle.html
+  - modeling/modifiers/normals/weighted_normal.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dọn lưới có đỉnh trùng bằng **Weld**, và làm bóng đổ của vật cứng sạch sẽ bằng hai modifier nhóm Normals: **Smooth by Angle** và **Weighted Normal**.
+
+## Xem
+
+<Figure src="images/modeling_modifiers_modify_weighted-normal_panel.png" caption="Bảng modifier Weighted Normal." />
+
+## Hiểu
+
+### Weld: hàn đỉnh trùng nhau
+
+Lưới tải từ mạng, lưới xuất từ phần mềm khác hoặc sau khi tách mặt thường có **đỉnh trùng**: hai đỉnh nằm cùng chỗ nhưng không nối nhau. Hậu quả: thấy đường nứt khi Shade Smooth, Subdivision tách rời, Solidify hở.
+
+**Weld** gom các đỉnh nằm gần nhau hơn **Distance** thành một, mà không đụng tới lưới gốc.
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Mode: All** | Hàn mọi đỉnh, kể cả giữa các mảnh rời |
+| **Mode: Connected** | Chỉ hàn đỉnh thuộc cùng một mảnh liền, không ghép các mảnh rời vào nhau |
+| **Distance** | Khoảng cách tối đa để hai đỉnh được hàn |
+
+Weld cũng rất hợp đặt **sau Array** để nối các bản sao thành một khối liền.
+
+### Smooth by Angle
+
+Đây chính là modifier mà **Shade Auto Smooth** tự thêm vào (bài L3.10). Cạnh nào có góc giữa hai mặt nhỏ hơn **Angle** thì bóng mượt, lớn hơn thì gãy sắc. **Ignore Sharpness** bỏ qua cả cạnh đã Mark Sharp. Nó là một geometry nodes asset trong thư viện **Essentials** đi kèm Blender, nên khi xem stack bạn sẽ thấy nó giống một modifier Geometry Nodes.
+
+### Weighted Normal
+
+Ở vật cứng có mặt lớn phẳng và mặt vát nhỏ, Shade Smooth thường làm mặt lớn bị **loang bóng**. **Weighted Normal** tính lại normal sao cho **mặt lớn được ưu tiên**: mặt lớn phẳng lì, mặt vát nhỏ chịu phần chuyển bóng.
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Weighting Mode** | **Face Area** (mặt lớn nặng ký hơn), **Corner Angle**, hoặc cả hai |
+| **Weight** | 50 = đều nhau. Lớn hơn 50 thì mặt lớn càng được ưu tiên |
+| **Keep Sharp** | Giữ các cạnh đã Mark Sharp |
+| **Face Influence** | Dùng độ mạnh mặt (Face Strength) mà Bevel đặt cho |
+
+<Callout type="tip" title="Thứ tự stack cho vật cứng">
+Một stack phổ biến: **Mirror → Boolean → Bevel → Weighted Normal**, với Smooth by Angle (nếu có) ghim ở cuối. Normals luôn để sau cùng, vì mọi modifier phía trên đều làm đổi hình.
+</Callout>
+
+## Làm thử
+
+### Weld
+
+1. File mới, chọn Cube, <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>, chuột phải ‣ **Shade Smooth**. Bật **Overlays ‣ Statistics**.
+2. <Kbd>Tab</Kbd>, <Kbd>A</Kbd>, **Mesh ‣ Split ‣ Faces by Edges**. <Kbd>Tab</Kbd> ra: khối vỡ thành 6 mảnh mượt rời nhau (thống kê lưới gốc lên 24 đỉnh).
+3. **Add Modifier ‣ Generate ‣ Weld**, kéo nó lên **đầu** stack. Khối liền lại. Thử Mode **Connected**: lại vỡ, vì 6 mặt giờ là 6 mảnh rời. Trả về **All**.
+
+### Weighted Normal
+
+4. Thêm một **Cylinder** ở chỗ khác (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd>). Thêm **Bevel**, **Width** = 0.05 m, **Segments** = 2, **Limit Method** = **Angle**. Chuột phải ‣ **Shade Smooth**: nắp tròn bị loang bóng xám.
+5. **Add Modifier ‣ Normals ‣ Weighted Normal**, đặt **dưới** Bevel. **Weighting Mode** = **Face Area**. Nắp phẳng lại, chỉ mép vát chuyển bóng.
+6. Tắt bật nút Realtime của Weighted Normal để so sánh.
+
+**Tự kiểm tra:** Cube liền khối dù lưới gốc vỡ; nắp Cylinder phẳng bóng, mép vát mượt.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Mảnh lưới tải về bị lộ đường nứt khi Shade Smooth dù nhìn như liền. Modifier nào sửa không phá hủy?
+    <Option id="a">Smooth by Angle</Option>
+    <Option id="b">Weld</Option>
+    <Option id="c">Solidify</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Weighted Normal với Weighting Mode = Face Area làm gì?
+    <Option id="a">Cho mặt lớn quyết định hướng normal, nên mặt lớn phẳng bóng</Option>
+    <Option id="b">Xóa các mặt nhỏ</Option>
+    <Option id="c">Lật normal vào trong</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Lệnh nào tự thêm modifier Smooth by Angle?
+    <Option id="a">Shade Flat</Option>
+    <Option id="b">Recalculate Outside</Option>
+    <Option id="c">Shade Auto Smooth</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Weld Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/weld.html)
+- [Smooth by Angle Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/normals/smooth_by_angle.html)
+- [Weighted Normal Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/normals/weighted_normal.html)
+- Bài tiếp theo: **L4.10** Curve Bézier.

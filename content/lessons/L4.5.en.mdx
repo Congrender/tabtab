@@ -1,0 +1,102 @@
+---
+id: L4.5
+module: M4
+lang: en
+title: "Bevel modifier: non-destructive bevels"
+blenderVersion: "5.3"
+level: Basic
+duration: 12 min
+prerequisites: [L4.1, L3.6, L2.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + A", action: "Apply Scale before beveling (Viewport)" }
+  - { keys: "Ctrl + B", action: "Bevel in Edit Mode (destructive, for comparison)" }
+  - { keys: "N", action: "Sidebar: see an edge's Bevel Weight (Edit Mode)" }
+manualRefs:
+  - modeling/modifiers/generate/bevel.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Bevel every hard edge of a hard-surface object with the **Bevel modifier**, choose which edges get beveled with **Limit Method**, and make the object catch light like a real one.
+
+## Watch
+
+<BeforeAfter
+  before="images/modeling_modifiers_generate_bevel_square-not.png"
+  after="images/modeling_modifiers_generate_bevel_square.png"
+  caption="Side view of a box: before and after the Bevel modifier." />
+
+## Understand
+
+Real-world edges are never perfectly sharp. A small bevel catches light and makes an object look far more real. In lesson L3.6 you beveled with <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> in Edit Mode: fast but destructive. The **Bevel modifier** does the same job and stays editable.
+
+| Option | Meaning |
+| --- | --- |
+| **Affect: Edges / Vertices** | Bevel edges, or only around vertices |
+| **Width Type** | How Width is read: **Offset** (distance from the original edge), Width, Depth, **Percent**, Absolute |
+| **Width** | Bevel size |
+| **Segments** | Edge loops across the bevel. 1 = flat chamfer, 3 or more = rounded |
+| **Limit Method** | Which edges get beveled (see below) |
+| **Profile ‣ Shape** | From concave to convex. Works when Segments is 2 or more |
+| **Geometry ‣ Clamp Overlap** | Limit the width so bevels don't overlap |
+| **Shading ‣ Harden Normals** | Keep surrounding flat faces flat; only bevel faces shade smoothly |
+
+<Figure src="images/modeling_modifiers_generate_bevel_cubes.png" caption="Three boxes with Width 0.1, 0.3 and 0.5." />
+
+### Limit Method: which edges get beveled
+
+| Limit Method | Use when |
+| --- | --- |
+| **None** | Bevel every edge |
+| **Angle** | Only edges sharper than the set angle. Fits most hard-surface objects: edges on smooth curved areas are left alone |
+| **Weight** | Only edges with a **Bevel Weight** above 0. Set it in Edit Mode: select edges, **Edge ‣ Edge Bevel Weight** and type a value, or use the **Mean Bevel Weight** field in **Sidebar ‣ Item ‣ Transform** |
+| **Vertex Group** | Only edges whose two vertices are both in the vertex group |
+
+<Callout type="warning" title="Uneven, distorted bevels">
+Bevel measures Width in local size. If the object is scaled unevenly the bevel gets distorted. This is the story from lesson L2.10: <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale** first.
+</Callout>
+
+<Callout type="tip" title="Bevel + Shade Auto Smooth">
+For hard-surface objects, combine **Bevel** (Segments 2–3) with **Shade Auto Smooth**. Also enable **Harden Normals** so large flat faces don't get blotchy shading.
+</Callout>
+
+## Try it
+
+1. New file, select the Cube. In the Sidebar (<Kbd>N</Kbd>) set **Dimensions** = 2, 1, 0.5 m. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+2. **Add Modifier ‣ Generate ‣ Bevel**. Set **Width** = 0.05 m, **Segments** = 3. Every edge is gently rounded.
+3. Try Width = 0.5 m and toggle **Clamp Overlap**: with it off, bevels overlap and break. Set it back to 0.05 m.
+4. Right-click ‣ **Shade Auto Smooth**. In Bevel enable **Shading ‣ Harden Normals**.
+5. Switch **Limit Method** to **Weight**: all bevels disappear.
+6. <Kbd>Tab</Kbd>, press <Kbd>2</Kbd>, select the 4 edges of the top face. **Edge ‣ Edge Bevel Weight**, type <Kbd>1</Kbd> <Kbd>Enter</Kbd>. <Kbd>Tab</Kbd> out: only the top rim is beveled.
+
+**Self-check:** only the 4 top edges are rounded; the large faces are flat with clean shading.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which Limit Method bevels only sharp edges and skips edges on smooth curved areas?
+    <Option id="a">None</Option>
+    <Option id="b">Angle</Option>
+    <Option id="c">Vertex Group</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Profile Shape does nothing. Why?
+    <Option id="a">Segments is 1</Option>
+    <Option id="b">Width is too small</Option>
+    <Option id="c">Scale isn't applied</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    The bevel is wide in some places and narrow in others even though Width is one number. Fix?
+    <Option id="a">Raise Segments</Option>
+    <Option id="b">Set Width Type to Percent</Option>
+    <Option id="c">Apply the object's Scale</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Bevel Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html): Custom Profile, Miter Inner/Outer, Intersections, Mark Seams/Sharp, Face Strength.
+- Next lesson: **L4.6** Array.

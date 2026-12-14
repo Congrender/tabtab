@@ -1,0 +1,109 @@
+---
+id: L4.6
+module: M4
+lang: en
+title: "Array: copies in rows and circles"
+blenderVersion: "5.3"
+level: Basic
+duration: 14 min
+prerequisites: [L4.1, L2.10]
+tracks: [modeling, archviz, procedural]
+shortcuts:
+  - { keys: "Ctrl + A", action: "Apply Scale before using Array (Viewport)" }
+  - { keys: "Shift + A", action: "Add a modifier with the mouse over the Modifiers tab" }
+manualRefs:
+  - modeling/modifiers/generate/array.html
+  - modeling/modifiers/generate/array_legacy.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **Array** modifier to repeat one part into a fence, stairs, a row of columns or a ring of chairs around a table, changing the count with a single number.
+
+## Watch
+
+<Figure src="images/modeling_modifiers_generate_array_example-mechanical-chain.png" caption="Example: a mechanical chain built from one repeated link with Array." />
+
+## Understand
+
+**Array** makes copies of the geometry and arranges them in a pattern. Blender 5.3 has a new Array modifier with four arrangements (**Shape**):
+
+| Shape | Arranges copies | Examples |
+| --- | --- | --- |
+| **Line** | Along a straight line | Fences, stairs, rows of lights |
+| **Circle** | Around a circle or arc | Chairs around a table, wheel spokes, petals |
+| **Curve** | Along a Curve object | Chains, rails, beads |
+| **Transform** | Each copy moved, rotated, scaled a bit more | Spiral stairs, shrinking stacks |
+
+### Line
+
+- **Offset Method**: **Relative** (spacing based on the object's bounding box: 1 = each copy touches the previous one), **Offset** (a fixed distance in meters), **Endpoint** (spread evenly between a start and end point).
+- **Count**: number of copies.
+
+### Circle
+
+- **Count** or **Angular Distance**: number of copies, or the angle between two copies.
+- **Radius**: circle radius. **Central Axis**: the circle's up axis.
+- **Circle Segment**: **Full** (all 360°) or **Arc** (part of a circle, set with **Sweep Angle**).
+- **Align Rotation**: rotate each copy to follow the circle, like chairs always facing the table.
+
+### Shared options
+
+- **Randomize**: random offset, rotation and scale per copy. Change **Seed** for a different random pattern. Great for rocks, plants, worn bricks.
+- **Realize Instances**: turn the copies into real mesh. Needed for **Merge** (welding overlapping vertices between copies) or for a Boolean after it.
+
+<Callout type="note" title="Note for Blender 5.2 LTS">
+5.2 uses the older Array modifier, still available in 5.3 as **Array (Legacy)**: choose a **Fit Type** (Fixed Count, Fit Length, Fit Curve), **Relative Offset**, **Constant Offset** and **Object Offset**. For a circular array in the old version: put the Origin at the center, add an **Empty** there, pick it as Object Offset and rotate the Empty by 360° divided by the count.
+</Callout>
+
+<Callout type="tip" title="Origin and Scale decide the spacing">
+Relative spacing follows the object's size, and Circle rotates around the Origin. Apply Scale (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd>) and place the Origin correctly before adding Array.
+</Callout>
+
+## Try it
+
+### A fence
+
+1. New file, select the Cube. Sidebar (<Kbd>N</Kbd>): **Dimensions** = 0.1, 0.1, 1 m. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+2. **Add Modifier ‣ Generate ‣ Array**. **Shape** = **Line**, **Offset Method** = **Relative**.
+3. Set **Count** = 10. Set the X offset factor to about 3: posts are spaced three widths apart.
+4. Open **Randomize** and raise **Rotation** a little: the fence looks older and more natural. Change **Seed** a few times.
+
+### Chairs around a table
+
+5. Add a new **Cube** as a chair, **Dimensions** = 0.4, 0.4, 0.4 m, <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**. Set its **Location** = 0, 0, 0.2 m.
+6. **Add Modifier ‣ Generate ‣ Array**, **Shape** = **Circle**. **Count** = 6, **Radius** = 1.2 m, **Central Axis** = Z.
+7. Enable **Align Rotation**: every chair turns to follow the circle.
+8. Add a **Cylinder** in the middle as the table. Change **Count** to 8: the ring spreads out evenly by itself.
+
+**Self-check:** there are only 2 real objects (a post and a chair), yet you see 10 fence posts and 8 chairs in a ring around the table.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    With Shape Line, Offset Method = Relative, what does an X offset factor of 1 mean?
+    <Option id="a">Copies are exactly 1 meter apart</Option>
+    <Option id="b">Each copy moves by one object width, so copies touch</Option>
+    <Option id="c">There is only 1 copy</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    To weld overlapping vertices between copies with Merge, what must be on?
+    <Option id="a">Align Rotation</Option>
+    <Option id="b">Randomize</Option>
+    <Option id="c">Realize Instances</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which Shape fits 12 wheel spokes best?
+    <Option id="a">Circle</Option>
+    <Option id="b">Line</Option>
+    <Option id="c">Curve</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Array Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/array.html): Curve, Transform, Randomize, Merge.
+- [Array (Legacy) Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/array_legacy.html): the older version used in 5.2 LTS and old files.
+- Next lesson: **L4.7** Boolean.
