@@ -1,0 +1,94 @@
+---
+id: L8.3
+module: M8
+lang: en
+title: "Editing keys in the Timeline, and Markers"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L8.2]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "G", action: "Move the selected keyframes (or markers) in time" }
+  - { keys: "S", action: "Scale keyframe spacing around the Playhead" }
+  - { keys: "M", action: "Add a marker on the current frame" }
+  - { keys: "F2", action: "Rename a marker" }
+  - { keys: "Ctrl + B", action: "Bind the selected camera to a marker (camera switch)" }
+  - { keys: "Home", action: "Zoom to show all keyframes" }
+manualRefs:
+  - editors/timeline.html
+  - animation/markers.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Adjust the **timing** of an animation right in the Timeline: move, duplicate and scale keyframes; use **Markers** to label events and **switch cameras** mid-shot.
+
+## Watch
+
+<Figure src="images/editors_graph-editor_introduction_markers.png" caption="Markers at the bottom of an animation editor: Start, Walk and a camera-bound marker." />
+
+## Understand
+
+### Selecting and editing keys in the Timeline
+
+By default the Timeline only shows keys of the **selected objects** (turn off **View ‣ Only Show Selected** to see all).
+
+| Action | How |
+| --- | --- |
+| Select | <Kbd>LMB</Kbd> a diamond. <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> to add/remove. Drag a box to select many |
+| Move in time | Drag a diamond, or <Kbd>G</Kbd>, move the mouse, <Kbd>LMB</Kbd> to confirm, <Kbd>RMB</Kbd> to cancel |
+| Scale timing | <Kbd>S</Kbd>: spacing between keys scales around the **Playhead** |
+| Duplicate | <Kbd>Shift</Kbd> + <Kbd>D</Kbd>, then move to a new frame |
+| Delete | <Kbd>X</Kbd> |
+| See everything | <Kbd>Home</Kbd> |
+
+**Timing tip:** for the same motion, keys close together are fast, keys far apart are slow. To make a whole section twice as slow: put the Playhead on the first frame, select all, <Kbd>S</Kbd> and type `2`.
+
+### Markers: labeling events
+
+A **marker** is a label on a frame (always a whole number): "start walking", "door opens", "cut". Markers show in every animation editor (Timeline, Dope Sheet, Graph Editor, NLA, Sequencer), and their name appears in the Viewport corner on that frame.
+
+- <Kbd>M</Kbd>: add a marker on the current frame (mouse over the Timeline).
+- <Kbd>F2</Kbd>: rename. <Kbd>G</Kbd>: move. <Kbd>Shift</Kbd> + <Kbd>D</Kbd>: duplicate. <Kbd>X</Kbd>: delete.
+- **Marker ‣ Jump to Next/Previous Marker**: hop between markers.
+- In the Dope Sheet you can snap keys to the nearest marker (Snap ‣ **Nearest Marker**).
+
+### Switching cameras with markers
+
+**Bind Camera to Markers** (<Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>): select a camera in the Viewport, select (or create) a marker in the Timeline and press <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>. From that frame on, this camera becomes the **active camera**. The marker is renamed after the camera and gets a camera icon. This is how you **cut** between several camera angles in one file.
+
+<Callout type="tip" title="Playhead snapping">
+The **Snapping** menu in the Timeline header lets the Playhead snap to frames, seconds, markers or keyframes while dragging. Hold <Kbd>Ctrl</Kbd> while dragging to toggle it temporarily.
+</Callout>
+
+## Try it
+
+1. Use the Cube with 3 keyframes (frames 1, 60, 120) from the previous lesson.
+2. Box-select the last two keys and <Kbd>G</Kbd> them 20 frames to the left: the Cube arrives sooner.
+3. Put the Playhead on frame 1, select all, <Kbd>S</Kbd> and type `0.5`: the whole animation is twice as fast. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to undo.
+4. On frame 1 press <Kbd>M</Kbd>, then <Kbd>F2</Kbd> to name it "Start". On frame 60 add a marker "Arrive".
+5. Add a second camera looking from another angle. Select it, put the Playhead on frame 60, <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>. Select the first camera, go to frame 1, <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>.
+6. Look through the camera (<Kbd>Numpad 0</Kbd>) and play: the angle switches at frame 60.
+
+**Self-check:** you can change timing with G and S, and the shot switches cameras at a marker.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="M">Which key adds a marker on the current frame?</Question>
+  <Question kind="choice" answer="b">
+    When you press S to scale keys in the Timeline, what is the pivot?
+    <Option id="a">The first keyframe</Option>
+    <Option id="b">The Playhead</Option>
+    <Option id="c">The 3D Cursor</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+B">Which key binds the selected camera to a marker?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Timeline](https://docs.blender.org/manual/en/latest/editors/timeline.html)
+- [Markers](https://docs.blender.org/manual/en/latest/animation/markers.html)
+- Next lesson: **L8.4** Dope Sheet: every keyframe at a glance.

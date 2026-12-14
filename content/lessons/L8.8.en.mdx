@@ -1,0 +1,110 @@
+---
+id: L8.8
+module: M8
+lang: en
+title: "Polishing timing: Breakdown, Push, Relax, Clean"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.7]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift + E", action: "Pose Mode: Breakdowner, make an in-between pose on the current frame" }
+  - { keys: "Ctrl + E", action: "Pose Mode: Push, push the pose away from the average" }
+  - { keys: "Alt + E", action: "Pose Mode: Relax, pull the pose toward the average" }
+  - { keys: "Alt + D", action: "Graph Editor: Blend menu (Breakdown, Blend to Neighbor, Ease…)" }
+  - { keys: "Alt + S", action: "Graph Editor: Smooth menu" }
+  - { keys: "Shift + Alt + O", action: "Graph Editor: Bake Keyframes (one key per frame)" }
+manualRefs:
+  - animation/in_betweens.html
+  - editors/graph_editor/fcurves/editing.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Learn the tools that make animation **feel alive** without editing numbers one by one: create in-between poses, push motion stronger or softer, and clean up redundant keys.
+
+## Watch
+
+<Figure src="images/animation_armatures_posing_editing_in-betweens_tools.png" caption="The In-Betweens tools in the toolbar: Breakdowner, Push, Relax." />
+
+## Understand
+
+### The pose-to-pose workflow
+
+Animators usually work in this order:
+
+1. **Key poses**: the main poses that tell the story (**Constant** interpolation to see each pose clearly).
+2. **Breakdowns**: in-between poses that decide the path and timing.
+3. **Polish**: switch to **Bézier**, refine F-Curves, clean up keys.
+
+### In-Between tools
+
+They work in **Pose Mode** and **Object Mode** (menu **Object ‣ Animation ‣ In-Betweens**, or the In-Betweens group in the toolbar). Put the Playhead **between two keys**, run the tool, move the mouse to adjust, <Kbd>LMB</Kbd> to confirm.
+
+| Tool | Key (Pose Mode) | What it does |
+| --- | --- | --- |
+| **Breakdowner** | <Kbd>Shift</Kbd> + <Kbd>E</Kbd> | Makes a pose on the current frame, sliding between the previous and next key. While running, press <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> or <Kbd>X</Kbd>/<Kbd>Y</Kbd>/<Kbd>Z</Kbd> to constrain it |
+| **Push** | <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> | Pushes the pose **away** from the average: stronger, more exaggerated motion |
+| **Relax** | <Kbd>Alt</Kbd> + <Kbd>E</Kbd> | Pulls the pose **toward** the average: softer |
+| **Blend Pose with Rest Pose** | | Blends toward the rest pose |
+
+Remember to insert a key (<Kbd>I</Kbd>) afterwards if Auto Keying is off.
+
+### Blend in the Graph Editor (<Kbd>Alt</Kbd> + <Kbd>D</Kbd>)
+
+Select some keys, pick an operator, move the mouse left/right to set the factor:
+
+- **Breakdown**: sets the keys to a value between their (unselected) neighbors.
+- **Blend to Neighbor**: moves keys toward the left or right neighbor.
+- **Blend to Default Value**: moves toward the property's default.
+- **Ease**: bends the keys into an S-curve (<Kbd>Tab</Kbd> switches between Curve Bend and Sharpness).
+- **Blend Offset**, **Time Offset**: shift the group up/down or in time.
+
+### Cleaning and smoothing (Key menu)
+
+- **Smooth** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>): Gaussian, Butterworth, Legacy. Good for dense data like motion capture.
+- **Density ‣ Clean Keyframes**: removes redundant keys with the same value as their neighbors (with a **Threshold**).
+- **Density ‣ Decimate**: reduces the number of keys while roughly keeping the curve shape.
+- **Density ‣ Bake Keyframes** (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>O</Kbd>): creates a key on every frame.
+
+<Figure src="images/editors_graph-editor_fcurves_editing_clean1.png" caption="An F-Curve with many keys, before running Clean Keyframes." />
+
+<Callout type="warning" title="Clean can change the curve">
+Clean Keyframes treats a key as redundant if its **value** matches its neighbors, even when the curve around it isn't flat. Run Clean **before** hand-tweaking, not after.
+</Callout>
+
+## Try it
+
+1. Use the ball with 3 Z keys (frames 1, 30, 60) from lesson L8.6.
+2. Put the Playhead on frame 15. **Object ‣ Animation ‣ In-Betweens ‣ Push Pose from Breakdown**, drag right: the ball is higher on frame 15 and the launch feels stronger. <Kbd>I</Kbd> to key it.
+3. On frame 45, run **Relax Pose to Breakdown**: the fall gets softer. <Kbd>I</Kbd>.
+4. Open the Graph Editor, select the keys at frames 15 and 45, <Kbd>Alt</Kbd> + <Kbd>D</Kbd> ‣ **Blend to Neighbor**, and drag back and forth to watch the curve change.
+5. Select the channel, **Key ‣ Density ‣ Bake Keyframes**: one key per frame. Then **Key ‣ Density ‣ Decimate (Ratio)** to thin them out.
+
+**Self-check:** you created an in-between pose without typing a single number.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    To exaggerate a motion (push the pose away from the average), which tool do you use?
+    <Option id="a">Relax</Option>
+    <Option id="b">Push</Option>
+    <Option id="c">Clean Keyframes</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+D">In the Graph Editor, which key opens the Blend menu?</Question>
+  <Question kind="choice" answer="c">
+    In a pose-to-pose workflow, what usually comes first?
+    <Option id="a">Smoothing curves</Option>
+    <Option id="b">Breakdowns</Option>
+    <Option id="c">Key poses with Constant interpolation</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [In-Betweens](https://docs.blender.org/manual/en/latest/animation/in_betweens.html)
+- [Editing F-Curves: Blend, Smooth, Density](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html)
+- Next lesson: **L8.9** Motion Paths and Keying Sets.

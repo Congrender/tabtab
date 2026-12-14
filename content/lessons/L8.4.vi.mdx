@@ -1,0 +1,113 @@
+---
+id: L8.4
+module: M8
+lang: vi
+title: "Dope Sheet: tổng quan mọi keyframe"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.3]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + K", action: "Chọn mọi key trên khung hiện tại" }
+  - { keys: "K", action: "Chọn cả cột của các key đang chọn" }
+  - { keys: "[", action: "Chọn mọi key trước Playhead (] : sau Playhead)" }
+  - { keys: "Shift + D", action: "Nhân bản key" }
+  - { keys: "Shift + T", action: "Slide: kéo giãn một nửa, nén nửa kia" }
+  - { keys: "R", action: "Đặt loại keyframe (Keyframe, Breakdown, Extreme…)" }
+  - { keys: "Ctrl + Tab", action: "Chuyển qua lại Dope Sheet và Graph Editor" }
+manualRefs:
+  - editors/dope_sheet/introduction.html
+  - editors/dope_sheet/editing.html
+  - editors/dope_sheet/navigating.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Dope Sheet** để nhìn và sửa **mọi keyframe của cả cảnh** cùng lúc, theo từng kênh: chọn cột, dời nhịp, phân loại key.
+
+## Xem
+
+<Figure src="images/editors_dope-sheet_introduction_overview.png" caption="Dope Sheet: mỗi hàng là một kênh, mỗi chấm là một keyframe." />
+
+## Hiểu
+
+### Dope Sheet khác Timeline thế nào?
+
+Tên gọi lấy từ bảng thời gian của hoạt hình vẽ tay. Timeline chỉ gộp keyframe thành một hàng; **Dope Sheet** tách ra **từng kênh**: X Location, Y Location, Z Euler Rotation, Base Color… nên bạn sửa được riêng từng thuộc tính.
+
+Workspace **Animation** đã có sẵn Dope Sheet phía dưới. Bên trái là **danh sách kênh** (Summary ‣ Object ‣ Action ‣ nhóm ‣ kênh), bên phải là các key.
+
+<Figure src="images/editors_dope-sheet_introduction_types.png" caption="Hình dạng key cho biết loại tay cầm; vạch xanh lá là đoạn nội suy không phải Bézier." />
+
+### Đọc ký hiệu
+
+| Ký hiệu | Nghĩa |
+| --- | --- |
+| Key xám / vàng | Chưa chọn / đang chọn |
+| Vạch xám giữa hai key | Hai key giống nhau: vật **đứng yên** (hold) |
+| Vạch xanh lá giữa hai key | Đoạn dùng nội suy khác Bézier (bài L8.6) |
+| Hình tròn, vuông, thoi | Loại tay cầm: Auto Clamped, Vector, Free… |
+
+### Chế độ (Mode)
+
+Menu trên header đổi chế độ: **Dope Sheet** (mọi thứ trong cảnh), **Action Editor** (chỉ một Action, bài L8.10), **Shape Key Editor**, **Grease Pencil**, **Mask**.
+
+### Chọn nhanh
+
+- <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>: chọn mọi key trên khung hiện tại (một "tư thế").
+- <Kbd>K</Kbd>: chọn cả cột ở những khung đang có key được chọn.
+- <Kbd>[</Kbd> / <Kbd>]</Kbd>: chọn mọi key trước / sau Playhead. Rất tiện để dời cả phần sau đi.
+- <Kbd>Alt</Kbd> + <Kbd>B</Kbd>: chọn theo dải thời gian, bất kể kênh.
+
+### Sửa nhịp
+
+- <Kbd>G</Kbd> dời, <Kbd>S</Kbd> co giãn theo thời gian (quanh Playhead, **không** đổi giá trị), <Kbd>Shift</Kbd> + <Kbd>D</Kbd> nhân bản, <Kbd>X</Kbd> xóa.
+- <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> / <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: chép tư thế sang khung khác.
+- **Slide** (<Kbd>Shift</Kbd> + <Kbd>T</Kbd>): chọn từ 3 key trở lên, đặt chuột ở giữa, di chuột: một nửa giãn ra, nửa kia nén lại, tổng thời lượng giữ nguyên.
+- **Snap**: nút nam châm trên header bắt key vào khung tròn, giây hoặc marker.
+
+### Phân loại key (<Kbd>R</Kbd>)
+
+Đánh dấu vai trò của key bằng màu: **Keyframe** (tư thế chính), **Breakdown** (tư thế chuyển tiếp, nhỏ, xanh dương), **Moving Hold**, **Extreme** (hồng), **Jitter**, **Generated**. Chỉ để bạn dễ nhìn, không đổi chuyển động.
+
+<Figure src="images/animation_keyframes_introduction_types.webp" caption="Các loại keyframe: trái chưa chọn, phải đang chọn." />
+
+<Callout type="tip" title="Ctrl + Tab">
+Trong Dope Sheet, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> đổi ngay sang Graph Editor (bài sau) và ngược lại. <Kbd>Home</Kbd> xem toàn bộ, <Kbd>Numpad .</Kbd> phóng vào key đang chọn.
+</Callout>
+
+## Làm thử
+
+1. Dùng Cube đã hoạt hình. Mở rộng kênh trong Dope Sheet để thấy X Location, Z Rotation, Base Color…
+2. Ở khung 60, bấm <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> chọn tư thế ở khung đó, <Kbd>G</Kbd> dời sang khung 50.
+3. Chỉ chọn key **Base Color** ở khung 50, kéo sang khung 70: màu đổi chậm hơn chuyển động.
+4. Đặt Playhead ở khung 50, bấm <Kbd>]</Kbd> rồi <Kbd>G</Kbd> dời tất cả phần sau thêm 10 khung.
+5. Chọn key ở khung giữa, <Kbd>R</Kbd> ‣ **Breakdown**: key nhỏ lại và đổi màu.
+
+**Tự kiểm tra:** bạn sửa được nhịp của một thuộc tính riêng mà không động tới các thuộc tính khác.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+K">Phím nào chọn mọi key trên khung hiện tại?</Question>
+  <Question kind="choice" answer="a">
+    Vạch xám nối giữa hai key trong Dope Sheet cho biết gì?
+    <Option id="a">Hai key có cùng giá trị, vật đứng yên</Option>
+    <Option id="b">Đoạn đó dùng nội suy Linear</Option>
+    <Option id="c">Kênh bị khóa</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bấm S trong Dope Sheet thay đổi gì của keyframe?
+    <Option id="a">Giá trị của key</Option>
+    <Option id="b">Loại tay cầm</Option>
+    <Option id="c">Chỉ vị trí theo thời gian</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Dope Sheet: Introduction](https://docs.blender.org/manual/en/latest/editors/dope_sheet/introduction.html)
+- [Editing Dopesheet Data](https://docs.blender.org/manual/en/latest/editors/dope_sheet/editing.html), [Navigating](https://docs.blender.org/manual/en/latest/editors/dope_sheet/navigating.html)
+- Bài tiếp theo: **L8.5** Graph Editor và F-Curve.

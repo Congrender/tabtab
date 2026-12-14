@@ -1,0 +1,109 @@
+---
+id: L8.14
+module: M8
+lang: vi
+title: "Dự án: quả bóng nảy và camera bám theo"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 30 phút
+prerequisites: [L8.13]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "I", action: "Rê chuột lên ô thuộc tính: tạo keyframe" }
+  - { keys: "T", action: "Graph Editor: chọn kiểu nội suy" }
+  - { keys: "V", action: "Graph Editor: chọn kiểu tay cầm" }
+  - { keys: "Ctrl + F12", action: "Render toàn bộ hoạt hình" }
+manualRefs:
+  - animation/keyframes/editing.html
+  - editors/graph_editor/fcurves/properties.html
+  - animation/constraints/tracking/track_to.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình minh họa: TabTab."
+---
+
+## Mục tiêu
+
+Ghép mọi thứ của Module 8 thành một cảnh ngắn 60 khung: **quả bóng nảy** ba nhịp thấp dần, **chạm đất dứt khoát** nhờ tay cầm Vector, **trôi đều** sang phải nhờ nội suy Linear, và một **camera tự nhìn theo** bóng bằng Track To. Cuối cùng render ra video.
+
+## Xem
+
+<Figure src="images/tabtab_bouncing-ball.svg" caption="Kế hoạch: trên là đường bay của bóng, dưới là F-Curve Z. Đỉnh dùng Auto Clamped (tròn, chậm), điểm chạm đất dùng Vector (nhọn, nhanh)." />
+
+## Hiểu
+
+Quả bóng nảy là bài tập kinh điển của hoạt hình vì nó dạy **nhịp** (timing) và **khoảng cách** (spacing):
+
+- Ở **đỉnh**, bóng chậm lại: các khung sát nhau. Tay cầm **Auto Clamped** mặc định tạo đúng độ cong này.
+- Khi **chạm đất**, bóng đổi hướng tức thì: đường cong phải **nhọn**. Tay cầm **Vector** làm được.
+- Mỗi lần nảy **thấp hơn và ngắn hơn** lần trước, vì bóng mất năng lượng.
+- Chuyển động ngang (X) nên **đều**: nội suy **Linear**.
+
+Bảng key cho trục Z (bóng bán kính 1, nên chạm đất là Z = 1):
+
+| Khung | 1 | 13 | 25 | 35 | 43 | 49 | 60 |
+|---|---|---|---|---|---|---|---|
+| Z | 4 | 1 | 3 | 1 | 2 | 1 | 1 |
+| Vai trò | đỉnh | chạm | đỉnh | chạm | đỉnh | chạm | nghỉ |
+
+## Làm thử
+
+**Phần 1: dựng cảnh**
+
+1. File mới. Xóa Cube. Thêm **Plane**, <Kbd>S</Kbd> 10 làm sàn. Thêm **UV Sphere**, đặt tên `Bong`.
+2. **Output Properties ‣ Format**: Frame Rate **24**. **Frame Range**: Start 1, End **60**.
+
+**Phần 2: chuyển động ngang**
+
+3. Khung 1: Location X = **-6**, Z = **4**. Rê chuột lên ô Location, <Kbd>I</Kbd>.
+4. Khung 60: Location X = **6**, Z = **1**, <Kbd>I</Kbd>.
+
+**Phần 3: các nhịp nảy**
+
+5. Ở từng khung 13, 25, 35, 43, 49 trong bảng, gõ giá trị Z, rồi chuột phải lên ô **Z** ‣ **Insert Single Keyframe** (chỉ key Z, để X vẫn chỉ có 2 key).
+6. Phát (<Kbd>Space</Kbd>). Bóng đã nảy nhưng trông "dính" ở sàn và trôi nhanh chậm thất thường.
+
+**Phần 4: sửa trong Graph Editor**
+
+7. Mở **Graph Editor**. Chọn kênh **X Location**, <Kbd>Shift</Kbd> + <Kbd>H</Kbd> để ẩn các kênh khác, <Kbd>A</Kbd> chọn hết key, <Kbd>T</Kbd> ‣ **Linear**: bóng trôi đều. <Kbd>Alt</Kbd> + <Kbd>H</Kbd> hiện lại mọi kênh.
+8. Chọn kênh **Z Location**, chọn các key **chạm đất** (khung 13, 35, 49), <Kbd>V</Kbd> ‣ **Vector**. Đường cong nhọn ở đáy: bóng bật lên dứt khoát.
+9. Bật **Motion Paths** (Object Properties ‣ Motion Paths ‣ Calculate) để xem đường bay. So với hình trên.
+
+**Phần 5: camera bám theo**
+
+10. Chọn **Camera**, đặt ở phía trước cảnh, hơi cao. Thêm constraint **Track To**: Target = `Bong`, Track Axis **-Z**, Up **Y**.
+11. <Kbd>Numpad 0</Kbd>, phát: camera xoay theo bóng suốt cảnh.
+12. (Thêm) Cho camera chạy trên một **Bezier Circle** bằng **Follow Path** (<Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ Path Constraint, **Animate Path**). Kéo **Follow Path** lên **trên** Track To trong stack để camera vừa chạy vòng vừa nhìn bóng.
+
+**Phần 6: render**
+
+13. Render Engine **EEVEE**. **Output**: File Path `//render/bong_`, **Media Type** = **Video**, MPEG-4 / H.264.
+14. <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>. Mở file MP4 trong thư mục `render`.
+
+<Callout type="tip" title="Muốn sinh động hơn">
+Thêm **squash and stretch**: ở khung chạm đất key **Scale** Z = 0.8, X và Y = 1.1; một khung trước và sau đặt lại 1. Hoặc dùng **NLA** (L8.10): Push Down đoạn nảy và đặt **Repeat** để bóng nảy mãi.
+</Callout>
+
+**Tự kiểm tra:** bóng chạm đất bật lên nhanh, chậm lại ở đỉnh, mỗi nhịp thấp dần, trôi đều sang phải, và camera không lúc nào để mất bóng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Để bóng bật lên dứt khoát ở điểm chạm đất, chọn kiểu tay cầm nào cho key đó?
+    <Option id="a">Vector</Option>
+    <Option id="b">Auto Clamped</Option>
+    <Option id="c">Aligned</Option>
+  </Question>
+  <Question kind="keys" answer="T">Trong Graph Editor, phím nào mở menu kiểu nội suy để đổi X sang Linear?</Question>
+  <Question kind="choice" answer="c">
+    Camera có cả Follow Path và Track To. Thứ tự nào trong stack cho camera vừa chạy vòng vừa nhìn bóng?
+    <Option id="a">Chỉ cần Track To, xóa Follow Path</Option>
+    <Option id="b">Track To ở trên, Follow Path ở dưới</Option>
+    <Option id="c">Follow Path ở trên, Track To ở dưới</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Sửa keyframe](https://docs.blender.org/manual/en/latest/animation/keyframes/editing.html), [Thuộc tính F-Curve](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html)
+- [Track To](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/track_to.html), [Follow Path](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html)
+- Hoàn thành Module 8. Tiếp theo: **Module 9** rigging.

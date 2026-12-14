@@ -1,0 +1,110 @@
+---
+id: L8.8
+module: M8
+lang: vi
+title: "Tinh chỉnh nhịp: Breakdown, Push, Relax, Clean"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.7]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift + E", action: "Pose Mode: Breakdowner, tạo tư thế chuyển tiếp ở khung hiện tại" }
+  - { keys: "Ctrl + E", action: "Pose Mode: Push, đẩy tư thế ra xa trung bình" }
+  - { keys: "Alt + E", action: "Pose Mode: Relax, kéo tư thế về trung bình" }
+  - { keys: "Alt + D", action: "Graph Editor: menu Blend (Breakdown, Blend to Neighbor, Ease…)" }
+  - { keys: "Alt + S", action: "Graph Editor: menu Smooth" }
+  - { keys: "Shift + Alt + O", action: "Graph Editor: Bake Keyframes (một key mỗi khung)" }
+manualRefs:
+  - animation/in_betweens.html
+  - editors/graph_editor/fcurves/editing.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết các công cụ giúp hoạt hình **có hồn hơn** mà không phải chỉnh từng số: tạo tư thế chuyển tiếp, làm động tác mạnh hơn hoặc dịu hơn, dọn bớt key thừa.
+
+## Xem
+
+<Figure src="images/animation_armatures_posing_editing_in-betweens_tools.png" caption="Nhóm công cụ In-Betweens trên thanh công cụ: Breakdowner, Push, Relax." />
+
+## Hiểu
+
+### Quy trình pose-to-pose
+
+Người làm hoạt hình thường đi theo thứ tự:
+
+1. **Key poses**: các tư thế chính kể câu chuyện (nội suy **Constant** để xem rõ từng tư thế).
+2. **Breakdowns**: tư thế chuyển tiếp nằm giữa, quyết định đường đi và nhịp.
+3. **Polish**: chuyển sang **Bézier**, chỉnh F-Curve, dọn key.
+
+### Công cụ In-Betweens
+
+Dùng được ở **Pose Mode** và **Object Mode** (menu **Object ‣ Animation ‣ In-Betweens**, hoặc nhóm In-Betweens trên thanh công cụ). Đặt Playhead **giữa hai key**, chạy công cụ, di chuột để chỉnh, <Kbd>LMB</Kbd> xác nhận.
+
+| Công cụ | Phím (Pose Mode) | Làm gì |
+| --- | --- | --- |
+| **Breakdowner** | <Kbd>Shift</Kbd> + <Kbd>E</Kbd> | Tạo tư thế ở khung hiện tại, trượt giữa key trước và key sau. Khi đang chạy, bấm <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> hoặc <Kbd>X</Kbd>/<Kbd>Y</Kbd>/<Kbd>Z</Kbd> để giới hạn |
+| **Push** | <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> | Đẩy tư thế **ra xa** mức trung bình: động tác mạnh, cường điệu hơn |
+| **Relax** | <Kbd>Alt</Kbd> + <Kbd>E</Kbd> | Kéo tư thế **về** mức trung bình: dịu hơn |
+| **Blend Pose with Rest Pose** | | Trộn về tư thế nghỉ |
+
+Nhớ chèn key (<Kbd>I</Kbd>) sau khi dùng nếu Auto Keying đang tắt.
+
+### Blend trong Graph Editor (<Kbd>Alt</Kbd> + <Kbd>D</Kbd>)
+
+Chọn vài key, chọn một lệnh, di chuột trái/phải để chỉnh hệ số:
+
+- **Breakdown**: đặt giá trị key nằm giữa hai key hàng xóm (chưa chọn).
+- **Blend to Neighbor**: kéo key về phía hàng xóm trái hoặc phải.
+- **Blend to Default Value**: kéo về giá trị mặc định.
+- **Ease**: uốn nhóm key thành hình chữ S (<Kbd>Tab</Kbd> đổi giữa Curve Bend và Sharpness).
+- **Blend Offset**, **Time Offset**: dời cả nhóm lên/xuống hoặc theo thời gian.
+
+### Dọn và làm mượt (Key menu)
+
+- **Smooth** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>): Gaussian, Butterworth, Legacy. Hợp cho dữ liệu dày như motion capture.
+- **Density ‣ Clean Keyframes**: xóa key thừa có cùng giá trị với hàng xóm (có **Threshold**).
+- **Density ‣ Decimate**: giảm số key mà giữ gần đúng hình đường cong.
+- **Density ‣ Bake Keyframes** (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>O</Kbd>): tạo một key ở mọi khung.
+
+<Figure src="images/editors_graph-editor_fcurves_editing_clean1.png" caption="Một F-Curve nhiều key, trước khi chạy Clean Keyframes." />
+
+<Callout type="warning" title="Clean có thể đổi hình đường cong">
+Clean Keyframes coi key là thừa nếu **giá trị** bằng hàng xóm, kể cả khi đoạn đường cong quanh nó không phẳng. Nên chạy Clean **trước** khi tinh chỉnh tay, không phải sau.
+</Callout>
+
+## Làm thử
+
+1. Dùng quả bóng có 3 key Z (khung 1, 30, 60) từ bài L8.6.
+2. Đặt Playhead ở khung 15. **Object ‣ Animation ‣ In-Betweens ‣ Push Pose from Breakdown**, kéo chuột sang phải: bóng ở khung 15 cao hơn, động tác bật lên mạnh hơn. <Kbd>I</Kbd> để ghi key.
+3. Ở khung 45, chạy **Relax Pose to Breakdown**: rơi xuống dịu hơn. <Kbd>I</Kbd>.
+4. Mở Graph Editor, chọn key khung 15 và 45, <Kbd>Alt</Kbd> + <Kbd>D</Kbd> ‣ **Blend to Neighbor**, thử kéo qua lại để thấy đường cong đổi.
+5. Chọn kênh, **Key ‣ Density ‣ Bake Keyframes**: mỗi khung có một key. Rồi **Key ‣ Density ‣ Decimate (Ratio)** để bớt đi.
+
+**Tự kiểm tra:** bạn tạo được một tư thế chuyển tiếp mà không phải gõ số nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Muốn động tác cường điệu hơn (đẩy tư thế ra xa mức trung bình), dùng công cụ nào?
+    <Option id="a">Relax</Option>
+    <Option id="b">Push</Option>
+    <Option id="c">Clean Keyframes</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+D">Trong Graph Editor, phím nào mở menu Blend?</Question>
+  <Question kind="choice" answer="c">
+    Trong quy trình pose-to-pose, bước nào thường làm trước?
+    <Option id="a">Smooth đường cong</Option>
+    <Option id="b">Breakdowns</Option>
+    <Option id="c">Key poses với nội suy Constant</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [In-Betweens](https://docs.blender.org/manual/en/latest/animation/in_betweens.html)
+- [Editing F-Curves: Blend, Smooth, Density](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html)
+- Bài tiếp theo: **L8.9** Motion Paths và Keying Sets.

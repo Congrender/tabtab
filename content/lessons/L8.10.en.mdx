@@ -1,0 +1,106 @@
+---
+id: L8.10
+module: M8
+lang: en
+title: "Actions, Slots and the NLA"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L8.9]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Tab", action: "NLA: enter/exit Tweak Mode to edit the selected strip's Action" }
+  - { keys: "Shift + A", action: "NLA: add a strip from an Action" }
+  - { keys: "Shift + T", action: "NLA: add a Transition strip between two strips" }
+  - { keys: "Shift + D", action: "NLA: duplicate strip" }
+manualRefs:
+  - animation/actions.html
+  - editors/dope_sheet/modes/action.html
+  - editors/nla/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand **where keyframes are stored** (Actions and Slots), make several separate animation clips for one object, then **combine and blend** them in the **NLA Editor**.
+
+## Watch
+
+<Figure src="images/editors_nla_introduction_example.png" caption="The NLA Editor: tracks stack like layers, each strip is an Action." />
+
+## Understand
+
+### Actions: containers for animation
+
+Keyframes don't live directly on the object. They live in an **Action**, and the object **uses** that Action, much like a mesh uses a material. The first time you press <Kbd>I</Kbd>, Blender creates an Action for you (for example `CubeAction`).
+
+- An Action is a **data-block**: you can rename it, duplicate it, append it into another file. Handy for building a library of moves: walk, run, jump, one Action each.
+- See and change the Action in use in **Dope Sheet ‣ Action Editor** or **Object Properties ‣ Animation**.
+
+### Slots: one Action for several things
+
+Since Blender 4.4 every Action is split into **Slots**. A slot says **who** the animation data is for. Example: a bouncing ball whose material changes color each time it hits the ground. One "Ball bounce" Action with two slots, one for the object, one for the material.
+
+<Figure src="images/animation_actions_slots_ui.png" caption="The Animation panel: choose the Action and Slot for the object." />
+
+- The **Action** name describes the **motion**; the **Slot** name describes **what** is animated.
+- When you assign an Action to an object, remember to pick the right Slot. An empty slot means nothing plays.
+
+<Callout type="note" title="5.2 LTS note">
+Action Slots exist since 4.4, so 5.2 LTS and 5.3 behave the same here. Older tutorials (before 4.4) have no Slots: each Action served one object only.
+</Callout>
+
+### The Action Editor
+
+The **Action Editor** mode of the Dope Sheet shows the keys of **one Action** only. Its header has an Action selector, a **New** button (create a new Action), and:
+
+- **Push Down**: push the current Action down into a strip in the NLA.
+- **Stash**: store the Action in a muted NLA track to keep it for later.
+
+Both leave the object **without an Action**, ready for a new clip.
+
+### NLA: editing a film out of Actions
+
+The **NLA Editor** (NonLinear Animation) works with **clips** instead of individual keys:
+
+<Figure src="images/editors_nla_strips_basics-transition.png" caption="Two Action strips with a Transition strip between them." />
+
+- **Track**: like a layer; upper tracks override lower ones (or blend, depending on **Blending**). Each has **Mute**, **Lock** and **Solo** (star) buttons.
+- **Action Track** (orange header, at the top): holds the active Action, where new keys are recorded.
+- **Strip**: one playback of an Action. Drag to retime, <Kbd>S</Kbd> to stretch/shrink; the Sidebar (<Kbd>N</Kbd>) has **Repeat**, **Playback Scale**, **Blending**, **Extrapolation** (Hold, Hold Forward, Nothing), **Blend In/Out**.
+- <Kbd>Shift</Kbd> + <Kbd>A</Kbd> adds a strip from an existing Action. <Kbd>Shift</Kbd> + <Kbd>T</Kbd> adds a **Transition** between two selected strips.
+- To edit a strip's keys: select it, <Kbd>Tab</Kbd> into **Tweak Mode**, edit in the Dope Sheet/Graph Editor, <Kbd>Tab</Kbd> to exit.
+
+## Try it
+
+1. Start with a still Cube. Make a **bounce**: key Z = 0, Z = 2, Z = 0 (frames 1, 10, 20). In the Action Editor rename the Action to `Bounce`.
+2. Click **Push Down**. Click **New** for a new Action, animate a **360° spin** around Z from frame 1 to 20, name it `Spin`. **Push Down** again.
+3. Open the **NLA Editor** (switch an area to Nonlinear Animation). You see two tracks, each with one strip.
+4. Drag the `Spin` strip to start at frame 20. Select the `Bounce` strip, <Kbd>N</Kbd> ‣ **Repeat** = 3.
+5. Play: the Cube bounces 3 times, then spins. Select the `Bounce` strip, <Kbd>Tab</Kbd>, change the bounce height, <Kbd>Tab</Kbd> to exit.
+
+**Self-check:** you reused one Action several times without copying any keyframes.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Where are an object's keyframes actually stored?
+    <Option id="a">In the object's mesh</Option>
+    <Option id="b">In an Action the object is using</Option>
+    <Option id="c">In the Timeline</Option>
+  </Question>
+  <Question kind="keys" answer="Tab">In the NLA, which key enters Tweak Mode to edit a strip's Action?</Question>
+  <Question kind="choice" answer="c">
+    What is a Slot in an Action for?
+    <Option id="a">Storing several versions of the same keyframe</Option>
+    <Option id="b">Splitting the Action into time ranges</Option>
+    <Option id="c">Holding separate animation data for each animated thing within one Action</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Actions](https://docs.blender.org/manual/en/latest/animation/actions.html), [Action Editor](https://docs.blender.org/manual/en/latest/editors/dope_sheet/modes/action.html)
+- [NLA Editor](https://docs.blender.org/manual/en/latest/editors/nla/introduction.html), [Strips](https://docs.blender.org/manual/en/latest/editors/nla/strips.html)
+- Next lesson: **L8.11** Constraints: Track To and Copy Location.

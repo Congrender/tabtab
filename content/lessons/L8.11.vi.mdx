@@ -1,0 +1,110 @@
+---
+id: L8.11
+module: M8
+lang: vi
+title: "Constraint: Track To và Copy Location"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.10]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Numpad 0", action: "Nhìn qua camera đang hoạt động" }
+  - { keys: "I", action: "Đặt con trỏ trên Influence: tạo keyframe cho Influence" }
+manualRefs:
+  - animation/constraints/introduction.html
+  - animation/constraints/interface/common.html
+  - animation/constraints/tracking/track_to.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **constraint** để một vật tự **nhìn theo** (Track To, Damped Track) hoặc **bám theo** (Copy Location) vật khác mà không cần keyframe, và hiểu **Influence**, **thứ tự stack** và **visual transform**.
+
+## Xem
+
+<Figure src="images/animation_constraints_interface_stack_example.png" caption="Constraint Stack: các constraint chạy lần lượt từ trên xuống dưới." />
+
+## Hiểu
+
+### Constraint là gì
+
+Constraint là một **luật tự động** điều khiển vị trí, xoay hoặc tỉ lệ của vật (owner) dựa trên vật khác (target). Ví dụ: camera luôn nhìn vào nhân vật, cái cốc dính vào tay. Thêm constraint ở tab **Object Constraint Properties** (biểu tượng hai mắt xích) ‣ **Add Object Constraint**, hoặc menu **Object ‣ Constraint ‣ Add Constraint (with Targets)**: chọn vật target trước, vật owner sau cùng (active), rồi chọn loại; target được điền sẵn.
+
+### Các nút chung
+
+<Figure src="images/animation_constraints_interface_common_target.png" caption="Ô Target: vật mà constraint lấy thông tin." />
+
+- **Target**: vật (hoặc xương) để lấy thông tin.
+- **Target / Owner Space**: hệ tọa độ dùng để đọc target và áp lên owner. Người mới để mặc định **World Space**.
+- **Influence** (0 đến 1): độ mạnh. Influence **tạo keyframe được** (<Kbd>I</Kbd> khi rê chuột lên ô), nên bật/tắt constraint theo thời gian rất dễ.
+- **Stack**: các constraint chạy **từ trên xuống**, kéo tay cầm để đổi thứ tự. Đổi thứ tự có thể đổi hẳn kết quả.
+
+### Visual transform: vì sao vật "bị kẹt"
+
+Constraint tạo ra **visual transform** (vị trí bạn thấy), tách khỏi transform gốc trong panel **Transform**. Nếu Copy Location đang mạnh 100%, bạn sửa Location sẽ thấy số đổi nhưng vật đứng yên. Muốn "thả" vật: tắt constraint, xóa nó, hoặc kéo Influence về 0. Muốn giữ kết quả thành transform thật: **Apply Visual Transform**, hoặc **Apply** constraint (constraint bị xóa sau đó).
+
+### Track To và Damped Track: nhìn theo
+
+<Figure src="images/animation_constraints_tracking_track-to_panel.png" caption="Track To: Target, Track Axis, Up và Target Z." />
+
+**Track To** quay owner để một trục cục bộ **chỉ vào target**, rồi xoay quanh trục đó để trục **Up** hướng lên trên. Phần mềm khác gọi là "Look At" hoặc "Aim".
+
+- **Track Axis**: trục chỉ vào target. Trục âm (ví dụ **-Z**) nghĩa là chỉ bằng phía ngược lại.
+- **Up**: trục hướng lên. Phải **khác** Track Axis, nếu trùng thì constraint ngừng chạy và biểu tượng chuyển đỏ.
+- Camera và đèn nhìn theo trục **-Z** của chúng, nên dùng **Track Axis = -Z**, **Up = Y**.
+- **Target Z**: lấy trục Z của target làm hướng "lên" thay vì Z của thế giới.
+
+**Damped Track** cũng nhìn theo nhưng **không có trục Up**, chỉ xoay ngắn nhất tới target. Dùng nó khi owner gần như ở **ngay trên** target: lúc đó Track To bị lật xoay không ổn định.
+
+Mẹo nhanh: menu **Object ‣ Track** thêm Damped Track, Track To hoặc Lock Track cho các vật đang chọn, với target là vật **active**.
+
+### Copy Location: bám theo
+
+**Copy Location** ép owner có cùng vị trí với target.
+
+- **Axis** X/Y/Z: chọn trục nào được chép. Ví dụ chỉ chép X và Y để vật đi theo trên mặt sàn mà giữ độ cao riêng.
+- **Invert**: đảo dấu trục (10 thành -10), tạo chuyển động đối xứng.
+- **Offset**: cộng vị trí target vào vị trí gốc của owner thay vì đè lên, để giữ khoảng cách ban đầu.
+
+Ví dụ trong manual: camera bám theo Mặt Trăng, rồi chuyển sang bám Trái Đất, nhờ hai Copy Location có **Influence được keyframe**, một cái giảm dần trong khi cái kia tăng dần.
+
+## Làm thử
+
+1. Thêm **Empty ‣ Plain Axes**, đặt tên `Dich`. Hoạt hình `Dich` chạy qua lại trên trục X từ khung 1 đến 100.
+2. Chọn **Camera** ‣ tab constraint ‣ **Add Object Constraint ‣ Track To**. **Target** = `Dich`, **Track Axis** = -Z, **Up** = Y.
+3. Nhìn qua camera (<Kbd>Numpad 0</Kbd>), phát: camera luôn hướng vào `Dich`.
+4. Thêm một **UV Sphere**, gán **Copy Location** với Target = `Dich`, bỏ chọn **Z**, bật **Offset**. Đưa quả cầu lên cao: nó chạy theo `Dich` mà vẫn giữ độ cao.
+5. Ở khung 50 đặt **Influence** = 1, <Kbd>I</Kbd>; khung 70 đặt 0, <Kbd>I</Kbd>. Phát: quả cầu "buông" `Dich` sau khung 50.
+
+**Tự kiểm tra:** camera nhìn theo vật suốt cảnh mà không có keyframe xoay nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Track To cho camera, nên chọn Track Axis và Up nào?
+    <Option id="a">Track Axis Z, Up Z</Option>
+    <Option id="b">Track Axis -Z, Up Y</Option>
+    <Option id="c">Track Axis Y, Up -Y</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Owner nằm gần như ngay trên target và Track To bị lật, nên dùng constraint nào?
+    <Option id="a">Damped Track</Option>
+    <Option id="b">Copy Location</Option>
+    <Option id="c">Limit Location</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Copy Location đang chạy 100% và bạn sửa Location nhưng vật không nhúc nhích. Vì sao?
+    <Option id="a">Vật bị khóa bằng biểu tượng ổ khóa</Option>
+    <Option id="b">Location chỉ đổi sau khi render</Option>
+    <Option id="c">Constraint tạo visual transform đè lên transform gốc</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Giới thiệu Constraint](https://docs.blender.org/manual/en/latest/animation/constraints/introduction.html), [Thuộc tính chung](https://docs.blender.org/manual/en/latest/animation/constraints/interface/common.html)
+- [Track To](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/track_to.html), [Damped Track](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/damped_track.html), [Copy Location](https://docs.blender.org/manual/en/latest/animation/constraints/transform/copy_location.html)
+- Bài tiếp theo: **L8.12** Child Of, Follow Path và Limit Location.

@@ -1,0 +1,108 @@
+---
+id: L8.1
+module: M8
+lang: en
+title: "What animation is: frames, FPS and the Timeline"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L2.3]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Space", action: "Play / pause the animation" }
+  - { keys: "Left", action: "Back one frame (Right to go forward)" }
+  - { keys: "Shift + Left", action: "Jump to the start (Shift + Right: the end)" }
+  - { keys: "Up", action: "Jump to the next keyframe (Down: previous)" }
+  - { keys: "P", action: "Drag to set a Preview Range (Alt + P clears it)" }
+  - { keys: "Ctrl + T", action: "Toggle frames / timecode display" }
+manualRefs:
+  - animation/introduction.html
+  - editors/timeline.html
+  - animation/animation_editors.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand that animation in Blender is a **sequence of frames** played at a **frame rate (FPS)**, and get comfortable with the **Timeline**: playback, moving the Playhead, setting the scene length.
+
+## Watch
+
+<Figure src="images/editors_timeline_interface.png" caption="The Timeline: the horizontal axis is frame numbers, the blue line is the Playhead, diamonds are keyframes." />
+
+## Understand
+
+### Animation = values changing over time
+
+**Animation** means making things **move or change shape over time**. Almost every property with a number field in Blender can be animated: location, rotation, material color, light power, camera focal length…
+
+Time is split into **frames**. Blender works out each property's value on every frame and plays them in sequence.
+
+| Concept | Meaning | Where |
+| --- | --- | --- |
+| **Frame Rate (FPS)** | Frames per second. Film is usually 24, video 25 or 30 | Output Properties ‣ Format |
+| **Frame Range** | The scene's start and end frames (default 1 to 250) | Timeline header, or Output Properties |
+| **Current Frame** | The frame being shown, i.e. the Playhead position | Field in the Timeline header |
+
+Example: 24 FPS and 250 frames gives a scene of about **10.4 seconds**.
+
+### The Timeline
+
+The Timeline sits at the bottom of the **Layout** (and **Animation**) workspace.
+
+- **Playhead** (blue line): drag with <Kbd>LMB</Kbd> in the number strip at the top, or <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> drag anywhere in the Timeline.
+- <Kbd>Left</Kbd> / <Kbd>Right</Kbd>: back/forward one frame. <Kbd>Alt</Kbd> + mouse wheel works too.
+- <Kbd>Shift</Kbd> + <Kbd>Left</Kbd> / <Kbd>Right</Kbd>: jump to the start / end frame.
+- <Kbd>Up</Kbd> / <Kbd>Down</Kbd>: jump to the next / previous keyframe.
+- <Kbd>Space</Kbd>: play / pause. <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>Space</Kbd>: play in reverse.
+- <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>: show time as timecode (01:03+02 = 1 minute, 3 seconds, 2 frames).
+
+<Figure src="images/editors_playback_controls.png" caption="The control row: Playback, Keying, the record button (Auto Keying), transport buttons and Start/End fields." />
+
+### Is playback at the right speed?
+
+When your computer can't keep up, the FPS number in the corner of the Viewport turns **red**. The **Playback ‣ Sync** popover decides what to do: **Play Every Frame** (all frames, but slower), **Frame Dropping** (skip frames to stay on time), **Sync to Audio** (follow the sound).
+
+### Preview Range
+
+Want to watch a short section over and over? Press <Kbd>P</Kbd> and drag a range: playback loops only inside it (shown in dark orange). <Kbd>Alt</Kbd> + <Kbd>P</Kbd> clears it. The Preview Range only affects viewing, **not** rendering.
+
+<Callout type="note" title="Property field colors">
+Number fields change color with their animation state: **gray** not animated, **yellow** keyed on this frame, **green** keyed on another frame, **orange** changed but not keyed, **purple** controlled by a Driver. You'll meet these again in the next lesson.
+</Callout>
+
+<Figure src="images/animation_introduction_state-colors.png" caption="State colors: gray, yellow, green, orange (and purple for Drivers)." />
+
+## Try it
+
+1. Start a new file and switch to the **Animation** workspace in the tabs at the top.
+2. In **Output Properties ‣ Format**, check that **Frame Rate** = 24 fps. In the Timeline set **End** = 120: the scene is 5 seconds long.
+3. Drag the Playhead around. Use <Kbd>Left</Kbd> / <Kbd>Right</Kbd> to step frames, <Kbd>Shift</Kbd> + <Kbd>Left</Kbd> to go back to frame 1.
+4. Press <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>: the axis switches to seconds. Press again to go back to frames.
+5. Press <Kbd>P</Kbd>, drag a range from 20 to 60, then <Kbd>Space</Kbd>: the Playhead only runs inside it. <Kbd>Alt</Kbd> + <Kbd>P</Kbd> to clear.
+
+**Self-check:** you know how long your scene is and can reach any frame from the keyboard.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    A 24 FPS scene from frame 1 to 240 lasts about how long?
+    <Option id="a">24 seconds</Option>
+    <Option id="b">10 seconds</Option>
+    <Option id="c">240 seconds</Option>
+  </Question>
+  <Question kind="keys" answer="Space">Which key plays / pauses the animation?</Question>
+  <Question kind="choice" answer="c">
+    What does the Preview Range (P key) affect?
+    <Option id="a">The frames that get rendered</Option>
+    <Option id="b">The scene's Frame Rate</Option>
+    <Option id="c">Only the section that plays back while viewing in Blender</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Animation: Introduction](https://docs.blender.org/manual/en/latest/animation/introduction.html)
+- [Timeline](https://docs.blender.org/manual/en/latest/editors/timeline.html), [Animation Editors](https://docs.blender.org/manual/en/latest/animation/animation_editors.html)
+- Next lesson: **L8.2** Your first keyframes: I, K and Auto Keying.

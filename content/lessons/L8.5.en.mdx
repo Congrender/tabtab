@@ -1,0 +1,112 @@
+---
+id: L8.5
+module: M8
+lang: en
+title: "Graph Editor and F-Curves"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.4]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Toggle Graph Editor ↔ Dope Sheet" }
+  - { keys: "Home", action: "Frame all curves" }
+  - { keys: "Numpad .", action: "Frame the selected keys" }
+  - { keys: "Numpad /", action: "Local View: show only the selected curves" }
+  - { keys: "Ctrl + MMB", action: "Drag to scale the view horizontally/vertically" }
+  - { keys: "Shift + RMB", action: "Place the 2D Cursor" }
+  - { keys: "Ctrl + H", action: "Show/hide handles" }
+manualRefs:
+  - editors/graph_editor/introduction.html
+  - editors/graph_editor/fcurves/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Read **F-Curves** in the **Graph Editor**: the curve shows how **fast or slow** a value changes between keyframes, and you can edit keys and handles directly.
+
+## Watch
+
+<Figure src="images/editors_graph-editor_introduction_example.png" caption="The Graph Editor: each channel is a curve; the horizontal axis is time, the vertical axis is value." />
+
+## Understand
+
+### What is an F-Curve?
+
+Every animated property has an **F-Curve** (animation curve):
+
+- **Horizontal axis (X)**: time, in frames.
+- **Vertical axis (Y)**: the property's value.
+- **Keyframes**: black dots that turn orange when selected.
+- **Handles**: each key has two handles, one on each side; drag them to bend the curve.
+
+<Figure src="images/editors_graph-editor_introduction_f-curve-example.png" caption="A simple curve: solid dots are keyframes, circles are handles." />
+
+### Read the curve as speed
+
+The **slope** of the curve is the **speed**:
+
+| Shape | Motion |
+| --- | --- |
+| Steep | Changing fast |
+| Flat | Not moving |
+| Starts flat and gets steeper | Speeding up (ease in) |
+| Straight line | Constant speed, abrupt change at the key |
+
+By default Blender uses **Bézier** interpolation, so things **speed up and slow down** around each key: motion looks soft. The next lesson changes this.
+
+### Channels and colors
+
+The channel list on the left works like the Dope Sheet. Curve colors default to **XYZ ‣ RGB**: X red, Y green, Z blue. Click a channel name to select only that curve; click the eye icon to hide it. <Kbd>Numpad /</Kbd> (Local View) shows only the selected curves.
+
+### Navigation
+
+- <Kbd>MMB</Kbd> drag: pan. Wheel: zoom. <Kbd>Ctrl</Kbd> + <Kbd>MMB</Kbd> drag: scale horizontally or vertically.
+- <Kbd>Home</Kbd>: frame all. <Kbd>Numpad .</Kbd>: frame the selected keys.
+- The **Normalize** button in the header squeezes all curves into −1 to 1 so you can compare channels with very different values.
+
+### Editing keys and handles
+
+- Select keys/handles with <Kbd>LMB</Kbd>, box select <Kbd>B</Kbd>, all <Kbd>A</Kbd>.
+- <Kbd>G</Kbd> to move (constrain with <Kbd>X</Kbd> for time, <Kbd>Y</Kbd> for value), <Kbd>R</Kbd> to rotate handles, <Kbd>S</Kbd> to scale.
+- **Sidebar** (<Kbd>N</Kbd>) ‣ **F-Curve** tab: type exact **Frame** and **Value** for the active key.
+- **2D Cursor** (where the Playhead meets the horizontal blue line): place it with <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd>; it's the pivot for rotating/scaling.
+
+<Callout type="tip" title="From a property to its curve">
+<Kbd>RMB</Kbd> a keyed number field ‣ **View in Graph Editor**: the Graph Editor zooms straight to that curve.
+</Callout>
+
+## Try it
+
+1. Use the animated Cube. In the Dope Sheet press <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> to switch to the Graph Editor, then <Kbd>Home</Kbd>.
+2. Click only the **X Location** channel: an S-shaped curve sits between the two keys.
+3. Select the last key, <Kbd>G</Kbd> <Kbd>Y</Kbd> and drag up: the Cube travels farther. <Kbd>G</Kbd> <Kbd>X</Kbd> and drag left: it arrives sooner.
+4. Select one handle of the last key and drag it so it rises past the key: the Cube overshoots the target a little, then settles back.
+5. Open <Kbd>N</Kbd> ‣ **F-Curve** and type **Value** = 5 for the last key.
+
+**Self-check:** looking at the curve, you can point to where the Cube is fastest and where it's still.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What does a flat section of an F-Curve mean?
+    <Option id="a">The property changes very fast</Option>
+    <Option id="b">The value doesn't change; the object is still</Option>
+    <Option id="c">That section is broken</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    In the Graph Editor, what does the vertical axis show?
+    <Option id="a">The property's value</Option>
+    <Option id="b">Time</Option>
+    <Option id="c">The keyframe index</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+Tab">From the Dope Sheet, which key switches to the Graph Editor?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Graph Editor: Introduction](https://docs.blender.org/manual/en/latest/editors/graph_editor/introduction.html)
+- [F-Curves: Introduction](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/introduction.html)
+- Next lesson: **L8.6** Interpolation, easing and handles.

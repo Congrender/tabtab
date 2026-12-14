@@ -1,0 +1,95 @@
+---
+id: L8.12
+module: M8
+lang: en
+title: "Child Of, Follow Path and Limit Location"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.11]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Parent; choose Path Constraint to attach an object to a curve" }
+  - { keys: "Alt + G", action: "Clear the object's location" }
+  - { keys: "Alt + R", action: "Clear the object's rotation" }
+manualRefs:
+  - animation/constraints/relationship/child_of.html
+  - animation/constraints/relationship/follow_path.html
+  - animation/constraints/transform/limit_location.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Add three more everyday constraints: **Child Of** (a temporary parent), **Follow Path** (move along a curve) and **Limit Location** (keep an object inside a region).
+
+## Watch
+
+<Figure src="images/animation_constraints_relationship_follow-path_offset-follow-curve.png" caption="Follow Path with Follow Curve on: the object travels along the path and turns with its tangent." />
+
+## Understand
+
+### Child Of: a parent you can switch
+
+<Figure src="images/animation_constraints_relationship_child-of_panel.png" caption="Child Of: pick the affected Location, Rotation and Scale axes, plus Set Inverse." />
+
+**Child Of** moves the owner **as if** it were a child of the target. Unlike regular parenting (<Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>) it has a **keyframable Influence**, so you can change "parents" mid-shot: a character picks a cup up off the table, carries it, then puts it down.
+
+- **Location / Rotation / Scale**: choose each affected axis.
+- **Set Inverse**: when the object **jumps** as the constraint turns on, click this so it stays where it is.
+- **Clear Inverse**: remove the compensation; the object goes to the position computed straight from the target.
+
+Tip: use two Child Of constraints (table and hand) and keyframe their Influence in opposite directions to hand the cup from table to hand.
+
+### Follow Path: moving along a curve
+
+**Follow Path** places the owner on a **Curve**: a car on a road, a camera on rails, boxes on a conveyor belt.
+
+- Quick setup: select the object, add the curve to the selection (active), <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Path Constraint**.
+- **Animate Path**: Blender animates the curve's **Evaluation Time** with the frame, and the object starts moving. The number of frames to travel the whole path is in **Curve Properties ‣ Path Animation ‣ Frames**.
+- **Follow Curve**: the object turns with the path. Set **Forward Axis** and **Up Axis** (they must differ).
+- **Fixed Position** + **Offset Factor** (0 to 1): place the object by fraction of the path length; keyframe Offset Factor to control speed yourself.
+- The object's existing location and rotation are **added** as an offset. To sit exactly on the path, press <Kbd>Alt</Kbd> + <Kbd>G</Kbd> and <Kbd>Alt</Kbd> + <Kbd>R</Kbd> first.
+
+A favourite combo: camera with Follow Path on a circle + **Track To** on the character = an orbiting shot.
+
+### Limit Location: keeping an object in bounds
+
+**Limit Location** stops the object going past a **Minimum/Maximum** on each axis (tick a box to enable each limit).
+
+- It only looks at the object's **origin**, not its geometry. A cube with its origin in the middle and Min Z = 0 still sinks halfway into the floor: set Min Z to half its height or move the origin to the bottom.
+- **Affect Transform**: when you drag the object by hand, also clamp the Location numbers in the panel, so you don't "drag forever and nothing moves".
+
+## Try it
+
+1. Add **Curve ‣ Bezier Circle** and scale it up (<Kbd>S</Kbd> 5). Add a **Cone**.
+2. Select the Cone, <Kbd>Shift</Kbd>-select the Bezier Circle, <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Path Constraint**. Select the Cone, <Kbd>Alt</Kbd> + <Kbd>G</Kbd>, <Kbd>Alt</Kbd> + <Kbd>R</Kbd>.
+3. In the constraint click **Animate Path**, enable **Follow Curve**, try **Forward Axis** values until the cone's tip points forward. Play.
+4. Add a **UV Sphere**, give it **Limit Location** with **Min Z** = 1 (default radius 1), enable **Affect Transform**. Drag it down with <Kbd>G</Kbd> <Kbd>Z</Kbd>: it stops on the floor.
+5. (Extra) Give the sphere a **Child Of** with Target = Cone and click **Set Inverse**. Play: the sphere rides along with the cone.
+
+**Self-check:** the cone circles around with its tip always pointing forward, with no location keyframes at all.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    After enabling Child Of the object jumps somewhere else. Which button keeps it in place?
+    <Option id="a">Set Inverse</Option>
+    <Option id="b">Clear Inverse</Option>
+    <Option id="c">Animate Path</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+P">With the object and then the curve selected, which key opens the menu with Path Constraint?</Question>
+  <Question kind="choice" answer="b">
+    A cube with its origin in the middle has Limit Location Min Z = 0, yet it sinks into the floor. Why?
+    <Option id="a">Affect Transform is off</Option>
+    <Option id="b">Limit Location only looks at the origin, not the geometry</Option>
+    <Option id="c">You need Max Z instead of Min Z</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Child Of](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/child_of.html), [Follow Path](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html), [Limit Location](https://docs.blender.org/manual/en/latest/animation/constraints/transform/limit_location.html)
+- [Curve Path Animation](https://docs.blender.org/manual/en/latest/modeling/curves/properties/path_animation.html)
+- Next lesson: **L8.13** Drivers: properties that control each other.

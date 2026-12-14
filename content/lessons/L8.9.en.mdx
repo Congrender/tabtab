@@ -1,0 +1,99 @@
+---
+id: L8.9
+module: M8
+lang: en
+title: "Motion Paths and Keying Sets"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L8.8]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "K", action: "Viewport: key with a Keying Set; over a property: add it to a Keying Set" }
+  - { keys: "Shift + K", action: "Set the active Keying Set" }
+manualRefs:
+  - animation/motion_paths.html
+  - animation/keyframes/keying_sets.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+**See an object's trajectory** in the Viewport with Motion Paths so you can polish its path, and use **Keying Sets** to key exactly the group of properties you need.
+
+## Watch
+
+<Figure src="images/animation_motion-paths_example-object.png" caption="A cube's Motion Path: red is the past, green the future, each dot is one frame." />
+
+## Understand
+
+### Motion Paths: trajectories in the Viewport
+
+The panel lives in **Object Properties ‣ Motion Paths** (for bones: **Armature ‣ Motion Paths** in Pose Mode).
+
+- **Calculate Path**: computes and draws the path of the object origin (or bone heads/tails).
+- **Update Paths**: recompute after editing keys. Paths also update as you edit.
+- **Clear Paths** (X button): remove them. Hold <Kbd>Shift</Kbd> while clicking to clear only the selected ones.
+
+How to read it: **each dot is a frame**. **Dense** dots mean **slow** motion, **spread-out** dots mean **fast**. Colors differ before and after the Playhead (red and green by default).
+
+| Option | Meaning |
+| --- | --- |
+| **Paths Type: Around Frame** | Only shows a few frames before/after the current one (Before/After) |
+| **Paths Type: In Range** | Shows a range: All Keys, Selected Keys, Scene Frame Range, Manual Range |
+| **Step** | Draws one dot every N frames to reduce clutter |
+| **Frame Numbers** | Shows the frame number next to each dot |
+| **Keyframes** | Marks keyframe positions on the path |
+| **Bake to Active Camera** | Computes the path in camera screen space, to judge motion in frame |
+
+<Callout type="tip" title="Use Motion Paths for arcs">
+Natural motion usually follows **arcs**, not straight lines. Turn on a Motion Path; if you see corners or jerky bits, add or adjust keys until the trajectory is a smooth arc.
+</Callout>
+
+### Keying Sets: key exactly what you need
+
+A **Keying Set** is a **named group of properties** to key together.
+
+- Blender ships many: **Location**, **Rotation**, **Scale**, **Location & Rotation**, **Available** (only channels that already have keys), **Whole Character** (for rigs)…
+- <Kbd>K</Kbd> in the Viewport: shows a menu; pick a set to key once.
+- <Kbd>Shift</Kbd> + <Kbd>K</Kbd> (or the **Active Keying Set** field in the Timeline's **Keying** popover): sets the **active** set. From then on, <Kbd>I</Kbd> and Auto Keying only key that set.
+
+To make your own: **Scene Properties ‣ Keying Set** ‣ **+**. Then <Kbd>RMB</Kbd> any property ‣ **Add All to Keying Set** (or hover the field and press <Kbd>K</Kbd>). For example, a "Lights" set with the color and power of three lights.
+
+<Figure src="images/animation_keyframes_keying-sets_scene-keying-set-panel.png" caption="The Keying Set panel in Scene Properties: the list of sets and their property paths." />
+
+The **Needed** option only keys channels that actually changed; **Visual** keys the visible result (after constraints).
+
+## Try it
+
+1. Use the bouncing ball or the animated Cube. Select it, **Object Properties ‣ Motion Paths**, **Paths Type** = **In Range**, **Calculate Path**.
+2. Turn on **Frame Numbers**. Notice where dots bunch up (slow) and spread out (fast).
+3. Go to a middle key's frame, move the object with <Kbd>G</Kbd> in the Viewport, then <Kbd>I</Kbd>: the path updates.
+4. Press <Kbd>Shift</Kbd> + <Kbd>K</Kbd> ‣ **Location**. Rotate the object and press <Kbd>I</Kbd>: only location is keyed, not rotation.
+5. Create a new Keying Set, hover a light's **Light ‣ Power** field and press <Kbd>K</Kbd> to add it. Now <Kbd>I</Kbd> keys the light's power.
+
+**Self-check:** you can point to where the object is fastest just by looking at its Motion Path.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    On a Motion Path, what do tightly packed dots mean?
+    <Option id="a">The object is moving slowly</Option>
+    <Option id="b">The object is moving fast</Option>
+    <Option id="c">There are many keyframes there</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+K">Which key sets the active Keying Set?</Question>
+  <Question kind="choice" answer="b">
+    Which channels does the "Available" Keying Set key?
+    <Option id="a">Every property of the object</Option>
+    <Option id="b">Only channels that already have keyframes</Option>
+    <Option id="c">Location only</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Motion Paths](https://docs.blender.org/manual/en/latest/animation/motion_paths.html)
+- [Keying Sets](https://docs.blender.org/manual/en/latest/animation/keyframes/keying_sets.html)
+- Next lesson: **L8.10** Actions, Slots and the NLA.

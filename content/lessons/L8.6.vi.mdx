@@ -1,0 +1,117 @@
+---
+id: L8.6
+module: M8
+lang: vi
+title: "Nội suy, easing và tay cầm"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L8.5]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "T", action: "Chọn Interpolation Mode cho key đang chọn" }
+  - { keys: "Ctrl + E", action: "Chọn Easing Type (Ease In / Out / In Out)" }
+  - { keys: "V", action: "Chọn loại tay cầm (Handle Type)" }
+manualRefs:
+  - editors/graph_editor/fcurves/properties.html
+  - editors/graph_editor/fcurves/editing.html
+  - animation/keyframes/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Quyết định **cách đi** từ key này sang key kia: giật cục, đều đều, mềm mại hay nảy bật, bằng **Interpolation**, **Easing** và **Handle Type**.
+
+## Xem
+
+<Figure src="images/animation_keyframes_introduction_curves.png" caption="Từ trái sang: Constant, Linear, Quadratic và Bézier giữa cùng các keyframe." />
+
+## Hiểu
+
+### Interpolation Mode (<Kbd>T</Kbd>)
+
+Chọn key (trong Graph Editor hoặc Dope Sheet), bấm <Kbd>T</Kbd>. Kiểu nội suy áp cho **đoạn từ key đó tới key kế tiếp**.
+
+| Nhóm | Kiểu | Khi nào dùng |
+| --- | --- | --- |
+| Cơ bản | **Constant** | Giữ nguyên tới key sau rồi nhảy: giai đoạn **blocking** tư thế, nhấp nháy, công tắc |
+| | **Linear** | Tốc độ đều: băng chuyền, cánh quạt, bánh xe |
+| | **Bézier** | Mặc định: tăng tốc rồi giảm tốc, mềm mại |
+| Easing | Sinusoidal, Quadratic, Cubic, Quartic, Quintic, Exponential, Circular | Tăng/giảm tốc theo công thức, mạnh dần từ trên xuống |
+| Dynamic Effects | **Back** | Lùi lại trước khi đi, hoặc vượt quá rồi quay về |
+| | **Bounce** | Nảy vài lần rồi tắt dần, như bóng rơi xuống sàn |
+| | **Elastic** | Dao động như lò xo rồi dừng |
+
+<BeforeAfter
+  before="images/editors_graph-editor_fcurves_introduction_constant.png"
+  after="images/editors_graph-editor_fcurves_introduction_linear.png"
+  caption="Cùng các keyframe. Trước: Constant (bậc thang). Sau: Linear (đường gấp khúc)." />
+
+### Easing Type (<Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>)
+
+Chỉ có tác dụng với nhóm Easing và Dynamic Effects:
+
+- **Ease In**: chậm lúc đầu, nhanh dần về cuối.
+- **Ease Out**: nhanh lúc đầu, chậm dần về cuối.
+- **Ease In Out**: chậm, nhanh, rồi chậm.
+- **Automatic Easing**: tự chọn (Ease In cho Easing, Ease Out cho Dynamic Effects).
+
+Thông số riêng (**Back**, **Amplitude**, **Period**) chỉnh trong Sidebar ‣ **F-Curve** ‣ **Active Keyframe**.
+
+### Handle Type (<Kbd>V</Kbd>)
+
+Với nội suy Bézier, **tay cầm** quyết định hình đường cong quanh key:
+
+| Loại | Đặc điểm |
+| --- | --- |
+| **Auto Clamped** | Mặc định. Tự động, mượt, **không vượt quá** giá trị của key |
+| **Automatic** | Tự động, mượt, có thể vượt quá một chút |
+| **Vector** | Tự động, thẳng như Linear, tạo góc nhọn ở key |
+| **Aligned** | Kéo tay được, hai tay luôn thẳng hàng nên vẫn mượt |
+| **Free** | Kéo tay được, hai tay độc lập, tạo góc gãy |
+
+Muốn chỉnh tay cầm tự động, cứ kéo nó, không cần đổi loại trước.
+
+<BeforeAfter
+  before="images/editors_graph-editor_fcurves_introduction_auto.png"
+  after="images/editors_graph-editor_fcurves_introduction_vector.png"
+  caption="Trước: tay cầm Automatic, đường cong mượt. Sau: tay cầm Vector, đoạn thẳng gãy góc." />
+
+<Callout type="tip" title="Mẹo nhanh">
+Để vật dừng hẳn rồi mới đi (ví dụ quả bóng ở đỉnh), chọn key và **Key ‣ Snap ‣ Flatten Handles**: tay cầm nằm ngang. Để chạm đất cứng (bóng chạm sàn), dùng **Vector** hoặc **Free** để tạo góc nhọn.
+</Callout>
+
+## Làm thử
+
+1. Thêm một **UV Sphere**. Khung 1: Z = 0, <Kbd>I</Kbd>. Khung 30: Z = 4, <Kbd>I</Kbd>. Khung 60: Z = 0, <Kbd>I</Kbd>.
+2. Phát: bóng lên xuống mềm (Bézier). Mở Graph Editor, chọn kênh **Z Location**.
+3. Chọn tất cả key, <Kbd>T</Kbd> ‣ **Constant**: bóng nhảy giật. <Kbd>T</Kbd> ‣ **Linear**: đi đều như thang máy.
+4. Chọn key khung 30, <Kbd>T</Kbd> ‣ **Bounce**, <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Ease Out**: bóng rơi rồi nảy vài lần ở cuối.
+5. Về lại Bézier (<Kbd>T</Kbd> ‣ **Bézier**). Chọn key khung 1 và 60, <Kbd>V</Kbd> ‣ **Vector**: bóng bật khỏi mặt đất gọn gàng.
+
+**Tự kiểm tra:** bạn giải thích được vì sao Constant trông giật và Bézier trông mềm.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="T">Phím nào mở menu Interpolation Mode?</Question>
+  <Question kind="choice" answer="a">
+    Cánh quạt quay đều mãi mãi nên dùng nội suy nào?
+    <Option id="a">Linear</Option>
+    <Option id="b">Bounce</Option>
+    <Option id="c">Constant</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Loại tay cầm nào là mặc định và không cho đường cong vượt quá giá trị của key?
+    <Option id="a">Free</Option>
+    <Option id="b">Automatic</Option>
+    <Option id="c">Auto Clamped</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [F-Curve Properties](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html): Interpolation, Easing, Handle Type.
+- [Editing F-Curves](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html)
+- Bài tiếp theo: **L8.7** Lặp chuyển động: Extrapolation và F-Curve Modifier.
