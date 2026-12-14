@@ -1,0 +1,100 @@
+---
+id: L7.11
+module: M7
+lang: vi
+title: "Texture Paint: chuẩn bị UV và ảnh"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.10, L5.6]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Shift + X", action: "Lấy mẫu màu dưới con trỏ" }
+  - { keys: "Alt + S", action: "Image Editor: lưu ảnh (Save Image)" }
+manualRefs:
+  - sculpt_paint/texture_paint/introduction.html
+  - sculpt_paint/texture_paint/tool_settings/texture_slots.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chuẩn bị đủ ba thứ để **vẽ texture lên mô hình 3D**: UV map, một ảnh để vẽ, và vật liệu dùng ảnh đó. Biết cách **lưu ảnh** để không mất công.
+
+## Xem
+
+<Figure src="images/sculpt-paint_texture-paint_introduction_example.png" caption="Texture Paint trong Image Editor: nét vẽ trên ảnh UV, bảng cọ và màu bên cạnh." />
+
+## Hiểu
+
+### Texture Paint khác Vertex Paint thế nào?
+
+| | Vertex Paint (L7.10) | Texture Paint |
+| --- | --- | --- |
+| Màu lưu ở | Đỉnh (Color Attribute) | **Ảnh** (PNG, EXR…) |
+| Cần UV | Không | **Có** |
+| Độ nét | Theo số đỉnh | Theo **độ phân giải ảnh** |
+| Mang sang phần mềm khác | Khó | Dễ (game, Substance, Krita…) |
+
+### Ba bước chuẩn bị
+
+1. **UV**: mở UV như ở Module 5 (bài L5.6). Nếu chưa có UV, Texture Paint báo lỗi và cho nút **Add Simple UVs** (unwrap kiểu hộp rồi pack). Nhanh, nhưng tự unwrap vẫn đẹp hơn.
+2. **Ảnh để vẽ**: trong **Tool Settings ‣ Texture Slots**:
+   - **Mode = Material**: Blender lấy các node **Image Texture** trong vật liệu làm "slot". Bấm dấu **+** để thêm slot mới (ví dụ Base Color): Blender tạo ảnh và node, tự nối vào vật liệu.
+   - **Mode = Single Image**: chọn hoặc tạo (**New**) một ảnh, vẽ theo UV map đang hoạt động. Cần tự nối ảnh vào vật liệu.
+3. **Kích thước ảnh**: dùng cạnh **lũy thừa của 2** (1024×1024, 2048×2048…). Vẽ nhanh và mượt hơn.
+
+<Figure src="images/sculpt-paint_texture-paint_tool-settings_texture-slots_panel.png" caption="Bảng Texture Slots: chọn Material hoặc Single Image." />
+
+### Vẽ ở đâu?
+
+- **Workspace Texture Paint**: Viewport ở Texture Paint Mode, Image Editor bên trái đã bật chế độ Paint. Vẽ bên nào, bên kia cập nhật ngay.
+- Hoặc tự chọn **Texture Paint** trong menu Mode của Viewport.
+- Trong Image Editor, chọn chế độ **Paint** ở header để vẽ trên ảnh phẳng.
+
+<Figure src="images/sculpt-paint_texture-paint_introduction_paint-mode.png" caption="Image Editor: chuyển sang chế độ Paint." />
+
+<Callout type="warning" title="Ảnh KHÔNG tự lưu">
+Lưu file .blend **không** lưu ảnh vừa vẽ (trừ khi ảnh đã được pack). Menu **Image** có dấu * nghĩa là chưa lưu. Dùng **Image ‣ Save** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>) / **Save As**, hoặc **Save All Images** trong bảng Texture Slots.
+</Callout>
+
+**Giới hạn cần biết:** UV **chồng lên nhau** gây lỗi khi một nét đi qua nhiều mặt dùng chung ảnh. Mặt nằm một phần sau camera (phối cảnh) không vẽ được: lùi ra xa hoặc dùng góc nhìn Orthographic.
+
+## Làm thử
+
+1. Tạo một **Cube** mới (hoặc dùng mô hình đã unwrap ở Module 5). Đổi sang workspace **Texture Paint**.
+2. Nếu thấy cảnh báo thiếu UV, bấm **Add Simple UVs**.
+3. Trong **Texture Slots**, Mode **Material**, bấm **+** ‣ **Base Color**, đặt 1024×1024, màu nền trắng.
+4. Vẽ vài nét bất kỳ lên khối trong Viewport: nét hiện cả trong Image Editor bên trái.
+5. Trong Image Editor, **Image ‣ Save As**, lưu thành `cube_basecolor.png` cạnh file .blend. Dấu * biến mất.
+
+**Tự kiểm tra:** mở lại file .blend, nét vẽ vẫn còn vì ảnh đã được lưu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Texture Paint bắt buộc vật phải có gì?
+    <Option id="a">UV map</Option>
+    <Option id="b">Multiresolution modifier</Option>
+    <Option id="c">Color Attribute</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Bạn lưu file .blend rồi tắt Blender. Ảnh vừa vẽ (chưa pack) thì sao?
+    <Option id="a">Được lưu cùng file .blend</Option>
+    <Option id="b">Tự lưu thành PNG</Option>
+    <Option id="c">Mất, vì phải tự Save Image</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Kích thước ảnh nào vẽ mượt nhất?
+    <Option id="a">1000 × 750</Option>
+    <Option id="b">1024 × 1024</Option>
+    <Option id="c">1920 × 1080</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Texture Paint: Introduction](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/introduction.html)
+- [Texture Slots](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/tool_settings/texture_slots.html)
+- Bài tiếp theo: **L7.12** Cọ vẽ texture và Stroke.

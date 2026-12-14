@@ -1,0 +1,99 @@
+---
+id: L7.2
+module: M7
+lang: vi
+title: "Điều khiển cọ: kích thước, lực, đảo chiều, làm mượt"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.1]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "F", action: "Đổi kích thước cọ (kéo chuột rồi bấm LMB)" }
+  - { keys: "Shift + F", action: "Đổi lực cọ (Strength)" }
+  - { keys: "[", action: "Thu nhỏ cọ (] để phóng to)" }
+  - { keys: "Ctrl", action: "Giữ khi kéo: đảo chiều cọ (lồi thành lõm)" }
+  - { keys: "Shift", action: "Giữ khi kéo: làm mượt tạm thời" }
+  - { keys: "Shift + Space", action: "Bảng chọn cọ" }
+manualRefs:
+  - sculpt_paint/brush/introduction.html
+  - sculpt_paint/brush/brush_settings.html
+  - sculpt_paint/brush/falloff.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Điều khiển cọ nhanh bằng phím tắt: **kích thước**, **lực**, **đảo chiều**, **làm mượt**, và hiểu **Falloff** quyết định nét mềm hay sắc.
+
+## Xem
+
+<Figure src="images/sculpt-paint_brush_introduction_brush-asset-shelf.png" caption="Asset Shelf dưới Viewport: bấm một cọ để dùng ngay." />
+
+## Hiểu
+
+### Chọn cọ
+
+Cọ trong Blender là **asset** (tài sản dùng lại được), nằm trong thư viện **Essentials** đi kèm. Chọn cọ ở:
+
+- **Asset Shelf** dưới đáy Viewport.
+- <Kbd>Shift</Kbd> + <Kbd>Space</Kbd>: bảng cọ hiện ngay tại chuột.
+- Phím tắt riêng của từng cọ (bài L7.3). Chuột phải vào một cọ ‣ **Assign Shortcut** để tự gán phím.
+
+### Năm điều khiển dùng liên tục
+
+| Điều khiển | Phím | Ghi chú |
+| --- | --- | --- |
+| **Size** (kích thước) | <Kbd>F</Kbd>, hoặc <Kbd>[</Kbd> <Kbd>]</Kbd> | Bấm F, kéo chuột sang trái phải, <Kbd>LMB</Kbd> để xác nhận. Có thể gõ số |
+| **Strength** (lực) | <Kbd>Shift</Kbd> + <Kbd>F</Kbd> | Với cọ điêu khắc, lực là mức tác động của mỗi bước trong nét |
+| **Đảo chiều** | Giữ <Kbd>Ctrl</Kbd> | Draw lồi thành lõm, Inflate thành Deflate… |
+| **Làm mượt** | Giữ <Kbd>Shift</Kbd> | Dùng tạm cọ Smooth, thả ra là về cọ cũ |
+| **Hủy** khi đang chỉnh F | <Kbd>RMB</Kbd> hoặc <Kbd>Esc</Kbd> | Trở về giá trị cũ |
+
+Ô **Direction** trong Tool Settings (**Add** / **Subtract**) đặt chiều mặc định của cọ.
+
+**Size** mặc định đo bằng điểm ảnh trên màn hình (**View**): phóng to Viewport thì cọ "nhỏ đi" so với vật. Đổi **Size Unit** = **Scene** nếu muốn cọ giữ cỡ thật bất kể phóng to.
+
+### Falloff: nét mềm hay sắc
+
+**Falloff** là đường cong giảm lực từ tâm ra mép cọ.
+
+<BeforeAfter
+  before="images/sculpt-paint_brush_falloff_smooth.png"
+  after="images/sculpt-paint_brush_falloff_sharp.png"
+  caption="Trước: Falloff Smooth, nét tròn mềm. Sau: Falloff Sharp, nét nhọn tập trung ở tâm." />
+
+Chọn **preset** trong bảng **Falloff** (Smooth, Sphere, Root, Sharp, Linear, Constant…) hoặc tự vẽ đường cong.
+
+<Callout type="warning" title="Chỉnh cọ là tạm thời">
+Thay đổi cài đặt của một brush asset sẽ **mất khi đóng Blender**. Muốn giữ: **Save Changes to Asset**, hoặc **Duplicate Asset** để tạo cọ riêng của bạn.
+</Callout>
+
+## Làm thử
+
+1. Dùng quả cầu dày từ L7.1, cọ **Draw**.
+2. Bấm <Kbd>F</Kbd>, kéo cho cọ to bằng nửa quả cầu, <Kbd>LMB</Kbd>. Vẽ một nét. Bấm <Kbd>[</Kbd> vài lần cho cọ nhỏ, vẽ thêm nét mảnh.
+3. <Kbd>Shift</Kbd> + <Kbd>F</Kbd>, giảm lực còn khoảng 0.2. Vẽ: nét lên rất nhẹ. Tăng lên 1: nét lên mạnh.
+4. Giữ <Kbd>Ctrl</Kbd> vẽ nét lõm, giữ <Kbd>Shift</Kbd> làm mượt lại.
+5. Mở bảng **Falloff**, chọn preset **Sharp**, vẽ một nét; chọn **Constant**, vẽ một nét. So mép hai nét.
+
+**Tự kiểm tra:** bạn đổi kích thước và lực cọ mà không cần chạm vào bảng thuộc tính.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="F">Phím nào đổi kích thước cọ?</Question>
+  <Question kind="keys" answer="Shift+F">Phím nào đổi lực (Strength) của cọ?</Question>
+  <Question kind="choice" answer="b">
+    Đã chỉnh Strength của cọ Draw, mở lại Blender hôm sau thấy về như cũ. Vì sao?
+    <Option id="a">Blender bị lỗi</Option>
+    <Option id="b">Chỉnh cọ là tạm thời; cần Save Changes to Asset hoặc Duplicate Asset</Option>
+    <Option id="c">Phải bật Dyntopo</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Brushes Introduction](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/introduction.html): Asset Shelf, gán phím tắt.
+- [Brush Settings](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/brush_settings.html) và [Falloff](https://docs.blender.org/manual/en/latest/sculpt_paint/brush/falloff.html)
+- Bài tiếp theo: **L7.3** Bộ cọ cơ bản.

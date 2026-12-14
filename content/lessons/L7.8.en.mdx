@@ -1,0 +1,114 @@
+---
+id: L7.8
+module: M7
+lang: en
+title: "Trim gestures, Line Project and Mesh Filter"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.7]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Space", action: "Hold while dragging a gesture: move the area" }
+  - { keys: "F", action: "Line gestures: flip the affected side" }
+  - { keys: "Ctrl", action: "Line gestures: snap the angle" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/gesture_tools.html
+  - sculpt_paint/sculpting/tools/trim_tools.html
+  - sculpt_paint/sculpting/tools/mesh_filter.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **gesture** tools to cut, add and flatten the mesh in one action, and **Mesh Filter** to deform the whole mesh at once.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_trim_lasso_visual_example_a.png" caption="Lasso Trim in Join mode: draw a shape and Blender extrudes it into new geometry." />
+
+## Understand
+
+### Gesture tools
+
+Unlike brushes, a **gesture tool** acts on an area you **draw** with <Kbd>LMB</Kbd>: a rectangle (Box), freeform (Lasso), a straight line (Line) or a polyline (Polyline). The left toolbar has Mask, Hide, Face Set, Trim, Line Project groups…
+
+- Hold <Kbd>Space</Kbd> while dragging to move the area.
+- For line gestures: <Kbd>F</Kbd> flips the affected side, hold <Kbd>Ctrl</Kbd> to snap the angle.
+
+### Trim: cut or add with Booleans
+
+**Box / Lasso / Line / Polyline Trim** run a **Boolean** using the drawn area.
+
+| Trim Mode | Result |
+| --- | --- |
+| **Difference** | Cuts away the mesh inside the area and fills the hole |
+| **Union** | Adds new geometry and merges it with the mesh |
+| **Join** | Adds new geometry as a separate part, no Boolean |
+
+- **Line Trim** supports **Difference** only (cutting only).
+- **Solver**: **Exact** is accurate but slow, **Float** is fast but poor with overlaps, **Manifold** is fastest but needs a closed mesh.
+- New geometry gets a new **Face Set**, handy for the next steps.
+
+<Figure src="images/sculpt-paint_sculpt_trim_lasso_visual_example_c.png" caption="After Join, symmetrize and Voxel Remesh, the new part is ready to sculpt." />
+
+<Callout type="warning" title="Big meshes are slow">
+Trim uses Booleans, so on meshes above roughly 100k vertices with the Exact solver it can take a long time. On dense meshes use **Line Project** instead.
+</Callout>
+
+### Line Project: flatten along a line
+
+Draw a line: the shaded side is **flattened** onto the plane formed by that line and the view direction. Good for flat bottoms and the sides of hard-surface shapes. **Limit to Segment** limits it to the length of the line.
+
+<BeforeAfter
+  before="images/sculpt-paint_sculpting_tools_line-project_before.png"
+  after="images/sculpt-paint_sculpting_tools_line-project_after.png"
+  caption="Line Project. Before: the original mesh. After: the chosen side is flattened." />
+
+### Mesh Filter: deform the whole mesh
+
+**Mesh Filter** applies a deformation to **every vertex** at once (it still respects masks, hiding and auto-masking). **Drag from left to right** to increase the effect, the other way to reverse it.
+
+| Filter Type | What it does |
+| --- | --- |
+| **Smooth** / **Surface Smooth** | Smooths (Surface Smooth keeps volume) |
+| **Inflate** / **Scale** / **Sphere** | Pushes along normals / scales up / morphs toward a sphere |
+| **Random** | Adds random noise |
+| **Relax** | Evens out faces without changing the shape |
+| **Sharpen** | Sharper edges, smoother flats (great for stylized work) |
+
+<Figure src="images/sculpt-paint_filter_example.png" caption="Mesh Filter affects the whole mesh; masked areas are kept." />
+
+## Try it
+
+1. Add a **Cube**, enter Sculpt Mode, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> remesh with a small voxel size for enough vertices.
+2. Pick **Lasso Trim**, mode **Difference**, look straight at the front: draw a star. A star-shaped hole is cut through.
+3. Switch to **Join**, look from the side: draw a fin. The fin appears with its own Face Set.
+4. Pick **Line Project**, draw diagonally across a corner: the corner is flattened.
+5. Pick **Mesh Filter**, Filter Type **Sharpen**, drag left to right a little: edges get crisper.
+
+**Self-check:** you built a complex shape from a cube without using any brush.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Which Trim Mode does Line Trim support?
+    <Option id="a">Union</Option>
+    <Option id="b">Join</Option>
+    <Option id="c">Difference only</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How do you make Mesh Filter work in reverse (e.g. shrink instead of inflate)?
+    <Option id="a">Drag from right to left</Option>
+    <Option id="b">Hold Shift while dragging</Option>
+    <Option id="c">Press F</Option>
+  </Question>
+  <Question kind="keys" answer="F">With Line Project, which key flips the side that gets flattened?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Gesture Tools](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/gesture_tools.html)
+- [Trim Tools](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/trim_tools.html), [Line Project](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/line_project.html), [Mesh Filter](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/mesh_filter.html)
+- Next lesson: **L7.9** Transforming and posing: Pivot, Pose, Cloth.

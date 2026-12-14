@@ -1,0 +1,99 @@
+---
+id: L7.5
+module: M7
+lang: en
+title: "Dyntopo: dynamic detail"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.4]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "R", action: "Set Dyntopo detail (when Dyntopo is on)" }
+  - { keys: "Ctrl + R", action: "Detail Flood Fill (Constant or Manual Detail)" }
+manualRefs:
+  - sculpt_paint/sculpting/tool_settings/dyntopo.html
+  - sculpt_paint/sculpting/introduction/adaptive.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Turn on **Dyntopo** so brushes add (and remove) faces right under the stroke, choose a detail type, and know when **not** to use it.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_dyntopo_example.png" caption="Dyntopo: the mesh is subdivided right under the brush; elsewhere it stays the same." />
+
+## Understand
+
+**Dynamic Topology** (Dyntopo) subdivides the mesh **while** you stroke. You don't plan resolution ahead: pull a long horn with Snake Hook without stretching, and give detailed areas more faces than others.
+
+Turn it on with the **Dyntopo** checkbox in **Sidebar ‣ Tool ‣ Dyntopo** (or in the Sculpt Mode header).
+
+### Detailing types
+
+| Type | Detail is based on | When to use |
+| --- | --- | --- |
+| **Relative Detail** | Screen pixels | Zoom out for big forms, zoom in for fine detail |
+| **Constant Detail** | One fixed value for the whole object | You want uniform density everywhere |
+| **Brush Detail** | Brush size | Big brush makes big faces, small brush small faces |
+| **Manual Detail** | A fixed percentage | Applied only when you run Flood Fill |
+
+- <Kbd>R</Kbd>: set the detail interactively, with a density preview in the Viewport.
+- <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: **Detail Flood Fill**, applies one detail level to the whole object (Constant or Manual).
+
+<Callout type="note" title="Same keys as Voxel Remesh">
+Dyntopo and Voxel Remesh can't be used at the same time, so they share <Kbd>R</Kbd> and <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>. With Dyntopo on, those keys control Dyntopo.
+</Callout>
+
+<Figure src="images/sculpt-paint_sculpt_dyntopo_detail.png" caption="Heavily sculpted areas get many more, smaller faces than the rest." />
+
+### Refine Method
+
+- **Subdivide Edges**: only splits edges longer than the detail size.
+- **Collapse Edges**: merges edges shorter than the detail size, making the mesh sparser.
+- **Subdivide Collapse**: does both (the most sensible default).
+
+**Topology Rake** (in the brush settings) aligns edges with the stroke direction for cleaner sharp features, but it is costly.
+
+<Figure src="images/sculpt-paint_sculpting_tool-settings_dyntopo_topology-rake.jpg" caption="Topology Rake: edges follow the stroke, giving cleaner sharp forms." />
+
+<Callout type="warning" title="The price of Dyntopo">
+Dyntopo is slower on big meshes and **loses or corrupts Color Attributes, UV Maps and Face Sets**. Use it for blocking out, then move to Voxel Remesh or retopology. If the Viewport slows down over time, use **Sculpt ‣ Rebuild BVH**.
+</Callout>
+
+Brushes that pair well with Dyntopo: **Snake Hook**, **Clay Strips**, **Density**.
+
+## Try it
+
+1. Add a new UV sphere, enter Sculpt Mode, tick **Dyntopo**.
+2. Pick **Constant Detail**, press <Kbd>R</Kbd> to choose a medium detail, then <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: the whole sphere gets even triangles.
+3. Turn on the Wireframe overlay. Use <Kbd>K</Kbd> to pull a long tentacle: new faces appear as you go, nothing stretches.
+4. Switch to **Relative Detail**, zoom in on the tentacle tip, stroke with <Kbd>V</Kbd>: the faces are much smaller there.
+
+**Self-check:** the tentacle is long but its topology stays even, with no stretched faces.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which detail type creates smaller faces when you zoom in?
+    <Option id="a">Constant Detail</Option>
+    <Option id="b">Relative Detail</Option>
+    <Option id="c">Manual Detail</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which data is lost or corrupted when using Dyntopo?
+    <Option id="a">The Origin position</Option>
+    <Option id="b">The object name</Option>
+    <Option id="c">UV Maps, Color Attributes and Face Sets</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+R">With Constant Detail, which key fills the whole object with that detail?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Dyntopo](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tool_settings/dyntopo.html)
+- [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html): Voxel vs Dyntopo vs Multires.
+- Next lesson: **L7.6** Multiresolution: sculpting on detail levels.

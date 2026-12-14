@@ -1,0 +1,100 @@
+---
+id: L7.11
+module: M7
+lang: en
+title: "Texture Paint: preparing UVs and images"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.10, L5.6]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Shift + X", action: "Sample the color under the cursor" }
+  - { keys: "Alt + S", action: "Image Editor: Save Image" }
+manualRefs:
+  - sculpt_paint/texture_paint/introduction.html
+  - sculpt_paint/texture_paint/tool_settings/texture_slots.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Set up the three things you need to **paint textures on a 3D model**: a UV map, an image to paint on, and a material that uses it. Know how to **save the image** so you don't lose work.
+
+## Watch
+
+<Figure src="images/sculpt-paint_texture-paint_introduction_example.png" caption="Texture Paint in the Image Editor: strokes on the UV image, with brush and color settings beside it." />
+
+## Understand
+
+### Texture Paint vs Vertex Paint
+
+| | Vertex Paint (L7.10) | Texture Paint |
+| --- | --- | --- |
+| Color is stored in | Vertices (Color Attribute) | An **image** (PNG, EXR…) |
+| Needs UVs | No | **Yes** |
+| Sharpness | Depends on vertex count | Depends on **image resolution** |
+| Use in other software | Hard | Easy (games, Substance, Krita…) |
+
+### Three setup steps
+
+1. **UVs**: unwrap as in Module 5 (lesson L5.6). With no UVs, Texture Paint shows a warning and offers **Add Simple UVs** (a cube unwrap plus pack). Quick, but your own unwrap is still better.
+2. **An image to paint on**: in **Tool Settings ‣ Texture Slots**:
+   - **Mode = Material**: Blender uses the **Image Texture** nodes in the material as "slots". Click **+** to add a new slot (e.g. Base Color): Blender creates the image and node and connects it to the material.
+   - **Mode = Single Image**: pick or create (**New**) an image and paint through the active UV map. You connect the image to the material yourself.
+3. **Image size**: use **power-of-two** sides (1024×1024, 2048×2048…). Painting is faster and smoother.
+
+<Figure src="images/sculpt-paint_texture-paint_tool-settings_texture-slots_panel.png" caption="The Texture Slots panel: Material or Single Image." />
+
+### Where to paint
+
+- The **Texture Paint workspace**: the Viewport is in Texture Paint Mode and the Image Editor on the left is already in Paint mode. Paint on either side and the other updates instantly.
+- Or pick **Texture Paint** in the Viewport's Mode menu yourself.
+- In the Image Editor, choose **Paint** mode in the header to paint on the flat image.
+
+<Figure src="images/sculpt-paint_texture-paint_introduction_paint-mode.png" caption="Image Editor: switching to Paint mode." />
+
+<Callout type="warning" title="Images are NOT saved automatically">
+Saving the .blend file does **not** save the painted image (unless it is packed). An asterisk next to the **Image** menu means unsaved changes. Use **Image ‣ Save** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>) / **Save As**, or **Save All Images** in the Texture Slots panel.
+</Callout>
+
+**Known limits:** **overlapping UVs** cause problems when one stroke crosses several faces sharing the image. Faces partly behind the camera (in perspective) can't be painted: zoom out or use an Orthographic view.
+
+## Try it
+
+1. Create a new **Cube** (or use a model you unwrapped in Module 5). Switch to the **Texture Paint** workspace.
+2. If you see a missing-UV warning, click **Add Simple UVs**.
+3. In **Texture Slots**, Mode **Material**, click **+** ‣ **Base Color**, set 1024×1024 with a white base color.
+4. Paint a few strokes on the cube in the Viewport: they also appear in the Image Editor on the left.
+5. In the Image Editor, **Image ‣ Save As**, save as `cube_basecolor.png` next to the .blend file. The asterisk disappears.
+
+**Self-check:** reopen the .blend file and your strokes are still there because the image was saved.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    What must an object have for Texture Paint?
+    <Option id="a">A UV map</Option>
+    <Option id="b">A Multiresolution modifier</Option>
+    <Option id="c">A Color Attribute</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    You save the .blend file and quit Blender. What happens to the painted (unpacked) image?
+    <Option id="a">It is saved inside the .blend file</Option>
+    <Option id="b">It is saved as a PNG automatically</Option>
+    <Option id="c">It is lost, because you must Save Image yourself</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which image size paints most smoothly?
+    <Option id="a">1000 × 750</Option>
+    <Option id="b">1024 × 1024</Option>
+    <Option id="c">1920 × 1080</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Texture Paint: Introduction](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/introduction.html)
+- [Texture Slots](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/tool_settings/texture_slots.html)
+- Next lesson: **L7.12** Texture paint brushes and strokes.

@@ -1,0 +1,117 @@
+---
+id: L7.14
+module: M7
+lang: vi
+title: "Dự án: nặn và tô màu chú quái vật nhỏ"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 30 phút
+prerequisites: [L7.4, L7.7, L7.9, L7.10]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Ctrl + J", action: "Object Mode: gộp các khối thành một object" }
+  - { keys: "Ctrl + R", action: "Voxel Remesh" }
+  - { keys: "Alt + Q", action: "Chuyển Sculpt Mode sang object dưới con trỏ" }
+  - { keys: "Shift + RMB", action: "Đặt Sculpt Pivot" }
+  - { keys: "Ctrl + X", action: "Color Filter: tô kín" }
+  - { keys: "F12", action: "Render ảnh" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/adaptive.html
+  - sculpt_paint/sculpting/introduction/multiple_objects.html
+  - sculpt_paint/sculpting/brushes/brushes.html
+  - sculpt_paint/sculpting/introduction/painting.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Ráp mọi thứ trong Module 7 thành một sản phẩm: **một chú quái vật nhỏ** đứng được, có sừng, tay, đôi mắt, được **tô màu** và **render** ra ảnh.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_joined_object_example.png" caption="Ghép nhiều khối thành một object; mỗi phần tự có Face Set riêng." />
+
+## Hiểu
+
+Quy trình điêu khắc nhân vật phổ biến đi từ **thô đến tinh**:
+
+| Bước | Việc | Công cụ | Ôn bài |
+| --- | --- | --- | --- |
+| 1 | Dựng khối từ hình cơ bản | Add mesh, <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>, Voxel Remesh | L7.4 |
+| 2 | Tạo dáng tổng thể | Grab, Clay Strips, Snake Hook, đối xứng X | L7.3–L7.4 |
+| 3 | Chỉnh tư thế | Mask, Pivot, Rotate, Pose | L7.7, L7.9 |
+| 4 | Chi tiết | Crease, Pinch, Draw Sharp, remesh mịn hơn | L7.3–L7.5 |
+| 5 | Tô màu | Color Filter, Paint, Cavity | L7.10 |
+| 6 | Vật liệu và render | Color Attribute node, 3 đèn, Cycles | L5.3, L6.14 |
+
+<Callout type="tip" title="Mắt là object riêng">
+Để mắt tròn hoàn hảo, giữ chúng là **object riêng** (UV Sphere), không gộp vào thân. Bấm <Kbd>Alt</Kbd> + <Kbd>Q</Kbd> trên một object khác để chuyển Sculpt Mode sang nó mà không cần về Object Mode.
+</Callout>
+
+## Làm thử
+
+**1. Dựng khối (5 phút)**
+
+1. File mới, xóa Cube. Thêm **UV Sphere** làm thân, <Kbd>S</Kbd> <Kbd>Z</Kbd> kéo cao thành quả trứng. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+2. Thêm hai **Sphere** nhỏ làm chân ở đáy, một **Cylinder** mỏng làm tay chìa sang phải (chỉ cần một bên). Áp Scale cho từng khối.
+3. Chọn tất cả (thân chọn sau cùng để làm active), <Kbd>Ctrl</Kbd> + <Kbd>J</Kbd>. Đặt Origin giữa thân, nằm trên trục X = 0.
+
+**2. Gộp và tạo dáng (8 phút)**
+
+4. Vào Sculpt Mode, bật Symmetry **X**. Bấm <Kbd>R</Kbd> chọn voxel cỡ vừa, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd>: các khối thành một. Tay bên phải chưa có bên trái? Dùng **Symmetrize** (Direction **+X to −X** hoặc ngược lại cho đúng bên).
+5. <Kbd>G</Kbd> chỉnh dáng: bụng phệ, đầu hơi to. <Kbd>C</Kbd> đắp má, bụng, mu bàn tay.
+6. <Kbd>K</Kbd> kéo hai sừng trên đầu. Lưới giãn thì <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> remesh lại.
+
+**3. Tư thế (4 phút)**
+
+7. <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> mask toàn thân trừ một tay. <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> đặt pivot ở vai. Tắt Symmetry X tạm thời, dùng **Rotate** giơ tay lên vẫy. <Kbd>Alt</Kbd> + <Kbd>M</Kbd> xóa mask, bật lại X.
+
+**4. Chi tiết (5 phút)**
+
+8. Giảm Voxel Size (<Kbd>R</Kbd>), remesh lần cuối cho lưới dày hơn.
+9. <Kbd>Shift</Kbd> + <Kbd>C</Kbd> vẽ miệng cười và rãnh ngón tay. <Kbd>P</Kbd> làm sắc mép môi, chóp sừng. <Kbd>S</Kbd> dọn chỗ gồ ghề.
+10. Thêm hai **UV Sphere** nhỏ làm mắt, đặt vào hốc mắt (dùng Draw với <Kbd>Ctrl</Kbd> khoét hốc trước).
+
+**5. Tô màu (5 phút)**
+
+11. Trên thân: chọn màu chính, **Color Filter** ‣ **Fill**, <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd>. **Paint Soft** tô bụng sáng hơn, sừng màu kem, má hồng. Giữ <Kbd>Shift</Kbd> làm nhòe ranh giới.
+12. Mắt: vật liệu riêng, Base Color trắng, Roughness thấp. Vẽ con ngươi bằng một sphere đen nhỏ hơn, hoặc tô trong Vertex Paint.
+
+**6. Vật liệu và render (3 phút)**
+
+13. Vật liệu thân: node **Color Attribute** ‣ **Base Color**, Roughness khoảng 0.5.
+14. Đặt camera, ba đèn Area như L6.14, render <Kbd>F12</Kbd>, lưu ảnh.
+
+**Tự kiểm tra:**
+
+- Chú quái vật đối xứng, có sừng, tay vẫy, miệng, mắt.
+- Màu hiện trong render, ranh giới màu mượt.
+- Không có mặt bị kéo dài lộ rõ trên bề mặt.
+
+<Callout type="note" title="Phần thêm: vẽ texture">
+Muốn xuất sang game: thêm **Multiresolution** lên một lưới đã retopo, bake Normal map, rồi vẽ Base Color bằng **Texture Paint** (L7.11–L7.13) với **Cavity Mask** để thêm bụi bẩn vào kẽ.
+</Callout>
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Vừa gộp thân, chân và tay bằng Ctrl + J, bước nào làm chúng thành một khối liền?
+    <Option id="a">Bật Dyntopo</Option>
+    <Option id="b">Voxel Remesh (Ctrl + R)</Option>
+    <Option id="c">Thêm Multiresolution</Option>
+  </Question>
+  <Question kind="keys" answer="Alt+Q">Đang nặn thân, phím nào chuyển Sculpt Mode sang con mắt dưới con trỏ?</Question>
+  <Question kind="choice" answer="a">
+    Thứ tự nào đúng?
+    <Option id="a">Khối lớn, tư thế, chi tiết, tô màu</Option>
+    <Option id="b">Chi tiết, khối lớn, tô màu, tư thế</Option>
+    <Option id="c">Tô màu, chi tiết, khối lớn, tư thế</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html), [Multiple Objects](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/multiple_objects.html)
+- [Mesh Sculpt Brush Assets](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/brushes.html), [Painting](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/painting.html)
+- Hoàn thành Module 7. Tiếp theo: **Module 8** hoạt hình.

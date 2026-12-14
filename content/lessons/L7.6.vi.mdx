@@ -1,0 +1,98 @@
+---
+id: L7.6
+module: M7
+lang: vi
+title: "Multiresolution: nặn trên nhiều tầng chi tiết"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.5]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Ctrl + 1", action: "Thêm Multires (hoặc đặt mức) 1; Ctrl + 0 đến Ctrl + 5" }
+  - { keys: "Alt + 2", action: "Lên một mức Multires khi nặn" }
+  - { keys: "Alt + 1", action: "Xuống một mức Multires khi nặn" }
+manualRefs:
+  - modeling/modifiers/generate/multiresolution.html
+  - sculpt_paint/sculpting/introduction/adaptive.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Multiresolution modifier** để nặn chi tiết rất mịn (lỗ chân lông, vảy, nếp nhăn nhỏ) mà vẫn quay lại sửa dáng ở mức thấp bất cứ lúc nào.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_multires_example.png" caption="Multires: cùng một lưới gốc, mỗi mức chia nhỏ thêm và giữ chi tiết đã nặn." />
+
+## Hiểu
+
+Multires giống **Subdivision Surface** (bài L4.2), nhưng các mức chia nhỏ **được nặn trực tiếp**. Bạn có thể:
+
+- Nặn tỉ lệ ở **mức 1**, thêm chi tiết ở **mức 4**, rồi quay về **mức 1** sửa dáng: chi tiết mức cao đi theo.
+- Hiện mức thấp trong Viewport cho nhẹ, render mức cao.
+
+<Figure src="images/modeling_modifiers_generate_multiresolution_panel.png" caption="Bảng Multiresolution trong Properties ‣ Modifiers." />
+
+### Các nút chính
+
+| Nút / mục | Làm gì |
+| --- | --- |
+| **Subdivide** | Thêm một mức, làm mượt (Catmull-Clark) |
+| **Simple** / **Linear** | Thêm mức nhưng không làm tròn khối |
+| **Unsubdivide** | Dựng lại một mức thấp hơn từ lưới gốc |
+| **Delete Higher** | Xóa mọi mức cao hơn mức hiện tại |
+| **Levels Viewport / Sculpt / Render** | Mức hiển thị, mức để nặn, mức khi render |
+| **Sculpt Base Mesh** | Nặn thẳng lên lưới gốc nhưng xem trước ở mức cao: sửa khối lớn mà không tạo gợn |
+| **Apply Base / Conform Base** | Đưa lưới gốc gần với hình đã nặn |
+
+Khi nặn: <Kbd>Alt</Kbd> + <Kbd>2</Kbd> lên một mức, <Kbd>Alt</Kbd> + <Kbd>1</Kbd> xuống một mức. <Kbd>Ctrl</Kbd> + <Kbd>0</Kbd> đến <Kbd>Ctrl</Kbd> + <Kbd>5</Kbd> đặt mức (tự thêm modifier nếu chưa có).
+
+<Callout type="warning" title="Lưới gốc phải sạch">
+Multires cần lưới gốc **toàn mặt tứ giác**, không có mặt non-manifold, không có pole chỉ hai cạnh. Sau khi đã chia nhỏ, **đừng sửa topology lưới gốc** (thêm/xóa đỉnh trong Edit Mode): chi tiết đã nặn sẽ hỏng. Nhiều hơn 5 mức thì máy chậm rõ.
+</Callout>
+
+### So sánh ba cách tăng độ phân giải
+
+| | Voxel Remesh | Dyntopo | Multires |
+| --- | --- | --- | --- |
+| Lưới | Đều, tứ giác | Tam giác, dày chỗ cần | Tứ giác từ lưới gốc |
+| Hợp cho | Dựng khối | Hình phức tạp, tự do | Chi tiết mịn, lưới đã retopo |
+| Giữ UV | Không | Không | Có |
+
+Multires còn **bake** được chi tiết thành Normal map hoặc Displacement map (Bake from Multires) để dùng trên lưới nhẹ, ví dụ cho game.
+
+## Làm thử
+
+1. Thêm một **Cube**, vào Sculpt Mode. Bấm <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>: có Multires với 2 mức, khối hộp tròn lại.
+2. Trong bảng modifier, bấm **Subdivide** thêm 2 lần (tổng 4 mức).
+3. Ở mức 4, dùng Draw Sharp vẽ vài vết nứt nhỏ.
+4. <Kbd>Alt</Kbd> + <Kbd>1</Kbd> ba lần về mức 1. Dùng Grab kéo dài một góc. Lên lại mức 4: vết nứt vẫn còn, đi theo dáng mới.
+5. Thử bật **Sculpt Base Mesh** và kéo Grab: khối thay đổi mượt mà không tạo gợn.
+
+**Tự kiểm tra:** bạn chuyển qua lại giữa các mức mà không mất chi tiết.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+2">Khi nặn với Multires, phím nào lên một mức chi tiết?</Question>
+  <Question kind="choice" answer="a">
+    Lưới gốc nào phù hợp nhất cho Multires?
+    <Option id="a">Lưới toàn tứ giác, sạch, không non-manifold</Option>
+    <Option id="b">Lưới tam giác từ Dyntopo</Option>
+    <Option id="c">Lưới có nhiều mặt chồng lên nhau</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Đã chia 4 mức và nặn chi tiết. Việc nào làm hỏng chi tiết?
+    <Option id="a">Chuyển về mức 1 để sửa dáng</Option>
+    <Option id="b">Vào Edit Mode xóa vài đỉnh của lưới gốc</Option>
+    <Option id="c">Đổi Levels Viewport xuống 2</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Multiresolution Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/multiresolution.html): kể cả phần Bake.
+- [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html)
+- Bài tiếp theo: **L7.7** Mask, ẩn hiện và Face Sets.

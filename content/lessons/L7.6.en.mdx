@@ -1,0 +1,98 @@
+---
+id: L7.6
+module: M7
+lang: en
+title: "Multiresolution: sculpting on detail levels"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.5]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Ctrl + 1", action: "Add Multires (or set level) 1; Ctrl + 0 to Ctrl + 5" }
+  - { keys: "Alt + 2", action: "Step up one Multires level while sculpting" }
+  - { keys: "Alt + 1", action: "Step down one Multires level while sculpting" }
+manualRefs:
+  - modeling/modifiers/generate/multiresolution.html
+  - sculpt_paint/sculpting/introduction/adaptive.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **Multiresolution modifier** to sculpt very fine detail (pores, scales, small wrinkles) while still being able to go back and fix the shape at a low level at any time.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_multires_example.png" caption="Multires: one base mesh, each level subdivides further and keeps sculpted detail." />
+
+## Understand
+
+Multires is like **Subdivision Surface** (lesson L4.2), but its levels **can be sculpted directly**. You can:
+
+- Sculpt proportions at **level 1**, add detail at **level 4**, then go back to **level 1** to fix the shape: the high-level detail follows.
+- Show a low level in the Viewport for speed and render a high level.
+
+<Figure src="images/modeling_modifiers_generate_multiresolution_panel.png" caption="The Multiresolution panel in Properties ‣ Modifiers." />
+
+### Main buttons
+
+| Button / field | What it does |
+| --- | --- |
+| **Subdivide** | Adds a level, smoothed (Catmull-Clark) |
+| **Simple** / **Linear** | Adds a level without rounding the shape |
+| **Unsubdivide** | Rebuilds a lower level from the base mesh |
+| **Delete Higher** | Deletes all levels above the current one |
+| **Levels Viewport / Sculpt / Render** | Level shown, level sculpted, level rendered |
+| **Sculpt Base Mesh** | Sculpts the base mesh directly while previewing the high level: big changes without surface noise |
+| **Apply Base / Conform Base** | Moves the base mesh closer to the sculpted shape |
+
+While sculpting: <Kbd>Alt</Kbd> + <Kbd>2</Kbd> steps up a level, <Kbd>Alt</Kbd> + <Kbd>1</Kbd> steps down. <Kbd>Ctrl</Kbd> + <Kbd>0</Kbd> to <Kbd>Ctrl</Kbd> + <Kbd>5</Kbd> set the level (and add the modifier if needed).
+
+<Callout type="warning" title="The base mesh must be clean">
+Multires wants an **all-quad** base mesh, no non-manifold faces, no poles with only two edges. Once subdivided, **don't change the base topology** (adding/deleting vertices in Edit Mode): sculpted detail will break. More than 5 levels gets noticeably slow.
+</Callout>
+
+### Three ways to add resolution
+
+| | Voxel Remesh | Dyntopo | Multires |
+| --- | --- | --- | --- |
+| Mesh | Even quads | Triangles, dense where needed | Quads from the base mesh |
+| Good for | Blocking out | Complex, free-form shapes | Fine detail on a retopologized mesh |
+| Keeps UVs | No | No | Yes |
+
+Multires can also **bake** detail into a Normal or Displacement map (Bake from Multires) for use on a light mesh, e.g. for games.
+
+## Try it
+
+1. Add a **Cube**, enter Sculpt Mode. Press <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>: Multires with 2 levels, the cube rounds off.
+2. In the modifier panel, click **Subdivide** twice more (4 levels total).
+3. At level 4, use Draw Sharp to scratch a few small cracks.
+4. <Kbd>Alt</Kbd> + <Kbd>1</Kbd> three times to go to level 1. Use Grab to stretch one corner. Go back up to level 4: the cracks are still there, following the new shape.
+5. Turn on **Sculpt Base Mesh** and drag with Grab: the shape changes smoothly without noise.
+
+**Self-check:** you can switch levels back and forth without losing detail.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+2">While sculpting with Multires, which key steps up one level?</Question>
+  <Question kind="choice" answer="a">
+    Which base mesh suits Multires best?
+    <Option id="a">A clean all-quad mesh with no non-manifold parts</Option>
+    <Option id="b">A triangle mesh from Dyntopo</Option>
+    <Option id="c">A mesh with many overlapping faces</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    You have 4 levels with sculpted detail. What breaks the detail?
+    <Option id="a">Going back to level 1 to fix the shape</Option>
+    <Option id="b">Deleting a few base mesh vertices in Edit Mode</Option>
+    <Option id="c">Setting Levels Viewport to 2</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Multiresolution Modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/multiresolution.html), including Baking.
+- [Adaptive Resolution](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/adaptive.html)
+- Next lesson: **L7.7** Masks, hiding and Face Sets.

@@ -1,0 +1,98 @@
+---
+id: L7.10
+module: M7
+lang: en
+title: "Painting color attributes: Sculpt Paint and Vertex Paint"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L7.9]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Shift", action: "Hold while painting: blur colors" }
+  - { keys: "Shift + X", action: "Vertex Paint: sample the color under the cursor" }
+  - { keys: "Ctrl + X", action: "Vertex Paint: fill (Set Vertex Colors); Color Filter: fill with the current color" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/painting.html
+  - sculpt_paint/sculpting/brushes/paint.html
+  - sculpt_paint/vertex_paint/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Paint color **directly onto the vertices** of a sculpted mesh, with no UVs, then feed that color into a material for rendering.
+
+## Watch
+
+<Figure src="images/sculpt-paint_sculpt_paint_example.png" caption="Painting right in Sculpt Mode with the Paint brush." />
+
+## Understand
+
+### Color Attributes: color stored on vertices
+
+This kind of color is stored in a **Color Attribute** (formerly called Vertex Colors): one color per vertex, blended smoothly across faces. So:
+
+- **No UVs needed**, ideal for meshes fresh from Voxel Remesh.
+- Color sharpness **depends on vertex count**: a sparse mesh gives blurry color. A dense sculpt mesh can hold fine detail.
+- Manage Color Attributes in the palette pop-over in the middle of the header, or in **Properties ‣ Data ‣ Color Attributes**.
+
+### Way 1: paint right in Sculpt Mode
+
+Sculpt Mode has painting tools built in, so you don't have to switch modes:
+
+- The **Paint** brushes (many variants: Paint Hard, Paint Soft, Airbrush, Blend…) and the **Smear** brush (smudges color like a finger).
+- Hold <Kbd>Shift</Kbd>: blur colors within the brush radius.
+- **Color Filter** (toolbar): adjust color on the whole mesh at once: **Fill**, **Hue**, **Saturation**, **Brightness**, **Contrast**… <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd> fills with the current color.
+- **Mask by Color**: click a color to build a mask from that color region (then sculpt just that area).
+- Masks and Face Sets still apply while painting.
+
+<Callout type="note" title="The Viewport switches to Attribute">
+The first time you use a painting tool, Viewport Shading switches to **Attribute** color so you can see what you painted. To set it yourself: Solid Shading ‣ Color ‣ **Attribute**.
+</Callout>
+
+### Way 2: Vertex Paint Mode
+
+**Vertex Paint** is its own mode (pick it in the Mode menu in the header) with Paint, **Blur**, **Average** and **Smear** brushes.
+
+- <Kbd>Shift</Kbd> + <Kbd>X</Kbd>: sample the color under the cursor.
+- <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd>: **Set Vertex Colors**, fill the Color Attribute with the current color.
+- The **Paint** menu has Hue/Saturation/Value, Brightness/Contrast, Levels and Invert.
+
+### Using the color in a material
+
+In the **Shader Editor**, add a **Color Attribute** node (pick the right attribute name) and connect **Color** to the Principled BSDF's **Base Color**. Now EEVEE and Cycles render your painted colors.
+
+## Try it
+
+1. Monster head in Sculpt Mode. Pick **Paint Hard**, choose green, Color Filter type **Fill**, press <Kbd>Ctrl</Kbd> + <Kbd>X</Kbd>: the whole head turns green.
+2. Switch to yellow and paint both horns with **Paint Soft**. Hold <Kbd>Shift</Kbd> over the horn bases for a smooth transition.
+3. Pick a dark red and paint inside the mouth. Try **Smear** to drag the color out a little.
+4. Pick **Color Filter**, type **Saturation**, drag slightly to the right: colors get more vivid.
+5. Open the Shader Editor, add a **Color Attribute** node, connect it to **Base Color**. Press <Kbd>Z</Kbd> and choose Material Preview: the colors show in the material.
+
+**Self-check:** the monster has color, and it shows in Material Preview too.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Where are colors painted in Sculpt Mode and Vertex Paint stored?
+    <Option id="a">In an image texture via UVs</Option>
+    <Option id="b">In a Color Attribute on the vertices</Option>
+    <Option id="c">In the World</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Why is color blurry when painted on an 8-vertex cube?
+    <Option id="a">Color is stored per vertex and the mesh is too sparse</Option>
+    <Option id="b">It has no UVs</Option>
+    <Option id="c">The brush is too small</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+X">In Vertex Paint, which key samples the color under the cursor?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Painting in Sculpt Mode](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/painting.html), [Paint brush](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/paint.html), [Color Filter](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/color_filter.html)
+- [Vertex Paint](https://docs.blender.org/manual/en/latest/sculpt_paint/vertex_paint/introduction.html)
+- Next lesson: **L7.11** Texture Paint: preparing UVs and images.

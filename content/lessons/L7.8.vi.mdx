@@ -1,0 +1,114 @@
+---
+id: L7.8
+module: M7
+lang: vi
+title: "Gesture Trim, Line Project và Mesh Filter"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L7.7]
+tracks: [modeling, character]
+shortcuts:
+  - { keys: "Space", action: "Giữ khi đang kéo gesture: dời vùng chọn" }
+  - { keys: "F", action: "Với gesture dạng đường: lật phía bị tác động" }
+  - { keys: "Ctrl", action: "Với gesture dạng đường: khóa góc theo bước" }
+manualRefs:
+  - sculpt_paint/sculpting/introduction/gesture_tools.html
+  - sculpt_paint/sculpting/tools/trim_tools.html
+  - sculpt_paint/sculpting/tools/mesh_filter.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng các công cụ **vẽ vùng** (gesture) để cắt, đắp, làm phẳng lưới trong một thao tác, và **Mesh Filter** để biến đổi cả lưới cùng lúc.
+
+## Xem
+
+<Figure src="images/sculpt-paint_sculpt_trim_lasso_visual_example_a.png" caption="Lasso Trim ở chế độ Join: vẽ một hình, Blender đùn thành khối mới." />
+
+## Hiểu
+
+### Gesture tools
+
+Khác với cọ, **gesture tool** tác động lên vùng bạn **vẽ ra** bằng <Kbd>LMB</Kbd>: hình chữ nhật (Box), tự do (Lasso), đường thẳng (Line) hoặc đường gấp khúc (Polyline). Thanh công cụ bên trái có các nhóm Mask, Hide, Face Set, Trim, Line Project…
+
+- Giữ <Kbd>Space</Kbd> khi đang kéo để dời vùng.
+- Với dạng đường: <Kbd>F</Kbd> lật phía bị tác động, giữ <Kbd>Ctrl</Kbd> khóa góc.
+
+### Trim: cắt hoặc đắp bằng Boolean
+
+**Box / Lasso / Line / Polyline Trim** chạy một phép **Boolean** theo vùng vẽ.
+
+| Trim Mode | Kết quả |
+| --- | --- |
+| **Difference** | Cắt bỏ phần lưới trong vùng, tự vá lỗ |
+| **Union** | Đắp khối mới và hợp nhất với lưới cũ |
+| **Join** | Thêm khối mới riêng, không Boolean |
+
+- **Line Trim** chỉ có **Difference** (chỉ cắt được).
+- **Solver**: **Exact** chính xác nhưng chậm, **Float** nhanh nhưng kém với lưới chồng, **Manifold** nhanh nhất nhưng cần lưới kín.
+- Phần lưới mới được gán vào **Face Set** mới, tiện cho bước sau.
+
+<Figure src="images/sculpt-paint_sculpt_trim_lasso_visual_example_c.png" caption="Sau khi Join, đối xứng và Voxel Remesh, khối mới thành một phần để nặn tiếp." />
+
+<Callout type="warning" title="Lưới lớn thì chậm">
+Trim dùng Boolean, nên với lưới trên khoảng 100 nghìn đỉnh và solver Exact, thao tác có thể rất lâu. Lưới dày thì dùng **Line Project** thay thế.
+</Callout>
+
+### Line Project: làm phẳng theo đường
+
+Kẻ một đường: phía được tô bóng bị **ép phẳng** theo mặt phẳng tạo bởi đường đó và hướng nhìn. Hợp để vát phẳng đáy, cắt mặt bên của khối cứng. **Limit to Segment** giới hạn trong chiều dài đường kẻ.
+
+<BeforeAfter
+  before="images/sculpt-paint_sculpting_tools_line-project_before.png"
+  after="images/sculpt-paint_sculpting_tools_line-project_after.png"
+  caption="Line Project. Trước: lưới ban đầu. Sau: phía được chọn bị ép phẳng." />
+
+### Mesh Filter: biến đổi cả lưới
+
+**Mesh Filter** áp một biến dạng lên **mọi đỉnh** cùng lúc (vẫn tôn trọng mask, ẩn hiện, auto-masking). **Kéo chuột từ trái sang phải** để tăng hiệu ứng, ngược lại để đảo.
+
+| Filter Type | Làm gì |
+| --- | --- |
+| **Smooth** / **Surface Smooth** | Làm mượt (Surface Smooth giữ thể tích) |
+| **Inflate** / **Scale** / **Sphere** | Phồng theo pháp tuyến / phóng to / biến dần thành cầu |
+| **Random** | Làm nhiễu ngẫu nhiên |
+| **Relax** | Dàn đều mặt mà không đổi hình |
+| **Sharpen** | Cạnh sắc thêm, mặt phẳng mượt thêm (hợp phong cách stylized) |
+
+<Figure src="images/sculpt-paint_filter_example.png" caption="Mesh Filter tác động lên cả lưới; vùng có mask được giữ lại." />
+
+## Làm thử
+
+1. Thêm một **Cube**, vào Sculpt Mode, <Kbd>Ctrl</Kbd> + <Kbd>R</Kbd> remesh với voxel nhỏ cho đủ đỉnh.
+2. Chọn **Lasso Trim**, mode **Difference**, nhìn thẳng mặt trước: vẽ hình ngôi sao. Khối bị khoét thủng hình sao.
+3. Đổi mode **Join**, nhìn từ bên: vẽ một chiếc vây. Vây mọc ra, có Face Set riêng.
+4. Chọn **Line Project**, kẻ chéo qua một góc khối: góc bị vát phẳng.
+5. Chọn **Mesh Filter**, Filter Type **Sharpen**, kéo từ trái sang phải một chút: cạnh sắc hơn.
+
+**Tự kiểm tra:** bạn tạo được hình phức tạp từ khối hộp mà không cần cọ.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Line Trim hỗ trợ Trim Mode nào?
+    <Option id="a">Union</Option>
+    <Option id="b">Join</Option>
+    <Option id="c">Chỉ Difference</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Làm Mesh Filter tác động ngược (ví dụ xẹp thay vì phồng) bằng cách nào?
+    <Option id="a">Kéo chuột từ phải sang trái</Option>
+    <Option id="b">Giữ Shift khi kéo</Option>
+    <Option id="c">Bấm F</Option>
+  </Question>
+  <Question kind="keys" answer="F">Khi dùng Line Project, phím nào lật phía bị ép phẳng?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Gesture Tools](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/gesture_tools.html)
+- [Trim Tools](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/trim_tools.html), [Line Project](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/line_project.html), [Mesh Filter](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/tools/mesh_filter.html)
+- Bài tiếp theo: **L7.9** Biến đổi và tạo dáng: Pivot, Pose, Cloth.
