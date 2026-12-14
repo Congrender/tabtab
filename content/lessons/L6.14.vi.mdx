@@ -1,0 +1,113 @@
+---
+id: L6.14
+module: M6
+lang: vi
+title: "Dự án: chiếu sáng và render cảnh cái cốc"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 30 phút
+prerequisites: [L5.14, L6.3, L6.6, L6.9, L6.12]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Ctrl + Alt + Numpad 0", action: "Đưa camera về góc nhìn hiện tại" }
+  - { keys: "Shift + A", action: "Add ‣ Light ‣ Area" }
+  - { keys: "F12", action: "Render ảnh" }
+  - { keys: "Shift + Alt + S", action: "Lưu ảnh render" }
+  - { keys: "Ctrl + F12", action: "Render đoạn quay vòng (phần thêm)" }
+manualRefs:
+  - render/lights/light_object.html
+  - render/cameras.html
+  - render/cycles/render_settings/sampling.html
+  - render/color_management/displays_views.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Sơ đồ: TabTab."
+---
+
+## Mục tiêu
+
+Biến cảnh **cốc sứ trên bàn gỗ** từ bài L5.14 thành một **ảnh sản phẩm hoàn chỉnh**: camera đặt đẹp, ba đèn, nền mờ, render Cycles sạch nhiễu, lưu ra PNG. Phần thêm: một đoạn video quay vòng quanh cốc.
+
+## Xem
+
+<Figure src="images/tabtab_three-point-lighting.svg" caption="Kế hoạch chiếu sáng: Key chếch 45°, Fill yếu ở bên kia, Rim phía sau cốc." />
+
+## Hiểu
+
+Thứ tự làm việc chuẩn cho một ảnh render:
+
+| Bước | Việc | Ôn bài |
+| --- | --- | --- |
+| 1 | Khung hình: tỉ lệ ảnh, camera, ống kính | L6.5–L6.7 |
+| 2 | Ánh sáng: World nhẹ + ba đèn Area | L6.2–L6.4 |
+| 3 | Chất lượng: Cycles, GPU, samples, khử nhiễu | L6.9–L6.10 |
+| 4 | Màu: AgX, Look, Exposure | L6.11 |
+| 5 | Xuất file | L6.12–L6.13 |
+
+Đặt **khung hình trước, ánh sáng sau**: ánh sáng đẹp hay không phụ thuộc vào góc nhìn của camera.
+
+<Callout type="tip" title="Làm việc ở độ phân giải thấp">
+Trong lúc chỉnh: **%** = 50, **Max Samples** 64, Denoise bật. Chỉ tăng lên khi render bản cuối. Tiết kiệm rất nhiều thời gian chờ.
+</Callout>
+
+## Làm thử
+
+### Bước 1: khung hình
+
+1. Mở file cốc và bàn gỗ từ L5.14. **Output ‣ Format**: 1080 × 1350 (tỉ lệ 4:5, hợp bài đăng dọc).
+2. Xoay Viewport tới góc chéo, hơi nhìn xuống cốc. <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Numpad 0</Kbd>.
+3. Camera: **Focal Length** 85 mm. Bật **Lock Camera to View**, căn cốc lệch về một đường một phần ba (bật **Composition Guides ‣ Thirds**). Tắt Lock.
+4. Bật **Depth of Field**, **Focus Object** = cốc, **F-Stop** 2.8: mép bàn phía xa hơi mờ.
+
+### Bước 2: ánh sáng
+
+5. **World**: màu xám ấm nhạt, **Strength** 0.3 (hoặc một HDRI phòng, Strength thấp) để có chút phản chiếu trên men cốc.
+6. **Key**: Area, Size 1 m, đặt chếch 45° bên trái camera, cao hơn cốc, **Track To** vào cốc. Power khoảng 200 W, Temperature 4500 K.
+7. **Fill**: Area, Size 2 m, bên phải, Power bằng khoảng một phần ba Key, Temperature 6500 K.
+8. **Rim**: Area nhỏ phía sau cốc, chỉnh tới khi viền miệng cốc và quai có đường sáng mảnh.
+9. Bật Rendered (<Kbd>Z</Kbd>), ẩn từng đèn để kiểm tra vai trò. Nhìn vào **vệt sáng trên men cốc**: đó là phản chiếu của đèn Key, đặt sao cho nó nằm thành một dải dọc đẹp trên thân cốc.
+
+### Bước 3 và 4: chất lượng và màu
+
+10. **Render Engine** = **Cycles**, **Device** = **GPU Compute** nếu có.
+11. **Max Samples** 512, **Noise Threshold** 0.01, **Denoise** bật (Albedo + Normal). **Light Paths ‣ Clamping ‣ Indirect** = 5.
+12. **Color Management**: View **AgX**. Dùng **False Color** để kiểm tra, chỉnh **Exposure** tới khi mặt cốc ở vùng xám, xanh lá. Thử vài **Look**.
+
+### Bước 5: xuất ảnh
+
+13. **%** = 100, <Kbd>F12</Kbd>. **Image ‣ Save As** (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd>), PNG, RGB, 8 bit, tên `coc-san-pham.png`.
+
+### Phần thêm: quay vòng 3 giây
+
+14. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Empty ‣ Plain Axes** đặt tại tâm cốc. Chọn camera, rồi chọn Empty sau cùng, <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Object** để camera đi theo Empty.
+15. **Frame Range** 1–72, 24 fps. Khung 1: Empty **Rotation Z** = 0, <Kbd>I</Kbd>. Khung 72: 360, <Kbd>I</Kbd>.
+16. **File Path** `//render/quay_`, **Media Type** Image, PNG. Giảm Max Samples còn 128 cho nhanh. <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>, rồi ghép thành MP4 như L6.13.
+
+**Tự kiểm tra:** ảnh cuối không còn hạt nhiễu hay đốm sáng, men cốc có một vệt sáng rõ, vân gỗ không bị cháy, cốc tách khỏi nền nhờ viền sáng và nền mờ.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Vì sao đặt camera và khung hình trước khi chỉnh đèn?
+    <Option id="a">Vì ánh sáng, vệt phản chiếu đẹp hay không phụ thuộc góc nhìn camera</Option>
+    <Option id="b">Vì đèn chỉ hoạt động khi có camera</Option>
+    <Option id="c">Vì Cycles bắt buộc thứ tự đó</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Đang chỉnh đèn, muốn xem nhanh mà không đợi lâu, nên đặt gì?
+    <Option id="a">Max Samples 4096, % = 100</Option>
+    <Option id="b">Tắt Denoise</Option>
+    <Option id="c">% = 50, ít samples, bật Denoise</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Muốn camera quay vòng quanh cốc chỉ bằng hai keyframe, làm thế nào?
+    <Option id="a">Keyframe vị trí camera ở bốn góc</Option>
+    <Option id="b">Cho camera làm con của một Empty ở tâm cốc rồi xoay Empty 360°</Option>
+    <Option id="c">Tăng Focal Length theo thời gian</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Light Objects](https://docs.blender.org/manual/en/latest/render/lights/light_object.html) và [Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html)
+- [Cycles Sampling](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html) và [Displays and Views](https://docs.blender.org/manual/en/latest/render/color_management/displays_views.html)
+- Hoàn thành Module 6. Tiếp theo: **Module 7** điêu khắc và vẽ texture.

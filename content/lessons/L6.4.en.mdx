@@ -1,0 +1,93 @@
+---
+id: L6.4
+module: M6
+lang: en
+title: "World: background color, HDRI and Sky Texture"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.2, L5.12]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Z", action: "Rendered to see the light from the World" }
+  - { keys: "Ctrl + T", action: "Node Wrangler: add Mapping to rotate the HDRI" }
+manualRefs:
+  - render/lights/world.html
+  - render/shader_nodes/textures/environment.html
+  - render/shader_nodes/textures/sky.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **World** (the environment around the scene) as both background and light source: a single color, an **HDRI** image, or a generated **Sky Texture**.
+
+## Watch
+
+<Figure src="images/render_shader-nodes_textures_sky_example.webp" caption="Sky Texture: a generated sky and sun; all the light and shadows come from the World." />
+
+## Understand
+
+The World is like a huge, very distant sphere around the scene. It **emits light into the scene** and shows wherever no object is in the way (the background). Edit it in **Properties ‣ World ‣ Surface**. The only shader here is the **Background** node, with **Color** and **Strength**.
+
+### Three common World setups
+
+| Setup | How | Good for |
+| --- | --- | --- |
+| **Single color** | Set the Background **Color**, Strength 0.5–1 | Clean product shots, gentle fill light |
+| **HDRI** | Click the dot next to **Color** ‣ **Environment Texture** ‣ **Open** a `.hdr` or `.exr` | Realistic light and reflections, the fastest way to a nice image |
+| **Sky Texture** | Dot next to **Color** ‣ **Sky Texture** | Outdoors; change the time of day with **Sun Elevation**, **Sun Rotation** |
+
+An **HDRI** is a 360° panorama that stores real brightness (very bright at the sun or lamps), so it lights a scene very naturally. Many free CC0 HDRI libraries are available online.
+
+- Always use **Environment Texture**, not Image Texture, so the image wraps correctly around the scene.
+- To rotate an HDRI: open the **Shader Editor**, switch its type to **World**, select the Environment Texture node, press <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd> (Node Wrangler) and change the Mapping node's **Rotation Z**.
+
+**Sky Texture** in 5.3 offers **Multiple Scattering** (the most accurate, the one to use). Preetham and Hosek/Wilkie are legacy and will be removed. These skies are very bright, so lower **Color Management ‣ Exposure** (lesson L6.11) into negative values until nothing is blown out.
+
+<Callout type="tip" title="Want a transparent background?">
+To light with an HDRI but export an image without a background (for a web page or slides): enable **Properties ‣ Render ‣ Film ‣ Transparent**. The World still lights the scene; only the background becomes transparent.
+</Callout>
+
+<Callout type="note" title="EEVEE vs Cycles">
+EEVEE stores World lighting in an internal light probe, so it is a little less accurate than Cycles, especially for shadows from the sun in an HDRI.
+</Callout>
+
+## Try it
+
+1. Use the Suzanne scene from L6.3. Hide all three lights (eye icon). <Kbd>Z</Kbd> ‣ **Rendered**: the scene is almost dark, with only the faint gray of the default World.
+2. **Properties ‣ World ‣ Surface**: set **Color** to a light sky blue, **Strength** 1. The scene is evenly lit, with no strong shadows.
+3. Click the dot next to **Color** ‣ **Sky Texture**. Lower **Color Management ‣ Exposure** until the image isn't blown out. Set **Sun Elevation** to 5° for sunset light and long shadows.
+4. If you have an HDRI: switch to **Environment Texture** ‣ **Open**. Rotate it with Mapping as above and watch the shadows and reflections on Suzanne change.
+5. Enable **Film ‣ Transparent** and press <Kbd>F12</Kbd>: the background is a checkerboard (transparent) and Suzanne is still lit.
+
+**Self-check:** you can light a scene with no lights at all, and change the light direction by rotating the World.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which node wraps an HDRI correctly around the scene?
+    <Option id="a">Environment Texture</Option>
+    <Option id="b">Image Texture</Option>
+    <Option id="c">Sky Texture</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    With a Multiple Scattering Sky Texture the image is blown out white. How do you fix it?
+    <Option id="a">Raise the Background Strength</Option>
+    <Option id="b">Switch to Workbench</Option>
+    <Option id="c">Lower Color Management ‣ Exposure</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    To keep HDRI lighting but export without a background, what do you enable?
+    <Option id="a">World ‣ Viewport Display</Option>
+    <Option id="b">Render ‣ Film ‣ Transparent</Option>
+    <Option id="c">Delete the World</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [World Environment](https://docs.blender.org/manual/en/latest/render/lights/world.html)
+- [Environment Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/environment.html) and [Sky Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html)
+- Next lesson: **L6.5** Cameras: add, look through and frame a shot.

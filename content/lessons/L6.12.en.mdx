@@ -1,0 +1,94 @@
+---
+id: L6.12
+module: M6
+lang: en
+title: "Rendering a still and saving it"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L6.7]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "F12", action: "Render Image: render the current frame" }
+  - { keys: "F11", action: "View Render: reopen the render window (press again to go back)" }
+  - { keys: "Shift + Alt + S", action: "In the render window: Image ‣ Save As" }
+  - { keys: "Esc", action: "Cancel the render" }
+manualRefs:
+  - render/output/properties/output.html
+  - interface/window_system/topbar.html
+  - editors/3dview/viewport_render.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Render an image, **save it to a file** in the right format (PNG, JPEG, OpenEXR), and make quick previews with **Viewport Render**.
+
+## Watch
+
+<Figure src="images/render_output_properties_output_panel.png" caption="The Output panel: output folder, file format, color channels, color depth (screenshot from an older version; 5.3 adds a Media Type setting)." />
+
+## Understand
+
+### Render and review
+
+- <Kbd>F12</Kbd> (**Render ‣ Render Image**): renders the current frame from the active camera. A **Render** window opens and the image builds up.
+- <Kbd>F11</Kbd> (**Render ‣ View Render**): reopens the render window if you closed it. The image stays in memory until you render again or close Blender.
+- <Kbd>Esc</Kbd>: cancels a running render.
+
+<Callout type="warning" title="Stills are NOT saved automatically">
+An F12 render is **not written to disk**. If you close Blender without saving, it's gone. Always save with **Image ‣ Save As** (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd>) in the render window.
+</Callout>
+
+### Choosing a format
+
+When you Save As, pick the format in the panel on the right of the dialog (it defaults to **Properties ‣ Output ‣ Output**):
+
+| Format | Strength | Use it for |
+| --- | --- | --- |
+| **PNG** | Lossless, supports transparency (**RGBA**) | The default for most images, transparent backgrounds |
+| **JPEG** | Small files | Quick sharing, the web; no transparency |
+| **OpenEXR** | Stores linear light, 16/32-bit, multiple passes | Post-production, professional compositing |
+| **WebP**, **AVIF** | Small files, can be transparent | The modern web |
+
+- **Color**: **BW** (grayscale), **RGB**, **RGBA** (with alpha, needed with Film ‣ Transparent).
+- **Color Depth**: 8-bit PNG is fine for posting; 16-bit when you will still grade the colors a lot.
+
+### Viewport Render: super-fast drafts
+
+**3D Viewport ‣ View ‣ Render Viewport Preview** captures exactly what the Viewport shows (Solid or Material Preview) at the size set in the Format panel. It works only with **Workbench** and **EEVEE**, not Cycles. Turn off **Overlays** first so the image has no grid or gizmos. In Camera View (<Kbd>Numpad 0</Kbd>) the image follows the camera frame.
+
+## Try it
+
+1. Open the Suzanne scene with a camera and lights. <Kbd>F12</Kbd>.
+2. In the render window: **Image ‣ Save As** (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd>). Choose **PNG**, **RGBA**, name it `suzanne.png` and save it next to your `.blend` file.
+3. Close the render window and press <Kbd>F11</Kbd>: the image is still there.
+4. Enable **Film ‣ Transparent**, <Kbd>F12</Kbd>, and save again as PNG RGBA. Open the file in an image viewer: the background is transparent.
+5. Turn off Overlays, <Kbd>Numpad 0</Kbd>, then **View ‣ Render Viewport Preview** in Solid mode: an almost instant draft.
+
+**Self-check:** you have a transparent-background PNG on disk that opens in other software.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    You render with F12 and close Blender. Is the image saved?
+    <Option id="a">Yes, automatically to /tmp</Option>
+    <Option id="b">Yes, next to the .blend file</Option>
+    <Option id="c">No, you must Save As yourself</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    For a transparent background, which format and color channels?
+    <Option id="a">PNG, RGBA</Option>
+    <Option id="b">JPEG, RGB</Option>
+    <Option id="c">PNG, BW</Option>
+  </Question>
+  <Question kind="keys" answer="F11">You closed the render window by accident. Which key reopens it to see the last render?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Output](https://docs.blender.org/manual/en/latest/render/output/properties/output.html): formats, color depth, Color Management on save.
+- [Topbar ‣ Render Menu](https://docs.blender.org/manual/en/latest/interface/window_system/topbar.html)
+- [Viewport Render](https://docs.blender.org/manual/en/latest/editors/3dview/viewport_render.html)
+- Next lesson: **L6.13** Rendering animation: image sequences and video.

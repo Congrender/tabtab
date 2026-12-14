@@ -1,0 +1,92 @@
+---
+id: L6.2
+module: M6
+lang: vi
+title: "Bốn loại đèn: Point, Sun, Spot, Area"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Light ‣ Point, Sun, Spot, Area" }
+  - { keys: "Z", action: "Chuyển sang Rendered để thấy ánh sáng thật" }
+  - { keys: "R", action: "Xoay đèn Sun, Spot, Area để đổi hướng chiếu" }
+manualRefs:
+  - render/lights/light_object.html
+  - render/eevee/light_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết bốn loại đèn của Blender, mỗi loại mô phỏng nguồn sáng nào ngoài đời, và chỉnh ba thông số quan trọng: **Power**, **màu**, **kích thước**.
+
+## Xem
+
+<Figure src="images/render_lights_light-object_shadow-spotlight.png" caption="Đèn Spot: viền vùng sáng mềm (Blend), còn bóng của vật vẫn sắc vì nguồn sáng nhỏ." />
+
+## Hiểu
+
+Thêm đèn: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Light**. Chỉnh trong **Properties ‣ Object Data** (biểu tượng bóng đèn xanh lá).
+
+| Đèn | Giống ngoài đời | Điều khiển chính |
+| --- | --- | --- |
+| **Point** | Bóng đèn tròn, nến | **Power** (W), **Radius** |
+| **Sun** | Mặt trời: sáng đều, chiếu song song từ rất xa | **Strength** (W/m²), **Angle**. Chỉ **hướng xoay** có tác dụng, vị trí thì không |
+| **Spot** | Đèn sân khấu, đèn pin: chùm hình nón | **Power**, **Radius**, **Angle** (góc nón), **Blend** (độ mềm viền) |
+| **Area** | Cửa sổ, màn hình, đèn tuýp, softbox | **Power**, **Shape** (Square, Rectangle, Disk, Ellipse), **Size** |
+
+<Figure src="images/render_lights_light-object_size45.png" caption="Đèn Spot với góc nón 45°." />
+
+### Ba thông số chung
+
+- **Power / Strength**: độ mạnh. Đèn Point, Spot, Area tính bằng **W**; Sun tính bằng **W/m²**. Point và Spot giảm dần theo khoảng cách: vật xa thì tối hơn.
+- **Color** hoặc **Temperature**: màu ánh sáng. Temperature tính theo độ Kelvin, khoảng 2700 K cho ánh vàng ấm như bóng đèn sợi đốt, khoảng 6500 K cho ánh trắng ban ngày.
+- **Kích thước** (Radius, Angle, Size): đèn **càng to thì bóng càng mềm**, đèn nhỏ cho bóng sắc.
+
+<Figure src="images/render_lights_light-object-area-spread.png" caption="Đèn Area với Spread ở các góc khác nhau (chỉ Cycles): góc lớn tỏa rộng, góc nhỏ tập trung như softbox có lưới." />
+
+<Callout type="note" title="Bảng tham khảo Power">
+Theo manual: nến khoảng 0.05 W, bóng LED 800 lm khoảng 2.1 W, đèn pha 1500 lm khoảng 4 W (Area Disk), trời quang Sun khoảng 1000 W/m². Các con số "thật" này thường quá sáng hoặc quá tối vì mắt người tự điều tiết, còn render thì không. Hãy bù bằng **Color Management ‣ Exposure** (bài L6.11).
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa khối lập phương, thêm **Mesh ‣ Monkey** (thêm modifier Subdivision cho mượt) và một **Plane** to làm sàn.
+2. <Kbd>Z</Kbd> ‣ **Rendered**. Chọn đèn Point có sẵn, đổi **Power** từ 1000 W xuống 300 W rồi lên 3000 W.
+3. Tăng **Radius** lên 1 m: bóng Suzanne trên sàn mềm hẳn.
+4. Đổi **Type** sang **Sun**, đặt **Strength** 3. Di chuyển đèn đi xa (<Kbd>G</Kbd>): ánh sáng không đổi. Xoay đèn (<Kbd>R</Kbd>): hướng bóng đổi.
+5. Đổi sang **Spot**, xoay cho nón chiếu vào Suzanne. Chỉnh **Angle** và **Blend** (mục Beam Shape) để thấy viền vùng sáng cứng hoặc mềm.
+6. Đổi sang **Area**, **Shape** = Rectangle, Size X 2 m, Y 0.5 m: giống ánh sáng từ một đèn tuýp.
+
+**Tự kiểm tra:** bạn chọn đúng loại đèn cho: ánh nắng ngoài trời, ánh từ cửa sổ, đèn bàn, đèn sân khấu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Với đèn Sun, thay đổi nào làm ánh sáng trong cảnh thay đổi?
+    <Option id="a">Di chuyển đèn lại gần vật</Option>
+    <Option id="b">Di chuyển đèn ra xa vật</Option>
+    <Option id="c">Xoay đèn</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Muốn bóng đổ mềm hơn, chỉnh gì?
+    <Option id="a">Tăng kích thước đèn (Radius, Size, Angle)</Option>
+    <Option id="b">Giảm Power</Option>
+    <Option id="c">Đổi màu đèn</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Mô phỏng ánh sáng chiếu vào qua một ô cửa sổ, đèn nào hợp nhất?
+    <Option id="a">Point</Option>
+    <Option id="b">Area hình Rectangle</Option>
+    <Option id="c">Spot góc hẹp</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Light Objects](https://docs.blender.org/manual/en/latest/render/lights/light_object.html): bảng Power tham khảo đầy đủ.
+- [Light Settings (EEVEE)](https://docs.blender.org/manual/en/latest/render/eevee/light_settings.html): bóng đổ, Jitter, Resolution Limit.
+- Bài tiếp theo: **L6.3** Chiếu sáng ba điểm.

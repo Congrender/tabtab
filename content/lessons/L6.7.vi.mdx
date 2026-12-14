@@ -1,0 +1,100 @@
+---
+id: L6.7
+module: M6
+lang: vi
+title: "Kích thước ảnh và bố cục"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L6.5]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Ctrl + B", action: "Vẽ Render Region (trong Camera View: áp dụng cả cho ảnh render)" }
+  - { keys: "Ctrl + Alt + B", action: "Xóa Render Region" }
+  - { keys: "Numpad 0", action: "Camera View để xem khung và đường gióng bố cục" }
+manualRefs:
+  - render/output/properties/format.html
+  - render/cameras.html
+  - editors/3dview/navigate/regions.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Đặt **kích thước và tỉ lệ ảnh** đúng nơi sẽ đăng (YouTube, Instagram, in ấn), render thử nhanh, và dùng **đường gióng bố cục** để đặt vật vào chỗ đẹp trong khung.
+
+## Xem
+
+<Figure src="images/render_output_properties_format_panel.png" caption="Bảng Format trong Properties ‣ Output." />
+
+## Hiểu
+
+### Kích thước ảnh
+
+**Properties ‣ Output ‣ Format**:
+
+- **Resolution X, Y**: số điểm ảnh chiều ngang, chiều dọc. Mặc định 1920 × 1080 (Full HD 16:9).
+- **%**: tỉ lệ so với Resolution. Đặt **50%** để render thử nhanh gấp khoảng 4 lần mà vẫn đúng tỉ lệ khung, render cuối thì về 100%.
+- Bấm biểu tượng danh sách ở đầu bảng để chọn **preset** (HDTV, 4K…).
+- Chuột phải vào ô Resolution ‣ **Swap Dimensions** để đổi ngang thành dọc.
+
+| Nơi đăng | Resolution gợi ý |
+| --- | --- |
+| YouTube, màn hình | 1920 × 1080 hoặc 3840 × 2160 |
+| Bài đăng vuông | 1080 × 1080 |
+| Story, Reels, TikTok (dọc) | 1080 × 1920 |
+| Ảnh bìa 2:1 | 2000 × 1000 |
+
+Khi đổi tỉ lệ khung, khung camera trong Viewport đổi theo ngay, nên hãy đặt tỉ lệ **trước** khi căn bố cục.
+
+### Render Region: chỉ render một phần
+
+Trong Camera View, bấm <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> rồi kéo một hình chữ nhật: chỉ vùng đó được render (cả trong Viewport lẫn khi bấm F12). Rất tiện khi chỉnh một chi tiết nhỏ. <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>B</Kbd> để xóa.
+
+### Đường gióng bố cục
+
+Chọn camera ‣ **Properties ‣ Object Data ‣ Viewport Display**:
+
+- **Composition Guides**: **Thirds** (quy tắc một phần ba), **Center**, **Diagonal**, **Golden Ratio**, **Golden Triangle**, **Harmony Triangle**. Chỉ hiện trong Viewport, không có trong ảnh render.
+- **Passepartout**: làm tối vùng ngoài khung camera để dễ nhìn bố cục.
+
+<Figure src="images/render_cameras_display-view-BI.png" caption="Camera View có khung Safe Areas, khung cảm biến và tên camera." />
+
+<Callout type="tip" title="Quy tắc một phần ba">
+Bật **Thirds**, đặt vật chính (hoặc mắt nhân vật) vào một trong bốn **giao điểm** của các đường, đừng đặt chính giữa. Đường chân trời đặt trên đường một phần ba trên hoặc dưới. Ảnh sẽ tự nhiên và có chuyển động hơn.
+</Callout>
+
+## Làm thử
+
+1. Mở cảnh Suzanne có camera. **Output ‣ Format**: đặt 1080 × 1080. Nhìn khung camera (<Kbd>Numpad 0</Kbd>) thành hình vuông.
+2. Chuột phải ô Resolution ‣ **Swap Dimensions** sau khi đặt 1920 × 1080: khung thành dọc 1080 × 1920. Đổi lại 1920 × 1080.
+3. Chọn camera, **Viewport Display ‣ Composition Guides ‣ Thirds**. Bật **Lock Camera to View** (bài L6.5), căn mắt Suzanne vào giao điểm bên trái phía trên.
+4. Đặt **%** = 50, <Kbd>F12</Kbd>: render nhanh, ảnh nhỏ bằng nửa.
+5. <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>, kéo một ô quanh mặt Suzanne, <Kbd>F12</Kbd>: chỉ vùng đó được render. <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>B</Kbd> để xóa.
+
+**Tự kiểm tra:** bạn đổi được tỉ lệ khung cho bài đăng dọc, và render thử ở 50% để tiết kiệm thời gian.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Muốn render thử nhanh nhưng giữ đúng tỉ lệ khung, chỉnh gì?
+    <Option id="a">Đổi Resolution X thành 960, giữ Y</Option>
+    <Option id="b">Giảm % trong bảng Format</Option>
+    <Option id="c">Đổi Aspect X</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bật đường gióng một phần ba ở đâu?
+    <Option id="a">Thuộc tính camera ‣ Viewport Display ‣ Composition Guides</Option>
+    <Option id="b">Properties ‣ Render ‣ Film</Option>
+    <Option id="c">Overlays ‣ Grid</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+B">Trong Camera View, phím nào vẽ vùng chỉ render một phần ảnh?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Format](https://docs.blender.org/manual/en/latest/render/output/properties/format.html)
+- [Cameras ‣ Viewport Display](https://docs.blender.org/manual/en/latest/render/cameras.html): Composition Guides, Passepartout, Safe Areas.
+- [Render Region](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/regions.html)
+- Bài tiếp theo: **L6.8** Render bằng EEVEE.

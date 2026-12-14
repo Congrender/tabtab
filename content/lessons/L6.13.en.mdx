@@ -1,0 +1,106 @@
+---
+id: L6.13
+module: M6
+lang: en
+title: "Rendering animation: image sequences and video"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.12]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Ctrl + F12", action: "Render Animation: render the whole frame range" }
+  - { keys: "Ctrl + F11", action: "View Animation: play back the rendered frames" }
+  - { keys: "I", action: "Hover over a property: insert a keyframe" }
+  - { keys: "Esc", action: "Stop the render partway" }
+manualRefs:
+  - render/output/animation.html
+  - render/output/properties/frame_range.html
+  - render/output/properties/output.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Render an animation safely as an **image sequence**, then turn it into an **MP4 video**, with the frame range and frame rate you want.
+
+## Watch
+
+<Figure src="images/render_output_properties_frame_range_panel.png" caption="The Frame Range panel: start frame, end frame, step." />
+
+## Understand
+
+An animation is a series of still images. Three things set its length:
+
+- **Properties ‣ Output ‣ Frame Range**: **Frame Start**, **End** (default 1 to 250), **Step** (above 1 skips frames).
+- **Properties ‣ Output ‣ Format ‣ Frame Rate**: frames per second (24, 25, 30, 60 fps).
+- Duration = number of frames ÷ fps. For example 250 frames at 25 fps is 10 seconds.
+
+Unlike stills, an animation render (<Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>) **writes files automatically** to **Output ‣ File Path**.
+
+### File Path
+
+- The default is `/tmp/`. Change it to `//render/shot_`: the `//` means "the same folder as the `.blend` file".
+- The frame number is appended: `shot_0001.png`, `shot_0002.png`… To set the digit count yourself, use `#`: `shot_###` gives `shot_001`.
+
+### Two ways to output
+
+| Approach | Media Type | Pros | Cons |
+| --- | --- | --- | --- |
+| **Image sequence** (recommended) | **Image**, PNG or OpenEXR | If the machine stops midway, just resume from the last frame; no quality loss | Many files, needs a step to make the video |
+| **Direct video** | **Video** (FFmpeg) | One MP4 file straight away | A failure midway means rendering from the start again |
+
+The manual's advice: if the total render time is over **an hour**, render an image sequence.
+
+### Video settings
+
+Set **Media Type** = **Video** and open the **Encoding** panel:
+
+- **Container**: **MPEG-4** (an `.mp4` file that plays almost everywhere).
+- **Video Codec**: **H.264** (widest compatibility), or H.265 / AV1 for smaller files.
+- **Output Quality**: pick a preset (for example High quality), or set your own **CRF** (lower is better quality and a bigger file).
+
+### Turning an image sequence into a video
+
+1. Save your current file. **File ‣ New ‣ Video Editing**: a new file made for video editing.
+2. **Add ‣ Image/Sequence** and select all the rendered images (<Kbd>A</Kbd> in the file browser).
+3. Match the **Frame Rate** and **Frame Range** to the image count, set **Media Type** = **Video**, MPEG-4 / H.264, set a File Path, <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>.
+
+<Callout type="tip" title="Draft first">
+Before rendering the whole shot: set **Step** = 5 or lower **%** to 50 to check motion and lighting quickly. Or use **View ‣ Render Playblast** in the Viewport (Workbench and EEVEE only).
+</Callout>
+
+## Try it
+
+1. Suzanne scene with a camera and lights. **Frame Range**: Start 1, End 48. **Frame Rate** 24 fps (2 seconds).
+2. On frame 1, select Suzanne, hover over the **Rotation Z** field (Sidebar <Kbd>N</Kbd>) and press <Kbd>I</Kbd>. Go to frame 48, type 360 and press <Kbd>I</Kbd>. Suzanne spins once.
+3. **Output ‣ File Path** = `//render/spin_`, **Media Type** = **Image**, **PNG**.
+4. Lower **%** to 50 for speed. <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>. When it's done, <Kbd>Ctrl</Kbd> + <Kbd>F11</Kbd> to play it back.
+5. Open the `render` folder next to your `.blend`: 48 images, `spin_0001.png` to `spin_0048.png`.
+6. Turn them into an MP4 as described above.
+
+**Self-check:** you have a 2-second MP4 where Suzanne spins exactly once.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+F12">Which keys render the whole animation?</Question>
+  <Question kind="choice" answer="b">
+    Why render an image sequence rather than a video directly for long shots?
+    <Option id="a">Image sequences render faster</Option>
+    <Option id="b">If it stops midway, you can resume from the last frame without losing anything</Option>
+    <Option id="c">Videos have no color</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    With File Path set to //render/shot_, where are the images saved?
+    <Option id="a">In /tmp</Option>
+    <Option id="b">In Blender's install folder</Option>
+    <Option id="c">In a render folder next to the .blend file</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Rendering Animations](https://docs.blender.org/manual/en/latest/render/output/animation.html): the two approaches compared.
+- [Frame Range](https://docs.blender.org/manual/en/latest/render/output/properties/frame_range.html) and [Output ‣ Encoding](https://docs.blender.org/manual/en/latest/render/output/properties/output.html)
+- Next lesson: **L6.14** Project: light and render the mug scene.

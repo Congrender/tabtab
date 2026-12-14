@@ -1,0 +1,100 @@
+---
+id: L6.7
+module: M6
+lang: en
+title: "Image size and composition"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L6.5]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Ctrl + B", action: "Draw a Render Region (in Camera View it also applies to the final render)" }
+  - { keys: "Ctrl + Alt + B", action: "Clear the Render Region" }
+  - { keys: "Numpad 0", action: "Camera View to see the frame and composition guides" }
+manualRefs:
+  - render/output/properties/format.html
+  - render/cameras.html
+  - editors/3dview/navigate/regions.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Set the **image size and aspect** for where it will be posted (YouTube, Instagram, print), make fast test renders, and use **composition guides** to place things well in the frame.
+
+## Watch
+
+<Figure src="images/render_output_properties_format_panel.png" caption="The Format panel in Properties ‣ Output." />
+
+## Understand
+
+### Image size
+
+**Properties ‣ Output ‣ Format**:
+
+- **Resolution X, Y**: pixels across and down. Default 1920 × 1080 (Full HD 16:9).
+- **%**: a percentage of the Resolution. Use **50%** for test renders about 4 times faster with the same framing, and go back to 100% for the final.
+- Click the list icon at the top of the panel for **presets** (HDTV, 4K…).
+- Right-click a Resolution field ‣ **Swap Dimensions** to switch landscape and portrait.
+
+| Destination | Suggested resolution |
+| --- | --- |
+| YouTube, screens | 1920 × 1080 or 3840 × 2160 |
+| Square post | 1080 × 1080 |
+| Stories, Reels, TikTok (vertical) | 1080 × 1920 |
+| 2:1 cover image | 2000 × 1000 |
+
+Changing the aspect changes the camera frame in the Viewport immediately, so set the aspect **before** composing.
+
+### Render Region: render only part of the frame
+
+In Camera View, press <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> and drag a rectangle: only that area renders (both in the Viewport and with F12). Handy for tweaking a small detail. <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>B</Kbd> clears it.
+
+### Composition guides
+
+Select the camera ‣ **Properties ‣ Object Data ‣ Viewport Display**:
+
+- **Composition Guides**: **Thirds**, **Center**, **Diagonal**, **Golden Ratio**, **Golden Triangle**, **Harmony Triangle**. Shown in the Viewport only, never in the render.
+- **Passepartout**: darkens the area outside the camera frame so the composition is easier to judge.
+
+<Figure src="images/render_cameras_display-view-BI.png" caption="Camera View showing safe areas, the sensor frame and the camera name." />
+
+<Callout type="tip" title="Rule of thirds">
+Enable **Thirds** and put the main subject (or a character's eyes) on one of the four **intersections**, not dead center. Put the horizon on the upper or lower third line. The image will feel more natural and dynamic.
+</Callout>
+
+## Try it
+
+1. Open the Suzanne scene with a camera. **Output ‣ Format**: set 1080 × 1080. The camera frame (<Kbd>Numpad 0</Kbd>) becomes square.
+2. Set 1920 × 1080, then right-click a Resolution field ‣ **Swap Dimensions**: the frame becomes a vertical 1080 × 1920. Set it back to 1920 × 1080.
+3. Select the camera, **Viewport Display ‣ Composition Guides ‣ Thirds**. Enable **Lock Camera to View** (lesson L6.5) and put Suzanne's eyes on the upper-left intersection.
+4. Set **%** = 50 and press <Kbd>F12</Kbd>: a fast render at half size.
+5. <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>, drag a box around Suzanne's face, <Kbd>F12</Kbd>: only that area renders. <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>B</Kbd> to clear.
+
+**Self-check:** you can change the frame for a vertical post, and do 50% test renders to save time.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    For a quick test render that keeps the framing, what do you change?
+    <Option id="a">Set Resolution X to 960 and leave Y</Option>
+    <Option id="b">Lower the % in the Format panel</Option>
+    <Option id="c">Change Aspect X</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Where do you turn on the rule-of-thirds guides?
+    <Option id="a">Camera properties ‣ Viewport Display ‣ Composition Guides</Option>
+    <Option id="b">Properties ‣ Render ‣ Film</Option>
+    <Option id="c">Overlays ‣ Grid</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+B">In Camera View, which keys draw a region to render only part of the image?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Format](https://docs.blender.org/manual/en/latest/render/output/properties/format.html)
+- [Cameras ‣ Viewport Display](https://docs.blender.org/manual/en/latest/render/cameras.html): Composition Guides, Passepartout, Safe Areas.
+- [Render Region](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/regions.html)
+- Next lesson: **L6.8** Rendering with EEVEE.

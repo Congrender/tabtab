@@ -1,0 +1,98 @@
+---
+id: L6.11
+module: M6
+lang: en
+title: "Color Management: AgX, Look, Exposure"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.8]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Z", action: "Rendered: Color Management applies live" }
+  - { keys: "F12", action: "Render to compare View Transforms and Looks" }
+manualRefs:
+  - render/color_management/displays_views.html
+  - render/color_management/index.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand why renders can look blown out or washed out, and use **View Transform**, **Look** and **Exposure** to get correct brightness and pleasing color without re-lighting.
+
+## Watch
+
+<Figure src="images/render_color-management_linear-display-space.svg" caption="Blender computes light in linear space, then converts it to the display's space for viewing." />
+
+## Understand
+
+A render computes real brightness, which can be huge (the sun or a lamp can be hundreds of times brighter than a wall). A screen can show only a narrow range. The **View Transform** decides how that wide range is "squeezed" onto the screen. Set it in **Properties ‣ Render ‣ Color Management**.
+
+### View Transform
+
+| View | Character | Use it for |
+| --- | --- | --- |
+| **AgX** (default) | Soft highlight roll-off; very bright colors desaturate like film. 16.5 stops | General realistic work |
+| **Standard** | No squeezing, just the display conversion | Stylized work, flat graphics, video editing |
+| **Khronos PBR Neutral** | Keeps Base Colors closest under neutral light | Product shots, brand-accurate color |
+| **ACES 1.3 / ACES 2.0** | Film and TV standard | Projects following an ACES pipeline |
+| **Filmic** | Legacy, superseded by AgX | Opening old files |
+| **False Color** | Heat map of brightness | Checking exposure |
+
+With **Standard**, very bright areas **clip to white** and saturated colors break (for example a strong green light turns harsh cyan). AgX handles those areas far more gracefully.
+
+### Look, Exposure, Gamma
+
+- **Look**: contrast styles (for example Punchy, High Contrast, Low Contrast). Try them to change the mood quickly.
+- **Exposure**: brightness in **stops**: +1 is twice as bright, −1 is half. This is the right way to brighten or darken **the whole image** without touching each light.
+- **Gamma**: extra artistic adjustment, usually left at 1.
+- **White Balance**: balance white by color temperature, like a camera.
+- **Curves**: enable to adjust RGB curves.
+
+<Callout type="tip" title="Check exposure with False Color">
+Switch View to **False Color**: **green and gray** areas are well exposed, **red and white** are too bright, **blue and black** are too dark. Adjust Exposure or lights, then switch back to AgX.
+</Callout>
+
+<Callout type="note" title="Wide gamut and HDR displays">
+5.3 supports **Display P3**, **Rec.2020** and HDR (**Rec.2100 PQ / HLG**) displays. If unsure, keep **Display = sRGB**: it works on every screen and most places you'll post images.
+</Callout>
+
+## Try it
+
+1. Suzanne scene with three lights. Make the Key light very strong (3000 W) so her face nearly blows out, and set the Key color to a deep green.
+2. <Kbd>Z</Kbd> ‣ **Rendered**. **Color Management ‣ View** = **Standard**: highlights clip to white and the green breaks. Switch back to **AgX**: highlights are softer and still show detail.
+3. Switch View to **False Color** and lower **Exposure** until her face is no longer red. Switch back to **AgX**.
+4. Try the **Looks**: compare a high-contrast and a low-contrast one.
+5. Set the Key back to white and try **Khronos PBR Neutral**: Suzanne's Base Color looks closest to the color you picked in the material.
+
+**Self-check:** you fix an overexposed image with Exposure instead of editing each light, and you know when to use Standard.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    The whole image is a bit dark but the light ratios are fine. What's the quickest correct fix?
+    <Option id="a">Raise Color Management ‣ Exposure</Option>
+    <Option id="b">Raise each light's Power</Option>
+    <Option id="c">Switch View to Filmic</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    A product shot needs colors closest to those picked in the material. Which View fits?
+    <Option id="a">False Color</Option>
+    <Option id="b">Khronos PBR Neutral</Option>
+    <Option id="c">Filmic Log</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does Exposure +1 mean?
+    <Option id="a">10% brighter</Option>
+    <Option id="b">Half as bright</Option>
+    <Option id="c">Twice as bright</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Displays and Views](https://docs.blender.org/manual/en/latest/render/color_management/displays_views.html): the False Color table, White Balance.
+- [Color Management](https://docs.blender.org/manual/en/latest/render/color_management/index.html): Color Spaces, OpenColorIO.
+- Next lesson: **L6.12** Rendering a still and saving it.

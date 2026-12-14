@@ -1,0 +1,113 @@
+---
+id: L6.14
+module: M6
+lang: en
+title: "Project: light and render the mug scene"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 30 min
+prerequisites: [L5.14, L6.3, L6.6, L6.9, L6.12]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Ctrl + Alt + Numpad 0", action: "Move the camera to the current view" }
+  - { keys: "Shift + A", action: "Add ‣ Light ‣ Area" }
+  - { keys: "F12", action: "Render the image" }
+  - { keys: "Shift + Alt + S", action: "Save the render" }
+  - { keys: "Ctrl + F12", action: "Render the turntable (bonus)" }
+manualRefs:
+  - render/lights/light_object.html
+  - render/cameras.html
+  - render/cycles/render_settings/sampling.html
+  - render/color_management/displays_views.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Diagram: TabTab."
+---
+
+## Goal
+
+Turn the **ceramic mug on a wooden table** from L5.14 into a **finished product shot**: a well-placed camera, three lights, a soft background, a clean Cycles render, saved as PNG. Bonus: a turntable video around the mug.
+
+## Watch
+
+<Figure src="images/tabtab_three-point-lighting.svg" caption="The lighting plan: Key at 45°, a weaker Fill on the other side, Rim behind the mug." />
+
+## Understand
+
+The standard order of work for a render:
+
+| Step | Task | Review |
+| --- | --- | --- |
+| 1 | Framing: aspect, camera, lens | L6.5–L6.7 |
+| 2 | Lighting: a gentle World + three Area lights | L6.2–L6.4 |
+| 3 | Quality: Cycles, GPU, samples, denoising | L6.9–L6.10 |
+| 4 | Color: AgX, Look, Exposure | L6.11 |
+| 5 | Output | L6.12–L6.13 |
+
+Do **framing first, lighting second**: whether lighting looks good depends on the camera angle.
+
+<Callout type="tip" title="Work at low resolution">
+While tweaking: **%** = 50, **Max Samples** 64, Denoise on. Raise them only for the final render. It saves a lot of waiting.
+</Callout>
+
+## Try it
+
+### Step 1: framing
+
+1. Open the mug and wooden table file from L5.14. **Output ‣ Format**: 1080 × 1350 (4:5, good for vertical posts).
+2. Orbit to a diagonal view looking slightly down at the mug. <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Numpad 0</Kbd>.
+3. Camera: **Focal Length** 85 mm. Enable **Lock Camera to View** and put the mug on a third line (enable **Composition Guides ‣ Thirds**). Turn the lock off.
+4. Enable **Depth of Field**, **Focus Object** = the mug, **F-Stop** 2.8: the far edge of the table softens a little.
+
+### Step 2: lighting
+
+5. **World**: a light warm gray, **Strength** 0.3 (or an interior HDRI at low strength) for a few reflections on the glaze.
+6. **Key**: Area, Size 1 m, 45° to the left of the camera, above the mug, **Track To** the mug. Power about 200 W, Temperature 4500 K.
+7. **Fill**: Area, Size 2 m, on the right, about a third of the Key's Power, Temperature 6500 K.
+8. **Rim**: a small Area behind the mug; adjust until the rim and handle get a thin bright line.
+9. Go Rendered (<Kbd>Z</Kbd>) and hide each light to check its role. Look at the **highlight on the glaze**: it's the reflection of the Key light; place it so it forms a nice vertical stripe on the mug.
+
+### Steps 3 and 4: quality and color
+
+10. **Render Engine** = **Cycles**, **Device** = **GPU Compute** if available.
+11. **Max Samples** 512, **Noise Threshold** 0.01, **Denoise** on (Albedo + Normal). **Light Paths ‣ Clamping ‣ Indirect** = 5.
+12. **Color Management**: View **AgX**. Check with **False Color** and adjust **Exposure** until the mug sits in the gray and green range. Try a few **Looks**.
+
+### Step 5: output
+
+13. **%** = 100, <Kbd>F12</Kbd>. **Image ‣ Save As** (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd>), PNG, RGB, 8-bit, named `mug-product.png`.
+
+### Bonus: a 3-second turntable
+
+14. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Empty ‣ Plain Axes** at the center of the mug. Select the camera, then the Empty last, <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Object** so the camera follows the Empty.
+15. **Frame Range** 1–72, 24 fps. Frame 1: Empty **Rotation Z** = 0, <Kbd>I</Kbd>. Frame 72: 360, <Kbd>I</Kbd>.
+16. **File Path** `//render/turn_`, **Media Type** Image, PNG. Drop Max Samples to 128 for speed. <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>, then make an MP4 as in L6.13.
+
+**Self-check:** the final image has no grain or fireflies, the glaze has a clear highlight, the wood isn't blown out, and the mug separates from the background thanks to the rim light and soft focus.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Why set the camera and framing before adjusting lights?
+    <Option id="a">Because whether lighting and highlights look good depends on the camera angle</Option>
+    <Option id="b">Because lights only work when there is a camera</Option>
+    <Option id="c">Because Cycles requires that order</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    While adjusting lights, what settings give quick previews?
+    <Option id="a">Max Samples 4096, % = 100</Option>
+    <Option id="b">Denoise off</Option>
+    <Option id="c">% = 50, few samples, Denoise on</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    How do you orbit the camera around the mug with just two keyframes?
+    <Option id="a">Keyframe the camera position at four corners</Option>
+    <Option id="b">Parent the camera to an Empty at the mug's center and rotate the Empty 360°</Option>
+    <Option id="c">Animate the Focal Length over time</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Light Objects](https://docs.blender.org/manual/en/latest/render/lights/light_object.html) and [Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html)
+- [Cycles Sampling](https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html) and [Displays and Views](https://docs.blender.org/manual/en/latest/render/color_management/displays_views.html)
+- Module 6 complete. Next up: **Module 7** sculpting and texture painting.

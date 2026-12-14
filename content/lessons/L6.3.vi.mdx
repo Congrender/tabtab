@@ -1,0 +1,87 @@
+---
+id: L6.3
+module: M6
+lang: vi
+title: "Chiếu sáng ba điểm"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.2]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Light ‣ Area" }
+  - { keys: "Shift + D", action: "Nhân bản đèn đã chỉnh" }
+  - { keys: "Numpad 7", action: "Nhìn từ trên xuống để xếp đèn" }
+  - { keys: "Z", action: "Rendered để xem kết quả" }
+manualRefs:
+  - render/lights/light_object.html
+  - scene_layout/object/editing/track.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Sơ đồ: TabTab."
+---
+
+## Mục tiêu
+
+Dựng **bố cục ba đèn** (key, fill, rim), cách chiếu sáng kinh điển của nhiếp ảnh và phim, để vật nổi khối, rõ hình và tách khỏi nền.
+
+## Xem
+
+<Figure src="images/tabtab_three-point-lighting.svg" caption="Nhìn từ trên xuống: Key (đèn chính) chếch 45° một bên camera, Fill (đèn phụ) yếu hơn ở bên kia, Rim (đèn viền) phía sau vật." />
+
+## Hiểu
+
+| Đèn | Vị trí | Độ mạnh | Nhiệm vụ |
+| --- | --- | --- | --- |
+| **Key** (đèn chính) | Chếch khoảng 45° sang một bên camera, cao hơn vật | 100% | Tạo hình khối, quyết định hướng bóng |
+| **Fill** (đèn phụ) | Bên đối diện Key, thấp hơn một chút | 25–50% của Key, to hơn cho mềm | Làm sáng bớt vùng tối, không xóa hết bóng |
+| **Rim** (đèn viền, back light) | Sau lưng vật, chiếu về phía camera | Mạnh vừa đủ để thấy viền | Vẽ một đường sáng quanh mép, tách vật khỏi nền |
+
+### Mẹo
+
+- Dùng đèn **Area** cho cả ba: dễ chỉnh độ mềm bằng **Size**.
+- **Tỉ lệ Key : Fill** quyết định không khí: 2:1 dịu và sáng sủa (sản phẩm), 4:1 trở lên thì kịch tính (chân dung tối).
+- Cho Key màu **ấm** (Temperature khoảng 4500 K) và Fill **lạnh** hơn (khoảng 7000 K) để ảnh có chiều sâu màu.
+- Để đèn luôn **nhắm vào vật**: chọn đèn, rồi <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> chọn vật sau cùng (vật là active), vào **Object ‣ Track ‣ Track To Constraint**. Giờ di chuyển đèn đi đâu nó cũng quay về phía vật.
+
+<Callout type="tip" title="Tắt từng đèn để kiểm tra">
+Ẩn hai đèn, chỉ để một đèn (bấm biểu tượng camera hoặc con mắt trong Outliner) để xem riêng tác dụng của từng đèn. Đèn nào không thêm được gì thì bỏ.
+</Callout>
+
+## Làm thử
+
+1. Dùng cảnh Suzanne và sàn từ L6.2. Xóa đèn cũ. Bấm <Kbd>Numpad 7</Kbd> để nhìn từ trên.
+2. **Key:** <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Light ‣ Area**. Đặt ở phía trước bên trái Suzanne, cao khoảng 2 m. **Power** 300 W, **Size** 1 m. Dùng Track To để nó nhắm vào Suzanne.
+3. **Fill:** chọn Key, <Kbd>Shift</Kbd> + <Kbd>D</Kbd>, đưa sang phía trước bên phải. **Power** 100 W, **Size** 2 m.
+4. **Rim:** nhân bản thêm một lần, đưa ra sau lưng Suzanne, hơi cao. **Power** 200–400 W cho tới khi thấy viền sáng trên tai và đỉnh đầu.
+5. <Kbd>Numpad 0</Kbd> nhìn qua camera, <Kbd>Z</Kbd> ‣ **Rendered**. Thử ẩn lần lượt từng đèn để thấy vai trò của mỗi đèn.
+6. Đổi Fill xuống 40 W: ảnh tương phản và kịch tính hơn.
+
+**Tự kiểm tra:** mặt Suzanne có vùng sáng, vùng tối rõ nhưng vùng tối không đen kịt, và có đường viền sáng tách đầu khỏi nền.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Đèn Fill dùng để làm gì?
+    <Option id="a">Tạo đường viền sáng quanh mép vật</Option>
+    <Option id="b">Làm sáng bớt vùng tối do Key tạo ra</Option>
+    <Option id="c">Thay cho World</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Đèn Rim (back light) đặt ở đâu?
+    <Option id="a">Ngay cạnh camera</Option>
+    <Option id="b">Dưới sàn</Option>
+    <Option id="c">Phía sau vật, chiếu về phía camera</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Muốn ảnh kịch tính hơn, chỉnh gì?
+    <Option id="a">Tăng tỉ lệ Key : Fill (giảm Fill)</Option>
+    <Option id="b">Tăng Fill bằng Key</Option>
+    <Option id="c">Bỏ đèn Key</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Light Objects](https://docs.blender.org/manual/en/latest/render/lights/light_object.html)
+- [Track](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/track.html): Track To, Damped Track.
+- Bài tiếp theo: **L6.4** World: màu nền, HDRI và Sky Texture.

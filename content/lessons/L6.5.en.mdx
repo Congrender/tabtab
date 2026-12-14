@@ -1,0 +1,101 @@
+---
+id: L6.5
+module: M6
+lang: en
+title: "Cameras: add, look through and frame a shot"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.1]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Numpad 0", action: "Look through the active camera (press again to leave)" }
+  - { keys: "Ctrl + Numpad 0", action: "Make the selected object the active camera" }
+  - { keys: "Ctrl + Alt + Numpad 0", action: "Move the active camera to the current view" }
+  - { keys: "Home", action: "In Camera View: fit the camera frame to the screen" }
+  - { keys: "N", action: "Sidebar ‣ View ‣ Lock Camera to View" }
+manualRefs:
+  - editors/3dview/navigate/camera_view.html
+  - render/cameras.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Place cameras quickly and precisely: look through the camera, match the camera to a view you like, and move it like a real camera operator.
+
+## Watch
+
+<Figure src="images/editors_3dview_navigate_camera-view_example.png" caption="Camera View: everything inside the dashed frame ends up in the render." />
+
+## Understand
+
+A camera is an object that is **invisible in renders**: it only decides where you look from and what is seen. A scene can hold many cameras, but only the **active camera** is used for rendering.
+
+<Figure src="images/editors_3dview_navigate_camera-view_cameras.png" caption="The active camera (left) has a solid triangle above it." />
+
+### Main actions
+
+| Task | How |
+| --- | --- |
+| Add a camera | <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Camera** |
+| Look through the camera | <Kbd>Numpad 0</Kbd>, press again to go back |
+| Make another camera active | Select it, <Kbd>Ctrl</Kbd> + <Kbd>Numpad 0</Kbd> |
+| **Move the camera to the current view** | Orbit the Viewport to a nice angle, then <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Numpad 0</Kbd> |
+| Fit the camera frame to the screen | <Kbd>Home</Kbd> while in Camera View |
+
+### Lock Camera to View
+
+Open the Sidebar (<Kbd>N</Kbd>) ‣ **View** tab ‣ **View Lock** and enable **Camera to View**. Now, while in Camera View, orbiting, panning and zooming the Viewport **moves the camera itself**. It is the most natural way to frame a shot. Remember to **turn it off** afterwards so you don't knock the camera by accident.
+
+### Moving like a real camera
+
+Select the camera, enter Camera View and use the transform keys:
+
+| Move | Keys |
+| --- | --- |
+| **Dolly** (forward/back along the view) | <Kbd>G</Kbd> then <Kbd>Z</Kbd> <Kbd>Z</Kbd> |
+| **Track** (slide sideways or up/down) | <Kbd>G</Kbd> then <Kbd>X</Kbd> <Kbd>X</Kbd> or <Kbd>Y</Kbd> <Kbd>Y</Kbd> |
+| **Pan** (turn left/right) | <Kbd>R</Kbd> then <Kbd>Y</Kbd> <Kbd>Y</Kbd> |
+| **Tilt** (look up/down) | <Kbd>R</Kbd> then <Kbd>X</Kbd> <Kbd>X</Kbd> |
+| **Roll** (tilt the frame) | <Kbd>R</Kbd> then <Kbd>Z</Kbd> <Kbd>Z</Kbd> |
+
+Pressing an axis key **twice** locks to the camera's local axis instead of the global one.
+
+<Callout type="tip" title="Keep the camera on the subject">
+Just like lights in L6.3: select the camera, select the subject last, **Object ‣ Track ‣ Track To Constraint**. Wherever the camera moves, the subject stays centered, great for orbiting shots.
+</Callout>
+
+## Try it
+
+1. New file. Add Suzanne next to the cube.
+2. Orbit the Viewport to a nice diagonal, slightly downward angle. Press <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>Numpad 0</Kbd>: the camera jumps to that view.
+3. <Kbd>N</Kbd> ‣ **View** ‣ enable **Camera to View**. Use middle mouse and the wheel to frame Suzanne. Turn **Camera to View** off.
+4. Add a second camera (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Camera**) looking straight from the front. Select it and press <Kbd>Ctrl</Kbd> + <Kbd>Numpad 0</Kbd>. <Kbd>F12</Kbd>: the render uses the new camera.
+5. With the second camera, try <Kbd>G</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd> to dolly in and <Kbd>R</Kbd> <Kbd>Z</Kbd> <Kbd>Z</Kbd> to roll the frame.
+
+**Self-check:** you can put the camera exactly where you want in under 10 seconds.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Numpad0">Which key looks through the active camera?</Question>
+  <Question kind="choice" answer="b">
+    You've orbited to a great angle. What's the fastest way to put the camera there?
+    <Option id="a">Drag the camera with G until it matches</Option>
+    <Option id="b">Ctrl + Alt + Numpad 0</Option>
+    <Option id="c">Ctrl + Numpad 0</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does Lock Camera to View do?
+    <Option id="a">Prevents the camera from moving</Option>
+    <Option id="b">Hides the camera in the Viewport</Option>
+    <Option id="c">Viewport navigation in Camera View moves the camera itself</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Camera View](https://docs.blender.org/manual/en/latest/editors/3dview/navigate/camera_view.html): Fly/Walk navigation, Roll, Flip View.
+- [Cameras](https://docs.blender.org/manual/en/latest/render/cameras.html)
+- Next lesson: **L6.6** Lens: focal length, Orthographic, depth of field.

@@ -1,0 +1,107 @@
+---
+id: L6.8
+module: M6
+lang: vi
+title: "Render bằng EEVEE"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L6.1, L6.4]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "F12", action: "Render ảnh" }
+  - { keys: "Esc", action: "Hủy render đang chạy" }
+  - { keys: "Z", action: "Rendered để xem trước với cài đặt Viewport" }
+manualRefs:
+  - render/eevee/render_settings/sampling.html
+  - render/eevee/render_settings/raytracing.html
+  - render/eevee/render_settings/film.html
+  - render/eevee/light_probes/index.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết những cài đặt EEVEE thật sự ảnh hưởng tới chất lượng: **Samples**, **Raytracing**, **Shadows**, **Film**, và khi nào cần thêm **Light Probe**.
+
+## Xem
+
+<Figure src="images/render_eevee_introduction_final-render.png" caption="Ảnh render cuối bằng EEVEE: ánh sáng thể tích, bóng mềm, phản chiếu." />
+
+## Hiểu
+
+EEVEE vẽ ảnh bằng **rasterization** giống game: rất nhanh, nhưng ánh sáng nảy (gián tiếp) và phản chiếu là **xấp xỉ**. Mọi cài đặt nằm ở **Properties ‣ Render** khi Render Engine = EEVEE.
+
+### Sampling
+
+- **Viewport Samples**: số lần lấy mẫu khi xem ở chế độ Rendered. 0 = lấy mẫu liên tục.
+- **Render Samples**: cho ảnh cuối. Mỗi sample làm mịn răng cưa, bóng mềm, độ mờ. 64 đủ cho phần lớn ảnh; cảnh có nhiều bóng mềm, DOF, motion blur thì tăng lên 128–256.
+- **Shadows ‣ Rays / Steps**: tăng khi bóng mềm bị lấm tấm.
+
+### Raytracing
+
+Bật **Raytracing** để phản chiếu, khúc xạ và ánh sáng gián tiếp chính xác hơn (cần cho kính ở bài L5.13).
+
+- **Method**: **Screen-Trace** dò tia trên ảnh màn hình, rơi về light probe khi tia ra khỏi khung. **Light Probe** nhanh nhất nhưng dựa vào probe bạn đặt.
+- **Resolution**: thấp hơn thì nhanh hơn nhưng mờ hơn.
+- **Fast GI Approximation**: cho bề mặt nhám, ánh sáng nảy được tính nhanh và ít nhiễu. Method **Global Illumination** cho ánh sáng nảy giữa các vật, **Ambient Occlusion** nhanh nhất.
+
+Tắt Raytracing thì EEVEE chỉ dùng light probe, nhanh và ổn định hơn nhưng kém chính xác.
+
+### Film
+
+- **Filter Size**: nhỏ thì sắc hơn, lớn thì mềm hơn, ít răng cưa hơn.
+- **Transparent**: nền trong suốt (bài L6.4).
+
+### Light Probe: khi nào cần
+
+Thêm bằng <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Light Probe**. Chỉ có tác dụng với EEVEE.
+
+| Probe | Dùng cho |
+| --- | --- |
+| **Sphere** | Phản chiếu ở một vùng (phòng, vật bóng loáng) |
+| **Plane** | Mặt phẳng phản chiếu như gương, sàn bóng, mặt nước |
+| **Volume** | Ánh sáng gián tiếp trong phòng kín. Cần bấm **Bake** |
+
+<Callout type="tip" title="Viewport khác ảnh cuối">
+Viewport dùng **Viewport Samples**, ảnh F12 dùng **Render Samples**. Nếu Viewport trông ổn mà ảnh cuối lấm tấm (hoặc ngược lại), hãy kiểm tra hai con số này. Bóng **Jitter** của đèn luôn bật khi render cuối.
+</Callout>
+
+## Làm thử
+
+1. Mở cảnh Suzanne với ba đèn từ L6.3, Render Engine = **EEVEE**.
+2. Thêm một mặt phẳng làm sàn, vật liệu Roughness 0.1 cho bóng. Bật **Raytracing**: sàn phản chiếu Suzanne. Tắt Raytracing để so sánh.
+3. Đặt **Render Samples** = 16, <Kbd>F12</Kbd>. Rồi 128, <Kbd>F12</Kbd>. So bóng mềm và viền vật.
+4. Tăng **Size** của đèn Key lên 3 m, xem bóng mềm có bị lấm tấm không. Nếu có, tăng **Shadows ‣ Rays**.
+5. Bấm <Kbd>Esc</Kbd> trong lúc đang render để thử hủy.
+
+**Tự kiểm tra:** bạn biết bật gì để có phản chiếu thật, và tăng gì khi bóng hoặc răng cưa chưa mịn.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Sàn bóng trong EEVEE không phản chiếu vật xung quanh. Bật gì trước tiên?
+    <Option id="a">Film ‣ Transparent</Option>
+    <Option id="b">Raytracing</Option>
+    <Option id="c">Giảm Render Samples</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Ảnh F12 lấm tấm ở vùng bóng mềm, Viewport thì ổn. Kiểm tra gì?
+    <Option id="a">Render Samples và Shadows ‣ Rays</Option>
+    <Option id="b">Resolution %</Option>
+    <Option id="c">Focal Length</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Light Probe nào cần bấm Bake?
+    <Option id="a">Sphere</Option>
+    <Option id="b">Plane</Option>
+    <Option id="c">Volume</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [EEVEE Sampling](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/sampling.html) và [Raytracing](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/raytracing.html)
+- [Film](https://docs.blender.org/manual/en/latest/render/eevee/render_settings/film.html), [Light Probes](https://docs.blender.org/manual/en/latest/render/eevee/light_probes/index.html)
+- Bài tiếp theo: **L6.9** Render bằng Cycles.

@@ -1,0 +1,87 @@
+---
+id: L6.3
+module: M6
+lang: en
+title: "Three-point lighting"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L6.2]
+tracks: [modeling, character, animation, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Add ‣ Light ‣ Area" }
+  - { keys: "Shift + D", action: "Duplicate a light you have set up" }
+  - { keys: "Numpad 7", action: "Top view for placing lights" }
+  - { keys: "Z", action: "Rendered to see the result" }
+manualRefs:
+  - render/lights/light_object.html
+  - scene_layout/object/editing/track.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Diagram: TabTab."
+---
+
+## Goal
+
+Set up a **three-light rig** (key, fill, rim), the classic photo and film lighting setup, so the subject has form, reads clearly and stands out from the background.
+
+## Watch
+
+<Figure src="images/tabtab_three-point-lighting.svg" caption="Top view: the Key light about 45° to one side of the camera, a weaker Fill on the other side, and the Rim light behind the subject." />
+
+## Understand
+
+| Light | Position | Strength | Job |
+| --- | --- | --- | --- |
+| **Key** | About 45° to one side of the camera, above the subject | 100% | Shapes the form, sets the shadow direction |
+| **Fill** | Opposite the Key, a bit lower | 25–50% of the Key, larger for softness | Lifts the dark side without removing all shadow |
+| **Rim** (back light) | Behind the subject, pointing toward the camera | Just enough to see an edge | Draws a bright outline that separates the subject from the background |
+
+### Tips
+
+- Use **Area** lights for all three: softness is easy to control with **Size**.
+- The **Key : Fill ratio** sets the mood: 2:1 is gentle and bright (product shots), 4:1 or more is dramatic (moody portraits).
+- Make the Key **warm** (Temperature about 4500 K) and the Fill **cooler** (about 7000 K) for color depth.
+- To keep a light **aimed at the subject**: select the light, then <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> the subject last (so it is active), and use **Object ‣ Track ‣ Track To Constraint**. Wherever you move the light, it keeps facing the subject.
+
+<Callout type="tip" title="Solo each light">
+Hide two lights and keep one (the camera or eye icon in the Outliner) to see what each light does on its own. If a light adds nothing, remove it.
+</Callout>
+
+## Try it
+
+1. Use the Suzanne and floor scene from L6.2. Delete the old light. Press <Kbd>Numpad 7</Kbd> for top view.
+2. **Key:** <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Light ‣ Area**. Place it front-left of Suzanne, about 2 m up. **Power** 300 W, **Size** 1 m. Use Track To so it aims at Suzanne.
+3. **Fill:** select the Key, <Kbd>Shift</Kbd> + <Kbd>D</Kbd>, move it to the front-right. **Power** 100 W, **Size** 2 m.
+4. **Rim:** duplicate once more and move it behind Suzanne, slightly high. **Power** 200–400 W until a bright edge appears on the ears and top of the head.
+5. <Kbd>Numpad 0</Kbd> to look through the camera, <Kbd>Z</Kbd> ‣ **Rendered**. Hide each light in turn to see its role.
+6. Lower the Fill to 40 W: the image becomes more contrasty and dramatic.
+
+**Self-check:** Suzanne's face has clear light and dark sides, the dark side isn't pitch black, and a bright outline separates the head from the background.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What is the Fill light for?
+    <Option id="a">Drawing a bright outline around the edges</Option>
+    <Option id="b">Lifting the dark areas created by the Key</Option>
+    <Option id="c">Replacing the World</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Where does the Rim (back) light go?
+    <Option id="a">Right next to the camera</Option>
+    <Option id="b">Under the floor</Option>
+    <Option id="c">Behind the subject, pointing toward the camera</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How do you make the image more dramatic?
+    <Option id="a">Increase the Key : Fill ratio (lower the Fill)</Option>
+    <Option id="b">Raise the Fill to match the Key</Option>
+    <Option id="c">Remove the Key light</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Light Objects](https://docs.blender.org/manual/en/latest/render/lights/light_object.html)
+- [Track](https://docs.blender.org/manual/en/latest/scene_layout/object/editing/track.html): Track To, Damped Track.
+- Next lesson: **L6.4** World: background color, HDRI and Sky Texture.
