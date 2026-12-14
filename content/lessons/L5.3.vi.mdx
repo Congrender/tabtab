@@ -1,0 +1,104 @@
+---
+id: L5.3
+module: M5
+lang: vi
+title: "Shader Editor và cách nối node"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L5.2]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Thêm node (gõ chữ ngay để tìm)" }
+  - { keys: "Ctrl + RMB", action: "Kéo một đường để cắt link" }
+  - { keys: "M", action: "Mute: tạm tắt node đang chọn" }
+  - { keys: "X", action: "Xóa node" }
+  - { keys: "Shift + D", action: "Nhân đôi node" }
+  - { keys: "Ctrl + H", action: "Ẩn hoặc hiện các socket không nối" }
+  - { keys: "Home", action: "Thu toàn bộ node vào khung nhìn" }
+manualRefs:
+  - editors/shader_editor.html
+  - render/shader_nodes/introduction.html
+  - interface/controls/nodes/editing.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Đọc và sửa vật liệu bằng **node** trong **Shader Editor**: thêm node, nối, cắt, tắt node và hiểu màu của các socket.
+
+## Xem
+
+<Figure src="images/editors_shader-editor_main.png" caption="Shader Editor với cây node mặc định: Principled BSDF nối vào Material Output." />
+
+## Hiểu
+
+Bảng **Material** trong Properties và **Shader Editor** là **hai cách nhìn cùng một vật liệu**. Properties tiện chỉnh số; Shader Editor cho thấy cả **cây node**, nơi dữ liệu chảy từ trái sang phải và đổ vào node **Material Output**.
+
+Mở Shader Editor: dùng workspace **Shading**, hoặc đổi loại một khung bất kỳ sang **Shader Editor**. Ô **Slot** trên header chọn vật liệu nào của vật đang được sửa.
+
+### Node, socket, link
+
+- **Node**: một hộp làm một việc (tạo màu nhiễu, đọc ảnh, trộn shader…).
+- **Socket**: chấm tròn ở cạnh node. Bên **phải** là đầu ra, bên **trái** là đầu vào.
+- **Link**: đường nối đầu ra của node này vào đầu vào của node khác.
+
+Màu socket cho biết loại dữ liệu:
+
+| Màu | Loại | Ví dụ |
+| --- | --- | --- |
+| Vàng | Màu (Color) | Base Color, đầu ra Color của texture |
+| Xám | Số (Value / Float) | Roughness, Metallic, đầu ra Fac |
+| Tím xanh | Vector | Normal, tọa độ texture |
+| Xanh lá | Shader | Đầu ra BSDF, đầu vào Surface |
+
+Shader (xanh lá) chỉ được trộn bằng **Mix Shader** hoặc **Add Shader**, không cắm vào ô màu được. Nối số vào ô màu (hoặc ngược lại) thì Blender tự chuyển đổi.
+
+### Thao tác cơ bản
+
+| Làm gì | Cách |
+| --- | --- |
+| Thêm node | <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, gõ tên để tìm |
+| Nối | Kéo từ socket ra socket khác bằng <Kbd>LMB</Kbd> |
+| Chen node vào giữa link | Kéo node thả lên đường link: nó tự chen vào |
+| Cắt link | Giữ <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> và vạch ngang qua link |
+| Tắt tạm node | <Kbd>M</Kbd> (Mute): link đi thẳng qua, tô đỏ |
+| Xóa, nhân đôi | <Kbd>X</Kbd>, <Kbd>Shift</Kbd> + <Kbd>D</Kbd> |
+| Gọn node | <Kbd>Ctrl</Kbd> + <Kbd>H</Kbd> ẩn socket không dùng, <Kbd>H</Kbd> thu gọn node |
+| Di chuyển khung nhìn | Kéo <Kbd>MMB</Kbd>, lăn chuột để phóng to, <Kbd>Home</Kbd> để thấy hết |
+
+<Callout type="tip" title="Tọa độ mặc định">
+Texture procedural (Noise, Voronoi…) mặc định dùng tọa độ **Generated** (theo khối bao của vật), còn **Image Texture** mặc định dùng **UV**. Vì vậy texture procedural hiện ra ngay cả khi vật chưa có UV.
+</Callout>
+
+## Làm thử
+
+1. File mới, chọn Cube, mở workspace **Shading**. Vật liệu mặc định đã có sẵn; nếu chưa, bấm **New** trên header Shader Editor.
+2. Chuột trong Shader Editor, <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, gõ `noise`, chọn **Noise Texture**, bấm để đặt bên trái Principled BSDF.
+3. Kéo từ socket **Color** (vàng) của Noise vào **Base Color**: khối thành loang lổ nhiều màu.
+4. Kéo socket **Fac** (xám) của Noise vào **Base Color** thay thế: giờ là đen trắng.
+5. <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, thêm **Color Ramp**, thả nó lên đường link giữa Noise và Principled: nó tự chen vào. Đổi màu hai đầu thanh màu thành nâu đậm và be: khối trông như đá.
+6. Chọn Color Ramp, bấm <Kbd>M</Kbd>: hiệu ứng tắt, link tô đỏ. Bấm <Kbd>M</Kbd> lần nữa.
+7. Giữ <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>, vạch ngang link vào Base Color: link bị cắt, khối trở lại màu trơn. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để lấy lại.
+
+**Tự kiểm tra:** cây node có Noise Texture → Color Ramp → Principled BSDF → Material Output, và khối có vân đá nâu be.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+A">Phím nào thêm node trong Shader Editor?</Question>
+  <Question kind="choice" answer="c">
+    Socket màu xanh lá mang loại dữ liệu gì?
+    <Option id="a">Màu</Option>
+    <Option id="b">Số</Option>
+    <Option id="c">Shader</Option>
+  </Question>
+  <Question kind="keys" answer="M">Phím nào tạm tắt node đang chọn mà không xóa?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Shader Editor](https://docs.blender.org/manual/en/latest/editors/shader_editor.html)
+- [Shader Nodes: Introduction](https://docs.blender.org/manual/en/latest/render/shader_nodes/introduction.html)
+- [Editing Nodes](https://docs.blender.org/manual/en/latest/interface/controls/nodes/editing.html): Swap, Mute Links, Duplicate Linked.
+- Bài tiếp theo: **L5.4** Nhiều vật liệu trên một đối tượng.

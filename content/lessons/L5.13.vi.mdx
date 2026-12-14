@@ -1,0 +1,127 @@
+---
+id: L5.13
+module: M5
+lang: vi
+title: "Kính, phát sáng và trong suốt"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 15 phút
+prerequisites: [L5.2, L5.3]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Z", action: "Menu Viewport Shading: chuyển sang Rendered để xem kính và ánh sáng" }
+  - { keys: "Shift + A", action: "Thêm Shader ‣ Glass BSDF, Emission, Mix Shader" }
+manualRefs:
+  - render/shader_nodes/shader/principled.html
+  - render/shader_nodes/shader/glass.html
+  - render/shader_nodes/shader/emission.html
+  - render/shader_nodes/shader/mix.html
+  - render/eevee/material_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Làm ba loại vật liệu "đặc biệt" hay gặp: **kính/nước** (truyền sáng, khúc xạ), **vật phát sáng** (đèn LED, màn hình), và **vật thủng lỗ** theo ảnh (lá cây, lưới, giấy cắt).
+
+## Xem
+
+<Figure src="images/render_shader-nodes_shader_principled-transmission-weight.webp" caption="Principled BSDF: Transmission Weight từ 0 đến 1, đục dần thành kính." />
+
+## Hiểu
+
+### 1. Kính và chất lỏng
+
+Cách đơn giản nhất: dùng luôn **Principled BSDF**.
+
+| Thông số | Kính trong | Ghi chú |
+| --- | --- | --- |
+| **Transmission ‣ Weight** | 1 | 0 = đục, 1 = truyền sáng hoàn toàn |
+| **Roughness** | 0 | Tăng lên 0.2–0.4 thành kính mờ |
+| **IOR** | 1.5 | Nước 1.33, kim cương khoảng 2.4 |
+| **Base Color** | trắng | Màu nhạt cho kính màu (chai bia, kính xanh) |
+
+Còn node **Glass BSDF** riêng: chỉ có Color, Roughness, IOR. Lưu ý: chỉ màu **trắng tinh** mới trong suốt hoàn toàn, màu càng tối kính càng đục.
+
+**Thin Wall** (trong Principled): coi mặt là tấm mỏng không có độ dày, hợp cho kính cửa sổ dựng bằng một mặt phẳng, giấy, lá cây.
+
+<Figure src="images/render_shader-nodes_shader_principled_thin_glass.webp" caption="Transmission = 1, Thin Wall tắt và bật." />
+
+### Kính trong EEVEE cần bật thêm
+
+Cycles tự tính khúc xạ. **EEVEE** thì cần:
+
+1. **Properties ‣ Render** bật **Raytracing**.
+2. **Properties ‣ Material ‣ Settings ‣ Render Method** = **Dithered**, bật **Raytraced Transmission**.
+
+Không bật, EEVEE chỉ lấy màu từ light probe nên kính trông như "nhìn xuyên ra bầu trời" chứ không thấy vật phía sau.
+
+### 2. Phát sáng
+
+Trong Principled BSDF, mục **Emission**: đặt **Color** (màu đèn) và **Strength** (độ mạnh).
+
+- **Strength = 1**: vật hiện đúng màu Color, không bị ánh sáng ảnh hưởng ("shadeless"). Hợp cho màn hình hiển thị ảnh.
+- **Strength cao hơn** (5, 10, 50…): vật sáng chói và chiếu sáng cả xung quanh (rõ nhất trong Cycles).
+
+Node **Emission** riêng cũng làm được, nhưng chỉ phát sáng, không phản chiếu gì.
+
+<Figure src="images/render_shader-nodes_shader_principled-emission-strength.webp" caption="Emission Strength tăng dần." />
+
+### 3. Trong suốt theo ảnh (Alpha)
+
+Ảnh PNG có kênh trong suốt (lá cây, hàng rào lưới): nối **Alpha** của Image Texture vào **Alpha** của Principled BSDF. Chỗ alpha = 0 sẽ thủng.
+
+<Figure src="images/render_shader-nodes_shader_principled-alpha.webp" caption="Alpha từ 0 đến 1." />
+
+Trong EEVEE, **Render Method**:
+
+- **Dithered** (mặc định): mỗi điểm hoặc hiện hoặc ẩn, nhìn từ xa thành trong mờ. Tương thích raytracing và render pass. Dùng cho hầu hết trường hợp, nhất là lá cây.
+- **Blended**: trong suốt có màu mượt hơn nhưng **không** tương thích raytracing và render pass, có thể sai thứ tự trước sau khi nhiều lớp chồng nhau.
+
+### Trộn hai shader: Mix Shader
+
+**Mix Shader** pha hai shader theo **Factor**: 0 = shader trên, 1 = shader dưới. Nối Factor với một texture để pha theo vùng (ví dụ gỉ sét loang trên kim loại), hoặc với **Fresnel** / **Layer Weight** để pha theo góc nhìn.
+
+<Callout type="tip" title="Trộn màu, đừng trộn shader">
+Nếu chỉ khác màu mà cùng độ nhám, hãy dùng node **Mix** (Color) trộn màu trước rồi đưa vào một Principled BSDF. Trộn shader làm Cycles nhiễu hơn.
+</Callout>
+
+## Làm thử
+
+1. Thêm **Mesh ‣ Monkey** đặt trước một khối lập phương có vật liệu màu cam. Bấm <Kbd>Z</Kbd> chọn **Rendered**.
+2. **Kính:** vật liệu mới cho Suzanne, **Transmission Weight** = 1, **Roughness** = 0, **IOR** = 1.5. Trong EEVEE bật Raytracing và Raytraced Transmission như trên: khối cam phía sau bị cong qua kính.
+3. Kéo **Roughness** lên 0.3: kính mờ. Đổi Base Color sang xanh lá nhạt: chai thủy tinh.
+4. **Phát sáng:** thêm một mặt phẳng, vật liệu mới, **Emission Color** xanh dương, **Strength** = 10. Trong Cycles, mặt phẳng hắt ánh xanh lên Suzanne.
+5. **Thủng lỗ:** chọn khối lập phương, thêm **Checker Texture** (Scale 6), nối **Fac** vào **Alpha** của Principled. Một nửa số ô biến mất.
+
+**Tự kiểm tra:** nhìn thấy khối cam qua Suzanne, mặt phẳng phát sáng không bị đổ bóng tối, khối lập phương thành lưới ô cờ thủng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Làm kính trong bằng Principled BSDF, thông số quan trọng nhất là gì?
+    <Option id="a">Metallic = 1</Option>
+    <Option id="b">Transmission Weight = 1, Roughness thấp</Option>
+    <Option id="c">Alpha = 0</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Kính trong EEVEE không thấy vật phía sau, chỉ thấy màu bầu trời. Cần bật gì?
+    <Option id="a">Đổi Render Method sang Blended</Option>
+    <Option id="b">Tăng Emission Strength</Option>
+    <Option id="c">Raytracing trong Render, và Raytraced Transmission trong Material Settings</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Emission Strength = 1 trên một vật liệu nghĩa là gì?
+    <Option id="a">Vật hiện đúng màu Color, không bị ánh sáng ảnh hưởng</Option>
+    <Option id="b">Vật tắt hẳn</Option>
+    <Option id="c">Vật sáng như mặt trời</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Principled BSDF: Transmission, Emission, Alpha](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)
+- [Glass BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/glass.html), [Emission](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/emission.html), [Mix Shader](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/mix.html)
+- [EEVEE Material Settings](https://docs.blender.org/manual/en/latest/render/eevee/material_settings.html): Render Method, Thickness.
+- Bài tiếp theo: **L5.14** Dự án: vật liệu cho cái cốc và mặt bàn gỗ.

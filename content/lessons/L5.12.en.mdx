@@ -1,0 +1,96 @@
+---
+id: L5.12
+module: M5
+lang: en
+title: "Node Wrangler: wire nodes several times faster"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L5.3, L5.9]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + W", action: "Node Wrangler quick menu" }
+  - { keys: "Ctrl + Shift + LMB", action: "Preview the clicked node's output" }
+  - { keys: "Ctrl + T", action: "Add Texture Coordinate + Mapping (+ texture) to the selected node" }
+  - { keys: "Ctrl + Shift + T", action: "Add Principled Setup: load a whole PBR image set" }
+  - { keys: "Alt + RMB", action: "Drag to connect two nodes without hitting a socket" }
+  - { keys: "Alt + X", action: "Delete nodes that don't contribute to the result" }
+manualRefs:
+  - addons/node/node_wrangler.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Enable the **Node Wrangler** add-on (bundled with Blender) and use 5 shortcuts that make building materials much faster.
+
+## Watch
+
+<Figure src="images/addons_node_node-wrangler_swap_pbr-setup.jpg" caption="Add Principled Setup: pick a PBR image set and Node Wrangler creates the Image Texture nodes, picks each Color Space and wires them into the Principled BSDF." />
+
+## Understand
+
+### Enable the add-on
+
+**Edit ‣ Preferences ‣ Add-ons**, type "Node Wrangler", tick the checkbox. It ships with Blender 5.3 (no download needed) but is **disabled by default**.
+
+Once enabled: in the Shader Editor press <Kbd>Shift</Kbd> + <Kbd>W</Kbd> for the quick menu, or use the **Node Wrangler** tab in the Sidebar (<Kbd>N</Kbd>).
+
+<Figure src="images/addons_node_node-wrangler_menu.png" caption="The Node Wrangler quick menu (Shift + W)." />
+
+### The 5 shortcuts worth memorizing
+
+| Keys | What it does |
+| --- | --- |
+| <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> | **Preview**: temporarily connects the clicked node's output to the Material Output so you see it on the object. Click again to cycle through its outputs |
+| <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd> | **Add Texture Setup**: with a Principled BSDF selected, adds Image Texture + Mapping + Texture Coordinate. With a texture selected, adds only Mapping + Texture Coordinate |
+| <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>T</Kbd> | **Add Principled Setup**: pick a whole image set (color, roughness, normal…); types are detected from file names, Non-Color is set and a Normal Map node is added |
+| <Kbd>Alt</Kbd> + <Kbd>RMB</Kbd> drag | **Lazy Connect**: drag from one node to another and the add-on picks the best-matching sockets. Add <Kbd>Shift</Kbd> to choose sockets from a menu |
+| <Kbd>Alt</Kbd> + <Kbd>X</Kbd> | **Delete Unused Nodes**: removes every node that doesn't feed the result |
+
+<Figure src="images/addons_node_node-wrangler_lazy-connect.png" caption="Lazy Connect: no need to aim at sockets." />
+
+### A few handy extras
+
+- <Kbd>Ctrl</Kbd> + <Kbd>0</Kbd> with two nodes selected: merge them with a Mix (two shaders become a **Mix Shader**).
+- <Kbd>Alt</Kbd> + <Kbd>S</Kbd>: **Swap Links** between two nodes.
+- <Kbd>Alt</Kbd> + <Kbd>→</Kbd> / <Kbd>Alt</Kbd> + <Kbd>←</Kbd>: raise or lower the selected Mix node's Factor by 0.1.
+
+<Callout type="note" title="File names matter">
+Add Principled Setup guesses each image's role from words in its file name: "diffuse/albedo/color", "rough", "normal/nor", "disp/height", "metal"… Texture sets from popular PBR libraries are usually named this way. You can edit the keyword list in the add-on's preferences.
+</Callout>
+
+## Try it
+
+1. Enable Node Wrangler as above.
+2. Add a sphere, create a new material, open the Shader Editor.
+3. Click **Principled BSDF** to select it and press <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>: Image Texture, Mapping and Texture Coordinate appear, already wired.
+4. Add a **Noise Texture** and a **Voronoi Texture** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>). Hold <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> and <Kbd>LMB</Kbd> each node to preview it on the sphere. Click the Principled node to return to the real material.
+5. <Kbd>Alt</Kbd> + <Kbd>RMB</Kbd> drag from Noise to Principled: Noise connects to Base Color.
+6. Press <Kbd>Alt</Kbd> + <Kbd>X</Kbd>: the Voronoi and Image Texture (connected to nothing) disappear.
+7. If you have a PBR image set (wood, stone…): select Principled, press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>T</Kbd>, select all the images in the folder, click **Principled Texture Setup**.
+
+**Self-check:** you did steps 3–6 without opening the Add menu once.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Node Wrangler ships with Blender 5.3 but Shift + W does nothing. Why?
+    <Option id="a">It must be downloaded from the Extensions site</Option>
+    <Option id="b">The add-on is disabled by default; enable it in Preferences ‣ Add-ons</Option>
+    <Option id="c">It only works in Geometry Nodes</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+T">With the Principled BSDF selected, which keys add an Image Texture + Mapping + Texture Coordinate?</Question>
+  <Question kind="choice" answer="c">
+    How does Add Principled Setup recognize the roughness image?
+    <Option id="a">By the image size</Option>
+    <Option id="b">By the image's average color</Option>
+    <Option id="c">By keywords in the file name</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Node Wrangler](https://docs.blender.org/manual/en/latest/addons/node/node_wrangler.html): all the merge, label and align commands.
+- Next lesson: **L5.13** Glass, emission and transparency.

@@ -1,0 +1,118 @@
+---
+id: L5.14
+module: M5
+lang: en
+title: "Project: materials for a mug and a wooden tabletop"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 35 min
+prerequisites: [L5.4, L5.6, L5.9, L5.10, L5.11]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Ctrl + E", action: "Edge menu ‣ Mark Seam" }
+  - { keys: "U", action: "UV menu: Unwrap, Smart UV Project" }
+  - { keys: "Ctrl + T", action: "Node Wrangler: add Mapping + Texture Coordinate" }
+  - { keys: "Ctrl + Shift + T", action: "Node Wrangler: load a PBR image set" }
+  - { keys: "Z", action: "Switch Viewport Shading to Rendered" }
+manualRefs:
+  - render/shader_nodes/shader/principled.html
+  - modeling/meshes/uv/unwrapping/seams.html
+  - render/shader_nodes/textures/image.html
+  - render/shader_nodes/textures/noise.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Bring all of Module 5 together in a small scene: a **ceramic mug** with a printed label (UV + Image Texture + glossy glaze) standing on a **wooden tabletop** (procedural texture or a PBR image set, with Bump).
+
+## Watch
+
+<Figure src="images/modeling_meshes_uv_unwrapping_seams_cylinder.png" caption="A seam down the side and around the base lets a cylinder (the mug body) unfold cleanly." />
+
+## Understand
+
+The plan, in four parts:
+
+| Part | Task | Review |
+| --- | --- | --- |
+| **1. Mesh** | Build the mug from a Cylinder, the tabletop from a Cube | M3, M4 |
+| **2. Mug UVs** | Vertical seam + base seam, Unwrap, check with a UV Grid | L5.5–L5.8 |
+| **3. Mug material** | Glossy glaze + a PNG label blended by Alpha | L5.2, L5.9 |
+| **4. Wooden tabletop** | Stretched Noise for grain + Color Ramp + Bump, or a PBR image set | L5.10–L5.12 |
+
+<Callout type="tip" title="Save often">
+<Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> after each part. Give materials clear names ("Mug glaze", "Table wood") so they are easy to find.
+</Callout>
+
+## Try it
+
+### Part 1: mesh (about 5 minutes)
+
+1. **Tabletop:** add a **Cube**, <Kbd>S</Kbd> <Kbd>Z</Kbd> 0.05 then <Kbd>S</Kbd> 2 for a wide thin slab. <Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> ‣ **Scale**.
+2. **Mug body:** add a **Cylinder** (Vertices 32) and place it on the table. <Kbd>Tab</Kbd>, select the top face, <Kbd>X</Kbd> ‣ **Faces** to open the mug.
+3. <Kbd>Tab</Kbd> back to Object Mode, add a **Solidify** modifier (Thickness 0.05), then <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd>. Right-click ‣ **Shade Auto Smooth**.
+4. **Handle:** add a small **Torus**, rotate it 90° around X, place it against the body and delete the half inside the body. Skip the handle if you want to keep it simple.
+
+### Part 2: mug UVs
+
+5. Select the mug body, <Kbd>Tab</Kbd>, edge select mode (<Kbd>2</Kbd>). Select **one vertical edge** at the back of the mug (where the handle hides it). <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Mark Seam**.
+6. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> the edge loop **around the base**, Mark Seam.
+7. <Kbd>A</Kbd> to select all, <Kbd>U</Kbd> ‣ **Unwrap Angle Based**. The body unfolds into a rectangle, the base into a circle.
+8. Open the **UV Editor**, **Image ‣ New** with **Generated Type: UV Grid**, and use it temporarily as Base Color. Even squares on the body mean good UVs. Enable **Overlays ‣ Display Stretch** to confirm it is mostly blue.
+
+### Part 3: mug material
+
+9. New material "Mug glaze": delete the UV Grid node. **Roughness** 0.15, **Coat ‣ Weight** 0.5 for a glossy glaze.
+10. **Printed label:** add an **Image Texture** and open a PNG with a transparent background (a logo, a drawing). Add a **Mix** node (**Color** type). Connect:
+    - set the glaze color you like (moss green, brick red) right in the Mix **A** field, Image **Color** into **B**,
+    - Image **Alpha** into **Factor**, and the Mix result into **Base Color**.
+11. In the UV Editor, select the body's UV island and use <Kbd>S</Kbd> and <Kbd>G</Kbd> to place and size the label. Set the Image Texture **Extension** to **Clip** so the label doesn't repeat.
+
+### Part 4: wooden tabletop
+
+**Option A, procedural (no images needed):**
+
+12. New material "Table wood". Add a **Noise Texture** (Scale 4, Detail 8), select it and press <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd> for Mapping + Texture Coordinate.
+13. In **Mapping**, set **Scale X = 0.1** (keep Y and Z at 1): the noise stretches along X into **wood grain**.
+14. Noise **Fac** → **Color Ramp** (dark brown on the left, light brown on the right) → **Base Color**. **Roughness** 0.45.
+15. Also connect Noise **Fac** → **Bump** (Strength 0.15) → Principled **Normal**: the grain catches the light slightly.
+
+**Option B, PBR image set:** if you have downloaded a wood texture set (color, roughness, normal), select the Principled BSDF and press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>T</Kbd> as in L5.12. The tabletop is a box, so **Smart UV Project** (<Kbd>U</Kbd>) is enough.
+
+### Finishing
+
+16. <Kbd>Z</Kbd> ‣ **Rendered**. Orbit around: the label isn't distorted, the glaze has glossy highlights, the wood grain runs in one direction.
+17. Optional: add a glass of water from L5.13, or a glowing plane as a fill light.
+
+**Self-check:** the mug has two clear color areas (glaze and label) with the label on the front; the tabletop's grain runs one way and shows slight relief at a grazing angle under light.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Why put the vertical seam at the back of the mug, behind the handle?
+    <Option id="a">So Unwrap runs faster</Option>
+    <Option id="b">So the texture seam is as hard to see as possible</Option>
+    <Option id="c">Because Blender requires seams on the Y axis</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What does Mapping Scale X = 0.1 do to a Noise Texture?
+    <Option id="a">Stretches the noise along X, like wood grain</Option>
+    <Option id="b">Makes the pattern 10 times smaller</Option>
+    <Option id="c">Rotates the texture by 10 degrees</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    The PNG label shows a black background around the logo. What connection is missing?
+    <Option id="a">The image's Color Space isn't Non-Color</Option>
+    <Option id="b">Coat isn't enabled</Option>
+    <Option id="c">The Image Texture's Alpha isn't connected to the Mix node's Factor</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html): Coat for glossy glaze, Sheen for fabric.
+- [Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html) and [Image Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html)
+- [Noise Texture](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/noise.html)
+- Module 5 complete. Next up: **Module 6** light, camera and render.

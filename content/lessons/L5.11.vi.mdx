@@ -1,0 +1,118 @@
+---
+id: L5.11
+module: M5
+lang: vi
+title: "Bump, Normal Map và Displacement"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 14 phút
+prerequisites: [L5.9, L5.10]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Thêm node Vector ‣ Bump, Normal Map, Displacement" }
+  - { keys: "Ctrl + 2", action: "Thêm Subdivision cho lưới đủ dày khi dùng displacement thật" }
+manualRefs:
+  - render/shader_nodes/displacement/bump.html
+  - render/shader_nodes/displacement/normal_map.html
+  - render/shader_nodes/displacement/displacement.html
+  - render/eevee/material_settings.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Làm bề mặt **gồ ghề** (vữa giữa gạch, vết xước, thớ gỗ, vảy da) mà không cần dựng từng chi tiết, bằng **Bump**, **Normal Map** hoặc **Displacement**.
+
+## Xem
+
+<Figure src="images/render_materials_components_displacement_example.jpg" caption="Từ trái sang: chỉ bump, chỉ displacement, và cả hai." />
+
+## Hiểu
+
+Có hai cách làm bề mặt có độ sâu:
+
+| Cách | Làm gì | Ưu, nhược |
+| --- | --- | --- |
+| **Bump / Normal Map** | Chỉ đổi **hướng normal** khi tính ánh sáng, hình dáng giữ nguyên | Rất nhẹ. Nhìn nghiêng hoặc ở viền vật thì lộ là phẳng |
+| **Displacement** | **Dời đỉnh thật** theo normal | Hình đổi thật, viền gồ ghề thật. Cần lưới dày, nặng hơn |
+
+### Bump: từ ảnh độ cao hoặc texture xám
+
+```
+Texture (Fac / Color) ──► Bump (Height) ──► Principled BSDF (Normal)
+```
+
+- **Strength**: 0 = không có, 1 = đầy đủ.
+- **Distance**: nhân độ cao, tăng giảm độ sâu.
+- **Invert**: lõm vào thay vì lồi ra.
+
+Bump hợp với texture procedural (Noise, Voronoi) hoặc ảnh height xám. Đặt Image Texture của ảnh height ở **Cubic** cho mượt.
+
+### Normal Map: ảnh xanh tím
+
+Ảnh **normal map** (thường có màu tím xanh) lưu sẵn hướng normal, hay đi kèm bộ texture PBR hoặc bake từ lưới chi tiết.
+
+```
+Image Texture (Non-Color) ──► Normal Map (Color) ──► Principled BSDF (Normal)
+```
+
+- Image Texture **phải** đặt **Non-Color**.
+- **Space**: thường là **Tangent** (cần UV khớp với ảnh).
+- **Convention**: Blender dùng **OpenGL** (kênh xanh lá hướng lên). Ảnh từ phần mềm dùng **DirectX** (nhiều game engine) thì chọn DirectX, nếu không chỗ lồi thành lõm.
+
+<Figure src="images/render_shader-nodes_vector_normal-map_strength.jpg" caption="Normal Map với Strength 0, 0.5, 1, 2." />
+
+### Displacement: dời đỉnh thật
+
+```
+Texture ──► Displacement (Height) ──► Material Output (Displacement)
+```
+
+- **Midlevel** (mặc định 0.5): giá trị không dời. Thấp hơn lún vào, cao hơn nhô ra.
+- **Scale**: độ mạnh.
+- Bật trong **Properties ‣ Material ‣ Settings ‣ Displacement** = **Displacement and Bump** (mặc định chỉ là Bump Only).
+- Lưới phải **đủ dày**: thêm Subdivision Surface (Levels cao, hoặc Simple) để có đỉnh mà dời.
+
+<Callout type="tip" title="Bắt đầu với Bump">
+Với người mới, Bump và Normal Map giải quyết 90% trường hợp. Chỉ dùng Displacement khi viền vật cần gồ ghề thật (tường gạch nhìn nghiêng, mặt đất gần camera).
+</Callout>
+
+## Làm thử
+
+1. Dùng khối đá lát ở bài L5.10 (Voronoi Distance to Edge → Color Ramp → Base Color).
+2. Thêm node **Bump**. Nối đầu ra **Color** của Color Ramp (hoặc **Distance** của Voronoi) vào **Height** của Bump, nối **Normal** của Bump vào **Normal** của Principled BSDF.
+3. Đặt **Strength** = 0.6, **Distance** = 0.5: vữa trông lõm xuống giữa các viên đá. Thử bật **Invert**.
+4. Muốn thêm sần: thêm **Noise Texture** (Scale 30) nối vào **Height** của một node **Bump** thứ hai, nối **Normal** của Bump thứ nhất vào **Normal** của Bump thứ hai, rồi Bump thứ hai vào Principled. Hai lớp chi tiết chồng lên nhau.
+5. Thử Displacement: <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd> rồi tăng Levels Viewport lên 5. Nối Voronoi **Distance** → **Displacement ‣ Height**, Displacement → **Material Output ‣ Displacement**. **Material ‣ Settings ‣ Displacement** = **Displacement and Bump**, **Scale** = 0.1. Viền khối giờ gồ ghề thật.
+
+**Tự kiểm tra:** ánh sáng làm lộ rõ rãnh vữa; với displacement, nhìn nghiêng thấy viền khối không còn thẳng.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Bump thay đổi gì?
+    <Option id="a">Chỉ hướng normal khi tính sáng, hình dáng không đổi</Option>
+    <Option id="b">Vị trí thật của các đỉnh</Option>
+    <Option id="c">Số mặt của lưới</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Normal map lấy từ phần mềm dùng chuẩn DirectX cho chỗ lồi thành lõm. Sửa ở đâu?
+    <Option id="a">Đổi Color Space sang sRGB</Option>
+    <Option id="b">Đặt Convention của node Normal Map sang DirectX</Option>
+    <Option id="c">Bật Invert trong Bump</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Đã nối Displacement nhưng hình không đổi. Thiếu gì?
+    <Option id="a">Chưa đặt Image Texture sang Closest</Option>
+    <Option id="b">Chưa bật Coat</Option>
+    <Option id="c">Material Settings vẫn là Bump Only, hoặc lưới quá thưa</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Bump Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/bump.html)
+- [Normal Map Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/normal_map.html)
+- [Displacement Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/displacement/displacement.html) và [EEVEE Material Settings](https://docs.blender.org/manual/en/latest/render/eevee/material_settings.html)
+- Bài tiếp theo: **L5.12** Node Wrangler.

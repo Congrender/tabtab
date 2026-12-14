@@ -1,0 +1,101 @@
+---
+id: L5.6
+module: M5
+lang: vi
+title: "Seam và Unwrap"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 14 phút
+prerequisites: [L5.5]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Ctrl + E", action: "Menu Edge ‣ Mark Seam / Clear Seam (Edit Mode)" }
+  - { keys: "U", action: "Menu Unwrap (Edit Mode hoặc UV Editor)" }
+  - { keys: "Alt + LMB", action: "Chọn cả vòng cạnh (edge loop)" }
+  - { keys: "Ctrl + L", action: "Chọn mặt liền tới seam, để kiểm tra seam đã kín chưa" }
+manualRefs:
+  - modeling/meshes/uv/unwrapping/introduction.html
+  - modeling/meshes/uv/unwrapping/seams.html
+  - modeling/meshes/editing/uv.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Đánh dấu **seam** (đường cắt) đúng chỗ rồi **Unwrap** để trải vật thành UV phẳng, ít méo.
+
+## Xem
+
+<Figure src="images/modeling_meshes_uv_unwrapping_seams_cylinder.png" caption="Một seam đơn giản trên hình trụ: cắt dọc một cạnh, ống trải thành hình chữ nhật." />
+
+## Hiểu
+
+**Seam** giống đường may trên áo, hay đường dao khi lột vỏ cam: chỗ UV bị **tách ra**. Lệnh **Unwrap** cắt lưới theo các seam, trải phẳng từng mảnh và xếp lên UV map.
+
+Quy trình manual đề xuất:
+
+1. **Mark Seam** ở các cạnh cần cắt.
+2. Chọn mặt cần trải (thường là tất cả, <Kbd>A</Kbd>) và **Unwrap**.
+3. Xem kết quả với ảnh kiểm tra, sửa seam, lặp lại.
+4. Chỉnh tay UV nếu cần (bài L5.8).
+
+### Đánh dấu seam
+
+Trong Edit Mode, chọn cạnh rồi <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Mark Seam** (hoặc menu **Edge ‣ Mark Seam**). Seam hiện màu **đỏ**. Bỏ bằng **Clear Seam**. Với vật đã trải sẵn, **UV ‣ Seams from Islands** tạo seam theo viền các island hiện có.
+
+**Đặt seam ở đâu:**
+
+- Chỗ **khuất**: mặt sau, mặt dưới, dọc nếp gấp, sau tai, dưới cằm.
+- Chỗ **chuyển hướng gắt**: viền nắp hộp, chỗ tay áo nối thân.
+- Vật **đối xứng**: cắt dọc trục giữa để hai nửa chồng lên nhau trên UV nếu muốn dùng chung ảnh.
+- Seam càng nhiều thì càng ít méo, nhưng càng nhiều đường nối lộ ra. Cân bằng giữa hai điều đó.
+
+<Figure src="images/modeling_meshes_uv_unwrapping_seams_suzanne.png" caption="Suzanne có seam ở viền tai và dọc sau đầu, để mỗi bên đầu trải phẳng." />
+
+### Unwrap (U)
+
+Bản 5.3 tách Unwrap thành ba phương pháp trong menu <Kbd>U</Kbd>:
+
+| Phương pháp | Đặc điểm |
+| --- | --- |
+| **Unwrap Angle Based** | Giữ góc tốt, cho hình trải đẹp. Lựa chọn mặc định cho vật hữu cơ |
+| **Unwrap Conformal** | Nhanh, chính xác kém hơn, hợp vật đơn giản |
+| **Unwrap Minimum Stretch** | Cố giảm méo cả về diện tích lẫn góc (SLIM), có **Iterations** |
+
+Trong Adjust Last Operation: **Fill Holes** (lấp tạm lỗ để tránh chồng), **Use Subdivision Surface** (dùng hình sau Subdivision), **Margin** (khoảng trống giữa các island).
+
+<Callout type="tip" title="Kiểm tra seam đã kín chưa">
+Ở chế độ chọn mặt, chọn một mặt rồi <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd>: vùng được chọn dừng ở seam. Nếu nó tràn sang phần không mong muốn, seam của bạn còn hở.
+</Callout>
+
+## Làm thử
+
+1. File mới, xóa Cube, thêm **Cylinder**. Mở workspace **UV Editing**. Trong UV Editor tạo ảnh **New ‣ UV Grid** như bài trước.
+2. <Kbd>Tab</Kbd>, bấm <Kbd>2</Kbd>. <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> lên một cạnh của viền nắp trên để chọn cả vòng. <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>LMB</Kbd> thêm vòng viền nắp dưới.
+3. <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Mark Seam**: hai vòng đỏ lên.
+4. Chọn **một** cạnh đứng ở mặt sau ống, **Mark Seam**.
+5. <Kbd>A</Kbd>, <Kbd>U</Kbd> ‣ **Unwrap Angle Based**. UV Editor hiện 3 island: một hình chữ nhật (thân ống) và hai hình tròn (hai nắp).
+6. Thử <Kbd>U</Kbd> ‣ **Unwrap Minimum Stretch** để so sánh.
+7. Thử xóa seam dọc (<Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Clear Seam**) rồi Unwrap lại: thân ống bị bóp méo vì không có chỗ "mở" ra. Đánh dấu lại seam.
+
+**Tự kiểm tra:** Cylinder có 3 island gọn gàng; thân ống là hình chữ nhật đều.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+E">Phím nào mở menu Edge có Mark Seam trong Edit Mode?</Question>
+  <Question kind="keys" answer="U">Phím nào mở menu Unwrap?</Question>
+  <Question kind="choice" answer="c">
+    Nên đặt seam của một cái chai ở đâu?
+    <Option id="a">Chính giữa mặt trước, chỗ dán nhãn</Option>
+    <Option id="b">Không cần seam nào</Option>
+    <Option id="c">Dọc mặt sau và quanh viền đáy, viền nắp</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Unwrapping: Introduction](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/introduction.html)
+- [Seams](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/seams.html)
+- [UV Operators ‣ Unwrap](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/uv.html): mọi tùy chọn của ba phương pháp.
+- Bài tiếp theo: **L5.7** Smart UV Project và các kiểu chiếu.

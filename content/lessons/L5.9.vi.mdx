@@ -1,0 +1,104 @@
+---
+id: L5.9
+module: M5
+lang: vi
+title: "Image Texture: dán ảnh lên vật"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 14 phút
+prerequisites: [L5.3, L5.8]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Shift + A", action: "Thêm node Image Texture (Shader Editor)" }
+  - { keys: "Ctrl + T", action: "Node Wrangler: thêm Texture Coordinate + Mapping cho texture đang chọn (cần bật add-on, bài L5.12)" }
+manualRefs:
+  - render/shader_nodes/textures/image.html
+  - modeling/meshes/uv/applying_image.html
+  - render/shader_nodes/input/texture_coordinate.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dán một **ảnh** (vân gỗ, nhãn chai, ảnh lưới kiểm tra) lên vật bằng node **Image Texture**, chọn đúng **Color Space** và cách chiếu.
+
+## Xem
+
+<Figure src="images/modeling_meshes_uv_applying-image_test-grid-geometry.png" caption="Ảnh lưới kiểm tra hiện trên vật sau khi được nối vào vật liệu." />
+
+## Hiểu
+
+Có ảnh trong UV Editor chưa đủ: muốn ảnh hiện khi render, **vật liệu** phải đọc ảnh đó bằng node **Image Texture** và nối vào Principled BSDF.
+
+```
+Image Texture (Color) ──► Principled BSDF (Base Color) ──► Material Output
+```
+
+### Tùy chọn của Image Texture
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Image** | Ảnh dùng: **Open** để mở file, hoặc chọn ảnh đã có (ví dụ ảnh UV Grid tạo ở bài trước) |
+| **Interpolation** | **Linear** (mặc định), **Cubic** (mượt hơn, nên dùng cho bump), **Closest** (không làm mờ, hợp pixel art) |
+| **Projection** | **Flat** (dùng UV, mặc định), **Box** (chiếu từ 6 phía, có **Blend** để hòa mép), **Sphere**, **Tube** |
+| **Extension** | Ngoài ô 0–1: **Repeat** (lặp), **Extend** (kéo dài pixel mép), **Clip** (trong suốt), **Mirror** (lật lặp) |
+| **Color Space** | Ảnh mang **màu** (Base Color) để **sRGB**. Ảnh mang **dữ liệu** (Roughness, Metallic, Normal, Height) đặt **Non-Color** |
+
+<Callout type="warning" title="Color Space sai là lỗi phổ biến nhất">
+Ảnh Roughness hay Normal Map để sRGB sẽ cho bề mặt bóng sai hoặc ánh sáng lệch. Quy tắc: **chỉ ảnh màu mới là sRGB, còn lại Non-Color**.
+</Callout>
+
+### Tọa độ: UV hay gì khác?
+
+Nếu ô **Vector** bỏ trống, Image Texture dùng UV map active. Muốn đổi, thêm node **Texture Coordinate** và nối một đầu ra vào Vector:
+
+| Đầu ra | Dùng khi |
+| --- | --- |
+| **UV** | Đã trải UV cẩn thận (mặc định) |
+| **Generated** | Vật chưa có UV; tọa độ 0–1 theo khối bao |
+| **Object** | Texture cố định theo đối tượng, hợp với Projection Box |
+
+Chèn node **Mapping** giữa Texture Coordinate và Image Texture để **dời, xoay, co giãn** ảnh: Scale 2 thì ảnh lặp hai lần (nhỏ đi).
+
+<Figure src="images/render_shader-nodes_textures_image_projection-box.png" caption="Projection Box với tọa độ Object: ảnh được chiếu từ các phía mà không cần UV." />
+
+## Làm thử
+
+1. Dùng Cylinder đã trải UV ở bài L5.8 (có ảnh **Color Grid**). Mở workspace **Shading**.
+2. Trong Shader Editor: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Texture ‣ Image Texture**. Ở ô ảnh chọn ảnh **Color Grid** có sẵn.
+3. Nối **Color** của Image Texture vào **Base Color**. Viewport (Material Preview) hiện lưới màu trên ống: các ô gần như vuông, chữ cái đọc được.
+4. Thêm **Texture Coordinate** và **Mapping**. Nối **UV** → Mapping **Vector** → Image Texture **Vector**. Đặt Mapping **Scale** = 2, 2, 2: ảnh lặp hai lần.
+5. Đổi nối sang **Generated**, rồi **Object**, xem khác biệt. Trả về **UV**.
+6. Tải một ảnh vân gỗ miễn phí (ví dụ từ thư viện texture CC0 như ambientCG hoặc Poly Haven), bấm **Open** trên Image Texture để thay ảnh lưới bằng ảnh gỗ. **Color Space** giữ **sRGB**.
+
+**Tự kiểm tra:** ống mang ảnh gỗ, đổi Scale của Mapping thì vân to nhỏ theo.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Ảnh Roughness nên đặt Color Space gì?
+    <Option id="a">sRGB</Option>
+    <Option id="b">Non-Color</Option>
+    <Option id="c">Không quan trọng</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Image Texture để trống ô Vector thì dùng tọa độ nào?
+    <Option id="a">UV map active</Option>
+    <Option id="b">Generated</Option>
+    <Option id="c">World</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Texture pixel art bị mờ khi phóng to. Chỉnh gì?
+    <Option id="a">Extension = Clip</Option>
+    <Option id="b">Projection = Box</Option>
+    <Option id="c">Interpolation = Closest</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Image Texture Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html): ảnh động, Alpha, UDIM.
+- [Applying Images to UVs](https://docs.blender.org/manual/en/latest/modeling/meshes/uv/applying_image.html)
+- [Texture Coordinate Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/texture_coordinate.html)
+- Bài tiếp theo: **L5.10** Texture procedural.

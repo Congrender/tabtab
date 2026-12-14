@@ -1,0 +1,96 @@
+---
+id: L5.7
+module: M5
+lang: en
+title: "Smart UV Project and projections"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L5.6]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "U", action: "Unwrap menu: Smart UV Project, Cube/Cylinder/Sphere Projection, Project from View…" }
+  - { keys: "Numpad 1", action: "Look straight on before Project from View" }
+manualRefs:
+  - modeling/meshes/editing/uv.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Quickly pick the **UV mapping method** that suits each kind of object without marking seams: **Smart UV Project** for hard-surface and architecture; **Cube/Cylinder/Sphere Projection** for simple shapes; **Project from View** for flat panels.
+
+## Watch
+
+<Figure src="images/modeling_meshes_editing_uv_smart-project.png" caption="Smart UV Project on a truncated pyramid: each group of faces pointing the same way becomes an island." />
+
+## Understand
+
+All of these live in the <Kbd>U</Kbd> menu (Edit Mode) and **overwrite** the existing UVs of the selected faces.
+
+| Command | How it works | Fits |
+| --- | --- | --- |
+| **Smart UV Project** | Cuts at edges sharper than **Angle Limit**, projects each face group along its average direction | Mechanical parts, furniture, architecture, meshes without seams |
+| **Cube Projection** | Projects each face onto the nearest side of a virtual box; the sides overlap | Crates, walls, boxes |
+| **Cylinder Projection** | Projects onto a virtual cylinder and unrolls it | Bottles, columns, pipes |
+| **Sphere Projection** | Projects onto a sphere and flattens it like a world map | Balls, planets, eyes |
+| **Project from View** | Projects exactly from the current Viewport angle | Flat panels: signs, screens, paintings |
+| **Project from View (Bounds)** | As above, stretched to fill the UV square | As above |
+| **Follow Active Quads** | Takes the active quad's UV shape and spreads it across neighboring quads | Roads, long tubes, belts |
+| **Lightmap Pack** | Every face gets its own spot, using as much of the image as possible | Light baking for games; not for hand-painted textures |
+| **Reset** | Every face fills the whole UV square | A texture repeated on each face |
+
+### Smart UV Project options
+
+- **Angle Limit**: the maximum angle between neighboring faces that still stay in one island. Low → many small islands, little distortion. High → a few big islands, more distortion.
+- **Island Margin**: space between islands. Keep it above 0 (e.g. 0.01–0.02) so painting or baking doesn't bleed into the next island.
+- **Rotation Method**: rotate islands to waste less space.
+- **Scale to Bounds**: stretch the UVs to fill the image.
+
+### Cylinder and Sphere: projection direction
+
+These project around the **Pivot Point** (usually the center of the selected faces), with the axis set by **Direction**: **View on Equator**, **View on Poles** or **Align to Object** (the object's local Z, the most predictable). **Pole: Fan** reduces distortion at the top of a dome.
+
+<Callout type="tip" title="Mix several methods on one object">
+You don't need one method for the whole object. The manual's example: select the head → Sphere Projection, select an ear → look straight at it and Project from View, select the neck → Cylinder Projection. Finally select everything and **Pack Islands** (lesson L5.8).
+</Callout>
+
+## Try it
+
+1. New file. Select the Cube, add a **Bevel** modifier and **Apply** it (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> over the modifier panel) to get a box with many beveled faces.
+2. Open the **UV Editing** workspace and create a **UV Grid** image. In the Viewport, <Kbd>Tab</Kbd>, <Kbd>A</Kbd>.
+3. <Kbd>U</Kbd> ‣ **Smart UV Project**, defaults, **OK**: the large faces and the bevel strips become separate islands.
+4. Open Adjust Last Operation: drop **Angle Limit** to 30°, then raise it to 80°. Watch the island count. Set **Island Margin** = 0.02.
+5. <Kbd>U</Kbd> ‣ **Cube Projection**: 6 face groups overlap in one square.
+6. <Kbd>Tab</Kbd> out, add a **Cylinder**, <Kbd>Tab</Kbd>, select the side faces (not the caps). <Kbd>U</Kbd> ‣ **Cylinder Projection**, **Direction** = **Align to Object**.
+7. Add a **Plane**, <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd>, <Kbd>Tab</Kbd>, <Kbd>A</Kbd>, <Kbd>Numpad1</Kbd>, <Kbd>U</Kbd> ‣ **Project from View (Bounds)**: the panel fills the UV square, ready for a sign image.
+
+**Self-check:** you've tried at least four projection methods and can tell which suits which shape.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Furniture with many sharp edges and no seams yet: fastest command?
+    <Option id="a">Smart UV Project</Option>
+    <Option id="b">Sphere Projection</Option>
+    <Option id="c">Lightmap Pack</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What happens when you lower Smart UV Project's Angle Limit?
+    <Option id="a">Fewer islands, more distortion</Option>
+    <Option id="b">The UVs are deleted</Option>
+    <Option id="c">More, smaller islands with less distortion</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    To put a label around a bottle, which projection?
+    <Option id="a">Cube Projection</Option>
+    <Option id="b">Cylinder Projection</Option>
+    <Option id="c">Reset</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [UV Operators](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/uv.html): every projection and option.
+- Next lesson: **L5.8** Editing and packing UVs.

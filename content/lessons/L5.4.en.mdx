@@ -1,0 +1,86 @@
+---
+id: L5.4
+module: M5
+lang: en
+title: "Several materials on one object"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L5.1, L3.2]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Tab", action: "Enter Edit Mode to assign materials to faces" }
+  - { keys: "3", action: "Face select mode (Edit Mode)" }
+  - { keys: "Alt + A", action: "Deselect all" }
+manualRefs:
+  - render/materials/assignment.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Give different parts of **one mesh** different materials (a white mug with a red handle; a painted wall with a wooden door frame) using **material slots**.
+
+## Watch
+
+<Figure src="images/render_materials_assignment_panel-edit-mode.png" caption="The Material Slots list in Edit Mode, with the extra Assign, Select and Deselect buttons." />
+
+## Understand
+
+By default an object has **one** material slot, applied to the whole object. For different parts to carry different materials, add more slots and **assign faces** to each.
+
+| Material Slots control | Does |
+| --- | --- |
+| **+** / **−** | Add or remove a slot |
+| **Assign** (Edit Mode) | Assign the active slot to the selected faces |
+| **Select / Deselect** (Edit Mode) | Select or deselect every face using the active slot: a quick check |
+| **v** menu ‣ **Copy Material to Selected** | Copy the material assignment to the selected objects |
+| **v** menu ‣ **Remove Unused Slots** | Clean up slots no face uses |
+
+**A slot is not a material.** A slot is a "drawer" on the object; the material is what you put in it. Two slots can hold the same material, and one material can sit in slots on many objects.
+
+**Link: Data or Object.** The small field next to the material name decides whether the material is attached to the **mesh data** (default) or the **object**. If several objects share one mesh (Duplicate Linked, <Kbd>Alt</Kbd> + <Kbd>D</Kbd>) and each needs its own color, switch to **Object**.
+
+<Callout type="tip" title="Smooth transitions need a Mix Shader">
+Slots give **sharp** boundaries along mesh edges. For two materials blending into each other (rust patches on paint, moss on stone), mix two shaders with a **Mix Shader** and a texture as the mask.
+</Callout>
+
+## Try it
+
+1. New file, select the Cube, <Kbd>Z</Kbd> ‣ **Material Preview**. "Material" is already in slot 1. Set its Base Color to white.
+2. Click **+** to add slot 2, click **New**, set Base Color red and rename it `Red`. The cube is still white because no face uses slot 2 yet.
+3. <Kbd>Tab</Kbd>, press <Kbd>3</Kbd>, select the top face. Pick slot 2 in the list and click **Assign**: the top turns red.
+4. Also select the front face and **Assign** again.
+5. <Kbd>Alt</Kbd> + <Kbd>A</Kbd> to deselect all. Pick slot 1 and click **Select**: every white face is selected. Click **Deselect**.
+6. Add slot 3 and pick the existing `Red` material from the sphere button next to **New** (don't create a new one). Assign it to the right face. `Red` now shows 2 users: two slots share it.
+7. <Kbd>Tab</Kbd> out.
+
+**Self-check:** the cube has 3 red faces and 3 white ones; Select on each slot picks exactly those faces.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    You added a slot with a red material but the cube didn't change. Why?
+    <Option id="a">Material Preview isn't on for that slot</Option>
+    <Option id="b">No faces were assigned to that slot with Assign</Option>
+    <Option id="c">Scale must be applied first</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Two objects share one mesh (Alt D) but need different colors. What do you do?
+    <Option id="a">Set the material's Link to Object</Option>
+    <Option id="b">Add a Mix Shader</Option>
+    <Option id="c">Delete a slot</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    For rust gradually spreading over paint, which approach fits better?
+    <Option id="a">Many material slots</Option>
+    <Option id="b">Copy Material to Selected</Option>
+    <Option id="c">A Mix Shader with a texture as the mask</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Material Assignment](https://docs.blender.org/manual/en/latest/render/materials/assignment.html): reusing materials, deleting materials, Fake User.
+- Next lesson: **L5.5** What UVs are; the UV Editor.

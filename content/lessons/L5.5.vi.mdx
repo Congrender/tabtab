@@ -1,0 +1,100 @@
+---
+id: L5.5
+module: M5
+lang: vi
+title: "UV là gì; UV Editor"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L5.3, L3.2]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "MMB", action: "Lia khung UV Editor" }
+  - { keys: "Wheel", action: "Thu phóng UV Editor" }
+  - { keys: "Numpad .", action: "Thu các UV đang chọn vào khung nhìn" }
+  - { keys: "L", action: "Chọn island dưới chuột (UV Editor)" }
+  - { keys: "Ctrl + L", action: "Chọn mọi UV nối với vùng đang chọn" }
+manualRefs:
+  - editors/uv/introduction.html
+  - editors/uv/navigating.html
+  - editors/uv/selecting.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **UV map** là gì, vì sao ảnh cần UV mới dán lên vật được, và làm quen với **UV Editor**.
+
+## Xem
+
+<Figure src="images/editors_uv_introduction_3d-uv-space.png" caption="Một mái vòm trong không gian 3D (XYZ) được trải phẳng thành hình đĩa trong không gian UV." />
+
+## Hiểu
+
+Ảnh là 2D, vật là 3D. Để biết **điểm nào của ảnh** nằm ở **chỗ nào trên vật**, ta cần một tấm bản đồ: **UV map**.
+
+Ví dụ của manual: lấy kéo cắt một hộp các-tông dọc theo vài cạnh rồi trải phẳng lên bàn. Đặt tấm trải phẳng lên một tấm áp phích, cắt áp phích theo đúng hình, dán lại vào hộp rồi gấp hộp lại: bạn có một hộp 3D mang hình 2D. Hình trải phẳng đó chính là UV map.
+
+- **U** là trục ngang, **V** là trục dọc của ảnh. Dùng chữ U, V để khỏi lẫn với X, Y, Z của không gian 3D.
+- Mỗi **đỉnh** lưới có một điểm UV, mỗi **mặt** có một mặt UV tương ứng.
+- Một cụm mặt UV liền nhau gọi là **island** (đảo).
+- Ô vuông từ (0, 0) tới (1, 1) là vùng ảnh. UV nằm ngoài ô đó sẽ lặp lại ảnh.
+
+### Méo (distortion)
+
+Trải phẳng một vật cong thì luôn có chỗ bị kéo giãn. Trong hình trên, các ô bàn cờ trên ảnh bằng nhau nhưng trên mái vòm thì ô ở chân nhỏ hơn ô ở đỉnh. Mục tiêu khi trải UV: **ít méo**, **ít đường nối**, và đặt đường nối ở chỗ khuất (bài L5.6).
+
+<Callout type="note" title="Không phải lúc nào cũng cần UV">
+Texture procedural (Noise, Voronoi, Brick…) tự sinh theo tọa độ 3D nên không cần UV. UV cần khi dùng **ảnh** (vân gỗ chụp, nhãn chai, texture vẽ tay) hoặc khi bake.
+</Callout>
+
+### UV Editor
+
+Mở workspace **UV Editing**: bên trái là **UV Editor**, bên phải là Viewport ở Edit Mode. UV Editor chỉ hiện UV của **những mặt đang chọn** trong Viewport.
+
+| Thành phần | Tác dụng |
+| --- | --- |
+| **Sync Selection** (nút hai mũi tên trên header) | Tắt: UV Editor hiện UV của mặt đang chọn trong 3D. Bật: chọn ở bên này là chọn luôn bên kia, và hiện UV của mọi mặt |
+| **Selection Mode** | Chọn theo Vertex, Edge, Face hoặc **Island** |
+| Menu **UV** | Các lệnh unwrap và chỉnh UV |
+| Ô **Image** | Chọn hoặc tạo ảnh để xem phía sau UV |
+| Lia, phóng | <Kbd>MMB</Kbd>, lăn chuột; <Kbd>Numpad .</Kbd> thu phần đang chọn vào khung |
+
+Trong UV Editor bạn dùng <Kbd>G</Kbd>/<Kbd>R</Kbd>/<Kbd>S</Kbd> như trong Viewport. <Kbd>L</Kbd> chọn island dưới chuột, <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> chọn mọi thứ nối với vùng đã chọn.
+
+## Làm thử
+
+1. File mới. Cube mặc định đã có sẵn một UV map. Bấm tab workspace **UV Editing**.
+2. Trong Viewport bấm <Kbd>A</Kbd>: UV Editor hiện 6 mặt của khối trải thành hình chữ thập, như hộp các-tông mở ra.
+3. Bấm <Kbd>3</Kbd>, chọn chỉ mặt trên: UV Editor chỉ còn một ô vuông.
+4. Bật **Sync Selection**: UV Editor hiện cả 6 mặt, mặt trên được tô sáng. Tắt lại.
+5. <Kbd>A</Kbd> trong Viewport. Rê chuột vào UV Editor, chọn một ô, <Kbd>G</Kbd> kéo đi chỗ khác, <Kbd>LMB</Kbd>.
+6. Trên header UV Editor bấm **New** ở ô Image, đặt **Generated Type** = **UV Grid**, **OK**. Ảnh lưới kiểm tra hiện phía sau UV.
+7. Ở Viewport bấm <Kbd>Z</Kbd> ‣ **Material Preview**: chưa thấy ảnh trên khối vì vật liệu chưa dùng ảnh. Bạn sẽ nối nó ở bài L5.9.
+
+**Tự kiểm tra:** bạn thấy được UV hình chữ thập của Cube, biết bật tắt Sync Selection, và đã tạo được ảnh UV Grid.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Chữ U và V trong "UV" là gì?
+    <Option id="a">Hai loại texture</Option>
+    <Option id="b">Trục ngang và trục dọc của ảnh 2D</Option>
+    <Option id="c">Hai chế độ Viewport</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Mở UV Editor nhưng nó trống trơn. Nguyên nhân hay gặp nhất?
+    <Option id="a">Chưa chọn mặt nào trong Viewport (khi Sync Selection tắt)</Option>
+    <Option id="b">Chưa bật Material Preview</Option>
+    <Option id="c">Vật chưa có vật liệu</Option>
+  </Question>
+  <Question kind="keys" answer="L">Trong UV Editor, phím nào chọn island dưới con trỏ?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [UV Editor: Introduction](https://docs.blender.org/manual/en/latest/editors/uv/introduction.html)
+- [UV Editor: Navigating](https://docs.blender.org/manual/en/latest/editors/uv/navigating.html): 2D Cursor, gizmo.
+- [UV Editor: Selecting](https://docs.blender.org/manual/en/latest/editors/uv/selecting.html): Sync Selection, Sticky Selection Mode.
+- Bài tiếp theo: **L5.6** Seam và Unwrap.

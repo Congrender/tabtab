@@ -1,0 +1,104 @@
+---
+id: L5.1
+module: M5
+lang: vi
+title: "Vật liệu là gì; xem bằng Material Preview"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L1.6, L4.1]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "Z", action: "Menu tròn chế độ hiển thị: Solid, Material Preview, Rendered" }
+  - { keys: "Ctrl + L", action: "Link Materials: chép vật liệu của vật active sang các vật đang chọn" }
+manualRefs:
+  - render/materials/introduction.html
+  - render/materials/preview.html
+  - render/materials/settings.html
+  - editors/3dview/display/shading.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **vật liệu** (material) là gì, tạo vật liệu đầu tiên và xem nó đúng cách bằng chế độ **Material Preview**.
+
+## Xem
+
+<Figure src="images/render_shader-nodes_shader_principled-base-color.webp" caption="Cùng một Base Color đỏ trên nhiều loại vật liệu khác nhau, từ nhám đến kim loại." />
+
+## Hiểu
+
+**Vật liệu** quyết định vật được làm bằng gì: màu, độ bóng, kim loại hay nhựa, trong suốt hay đục, ánh sáng tác động lên nó ra sao. Lưới (mesh) chỉ là hình dáng; vật liệu là "lớp da".
+
+Một vật liệu gồm ba phần, nối vào node **Material Output**:
+
+| Phần | Điều khiển |
+| --- | --- |
+| **Surface** | Bề mặt: màu, độ phản chiếu, độ nhám. Phần bạn chỉnh nhiều nhất |
+| **Volume** | Bên trong vật: khói, lửa, kính đục |
+| **Displacement** | Làm gồ ghề bề mặt (bài L5.11) |
+
+<Figure src="images/render_materials_introduction_shaders.svg" caption="Ba thành phần của một vật liệu: Surface, Volume, Displacement." />
+
+### Tạo vật liệu
+
+Chọn vật, mở **Properties ‣ Material** (quả cầu đỏ) và bấm **New**. Blender tạo vật liệu tên "Material" dùng shader **Principled BSDF**: một node "tất cả trong một" làm được nhựa, kim loại, kính, vải, da (bài L5.2).
+
+Vật liệu là một **data-block**: nhiều vật có thể dùng chung một vật liệu. Sửa ở một chỗ là mọi vật dùng nó đổi theo. Số nhỏ cạnh tên vật liệu cho biết có bao nhiêu vật đang dùng. Muốn chép vật liệu cho nhiều vật: chọn các vật, chọn sau cùng vật có vật liệu mẫu, bấm <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> ‣ **Link Materials**.
+
+### Xem vật liệu ở đâu
+
+Bấm <Kbd>Z</Kbd> trong Viewport để mở menu chọn chế độ hiển thị:
+
+| Chế độ | Thấy gì | Dùng khi |
+| --- | --- | --- |
+| **Solid** | Màu xám hoặc màu **Viewport Display** của vật liệu | Dựng hình, nhanh nhất |
+| **Material Preview** | Render bằng EEVEE với ảnh môi trường HDRI có sẵn | **Chỉnh vật liệu** |
+| **Rendered** | Render bằng engine thật của cảnh, dùng đèn của cảnh | Kiểm tra ánh sáng cuối cùng |
+
+Workspace **Shading** (tab trên cùng) bày sẵn Viewport ở Material Preview, Shader Editor và trình duyệt file: chỗ làm vật liệu thoải mái nhất.
+
+<Callout type="tip" title="Màu ở chế độ Solid">
+Vật liệu có mục **Settings ‣ Viewport Display** (Color, Metallic, Roughness) chỉ dùng cho chế độ Solid. Đặt màu ở đây giúp phân biệt các vật khi dựng hình mà không cần bật Material Preview.
+</Callout>
+
+<Callout type="note" title="Vật liệu tiết kiệm năng lượng">
+Hệ vật liệu của Blender dựa trên vật lý (PBR): một bề mặt không phản chiếu nhiều ánh sáng hơn lượng chiếu tới. Giữ giá trị màu trong khoảng 0 đến 1 và trộn shader bằng **Mix Shader** là đủ để vật liệu cư xử đúng dưới mọi ánh sáng.
+</Callout>
+
+## Làm thử
+
+1. File mới. Chọn Cube, mở **Properties ‣ Material**, bấm **New**.
+2. Bấm <Kbd>Z</Kbd> ‣ **Material Preview**. Ở bảng **Surface** đổi **Base Color** sang đỏ: khối đỏ lên ngay.
+3. Đổi tên vật liệu thành `Nhua_Do` (bấm đúp vào tên).
+4. Thêm một **UV Sphere** (<Kbd>G</Kbd> <Kbd>X</Kbd> <Kbd>3</Kbd>). Chọn Sphere rồi <Kbd>Shift</Kbd> + chọn Cube (Cube là active). <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd> ‣ **Link Materials**: quả cầu cũng đỏ, và tên vật liệu hiện số **2**.
+5. Đổi Base Color sang xanh: cả hai vật cùng đổi.
+6. Bấm <Kbd>Z</Kbd> ‣ **Solid**: hai vật xám. Mở **Settings ‣ Viewport Display**, đặt **Color** xanh: giờ ở Solid cũng thấy màu.
+
+**Tự kiểm tra:** hai vật dùng chung một vật liệu (số 2 cạnh tên), đổi màu một chỗ thì cả hai đổi.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Z">Phím nào mở menu chọn chế độ hiển thị Solid, Material Preview, Rendered?</Question>
+  <Question kind="choice" answer="b">
+    Chế độ nào hợp nhất để chỉnh vật liệu?
+    <Option id="a">Solid</Option>
+    <Option id="b">Material Preview</Option>
+    <Option id="c">Wireframe</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Số "3" cạnh tên vật liệu nghĩa là gì?
+    <Option id="a">Vật liệu có 3 node</Option>
+    <Option id="b">Đây là phiên bản thứ 3</Option>
+    <Option id="c">Có 3 nơi đang dùng chung vật liệu này</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Materials: Introduction](https://docs.blender.org/manual/en/latest/render/materials/introduction.html)
+- [Material Settings](https://docs.blender.org/manual/en/latest/render/materials/settings.html): Viewport Display, Pass Index.
+- [Viewport Shading](https://docs.blender.org/manual/en/latest/editors/3dview/display/shading.html): HDRI, Scene Lights, Scene World.
+- Bài tiếp theo: **L5.2** Principled BSDF.

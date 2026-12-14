@@ -1,0 +1,96 @@
+---
+id: L5.7
+module: M5
+lang: vi
+title: "Smart UV Project và các kiểu chiếu"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L5.6]
+tracks: [modeling, character, archviz]
+shortcuts:
+  - { keys: "U", action: "Menu Unwrap: Smart UV Project, Cube/Cylinder/Sphere Projection, Project from View…" }
+  - { keys: "Numpad 1", action: "Nhìn thẳng trước khi Project from View" }
+manualRefs:
+  - modeling/meshes/editing/uv.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chọn nhanh **cách trải UV** hợp với từng loại vật mà không cần đánh seam: **Smart UV Project** cho vật cứng, kiến trúc; **Cube/Cylinder/Sphere Projection** cho hình đơn giản; **Project from View** cho mặt phẳng.
+
+## Xem
+
+<Figure src="images/modeling_meshes_editing_uv_smart-project.png" caption="Smart UV Project trên một khối chóp cụt: mỗi nhóm mặt cùng hướng thành một island." />
+
+## Hiểu
+
+Mọi lệnh dưới đây nằm trong menu <Kbd>U</Kbd> (Edit Mode) và đều **ghi đè** UV cũ của các mặt đang chọn.
+
+| Lệnh | Cách làm | Hợp với |
+| --- | --- | --- |
+| **Smart UV Project** | Cắt ở các cạnh gắt hơn **Angle Limit**, chiếu từng nhóm mặt theo hướng trung bình của nó | Đồ máy móc, nội thất, kiến trúc, lưới không có seam |
+| **Cube Projection** | Chiếu mỗi mặt lên mặt gần nhất của một khối hộp ảo; các mặt chồng lên nhau | Thùng gỗ, tường, khối hộp |
+| **Cylinder Projection** | Chiếu lên ống trụ ảo rồi cuộn ra | Thân chai, cột, ống |
+| **Sphere Projection** | Chiếu lên mặt cầu, trải như bản đồ thế giới | Quả bóng, hành tinh, mắt |
+| **Project from View** | Chiếu đúng theo góc nhìn hiện tại của Viewport | Mặt phẳng: biển hiệu, màn hình, bức tranh |
+| **Project from View (Bounds)** | Như trên nhưng giãn ra lấp kín ô UV | Như trên |
+| **Follow Active Quads** | Lấy hình UV của mặt tứ giác active rồi lan sang các mặt tứ giác kề | Dải đường, ống dài, vành đai |
+| **Lightmap Pack** | Mỗi mặt một ô riêng, tận dụng tối đa ảnh | Bake ánh sáng cho game; không hợp vẽ texture tay |
+| **Reset** | Mỗi mặt chiếm trọn ô UV | Texture lặp lại trên từng mặt |
+
+### Smart UV Project: các tùy chọn
+
+- **Angle Limit**: góc tối đa giữa hai mặt kề nhau còn được giữ chung island. Thấp → nhiều island nhỏ, ít méo. Cao → ít island lớn, méo hơn.
+- **Island Margin**: khoảng trống giữa các island. Nên để lớn hơn 0 (ví dụ 0.01–0.02) để khi tô hoặc bake màu không lem sang island bên cạnh.
+- **Rotation Method**: xoay island để đỡ phí chỗ.
+- **Scale to Bounds**: giãn UV lấp kín ảnh.
+
+### Cylinder và Sphere: hướng chiếu
+
+Hai lệnh này chiếu quanh **Pivot Point** (thường là tâm các mặt chọn) và hướng trục theo **Direction**: **View on Equator**, **View on Poles** hoặc **Align to Object** (dùng trục Z cục bộ của vật, ổn định nhất). **Pole: Fan** giảm méo ở đỉnh vòm.
+
+<Callout type="tip" title="Kết hợp nhiều cách trên một vật">
+Bạn không cần một lệnh cho cả vật. Manual gợi ý: chọn đầu → Sphere Projection, chọn tai → nhìn thẳng rồi Project from View, chọn cổ → Cylinder Projection. Cuối cùng chọn hết và **Pack Islands** (bài L5.8).
+</Callout>
+
+## Làm thử
+
+1. File mới. Chọn Cube, thêm **Bevel** modifier rồi **Apply** (<Kbd>Ctrl</Kbd> + <Kbd>A</Kbd> trên bảng modifier) để có một khối nhiều mặt vát.
+2. Mở workspace **UV Editing**, tạo ảnh **UV Grid**. Trong Viewport <Kbd>Tab</Kbd>, <Kbd>A</Kbd>.
+3. <Kbd>U</Kbd> ‣ **Smart UV Project**, để mặc định, **OK**: các mặt lớn và các dải vát thành các island riêng.
+4. Mở Adjust Last Operation: giảm **Angle Limit** xuống 30°, rồi tăng lên 80°. Quan sát số island. Đặt **Island Margin** = 0.02.
+5. <Kbd>U</Kbd> ‣ **Cube Projection**: 6 nhóm mặt chồng lên nhau trong cùng một ô.
+6. <Kbd>Tab</Kbd> ra, thêm **Cylinder**, <Kbd>Tab</Kbd>, chọn các mặt thân (bỏ hai nắp). <Kbd>U</Kbd> ‣ **Cylinder Projection**, **Direction** = **Align to Object**.
+7. Thêm **Plane**, <Kbd>R</Kbd> <Kbd>X</Kbd> <Kbd>90</Kbd>, <Kbd>Tab</Kbd>, <Kbd>A</Kbd>, <Kbd>Numpad1</Kbd>, <Kbd>U</Kbd> ‣ **Project from View (Bounds)**: tấm phẳng lấp kín ô UV, sẵn sàng dán ảnh biển hiệu.
+
+**Tự kiểm tra:** bạn đã thử ít nhất bốn kiểu chiếu và thấy kiểu nào hợp với hình nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Bàn ghế, tủ có nhiều cạnh gắt mà chưa đánh seam: lệnh nào nhanh nhất?
+    <Option id="a">Smart UV Project</Option>
+    <Option id="b">Sphere Projection</Option>
+    <Option id="c">Lightmap Pack</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Giảm Angle Limit của Smart UV Project thì sao?
+    <Option id="a">Ít island hơn, méo hơn</Option>
+    <Option id="b">UV bị xóa</Option>
+    <Option id="c">Nhiều island nhỏ hơn, ít méo hơn</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Dán nhãn lên thân chai, chọn kiểu chiếu nào?
+    <Option id="a">Cube Projection</Option>
+    <Option id="b">Cylinder Projection</Option>
+    <Option id="c">Reset</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [UV Operators](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/uv.html): tất cả kiểu chiếu và tùy chọn.
+- Bài tiếp theo: **L5.8** Chỉnh và xếp UV.
