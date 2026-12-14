@@ -1,0 +1,109 @@
+---
+id: L8.14
+module: M8
+lang: en
+title: "Project: a bouncing ball and a following camera"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 30 min
+prerequisites: [L8.13]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "I", action: "Hovering a property field: insert a keyframe" }
+  - { keys: "T", action: "Graph Editor: set interpolation mode" }
+  - { keys: "V", action: "Graph Editor: set handle type" }
+  - { keys: "Ctrl + F12", action: "Render the whole animation" }
+manualRefs:
+  - animation/keyframes/editing.html
+  - editors/graph_editor/fcurves/properties.html
+  - animation/constraints/tracking/track_to.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Diagram: TabTab."
+---
+
+## Goal
+
+Put all of Module 8 together into a short 60-frame shot: a **bouncing ball** with three bounces getting lower, **snappy ground contacts** from Vector handles, a **steady drift** to the right from Linear interpolation, and a **camera that follows** the ball with Track To. Then render it to video.
+
+## Watch
+
+<Figure src="images/tabtab_bouncing-ball.svg" caption="The plan: the ball's flight path on top, its Z F-Curve below. Peaks use Auto Clamped (round, slow), contacts use Vector (sharp, fast)." />
+
+## Understand
+
+The bouncing ball is a classic animation exercise because it teaches **timing** and **spacing**:
+
+- At the **peak** the ball slows down: frames bunch up. The default **Auto Clamped** handles give exactly that curve.
+- At **contact** the ball changes direction instantly: the curve must be **sharp**. **Vector** handles do this.
+- Each bounce is **lower and shorter** than the last, because the ball loses energy.
+- The sideways motion (X) should be **steady**: **Linear** interpolation.
+
+Key table for Z (the ball's radius is 1, so touching the floor means Z = 1):
+
+| Frame | 1 | 13 | 25 | 35 | 43 | 49 | 60 |
+|---|---|---|---|---|---|---|---|
+| Z | 4 | 1 | 3 | 1 | 2 | 1 | 1 |
+| Role | peak | contact | peak | contact | peak | contact | rest |
+
+## Try it
+
+**Part 1: set up the scene**
+
+1. New file. Delete the Cube. Add a **Plane**, <Kbd>S</Kbd> 10 for the floor. Add a **UV Sphere** named `Ball`.
+2. **Output Properties ‣ Format**: Frame Rate **24**. **Frame Range**: Start 1, End **60**.
+
+**Part 2: sideways motion**
+
+3. Frame 1: Location X = **-6**, Z = **4**. Hover the Location field, <Kbd>I</Kbd>.
+4. Frame 60: Location X = **6**, Z = **1**, <Kbd>I</Kbd>.
+
+**Part 3: the bounces**
+
+5. At each of frames 13, 25, 35, 43, 49 from the table, type the Z value, then right-click the **Z** field ‣ **Insert Single Keyframe** (keys Z only, so X keeps just 2 keys).
+6. Play (<Kbd>Space</Kbd>). The ball bounces but looks "sticky" on the floor and drifts at an uneven speed.
+
+**Part 4: fix it in the Graph Editor**
+
+7. Open the **Graph Editor**. Select the **X Location** channel, <Kbd>Shift</Kbd> + <Kbd>H</Kbd> to hide the other channels, <Kbd>A</Kbd> to select all its keys, <Kbd>T</Kbd> ‣ **Linear**: the ball drifts steadily. <Kbd>Alt</Kbd> + <Kbd>H</Kbd> shows all channels again.
+8. Select the **Z Location** channel, select the **contact** keys (frames 13, 35, 49), <Kbd>V</Kbd> ‣ **Vector**. The curve is now sharp at the bottom: the ball pops back up.
+9. Turn on **Motion Paths** (Object Properties ‣ Motion Paths ‣ Calculate) to see the flight path. Compare it with the diagram above.
+
+**Part 5: a following camera**
+
+10. Select the **Camera** and place it in front of the scene, a little high. Add a **Track To** constraint: Target = `Ball`, Track Axis **-Z**, Up **Y**.
+11. <Kbd>Numpad 0</Kbd> and play: the camera turns to follow the ball throughout.
+12. (Extra) Put the camera on a **Bezier Circle** with **Follow Path** (<Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ Path Constraint, **Animate Path**). Drag **Follow Path** **above** Track To in the stack so the camera orbits while still looking at the ball.
+
+**Part 6: render**
+
+13. Render Engine **EEVEE**. **Output**: File Path `//render/ball_`, **Media Type** = **Video**, MPEG-4 / H.264.
+14. <Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>. Open the MP4 in the `render` folder.
+
+<Callout type="tip" title="Make it livelier">
+Add **squash and stretch**: on contact frames key **Scale** Z = 0.8, X and Y = 1.1; one frame before and after, set them back to 1. Or use the **NLA** (L8.10): Push Down the bounce clip and set **Repeat** so the ball keeps bouncing.
+</Callout>
+
+**Self-check:** the ball pops off the floor quickly, slows at the top, each bounce gets lower, it drifts steadily to the right, and the camera never loses it.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    To make the ball pop off the floor at a contact key, which handle type should that key use?
+    <Option id="a">Vector</Option>
+    <Option id="b">Auto Clamped</Option>
+    <Option id="c">Aligned</Option>
+  </Question>
+  <Question kind="keys" answer="T">In the Graph Editor, which key opens the interpolation menu to switch X to Linear?</Question>
+  <Question kind="choice" answer="c">
+    The camera has both Follow Path and Track To. Which stack order makes it orbit while looking at the ball?
+    <Option id="a">Only Track To; delete Follow Path</Option>
+    <Option id="b">Track To on top, Follow Path below</Option>
+    <Option id="c">Follow Path on top, Track To below</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Editing keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/editing.html), [F-Curve properties](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html)
+- [Track To](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/track_to.html), [Follow Path](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html)
+- Module 8 complete. Next up: **Module 9** rigging.

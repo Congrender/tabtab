@@ -1,0 +1,106 @@
+---
+id: L8.2
+module: M8
+lang: vi
+title: "Keyframe đầu tiên: I, K và Auto Keying"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.1]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "I", action: "Chèn keyframe (Viewport: Vị trí/Xoay/Tỉ lệ; trỏ vào ô số: chỉ ô đó)" }
+  - { keys: "K", action: "Chèn keyframe theo Keying Set (hiện menu chọn)" }
+  - { keys: "Alt + I", action: "Xóa keyframe ở khung hiện tại" }
+  - { keys: "Shift + Alt + I", action: "Xóa mọi keyframe của vật đang chọn" }
+manualRefs:
+  - animation/keyframes/introduction.html
+  - animation/keyframes/editing.html
+  - animation/animation_editors.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo chuyển động đầu tiên bằng **keyframe**: ghi giá trị ở vài khung, để Blender tự tính các khung ở giữa. Biết ba cách chèn keyframe và cách xóa.
+
+## Xem
+
+<Figure src="images/animation_keyframes_editing_keyframe-animation-examples.png" caption="Khối lập phương ở khung 1, 50 và 100: chỉ có 2 keyframe, khung 50 do Blender tự tính." />
+
+## Hiểu
+
+### Keyframe là gì?
+
+**Keyframe** là một dấu mốc lưu **giá trị của một thuộc tính tại một khung**. Ví dụ: khung 1 vị trí X = 0 m, khung 50 vị trí X = 5 m. Blender **nội suy** mọi khung ở giữa, nên khung 25 tự ra X ≈ 2,5 m. Bạn chỉ đặt tư thế quan trọng, máy lo phần còn lại.
+
+### Ba cách chèn keyframe
+
+| Cách | Làm gì |
+| --- | --- |
+| <Kbd>I</Kbd> trong Viewport | Ghi các kênh mặc định (vị trí, xoay, tỉ lệ) của vật đang chọn |
+| Trỏ chuột vào **một ô số** rồi <Kbd>I</Kbd> (hoặc <Kbd>RMB</Kbd> ‣ **Insert Keyframe**) | Chỉ ghi đúng thuộc tính đó: màu, cường độ đèn, Focal Length… |
+| <Kbd>K</Kbd> trong Viewport | Hiện menu **Keying Set** để chọn nhóm thuộc tính cần ghi (ví dụ chỉ Location) |
+
+Các kênh mà <Kbd>I</Kbd> ghi khi không trỏ vào ô nào được đặt trong **Preferences ‣ Animation ‣ Default Key Channels**. Nếu bạn đã chọn một **Keying Set** đang hoạt động (bài L8.9), <Kbd>I</Kbd> dùng nó thay thế.
+
+### Xóa keyframe
+
+- <Kbd>Alt</Kbd> + <Kbd>I</Kbd>: xóa keyframe của vật đang chọn **ở khung hiện tại** (hoặc của ô số dưới con trỏ).
+- <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>I</Kbd>: xóa **toàn bộ** keyframe của vật.
+
+### Nhìn ra keyframe ở đâu
+
+- Tên vật ở góc trên trái Viewport chuyển **vàng** khi khung hiện tại có keyframe.
+- Ô số **vàng** (có key ở khung này), **xanh lá** (có key ở khung khác), **cam** (đã sửa mà chưa ghi key, sẽ mất khi đổi khung!).
+- Timeline hiện **hình thoi** cho mỗi keyframe của vật đang chọn.
+
+<Figure src="images/animation_keyframes_introduction_visualization.png" caption="Trên: khung hiện tại là keyframe, tên vật màu vàng. Dưới: không phải keyframe." />
+
+### Auto Keying: nút ghi
+
+Nút tròn **ghi** trong hàng điều khiển Timeline bật **Auto Keying**: mỗi lần bạn di chuyển, xoay, co giãn vật (hoặc sửa ô Transform), Blender tự chèn keyframe ở khung hiện tại.
+
+<Figure src="images/editors_timeline_keyframes-auto.png" caption="Popover Keying của Auto Keying: Add & Replace hoặc chỉ Replace." />
+
+- **Add & Replace**: thêm key mới hoặc thay key cũ. **Replace**: chỉ sửa key đã có.
+- Chỉ áp dụng cho **Location, Rotation, Scale**. Màu vật liệu, đèn… vẫn phải tự bấm <Kbd>I</Kbd>.
+
+<Callout type="warning" title="Nhớ tắt nút ghi">
+Quên tắt Auto Keying là lỗi rất hay gặp: bạn chỉ muốn dời vật cho gọn cảnh, nhưng Blender đã ghi luôn một keyframe. Khi không hoạt hình, tắt nút ghi đi.
+</Callout>
+
+## Làm thử
+
+1. File mới, workspace **Animation**. Chọn Cube, về khung **1**.
+2. Trong Viewport bấm <Kbd>I</Kbd>: Timeline hiện hình thoi ở khung 1.
+3. Sang khung **60**. <Kbd>G</Kbd> <Kbd>X</Kbd> kéo Cube sang phải 5 m, <Kbd>R</Kbd> <Kbd>Z</Kbd> xoay 90°. Bấm <Kbd>I</Kbd>.
+4. <Kbd>Shift</Kbd> + <Kbd>Left</Kbd> rồi <Kbd>Space</Kbd>: Cube trượt và xoay.
+5. Thêm màu: tạo vật liệu cho Cube. Ở khung 1, trỏ vào ô **Base Color**, bấm <Kbd>I</Kbd>. Sang khung 60, đổi màu đỏ, trỏ vào ô đó bấm <Kbd>I</Kbd> lần nữa. Xem trong Material Preview.
+6. Bật **Auto Keying**, ở khung **120** kéo Cube về chỗ cũ: key tự được ghi. Tắt Auto Keying.
+
+**Tự kiểm tra:** Cube đi, xoay, đổi màu rồi quay về, với tổng cộng 3 thời điểm keyframe.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="I">Phím nào chèn keyframe cho vật đang chọn?</Question>
+  <Question kind="choice" answer="c">
+    Ô số chuyển màu cam nghĩa là gì?
+    <Option id="a">Thuộc tính do Driver điều khiển</Option>
+    <Option id="b">Có keyframe đúng ở khung này</Option>
+    <Option id="c">Giá trị đã sửa nhưng chưa ghi keyframe</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Auto Keying KHÔNG tự ghi keyframe cho thuộc tính nào?
+    <Option id="a">Màu Base Color của vật liệu</Option>
+    <Option id="b">Location</Option>
+    <Option id="c">Rotation</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Keyframes: Introduction](https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html), [Editing Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/editing.html)
+- [Animation Editors: Keyframing, Auto Keying](https://docs.blender.org/manual/en/latest/animation/animation_editors.html)
+- Bài tiếp theo: **L8.3** Sửa keyframe trên Timeline và Markers.

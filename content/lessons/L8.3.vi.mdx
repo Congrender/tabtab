@@ -1,0 +1,94 @@
+---
+id: L8.3
+module: M8
+lang: vi
+title: "Sửa keyframe trên Timeline và Markers"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L8.2]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "G", action: "Dời keyframe (hoặc marker) đang chọn theo thời gian" }
+  - { keys: "S", action: "Co giãn khoảng cách keyframe quanh Playhead" }
+  - { keys: "M", action: "Thêm marker ở khung hiện tại" }
+  - { keys: "F2", action: "Đổi tên marker" }
+  - { keys: "Ctrl + B", action: "Gắn camera đang chọn vào marker (đổi camera)" }
+  - { keys: "Home", action: "Thu phóng để thấy mọi keyframe" }
+manualRefs:
+  - editors/timeline.html
+  - animation/markers.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chỉnh **nhịp** của hoạt hình ngay trên Timeline: dời, nhân bản, co giãn keyframe; dùng **Markers** để đánh dấu sự kiện và **đổi camera** giữa chừng.
+
+## Xem
+
+<Figure src="images/editors_graph-editor_introduction_markers.png" caption="Markers ở đáy trình chỉnh hoạt hình: Start, Walk và một marker gắn camera." />
+
+## Hiểu
+
+### Chọn và sửa keyframe trên Timeline
+
+Mặc định Timeline chỉ hiện keyframe của **vật đang chọn** (tắt **View ‣ Only Show Selected** để thấy tất cả).
+
+| Thao tác | Cách làm |
+| --- | --- |
+| Chọn | <Kbd>LMB</Kbd> vào hình thoi. <Kbd>Shift</Kbd> + <Kbd>LMB</Kbd> thêm/bớt. Kéo khung để chọn nhiều |
+| Dời theo thời gian | Kéo hình thoi, hoặc <Kbd>G</Kbd> rồi di chuột, <Kbd>LMB</Kbd> xác nhận, <Kbd>RMB</Kbd> hủy |
+| Co giãn nhịp | <Kbd>S</Kbd>: khoảng cách giữa các key co giãn quanh **Playhead** |
+| Nhân bản | <Kbd>Shift</Kbd> + <Kbd>D</Kbd> rồi dời tới khung mới |
+| Xóa | <Kbd>X</Kbd> |
+| Xem tất cả | <Kbd>Home</Kbd> |
+
+**Mẹo về nhịp:** cùng một chuyển động, key gần nhau thì nhanh, xa nhau thì chậm. Muốn cả đoạn chậm gấp đôi: đặt Playhead ở khung đầu, chọn hết, <Kbd>S</Kbd> rồi gõ `2`.
+
+### Markers: đánh dấu sự kiện
+
+**Marker** là một nhãn gắn vào một khung (luôn là số nguyên): "bắt đầu đi", "cửa mở", "đổi cảnh". Marker hiện ở mọi trình chỉnh hoạt hình (Timeline, Dope Sheet, Graph Editor, NLA, Sequencer) và tên của nó hiện ở góc Viewport khi tới khung đó.
+
+- <Kbd>M</Kbd>: thêm marker ở khung hiện tại (chuột trong Timeline).
+- <Kbd>F2</Kbd>: đặt tên. <Kbd>G</Kbd>: dời. <Kbd>Shift</Kbd> + <Kbd>D</Kbd>: nhân bản. <Kbd>X</Kbd>: xóa.
+- **Marker ‣ Jump to Next/Previous Marker**: nhảy giữa các marker.
+- Trong Dope Sheet, có thể bắt keyframe vào marker gần nhất (Snap ‣ **Nearest Marker**).
+
+### Đổi camera bằng marker
+
+**Bind Camera to Markers** (<Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>): chọn một camera trong Viewport, chọn (hoặc tạo) một marker trong Timeline, bấm <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>. Từ khung đó, camera này thành **camera đang hoạt động**. Marker đổi tên theo camera và có biểu tượng camera. Đây là cách làm **cắt cảnh** nhiều góc máy trong một file.
+
+<Callout type="tip" title="Snapping cho Playhead">
+Menu **Snapping** trên header Timeline cho Playhead bắt vào khung, giây, marker hoặc keyframe khi kéo. Giữ <Kbd>Ctrl</Kbd> khi kéo để bật/tắt tạm thời.
+</Callout>
+
+## Làm thử
+
+1. Dùng Cube có 3 keyframe (khung 1, 60, 120) từ bài trước.
+2. Kéo khung chọn hai key cuối, <Kbd>G</Kbd> dời sang trái 20 khung: Cube tới đích nhanh hơn.
+3. Đặt Playhead ở khung 1, chọn tất cả, <Kbd>S</Kbd> gõ `0.5`: cả hoạt hình nhanh gấp đôi. <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> để hoàn tác.
+4. Ở khung 1 bấm <Kbd>M</Kbd>, <Kbd>F2</Kbd> đặt tên "Bắt đầu". Ở khung 60 thêm marker "Tới đích".
+5. Thêm một camera thứ hai nhìn từ góc khác. Chọn camera đó, đặt Playhead ở khung 60, <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>. Chọn camera đầu, về khung 1, <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>.
+6. Nhìn qua camera (<Kbd>Numpad 0</Kbd>) và phát: góc máy đổi ở khung 60.
+
+**Tự kiểm tra:** bạn đổi được nhịp bằng G và S, và cảnh tự đổi camera ở marker.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="M">Phím nào thêm marker ở khung hiện tại?</Question>
+  <Question kind="choice" answer="b">
+    Khi bấm S để co giãn keyframe trên Timeline, điểm làm tâm là gì?
+    <Option id="a">Keyframe đầu tiên</Option>
+    <Option id="b">Playhead</Option>
+    <Option id="c">3D Cursor</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+B">Phím nào gắn camera đang chọn vào marker?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Timeline](https://docs.blender.org/manual/en/latest/editors/timeline.html)
+- [Markers](https://docs.blender.org/manual/en/latest/animation/markers.html)
+- Bài tiếp theo: **L8.4** Dope Sheet: tổng quan mọi keyframe.

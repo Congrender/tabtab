@@ -1,0 +1,108 @@
+---
+id: L8.1
+module: M8
+lang: vi
+title: "Hoạt hình là gì: khung hình, FPS và Timeline"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L2.3]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Space", action: "Phát / dừng hoạt hình" }
+  - { keys: "Left", action: "Lùi một khung hình (Right để tiến)" }
+  - { keys: "Shift + Left", action: "Về khung đầu (Shift + Right: khung cuối)" }
+  - { keys: "Up", action: "Nhảy tới keyframe kế tiếp (Down: keyframe trước)" }
+  - { keys: "P", action: "Kéo khung để đặt Preview Range (Alt + P để bỏ)" }
+  - { keys: "Ctrl + T", action: "Đổi hiển thị giữa số khung và giây" }
+manualRefs:
+  - animation/introduction.html
+  - editors/timeline.html
+  - animation/animation_editors.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu hoạt hình trong Blender là **chuỗi khung hình** phát theo **tốc độ khung hình (FPS)**, và làm chủ **Timeline**: phát lại, di chuyển Playhead, đặt độ dài cảnh.
+
+## Xem
+
+<Figure src="images/editors_timeline_interface.png" caption="Timeline: trục ngang là số khung, vạch xanh là Playhead, hình thoi là keyframe." />
+
+## Hiểu
+
+### Hoạt hình = giá trị thay đổi theo thời gian
+
+**Hoạt hình** là làm cho vật **di chuyển hoặc đổi hình dạng theo thời gian**. Gần như mọi thuộc tính có ô số trong Blender đều có thể hoạt hình: vị trí, góc xoay, màu vật liệu, cường độ đèn, tiêu cự camera…
+
+Thời gian được chia thành **khung hình** (frame). Blender tính giá trị của mỗi thuộc tính ở từng khung, rồi phát liên tiếp.
+
+| Khái niệm | Ý nghĩa | Ở đâu |
+| --- | --- | --- |
+| **Frame Rate (FPS)** | Số khung mỗi giây. Phim thường 24, video 25 hoặc 30 | Output Properties ‣ Format |
+| **Frame Range** | Khung bắt đầu và kết thúc của cảnh (mặc định 1 đến 250) | Header của Timeline, hoặc Output Properties |
+| **Current Frame** | Khung đang hiển thị, cũng là vị trí Playhead | Ô số trong header Timeline |
+
+Ví dụ: 24 FPS và 250 khung nghĩa là cảnh dài khoảng **10,4 giây**.
+
+### Timeline
+
+Timeline nằm dưới cùng của workspace **Layout** (và **Animation**).
+
+- **Playhead** (vạch xanh): kéo bằng <Kbd>LMB</Kbd> ở dải số phía trên, hoặc <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd> kéo ở bất kỳ đâu trong Timeline.
+- <Kbd>Left</Kbd> / <Kbd>Right</Kbd>: lùi/tiến một khung. <Kbd>Alt</Kbd> + lăn chuột cũng được.
+- <Kbd>Shift</Kbd> + <Kbd>Left</Kbd> / <Kbd>Right</Kbd>: về khung đầu / khung cuối.
+- <Kbd>Up</Kbd> / <Kbd>Down</Kbd>: nhảy tới keyframe kế tiếp / trước đó.
+- <Kbd>Space</Kbd>: phát / dừng. <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>Space</Kbd>: phát ngược.
+- <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>: hiển thị thời gian dạng giây (01:03+02 = 1 phút 3 giây 2 khung).
+
+<Figure src="images/editors_playback_controls.png" caption="Hàng điều khiển: Playback, Keying, nút ghi (Auto Keying), các nút phát và ô Start/End." />
+
+### Phát lại có đúng tốc độ không?
+
+Khi máy không kịp, con số FPS ở góc Viewport chuyển **đỏ**. Popover **Playback ‣ Sync** quyết định cách xử lý: **Play Every Frame** (phát đủ khung nhưng chậm hơn), **Frame Dropping** (bỏ bớt khung để đúng tốc độ), **Sync to Audio** (bám theo âm thanh).
+
+### Preview Range
+
+Muốn xem đi xem lại một đoạn ngắn? Bấm <Kbd>P</Kbd> rồi kéo một vùng: phát lại chỉ lặp trong vùng đó (màu cam sẫm). <Kbd>Alt</Kbd> + <Kbd>P</Kbd> để bỏ. Preview Range chỉ ảnh hưởng khi xem, **không** ảnh hưởng render.
+
+<Callout type="note" title="Màu của ô thuộc tính">
+Ô số đổi màu theo trạng thái hoạt hình: **xám** chưa hoạt hình, **vàng** có keyframe ở khung này, **xanh lá** có keyframe ở khung khác, **cam** đã sửa nhưng chưa ghi keyframe, **tím** do Driver điều khiển. Bạn sẽ gặp lại ở bài sau.
+</Callout>
+
+<Figure src="images/animation_introduction_state-colors.png" caption="Màu trạng thái: xám, vàng, xanh lá, cam (và tím cho Driver)." />
+
+## Làm thử
+
+1. Mở file mới, chuyển sang workspace **Animation** ở thanh tab trên cùng.
+2. Vào **Output Properties ‣ Format**, kiểm tra **Frame Rate** = 24 fps. Trong Timeline đặt **End** = 120: cảnh dài 5 giây.
+3. Kéo Playhead qua lại. Dùng <Kbd>Left</Kbd> / <Kbd>Right</Kbd> đi từng khung, <Kbd>Shift</Kbd> + <Kbd>Left</Kbd> về khung 1.
+4. Bấm <Kbd>Ctrl</Kbd> + <Kbd>T</Kbd>: trục chuyển sang giây. Bấm lại để về số khung.
+5. Bấm <Kbd>P</Kbd>, kéo vùng 20 đến 60, rồi <Kbd>Space</Kbd>: Playhead chỉ chạy trong vùng đó. <Kbd>Alt</Kbd> + <Kbd>P</Kbd> để bỏ.
+
+**Tự kiểm tra:** bạn biết cảnh dài bao nhiêu giây và di chuyển được tới bất kỳ khung nào bằng bàn phím.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Cảnh 24 FPS, từ khung 1 đến 240, dài khoảng bao lâu?
+    <Option id="a">24 giây</Option>
+    <Option id="b">10 giây</Option>
+    <Option id="c">240 giây</Option>
+  </Question>
+  <Question kind="keys" answer="Space">Phím nào phát / dừng hoạt hình?</Question>
+  <Question kind="choice" answer="c">
+    Preview Range (phím P) ảnh hưởng tới gì?
+    <Option id="a">Số khung khi render</Option>
+    <Option id="b">Frame Rate của cảnh</Option>
+    <Option id="c">Chỉ đoạn được phát lại khi xem trong Blender</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Animation: Introduction](https://docs.blender.org/manual/en/latest/animation/introduction.html)
+- [Timeline](https://docs.blender.org/manual/en/latest/editors/timeline.html), [Animation Editors](https://docs.blender.org/manual/en/latest/animation/animation_editors.html)
+- Bài tiếp theo: **L8.2** Keyframe đầu tiên: I, K và Auto Keying.

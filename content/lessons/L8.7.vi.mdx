@@ -1,0 +1,101 @@
+---
+id: L8.7
+module: M8
+lang: vi
+title: "Lặp chuyển động: Extrapolation và F-Curve Modifier"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.6]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift + E", action: "Graph Editor: chọn Extrapolation Mode (Constant, Linear, Make Cyclic)" }
+  - { keys: "N", action: "Sidebar, tab Modifiers để thêm F-Curve Modifier" }
+manualRefs:
+  - editors/graph_editor/channels/editing.html
+  - editors/graph_editor/fcurves/modifiers.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Cho chuyển động **tiếp diễn sau keyframe cuối** (quay mãi, lặp mãi) và thêm hiệu ứng **không phá hủy** lên đường cong như rung, lặp, giật khung bằng **F-Curve Modifier**.
+
+## Xem
+
+<BeforeAfter
+  before="images/editors_graph-editor_fcurves_introduction_extrapolate1.png"
+  after="images/editors_graph-editor_fcurves_introduction_extrapolate2.png"
+  caption="Trước: Constant extrapolation, giữ nguyên sau key cuối. Sau: Linear extrapolation, tiếp tục theo độ dốc." />
+
+## Hiểu
+
+### Extrapolation: trước key đầu và sau key cuối
+
+Ngoài vùng keyframe, đường cong làm gì? Chọn kênh trong Graph Editor, bấm <Kbd>Shift</Kbd> + <Kbd>E</Kbd> (**Channel ‣ Extrapolation Mode**):
+
+| Kiểu | Kết quả |
+| --- | --- |
+| **Constant** | Mặc định. Giữ giá trị của key đầu/cuối |
+| **Linear** | Đi tiếp theo độ dốc của key đầu/cuối, mãi mãi |
+| **Make Cyclic** | Lặp lại cả đường cong (thực chất là thêm modifier **Cycles**) |
+
+**Ví dụ:** cánh quạt chỉ cần 2 key (khung 1 góc 0°, khung 10 góc 90°), nội suy **Linear** + extrapolation **Linear**: quay đều suốt cả cảnh.
+
+### F-Curve Modifier
+
+Giống modifier của vật thể (Module 4), F-Curve Modifier **chồng hiệu ứng lên đường cong** mà không sửa keyframe. Thêm ở **Sidebar** (<Kbd>N</Kbd>) ‣ tab **Modifiers** ‣ **Add Modifier**, hoặc menu **Channel**. Chúng được tính từ trên xuống dưới.
+
+<Figure src="images/editors_graph-editor_fcurves_sidebar_modifiers_panel.png" caption="Tab Modifiers trong Sidebar của Graph Editor: Noise rồi Limits." />
+
+| Modifier | Làm gì | Ví dụ |
+| --- | --- | --- |
+| **Cycles** | Lặp đường cong. Before/After: **Repeat Motion**, **Repeat with Offset** (nối tiếp, mỗi vòng cộng dồn), **Repeat Mirrored** | Bước chân lặp, bánh xe lăn tiến |
+| **Noise** | Thêm nhiễu ngẫu nhiên. **Scale** (mật độ), **Strength** (biên độ), **Phase** (hạt giống) | Rung camera, đèn chập chờn |
+| **Stepped Interpolation** | Giữ giá trị mỗi N khung | Phong cách stop-motion, "hoạt hình trên 2" |
+| **Limits** | Kẹp giá trị trong khoảng min/max | Không cho bóng xuyên sàn |
+| **Generator**, **Envelope**, **Smooth (Gaussian)** | Đường cong theo công thức, bao, làm mượt | |
+
+Mỗi modifier có **Influence** (độ mạnh) và **Restrict Frame Range** (chỉ tác động trong một đoạn khung, có Blend In/Out).
+
+<Callout type="note" title="Cycles phải đứng đầu">
+Modifier **Cycles** phải nằm **đầu tiên** trong danh sách, vì nó cần biết chính xác vị trí keyframe. Vì thế nó không dùng chung được với Smooth (Gaussian).
+</Callout>
+
+<Callout type="tip" title="Cycle-Aware Keying">
+Đang chỉnh một vòng lặp? Bật **Cycle Aware** trong popover **Keying** của Timeline: key chèn ngoài vòng được đưa về trong vòng, và sửa key đầu thì key cuối tự cập nhật theo.
+</Callout>
+
+## Làm thử
+
+1. Thêm một **Cylinder** dẹt làm cánh quạt. Khung 1: Rotation Z = 0, <Kbd>I</Kbd> trên ô đó. Khung 10: Rotation Z = 90, <Kbd>I</Kbd>.
+2. Graph Editor, chọn hai key, <Kbd>T</Kbd> ‣ **Linear**. Chọn kênh, <Kbd>Shift</Kbd> + <Kbd>E</Kbd> ‣ **Linear Extrapolation**. Phát: quạt quay mãi.
+3. Với Camera: thêm key Location ở khung 1 (<Kbd>I</Kbd>). Chọn kênh **X Location** của camera, <Kbd>N</Kbd> ‣ **Modifiers** ‣ **Add Modifier ‣ Noise**, **Strength** = 0.2, **Scale** = 5. Nhìn qua camera: hình rung nhẹ.
+4. Thêm **Stepped Interpolation**, **Step Size** = 2 cho chuyển động của quạt: quạt quay giật như stop-motion.
+5. Bỏ tick modifier để tắt tạm, hoặc bấm X để xóa.
+
+**Tự kiểm tra:** quạt quay suốt cảnh chỉ với 2 keyframe, camera rung mà không cần thêm key nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+E">Trong Graph Editor, phím nào đổi Extrapolation Mode?</Question>
+  <Question kind="choice" answer="b">
+    Modifier nào hợp để làm rung camera?
+    <Option id="a">Cycles</Option>
+    <Option id="b">Noise</Option>
+    <Option id="c">Limits</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bánh xe lăn tiến về phía trước, mỗi vòng lặp tiếp nối vị trí vòng trước. Chọn chế độ Cycles nào?
+    <Option id="a">Repeat with Offset</Option>
+    <Option id="b">Repeat Mirrored</Option>
+    <Option id="c">No Cycles</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Editing Channels: Extrapolation Mode](https://docs.blender.org/manual/en/latest/editors/graph_editor/channels/editing.html)
+- [F-Curve Modifiers](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/modifiers.html)
+- Bài tiếp theo: **L8.8** Tinh chỉnh nhịp: Breakdown, Push, Relax, Clean.

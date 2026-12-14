@@ -1,0 +1,110 @@
+---
+id: L8.11
+module: M8
+lang: en
+title: "Constraints: Track To and Copy Location"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.10]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Numpad 0", action: "View through the active camera" }
+  - { keys: "I", action: "Hovering over Influence: keyframe the Influence" }
+manualRefs:
+  - animation/constraints/introduction.html
+  - animation/constraints/interface/common.html
+  - animation/constraints/tracking/track_to.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **constraints** to make an object **look at** (Track To, Damped Track) or **follow** (Copy Location) another object without keyframes, and understand **Influence**, **stack order** and the **visual transform**.
+
+## Watch
+
+<Figure src="images/animation_constraints_interface_stack_example.png" caption="The Constraint Stack: constraints run one after another, top to bottom." />
+
+## Understand
+
+### What a constraint is
+
+A constraint is an **automatic rule** that drives an object's (the owner's) location, rotation or scale based on another object (the target). Examples: a camera that always looks at a character, a cup stuck to a hand. Add constraints in the **Object Constraint Properties** tab (the two chain links icon) ‣ **Add Object Constraint**, or via **Object ‣ Constraint ‣ Add Constraint (with Targets)**: select the target first and the owner last (active), then pick a type; the target is filled in for you.
+
+### Shared settings
+
+<Figure src="images/animation_constraints_interface_common_target.png" caption="The Target field: the object the constraint reads from." />
+
+- **Target**: the object (or bone) to read from.
+- **Target / Owner Space**: the coordinate spaces used to read the target and apply to the owner. As a beginner, keep the default **World Space**.
+- **Influence** (0 to 1): the strength. Influence **can be keyframed** (<Kbd>I</Kbd> while hovering the field), so switching a constraint on and off over time is easy.
+- **Stack**: constraints run **top to bottom**; drag the handle to reorder. Reordering can change the result completely.
+
+### Visual transform: why an object "gets stuck"
+
+Constraints produce a **visual transform** (what you see), separate from the base transform in the **Transform** panel. With Copy Location at full strength, editing Location changes the numbers but the object stays put. To "free" it: disable the constraint, delete it, or set Influence to 0. To keep the result as a real transform: **Apply Visual Transform**, or **Apply** the constraint (which then deletes it).
+
+### Track To and Damped Track: looking at things
+
+<Figure src="images/animation_constraints_tracking_track-to_panel.png" caption="Track To: Target, Track Axis, Up and Target Z." />
+
+**Track To** rotates the owner so one local axis **points at the target**, then rolls around it so the **Up** axis points upwards. Other software calls this "Look At" or "Aim".
+
+- **Track Axis**: the axis that points at the target. A negative axis (for example **-Z**) means pointing with the opposite side.
+- **Up**: the axis that points up. It must **differ** from the Track Axis; if they match, the constraint stops working and its icon turns red.
+- Cameras and lights look down their **-Z** axis, so use **Track Axis = -Z**, **Up = Y**.
+- **Target Z**: use the target's Z axis as "up" instead of the world Z.
+
+**Damped Track** also aims, but has **no Up axis**: it just swings the shortest way to the target. Use it when the owner is almost **directly above** the target, where Track To's roll becomes unstable.
+
+Quick trick: **Object ‣ Track** adds a Damped Track, Track To or Lock Track to the selected objects, with the **active** object as target.
+
+### Copy Location: following
+
+**Copy Location** forces the owner to the target's location.
+
+- **Axis** X/Y/Z: which axes are copied. For example copy only X and Y so the object follows along the floor but keeps its own height.
+- **Invert**: flip the sign of an axis (10 becomes -10) for mirrored motion.
+- **Offset**: add the target's location to the owner's original location instead of overriding it, keeping the starting distance.
+
+The manual's example: a camera follows the Moon, then switches to following the Earth, using two Copy Location constraints with **keyframed Influence**, one fading out while the other fades in.
+
+## Try it
+
+1. Add an **Empty ‣ Plain Axes** named `Target`. Animate it moving back and forth along X from frame 1 to 100.
+2. Select the **Camera** ‣ constraints tab ‣ **Add Object Constraint ‣ Track To**. **Target** = `Target`, **Track Axis** = -Z, **Up** = Y.
+3. Look through the camera (<Kbd>Numpad 0</Kbd>) and play: the camera always faces `Target`.
+4. Add a **UV Sphere**, give it **Copy Location** with Target = `Target`, untick **Z**, enable **Offset**. Move the sphere up: it follows `Target` but keeps its height.
+5. At frame 50 set **Influence** = 1, <Kbd>I</Kbd>; at frame 70 set it to 0, <Kbd>I</Kbd>. Play: the sphere "lets go" of `Target` after frame 50.
+
+**Self-check:** the camera tracks the object through the whole shot with no rotation keyframes.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    For Track To on a camera, which Track Axis and Up should you use?
+    <Option id="a">Track Axis Z, Up Z</Option>
+    <Option id="b">Track Axis -Z, Up Y</Option>
+    <Option id="c">Track Axis Y, Up -Y</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    The owner sits almost directly above the target and Track To flips. Which constraint should you use?
+    <Option id="a">Damped Track</Option>
+    <Option id="b">Copy Location</Option>
+    <Option id="c">Limit Location</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Copy Location is at 100% and you edit Location, but the object doesn't move. Why?
+    <Option id="a">The object is locked with the padlock icon</Option>
+    <Option id="b">Location only updates after rendering</Option>
+    <Option id="c">The constraint's visual transform overrides the base transform</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Constraints introduction](https://docs.blender.org/manual/en/latest/animation/constraints/introduction.html), [Common properties](https://docs.blender.org/manual/en/latest/animation/constraints/interface/common.html)
+- [Track To](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/track_to.html), [Damped Track](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/damped_track.html), [Copy Location](https://docs.blender.org/manual/en/latest/animation/constraints/transform/copy_location.html)
+- Next lesson: **L8.12** Child Of, Follow Path and Limit Location.

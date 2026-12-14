@@ -1,0 +1,117 @@
+---
+id: L8.6
+module: M8
+lang: en
+title: "Interpolation, easing and handles"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L8.5]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "T", action: "Set Interpolation Mode for the selected keys" }
+  - { keys: "Ctrl + E", action: "Set Easing Type (Ease In / Out / In Out)" }
+  - { keys: "V", action: "Set Handle Type" }
+manualRefs:
+  - editors/graph_editor/fcurves/properties.html
+  - editors/graph_editor/fcurves/editing.html
+  - animation/keyframes/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Decide **how motion travels** from one key to the next: snappy, steady, smooth or bouncy, using **Interpolation**, **Easing** and **Handle Type**.
+
+## Watch
+
+<Figure src="images/animation_keyframes_introduction_curves.png" caption="Left to right: Constant, Linear, Quadratic and Bézier between the same keyframes." />
+
+## Understand
+
+### Interpolation Mode (<Kbd>T</Kbd>)
+
+Select keys (in the Graph Editor or Dope Sheet) and press <Kbd>T</Kbd>. The mode applies to **the segment from that key to the next**.
+
+| Group | Mode | Use it for |
+| --- | --- | --- |
+| Basic | **Constant** | Holds until the next key, then jumps: pose **blocking**, blinking lights, switches |
+| | **Linear** | Constant speed: conveyor belts, fans, wheels |
+| | **Bézier** | Default: speeds up then slows down, smooth |
+| Easing | Sinusoidal, Quadratic, Cubic, Quartic, Quintic, Exponential, Circular | Formula-based acceleration, stronger as you go down the list |
+| Dynamic Effects | **Back** | Pulls back before going, or overshoots then returns |
+| | **Bounce** | Bounces a few times and settles, like a dropped ball |
+| | **Elastic** | Wobbles like a spring, then stops |
+
+<BeforeAfter
+  before="images/editors_graph-editor_fcurves_introduction_constant.png"
+  after="images/editors_graph-editor_fcurves_introduction_linear.png"
+  caption="Same keyframes. Before: Constant (stair steps). After: Linear (straight segments)." />
+
+### Easing Type (<Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>)
+
+Only applies to the Easing and Dynamic Effects groups:
+
+- **Ease In**: slow at the start, faster toward the end.
+- **Ease Out**: fast at the start, slowing toward the end.
+- **Ease In Out**: slow, fast, then slow.
+- **Automatic Easing**: picks for you (Ease In for Easing, Ease Out for Dynamic Effects).
+
+Their settings (**Back**, **Amplitude**, **Period**) are in Sidebar ‣ **F-Curve** ‣ **Active Keyframe**.
+
+### Handle Type (<Kbd>V</Kbd>)
+
+With Bézier interpolation, **handles** shape the curve around a key:
+
+| Type | Behavior |
+| --- | --- |
+| **Auto Clamped** | Default. Automatic, smooth, **never overshoots** the key's value |
+| **Automatic** | Automatic, smooth, may overshoot a little |
+| **Vector** | Automatic, straight like Linear, makes a sharp corner at the key |
+| **Aligned** | Manual, both handles stay in line so it stays smooth |
+| **Free** | Manual, handles move independently, allowing a sharp break |
+
+To adjust an automatic handle, just drag it; you don't need to change its type first.
+
+<BeforeAfter
+  before="images/editors_graph-editor_fcurves_introduction_auto.png"
+  after="images/editors_graph-editor_fcurves_introduction_vector.png"
+  caption="Before: Automatic handles, a smooth curve. After: Vector handles, straight segments with corners." />
+
+<Callout type="tip" title="Quick tips">
+To make something come to a full stop before moving on (a ball at the top of its arc), select the key and use **Key ‣ Snap ‣ Flatten Handles**: the handles go horizontal. For a hard contact (the ball hitting the floor), use **Vector** or **Free** for a sharp corner.
+</Callout>
+
+## Try it
+
+1. Add a **UV Sphere**. Frame 1: Z = 0, <Kbd>I</Kbd>. Frame 30: Z = 4, <Kbd>I</Kbd>. Frame 60: Z = 0, <Kbd>I</Kbd>.
+2. Play: the ball rises and falls softly (Bézier). Open the Graph Editor and select the **Z Location** channel.
+3. Select all keys, <Kbd>T</Kbd> ‣ **Constant**: the ball jumps. <Kbd>T</Kbd> ‣ **Linear**: it moves steadily like an elevator.
+4. Select the key at frame 30, <Kbd>T</Kbd> ‣ **Bounce**, <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd> ‣ **Ease Out**: the ball falls and bounces a few times at the end.
+5. Go back to Bézier (<Kbd>T</Kbd> ‣ **Bézier**). Select the keys at frames 1 and 60, <Kbd>V</Kbd> ‣ **Vector**: the ball now pops off the ground crisply.
+
+**Self-check:** you can explain why Constant looks jerky and Bézier looks smooth.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="T">Which key opens the Interpolation Mode menu?</Question>
+  <Question kind="choice" answer="a">
+    A fan spinning at a steady speed forever should use which interpolation?
+    <Option id="a">Linear</Option>
+    <Option id="b">Bounce</Option>
+    <Option id="c">Constant</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which handle type is the default and keeps the curve from overshooting key values?
+    <Option id="a">Free</Option>
+    <Option id="b">Automatic</Option>
+    <Option id="c">Auto Clamped</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [F-Curve Properties](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/properties.html): Interpolation, Easing, Handle Type.
+- [Editing F-Curves](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/editing.html)
+- Next lesson: **L8.7** Repeating motion: extrapolation and F-Curve modifiers.

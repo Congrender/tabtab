@@ -1,0 +1,99 @@
+---
+id: L8.13
+module: M8
+lang: en
+title: "Drivers: properties that control each other"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L8.12]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + D", action: "Hovering a property: add a Driver" }
+  - { keys: "Ctrl + Alt + D", action: "Hovering a property: delete the Driver" }
+manualRefs:
+  - animation/drivers/introduction.html
+  - animation/drivers/usage.html
+  - animation/drivers/workflow_examples.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Drivers** so a property **computes its own value** from another property or a formula: a fan spinning with the frame, a door opening as its handle turns, an object orbiting with one line of `sin`.
+
+## Watch
+
+<Figure src="images/animation_drivers_workflow-examples_object-rotation.png" caption="A Scripted Expression driver makes an object orbit a point." />
+
+## Understand
+
+### How drivers differ from keyframes
+
+A keyframe says "at frame 10 the value is 5". A driver says "the value **always equals** some calculation", for example "object 2's Y rotation = object 1's X location". Change the input and the output follows, no keys needed. Driven fields turn **purple**.
+
+A driver has two parts:
+
+- The **driver configuration**: the **variables** (inputs) and how they are combined (**Type**).
+- The **driver F-Curve**: remaps the result before it's applied to the property. By default it's a 1:1 straight line, so most of the time you can leave it alone.
+
+<Figure src="images/animation_drivers_introduction_fcurve.png" caption="A driver F-Curve: X is the driver value, Y is the value applied to the property." />
+
+### Adding a driver
+
+- Hover a property field and press <Kbd>Ctrl</Kbd> + <Kbd>D</Kbd> (or right-click ‣ **Add Driver**). The **Edit Driver** popover appears so you can fill in a variable.
+- Fastest way: click into the field, type **#** and an expression, for example `#frame`, `#frame / 20`, `#sin(frame)`. Blender creates a Scripted Expression driver.
+- **Copy As New Driver** (right-click the source property) then **Paste Driver** (right-click the target property): link two properties in seconds.
+- Remove: <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>D</Kbd> or right-click ‣ **Delete Driver(s)**.
+- Edit details in the **Drivers Editor** (the Graph Editor in Drivers mode), in the Sidebar's **Drivers** tab.
+
+### Variables and driver types
+
+<Figure src="images/animation_drivers_workflow-examples_transform-driver-2.png" caption="An Averaged Value driver with a single Transform Channel variable." />
+
+Common **variable types**:
+
+- **Single Property**: read any property by its path.
+- **Transform Channel**: read an object's or bone's location, rotation or scale. Easiest for beginners.
+- **Rotational Difference**, **Distance**: the angle or distance between two objects.
+- **Context Property**: read from the active scene or view layer.
+
+Driver **Type**: **Averaged Value**, **Sum Values**, **Minimum Value**, **Maximum Value** or **Scripted Expression** (your own formula using variable names, plus `frame` for the current frame).
+
+<Callout type="warning" title="Python expressions and unknown files">
+Simple expressions (add, divide, `sin`…) run fast without Python. Complex ones must run through Python: slower, and a **security risk** in files from people you don't know. That's why Blender may disable script **Auto Run** when opening files.
+</Callout>
+
+## Try it
+
+1. Select the **Cube**. Click the **Location X** field, type `#sin(frame / 8) * 4`, <Kbd>Enter</Kbd>. The field turns purple.
+2. In **Location Y** type `#cos(frame / 8) * 4`. Play: the Cube orbits in a circle of radius 4.
+3. Add an **Empty** named `Knob`. On the Cube, hover **Rotation Z** and press <Kbd>Ctrl</Kbd> + <Kbd>D</Kbd>.
+4. In the popover: Type = **Averaged Value**, a **Transform Channel** variable, Object = `Knob`, Type = **Z Rotation**.
+5. Stop playback, rotate `Knob` around Z (<Kbd>R</Kbd> <Kbd>Z</Kbd>): the Cube turns exactly the same.
+
+**Self-check:** the Cube orbits and turns with the knob, and there isn't a single keyframe in the Dope Sheet.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+D">Hovering a property, which key adds a Driver?</Question>
+  <Question kind="choice" answer="b">
+    What do you type into a field so its value always equals the current frame?
+    <Option id="a">=frame</Option>
+    <Option id="b">#frame</Option>
+    <Option id="c">$frame</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which variable type reads an object's location, rotation or scale?
+    <Option id="a">Transform Channel</Option>
+    <Option id="b">Distance</Option>
+    <Option id="c">Context Property</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Drivers introduction](https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html), [Usage](https://docs.blender.org/manual/en/latest/animation/drivers/usage.html)
+- [Workflow & examples](https://docs.blender.org/manual/en/latest/animation/drivers/workflow_examples.html), [Drivers panel](https://docs.blender.org/manual/en/latest/animation/drivers/drivers_panel.html)
+- Next lesson: **L8.14** Project: a bouncing ball and a following camera.

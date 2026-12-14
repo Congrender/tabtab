@@ -1,0 +1,99 @@
+---
+id: L8.9
+module: M8
+lang: vi
+title: "Motion Paths và Keying Sets"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L8.8]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "K", action: "Viewport: chèn key theo Keying Set; trỏ vào ô thuộc tính: thêm vào Keying Set" }
+  - { keys: "Shift + K", action: "Chọn Keying Set đang hoạt động" }
+manualRefs:
+  - animation/motion_paths.html
+  - animation/keyframes/keying_sets.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+**Nhìn thấy quỹ đạo** của vật trong Viewport bằng Motion Paths để sửa đường đi cho đẹp, và dùng **Keying Set** để chỉ ghi đúng nhóm thuộc tính bạn cần.
+
+## Xem
+
+<Figure src="images/animation_motion-paths_example-object.png" caption="Motion Path của một khối: đỏ là quá khứ, xanh là tương lai, mỗi chấm là một khung." />
+
+## Hiểu
+
+### Motion Paths: quỹ đạo trong Viewport
+
+Bảng ở **Object Properties ‣ Motion Paths** (với xương: **Armature ‣ Motion Paths** trong Pose Mode).
+
+- **Calculate Path**: tính và vẽ đường đi của tâm vật (hoặc đầu/đuôi xương).
+- **Update Paths**: tính lại sau khi sửa key. Đường cũng tự cập nhật khi bạn chỉnh.
+- **Clear Paths** (nút X): xóa. Giữ <Kbd>Shift</Kbd> khi bấm để chỉ xóa của vật đang chọn.
+
+Cách đọc: **mỗi chấm là một khung**. Chấm **dày** nghĩa là vật đi **chậm**, chấm **thưa** nghĩa là đi **nhanh**. Màu trước Playhead và sau Playhead khác nhau (mặc định đỏ và xanh lá).
+
+| Tùy chọn | Ý nghĩa |
+| --- | --- |
+| **Paths Type: Around Frame** | Chỉ hiện vài khung trước/sau khung hiện tại (Before/After) |
+| **Paths Type: In Range** | Hiện trong một khoảng: All Keys, Selected Keys, Scene Frame Range, Manual Range |
+| **Step** | Chỉ vẽ một chấm mỗi N khung cho đỡ rối |
+| **Frame Numbers** | Ghi số khung cạnh mỗi chấm |
+| **Keyframes** | Đánh dấu vị trí keyframe trên đường |
+| **Bake to Active Camera** | Tính đường theo màn hình camera, xem chuyển động trong khung hình |
+
+<Callout type="tip" title="Dùng Motion Path để làm cung">
+Chuyển động tự nhiên thường đi theo **đường cong (arc)**, không phải đường thẳng. Bật Motion Path, nếu thấy góc gãy hay đường giật, thêm hoặc chỉnh key cho quỹ đạo thành một cung mượt.
+</Callout>
+
+### Keying Sets: ghi đúng thứ cần ghi
+
+**Keying Set** là một **nhóm thuộc tính có tên** để ghi key cùng lúc.
+
+- Blender có sẵn nhiều bộ: **Location**, **Rotation**, **Scale**, **Location & Rotation**, **Available** (chỉ những kênh đã có key), **Whole Character** (cho rig)…
+- <Kbd>K</Kbd> trong Viewport: hiện menu, chọn bộ để ghi một lần.
+- <Kbd>Shift</Kbd> + <Kbd>K</Kbd> (hoặc ô **Active Keying Set** trong popover **Keying** của Timeline): đặt bộ **đang hoạt động**. Từ đó <Kbd>I</Kbd> và Auto Keying chỉ ghi bộ này.
+
+Tự tạo bộ riêng: **Scene Properties ‣ Keying Set** ‣ **+**. Rồi <Kbd>RMB</Kbd> lên thuộc tính bất kỳ ‣ **Add All to Keying Set** (hoặc trỏ vào ô và bấm <Kbd>K</Kbd>). Ví dụ một bộ "Đèn" gồm màu và cường độ của ba đèn.
+
+<Figure src="images/animation_keyframes_keying-sets_scene-keying-set-panel.png" caption="Bảng Keying Set trong Scene Properties: danh sách bộ và các đường dẫn thuộc tính." />
+
+Tùy chọn **Needed** chỉ ghi key ở kênh thực sự thay đổi; **Visual** ghi theo vị trí nhìn thấy (sau constraint).
+
+## Làm thử
+
+1. Dùng quả bóng nảy hoặc Cube đã hoạt hình. Chọn nó, **Object Properties ‣ Motion Paths**, **Paths Type** = **In Range**, **Calculate Path**.
+2. Bật **Frame Numbers**. Quan sát chỗ chấm dày (chậm) và thưa (nhanh).
+3. Dời một key ở giữa bằng <Kbd>G</Kbd> trong Viewport (khi đang ở khung đó) rồi <Kbd>I</Kbd>: đường đi cập nhật.
+4. Bấm <Kbd>Shift</Kbd> + <Kbd>K</Kbd> ‣ **Location**. Xoay vật rồi <Kbd>I</Kbd>: chỉ vị trí được ghi, góc xoay không.
+5. Tạo Keying Set mới, trỏ vào ô **Light ‣ Power** của một đèn, bấm <Kbd>K</Kbd> để thêm vào. Giờ <Kbd>I</Kbd> ghi cường độ đèn.
+
+**Tự kiểm tra:** bạn chỉ ra được chỗ vật đi nhanh nhất chỉ bằng cách nhìn Motion Path.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Trên Motion Path, các chấm rất sát nhau nghĩa là gì?
+    <Option id="a">Vật đang đi chậm</Option>
+    <Option id="b">Vật đang đi nhanh</Option>
+    <Option id="c">Có nhiều keyframe ở đó</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+K">Phím nào đặt Keying Set đang hoạt động?</Question>
+  <Question kind="choice" answer="b">
+    Keying Set "Available" ghi key cho những kênh nào?
+    <Option id="a">Mọi thuộc tính của vật</Option>
+    <Option id="b">Chỉ những kênh đã có keyframe</Option>
+    <Option id="c">Chỉ Location</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Motion Paths](https://docs.blender.org/manual/en/latest/animation/motion_paths.html)
+- [Keying Sets](https://docs.blender.org/manual/en/latest/animation/keyframes/keying_sets.html)
+- Bài tiếp theo: **L8.10** Action, Slot và NLA.

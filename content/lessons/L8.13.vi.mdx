@@ -1,0 +1,99 @@
+---
+id: L8.13
+module: M8
+lang: vi
+title: "Driver: cho thuộc tính tự điều khiển nhau"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L8.12]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + D", action: "Rê chuột lên một thuộc tính: thêm Driver" }
+  - { keys: "Ctrl + Alt + D", action: "Rê chuột lên thuộc tính: xóa Driver" }
+manualRefs:
+  - animation/drivers/introduction.html
+  - animation/drivers/usage.html
+  - animation/drivers/workflow_examples.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Driver** để một thuộc tính **tự tính giá trị** từ thuộc tính khác hoặc từ công thức: cánh quạt quay theo khung hình, cửa mở khi tay nắm xoay, vật bay vòng tròn chỉ bằng một dòng `sin`.
+
+## Xem
+
+<Figure src="images/animation_drivers_workflow-examples_object-rotation.png" caption="Driver Scripted Expression làm vật bay vòng quanh một điểm." />
+
+## Hiểu
+
+### Driver khác keyframe thế nào
+
+Keyframe nói "khung 10 thì giá trị là 5". Driver nói "giá trị **luôn bằng** một phép tính", ví dụ "xoay Y của vật 2 = vị trí X của vật 1". Thay đổi đầu vào là đầu ra đổi theo, không cần key. Ô có driver hiện màu **tím**.
+
+Driver gồm hai phần:
+
+- **Cấu hình driver**: các **biến** (đầu vào) và cách kết hợp chúng (**Type**).
+- **F-Curve driver**: biến đổi kết quả trước khi áp vào thuộc tính. Mặc định là đường thẳng 1:1, nên đa số trường hợp không cần đụng tới.
+
+<Figure src="images/animation_drivers_introduction_fcurve.png" caption="F-Curve của driver: trục X là giá trị driver, trục Y là giá trị áp vào thuộc tính." />
+
+### Thêm driver
+
+- Rê chuột lên ô thuộc tính, <Kbd>Ctrl</Kbd> + <Kbd>D</Kbd> (hoặc chuột phải ‣ **Add Driver**). Hiện popover **Edit Driver** để điền biến.
+- Cách nhanh nhất: bấm vào ô, gõ **#** rồi công thức, ví dụ `#frame`, `#frame / 20`, `#sin(frame)`. Blender tạo driver Scripted Expression.
+- **Copy As New Driver** (chuột phải lên thuộc tính nguồn) rồi **Paste Driver** (chuột phải lên thuộc tính đích): nối hai thuộc tính trong vài giây.
+- Xóa: <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>D</Kbd> hoặc chuột phải ‣ **Delete Driver(s)**.
+- Sửa chi tiết ở **Drivers Editor** (Graph Editor, chế độ Drivers), tab **Drivers** trong Sidebar.
+
+### Biến và kiểu driver
+
+<Figure src="images/animation_drivers_workflow-examples_transform-driver-2.png" caption="Driver Averaged Value với một biến Transform Channel." />
+
+**Kiểu biến** hay dùng:
+
+- **Single Property**: đọc một thuộc tính bất kỳ theo đường dẫn.
+- **Transform Channel**: đọc vị trí, xoay hoặc tỉ lệ của một vật hay xương. Dễ nhất cho người mới.
+- **Rotational Difference**, **Distance**: góc hoặc khoảng cách giữa hai vật.
+- **Context Property**: đọc từ scene hoặc view layer đang hoạt động.
+
+**Type** của driver: **Averaged Value**, **Sum Values**, **Minimum Value**, **Maximum Value** hoặc **Scripted Expression** (công thức tự viết dùng tên biến, cộng `frame` là khung hiện tại).
+
+<Callout type="warning" title="Công thức Python và file lạ">
+Công thức đơn giản (cộng, chia, `sin`…) chạy nhanh, không cần Python. Công thức phức tạp phải chạy bằng Python: chậm hơn và **có rủi ro bảo mật** nếu file từ người lạ. Vì thế Blender có thể tắt **Auto Run** script khi mở file.
+</Callout>
+
+## Làm thử
+
+1. Chọn **Cube**. Bấm vào ô **Location X**, gõ `#sin(frame / 8) * 4`, <Kbd>Enter</Kbd>. Ô chuyển màu tím.
+2. Ô **Location Y**: gõ `#cos(frame / 8) * 4`. Phát: Cube bay vòng tròn bán kính 4.
+3. Thêm **Empty** tên `NumXoay`. Trên Cube, rê chuột lên **Rotation Z**, <Kbd>Ctrl</Kbd> + <Kbd>D</Kbd>.
+4. Trong popover: Type = **Averaged Value**, biến kiểu **Transform Channel**, Object = `NumXoay`, Type = **Z Rotation**.
+5. Dừng phát, xoay `NumXoay` quanh Z (<Kbd>R</Kbd> <Kbd>Z</Kbd>): Cube xoay theo y hệt.
+
+**Tự kiểm tra:** Cube vừa bay vòng vừa xoay theo núm, và không có keyframe nào trong Dope Sheet.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+D">Rê chuột lên một thuộc tính, phím nào thêm Driver?</Question>
+  <Question kind="choice" answer="b">
+    Gõ gì vào ô thuộc tính để giá trị luôn bằng số khung hiện tại?
+    <Option id="a">=frame</Option>
+    <Option id="b">#frame</Option>
+    <Option id="c">$frame</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Kiểu biến nào đọc vị trí, xoay hoặc tỉ lệ của một vật?
+    <Option id="a">Transform Channel</Option>
+    <Option id="b">Distance</Option>
+    <Option id="c">Context Property</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Giới thiệu Driver](https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html), [Cách dùng](https://docs.blender.org/manual/en/latest/animation/drivers/usage.html)
+- [Ví dụ quy trình](https://docs.blender.org/manual/en/latest/animation/drivers/workflow_examples.html), [Bảng Drivers](https://docs.blender.org/manual/en/latest/animation/drivers/drivers_panel.html)
+- Bài tiếp theo: **L8.14** Dự án: quả bóng nảy và camera bám theo.

@@ -1,0 +1,101 @@
+---
+id: L8.7
+module: M8
+lang: en
+title: "Repeating motion: extrapolation and F-Curve modifiers"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.6]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift + E", action: "Graph Editor: Extrapolation Mode (Constant, Linear, Make Cyclic)" }
+  - { keys: "N", action: "Sidebar, Modifiers tab to add F-Curve Modifiers" }
+manualRefs:
+  - editors/graph_editor/channels/editing.html
+  - editors/graph_editor/fcurves/modifiers.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Make motion **continue past the last keyframe** (spin forever, loop forever) and layer **non-destructive** effects such as shake, loops and stepped timing onto curves with **F-Curve Modifiers**.
+
+## Watch
+
+<BeforeAfter
+  before="images/editors_graph-editor_fcurves_introduction_extrapolate1.png"
+  after="images/editors_graph-editor_fcurves_introduction_extrapolate2.png"
+  caption="Before: Constant extrapolation, holding after the last key. After: Linear extrapolation, continuing along the slope." />
+
+## Understand
+
+### Extrapolation: before the first key and after the last
+
+What does a curve do outside its keys? Select a channel in the Graph Editor and press <Kbd>Shift</Kbd> + <Kbd>E</Kbd> (**Channel ‣ Extrapolation Mode**):
+
+| Mode | Result |
+| --- | --- |
+| **Constant** | Default. Holds the first/last key's value |
+| **Linear** | Continues along the first/last key's slope forever |
+| **Make Cyclic** | Repeats the whole curve (it actually adds a **Cycles** modifier) |
+
+**Example:** a fan needs only 2 keys (frame 1 at 0°, frame 10 at 90°), **Linear** interpolation plus **Linear** extrapolation: it spins steadily for the whole shot.
+
+### F-Curve Modifiers
+
+Like object modifiers (Module 4), F-Curve Modifiers **layer effects on a curve** without changing its keys. Add them in the **Sidebar** (<Kbd>N</Kbd>) ‣ **Modifiers** tab ‣ **Add Modifier**, or from the **Channel** menu. They are evaluated top to bottom.
+
+<Figure src="images/editors_graph-editor_fcurves_sidebar_modifiers_panel.png" caption="The Modifiers tab in the Graph Editor Sidebar: Noise, then Limits." />
+
+| Modifier | What it does | Example |
+| --- | --- | --- |
+| **Cycles** | Repeats the curve. Before/After: **Repeat Motion**, **Repeat with Offset** (each copy continues from the last), **Repeat Mirrored** | Looping footsteps, a wheel rolling forward |
+| **Noise** | Adds random noise. **Scale** (density), **Strength** (amount), **Phase** (seed) | Camera shake, a flickering light |
+| **Stepped Interpolation** | Holds the value every N frames | Stop-motion look, "animating on twos" |
+| **Limits** | Clamps values between min/max | Keep a ball from going through the floor |
+| **Generator**, **Envelope**, **Smooth (Gaussian)** | Formula curves, envelopes, smoothing | |
+
+Each modifier has **Influence** (strength) and **Restrict Frame Range** (only act within a frame range, with Blend In/Out).
+
+<Callout type="note" title="Cycles must come first">
+The **Cycles** modifier must be **first** in the list, because it needs to know exactly where the keyframes are. That's why it can't be combined with Smooth (Gaussian).
+</Callout>
+
+<Callout type="tip" title="Cycle-Aware Keying">
+Tweaking a loop? Turn on **Cycle Aware** in the Timeline's **Keying** popover: keys inserted outside the cycle are mapped back into it, and editing the first key updates the last one too.
+</Callout>
+
+## Try it
+
+1. Add a flattened **Cylinder** as a fan blade. Frame 1: Rotation Z = 0, <Kbd>I</Kbd> over that field. Frame 10: Rotation Z = 90, <Kbd>I</Kbd>.
+2. In the Graph Editor select both keys, <Kbd>T</Kbd> ‣ **Linear**. Select the channel, <Kbd>Shift</Kbd> + <Kbd>E</Kbd> ‣ **Linear Extrapolation**. Play: the fan spins forever.
+3. For the Camera: key its Location on frame 1 (<Kbd>I</Kbd>). Select the camera's **X Location** channel, <Kbd>N</Kbd> ‣ **Modifiers** ‣ **Add Modifier ‣ Noise**, **Strength** = 0.2, **Scale** = 5. Look through the camera: the image shakes slightly.
+4. Add **Stepped Interpolation**, **Step Size** = 2, to the fan's rotation: it spins in a choppy, stop-motion way.
+5. Untick a modifier to mute it, or click X to delete it.
+
+**Self-check:** the fan spins for the whole shot with only 2 keyframes, and the camera shakes with no extra keys.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+E">In the Graph Editor, which key changes the Extrapolation Mode?</Question>
+  <Question kind="choice" answer="b">
+    Which modifier suits a camera shake?
+    <Option id="a">Cycles</Option>
+    <Option id="b">Noise</Option>
+    <Option id="c">Limits</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    A wheel rolls forward, each loop continuing from where the last one ended. Which Cycles mode?
+    <Option id="a">Repeat with Offset</Option>
+    <Option id="b">Repeat Mirrored</Option>
+    <Option id="c">No Cycles</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Editing Channels: Extrapolation Mode](https://docs.blender.org/manual/en/latest/editors/graph_editor/channels/editing.html)
+- [F-Curve Modifiers](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/modifiers.html)
+- Next lesson: **L8.8** Polishing timing: Breakdown, Push, Relax, Clean.

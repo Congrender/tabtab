@@ -1,0 +1,113 @@
+---
+id: L8.4
+module: M8
+lang: en
+title: "Dope Sheet: every keyframe at a glance"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.3]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + K", action: "Select all keys on the current frame" }
+  - { keys: "K", action: "Select whole columns of the selected keys" }
+  - { keys: "[", action: "Select all keys before the Playhead (] : after)" }
+  - { keys: "Shift + D", action: "Duplicate keys" }
+  - { keys: "Shift + T", action: "Slide: stretch one half, squeeze the other" }
+  - { keys: "R", action: "Set keyframe type (Keyframe, Breakdown, Extreme…)" }
+  - { keys: "Ctrl + Tab", action: "Toggle between Dope Sheet and Graph Editor" }
+manualRefs:
+  - editors/dope_sheet/introduction.html
+  - editors/dope_sheet/editing.html
+  - editors/dope_sheet/navigating.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **Dope Sheet** to see and edit **every keyframe in the scene** at once, channel by channel: select columns, retime, and tag keys.
+
+## Watch
+
+<Figure src="images/editors_dope-sheet_introduction_overview.png" caption="The Dope Sheet: each row is a channel, each dot a keyframe." />
+
+## Understand
+
+### How is it different from the Timeline?
+
+The name comes from the timing charts of hand-drawn animation. The Timeline squashes keys into one row; the **Dope Sheet** splits them into **channels**: X Location, Y Location, Z Euler Rotation, Base Color… so you can edit each property separately.
+
+The **Animation** workspace already has a Dope Sheet at the bottom. On the left is the **channel list** (Summary ‣ Object ‣ Action ‣ group ‣ channel), on the right the keys.
+
+<Figure src="images/editors_dope-sheet_introduction_types.png" caption="Key shapes show the handle type; green lines mark non-Bézier interpolation." />
+
+### Reading the symbols
+
+| Symbol | Meaning |
+| --- | --- |
+| Gray / yellow key | Unselected / selected |
+| Gray bar between two keys | The two keys are identical: a **hold** |
+| Green line between two keys | That segment uses non-Bézier interpolation (lesson L8.6) |
+| Circle, square, diamond | Handle type: Auto Clamped, Vector, Free… |
+
+### Modes
+
+The header menu switches modes: **Dope Sheet** (everything in the scene), **Action Editor** (a single Action, lesson L8.10), **Shape Key Editor**, **Grease Pencil**, **Mask**.
+
+### Quick selection
+
+- <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>: select all keys on the current frame (one "pose").
+- <Kbd>K</Kbd>: select whole columns where keys are selected.
+- <Kbd>[</Kbd> / <Kbd>]</Kbd>: select all keys before / after the Playhead. Handy for pushing everything after a point.
+- <Kbd>Alt</Kbd> + <Kbd>B</Kbd>: select by time range, across all channels.
+
+### Retiming
+
+- <Kbd>G</Kbd> move, <Kbd>S</Kbd> scale in time (around the Playhead, values **unchanged**), <Kbd>Shift</Kbd> + <Kbd>D</Kbd> duplicate, <Kbd>X</Kbd> delete.
+- <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> / <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>: copy a pose to another frame.
+- **Slide** (<Kbd>Shift</Kbd> + <Kbd>T</Kbd>): select 3 or more keys, put the mouse in the middle and move it: one half stretches, the other squeezes, total duration stays the same.
+- **Snap**: the magnet button in the header snaps keys to whole frames, seconds or markers.
+
+### Tagging keys (<Kbd>R</Kbd>)
+
+Mark each key's role with a color: **Keyframe** (main pose), **Breakdown** (in-between pose, small, blue), **Moving Hold**, **Extreme** (pink), **Jitter**, **Generated**. It's only visual; motion is unchanged.
+
+<Figure src="images/animation_keyframes_introduction_types.webp" caption="Keyframe types: unselected on the left, selected on the right." />
+
+<Callout type="tip" title="Ctrl + Tab">
+In the Dope Sheet, <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> switches to the Graph Editor (next lesson) and back. <Kbd>Home</Kbd> frames everything, <Kbd>Numpad .</Kbd> zooms to the selected keys.
+</Callout>
+
+## Try it
+
+1. Use the animated Cube. Expand channels in the Dope Sheet to see X Location, Z Rotation, Base Color…
+2. On frame 60, press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to select the pose there, <Kbd>G</Kbd> it to frame 50.
+3. Select only the **Base Color** key at frame 50 and drag it to frame 70: the color now changes later than the motion.
+4. Put the Playhead on frame 50, press <Kbd>]</Kbd>, then <Kbd>G</Kbd> to push everything after it 10 frames later.
+5. Select a key in the middle, <Kbd>R</Kbd> ‣ **Breakdown**: it gets smaller and changes color.
+
+**Self-check:** you can retime one property without touching the others.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+K">Which key selects all keys on the current frame?</Question>
+  <Question kind="choice" answer="a">
+    What does a gray bar between two keys in the Dope Sheet mean?
+    <Option id="a">Both keys have the same value: a hold</Option>
+    <Option id="b">That segment uses Linear interpolation</Option>
+    <Option id="c">The channel is locked</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does pressing S in the Dope Sheet change?
+    <Option id="a">The key values</Option>
+    <Option id="b">The handle type</Option>
+    <Option id="c">Only their position in time</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Dope Sheet: Introduction](https://docs.blender.org/manual/en/latest/editors/dope_sheet/introduction.html)
+- [Editing Dopesheet Data](https://docs.blender.org/manual/en/latest/editors/dope_sheet/editing.html), [Navigating](https://docs.blender.org/manual/en/latest/editors/dope_sheet/navigating.html)
+- Next lesson: **L8.5** Graph Editor and F-Curves.

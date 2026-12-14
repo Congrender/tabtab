@@ -1,0 +1,106 @@
+---
+id: L8.2
+module: M8
+lang: en
+title: "Your first keyframes: I, K and Auto Keying"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L8.1]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "I", action: "Insert keyframe (Viewport: Location/Rotation/Scale; over a field: just that field)" }
+  - { keys: "K", action: "Insert keyframe with a Keying Set (shows a menu)" }
+  - { keys: "Alt + I", action: "Delete keyframes on the current frame" }
+  - { keys: "Shift + Alt + I", action: "Clear all keyframes of the selection" }
+manualRefs:
+  - animation/keyframes/introduction.html
+  - animation/keyframes/editing.html
+  - animation/animation_editors.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Make your first motion with **keyframes**: record values on a few frames and let Blender work out the frames in between. Know three ways to insert keys and how to delete them.
+
+## Watch
+
+<Figure src="images/animation_keyframes_editing_keyframe-animation-examples.png" caption="The cube on frames 1, 50 and 100: only 2 keyframes; frame 50 is computed by Blender." />
+
+## Understand
+
+### What is a keyframe?
+
+A **keyframe** is a marker that stores **a property's value on a given frame**. For example: frame 1 X location = 0 m, frame 50 X location = 5 m. Blender **interpolates** every frame in between, so frame 25 comes out at X ≈ 2.5 m. You set the important poses; the computer does the rest.
+
+### Three ways to insert keyframes
+
+| Method | What it does |
+| --- | --- |
+| <Kbd>I</Kbd> in the Viewport | Keys the default channels (location, rotation, scale) of the selection |
+| Hover over **one number field** and press <Kbd>I</Kbd> (or <Kbd>RMB</Kbd> ‣ **Insert Keyframe**) | Keys just that property: color, light power, Focal Length… |
+| <Kbd>K</Kbd> in the Viewport | Shows the **Keying Set** menu to pick which group of properties to key (e.g. Location only) |
+
+The channels <Kbd>I</Kbd> keys when you're not hovering a field are set in **Preferences ‣ Animation ‣ Default Key Channels**. If an **active Keying Set** is chosen (lesson L8.9), <Kbd>I</Kbd> uses that instead.
+
+### Deleting keyframes
+
+- <Kbd>Alt</Kbd> + <Kbd>I</Kbd>: delete the selection's keys **on the current frame** (or the key of the field under the cursor).
+- <Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>I</Kbd>: clear **all** keyframes of the object.
+
+### Seeing where keys are
+
+- The object name in the top-left of the Viewport turns **yellow** when the current frame has a key.
+- Fields turn **yellow** (key on this frame), **green** (keys on other frames), **orange** (changed but not keyed, and it will be lost when you change frame!).
+- The Timeline shows a **diamond** for each keyframe of the selection.
+
+<Figure src="images/animation_keyframes_introduction_visualization.png" caption="Top: the current frame is a keyframe, the object name is yellow. Bottom: not a keyframe." />
+
+### Auto Keying: the record button
+
+The round **record** button in the Timeline controls turns on **Auto Keying**: whenever you move, rotate or scale an object (or edit its Transform fields), Blender inserts a key on the current frame.
+
+<Figure src="images/editors_timeline_keyframes-auto.png" caption="Auto Keying options in the Keying popover: Add & Replace, or Replace only." />
+
+- **Add & Replace**: add new keys or replace existing ones. **Replace**: only update existing keys.
+- It only works for **Location, Rotation, Scale**. Material colors, lights and so on still need <Kbd>I</Kbd>.
+
+<Callout type="warning" title="Remember to turn recording off">
+Forgetting Auto Keying is a classic mistake: you only meant to tidy the scene, but Blender recorded a key. When you're not animating, turn the record button off.
+</Callout>
+
+## Try it
+
+1. New file, **Animation** workspace. Select the Cube and go to frame **1**.
+2. Press <Kbd>I</Kbd> in the Viewport: a diamond appears at frame 1 in the Timeline.
+3. Go to frame **60**. <Kbd>G</Kbd> <Kbd>X</Kbd> to move the Cube 5 m right, <Kbd>R</Kbd> <Kbd>Z</Kbd> to rotate it 90°. Press <Kbd>I</Kbd>.
+4. <Kbd>Shift</Kbd> + <Kbd>Left</Kbd>, then <Kbd>Space</Kbd>: the Cube slides and turns.
+5. Add color: give the Cube a material. On frame 1, hover the **Base Color** field and press <Kbd>I</Kbd>. On frame 60, change it to red, hover the field and press <Kbd>I</Kbd> again. Watch in Material Preview.
+6. Turn on **Auto Keying**. On frame **120**, move the Cube back: the key is recorded automatically. Turn Auto Keying off.
+
+**Self-check:** the Cube moves, turns, changes color and comes back, with keys on 3 frames in total.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="I">Which key inserts a keyframe for the selection?</Question>
+  <Question kind="choice" answer="c">
+    What does an orange number field mean?
+    <Option id="a">The property is controlled by a Driver</Option>
+    <Option id="b">There is a key exactly on this frame</Option>
+    <Option id="c">The value was changed but not keyed</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which property does Auto Keying NOT key automatically?
+    <Option id="a">A material's Base Color</Option>
+    <Option id="b">Location</Option>
+    <Option id="c">Rotation</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Keyframes: Introduction](https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html), [Editing Keyframes](https://docs.blender.org/manual/en/latest/animation/keyframes/editing.html)
+- [Animation Editors: Keyframing, Auto Keying](https://docs.blender.org/manual/en/latest/animation/animation_editors.html)
+- Next lesson: **L8.3** Editing keys in the Timeline, and Markers.

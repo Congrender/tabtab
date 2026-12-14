@@ -1,0 +1,112 @@
+---
+id: L8.5
+module: M8
+lang: vi
+title: "Graph Editor và F-Curve"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.4]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + Tab", action: "Chuyển Graph Editor ↔ Dope Sheet" }
+  - { keys: "Home", action: "Xem toàn bộ đường cong" }
+  - { keys: "Numpad .", action: "Phóng vào key đang chọn" }
+  - { keys: "Numpad /", action: "Local View: chỉ hiện đường cong đang chọn" }
+  - { keys: "Ctrl + MMB", action: "Kéo để co giãn khung nhìn theo chiều ngang/dọc" }
+  - { keys: "Shift + RMB", action: "Đặt 2D Cursor" }
+  - { keys: "Ctrl + H", action: "Ẩn/hiện tay cầm" }
+manualRefs:
+  - editors/graph_editor/introduction.html
+  - editors/graph_editor/fcurves/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Đọc được **F-Curve** trong **Graph Editor**: đường cong cho thấy giá trị thay đổi **nhanh hay chậm** thế nào giữa các keyframe, và sửa trực tiếp key, tay cầm.
+
+## Xem
+
+<Figure src="images/editors_graph-editor_introduction_example.png" caption="Graph Editor: mỗi kênh là một đường cong, trục ngang là thời gian, trục dọc là giá trị." />
+
+## Hiểu
+
+### F-Curve là gì?
+
+Mỗi thuộc tính được hoạt hình có một **F-Curve** (đường cong hoạt hình):
+
+- **Trục ngang (X)**: thời gian, tính bằng khung.
+- **Trục dọc (Y)**: giá trị của thuộc tính.
+- **Keyframe**: chấm đen, chuyển cam khi được chọn.
+- **Tay cầm (handle)**: mỗi key có hai tay cầm hai bên, kéo để uốn đường cong.
+
+<Figure src="images/editors_graph-editor_introduction_f-curve-example.png" caption="Đường cong đơn giản: chấm đặc là keyframe, vòng tròn là tay cầm." />
+
+### Đọc đường cong như đọc tốc độ
+
+**Độ dốc** của đường cong chính là **tốc độ**:
+
+| Hình dạng | Chuyển động |
+| --- | --- |
+| Dốc đứng | Thay đổi nhanh |
+| Nằm ngang | Đứng yên |
+| Đường cong bắt đầu thoải rồi dốc dần | Tăng tốc (ease in) |
+| Đường thẳng | Tốc độ đều, đổi tốc đột ngột ở key |
+
+Mặc định Blender dùng nội suy **Bézier**, nên vật **tăng tốc rồi giảm tốc** quanh mỗi key: chuyển động trông mềm. Bài sau sẽ đổi kiểu này.
+
+### Kênh và màu
+
+Danh sách kênh bên trái giống Dope Sheet. Màu đường cong mặc định theo **XYZ ‣ RGB**: X đỏ, Y xanh lá, Z xanh dương. Bấm vào tên kênh để chỉ chọn đường đó; bấm biểu tượng mắt để ẩn. <Kbd>Numpad /</Kbd> (Local View) chỉ hiện đường cong đang chọn.
+
+### Điều hướng
+
+- <Kbd>MMB</Kbd> kéo: lia. Lăn chuột: thu phóng. <Kbd>Ctrl</Kbd> + <Kbd>MMB</Kbd> kéo: co giãn riêng chiều ngang hoặc dọc.
+- <Kbd>Home</Kbd>: xem toàn bộ. <Kbd>Numpad .</Kbd>: phóng vào key đang chọn.
+- Nút **Normalize** trên header thu mọi đường về khoảng −1 đến 1 để so sánh các kênh có giá trị chênh lệch lớn.
+
+### Sửa key và tay cầm
+
+- Chọn key/tay cầm bằng <Kbd>LMB</Kbd>, khung chọn <Kbd>B</Kbd>, chọn hết <Kbd>A</Kbd>.
+- <Kbd>G</Kbd> dời (có thể khóa <Kbd>X</Kbd> theo thời gian, <Kbd>Y</Kbd> theo giá trị), <Kbd>R</Kbd> xoay tay cầm, <Kbd>S</Kbd> co giãn.
+- **Sidebar** (<Kbd>N</Kbd>) ‣ tab **F-Curve**: gõ chính xác **Frame**, **Value** của key đang hoạt động.
+- **2D Cursor** (giao của Playhead và vạch ngang xanh): đặt bằng <Kbd>Shift</Kbd> + <Kbd>RMB</Kbd>, dùng làm tâm khi xoay/co giãn.
+
+<Callout type="tip" title="Từ thuộc tính tới đường cong">
+<Kbd>RMB</Kbd> vào một ô số đã có keyframe ‣ **View in Graph Editor**: Graph Editor tự phóng tới đúng đường cong đó.
+</Callout>
+
+## Làm thử
+
+1. Dùng Cube đã hoạt hình. Trong Dope Sheet bấm <Kbd>Ctrl</Kbd> + <Kbd>Tab</Kbd> để sang Graph Editor, rồi <Kbd>Home</Kbd>.
+2. Bấm chỉ kênh **X Location**: đường cong hình chữ S nằm giữa hai key.
+3. Chọn key cuối, <Kbd>G</Kbd> <Kbd>Y</Kbd> kéo lên: Cube đi xa hơn. <Kbd>G</Kbd> <Kbd>X</Kbd> kéo sang trái: tới nơi sớm hơn.
+4. Chọn một tay cầm của key cuối, kéo cho nó nằm ngang rồi dốc lên: Cube vượt quá đích một chút rồi quay lại.
+5. Mở <Kbd>N</Kbd> ‣ **F-Curve**, gõ **Value** = 5 cho key cuối.
+
+**Tự kiểm tra:** nhìn đường cong, bạn chỉ ra được chỗ Cube chạy nhanh nhất và chỗ đứng yên.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Đoạn F-Curve nằm ngang cho biết gì?
+    <Option id="a">Thuộc tính thay đổi rất nhanh</Option>
+    <Option id="b">Giá trị không đổi, vật đứng yên</Option>
+    <Option id="c">Đoạn đó bị lỗi</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Trong Graph Editor, trục dọc biểu diễn gì?
+    <Option id="a">Giá trị của thuộc tính</Option>
+    <Option id="b">Thời gian</Option>
+    <Option id="c">Số thứ tự keyframe</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+Tab">Từ Dope Sheet, phím nào chuyển sang Graph Editor?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Graph Editor: Introduction](https://docs.blender.org/manual/en/latest/editors/graph_editor/introduction.html)
+- [F-Curves: Introduction](https://docs.blender.org/manual/en/latest/editors/graph_editor/fcurves/introduction.html)
+- Bài tiếp theo: **L8.6** Nội suy, easing và tay cầm.

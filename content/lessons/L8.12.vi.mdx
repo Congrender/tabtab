@@ -1,0 +1,95 @@
+---
+id: L8.12
+module: M8
+lang: vi
+title: "Child Of, Follow Path và Limit Location"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L8.11]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl + P", action: "Parent; chọn Path Constraint để gắn vật vào đường cong" }
+  - { keys: "Alt + G", action: "Đưa vị trí của vật về 0" }
+  - { keys: "Alt + R", action: "Đưa xoay của vật về 0" }
+manualRefs:
+  - animation/constraints/relationship/child_of.html
+  - animation/constraints/relationship/follow_path.html
+  - animation/constraints/transform/limit_location.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng thêm ba constraint hay gặp: **Child Of** (làm con tạm thời của vật khác), **Follow Path** (chạy dọc đường cong) và **Limit Location** (giữ vật trong một vùng).
+
+## Xem
+
+<Figure src="images/animation_constraints_relationship_follow-path_offset-follow-curve.png" caption="Follow Path bật Follow Curve: vật chạy theo đường và xoay theo hướng tiếp tuyến." />
+
+## Hiểu
+
+### Child Of: parent bật tắt được
+
+<Figure src="images/animation_constraints_relationship_child-of_panel.png" caption="Child Of: chọn trục Location, Rotation, Scale bị ảnh hưởng và nút Set Inverse." />
+
+**Child Of** cho owner di chuyển **như thể** là con của target. Khác parent thường (<Kbd>Ctrl</Kbd> + <Kbd>P</Kbd>) ở chỗ có **Influence tạo keyframe được**, nên đổi "cha" giữa chừng được: nhân vật nhặt cái cốc trên bàn, cầm đi, rồi đặt xuống.
+
+- **Location / Rotation / Scale**: chọn từng trục chịu ảnh hưởng.
+- **Set Inverse**: khi vật **nhảy chỗ** lúc bật constraint, bấm nút này để nó ở nguyên vị trí hiện tại.
+- **Clear Inverse**: bỏ bù trừ, vật về vị trí tính thẳng từ target.
+
+Mẹo: dùng hai Child Of (bàn và tay) và keyframe Influence ngược nhau để chuyển cốc từ bàn sang tay.
+
+### Follow Path: chạy dọc đường cong
+
+**Follow Path** đặt owner lên một **Curve**: xe trên đường, camera trên ray, hộp trên băng chuyền.
+
+- Cách nhanh: chọn vật, chọn thêm đường cong (active), <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Path Constraint**.
+- **Animate Path**: Blender tự hoạt hình **Evaluation Time** của đường cong theo khung hình, vật bắt đầu chạy. Số khung để đi hết đường nằm ở **Curve Properties ‣ Path Animation ‣ Frames**.
+- **Follow Curve**: vật xoay theo hướng đường. Chỉnh **Forward Axis** và **Up Axis** (hai trục phải khác nhau).
+- **Fixed Position** + **Offset Factor** (0 đến 1): đặt vật theo tỉ lệ chiều dài đường, keyframe Offset Factor để tự điều khiển tốc độ.
+- Vị trí và xoay sẵn có của vật được **cộng thêm** như độ lệch. Muốn vật nằm đúng trên đường: <Kbd>Alt</Kbd> + <Kbd>G</Kbd> và <Kbd>Alt</Kbd> + <Kbd>R</Kbd> trước.
+
+Kết hợp hay dùng: camera Follow Path trên một vòng tròn + **Track To** vào nhân vật = cú máy quay vòng quanh.
+
+### Limit Location: giữ vật trong vùng
+
+**Limit Location** chặn vật không vượt quá **Minimum/Maximum** trên từng trục (tích ô để bật từng giới hạn).
+
+- Chỉ xét **origin** của vật, không xét hình khối. Cube có origin ở giữa với Min Z = 0 vẫn lún nửa người xuống sàn: đặt Min Z bằng nửa chiều cao hoặc dời origin xuống đáy.
+- **Affect Transform**: khi kéo vật bằng tay, giới hạn cả số Location trong panel, tránh "kéo mãi không thấy vật đi".
+
+## Làm thử
+
+1. Thêm **Curve ‣ Bezier Circle**, phóng to (<Kbd>S</Kbd> 5). Thêm **Cone**.
+2. Chọn Cone, <Kbd>Shift</Kbd> + chọn Bezier Circle, <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> ‣ **Path Constraint**. Chọn Cone, <Kbd>Alt</Kbd> + <Kbd>G</Kbd>, <Kbd>Alt</Kbd> + <Kbd>R</Kbd>.
+3. Trong constraint, bấm **Animate Path**, bật **Follow Curve**, thử các **Forward Axis** tới khi mũi nón chỉ về phía trước. Phát.
+4. Thêm **UV Sphere**, gán **Limit Location** với **Min Z** = 1 (bán kính mặc định 1), bật **Affect Transform**. Kéo quả cầu xuống <Kbd>G</Kbd> <Kbd>Z</Kbd>: nó dừng trên sàn.
+5. (Thêm) Gán **Child Of** cho quả cầu, Target = Cone, bấm **Set Inverse**. Phát: quả cầu đi theo nón.
+
+**Tự kiểm tra:** nón chạy vòng và luôn hướng mũi về phía trước, không có keyframe vị trí nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Bật Child Of xong vật nhảy sang chỗ khác. Bấm nút nào để giữ nguyên chỗ?
+    <Option id="a">Set Inverse</Option>
+    <Option id="b">Clear Inverse</Option>
+    <Option id="c">Animate Path</Option>
+  </Question>
+  <Question kind="keys" answer="Ctrl+P">Chọn vật rồi đường cong. Phím nào mở menu có Path Constraint?</Question>
+  <Question kind="choice" answer="b">
+    Cube origin ở giữa, Limit Location Min Z = 0, nhưng Cube vẫn lún xuống sàn. Vì sao?
+    <Option id="a">Chưa bật Affect Transform</Option>
+    <Option id="b">Limit Location chỉ xét origin, không xét hình khối</Option>
+    <Option id="c">Phải dùng Max Z thay vì Min Z</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Child Of](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/child_of.html), [Follow Path](https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html), [Limit Location](https://docs.blender.org/manual/en/latest/animation/constraints/transform/limit_location.html)
+- [Path Animation của Curve](https://docs.blender.org/manual/en/latest/modeling/curves/properties/path_animation.html)
+- Bài tiếp theo: **L8.13** Driver: cho thuộc tính tự điều khiển nhau.

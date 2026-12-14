@@ -1,0 +1,106 @@
+---
+id: L8.10
+module: M8
+lang: vi
+title: "Action, Slot và NLA"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L8.9]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Tab", action: "NLA: vào/thoát Tweak Mode để sửa Action của strip đang chọn" }
+  - { keys: "Shift + A", action: "NLA: thêm strip từ một Action" }
+  - { keys: "Shift + T", action: "NLA: thêm strip Transition giữa hai strip" }
+  - { keys: "Shift + D", action: "NLA: nhân bản strip" }
+manualRefs:
+  - animation/actions.html
+  - editors/dope_sheet/modes/action.html
+  - editors/nla/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu keyframe được **cất ở đâu** (Action và Slot), tạo nhiều đoạn hoạt hình riêng cho cùng một vật, rồi **ghép và trộn** chúng trong **NLA Editor**.
+
+## Xem
+
+<Figure src="images/editors_nla_introduction_example.png" caption="NLA Editor: các track xếp chồng như layer, mỗi strip là một Action." />
+
+## Hiểu
+
+### Action: hộp chứa hoạt hình
+
+Keyframe không nằm trực tiếp trên vật. Chúng nằm trong một **Action**, và vật **dùng** Action đó, giống như mesh dùng vật liệu. Lần đầu bạn bấm <Kbd>I</Kbd>, Blender tự tạo Action (ví dụ `CubeAction`).
+
+- Action là **data-block**: đổi tên, nhân bản, append sang file khác được. Rất tiện để làm thư viện động tác: đi, chạy, nhảy, mỗi cái một Action.
+- Xem và đổi Action đang dùng ở **Dope Sheet ‣ Action Editor** hoặc **Object Properties ‣ Animation**.
+
+### Slot: một Action cho nhiều vật
+
+Từ Blender 4.4, mỗi Action chia thành các **Slot**. Slot cho biết dữ liệu hoạt hình **dành cho ai**. Ví dụ quả bóng nảy và vật liệu đổi màu mỗi lần chạm đất: cùng một Action "Bóng nảy" với hai slot, một cho object, một cho material.
+
+<Figure src="images/animation_actions_slots_ui.png" caption="Bảng Animation: chọn Action và Slot cho vật." />
+
+- Tên **Action** mô tả **chuyển động**, tên **Slot** mô tả **đối tượng** được hoạt hình.
+- Khi gán Action cho vật, nhớ chọn đúng Slot. Slot trống nghĩa là chưa có gì chạy.
+
+<Callout type="note" title="Ghi chú 5.2 LTS">
+Action Slot có từ 4.4, nên 5.2 LTS và 5.3 giống nhau ở phần này. Hướng dẫn cũ (trước 4.4) không có Slot: mỗi Action chỉ cho một vật.
+</Callout>
+
+### Action Editor
+
+Chế độ **Action Editor** của Dope Sheet chỉ hiện key của **một Action**. Header có menu chọn Action, nút **New** (tạo Action mới), và:
+
+- **Push Down**: đẩy Action hiện tại xuống thành một strip trong NLA.
+- **Stash**: cất Action vào một track NLA bị tắt tiếng, để dành dùng sau.
+
+Cả hai đều để vật **trống Action**, sẵn sàng hoạt hình đoạn mới.
+
+### NLA: dựng phim từ các Action
+
+**NLA Editor** (NonLinear Animation) làm việc ở mức **đoạn** thay vì từng key:
+
+<Figure src="images/editors_nla_strips_basics-transition.png" caption="Hai strip Action với một strip Transition ở giữa." />
+
+- **Track**: như layer, track trên đè track dưới (hoặc trộn, tùy **Blending**). Có nút **Mute**, **Lock**, **Solo** (ngôi sao).
+- **Action Track** (header cam, trên cùng): chứa Action đang hoạt động, nơi key mới được ghi.
+- **Strip**: một lần phát Action. Kéo để đổi thời điểm, <Kbd>S</Kbd> để kéo dài/thu ngắn, Sidebar (<Kbd>N</Kbd>) có **Repeat**, **Playback Scale**, **Blending**, **Extrapolation** (Hold, Hold Forward, Nothing), **Blend In/Out**.
+- <Kbd>Shift</Kbd> + <Kbd>A</Kbd> thêm strip từ Action có sẵn. <Kbd>Shift</Kbd> + <Kbd>T</Kbd> thêm **Transition** giữa hai strip đang chọn.
+- Muốn sửa key của một strip: chọn nó, <Kbd>Tab</Kbd> vào **Tweak Mode**, sửa trong Dope Sheet/Graph Editor, <Kbd>Tab</Kbd> để thoát.
+
+## Làm thử
+
+1. Cube đứng yên. Ở khung 1 và 20, tạo động tác **nảy lên**: key Z = 0, Z = 2, Z = 0 (khung 1, 10, 20). Trong Action Editor đổi tên Action thành `Nay`.
+2. Bấm **Push Down**. Bấm **New** để tạo Action mới, hoạt hình **xoay 360°** quanh Z từ khung 1 đến 20, đặt tên `Xoay`. **Push Down** tiếp.
+3. Mở **NLA Editor** (đổi kiểu một vùng sang Nonlinear Animation). Thấy hai track, mỗi track một strip.
+4. Kéo strip `Xoay` sang bắt đầu ở khung 20. Chọn strip `Nay`, <Kbd>N</Kbd> ‣ **Repeat** = 3.
+5. Phát: Cube nảy 3 lần rồi xoay. Chọn strip `Nay`, <Kbd>Tab</Kbd>, sửa độ cao nảy, <Kbd>Tab</Kbd> thoát.
+
+**Tự kiểm tra:** bạn tái sử dụng một Action nhiều lần mà không chép lại keyframe.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Keyframe của một vật thực ra được lưu ở đâu?
+    <Option id="a">Trong mesh của vật</Option>
+    <Option id="b">Trong một Action mà vật đang dùng</Option>
+    <Option id="c">Trong Timeline</Option>
+  </Question>
+  <Question kind="keys" answer="Tab">Trong NLA, phím nào vào Tweak Mode để sửa Action của strip?</Question>
+  <Question kind="choice" answer="c">
+    Slot trong Action dùng để làm gì?
+    <Option id="a">Lưu nhiều phiên bản của cùng một keyframe</Option>
+    <Option id="b">Chia Action theo khoảng thời gian</Option>
+    <Option id="c">Chứa dữ liệu hoạt hình riêng cho từng đối tượng trong cùng một Action</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Actions](https://docs.blender.org/manual/en/latest/animation/actions.html), [Action Editor](https://docs.blender.org/manual/en/latest/editors/dope_sheet/modes/action.html)
+- [NLA Editor](https://docs.blender.org/manual/en/latest/editors/nla/introduction.html), [Strips](https://docs.blender.org/manual/en/latest/editors/nla/strips.html)
+- Bài tiếp theo: **L8.11** Constraint: Track To và Copy Location.
