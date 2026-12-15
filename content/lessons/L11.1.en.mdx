@@ -1,0 +1,93 @@
+---
+id: L11.1
+module: M11
+lang: en
+title: "What Geometry Nodes is: editing shapes with nodes"
+blenderVersion: "5.3"
+level: Advanced
+duration: 8 min
+prerequisites: [L4.1]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/introduction.html
+  - editors/geometry_node.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand that **Geometry Nodes** modifies geometry with node-based operations, know it attaches to an object through a **modifier**, and know what **Group Input** and **Group Output** mean.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_introduction_properties.png" caption="The Geometry Nodes modifier in the modifier stack. Below is the Geometry Node Editor with its node group." />
+
+## Understand
+
+### The big idea
+
+**Geometry Nodes** is a system for **modifying an object's geometry with node-based operations**. Instead of dragging vertices by hand, you describe a **procedure**: what to start from, how to change it, what to scatter. Change one setting and the whole result updates, which suits things that repeat, are random or need many adjustments (fences, plants, buildings, effects).
+
+### Modifier and node group
+
+Geometry Nodes is used through the **Geometry Nodes Modifier** (Modifiers tab) and the **Geometry Node Editor**, where you build the nodes. The set of nodes tied to a modifier is a **node group**.
+
+- The geometry **before the modifier** (the original, or the result of the previous modifier) goes into the **Group Input** node.
+- The nodes in between process it.
+- The result goes to the **Group Output** node and is passed to the next modifier.
+
+If nothing is connected between those two nodes, the geometry passes through unchanged. Everything you do is inserting steps in between.
+
+### What kinds of geometry it handles
+
+- **Empties**
+- **Meshes**
+- **Curves**
+- **Point Clouds**
+- **Volumes**
+- **Instances** (lightweight copies of a shape, lesson L11.8)
+
+### The Geometry Node Editor
+
+The header has a **Node Tree Sub-Type**: **Modifier** (for node groups used in modifiers) or **Tool** (for **node-based tools**, lesson L11.12). It has an **Add** menu, a **Geometry Node Group** data-block menu to create or pick a node group, and a **Pin** button that keeps the current node group visible even when you select another object. The Sidebar has **Node**, **Tool**, **View** and **Group** tabs (edit the node group's inputs and outputs).
+
+The Geometry Nodes modifier also lets you change the node group's **input values** right in the Modifiers tab, without opening the node editor. That makes it easy to share a node group as a simple tool.
+
+## Try it
+
+1. Open a new file and select the **Default Cube**. In the **Modifiers** tab (wrench) ‣ **Add Modifier** ‣ **Geometry Nodes**.
+2. Click **New** to create a node group. Switch an area to the **Geometry Node Editor**. You see **Group Input** connected to **Group Output**.
+3. Press <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, add a **Transform Geometry** node and insert it between the two. Change **Translation** to move the cube.
+4. Look at the Modifiers tab again: the node group is attached to the modifier. Try **Ctrl + Z** and redo it.
+5. Click **Pin** in the editor header, select another object and see the node group stay displayed.
+
+**Self-check:** you can describe the path of geometry: original ‣ Group Input ‣ nodes ‣ Group Output ‣ next modifier.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    How is Geometry Nodes attached to an object?
+    <Option id="a">By a material</Option>
+    <Option id="b">With a Geometry Nodes Modifier</Option>
+    <Option id="c">With a constraint</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which node receives the original geometry in a node group?
+    <Option id="a">Group Input</Option>
+    <Option id="b">Group Output</Option>
+    <Option id="c">Viewer</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What is an instance in Geometry Nodes?
+    <Option id="a">A type of material</Option>
+    <Option id="b">Another modifier</Option>
+    <Option id="c">A lightweight copy of geometry that does not duplicate its data</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Geometry Nodes introduction](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/introduction.html)
+- [Geometry Node Editor](https://docs.blender.org/manual/en/latest/editors/geometry_node.html)
+- Next lesson: **L11.2** Building a node group: links, Viewer and Spreadsheet.

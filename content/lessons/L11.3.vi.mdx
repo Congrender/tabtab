@@ -1,0 +1,99 @@
+---
+id: L11.3
+module: M11
+lang: vi
+title: "Primitive, Transform, Join và Set Position"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L11.2]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/mesh/primitives/grid.html
+  - modeling/geometry_nodes/mesh/primitives/cube.html
+  - modeling/geometry_nodes/mesh/primitives/uv_sphere.html
+  - modeling/geometry_nodes/geometry/operations/transform_geometry.html
+  - modeling/geometry_nodes/geometry/join_geometry.html
+  - modeling/geometry_nodes/geometry/write/set_position.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo hình **từ con số** bằng node primitive, rồi dùng **Transform Geometry**, **Join Geometry** và **Set Position** để di chuyển và ghép hình.
+
+## Xem
+
+<Figure src="images/node-types_GeometryNodeMeshGrid.webp" caption="Node Grid: tạo mặt phẳng trên mặt XY với Size và số đỉnh." />
+
+## Hiểu
+
+### Primitive: tạo hình không cần hình gốc
+
+Các node nhóm **Mesh ‣ Primitives** tạo hình mới, **không cần Group Input**. Ví dụ:
+
+- **Grid**: mặt phẳng trên mặt **XY**. Có **Size X/Y** và **Vertices X/Y** (số đỉnh, ít hơn 2 thì không ra hình).
+- **Cube**: khối hộp với **Size** và số đỉnh mỗi trục. Mặt trong rỗng như cube thường.
+- **UV Sphere**, **Cylinder**, **Cone**, **Ico Sphere**, **Mesh Circle**, **Mesh Line**…
+
+Mẹo: node có ô **UV Map** ở output, nhưng muốn dùng sau khi Apply thì phải lưu qua **Store Named Attribute** (ở miền Face Corner).
+
+### Transform Geometry
+
+Di chuyển, xoay, scale **cả hình** một lần (không theo từng phần tử). **Mode** có **Components** (ba ô **Translation**, **Rotation**, **Scale**) hoặc **Matrix** (một ma trận biến đổi). Để chuyển từng điểm riêng thì dùng Set Position, còn chuyển từng instance thì dùng các node Translate/Rotate/Scale Instances (L11.8).
+
+### Join Geometry
+
+**Join Geometry** gộp nhiều hình tách rời thành **một**. Nếu các đầu vào là loại khác nhau (mesh và curve) thì đầu ra chứa cả hai loại. Khi gộp mesh có material khác nhau, các material slot được hợp lại. Attribute có ở hình này mà thiếu ở hình kia sẽ được điền giá trị mặc định cho phần thiếu. Thứ tự index giữ theo thứ tự các đầu vào của ổ nối (multi-input).
+
+### Set Position
+
+**Set Position** đổi vị trí của **từng điểm** (hoặc từng instance). Có các input:
+
+- **Selection**: điểm nào bị đổi (mặc định tất cả).
+- **Position**: vị trí mới, mặc định là vị trí hiện tại (node không làm gì).
+- **Offset**: dịch thêm một vector cho mỗi điểm.
+
+Vì Position và Offset là **field** (bài L11.4), bạn có thể cho mỗi điểm một giá trị khác nhau, ví dụ nâng đỉnh lên theo noise để tạo địa hình.
+
+## Làm thử
+
+1. Tạo object mới (một mặt phẳng), thêm modifier Geometry Nodes ‣ **New**. **Xóa** liên kết giữa Group Input và Group Output (<Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>).
+2. Thêm node **Grid** (Size 4 × 4, Vertices 20 × 20) và nối vào **Group Output**.
+3. Thêm **Set Position** giữa hai node. Gõ **Offset Z = 0.5**: cả lưới nâng lên.
+4. Thêm **Cube** (Size 1) và **Transform Geometry** (Translation Z = 1). Dùng **Join Geometry** gộp Grid và Cube.
+5. Mở **Spreadsheet** để xem số đỉnh sau Join bằng tổng hai hình.
+6. Thử thêm **UV Sphere** vào ổ nối của Join và dịch bằng Transform.
+
+**Tự kiểm tra:** bạn nói được Transform Geometry khác Set Position ở chỗ nào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Node nào gộp nhiều hình thành một?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Set Position</Option>
+    <Option id="c">Viewer</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Grid tạo mặt phẳng trên mặt nào?
+    <Option id="a">YZ</Option>
+    <Option id="b">XZ</Option>
+    <Option id="c">XY</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Muốn đổi vị trí của từng điểm riêng, dùng node nào?
+    <Option id="a">Transform Geometry</Option>
+    <Option id="b">Set Position</Option>
+    <Option id="c">Join Geometry</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Grid](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/primitives/grid.html)
+- [Transform Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/transform_geometry.html)
+- [Join Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/join_geometry.html)
+- [Set Position](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/write/set_position.html)
+- Bài tiếp theo: **L11.4** Field và attribute.

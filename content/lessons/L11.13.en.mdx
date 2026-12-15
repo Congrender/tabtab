@@ -1,0 +1,118 @@
+---
+id: L11.13
+module: M11
+lang: en
+title: "Zones: Repeat, For Each, Simulation, Bake and performance"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.12]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/utilities/repeat_zone.html
+  - modeling/geometry_nodes/utilities/for_each_geometry_zone.html
+  - modeling/geometry_nodes/simulation/simulation_zone.html
+  - modeling/geometry_nodes/baking.html
+  - modeling/geometry_nodes/performance.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **Repeat Zone** to run nodes repeatedly, understand **For Each Element** and the **Simulation Zone**, know how to **Bake** results, and the rules for keeping a node tree **fast**.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_repeat-zone_example.png" caption="A Repeat Zone builds a pyramid with an adjustable number of levels: each iteration adds one block." />
+
+## Understand
+
+### Repeat Zone
+
+A **Repeat Zone** executes a set of nodes **multiple times**. It consists of a **Repeat Input** node on the left, a **Repeat Output** node on the right and an orange area between them holding the nodes to repeat.
+
+- **Iterations**: how many times to run. The **Iteration** output is the current index, starting at **0**.
+- The first pass takes the zone's inputs. Each pass's result becomes the next pass's input, and the last pass's result leaves the zone.
+- Nodes **inside** the zone can read data from nodes **outside** (the same in every iteration) but **cannot** send data out except through the Repeat Output.
+- Add inputs by dragging a node output into the blank socket, or in the **Repeat Items** list.
+
+In the figure: each iteration creates a cube, moves it into position and **joins** it with the previous result, making a multi-level pyramid. **Inspection Index** lets the Viewer show one specific iteration.
+
+### For Each Element
+
+**For Each Element** runs nodes **for every element** of a geometry: each face, point or instance. It suits cases that **generate complex geometry per element**, like a unique tree on each curve or a building on each face.
+
+- **Geometry** (to iterate over), **Selection**, **Domain**.
+- **Index** and **Element** (geometry with only the current element).
+- The main outputs create attributes on the main geometry; the **Generated** panel joins the geometry produced in each iteration.
+
+**Performance note:** splitting big geometry into many tiny pieces is slow. For small amounts of data, ordinary nodes are usually faster. Not using the **Element** output is faster (Blender does not compute it).
+
+### Simulation Zone
+
+A **Simulation Zone** lets **one frame's result influence the next**, so even simple rules lead to complex results over time. It has a **Simulation Input** and **Simulation Output**.
+
+- Inputs connected to Simulation Input are evaluated **once at the start**. Nodes outside linked into the zone are re-evaluated **every step**.
+- **Delta Time**: the time between frames, so the simulation stays consistent when the frame rate changes.
+- **Skip**: bypass the zone, sending inputs straight to the output.
+- Not available in the Tool context.
+- The simulation is tied to animation: it only runs while the frame **changes**, and is **cached** (the purple line on the Timeline).
+
+The 5.3 manual also lists physics simulation nodes (Cloth Dynamics, Hair Dynamics, XPBD Solver, Collider…). That is an advanced topic to look up when needed.
+
+### Bake
+
+**Baking** saves intermediate results to disk to **reload** instead of recomputing. Two methods: the **Bake** node (bake part of a tree) and **Simulation Zone baking**. The file must be **saved** on disk before baking. The baked format is **not** an interchange format between Blender versions (volumes use OpenVDB). The **Bake Geometry Node** command bakes every simulation and bake node in all modifiers of the selected objects. For render farms, bake to disk.
+
+### Performance rules
+
+- **Reduce the amount of geometry** processed: lower-res meshes, fewer subdivisions, fewer points and instances.
+- Use **instances** rather than real geometry, and **Realize only at the end**, when needed.
+- Use **Selection** to limit the work.
+- Avoid recomputing the same field many times; store it with **Capture Attribute**.
+- **Booleans, Proximity, Raycast and simulations** are heavy: use them carefully.
+- Remove unused nodes, group with node groups, **bake** parts that rarely change.
+- Use **Node Timings** (L11.2) to find slow spots.
+
+## Try it
+
+1. Build a **Repeat Zone** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Utilities ‣ Repeat). Set **Iterations = 5**.
+2. Inside the zone: connect **Geometry** from Repeat Input through **Transform Geometry** (Translation Z = 1, Scale 0.8) into Repeat Output.
+3. Outside the zone: a **Cube** into Repeat Input, and **Join Geometry** to merge the original Cube with the zone result. You get a stack of shrinking blocks. (Or build the pyramid from the sample figure.)
+4. Add a **Viewer** and change the **Inspection Index** to see each iteration.
+5. Try a **Simulation Zone**: Grid ‣ Simulation Input ‣ **Set Position** (**Offset** từ **Combine XYZ** với Z = **Delta Time**) ‣ Simulation Output. Press Space: the grid **rises steadily** over time.
+6. **Save the file** to disk, then find the simulation **Bake** command (see the Baking page in the manual) and try it.
+
+**Self-check:** you can explain why Realize Instances belongs at the end of the tree, not the start.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    What number does the Repeat Zone's Iteration output start at?
+    <Option id="a">0</Option>
+    <Option id="b">1</Option>
+    <Option id="c">10</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    How does a Simulation Zone differ from a Repeat Zone?
+    <Option id="a">No difference</Option>
+    <Option id="b">It runs many times in one frame</Option>
+    <Option id="c">One frame's result feeds the next, over time</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What does baking help with?
+    <Option id="a">Changing geometry color</Option>
+    <Option id="b">Saving a result to reload instead of recomputing</Option>
+    <Option id="c">Increasing the instance count</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Repeat Zone](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/repeat_zone.html)
+- [For Each Element Zone](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/for_each_geometry_zone.html)
+- [Simulation Zone](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/simulation_zone.html)
+- [Baking](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/baking.html)
+- [Performance](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/performance.html)
+- Next lesson: **L11.14** Project: a field of trees scattered over terrain.

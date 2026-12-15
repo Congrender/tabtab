@@ -1,0 +1,103 @@
+---
+id: L11.8
+module: M11
+lang: en
+title: "Instances: lightweight copies with Instance on Points"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.7]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/instances.html
+  - modeling/geometry_nodes/instances/instance_on_points.html
+  - modeling/geometry_nodes/instances/realize_instances.html
+  - modeling/geometry_nodes/instances/randomize_transforms.html
+  - modeling/geometry_nodes/input/scene/object_info.html
+  - modeling/geometry_nodes/input/scene/collection_info.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand **instances** (lightweight copies), use **Instance on Points** to place a shape on many points, **Randomize Transforms** to vary them, and know when to **Realize Instances**.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_instances-nested.png" caption="Nested instances: a plane, a sphere and cones store only three unique meshes." />
+
+## Understand
+
+### What an instance is
+
+**Instancing** lets you **duplicate geometry and store it in an object without duplicating the actual data**. Each instance only remembers **which geometry** it uses and **how it is transformed** (position, rotation, scale). So 1,000 instanced trees cost the memory of **one** tree, and render engines like Cycles handle them very well.
+
+An instance can reference **a geometry**, **an object** or **a collection**. Instances can contain other instances (**nesting**), up to **eight levels** for viewing and rendering.
+
+### Instance on Points
+
+**Instance on Points** adds **a reference to a geometry on each point** of the input. It works on any geometry with a Point domain (meshes, point clouds, curve control points). Main inputs:
+
+- **Points**: the geometry whose points get instances.
+- **Selection**: which points get an instance (true) or are skipped (false).
+- **Instance**: the geometry placed on each point.
+- **Pick Instance** + **Instance Index**: choose **one of several** instances (often with **Collection Info**). By default it uses the point ID, otherwise the index.
+- **Rotation** and **Scale**: per-instance rotation and size.
+
+### Getting geometry to instance
+
+- **Object Info**: gets an object's geometry or transform. Enable **As Instance** to instance the whole object (even types without geometry, like lights). Drag an object into the editor to get the node.
+- **Collection Info**: gets a whole collection. Enable **Separate Children** so each child is its own instance, then use **Pick Instance** to choose randomly. **Reset Children** removes children's transforms.
+- Or connect **geometry made with nodes** (Cube, Cone…) directly.
+
+### Randomize Transforms
+
+**Randomize Transforms** applies **random translation, rotation and scale** to instances. **Offset**, **Rotation** and **Scale** are maximums. It has **Local Space**, **Scale Axes** (Uniform or Axes), **Flipping** and **Seed**. Use it for rocks, grass and trees so they do not look identical.
+
+### Processing instances and Realize
+
+Most nodes process **each unique geometry once**, not every instance. For example a Subdivision Surface at the end only subdivides **three meshes**, not each copy, so the result is **the same on every instance**. To make each copy different you must **Realize Instances**, turning instances into real geometry.
+
+**Realize Instances** has **Selection** and **Realize All**/**Depth** for nested instances. The cost is memory and speed with many complex shapes. Rule of thumb: **realize only at the end, when needed**.
+
+## Try it
+
+1. Build **Grid** (Size 10, Vertices 10 × 10) and connect it to the **Points** input of **Instance on Points**.
+2. Use a **Cone** (Radius Bottom 0.2, Depth 1) as the **Instance**. Connect the result to Group Output: 100 cones on the grid.
+3. Add **Random Value** (Float 0.5 to 1.5) into the **Scale** of Instance on Points. The cones have different sizes.
+4. Replace Random Value with a **Randomize Transforms** node after Instance on Points and change **Seed**.
+5. Open the Spreadsheet and choose Domain **Instance** to see the 100 instances.
+6. Add **Realize Instances** at the end: the Spreadsheet now shows thousands of real vertices.
+
+**Self-check:** you can say why instances are lighter than duplicating a mesh and when you need Realize.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Which node places a geometry on many points as instances?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Transform Geometry</Option>
+    <Option id="c">Instance on Points</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What does Realize Instances do?
+    <Option id="a">Turns instances into real geometry</Option>
+    <Option id="b">Deletes instances</Option>
+    <Option id="c">Recolors instances</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Why are instances lightweight?
+    <Option id="a">They have no shape</Option>
+    <Option id="b">They do not duplicate the source geometry data</Option>
+    <Option id="c">They only show in the viewport</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Instances](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html)
+- [Instance on Points](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/instance_on_points.html)
+- [Realize Instances](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/realize_instances.html)
+- [Randomize Transforms](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/randomize_transforms.html)
+- Next lesson: **L11.9** Scattering on surfaces: Distribute Points and Scatter.

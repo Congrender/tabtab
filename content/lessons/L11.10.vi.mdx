@@ -1,0 +1,95 @@
+---
+id: L11.10
+module: M11
+lang: vi
+title: "Biến đổi mesh: Extrude, Scale Elements và Subdivision"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L11.6]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/mesh/operations/extrude_mesh.html
+  - modeling/geometry_nodes/mesh/operations/scale_elements.html
+  - modeling/geometry_nodes/mesh/operations/subdivision_surface.html
+  - modeling/geometry_nodes/mesh/operations/dual_mesh.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng các node chỉnh mesh quen thuộc từ Edit Mode: **Extrude Mesh**, **Scale Elements**, **Subdivision Surface**, kết hợp **Selection** để dựng hình khối.
+
+## Xem
+
+<Figure src="images/node-types_GeometryNodeExtrudeMesh.webp" caption="Node Extrude Mesh: Mode, Selection, Offset và Offset Scale." />
+
+## Hiểu
+
+### Extrude Mesh
+
+**Extrude Mesh** tạo cạnh hoặc mặt mới trên phần tử được chọn rồi **dịch chúng** đi một đoạn. Giống công cụ Extrude trong Edit Mode, nhưng **luôn bỏ mặt sau** của phần đùn. Có ba **Mode**:
+
+- **Vertices**: thêm một cạnh rời cho mỗi đỉnh.
+- **Edges**: thêm một mặt cho mỗi cạnh.
+- **Faces**: đùn các mặt.
+
+Input: **Selection** (phần tử nào), **Offset** (mặc định theo pháp tuyến), **Offset Scale** (nhân hệ số) và **Individual** (chỉ Mode Faces): đùn **từng mặt riêng** thay vì gộp cả cụm.
+
+### Scale Elements
+
+**Scale Elements** scale các **mặt hoặc cạnh** được chọn, với **Scale** và **Center** (tâm) cho từng phần tử. Các phần tử nối nhau scale cùng nhau theo trung bình. **Scale Mode**: **Uniform** hoặc **Single Axis** (dọc một trục). Rất hợp đi cùng Extrude ở chế độ Individual: đùn rồi **thu nhỏ** mặt trên để thành chóp cụt, bậc thang, ô cửa.
+
+### Subdivision Surface
+
+**Subdivision Surface** chia mesh mịn theo Catmull-Clark. Input chính là **Level**. Có **Edge Crease** và **Vertex Crease** (giữ góc sắc), **UV Smooth**, **Boundary Smooth** và **Limit Surface**. Đặt nó **cuối** cây (sau đã đặt Selection, Extrude) để các node kia chạy trên hình ít đỉnh, nhanh hơn.
+
+### Dual Mesh
+
+**Dual Mesh** đổi mỗi mặt thành đỉnh và ngược lại (ví dụ ico sphere thành hình dạng lục giác và ngũ giác), là mẹo để có họa tiết lạ.
+
+### Mẫu: tòa nhà từ mặt
+
+1. Grid ‣ **Extrude Mesh** (Faces, **Individual** bật, Offset Scale ngẫu nhiên theo Random Value) ‣ khối cao thấp như thành phố.
+2. Thêm **Scale Elements** (Face, Scale 0.8) trước Extrude để các khối cách nhau.
+
+## Làm thử
+
+1. Dựng **Grid** (Size 10, Vertices 10 × 10) nối vào **Extrude Mesh**. Đặt **Mode Faces**, bật **Individual**.
+2. Đặt **Offset Scale** bằng **Random Value** (Float, Min 0.2, Max 2) nối vào ổ Offset Scale. Bạn có khối cao thấp như thành phố.
+3. Chèn **Scale Elements** (Domain Face, Scale 0.8) **trước** Extrude để mỗi ô thu nhỏ lại, có khe giữa các khối.
+4. Thêm **Subdivision Surface** (Level 1) cuối cây để xem khối mềm lại.
+5. Dùng **Box Selection** nối vào **Selection** của Extrude để chỉ đùn một vùng.
+
+**Tự kiểm tra:** bạn giải thích được vì sao đặt Subdivision Surface ở cuối cây giúp nhẹ hơn.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Chế độ Individual của Extrude Mesh làm gì?
+    <Option id="a">Đùn cả mesh thành một khối</Option>
+    <Option id="b">Đùn từng mặt riêng thay vì gộp cả cụm</Option>
+    <Option id="c">Xóa mặt sau và cạnh</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Node nào scale từng mặt hoặc cạnh quanh tâm riêng?
+    <Option id="a">Scale Elements</Option>
+    <Option id="b">Join Geometry</Option>
+    <Option id="c">Realize Instances</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Subdivision Surface dùng phương pháp nào?
+    <Option id="a">Boolean</Option>
+    <Option id="b">Poisson Disk</Option>
+    <Option id="c">Catmull-Clark</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Extrude Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/extrude_mesh.html)
+- [Scale Elements](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/scale_elements.html)
+- [Subdivision Surface](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/subdivision_surface.html)
+- [Dual Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/dual_mesh.html)
+- Bài tiếp theo: **L11.11** Attribute nâng cao: Capture, Store, Transfer và Sample.

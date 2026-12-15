@@ -1,0 +1,93 @@
+---
+id: L11.1
+module: M11
+lang: vi
+title: "Geometry Nodes là gì: sửa hình bằng node"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 8 phút
+prerequisites: [L4.1]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/introduction.html
+  - editors/geometry_node.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **Geometry Nodes** là hệ thống sửa hình học bằng node, biết nó gắn vào object qua **modifier**, và biết ý nghĩa của **Group Input** và **Group Output**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_introduction_properties.png" caption="Modifier Geometry Nodes trong modifier stack. Phần dưới là Geometry Node Editor với node group của nó." />
+
+## Hiểu
+
+### Ý tưởng chính
+
+**Geometry Nodes** là hệ thống **sửa đổi hình học của một object bằng các phép toán dạng node**. Bạn không kéo từng đỉnh bằng tay mà mô tả **quy trình**: bắt đầu từ hình nào, biến đổi ra sao, rải thêm gì. Thay một thông số là cả kết quả đổi theo, nên rất hợp để làm thứ lặp lại, ngẫu nhiên hoặc cần chỉnh nhiều lần (hàng rào, cây cối, tòa nhà, hiệu ứng).
+
+### Modifier và node group
+
+Geometry Nodes dùng qua **Geometry Nodes Modifier** (tab Modifiers) cùng **Geometry Node Editor**, nơi bạn dựng các node. Bộ node gắn với modifier gọi là **node group**.
+
+- Hình **trước modifier** (hình gốc, hoặc kết quả của modifier trước đó) đi vào node **Group Input**.
+- Các node ở giữa xử lý hình.
+- Kết quả đi ra node **Group Output** và được chuyển cho modifier kế tiếp.
+
+Nếu không nối gì giữa hai node này thì hình đi qua nguyên vẹn. Mọi thứ bạn làm là chèn thêm các bước vào giữa.
+
+### Geometry Nodes xử lý được loại hình nào
+
+- **Empty**
+- **Mesh** (lưới)
+- **Curve** (đường cong)
+- **Point Cloud** (đám điểm)
+- **Volume** (thể tích)
+- **Instance** (bản sao nhẹ của một hình, bài L11.8)
+
+### Geometry Node Editor
+
+Header có **Node Tree Sub-Type**: **Modifier** (cho node group dùng trong modifier) hoặc **Tool** (cho **node-based tool**, bài L11.12). Có menu **Add** để thêm node, ô chọn **Geometry Node Group** để tạo hoặc chọn node group, và nút **Pin** giữ nguyên node group đang xem dù bạn chọn object khác. Sidebar có tab **Node**, **Tool**, **View** và **Group** (sửa input/output của node group).
+
+Modifier Geometry Nodes cũng cho bạn đổi **giá trị input** của node group ngay ở tab Modifiers, không cần mở node editor. Đây là điểm mạnh để chia sẻ một node group như một công cụ đơn giản.
+
+## Làm thử
+
+1. Mở file mới, chọn **Default Cube**. Mở tab **Modifiers** (cờ lê) ‣ **Add Modifier** ‣ **Geometry Nodes**.
+2. Bấm **New** để tạo node group. Chuyển sang một khung có **Geometry Node Editor**, hoặc đổi một vùng sang editor này. Bạn thấy **Group Input** nối vào **Group Output**.
+3. Bấm <Kbd>Shift</Kbd> + <Kbd>A</Kbd>, thêm node **Transform Geometry** và chèn vào giữa hai node. Chỉnh **Translation** để khối cube dịch chuyển.
+4. Nhìn lại tab Modifiers: node group đã gắn vào modifier. Thử **Ctrl + Z** rồi thử lại.
+5. Bấm **Pin** trên header editor, chọn object khác và xem node group vẫn hiển thị.
+
+**Tự kiểm tra:** bạn kể được đường đi của hình: hình gốc ‣ Group Input ‣ các node ‣ Group Output ‣ modifier kế tiếp.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Geometry Nodes gắn vào object bằng cách nào?
+    <Option id="a">Bằng một material</Option>
+    <Option id="b">Bằng Geometry Nodes Modifier</Option>
+    <Option id="c">Bằng một constraint</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Hình gốc đi vào node group qua node nào?
+    <Option id="a">Group Input</Option>
+    <Option id="b">Group Output</Option>
+    <Option id="c">Viewer</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Instance trong Geometry Nodes là gì?
+    <Option id="a">Một loại material</Option>
+    <Option id="b">Một modifier khác</Option>
+    <Option id="c">Bản sao nhẹ của hình, không nhân đôi dữ liệu</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Geometry Nodes introduction](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/introduction.html)
+- [Geometry Node Editor](https://docs.blender.org/manual/en/latest/editors/geometry_node.html)
+- Bài tiếp theo: **L11.2** Dựng node group: kết nối, Viewer và Spreadsheet.

@@ -1,0 +1,92 @@
+---
+id: L11.9
+module: M11
+lang: en
+title: "Scattering on surfaces: Distribute Points and Scatter"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L11.8]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/point/distribute_points_on_faces.html
+  - modeling/geometry_nodes/generate/scatter_on_surface.html
+  - modeling/geometry_nodes/input/scene/collection_info.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Scatter points and instances over a mesh with **Distribute Points on Faces** and the **Scatter on Surface** node, controlling density, spacing and the scatter area.
+
+## Watch
+
+<Figure src="images/node-types_GeometryNodeDistributePointsOnFaces.webp" caption="The Distribute Points on Faces node: Points, Normal and Rotation." />
+
+## Understand
+
+### Distribute Points on Faces
+
+**Distribute Points on Faces** places **points** on the **surface** of a mesh (it needs faces). Point, corner and face attributes (including vertex weights and UVs) are transferred to the new points. The node also creates a stable **ID** for each point (used by Random Value and Instance on Points), so when density changes or the mesh deforms, remaining points keep their values.
+
+- **Distribution Method**: **Random** (fastest) or **Poisson Disk** (random but keeps a **minimum distance** between points, which looks even and natural).
+- **Density**: points per **square meter**. Poisson Disk also has **Density Max** and **Distance Min**.
+- **Selection**: which faces take part.
+- **Seed**: changes the pattern.
+- **Normal** and **Rotation** outputs: the normal, and an Euler rotation built from it, handy to **align instances perpendicular to the surface**. The Z axis of that rotation is arbitrary.
+
+To vary density by area (thick grass here, sparse there), multiply **Density** by a **field** (like Vertex Weight or Noise).
+
+### Scatter on Surface
+
+**Scatter on Surface** is an all-in-one node: it scatters **points or instances** over a mesh with density, randomness and Poisson Disk. Good for grass, rocks and debris on terrain.
+
+- **Density Method**: **Density** (points per area) or **Amount** (a fixed total).
+- **Distribution Method**: **Random** or **Poisson Disk** (with **Minimum Distance**).
+- **Distribution Mask**: a 0 to 1 field limiting where scattering happens.
+- **Instancing**: source from a **Data-Block** (object, collection) or **Geometry**; **Pick Instance** chooses randomly from a collection.
+- **Viewport Visibility**: percentage of instances shown in the viewport (to keep it light).
+- **Realize Instances**, **Keep Surface**, **Surface Offset** (push out along the normal).
+- **Seed** and **Instance Seed**.
+
+The manual route (Distribute + Instance on Points + Randomize Transforms) gives you **control of each step**, while Scatter on Surface is **faster** when it fits.
+
+## Try it
+
+1. Build **Grid** (Size 10, Vertices 30 × 30) ‣ **Set Position** (Offset Z from Noise as in L11.5) for terrain.
+2. Add **Distribute Points on Faces** (Random, Density 5). Connect **Points** to **Instance on Points** and **Rotation** to its **Rotation**. Use a **Cone** as the Instance.
+3. Switch to **Poisson Disk**, set **Distance Min 0.4** and compare how even it looks.
+4. Try **Scatter on Surface** in place of those two nodes: choose **Instancing ‣ Geometry** and connect the Cone.
+5. Set **Viewport Visibility** to 50% to see the viewport get lighter.
+
+**Self-check:** you can say how Poisson Disk differs from Random and what the Rotation output is for.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    How does Poisson Disk differ from Random?
+    <Option id="a">It keeps a minimum distance between points</Option>
+    <Option id="b">It is faster than Random</Option>
+    <Option id="c">It cannot be used on meshes</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What unit is Density in Distribute Points on Faces?
+    <Option id="a">Points per meter</Option>
+    <Option id="b">Points per object</Option>
+    <Option id="c">Points per square meter</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What is the Rotation output for?
+    <Option id="a">Rotating the camera</Option>
+    <Option id="b">Aligning instances to the surface normal</Option>
+    <Option id="c">Changing point color</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Distribute Points on Faces](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html)
+- [Scatter on Surface](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/generate/scatter_on_surface.html)
+- [Collection Info](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/input/scene/collection_info.html)
+- Next lesson: **L11.10** Changing meshes: Extrude, Scale Elements and Subdivision.

@@ -1,0 +1,109 @@
+---
+id: L11.7
+module: M11
+lang: vi
+title: "Curve: từ đường cong ra mesh"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.6]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/curve/primitives/curve_line.html
+  - modeling/geometry_nodes/curve/primitives/curve_circle.html
+  - modeling/geometry_nodes/curve/primitives/curve_spiral.html
+  - modeling/geometry_nodes/curve/operations/resample_curve.html
+  - modeling/geometry_nodes/curve/operations/fillet_curve.html
+  - modeling/geometry_nodes/curve/operations/curve_to_mesh.html
+  - modeling/geometry_nodes/generate/curve_to_tube.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Tạo **đường cong** bằng node (Curve Line, Curve Circle, Spiral), chỉnh bằng **Resample** và **Fillet**, rồi biến thành mesh bằng **Curve to Mesh** hoặc **Curve to Tube**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_curve_fillet-curve_example_1.png" caption="Fillet Curve bo tròn góc rồi Curve to Mesh với Curve Circle làm profile cho ra ống." />
+
+## Hiểu
+
+### Đường cong trong Geometry Nodes
+
+**Curve** là hình gồm các **spline** (đường), mỗi spline có các **điểm điều khiển**. Curve dùng để làm ống, dây, đường ray, cạnh hàng rào, lối đi. Một curve chỉ là đường, chưa có thân. Muốn có thân phải đổi sang mesh.
+
+### Tạo curve bằng node
+
+- **Curve Line**: đường thẳng. **Mode Points** (Start và End) hoặc **Direction** (Start, hướng và Length).
+- **Curve Circle**: vòng tròn poly. **Mode Radius** (Resolution và Radius) hoặc **Points** (qua ba điểm).
+- Còn **Curve Spiral**, **Arc**, **Star**, **Quadrilateral**, **Bézier Segment**…
+
+### Resample Curve
+
+**Resample Curve** đổi mỗi spline thành **poly spline** có các điểm cách đều. **Mode**:
+
+- **Count**: số điểm cố định.
+- **Length**: khoảng cách giữa các điểm (làm tròn xuống để vừa số nguyên điểm).
+- **Evaluated**: dựa vào độ phân giải của spline Bézier/NURBS.
+
+Cho phép dùng **field** để mỗi spline có số điểm khác nhau.
+
+### Fillet Curve
+
+**Fillet Curve** bo tròn góc ở các điểm điều khiển, giống Bevel Modifier trên 2D. Phần bo luôn là một phần của đường tròn. Có **Radius**, **Limit Radius** (để các góc bo không chồng nhau), và **Mode**: **Bézier** (hai điểm mỗi góc, số đoạn tùy độ phân giải) hoặc **Poly** (chọn **Count** điểm).
+
+### Curve to Mesh
+
+**Curve to Mesh** biến spline thành mesh. Nếu có **Profile Curve** thì mặt cắt đó được **kéo dọc** từng spline. Không có profile thì spline thành một chuỗi cạnh.
+
+- **Scale**: scale profile tại mỗi điểm (hay nối vào **Radius**).
+- **Fill Caps**: đóng hai đầu nếu profile khép kín.
+- **Miter Scale** và **Limit**: giữ độ rộng đều ở chỗ đường gấp.
+
+Công thức quen: **Curve ‣ Curve to Mesh** với **Curve Circle** làm Profile ra một ống.
+
+### Curve to Tube
+
+**Curve to Tube** là cách nhanh hơn: tạo ống quanh curve với **Scale** (nhân với Radius của curve), **Profile Mode Round** (kèm **Resolution**) hoặc **Custom**, bật **Shade Smooth**, đóng đầu, tạo UV. Hợp làm dây cáp, ống nước.
+
+## Làm thử
+
+1. Dựng **Curve Spiral** (hoặc **Curve Line** rồi chỉnh) nối vào **Curve to Mesh**.
+2. Thêm **Curve Circle** (Radius 0.1) nối vào **Profile Curve** của Curve to Mesh, bật **Fill Caps**. Bạn có ống xoắn.
+3. Thêm **Resample Curve** (Count 20) trước Curve to Mesh để thấy ống thành các đoạn thẳng. Tăng Count lên 100 để mượt.
+4. Thêm **Fillet Curve** (Radius 0.5, Mode Poly, Count 8) trước Curve to Mesh. Dùng một **Curve Line** gấp khúc (Join các Line) để thấy bo góc.
+5. Thử thay bằng **Curve to Tube** và so sánh số bước.
+
+**Tự kiểm tra:** bạn giải thích được vì sao curve không có thân nếu chưa qua Curve to Mesh hoặc Curve to Tube.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Node nào kéo một mặt cắt dọc theo curve để ra mesh?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Curve to Mesh</Option>
+    <Option id="c">Set Position</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Resample Curve ở mode Count làm gì?
+    <Option id="a">Xóa spline</Option>
+    <Option id="b">Đổi màu</Option>
+    <Option id="c">Đặt số điểm cố định, cách đều trên mỗi spline</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Fillet Curve giống modifier nào trên mesh?
+    <Option id="a">Bevel</Option>
+    <Option id="b">Mirror</Option>
+    <Option id="c">Array</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Curve to Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/curve_to_mesh.html)
+- [Curve to Tube](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/generate/curve_to_tube.html)
+- [Resample Curve](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/resample_curve.html)
+- [Fillet Curve](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/fillet_curve.html)
+- Bài tiếp theo: **L11.8** Instance: nhân bản nhẹ bằng Instance on Points.

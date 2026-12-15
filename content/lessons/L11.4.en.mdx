@@ -1,0 +1,104 @@
+---
+id: L11.4
+module: M11
+lang: en
+title: "Fields and attributes: per-element data"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.3]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/fields.html
+  - modeling/geometry_nodes/geometry/read/position.html
+  - modeling/geometry_nodes/geometry/read/input_index.html
+  - modeling/geometry_nodes/geometry/read/named_attribute.html
+  - modeling/geometry_nodes/attributes_reference.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand **fields** (calculations done per element), tell **data-flow nodes** from **field nodes**, and read data with **Position**, **Index** and **Named Attribute**.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_fields_title.png" caption="A field connected to Set Position: Position and Index are turned into one vector per point." />
+
+## Understand
+
+### What a field is
+
+A **field** is a **function**: a set of instructions that turns some inputs into one output, and can be computed **many times** with different data. In Geometry Nodes, fields allow calculations with **different results for every element** (each vertex, face…).
+
+In the figure above, the field connected to **Set Position** depends on **Position** and **Index** and transforms them into a single vector with one instruction. Set Position runs this field for every point.
+
+### Recognizing fields
+
+- A link coming from a field socket is drawn **dashed**. Otherwise it is **solid**.
+- Field sockets have a **diamond** shape.
+- A plain value can plug into a field socket, but plugging a field into a socket that takes only a single value is an error, drawn as a **solid red line**.
+
+<Figure src="images/modeling_geometry-nodes_fields_visualization.webp" caption="A dashed line is a field. Plugging a field into a single-value socket shows a red error link." />
+
+### Two kinds of nodes
+
+- **Data-flow nodes**: have a **Geometry** input and output. They actually **change** the geometry that leaves the modifier (Set Position, Transform, Join…).
+- **Field nodes**: represent **instructions** that data-flow nodes run. **Input** nodes bring geometry data in (Position, Index, ID) and **function** nodes compute with it (Math, Compare, Random Value).
+
+Input nodes **mean nothing on their own**: they only output a value when **evaluated in the context** of a data-flow node.
+
+### Field context
+
+A field always runs **in the context of the data-flow node** it is connected to, usually a geometry component type and an **attribute domain** (Point, Edge, Face…). So **the same field tree** used in two places can give different results if the geometry differs. To **keep** an earlier value, use **Capture Attribute** (L11.11).
+
+### Three basic read nodes
+
+- **Position**: a vector for the location of each element. On other domains (edges, faces) the value is interpolated.
+- **Index**: the 0-based number of each element, visible in the first column of the Spreadsheet. **Do not rely on indices too much**: they can change when you change geometry-creating nodes or when Blender updates its algorithms.
+- **Named Attribute**: reads an attribute by **name**, with a **Data Type**. The **Exists** output says whether the attribute is present.
+
+### Domains
+
+A **domain** is the kind of element an attribute lives on: **Point**, **Edge**, **Face**, **Face Corner** (mesh), **Spline** (curve), **Instance**. The Spreadsheet lets you pick the domain to view.
+
+## Try it
+
+1. Build a node group: **Grid** (Vertices 30 × 30) ‣ **Set Position** ‣ Group Output.
+2. Add a **Position** node and connect **Position** to Set Position's **Position**: nothing changes (it is already the default).
+3. Add **Separate XYZ** and **Combine XYZ**. Connect Position ‣ Separate XYZ, then Combine XYZ with **Z = X** (use the X output as Z). Connect the Combine XYZ result to Set Position's **Offset**. The grid tilts into a slope.
+4. Replace it with **Index**: feed Index through **Math (Multiply 0.001)** into Combine XYZ's Z. Notice the different shape.
+5. Open the Spreadsheet and compare the `position` column with the index.
+
+**Self-check:** you can point out which links in the tree are dashed (fields) and why.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    How is a field link drawn?
+    <Option id="a">A solid red line</Option>
+    <Option id="b">A dashed line</Option>
+    <Option id="c">A double line</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which kind of node actually changes the output geometry?
+    <Option id="a">Data-flow nodes (Geometry in and out)</Option>
+    <Option id="b">The Position node</Option>
+    <Option id="c">The Math node</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which geometry type does the Face Corner domain belong to?
+    <Option id="a">Curve</Option>
+    <Option id="b">Point Cloud</Option>
+    <Option id="c">Mesh</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Fields](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/fields.html)
+- [Position](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/position.html)
+- [Index](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/input_index.html)
+- [Named Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/named_attribute.html)
+- Next lesson: **L11.5** Math, Compare, Map Range and Random Value.

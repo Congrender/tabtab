@@ -1,0 +1,118 @@
+---
+id: L11.13
+module: M11
+lang: vi
+title: "Zone: Repeat, For Each, Simulation, Bake và hiệu năng"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.12]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/utilities/repeat_zone.html
+  - modeling/geometry_nodes/utilities/for_each_geometry_zone.html
+  - modeling/geometry_nodes/simulation/simulation_zone.html
+  - modeling/geometry_nodes/baking.html
+  - modeling/geometry_nodes/performance.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Repeat Zone** lặp lại nhóm node, hiểu **For Each Element** và **Simulation Zone**, biết **Bake** để lưu kết quả, và các nguyên tắc giữ cây node **nhanh**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_repeat-zone_example.png" caption="Repeat Zone dựng kim tự tháp có số tầng tùy chỉnh: mỗi vòng thêm một khối." />
+
+## Hiểu
+
+### Repeat Zone
+
+**Repeat Zone** chạy một nhóm node **nhiều lần**. Vùng gồm node **Repeat Input** bên trái, **Repeat Output** bên phải và vùng cam ở giữa chứa node cần lặp.
+
+- **Iterations**: số lần chạy. Output **Iteration** là số thứ tự vòng hiện tại, bắt đầu từ **0**.
+- Vòng đầu nhận input của zone. Kết quả mỗi vòng thành input cho vòng sau, và kết quả vòng cuối ra khỏi zone.
+- Node **trong** zone đọc được dữ liệu từ node **ngoài** zone (giống nhau ở mọi vòng), nhưng **không** gửi ngược ra ngoài trừ qua Repeat Output.
+- Thêm input bằng cách kéo output của node vào ô trống, hoặc ở danh sách **Repeat Items**.
+
+Ví dụ trong hình: mỗi vòng tạo một khối cube, đưa vào vị trí rồi **Join Geometry** với kết quả vòng trước, ra kim tự tháp nhiều tầng. **Inspection Index** cho Viewer xem một vòng cụ thể.
+
+### For Each Element
+
+**For Each Element** chạy các node **cho từng phần tử** của hình: mỗi mặt, mỗi điểm hay mỗi instance. Hợp khi cần **tạo hình phức tạp riêng cho từng phần tử**, như một cây độc nhất trên mỗi curve hoặc một tòa nhà trên mỗi mặt.
+
+- **Geometry** (hình để lặp), **Selection**, **Domain**.
+- **Index** và **Element** (hình chỉ có phần tử hiện tại).
+- Output chính cho attribute trên hình chính; mục **Generated** gom (join) hình sinh ra ở mỗi vòng.
+
+**Lưu ý hiệu năng:** tách hình lớn thành nhiều mảnh nhỏ rất chậm. Với việc xử lý ít dữ liệu, node thường nhanh hơn. Không dùng output **Element** thì nhanh hơn (Blender không tính nó).
+
+### Simulation Zone
+
+**Simulation Zone** cho **kết quả khung này ảnh hưởng khung sau**, nên vài luật đơn giản cũng ra hiệu ứng phức tạp theo thời gian. Zone có **Simulation Input** và **Simulation Output**.
+
+- Input nối vào Simulation Input chỉ được tính **một lần ở đầu mô phỏng**. Node ngoài nối vào trong zone được tính lại **mỗi bước**.
+- **Delta Time**: thời gian giữa hai khung, để mô phỏng không đổi khi đổi frame rate.
+- **Skip**: bỏ qua zone, chuyển input thẳng ra output.
+- Không dùng được trong ngữ cảnh Tool.
+- Mô phỏng gắn với animation: chỉ chạy khi frame **thay đổi**, và được **cache** (đường tím trên Timeline).
+
+Từ 5.3 manual còn có các node mô phỏng vật lý (Cloth Dynamics, Hair Dynamics, XPBD Solver, Collider…). Đây là chủ đề nâng cao, tra thêm khi cần.
+
+### Bake
+
+**Bake** lưu kết quả trung gian ra đĩa để **tải lại** thay vì tính lại. Hai cách: node **Bake** (bake một phần cây) và **bake Simulation Zone**. File phải **được lưu** trên đĩa trước khi bake. Định dạng bake **không** dùng để trao đổi giữa các phiên bản Blender (trừ volume dùng OpenVDB). Lệnh **Bake Geometry Node** bake mọi mô phỏng và node bake trong mọi modifier của các object chọn. Gửi lên render farm thì nên bake ra đĩa.
+
+### Nguyên tắc hiệu năng
+
+- **Giảm lượng hình** phải xử lý: lưới thấp hơn, ít subdivision, ít điểm và instance.
+- Dùng **instance** thay vì hình thật, **chỉ Realize ở cuối**, khi cần.
+- Dùng **Selection** để thu hẹp việc.
+- Tránh tính lại cùng một field nhiều lần; dùng **Capture Attribute** để lưu.
+- **Boolean, Proximity, Raycast, simulation** là các node nặng, dùng cẩn thận.
+- Dọn node dư, gom nhóm bằng node group, **bake** phần ít đổi.
+- Dùng **Node Timings** (L11.2) để tìm chỗ chậm.
+
+## Làm thử
+
+1. Dựng **Repeat Zone** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Utilities ‣ Repeat). Đặt **Iterations = 5**.
+2. Trong zone: nối **Geometry** từ Repeat Input qua **Transform Geometry** (Translation Z = 1, Scale 0.8) rồi vào Repeat Output.
+3. Ngoài zone: **Cube** nối vào Repeat Input, và **Join Geometry** gộp Cube gốc với kết quả zone. Bạn có chồng khối thu nhỏ dần. (Cách khác: dựng kim tự tháp như hình mẫu.)
+4. Thêm **Viewer** và đổi **Inspection Index** để xem từng vòng.
+5. Thử **Simulation Zone**: nối Grid ‣ Simulation Input ‣ **Set Position** (**Offset** từ **Combine XYZ** với Z = **Delta Time**) ‣ Simulation Output. Bấm Space: lưới **đi lên đều** theo thời gian.
+6. **Lưu file** ra đĩa, rồi tìm lệnh **Bake** của mô phỏng (xem trang Baking trong manual) và thử bake.
+
+**Tự kiểm tra:** bạn giải thích được vì sao nên Realize Instances ở cuối cây, không phải đầu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Output Iteration của Repeat Zone bắt đầu từ số mấy?
+    <Option id="a">0</Option>
+    <Option id="b">1</Option>
+    <Option id="c">10</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Simulation Zone khác Repeat Zone thế nào?
+    <Option id="a">Không khác</Option>
+    <Option id="b">Chạy nhiều lần trong một khung</Option>
+    <Option id="c">Kết quả khung này ảnh hưởng khung sau, theo thời gian</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Bake giúp gì?
+    <Option id="a">Đổi màu hình</Option>
+    <Option id="b">Lưu kết quả để tải lại thay vì tính lại</Option>
+    <Option id="c">Tăng số instance</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Repeat Zone](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/repeat_zone.html)
+- [For Each Element Zone](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/for_each_geometry_zone.html)
+- [Simulation Zone](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/simulation_zone.html)
+- [Baking](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/baking.html)
+- [Performance](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/performance.html)
+- Bài tiếp theo: **L11.14** Dự án: cánh đồng cây rải trên địa hình.

@@ -1,0 +1,99 @@
+---
+id: L11.12
+module: M11
+lang: vi
+title: "Node group, input của modifier, Gizmo và công cụ node"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.2]
+tracks: [procedural, modeling]
+shortcuts:
+  - { keys: "Ctrl + G", action: "Tạo node group từ các node đã chọn" }
+  - { keys: "Tab", action: "Vào / thoát chỉnh sửa node group" }
+  - { keys: "Alt + G", action: "Rã node group" }
+manualRefs:
+  - modeling/geometry_nodes/group.html
+  - modeling/geometry_nodes/gizmos.html
+  - modeling/geometry_nodes/tools.html
+  - editors/geometry_node.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Gói node thành **node group** tái sử dụng, hiển thị **input** ra panel modifier, biết **Gizmo** điều khiển giá trị ngay trong viewport và biết biến node group thành **công cụ (node-based tool)**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_gizmos_grid-with-gizmo-node.png" caption="Một node group có gizmo: mỗi ô Size có biểu tượng gizmo để kéo trong viewport." />
+
+## Hiểu
+
+### Node group
+
+**Group node** gom một tập node thành **một node**, chỉ phơi bày những input và output cần thiết. Lợi ích: sơ đồ gọn, dùng lại được, dễ chia sẻ.
+
+- Chọn các node rồi <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> để **tạo group**. <Kbd>Tab</Kbd> để **vào** bên trong chỉnh sửa, <Kbd>Tab</Kbd> lần nữa để thoát. <Kbd>Alt</Kbd> + <Kbd>G</Kbd> để rã nhóm.
+- Bên trong group có **Group Input** (đưa input vào) và **Group Output** (nhận kết quả). Có thể đặt **nhiều** node Group Input/Output để sơ đồ đỡ dây dài.
+- Ô input và output chỉnh ở tab **Group** của Sidebar: thêm, đổi tên, kiểu dữ liệu, giá trị mặc định, min/max.
+- Cùng một node group dùng ở nhiều nơi: sửa một chỗ thì mọi chỗ đổi theo.
+
+### Input ra panel Modifier
+
+Node group đang gắn trực tiếp vào modifier thì **các input của nó hiện ở tab Modifiers** để chỉnh số mà không mở node editor. Với output, có thể chọn **attribute đích** để ghi kết quả vào. Vì vậy **thiết kế tốt các input** (tên rõ, giá trị mặc định hợp lý, min/max) giúp node group dùng như một công cụ, kể cả bởi người không rành node.
+
+Menu Switch cũng hiện thành **danh sách chọn** trong panel modifier và ẩn các thiết lập không dùng tới.
+
+### Gizmo
+
+**Gizmo** cho bạn đổi input bằng cách **kéo trong viewport** thay vì gõ số. Input hỗ trợ gizmo có biểu tượng phụ; gizmo hiện khi node được chọn, bấm biểu tượng để **ghim** nó luôn hiện. Node built-in **chưa** có gizmo riêng, nhưng bạn **tự tạo** trong node group bằng các node **Linear Gizmo**, **Dial Gizmo**, **Transform Gizmo**. Gizmo thường **lan truyền** qua phép toán đơn giản (một liên kết đôi báo hiệu thành công) và lên tới modifier.
+
+Chỗ khó là phụ thuộc hai chiều: kéo gizmo đổi giá trị, và giá trị đổi cũng phải kéo gizmo theo, nên **vị trí gizmo cần phụ thuộc vào giá trị**.
+
+### Node-based tool
+
+Node group có thể thành **công cụ** gọi từ menu như lệnh thường.
+
+- Đổi **Node Tree Sub-Type** ở header sang **Tool**. Node group tạo mới trong chế độ này tự bật **Tool Usage**.
+- Thiết lập **Supported Modes & Object Types** (mesh, hair curves, grease pencil, point cloud; Object, Edit, Sculpt Mode…).
+- Input thêm vào Group Input sẽ hiện trong panel **Adjust Last Operation** khi chạy công cụ.
+- Công cụ xuất hiện ở menu **Non-Assets** của viewport. Muốn đưa vào menu khác, dùng ở file khác hoặc chia sẻ: **Mark as Asset** (chuột phải vào tên node group).
+- Lưu ý: tool **không** hỗ trợ các tính năng inspection như Viewer, và **shape key** của mesh sẽ bị xóa khi chạy tool.
+
+## Làm thử
+
+1. Mở file L11.9 (địa hình + cây). Chọn nhóm node phụ trách **rải cây** rồi <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> để gom thành group, đặt tên "Scatter".
+2. Bấm <Kbd>Tab</Kbd> để vào trong, mở Sidebar ‣ tab **Group**: thêm input **Density** (Float, mặc định 5, Min 0) và **Seed** (Integer).
+3. Nối Group Input ‣ **Density** vào Distribute Points, **Seed** vào ô Seed. Thoát bằng <Kbd>Tab</Kbd>.
+4. Ra tab **Modifiers**: thấy ô Density và Seed. Kéo giá trị để đổi.
+5. Thêm input thứ ba **Cỡ lưới** (Float) nối vào **Size** của Grid. Nó cũng hiện ở panel Modifier.
+6. (Tùy chọn) Thêm Group Input thứ hai ở xa cho gọn sơ đồ.
+
+**Tự kiểm tra:** bạn thay đổi mật độ cây mà không phải mở node editor.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+G">Tổ hợp nào gom các node đã chọn thành node group?</Question>
+  <Question kind="choice" answer="b">
+    Input của node group gắn với modifier hiện ở đâu?
+    <Option id="a">Chỉ trong Spreadsheet</Option>
+    <Option id="b">Ở tab Modifiers, chỉnh được mà không mở node editor</Option>
+    <Option id="c">Ở tab Render</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn đưa một node-based tool vào menu khác hoặc chia sẻ, cần làm gì?
+    <Option id="a">Apply modifier</Option>
+    <Option id="b">Đổi tên object</Option>
+    <Option id="c">Mark as Asset</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Group](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/group.html)
+- [Gizmos](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/gizmos.html)
+- [Node-Based Tools](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/tools.html)
+- [Geometry Node Editor](https://docs.blender.org/manual/en/latest/editors/geometry_node.html)
+- Bài tiếp theo: **L11.13** Zone: Repeat, For Each, Simulation, Bake.

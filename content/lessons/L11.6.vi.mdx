@@ -1,0 +1,91 @@
+---
+id: L11.6
+module: M11
+lang: vi
+title: "Chọn lọc: Selection, Delete và Separate Geometry"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L11.5]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/geometry/read/selection.html
+  - modeling/geometry_nodes/geometry/selection/box_selection.html
+  - modeling/geometry_nodes/geometry/operations/delete_geometry.html
+  - modeling/geometry_nodes/geometry/operations/separate_geometry.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Selection** để giới hạn node chỉ chạy lên một phần hình, và dùng **Delete Geometry**, **Separate Geometry**, **Box Selection** để xóa hoặc tách phần hình.
+
+## Xem
+
+<Figure src="images/node-types_GeometryNodeDeleteGeometry.webp" caption="Node Delete Geometry: xóa phần được chọn bởi một Boolean field." />
+
+## Hiểu
+
+### Selection: Boolean field
+
+Rất nhiều node có ô **Selection**, nhận một **Boolean field**: **đúng** nghĩa là node **chạy** lên phần tử đó, **sai** nghĩa là bỏ qua. Dùng **Selection** là cách chính để làm việc trên **một phần** hình, và còn giảm khối lượng tính toán. Các Boolean đó thường đến từ **Compare**, **Box Selection**, **Random Value (Boolean)**… (L11.5).
+
+Có sẵn các node tạo selection như **Box Selection** (chọn phần tử nằm trong hộp có **Center** và **Size**), **Sphere Selection**, **Normal Selection**…
+
+### Delete Geometry
+
+**Delete Geometry** xóa phần được chọn, giống lệnh Delete trong Edit Mode.
+
+- **Domain**: Point, Edge, Face, Spline hoặc Instance (xóa nguyên instance nếu được chọn).
+- **Mode** (chỉ mesh): **All** (đỉnh, cạnh, mặt), **Only Edges & Faces** (giữ lại đỉnh), **Only Faces** (chỉ xóa mặt).
+
+### Separate Geometry
+
+**Separate Geometry** chia hình ra **hai output**: **Selection** (phần được chọn) và **Inverted** (phần còn lại). Hợp khi bạn muốn xử lý riêng hai phần (ví dụ tô màu hoặc biến đổi khác nhau) rồi **Join Geometry** lại. Nếu domain không áp dụng cho một thành phần (như curve khi chọn Face) thì thành phần đó xuất hiện ở **cả hai** output.
+
+### Mẫu dùng
+
+1. Tạo field Boolean bằng **Compare**: ví dụ Position Z lớn hơn 0.5.
+2. Nối vào **Selection** của **Delete Geometry** ‣ chỉ phần thấp còn lại.
+3. Hoặc nối vào **Separate Geometry** ‣ xử lý hai nửa riêng rồi **Join Geometry**.
+
+## Làm thử
+
+1. Dựng **UV Sphere** nối vào **Group Output**.
+2. Thêm **Delete Geometry** (Domain **Point**). Thêm **Box Selection** nối vào Selection (Center 0,0,0.5, Size 3,3,1): phần trên cầu bị xóa.
+3. Thay bằng **Compare** (Position ‣ Separate XYZ ‣ Z **Greater Than** 0.3) nối Selection: cũng xóa nửa trên, nhưng bằng điều kiện.
+4. Thử **Mode = Only Faces** để giữ lại đỉnh.
+5. Đổi sang **Separate Geometry**, đưa **Inverted** qua **Transform Geometry** (Translation X = 3) rồi **Join Geometry** với **Selection**.
+
+**Tự kiểm tra:** bạn nói được vì sao **Selection** vừa là công cụ kiểm soát vừa là cách tăng tốc.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Ô Selection nhận kiểu dữ liệu nào?
+    <Option id="a">Một ảnh</Option>
+    <Option id="b">Một Boolean field</Option>
+    <Option id="c">Một chuỗi</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Separate Geometry cho mấy output hình?
+    <Option id="a">Hai: Selection và Inverted</Option>
+    <Option id="b">Một</Option>
+    <Option id="c">Ba</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Mode Only Faces của Delete Geometry làm gì?
+    <Option id="a">Xóa cả đỉnh và cạnh</Option>
+    <Option id="b">Xóa object</Option>
+    <Option id="c">Chỉ xóa các mặt được chọn</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Selection](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/selection.html)
+- [Box Selection](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/selection/box_selection.html)
+- [Delete Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/delete_geometry.html)
+- [Separate Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/separate_geometry.html)
+- Bài tiếp theo: **L11.7** Curve: từ đường cong ra mesh.

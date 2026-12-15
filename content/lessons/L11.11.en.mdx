@@ -1,0 +1,104 @@
+---
+id: L11.11
+module: M11
+lang: en
+title: "Advanced attributes: Capture, Store, Transfer and Sample"
+blenderVersion: "5.3"
+level: Advanced
+duration: 14 min
+prerequisites: [L11.4, L11.6]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/attribute/capture_attribute.html
+  - modeling/geometry_nodes/attribute/store_named_attribute.html
+  - modeling/geometry_nodes/attribute/transfer_attributes.html
+  - modeling/geometry_nodes/geometry/sample/sample_index.html
+  - modeling/geometry_nodes/geometry/sample/sample_nearest.html
+  - modeling/geometry_nodes/geometry/sample/raycast.html
+  - modeling/geometry_nodes/geometry/sample/geometry_proximity.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+**Keep** field values with **Capture Attribute** and **Store Named Attribute**, and **fetch** data from other geometry with **Sample Index**, **Sample Nearest**, **Raycast** and **Geometry Proximity**.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_sample_nearest-example.png" caption="Sample Nearest finds the index of the closest element, then Sample Index reads the value at that index." />
+
+## Understand
+
+### The problem: fields run in context
+
+As in L11.4, a field is **evaluated at the data-flow node** it connects to. If the geometry has changed (positions moved, a curve became a mesh), the earlier value is **lost**. The nodes below help you **keep** or **borrow** data.
+
+### Capture Attribute
+
+**Capture Attribute** **stores one or more fields** on the geometry as **anonymous attributes**, and outputs those same fields for later nodes. No name is needed so there is no clash with existing attributes.
+
+- It has **Selection** (capture only chosen elements) and a list of **Capture Items** (drag a node output to the blank socket to add).
+- Choose the storage **Domain**.
+- The new attribute is **only available in the geometry produced by this node**, not in sibling or upstream branches.
+
+The classic example: take **Spline Parameter** (position along a curve) and pass it through **Curve to Mesh**. After the mesh exists, Spline Parameter can no longer be computed, but the captured value sits on the vertices and is read back from the same Capture node.
+
+### Store Named Attribute
+
+**Store Named Attribute** does the same but the attribute has a **name**. Use it when data must **persist after applying the modifier**, or for shaders to read (for example storing UVs or colors). Note that the **Domain and Data Type** of built-in attributes cannot change. For reuse inside one tree, prefer Capture Attribute to avoid name clashes. Read it back with **Named Attribute**.
+
+### Transfer Attributes
+
+**Transfer Attributes** (5.3) copies attributes from a **Source** geometry to a **Target**, matching elements with **matching IDs** (the Target/Source Point ID, Face ID… inputs). Good when two geometries share topology or have their own IDs. The target's topology **does not change**.
+
+### Fetching data from other geometry
+
+- **Sample Index**: reads a field's value on a source geometry **at an index**. It has **Domain**, **Data Type** and **Clamp** (clamps the index to the valid range).
+- **Sample Nearest**: returns the **index** of the element **closest** to a position. Meshes and point clouds only. Combined with **Sample Index** it fetches the nearest value from another geometry.
+- **Geometry Proximity**: gives the **Position** and **Distance** of the closest point on the target. **Target Element**: Faces, Edges or Points (Points is fastest). Combine with **Map Range** for a **falloff by distance**.
+- **Raycast**: shoots rays from each element at a target, returning **Is Hit**, **Hit Position**, **Hit Normal**, **Hit Distance** (Ray Length if no hit). Good for dropping things onto surfaces or measuring.
+
+These nodes are **expensive**; keep inputs small and use **Selection** to reduce work.
+
+## Try it
+
+1. Build **Grid** (Size 6, Vertices 40 × 40) ‣ **Set Position** ‣ Group Output. Add a **helper object** (UV Sphere) and place it just above the grid.
+2. Add **Object Info** (choose the UV Sphere, **Relative**) to get its geometry.
+3. Add **Geometry Proximity** (Target ‣ Object Info geometry, **Target Element Faces**). Connect **Distance** to **Map Range** (From Min 0, From Max 2, To Min 1, To Max 0, **Clamp** on).
+4. Multiply the result by 0.5 and send it to **Z** of **Combine XYZ** ‣ Set Position's **Offset**. The grid **bulges** around the sphere and lowers with distance.
+5. Move the sphere with <Kbd>G</Kbd> to see the bulge follow.
+6. Try **Raycast** (Target is the grid, Ray Direction 0,0,-1) from another **Grid** above to drop points onto the surface.
+
+**Self-check:** you can say when you need **Capture Attribute** instead of connecting a field directly.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    How does Capture Attribute store data?
+    <Option id="a">As an anonymous attribute on the geometry</Option>
+    <Option id="b">As an external file</Option>
+    <Option id="c">As a material</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which node makes a value persist after applying the modifier?
+    <Option id="a">Viewer</Option>
+    <Option id="b">Raycast</Option>
+    <Option id="c">Store Named Attribute</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which node returns the distance to the closest point on another geometry?
+    <Option id="a">Sample Index</Option>
+    <Option id="b">Geometry Proximity</Option>
+    <Option id="c">Transfer Attributes</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Capture Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/attribute/capture_attribute.html)
+- [Store Named Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/attribute/store_named_attribute.html)
+- [Sample Index](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/sample_index.html)
+- [Geometry Proximity](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/geometry_proximity.html)
+- [Raycast](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/raycast.html)
+- Next lesson: **L11.12** Node groups, modifier inputs, gizmos and node tools.

@@ -1,0 +1,104 @@
+---
+id: L11.11
+module: M11
+lang: vi
+title: "Attribute nâng cao: Capture, Store, Transfer và Sample"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 14 phút
+prerequisites: [L11.4, L11.6]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/attribute/capture_attribute.html
+  - modeling/geometry_nodes/attribute/store_named_attribute.html
+  - modeling/geometry_nodes/attribute/transfer_attributes.html
+  - modeling/geometry_nodes/geometry/sample/sample_index.html
+  - modeling/geometry_nodes/geometry/sample/sample_nearest.html
+  - modeling/geometry_nodes/geometry/sample/raycast.html
+  - modeling/geometry_nodes/geometry/sample/geometry_proximity.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+**Giữ** giá trị field bằng **Capture Attribute** và **Store Named Attribute**, **lấy** dữ liệu từ hình khác bằng **Sample Index**, **Sample Nearest**, **Raycast** và **Geometry Proximity**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_sample_nearest-example.png" caption="Sample Nearest tìm chỉ số phần tử gần nhất, rồi Sample Index lấy giá trị tại chỉ số đó." />
+
+## Hiểu
+
+### Vấn đề: field chạy theo ngữ cảnh
+
+Như L11.4, field được **tính tại node data-flow** nó nối vào. Nếu hình đã đổi (vị trí đổi, curve thành mesh), giá trị lúc trước **mất**. Nhóm node dưới đây giúp **giữ** hoặc **mượn** dữ liệu.
+
+### Capture Attribute
+
+**Capture Attribute** **lưu một hoặc nhiều field** lên hình dưới dạng **attribute ẩn danh** (anonymous), rồi cho ra chính những field đó để node sau đọc. Không cần đặt tên nên không sợ đụng attribute sẵn có.
+
+- Có **Selection** (chỉ chụp phần tử đã chọn) và danh sách **Capture Items** (kéo output của node vào ô trống để thêm).
+- Chọn **Domain** lưu trữ.
+- Attribute mới **chỉ có trong hình do node này xuất ra**, không dùng được ở nhánh anh em hoặc upstream.
+
+Ví dụ kinh điển: lấy **Spline Parameter** (vị trí dọc curve) rồi qua **Curve to Mesh**. Sau khi thành mesh, Spline Parameter không còn tính được, nhưng giá trị đã chụp vẫn nằm trên đỉnh và được đọc lại từ chính node Capture đó.
+
+### Store Named Attribute
+
+**Store Named Attribute** làm giống vậy nhưng attribute có **tên**. Dùng khi dữ liệu phải **tồn tại sau khi Apply modifier**, hoặc để shader đọc (ví dụ lưu UV, màu). Chú ý **Domain và Data Type** của attribute dựng sẵn không đổi được. Muốn dùng lại trong cùng cây, nên dùng Capture Attribute để tránh trùng tên. Đọc lại bằng **Named Attribute**.
+
+### Transfer Attributes
+
+**Transfer Attributes** (5.3) sao attribute từ hình **Source** sang **Target**, ghép các phần tử có **ID khớp nhau** (các ô Target/Source Point ID, Face ID…). Hợp khi hai hình có cùng topology hoặc có ID riêng. Hình đích **không đổi topology**.
+
+### Lấy dữ liệu từ hình khác
+
+- **Sample Index**: lấy giá trị của một field trên hình nguồn **tại một chỉ số**. Có **Domain**, **Data Type** và **Clamp** (kẹp index vào khoảng hợp lệ).
+- **Sample Nearest**: trả **chỉ số** của phần tử **gần nhất** với một vị trí. Chỉ hỗ trợ mesh và point cloud. Ghép với **Sample Index** thì lấy được giá trị gần nhất từ hình khác.
+- **Geometry Proximity**: ra **Position** và **Distance** của điểm gần nhất trên hình đích. **Target Element**: Faces, Edges hoặc Points (Points nhanh nhất). Ghép với **Map Range** để làm **độ giảm dần theo khoảng cách**.
+- **Raycast**: bắn tia từ mỗi phần tử sang hình đích, trả **Is Hit**, **Hit Position**, **Hit Normal**, **Hit Distance** (nếu không trúng thì trả Ray Length). Hợp để đặt vật xuống bề mặt hoặc đo.
+
+Các node này **tốn tài nguyên**; giữ hình đầu vào nhỏ và dùng **Selection** để giảm việc.
+
+## Làm thử
+
+1. Dựng **Grid** (Size 6, Vertices 40 × 40) ‣ **Set Position** ‣ Group Output. Thêm một **object phụ** (UV Sphere) và đặt nó ngay trên lưới.
+2. Thêm **Object Info** (chọn UV Sphere, **Relative**) để lấy hình của nó.
+3. Thêm **Geometry Proximity** (Target ‣ hình của Object Info, **Target Element Faces**). Nối **Distance** vào **Map Range** (From Min 0, From Max 2, To Min 1, To Max 0, **Clamp** bật).
+4. Nhân kết quả với 0.5 rồi đưa vào **Z** của **Combine XYZ** ‣ **Offset** của Set Position. Lưới **gồ lên** quanh quả cầu và hạ xuống khi xa dần.
+5. Kéo quả cầu bằng <Kbd>G</Kbd> để xem vùng gồ di chuyển theo.
+6. Thử **Raycast** (Target là lưới, Ray Direction 0,0,-1) từ một **Grid** khác phía trên để thả điểm xuống mặt.
+
+**Tự kiểm tra:** bạn nêu được khi nào cần **Capture Attribute** thay vì nối thẳng field.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Capture Attribute lưu dữ liệu dưới dạng gì?
+    <Option id="a">Attribute ẩn danh trên hình</Option>
+    <Option id="b">Một file ngoài</Option>
+    <Option id="c">Một material</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn giá trị tồn tại sau Apply modifier, nên dùng node nào?
+    <Option id="a">Viewer</Option>
+    <Option id="b">Raycast</Option>
+    <Option id="c">Store Named Attribute</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Node nào trả khoảng cách tới điểm gần nhất trên hình khác?
+    <Option id="a">Sample Index</Option>
+    <Option id="b">Geometry Proximity</Option>
+    <Option id="c">Transfer Attributes</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Capture Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/attribute/capture_attribute.html)
+- [Store Named Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/attribute/store_named_attribute.html)
+- [Sample Index](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/sample_index.html)
+- [Geometry Proximity](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/geometry_proximity.html)
+- [Raycast](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/raycast.html)
+- Bài tiếp theo: **L11.12** Node group, input của modifier, Gizmo và công cụ node.

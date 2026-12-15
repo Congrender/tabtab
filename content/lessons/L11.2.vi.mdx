@@ -1,0 +1,111 @@
+---
+id: L11.2
+module: M11
+lang: vi
+title: "Dựng node group: kết nối, Viewer và Spreadsheet"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.1]
+tracks: [procedural, modeling]
+shortcuts:
+  - { keys: "Shift + A", action: "Thêm node" }
+  - { keys: "Ctrl + RMB", action: "Kéo để cắt liên kết (Cut Links)" }
+  - { keys: "M", action: "Mute / bỏ mute node" }
+  - { keys: "F", action: "Gom node chọn vào Frame mới" }
+  - { keys: "Shift + Ctrl + LMB", action: "Nối node hoặc socket vào Viewer" }
+manualRefs:
+  - modeling/geometry_nodes/inspection.html
+  - modeling/geometry_nodes/output/viewer.html
+  - editors/spreadsheet.html
+  - interface/controls/nodes/parts.html
+  - interface/controls/nodes/editing.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Thêm node, nối socket, đọc màu socket, và **kiểm tra** từng bước bằng **Viewer**, **Spreadsheet**, cảnh báo node và **Node Timings**.
+
+## Xem
+
+<Figure src="images/editors_spreadsheet_interface.png" caption="Spreadsheet hiển thị dữ liệu: mỗi cột là một attribute, mỗi hàng là một phần tử (đỉnh, mặt…)." />
+
+## Hiểu
+
+### Thêm và nối node
+
+- <Kbd>Shift</Kbd> + <Kbd>A</Kbd> trong editor mở menu **Add**. Gõ tên để tìm nhanh.
+- **Nối** bằng cách kéo từ socket ra bên phải của node này sang socket bên trái của node kia.
+- <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> kéo qua liên kết để **cắt** (Cut Links).
+- <Kbd>M</Kbd> **mute** node: node bị bỏ qua, dữ liệu đi thẳng qua.
+- <Kbd>F</Kbd> gom các node đã chọn vào một **Frame** (khung ghi chú) để dựng sơ đồ gọn.
+- <Kbd>H</Kbd> thu gọn node, <Kbd>Ctrl</Kbd> + <Kbd>H</Kbd> ẩn các socket không nối.
+
+### Màu socket
+
+Màu socket cho biết kiểu dữ liệu. Trong Geometry Nodes hay gặp: **Geometry** (xanh biển đậm), **Boolean** (hồng nhạt), **Float** (xám), **Integer** (xanh lá chanh), **Vector** (xanh dương đậm), **Color** (vàng), **String** (xanh nhạt). Bạn chỉ nối được socket tương thích.
+
+<Figure src="images/interface_controls_nodes_parts_sockets.png" caption="Màu socket theo kiểu dữ liệu." />
+
+### Viewer: xem dữ liệu giữa chừng
+
+Node **Viewer** cho phép xem hình hoặc giá trị **ở bất kỳ điểm nào** trong node group, cả trong viewport lẫn Spreadsheet.
+
+- <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> lên một node hoặc socket để nối nó vào Viewer.
+- Gán phím số: chọn Viewer rồi bấm <Kbd>Ctrl</Kbd> + <Kbd>1</Kbd>, sau đó bấm <Kbd>1</Kbd> để bật lại viewer đó (dùng được 1 đến 9).
+- Nối thêm một **field** (như Noise Texture) vào Viewer cùng **Geometry** để **tô màu giá trị lên hình**. Socket Geometry phải ở trên cùng.
+- Menu View của viewport có mục **Viewer Node** để bật/tắt hiển thị viewer, so sánh với kết quả cuối.
+
+<Figure src="images/modeling_geometry-nodes_viewer_example-1.jpg" caption="Viewer hiển thị giá trị Noise Texture lên khối cube." />
+
+### Spreadsheet: bảng dữ liệu
+
+Editor **Spreadsheet** liệt kê attribute của object: mỗi **cột** là một attribute (như `position`), mỗi **hàng** là một phần tử, cột đầu là **index**. Bên trái chọn:
+
+- **Object Evaluation State**: **Evaluated** (đã qua mọi modifier), **Original** (hình gốc) hoặc **Viewer Node** (dữ liệu từ Viewer).
+- **Domain**: loại phần tử, như Vertex, Edge, Face, Face Corner (mesh) hay Point, Spline (curve), kèm số lượng.
+
+### Các công cụ kiểm tra khác
+
+- **Socket Inspection**: rê chuột lên socket để xem giá trị hoặc số phần tử của hình (nối vào Group Output mới có dữ liệu).
+- **Cảnh báo node**: biểu tượng cảnh báo ở tiêu đề node khi input không hợp lệ.
+- **Node Timings** (overlay): thời gian chạy của từng node, hữu ích để tìm chỗ chậm.
+- **Named Attributes** (overlay): cho biết node nào đọc, ghi, xóa attribute theo tên.
+
+## Làm thử
+
+1. Dùng cube với modifier Geometry Nodes từ L11.1. Thêm node **Subdivision Surface** (Level 3) rồi **Set Position** vào giữa Group Input và Group Output.
+2. Chuyển một vùng sang **Spreadsheet**. Chọn Domain **Vertex** và xem cột `position`.
+3. Thêm node **Viewer**, nối bằng <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> vào node **Subdivision Surface**. Spreadsheet đổi sang dữ liệu của Viewer.
+4. Thêm **Noise Texture**, nối **Fac** vào ô **Value** của Viewer để thấy giá trị tô lên hình.
+5. Bật overlay **Node Timings** trên header editor.
+6. Chọn node **Set Position**, bấm <Kbd>M</Kbd> để mute, bấm lại để bỏ mute.
+
+**Tự kiểm tra:** bạn dùng Viewer + Spreadsheet để biết một node làm số đỉnh tăng từ bao nhiêu lên bao nhiêu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="M">Phím nào mute (bỏ qua) node đang chọn?</Question>
+  <Question kind="choice" answer="c">
+    Cách nối node vào Viewer nhanh nhất là gì?
+    <Option id="a">Xóa mọi liên kết</Option>
+    <Option id="b">Bấm Shift+A</Option>
+    <Option id="c">Shift+Ctrl+LMB lên node hoặc socket</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Mỗi hàng trong Spreadsheet đại diện cho gì?
+    <Option id="a">Một node</Option>
+    <Option id="b">Một phần tử như đỉnh hoặc mặt</Option>
+    <Option id="c">Một modifier</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Viewer](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/output/viewer.html)
+- [Inspection](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/inspection.html)
+- [Spreadsheet](https://docs.blender.org/manual/en/latest/editors/spreadsheet.html)
+- [Editing nodes](https://docs.blender.org/manual/en/latest/interface/controls/nodes/editing.html)
+- Bài tiếp theo: **L11.3** Primitive, Transform, Join và Set Position.
