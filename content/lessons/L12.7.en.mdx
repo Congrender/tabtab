@@ -1,0 +1,101 @@
+---
+id: L12.7
+module: M12
+lang: en
+title: "Post effects: Glare, Denoise, Vignette, Alpha Over, Chroma Key"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L12.6]
+tracks: [animation, procedural]
+manualRefs:
+  - compositing/types/filter/glare.html
+  - compositing/types/camera_lens_effects/bloom.html
+  - compositing/types/filter/denoise.html
+  - compositing/types/camera_lens_effects/vignette.html
+  - compositing/types/camera_lens_effects/film_grain.html
+  - compositing/types/color/alpha_over.html
+  - compositing/types/keying/chroma_key.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the common post nodes: **Glare/Bloom** (glow), **Denoise**, **Vignette**, **Film Grain**, **Alpha Over** (layering) and **Chroma Key** (green-screen removal).
+
+## Watch
+
+<Figure src="images/node-types_CompositorNodeGlare.webp" caption="The Glare node with its glow types and threshold." />
+
+## Understand
+
+### Glare and Bloom: glow around bright areas
+
+**Glare** makes bright areas bleed light like a real lens. Pick a **Type**: **Bloom**, **Ghosts**, **Streaks**, **Fog Glow**, **Simple Star**, **Sun Beams**, **Kernel**. Adjust **Threshold** (minimum brightness that glows), **Smoothness** and **Quality** (High/Medium/Low). The **Bloom** node is Glare preset to Bloom, enough for most uses: a soft, pleasing glow.
+
+### Denoise
+
+**Denoise** uses **Open Image Denoise** to clean render noise. Inputs: **Image**, plus optional **Albedo** and **Normal** (from Cycles' **Denoising Data** passes) to keep edge detail. **Prefilter**: None / Fast / Accurate. An **HDR** option handles wide-range images.
+
+### Vignette: darker toward the corners
+
+**Vignette** darkens the frame edges and pulls the eye to the center. Settings: **Factor** (strength), **Feather** (edge softness), **Corner Roundness**, **Scale**, **Offset**, **Angle**. Outputs **Image** and **Mask**.
+
+### Film Grain
+
+**Film Grain** adds film texture so the image is less "too clean". **Factor** sets strength; there are film presets (from 8 mm Caffenol to 70 mm Cinema) and **Custom**, plus **Animated** so grain changes each frame.
+
+### Alpha Over: layering
+
+**Alpha Over** places a **Foreground** (with alpha) over a **Background**. **Factor** mixes, **Type** is Over/Disjoint Over/Conjoint Over, and **Straight Alpha** handles straight-alpha images. Good for placing text, logos or characters over a plate.
+
+### Chroma Key: removing a green screen
+
+**Chroma Key** removes a **backdrop color** (green or blue) to keep the subject. Adjust **Key Color**, **Minimum**, **Maximum**, **Falloff**. Outputs **Image** (now transparent) and **Matte**. Then put it into another scene with Alpha Over.
+
+### Suggested order
+
+**Denoise ‣ Glare/Bloom ‣ color grading ‣ Vignette ‣ Film Grain.** Denoise first so the grain is not cleaned away.
+
+## Try it
+
+1. Open the Compositor from the previous lesson. Add **Denoise** right after the render image.
+2. Add a **Bloom** node (or Glare with Type Bloom). Lower **Threshold** until bright areas glow lightly.
+3. Add **Vignette** with a moderate **Factor**. Check the Viewer: corners darken.
+4. Add **Film Grain**, pick a film preset, and tick **Animated** if you are making an animation.
+5. Link a **Viewer** at each step to compare.
+6. Try **Alpha Over**: use a PNG with a transparent background (an **Image** node) as the Foreground over the render.
+
+**Self-check:** you can order the nodes sensibly and explain why Denoise comes first.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which node makes glow around bright areas?
+    <Option id="a">Glare/Bloom</Option>
+    <Option id="b">Vignette</Option>
+    <Option id="c">Denoise</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What is Chroma Key used for?
+    <Option id="a">Add film grain</Option>
+    <Option id="b">Darken the corners</Option>
+    <Option id="c">Separate a subject from a colored backdrop</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What does Alpha Over do?
+    <Option id="a">Denoise</Option>
+    <Option id="b">Place an alpha layer over a background</Option>
+    <Option id="c">Change resolution</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Glare node](https://docs.blender.org/manual/en/latest/compositing/types/filter/glare.html)
+- [Bloom node](https://docs.blender.org/manual/en/latest/compositing/types/camera_lens_effects/bloom.html)
+- [Denoise node](https://docs.blender.org/manual/en/latest/compositing/types/filter/denoise.html)
+- [Vignette node](https://docs.blender.org/manual/en/latest/compositing/types/camera_lens_effects/vignette.html)
+- [Chroma Key node](https://docs.blender.org/manual/en/latest/compositing/types/keying/chroma_key.html)
+- Next lesson: **L12.8** Motion tracking: following motion in video.

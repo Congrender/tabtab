@@ -1,0 +1,102 @@
+---
+id: L12.10
+module: M12
+lang: en
+title: "Advanced editing: transitions, overlays and effects"
+blenderVersion: "5.3"
+level: Advanced
+duration: 9 min
+prerequisites: [L12.9]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "I", action: "Toggle Insert while moving" }
+  - { keys: "Ctrl", action: "Snap while dragging" }
+manualRefs:
+  - video_editing/edit/montage/strips/transitions/index.html
+  - video_editing/edit/montage/editing.html
+  - video_editing/edit/montage/selecting.html
+  - video_editing/edit/montage/index.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Add **transitions** (Cross, Wipe...) between clips, understand **Overlap** modes when dragging strips, and use **effect strips** such as Text and Speed Control.
+
+## Watch
+
+<Figure src="images/video-editing_sequencer_strips_transitions_cross_example.png" caption="A Cross transition: the first clip fades into the second." />
+
+## Understand
+
+### Transitions
+
+A **transition** joins two strips that overlap for a while. Select two strips (clip A then clip B, **overlapping by a few frames**), then **Add ‣ Transition**:
+
+- **Cross**: fades clip A into clip B (the most common).
+- **Gamma Cross**: like Cross but blends in gamma space.
+- **Wipe**: sweeps across, iris, clock... (Single, Double, Iris, Clock).
+- **Sound Crossfade**: smoothly crossfades the audio.
+
+**Transition length = the overlap** of the two strips. For a longer transition, overlap the clips more.
+
+### Overlap Mode: dragging onto another strip
+
+When you drag a strip over another, **Overlap Mode** decides the outcome:
+
+- **Ripple**: pushes later strips aside to make room.
+- **Overwrite**: overwrites the covered part.
+- **Shuffle**: moves the strip to another channel to avoid overlap.
+
+While dragging press <Kbd>R</Kbd>, <Kbd>V</Kbd> or <Kbd>S</Kbd> to switch quickly; <Kbd>I</Kbd> toggles **Insert**.
+
+### Selecting groups and quick selection
+
+<Kbd>Ctrl</Kbd> + <Kbd>I</Kbd> inverts the selection, <Kbd>B</Kbd> box-selects, <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> includes handles, <Kbd>Shift</Kbd> + <Kbd>G</Kbd> selects grouped strips.
+
+### Effect strips
+
+**Add ‣ Effect Strip** offers special strips: **Color** (a solid), **Text** (titles), **Adjustment Layer** (apply effects to everything below), **Speed Control** (fast/slow), **Glow**, **Alpha Over**... Strips also have **Modifiers** (such as Color Balance) in the Sidebar for color work.
+
+For heavier processing, you can use the **Compositor** (lesson L12.6) on video.
+
+## Try it
+
+1. In the **Video Editing** workspace, place two clips back to back, then drag clip B left so it **overlaps the end of clip A** by about 20 frames (put clip B on channel 2).
+2. Select both strips, **Add ‣ Transition ‣ Cross**. Scrub the overlap to see the fade.
+3. Try **Wipe** instead.
+4. **Add ‣ Effect Strip ‣ Text** and place a title at the start. Change the text in the **Sidebar**.
+5. Drag a strip over another while holding <Kbd>R</Kbd>, then <Kbd>S</Kbd>, and note the difference.
+6. Render a short section.
+
+**Self-check:** you can explain where a transition's length comes from.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What sets the length of a transition?
+    <Option id="a">The number of channels</Option>
+    <Option id="b">How much the two strips overlap</Option>
+    <Option id="c">The resolution</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which Overlap Mode pushes later strips along?
+    <Option id="a">Ripple</Option>
+    <Option id="b">Overwrite</Option>
+    <Option id="c">Shuffle</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which strip adds a text title?
+    <Option id="a">Speed Control</Option>
+    <Option id="b">Cross</Option>
+    <Option id="c">Text</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Transitions](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/transitions/index.html)
+- [Editing strips](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/editing.html)
+- [Selecting strips](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/selecting.html)
+- Next lesson: **L12.11** The .blend file, data-blocks, Link and Append.

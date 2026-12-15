@@ -1,0 +1,91 @@
+---
+id: L12.1
+module: M12
+lang: en
+title: "Physics in Blender: Bake, Collision and gravity"
+blenderVersion: "5.3"
+level: Advanced
+duration: 9 min
+prerequisites: [L8.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/introduction.html
+  - physics/baking.html
+  - physics/collision.html
+  - physics/forces/gravity.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand how Blender simulates physics, use **Bake** to store results, enable **Collision** on obstacles and set the scene's **gravity**.
+
+## Watch
+
+<Figure src="images/physics_collision_panel.png" caption="The Collision panel in an obstacle's Physics tab." />
+
+## Understand
+
+### What a simulation is
+
+Instead of setting keyframes yourself, you let Blender **calculate the motion** from physical rules: falling objects, flying cloth, flowing liquid. Each type has its own panel in the **Physics** tab (Rigid Body, Cloth, Fluid, Particles, Soft Body, Dynamic Paint). Select an object, enable a physics type, then press **Play** on the Timeline.
+
+### Scene gravity
+
+**Gravity** is a global setting for the whole scene, under **Scene ‣ Gravity**. The default is **-9.81** on the Z axis (Earth). For the Moon use about **-1.622**; for Mars about **-3.69**. Every simulation in the scene shares this value.
+
+### Cache and Bake
+
+When you play the Timeline, simulation results are **cached** in memory so scrubbing is fast. The cache can be thrown away when you change settings. **Bake** **stores the result permanently**:
+
+- Baking protects the cache: to change settings you must click **Delete Bake** first.
+- Bake **before rendering** so every frame is consistent and nothing is recomputed.
+- If an object has several caches, each needs its own **Cache Name**.
+- **The file must be saved to disk** for a bake to be written.
+
+Rule of thumb: **change settings ‣ clear cache ‣ replay ‣ Bake when happy**.
+
+### Collision: obstacles
+
+**Collision** lets particles, soft bodies and cloth **collide with a mesh**. Select the obstacle mesh (a tabletop, say), open the **Physics** tab and enable **Collision**. The obstacle does not have to move. Key settings are under **Particles** (Permeability, Stickiness, Damping, Friction, Kill) and **Softbody & Cloth**. After editing Collision, **delete the bake/recalculate** to see the change.
+
+## Try it
+
+1. Open a new file and keep the Default Cube. In **Scene Properties** check **Gravity** (-9.81 on Z).
+2. Add a **Plane** as the floor: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Mesh ‣ Plane, scale it up with <Kbd>S</Kbd>.
+3. Select the Plane, open the **Physics** tab and enable **Collision**. This is the obstacle.
+4. Try changing Gravity to -1.622, then press Play in the next lesson (L12.2) to see objects fall slowly like on the Moon.
+5. **Save the file** (<Kbd>Ctrl</Kbd> + <Kbd>S</Kbd>). You are now ready to Bake once a simulation exists.
+
+**Self-check:** you can explain why you must Delete Bake before changing settings.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What is Bake for?
+    <Option id="a">Make the model smoother</Option>
+    <Option id="b">Store the simulation result permanently</Option>
+    <Option id="c">Add a light to the scene</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What do you do first to change settings after baking?
+    <Option id="a">Delete Bake</Option>
+    <Option id="b">Delete the object</Option>
+    <Option id="c">Close Blender</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Where is the scene's gravity set?
+    <Option id="a">Object tab</Option>
+    <Option id="b">Render tab</Option>
+    <Option id="c">Scene ‣ Gravity</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Physics introduction](https://docs.blender.org/manual/en/latest/physics/introduction.html)
+- [Baking](https://docs.blender.org/manual/en/latest/physics/baking.html)
+- [Collision](https://docs.blender.org/manual/en/latest/physics/collision.html)
+- [Gravity](https://docs.blender.org/manual/en/latest/physics/forces/gravity.html)
+- Next lesson: **L12.2** Rigid Body: hard objects falling and colliding.

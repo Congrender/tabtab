@@ -1,0 +1,97 @@
+---
+id: L12.12
+module: M12
+lang: vi
+title: "Import và Export: OBJ, FBX, USD, glTF"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 9 phút
+prerequisites: [L12.11]
+tracks: [animation, procedural]
+manualRefs:
+  - files/import_export/index.html
+  - files/import_export/obj.html
+  - files/import_export/fbx.html
+  - files/import_export/usd.html
+  - files/import_export/alembic.html
+  - addons/scene_gltf2.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chọn đúng định dạng để trao đổi file giữa Blender và phần mềm khác (OBJ, STL, FBX, USD, Alembic, glTF), và chú ý các thiết lập **Scale** và **trục Forward/Up**.
+
+## Xem
+
+<Figure src="images/files_import-export_usd_example.png" caption="Một cảnh USD nhập vào Blender." />
+
+## Hiểu
+
+### Mở menu ở đâu
+
+**File ‣ Import** và **File ‣ Export**. Các định dạng phổ biến bật sẵn; vài định dạng khác nằm trong **Preferences ‣ Add-ons**.
+
+### Chọn định dạng nào
+
+| Định dạng | Hợp để | Ghi chú |
+|---|---|---|
+| **OBJ** | Đổi mesh đơn giản giữa phần mềm | Chỉ hình học và vật liệu cơ bản. **Không** có armature, đèn, camera, parent, transform |
+| **STL** | CAD và **in 3D** | Chỉ lưới tam giác, không màu/vật liệu |
+| **FBX** | Nhân vật, hoạt hình, game (Unity, Unreal) | Mang cả armature và hoạt hình |
+| **USD** | Cả cảnh phức tạp, pipeline phim | Mang hình, đèn, camera, vật liệu, hoạt hình. Có định dạng gói **USDZ** |
+| **Alembic (.abc)** | Chuyển **hoạt hình đã bake** (mô phỏng, vải) | Lưu kết quả đỉnh theo khung, không lưu rig |
+| **glTF 2.0** | Web, AR và game thời gian thực | Add-on bật sẵn, vật liệu PBR (Principled BSDF), nhẹ |
+
+### Những thiết lập cần để ý
+
+- **Scale** (tỉ lệ): các phần mềm dùng đơn vị khác nhau. Kiểm tra kích thước sau khi nhập.
+- **Forward Axis / Up Axis**: Blender dùng **Y Forward, Z Up**. Nhiều phần mềm dùng **Y Up**, hãy đổi để mô hình không bị nằm ngang.
+- **Selected Only** khi xuất: chỉ xuất đối tượng đang chọn.
+- Với glTF, quad và n-gon tự chuyển thành **tam giác**; curve phải **chuyển thành mesh** trước khi xuất.
+
+### Mẹo
+
+Trước khi xuất, **Apply** transform và modifier cần thiết, đặt tên rõ ràng và kiểm tra bằng cách nhập lại thử vào file mới.
+
+## Làm thử
+
+1. Chọn Default Cube, **File ‣ Export ‣ Wavefront (.obj)**, bật **Selected Only**, xuất ra file.
+2. Mở file mới và **File ‣ Import ‣ Wavefront (.obj)**: cube trở lại. Thử đổi **Scale** và quan sát kích thước.
+3. Lặp lại với **glTF 2.0 (.glb)**. Mở file `.glb` trong một trình xem web (ví dụ trình duyệt hỗ trợ glTF) nếu muốn.
+4. Với một cảnh có mô phỏng vải đã Bake, thử **Export ‣ Alembic (.abc)** để chuyển hoạt hình đỉnh.
+5. Thử **Export ‣ STL** cho một vật bạn định in 3D.
+
+**Tự kiểm tra:** bạn chọn được định dạng phù hợp cho: in 3D, game engine, mô phỏng vải bake.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Định dạng nào hợp cho in 3D?
+    <Option id="a">glTF</Option>
+    <Option id="b">STL</Option>
+    <Option id="c">Alembic</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Định dạng nào lưu hoạt hình đỉnh đã bake mà không lưu rig?
+    <Option id="a">OBJ</Option>
+    <Option id="b">STL</Option>
+    <Option id="c">Alembic</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Blender dùng hệ trục nào mặc định?
+    <Option id="a">Y Forward, Z Up</Option>
+    <Option id="b">Z Forward, Y Up</Option>
+    <Option id="c">X Forward, Y Up</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Importing and exporting](https://docs.blender.org/manual/en/latest/files/import_export/index.html)
+- [Wavefront OBJ](https://docs.blender.org/manual/en/latest/files/import_export/obj.html)
+- [FBX](https://docs.blender.org/manual/en/latest/files/import_export/fbx.html)
+- [USD](https://docs.blender.org/manual/en/latest/files/import_export/usd.html)
+- [glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html)
+- Bài tiếp theo: **L12.13** Asset Browser, Projects và Extensions.

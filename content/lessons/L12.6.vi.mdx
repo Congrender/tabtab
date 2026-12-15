@@ -1,0 +1,107 @@
+---
+id: L12.6
+module: M12
+lang: vi
+title: "Compositor: xử lý ảnh render bằng node"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L6.12]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift+Ctrl+LMB", action: "Nối node với Viewer" }
+manualRefs:
+  - compositing/introduction.html
+  - compositing/usage.html
+  - compositing/compositing_workspace.html
+  - compositing/types/output/viewer.html
+  - compositing/types/output/file_output.html
+  - compositing/types/input/image.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Bật **Compositor**, nối ảnh render qua các node tới kết quả cuối, dùng **Viewer** để xem trước và lưu bằng **File Output**.
+
+## Xem
+
+<Figure src="images/node-types_CompositorNodeViewer.webp" caption="Node Viewer: xem ảnh tại bất kỳ điểm nào trong chuỗi node." />
+
+## Hiểu
+
+### Compositor để làm gì
+
+**Compositing** là **xử lý ảnh sau khi render**: chỉnh màu, thêm hào quang, làm mờ, ghép lớp, khử nhiễu, mà **không phải render lại**. Bạn dựng một **chuỗi node**, ảnh đi qua từng node, ra kết quả cuối.
+
+### Bật Compositor
+
+1. Chuyển sang workspace **Compositing** (hoặc mở một khung Compositor).
+2. Bấm **New** để tạo node tree.
+3. Trong **Output Properties ‣ Post Processing**, bật **Compositing** (Compositing Pipeline) để render dùng node tree.
+
+Workspace Compositing mặc định có Image Editor (xem ảnh), Properties, Compositor (có Asset Shelf) và Timeline.
+
+### Luồng node
+
+- **Group Input** (ảnh render, gồm các pass như Image, Alpha, Depth) ‣ các node xử lý ‣ **Group Output**.
+- Ngõ ra **Image** của node tree là **kết quả cuối** của frame.
+- Node **không nối vào output** (hoặc Viewer) bị bỏ qua.
+- Dữ liệu có ba kiểu: **Float** (số), **Vector**, **Color**.
+
+### Viewer: xem giữa chừng
+
+**Viewer** hiện ảnh **tại điểm bạn nối**, giúp kiểm tra từng bước mà không đổi kết quả cuối.
+
+- Nối nhanh bằng <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + **LMB** lên node.
+- Ảnh hiện làm **Backdrop** của Compositor hoặc trong Image Editor.
+
+### Lưu kết quả
+
+- Ảnh tĩnh: bấm **Render**, rồi **Save Image** (PNG nếu cần alpha, **EXR** nếu cần Z-depth).
+- Hoạt hình: **Render Animation**.
+- Node **File Output**: tự ghi ảnh ra thư mục. Thiết lập **Directory**, **File Name**; dấu **####** là số khung hình; một dấu gạch chéo trong tên input tạo **thư mục con**.
+
+Compositor dùng GPU; ảnh lớn hơn **8k** bị cắt hoặc thu nhỏ.
+
+## Làm thử
+
+1. Mở một cảnh đã có thể render (ví dụ cái cốc ở bài L6.14). Chuyển sang workspace **Compositing**.
+2. Bấm **New**. Bạn thấy node ảnh render nối tới **Group Output**.
+3. Bấm **Render ‣ Render Image** (<Kbd>F12</Kbd>) để có ảnh.
+4. Thêm node **Hue/Saturation/Value** (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>), chèn vào giữa. Tăng **Saturation** và xem ảnh đổi.
+5. Thêm **Viewer** và nối bằng <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + **LMB**. So sánh trước và sau.
+6. **Save Image** ở Image Editor để lưu.
+
+**Tự kiểm tra:** bạn nói được ngõ ra nào là kết quả cuối và vì sao node không nối bị bỏ qua.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Compositor giúp bạn làm gì?
+    <Option id="a">Dựng mô hình</Option>
+    <Option id="b">Xử lý ảnh sau khi render, không cần render lại</Option>
+    <Option id="c">Rig nhân vật</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Node nào cho xem ảnh tại một điểm giữa chuỗi node?
+    <Option id="a">File Output</Option>
+    <Option id="b">Group Output</Option>
+    <Option id="c">Viewer</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Node không nối vào output sẽ ra sao?
+    <Option id="a">Bị bỏ qua</Option>
+    <Option id="b">Vẫn tính vào kết quả</Option>
+    <Option id="c">Làm Blender thoát</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Compositing introduction](https://docs.blender.org/manual/en/latest/compositing/introduction.html)
+- [Compositing usage](https://docs.blender.org/manual/en/latest/compositing/usage.html)
+- [Viewer node](https://docs.blender.org/manual/en/latest/compositing/types/output/viewer.html)
+- [File Output node](https://docs.blender.org/manual/en/latest/compositing/types/output/file_output.html)
+- Bài tiếp theo: **L12.7** Hiệu ứng hậu kỳ: Glare, Denoise, Vignette, Film Grain, Alpha Over, Chroma Key.

@@ -1,0 +1,97 @@
+---
+id: L12.5
+module: M12
+lang: en
+title: "Particles and Force Fields: emitted elements and forces"
+blenderVersion: "5.3"
+level: Advanced
+duration: 9 min
+prerequisites: [L12.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/particles/introduction.html
+  - physics/forces/force_fields/introduction.html
+  - physics/forces/force_fields/types/wind.html
+  - physics/forces/force_fields/types/vortex.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Know that a **Particle System** emits particles from a mesh (Emitter) or creates hair/grass (Hair), and use **Force Fields** such as Wind and Vortex to influence simulations.
+
+## Watch
+
+<Figure src="images/physics_particles_particle-system-panel_panel.png" caption="The Particle System panel in the Particles tab." />
+
+## Understand
+
+### What particles are
+
+**Particles** are **lots of elements** (often thousands) emitted from a mesh. Each can be a point of light or a mesh, has a **lifespan**, and reacts to gravity, wind and collisions. You see them as a **Particle Modifier**, but all settings are in the **Particles tab**.
+
+There are two main types:
+
+- **Emitter**: particles **fly out** from the mesh: sparks, dust, rain, smoke, magic. Adjust **Number**, **Frame Start/End** (when to emit) and **Lifetime**.
+- **Hair**: particles form **curved strands**: hair, fur, grass. You can **comb, cut and add** in **Particle Edit Mode**.
+
+### How they render
+
+Particles can render as **Halo** (glowing dots for fire, clouds), **Object/Collection** (each particle "carries" another object, such as a school of fish or swarm of bees), or **Path** (strands for Hair).
+
+### Force Fields: outside forces
+
+**Force Fields** add motion to simulations. Create one with **Add ‣ Force Field** (an Empty carrying the field). The easiest types:
+
+- **Wind**: steady wind in one direction. Great for flags and particles.
+- **Vortex**: swirling force around an axis, like a whirlwind.
+- **Force**: pulls or pushes toward or away from a point.
+
+Common settings: **Shape** (Point, Line, Plane...), **Strength** (can be **negative** to reverse), **Flow**. **Curve Guide** is special and only works on **curve objects**.
+
+### Two notes
+
+- Force Fields **affect everything automatically** (Particles, Soft Body, Rigid Body, Cloth). To make an object ignore one, lower that field type in the object's **Field Weights**.
+- After changing a Force Field or Collision, you must **Free Cache** and replay. Blender does not do it for you.
+
+## Try it
+
+1. Select the Default Cube, open the **Particles** tab, click **+** to create a Particle System. The default is **Emitter**.
+2. Press <Kbd>Space</Kbd>: particles emit and fall under gravity. Adjust **Number** and **Lifetime**.
+3. In the particle Render panel try **Render As ‣ Object** and pick a small mesh as the particle.
+4. Add wind: **Add ‣ Force Field ‣ Wind**, rotate the Empty to set the direction. Play again: particles drift.
+5. Switch to **Vortex** (or add one) to see particles swirl.
+6. If nothing changes, **Free Cache** in the object's Physics tab.
+
+**Self-check:** you can tell Emitter from Hair and know what negative Strength does.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which particle type makes hair, fur and grass?
+    <Option id="a">Emitter</Option>
+    <Option id="b">Hair</Option>
+    <Option id="c">Halo</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which Force Field pushes things in one direction?
+    <Option id="a">Wind</Option>
+    <Option id="b">Vortex</Option>
+    <Option id="c">Texture</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What must you do after changing a Force Field?
+    <Option id="a">Restart Blender</Option>
+    <Option id="b">Delete the Camera</Option>
+    <Option id="c">Free the cache and replay</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Particles introduction](https://docs.blender.org/manual/en/latest/physics/particles/introduction.html)
+- [Force fields](https://docs.blender.org/manual/en/latest/physics/forces/force_fields/introduction.html)
+- [Wind field](https://docs.blender.org/manual/en/latest/physics/forces/force_fields/types/wind.html)
+- [Vortex field](https://docs.blender.org/manual/en/latest/physics/forces/force_fields/types/vortex.html)
+- Next lesson: **L12.6** Compositor: processing images with nodes.

@@ -1,0 +1,99 @@
+---
+id: L12.11
+module: M12
+lang: en
+title: "The .blend file: data-blocks, Link, Append and Pack"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L1.7]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl+S", action: "Save" }
+  - { keys: "Shift+Ctrl+S", action: "Save As" }
+  - { keys: "Ctrl+Alt+S", action: "Save Incremental" }
+manualRefs:
+  - files/introduction.html
+  - files/blend/open_save.html
+  - files/data_blocks.html
+  - files/linked_libraries/link_append.html
+  - files/blend/packed_data.html
+  - files/file_paths.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand that a **.blend file** is a database of **data-blocks**, save and recover safely, **Link/Append** data from other files and **Pack** resources.
+
+## Watch
+
+<Figure src="images/files_data-blocks_outliner-blender-file-view.png" caption="The Outliner in Blender File mode lists every data-block." />
+
+## Understand
+
+### A .blend file is a database
+
+Each **blend-file** holds **everything** in the project: scenes, objects, meshes, materials, textures, node trees... stored as **data-blocks**. A data-block has a name **unique within its type**, can **reference** others (object uses mesh, mesh uses material), can be duplicated, and some types can be **linked** between files. View them all in **Outliner ‣ Blender File**.
+
+Not everything is a data-block: bones, sequencer strips and vertex groups live inside other data-blocks.
+
+### Saving and recovering
+
+- <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> saves, <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> saves under a new name.
+- <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd> **Save Incremental**: saves with a rising number (`file_01`, `file_02`...) without overwriting. Great for keeping history.
+- The **Compress** option shrinks files but saves/loads slower.
+- **File ‣ Recover ‣ Auto Save** opens the latest auto-save; **Last Session** opens the `quit.blend` from your last exit. Auto Save **does not capture** changes in Sculpt, Texture Paint and Edit Mode.
+- With **Trusted Source** on, scripts and drivers in a file run automatically. Enable only for files you trust.
+
+### Link and Append: reuse data from another file
+
+- **File ‣ Link**: creates a **reference**. Update the source file and the current file updates on reload. Linked data **can't be edited directly**; use **Library Overrides** for partial edits.
+- **File ‣ Append**: **copies** the data into the current file, fully independent and editable.
+
+Use **Link** when many files share one source (characters, props). Use **Append** to take something once and customize it.
+
+### Pack: bundle resources into the file
+
+External textures and fonts can be **Packed** into the .blend to share **a single file**: **File ‣ External Data ‣ Pack Resources** (or enable **Automatically Pack Resources**). A **gift box** icon beside a path shows the data is packed. Sequencer videos and Movie Clips **cannot be packed**. **Unpack Resources** restores them to a folder.
+
+### Paths
+
+A path starting with `//` is **relative** to the .blend file. In render output paths you can use **templates** like `{blend_name}` so the filename follows the .blend name.
+
+## Try it
+
+1. Save the current scene as `test_01.blend`. Press <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd> to create `test_02.blend`.
+2. Switch the Outliner to **Blender File** and expand Objects, Meshes, Materials.
+3. Open a new file. **File ‣ Append**, choose `test_01.blend` ‣ **Object** ‣ an object. It becomes an independent copy.
+4. Try **File ‣ Link** with the same file and compare: the linked object shows a chain icon and can't be edited.
+5. For a scene with external textures, **File ‣ External Data ‣ Pack Resources** then save: the textures live inside the .blend.
+
+**Self-check:** you can say when to choose Link and when Append.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+Alt+S">Shortcut for Save Incremental?</Question>
+  <Question kind="choice" answer="a">
+    How does Link differ from Append?
+    <Option id="a">Link makes a reference, Append copies</Option>
+    <Option id="b">Link copies, Append makes a reference</Option>
+    <Option id="c">No difference</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What is Pack Resources for?
+    <Option id="a">Compress the model</Option>
+    <Option id="b">Delete textures</Option>
+    <Option id="c">Bundle external resources inside the .blend</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Files introduction](https://docs.blender.org/manual/en/latest/files/introduction.html)
+- [Data-blocks](https://docs.blender.org/manual/en/latest/files/data_blocks.html)
+- [Opening and saving](https://docs.blender.org/manual/en/latest/files/blend/open_save.html)
+- [Link and Append](https://docs.blender.org/manual/en/latest/files/linked_libraries/link_append.html)
+- [Packed data](https://docs.blender.org/manual/en/latest/files/blend/packed_data.html)
+- Next lesson: **L12.12** Import and Export: OBJ, FBX, USD, glTF.

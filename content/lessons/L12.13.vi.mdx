@@ -1,0 +1,105 @@
+---
+id: L12.13
+module: M12
+lang: vi
+title: "Asset Browser, Projects và Extensions"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 9 phút
+prerequisites: [L12.11]
+tracks: [animation, procedural]
+manualRefs:
+  - files/asset_libraries/introduction.html
+  - files/asset_libraries/catalogs.html
+  - editors/asset_browser.html
+  - projects/introduction.html
+  - projects/project_variables.html
+  - advanced/extensions/index.html
+  - addons/index.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Asset Browser** để tái sử dụng vật liệu, object, collection; tổ chức bằng **Catalog**; biết **Blender Project** quản lý thư mục dự án và **Extensions** để thêm công cụ.
+
+## Xem
+
+<Figure src="images/asset_browser-gold-material.png" caption="Asset Browser hiển thị các vật liệu trong một asset library." />
+
+## Hiểu
+
+### Asset là gì
+
+**Asset** là **data-block có ý nghĩa**, được chọn lọc để dùng lại dễ dàng: vật liệu, object, collection, brush, pose, world... Một **asset library** là tập các asset được đăng ký trong Preferences, lưu trên ổ cứng (thư mục chứa các file .blend) hoặc tải từ **thư viện online**.
+
+### Asset Browser
+
+Tạo một khung mới và chọn editor **Asset Browser**. Chọn thư viện ở góc trái (**Current File**, **Essentials**, hoặc thư viện bạn đăng ký). Kéo asset vào cảnh: **vật liệu** kéo lên object, **object/world** kéo vào viewport.
+
+**Import Method** quyết định cách đưa asset vào:
+
+- **Link**: tham chiếu, chỉ đọc, cập nhật theo file nguồn.
+- **Append**: sao chép cả phần phụ thuộc, độc lập.
+- **Pack**: link rồi pack vào file, an toàn khi thư viện thay đổi hoặc mất.
+
+### Tạo asset của riêng bạn
+
+Chọn data-block (ví dụ vật liệu hay collection) và **Mark as Asset**. Lưu file, đăng ký thư mục chứa nó trong **Preferences ‣ File Paths ‣ Asset Libraries**. Từ đó nó xuất hiện trong mọi dự án. Dùng **Catalog** (lồng nhau như thư mục, ví dụ *Nội thất/Bàn*, *Nội thất/Ghế*) để sắp xếp; mỗi asset thuộc **một** catalog.
+
+### Blender Project
+
+**Blender Project** là một thư mục có thư mục con `.blender_project`. Mọi file bên trong là một phần của dự án. Tạo bằng **File ‣ Project ‣ New**. Khi có dự án, bạn có thêm:
+
+- **Project Variables**: cặp tên-giá trị dùng trong **mẫu đường dẫn** (như `{project_root}`, `{project_name}` hay biến riêng).
+- **Asset library của dự án**: chỉ nạp khi làm trong dự án đó.
+
+Project **hoàn toàn tùy chọn**: cách làm một file vẫn dùng bình thường.
+
+### Extensions và Add-ons
+
+**Extensions** (add-on, asset library, theme) cài và cập nhật ngay trong Blender, lấy từ **extensions.blender.org**. Mở **Preferences ‣ Get Extensions**. Một số add-on đi kèm Blender 5.3: **Node Wrangler**, **Rigify**, **glTF 2.0**, **UI Translations**, **VR Scene Inspection**. Chỉ cài extension từ nguồn bạn tin.
+
+## Làm thử
+
+1. Mở một khung và đổi sang **Asset Browser**. Chọn thư viện **Essentials** và xem các asset có sẵn.
+2. Kéo một **vật liệu** hoặc **object** vào cảnh. Đổi **Import Method** giữa Link và Append, quan sát khác biệt trong Outliner (**Blender File**).
+3. Tạo một vật liệu của bạn, chuột phải ‣ **Mark as Asset**, lưu file vào một thư mục riêng.
+4. Mở **Preferences ‣ File Paths ‣ Asset Libraries**, thêm thư mục đó với một tên. Mở lại Asset Browser: asset của bạn có mặt.
+5. (Tùy chọn) **File ‣ Project ‣ New** để tạo dự án thử.
+6. Mở **Preferences ‣ Get Extensions** để xem các extension có sẵn.
+
+**Tự kiểm tra:** bạn nói được khác biệt giữa Link, Append và Pack khi đưa asset vào.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Asset là gì?
+    <Option id="a">Một file ảnh bất kỳ</Option>
+    <Option id="b">Một data-block được chọn lọc để dùng lại</Option>
+    <Option id="c">Một add-on</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Import Method nào pack asset vào file hiện tại?
+    <Option id="a">Link</Option>
+    <Option id="b">Append</Option>
+    <Option id="c">Pack</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Blender Project có bắt buộc không?
+    <Option id="a">Không, hoàn toàn tùy chọn</Option>
+    <Option id="b">Có, luôn bắt buộc</Option>
+    <Option id="c">Chỉ khi render</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Asset libraries](https://docs.blender.org/manual/en/latest/files/asset_libraries/introduction.html)
+- [Asset catalogs](https://docs.blender.org/manual/en/latest/files/asset_libraries/catalogs.html)
+- [Asset Browser](https://docs.blender.org/manual/en/latest/editors/asset_browser.html)
+- [Blender Projects](https://docs.blender.org/manual/en/latest/projects/introduction.html)
+- [Project variables](https://docs.blender.org/manual/en/latest/projects/project_variables.html)
+- [Extensions](https://docs.blender.org/manual/en/latest/advanced/extensions/index.html)
+- Bài tiếp theo: **L12.14** Dự án: tháp gạch đổ, hậu kỳ và dựng phim.

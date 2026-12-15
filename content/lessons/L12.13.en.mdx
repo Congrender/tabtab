@@ -1,0 +1,105 @@
+---
+id: L12.13
+module: M12
+lang: en
+title: "Asset Browser, Projects and Extensions"
+blenderVersion: "5.3"
+level: Advanced
+duration: 9 min
+prerequisites: [L12.11]
+tracks: [animation, procedural]
+manualRefs:
+  - files/asset_libraries/introduction.html
+  - files/asset_libraries/catalogs.html
+  - editors/asset_browser.html
+  - projects/introduction.html
+  - projects/project_variables.html
+  - advanced/extensions/index.html
+  - addons/index.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **Asset Browser** to reuse materials, objects and collections, organize with **Catalogs**, and know how **Blender Projects** manage a project folder and **Extensions** add tools.
+
+## Watch
+
+<Figure src="images/asset_browser-gold-material.png" caption="The Asset Browser showing materials from an asset library." />
+
+## Understand
+
+### What an asset is
+
+An **asset** is a **data-block with meaning**, curated for easy reuse: materials, objects, collections, brushes, poses, worlds... An **asset library** is a set of assets registered in Preferences, stored on disk (a folder of .blend files) or downloaded from an **online library**.
+
+### Asset Browser
+
+Create a new area and choose the **Asset Browser** editor. Pick a library at top left (**Current File**, **Essentials**, or one you registered). Drag assets into the scene: **materials** onto objects, **objects/worlds** into the viewport.
+
+**Import Method** decides how an asset arrives:
+
+- **Link**: a read-only reference that follows the source file.
+- **Append**: copies it with its dependencies, independent.
+- **Pack**: links then packs into the file, safe if the library changes or goes missing.
+
+### Making your own assets
+
+Select a data-block (a material or collection, say) and **Mark as Asset**. Save the file and register its folder in **Preferences ‣ File Paths ‣ Asset Libraries**. It then shows up in every project. Use **Catalogs** (nested like folders, e.g. *Furniture/Tables*, *Furniture/Chairs*) to organize; each asset belongs to **one** catalog.
+
+### Blender Project
+
+A **Blender Project** is a folder with a `.blender_project` subfolder. All files inside belong to the project. Create one with **File ‣ Project ‣ New**. With a project open you also get:
+
+- **Project Variables**: name-value pairs used in **path templates** (like `{project_root}`, `{project_name}` or your own).
+- **Project asset libraries**: loaded only while working in that project.
+
+Projects are **entirely optional**: single-file workflows keep working.
+
+### Extensions and add-ons
+
+**Extensions** (add-ons, asset libraries, themes) install and update inside Blender from **extensions.blender.org**. Open **Preferences ‣ Get Extensions**. Add-ons bundled with Blender 5.3: **Node Wrangler**, **Rigify**, **glTF 2.0**, **UI Translations**, **VR Scene Inspection**. Install extensions only from sources you trust.
+
+## Try it
+
+1. Open an area and change it to the **Asset Browser**. Pick the **Essentials** library and look at the built-in assets.
+2. Drag a **material** or **object** into the scene. Switch **Import Method** between Link and Append and compare in the Outliner (**Blender File**).
+3. Make a material of your own, right-click ‣ **Mark as Asset**, save the file in a folder of its own.
+4. Open **Preferences ‣ File Paths ‣ Asset Libraries**, add that folder with a name. Reopen the Asset Browser: your asset is there.
+5. (Optional) **File ‣ Project ‣ New** to create a test project.
+6. Open **Preferences ‣ Get Extensions** to browse available extensions.
+
+**Self-check:** you can explain the difference between Link, Append and Pack for assets.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What is an asset?
+    <Option id="a">Any image file</Option>
+    <Option id="b">A curated data-block meant for reuse</Option>
+    <Option id="c">An add-on</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which Import Method packs the asset into the current file?
+    <Option id="a">Link</Option>
+    <Option id="b">Append</Option>
+    <Option id="c">Pack</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Is a Blender Project mandatory?
+    <Option id="a">No, it is completely optional</Option>
+    <Option id="b">Yes, always</Option>
+    <Option id="c">Only when rendering</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Asset libraries](https://docs.blender.org/manual/en/latest/files/asset_libraries/introduction.html)
+- [Asset catalogs](https://docs.blender.org/manual/en/latest/files/asset_libraries/catalogs.html)
+- [Asset Browser](https://docs.blender.org/manual/en/latest/editors/asset_browser.html)
+- [Blender Projects](https://docs.blender.org/manual/en/latest/projects/introduction.html)
+- [Project variables](https://docs.blender.org/manual/en/latest/projects/project_variables.html)
+- [Extensions](https://docs.blender.org/manual/en/latest/advanced/extensions/index.html)
+- Next lesson: **L12.14** Project: a collapsing brick tower, compositing and editing.

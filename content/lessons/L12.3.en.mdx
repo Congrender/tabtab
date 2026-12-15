@@ -1,0 +1,96 @@
+---
+id: L12.3
+module: M12
+lang: en
+title: "Cloth and Soft Body: fabric and squishy objects"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L12.1, L9.7]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/cloth/introduction.html
+  - physics/cloth/settings/physical_properties.html
+  - physics/cloth/settings/shape.html
+  - physics/cloth/settings/collisions.html
+  - physics/soft_body/introduction.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Cloth** to simulate fabric (towels, flags, curtains), pin it with a **Pin Group**, make it collide with other objects, and know when **Soft Body** fits.
+
+## Watch
+
+<Figure src="images/physics_cloth_introduction_example1.jpg" caption="Cloth draping over an object." />
+
+## Understand
+
+### Cloth is a modifier
+
+Enabling **Cloth** in the Physics tab adds a **Cloth modifier** to the mesh. The mesh needs **enough geometry** (many vertices; you can Subdivide) so the fabric bends smoothly. Results are cached; to freeze the final shape, **Apply** the modifier.
+
+### Key settings
+
+**Physical Properties:**
+- **Vertex Mass**: weight of the fabric.
+- **Air Viscosity**: air resistance.
+- **Stiffness**: **Tension, Compression, Shear, Bending**. Thick stiff cloth needs higher **Bending**; thin silk lower.
+- **Damping**: reduces oscillation.
+
+**Shape:** **Pin Group** is a **vertex group** marking the vertices that are **pinned** (stay put). Paint weights with Weight Paint (L9.8): high-weight vertices are held. Perfect for hanging a curtain or attaching a flag to a pole.
+
+**Collisions:**
+- **Object Collisions**: cloth collides with other objects.
+- **Self Collisions**: the cloth does not pass through itself.
+- **Distance**: gap kept between cloth and object.
+- **Quality**: number of solver steps; higher is more accurate but slower.
+
+**Note:** the object the cloth hits needs **Collision** enabled (L12.1). Enabling it on the cloth is not enough.
+
+### Soft Body
+
+**Soft Body** makes objects **bounce, jiggle and deform** like jelly. It works on meshes, curves, surfaces and lattices and suits secondary motion (hair, a jiggling belly). For stiff fabric, **Cloth is better**.
+
+## Try it
+
+1. Add a **Plane** high up, enter Edit Mode (<Kbd>Tab</Kbd>), **Subdivide** several times for plenty of geometry, return to Object Mode.
+2. Add a **UV Sphere** or Cube below as a support. Select it, open the Physics tab, enable **Collision**.
+3. Select the Plane, Physics tab ‣ **Cloth**. Press <Kbd>Space</Kbd> to Play: the cloth drops and drapes over the object.
+4. Change **Bending** (up/down) and replay to see stiffer or softer cloth.
+5. To pin: create a vertex group for a few vertices on one edge, set it in **Shape ‣ Pin Group**, then Play.
+6. When happy, **Bake** (save the file first) or **Apply** the modifier to fix the shape.
+
+**Self-check:** you can explain why the support object needs Collision.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What is Pin Group for?
+    <Option id="a">Change the cloth's color</Option>
+    <Option id="b">Hold some cloth vertices in place</Option>
+    <Option id="c">Add more mesh</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What must the object the cloth hits have enabled?
+    <Option id="a">Collision</Option>
+    <Option id="b">Cloth</Option>
+    <Option id="c">Soft Body</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    How do you fix the final cloth shape?
+    <Option id="a">Delete the Plane</Option>
+    <Option id="b">Change Gravity</Option>
+    <Option id="c">Apply the Cloth modifier</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Cloth introduction](https://docs.blender.org/manual/en/latest/physics/cloth/introduction.html)
+- [Cloth shape and pinning](https://docs.blender.org/manual/en/latest/physics/cloth/settings/shape.html)
+- [Cloth collisions](https://docs.blender.org/manual/en/latest/physics/cloth/settings/collisions.html)
+- [Soft Body](https://docs.blender.org/manual/en/latest/physics/soft_body/introduction.html)
+- Next lesson: **L12.4** Fluid: smoke, fire and liquid.

@@ -1,0 +1,93 @@
+---
+id: L12.9
+module: M12
+lang: vi
+title: "Video Sequencer: dựng video cơ bản"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L6.13]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift+A", action: "Thêm strip" }
+  - { keys: "K", action: "Cắt strip (soft cut)" }
+manualRefs:
+  - editors/video_sequencer/introduction.html
+  - video_editing/edit/montage/strips/introduction.html
+  - video_editing/edit/montage/strips/movie.html
+  - video_editing/edit/montage/strips/image.html
+  - video_editing/edit/montage/strips/sound.html
+  - video_editing/workspaces.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Mở **Video Editing** workspace, thêm **strip** (video, ảnh, âm thanh) vào timeline dựng, cắt và sắp xếp, rồi xuất video.
+
+## Xem
+
+<Figure src="images/editors_vse_combi-sequencer-preview.png" caption="Video Sequencer với vùng Preview và vùng Sequencer." />
+
+## Hiểu
+
+### Blender cũng dựng video được
+
+**Video Sequencer** (VSE) là trình dựng video tích hợp: ghép clip, ảnh, âm thanh, chữ và cảnh 3D thành một phim. Dùng workspace **Video Editing** cho tiện. Nó có kiểu xem **Sequencer**, **Preview** hoặc **Sequencer & Preview**.
+
+### Strip: đơn vị dựng
+
+Mọi thứ trên timeline là **strip**. Thêm bằng <Kbd>Shift</Kbd> + <Kbd>A</Kbd> (Add): strip được đặt tại **vị trí playhead**.
+
+- **Movie**: video. Tùy chọn **Fit Method** (Scale to Fit / Scale to Fill) quyết định cách vừa khung.
+- **Image/Sequence**: ảnh tĩnh hoặc chuỗi ảnh; mặc định dài **25 khung**.
+- **Sound**: âm thanh. Nhiều âm thanh chồng nhau sẽ trộn với nhau.
+
+Mỗi strip nằm trên một **channel** (hàng). Strip ở channel cao hơn che strip bên dưới.
+
+### Cắt và sắp xếp
+
+- <Kbd>K</Kbd> cắt strip tại playhead.
+- Kéo strip để dời; kéo cạnh để đổi độ dài.
+- Chọn nhanh: <Kbd>A</Kbd> chọn hết, <Kbd>Alt</Kbd> + <Kbd>A</Kbd> bỏ chọn, <Kbd>B</Kbd> chọn vùng.
+- **Snapping**: giữ <Kbd>Ctrl</Kbd> khi kéo để dính vào khung/strip khác.
+
+### Thiết lập trước khi xuất
+
+Trong **Output Properties** đặt **Resolution**, **Frame Range**, **File Format** và **Output path**. Sau đó **Render ‣ Render Animation** để xuất video. Nhớ chọn **FFmpeg Video** làm định dạng nếu muốn ra file MP4.
+
+### Kết hợp với 3D
+
+Strip **Scene** cho phép đưa một cảnh 3D vào timeline dựng, hợp để ghép nhiều cảnh render.
+
+## Làm thử
+
+1. Mở workspace **Video Editing**. Đặt playhead ở khung 1.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Movie**, chọn một clip. Strip video (và âm thanh nếu có) xuất hiện.
+3. Di playhead tới giữa clip, bấm <Kbd>K</Kbd> để cắt đôi. Xóa nửa sau bằng <Kbd>X</Kbd>.
+4. Thêm một **Image** (ví dụ một ảnh render) vào sau clip, đặt ở channel cùng hàng.
+5. Thêm một file **Sound** làm nhạc nền ở channel dưới.
+6. Trong **Output Properties**, đặt format **FFmpeg Video** và **Render ‣ Render Animation**.
+
+**Tự kiểm tra:** bạn thêm, cắt và sắp xếp được strip, và biết đặt thông số xuất.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+A">Phím tắt thêm strip vào Sequencer?</Question>
+  <Question kind="keys" answer="K">Phím tắt cắt strip tại playhead?</Question>
+  <Question kind="choice" answer="c">
+    Strip ở channel cao hơn thì sao?
+    <Option id="a">Bị tắt tiếng</Option>
+    <Option id="b">Bị xóa</Option>
+    <Option id="c">Che strip bên dưới</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Video Sequencer](https://docs.blender.org/manual/en/latest/editors/video_sequencer/introduction.html)
+- [Strips](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/introduction.html)
+- [Movie strip](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/movie.html)
+- [Video Editing workspaces](https://docs.blender.org/manual/en/latest/video_editing/workspaces.html)
+- Bài tiếp theo: **L12.10** Dựng nâng cao: chuyển cảnh, chồng lớp và hiệu ứng.

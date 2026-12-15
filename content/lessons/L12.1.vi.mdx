@@ -1,0 +1,91 @@
+---
+id: L12.1
+module: M12
+lang: vi
+title: "Vật lý trong Blender: Bake, Collision và trọng lực"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 9 phút
+prerequisites: [L8.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/introduction.html
+  - physics/baking.html
+  - physics/collision.html
+  - physics/forces/gravity.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu cách Blender mô phỏng vật lý, biết **Bake** để lưu kết quả, bật **Collision** cho vật cản và chỉnh **trọng lực** của cảnh.
+
+## Xem
+
+<Figure src="images/physics_collision_panel.png" caption="Bảng Collision trong tab Physics của vật cản." />
+
+## Hiểu
+
+### Mô phỏng vật lý là gì
+
+Thay vì tự đặt keyframe, bạn để Blender **tính chuyển động** theo luật vật lý: vật rơi, vải bay, chất lỏng chảy. Mỗi loại có một tab riêng trong **Physics** (Rigid Body, Cloth, Fluid, Particles, Soft Body, Dynamic Paint). Bạn chọn object, bật loại vật lý, rồi bấm **Play** trên Timeline để xem.
+
+### Trọng lực của cảnh
+
+**Trọng lực** là thiết lập chung cho cả cảnh, nằm ở **Scene ‣ Gravity**. Mặc định là **-9,81** theo trục Z (Trái Đất). Muốn cảnh trên Mặt Trăng, đổi thành khoảng **-1,622**; sao Hỏa khoảng **-3,69**. Mọi mô phỏng trong cảnh dùng chung giá trị này.
+
+### Bộ nhớ đệm và Bake
+
+Khi bạn chạy Timeline, kết quả mô phỏng được **cache** (lưu tạm trong bộ nhớ) để tua lại nhanh. Nhưng cache có thể bị xóa khi bạn đổi thông số. **Bake** là bước **lưu cố định** kết quả:
+
+- Bake bảo vệ cache: muốn đổi thông số, phải bấm **Delete Bake** trước.
+- Nên Bake **trước khi render**, để mọi khung hình nhất quán và không bị tính lại.
+- Nếu một vật có nhiều cache, mỗi cache cần một **Cache Name** riêng.
+- **File phải được lưu ra ổ đĩa** thì Bake mới ghi được.
+
+Quy tắc nhớ: **đổi thông số ‣ xóa cache ‣ chạy lại ‣ ưng ý thì Bake**.
+
+### Collision: vật cản
+
+**Collision** cho phép hạt (particle), soft body và vải **va chạm với một mesh**. Chọn mesh vật cản (ví dụ mặt bàn), vào tab **Physics** và bật **Collision**. Vật cản không cần tự di chuyển. Các thông số chính nằm ở **Particles** (Permeability, Stickiness, Damping, Friction, Kill) và **Softbody & Cloth**. Sau khi sửa Collision, hãy **xóa bake/tính lại** để thấy khác biệt.
+
+## Làm thử
+
+1. Mở file mới, giữ nguyên Default Cube. Mở **Scene Properties** và xem **Gravity** (-9,81 ở Z).
+2. Thêm một **Plane** làm sàn: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ Mesh ‣ Plane, phóng to bằng <Kbd>S</Kbd>.
+3. Chọn Plane, vào tab **Physics** và bật **Collision**. Đây là vật cản.
+4. Thử đổi Gravity sang -1,622 rồi bấm Play ở bài sau (L12.2) để thấy vật rơi chậm như trên Mặt Trăng.
+5. **Lưu file** (<Kbd>Ctrl</Kbd> + <Kbd>S</Kbd>). Lúc này bạn đã sẵn sàng Bake khi có mô phỏng.
+
+**Tự kiểm tra:** bạn nói được vì sao phải Delete Bake trước khi đổi thông số.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Bake để làm gì?
+    <Option id="a">Làm mô hình mượt hơn</Option>
+    <Option id="b">Lưu cố định kết quả mô phỏng</Option>
+    <Option id="c">Thêm đèn vào cảnh</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Muốn đổi thông số sau khi đã Bake thì làm gì trước?
+    <Option id="a">Delete Bake</Option>
+    <Option id="b">Xóa object</Option>
+    <Option id="c">Đóng Blender</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Trọng lực của cảnh chỉnh ở đâu?
+    <Option id="a">Tab Object</Option>
+    <Option id="b">Tab Render</Option>
+    <Option id="c">Scene ‣ Gravity</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Physics introduction](https://docs.blender.org/manual/en/latest/physics/introduction.html)
+- [Baking](https://docs.blender.org/manual/en/latest/physics/baking.html)
+- [Collision](https://docs.blender.org/manual/en/latest/physics/collision.html)
+- [Gravity](https://docs.blender.org/manual/en/latest/physics/forces/gravity.html)
+- Bài tiếp theo: **L12.2** Rigid Body: vật cứng rơi và va chạm.

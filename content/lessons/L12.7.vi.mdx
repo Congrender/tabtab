@@ -1,0 +1,101 @@
+---
+id: L12.7
+module: M12
+lang: vi
+title: "Hiệu ứng hậu kỳ: Glare, Denoise, Vignette, Alpha Over, Chroma Key"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L12.6]
+tracks: [animation, procedural]
+manualRefs:
+  - compositing/types/filter/glare.html
+  - compositing/types/camera_lens_effects/bloom.html
+  - compositing/types/filter/denoise.html
+  - compositing/types/camera_lens_effects/vignette.html
+  - compositing/types/camera_lens_effects/film_grain.html
+  - compositing/types/color/alpha_over.html
+  - compositing/types/keying/chroma_key.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng các node hậu kỳ phổ biến: **Glare/Bloom** (hào quang), **Denoise** (khử nhiễu), **Vignette** (tối góc), **Film Grain** (hạt phim), **Alpha Over** (chồng lớp) và **Chroma Key** (tách phông xanh).
+
+## Xem
+
+<Figure src="images/node-types_CompositorNodeGlare.webp" caption="Node Glare với các kiểu hào quang và ngưỡng sáng." />
+
+## Hiểu
+
+### Glare và Bloom: hào quang quanh vùng sáng
+
+**Glare** làm vùng sáng tỏa ra như ống kính thật. Chọn **Type**: **Bloom**, **Ghosts**, **Streaks**, **Fog Glow**, **Simple Star**, **Sun Beams**, **Kernel**. Chỉnh **Threshold** (độ sáng tối thiểu để tỏa), **Smoothness** và **Quality** (High/Medium/Low). Node **Bloom** là Glare đã đặt sẵn kiểu Bloom, đủ cho hầu hết trường hợp: nhìn "mơ" và đẹp mắt.
+
+### Denoise: khử nhiễu
+
+**Denoise** dùng **Open Image Denoise** để làm sạch nhiễu render. Ngõ vào: **Image**, và nếu có thì thêm **Albedo**, **Normal** (lấy từ pass **Denoising Data** của Cycles) giúp giữ chi tiết cạnh. **Prefilter**: None / Fast / Accurate. Có tùy chọn **HDR** cho ảnh dải rộng.
+
+### Vignette: tối dần ra góc
+
+**Vignette** làm góc ảnh tối, dồn mắt vào giữa. Thông số: **Factor** (độ mạnh), **Feather** (độ mờ rìa), **Corner Roundness**, **Scale**, **Offset**, **Angle**. Xuất ra **Image** và **Mask**.
+
+### Film Grain: hạt phim
+
+**Film Grain** thêm hạt phim cho ảnh bớt "quá sạch". **Factor** là độ mạnh, có các preset phim (từ 8 mm Caffenol đến 70 mm Cinema) và **Custom**, tùy chọn **Animated** để hạt đổi theo từng khung.
+
+### Alpha Over: chồng lớp
+
+**Alpha Over** đặt **Foreground** (có alpha) lên **Background**. **Factor** pha trộn, **Type** là Over/Disjoint Over/Conjoint Over, và **Straight Alpha** cho ảnh alpha thẳng. Hợp để đặt chữ, logo hay nhân vật lên nền.
+
+### Chroma Key: tách phông xanh
+
+**Chroma Key** xóa một **màu phông** (xanh lá/xanh dương) để lấy chủ thể. Chỉnh **Key Color**, **Minimum**, **Maximum**, **Falloff**. Xuất ra **Image** (đã trong suốt) và **Matte** (mặt nạ). Sau đó đặt vào cảnh khác bằng Alpha Over.
+
+### Thứ tự gợi ý
+
+**Denoise ‣ Glare/Bloom ‣ chỉnh màu ‣ Vignette ‣ Film Grain.** Khử nhiễu trước để hạt phim không bị làm sạch mất.
+
+## Làm thử
+
+1. Mở Compositor của bài trước. Thêm **Denoise** ngay sau ảnh render.
+2. Thêm node **Bloom** (hoặc Glare, Type Bloom). Hạ **Threshold** cho tới khi vùng sáng tỏa nhẹ.
+3. Thêm **Vignette** với **Factor** vừa phải. Xem Viewer: góc tối lại.
+4. Thêm **Film Grain**, chọn một preset phim và bật **Animated** nếu làm hoạt hình.
+5. Nối **Viewer** ở từng bước để so sánh.
+6. Thử **Alpha Over**: dùng một ảnh PNG có nền trong (node **Image**) làm Foreground đặt lên ảnh render.
+
+**Tự kiểm tra:** bạn xếp được thứ tự hợp lý của các node và giải thích vì sao Denoise đứng trước.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Node nào tạo hào quang quanh vùng sáng?
+    <Option id="a">Glare/Bloom</Option>
+    <Option id="b">Vignette</Option>
+    <Option id="c">Denoise</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Chroma Key dùng để làm gì?
+    <Option id="a">Thêm hạt phim</Option>
+    <Option id="b">Làm tối góc</Option>
+    <Option id="c">Tách chủ thể khỏi phông màu</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Alpha Over làm gì?
+    <Option id="a">Khử nhiễu</Option>
+    <Option id="b">Đặt lớp có alpha lên một nền</Option>
+    <Option id="c">Đổi độ phân giải</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Glare node](https://docs.blender.org/manual/en/latest/compositing/types/filter/glare.html)
+- [Bloom node](https://docs.blender.org/manual/en/latest/compositing/types/camera_lens_effects/bloom.html)
+- [Denoise node](https://docs.blender.org/manual/en/latest/compositing/types/filter/denoise.html)
+- [Vignette node](https://docs.blender.org/manual/en/latest/compositing/types/camera_lens_effects/vignette.html)
+- [Chroma Key node](https://docs.blender.org/manual/en/latest/compositing/types/keying/chroma_key.html)
+- Bài tiếp theo: **L12.8** Motion tracking: bám chuyển động video.

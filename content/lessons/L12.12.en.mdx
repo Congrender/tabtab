@@ -1,0 +1,97 @@
+---
+id: L12.12
+module: M12
+lang: en
+title: "Import and Export: OBJ, FBX, USD, glTF"
+blenderVersion: "5.3"
+level: Advanced
+duration: 9 min
+prerequisites: [L12.11]
+tracks: [animation, procedural]
+manualRefs:
+  - files/import_export/index.html
+  - files/import_export/obj.html
+  - files/import_export/fbx.html
+  - files/import_export/usd.html
+  - files/import_export/alembic.html
+  - addons/scene_gltf2.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Pick the right format to exchange files between Blender and other software (OBJ, STL, FBX, USD, Alembic, glTF), and watch the **Scale** and **Forward/Up axis** settings.
+
+## Watch
+
+<Figure src="images/files_import-export_usd_example.png" caption="A USD scene imported into Blender." />
+
+## Understand
+
+### Where to find it
+
+**File ‣ Import** and **File ‣ Export**. Popular formats are enabled by default; a few others live in **Preferences ‣ Add-ons**.
+
+### Which format
+
+| Format | Good for | Notes |
+|---|---|---|
+| **OBJ** | Simple mesh exchange | Only geometry and basic materials. **No** armatures, lights, cameras, parenting, transforms |
+| **STL** | CAD and **3D printing** | Triangle mesh only, no color/materials |
+| **FBX** | Characters, animation, games (Unity, Unreal) | Carries armatures and animation |
+| **USD** | Whole complex scenes, film pipelines | Carries geometry, lights, cameras, materials, animation. Packaged variant **USDZ** |
+| **Alembic (.abc)** | Moving **baked animation** (simulation, cloth) | Stores per-frame vertex results, not rigs |
+| **glTF 2.0** | Web, AR and real-time games | Bundled add-on, PBR materials (Principled BSDF), lightweight |
+
+### Settings to watch
+
+- **Scale**: software uses different units. Check the size after importing.
+- **Forward Axis / Up Axis**: Blender uses **Y Forward, Z Up**. Many apps use **Y Up**, so convert or the model lies on its side.
+- **Selected Only** on export: exports just the selected objects.
+- For glTF, quads and n-gons become **triangles**; curves must be **converted to meshes** first.
+
+### Tips
+
+Before exporting, **Apply** needed transforms and modifiers, name things clearly, and test by importing back into a fresh file.
+
+## Try it
+
+1. Select the Default Cube, **File ‣ Export ‣ Wavefront (.obj)**, enable **Selected Only**, export.
+2. Open a new file and **File ‣ Import ‣ Wavefront (.obj)**: the cube returns. Change **Scale** and watch the size.
+3. Repeat with **glTF 2.0 (.glb)**. Open the `.glb` in a web glTF viewer if you like.
+4. With a baked cloth simulation, try **Export ‣ Alembic (.abc)** to move vertex animation.
+5. Try **Export ‣ STL** for an object you plan to 3D print.
+
+**Self-check:** you can pick a format for: 3D printing, a game engine, baked cloth.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which format suits 3D printing?
+    <Option id="a">glTF</Option>
+    <Option id="b">STL</Option>
+    <Option id="c">Alembic</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which format stores baked vertex animation without the rig?
+    <Option id="a">OBJ</Option>
+    <Option id="b">STL</Option>
+    <Option id="c">Alembic</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which axis setup does Blender use by default?
+    <Option id="a">Y Forward, Z Up</Option>
+    <Option id="b">Z Forward, Y Up</Option>
+    <Option id="c">X Forward, Y Up</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Importing and exporting](https://docs.blender.org/manual/en/latest/files/import_export/index.html)
+- [Wavefront OBJ](https://docs.blender.org/manual/en/latest/files/import_export/obj.html)
+- [FBX](https://docs.blender.org/manual/en/latest/files/import_export/fbx.html)
+- [USD](https://docs.blender.org/manual/en/latest/files/import_export/usd.html)
+- [glTF 2.0](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html)
+- Next lesson: **L12.13** Asset Browser, Projects and Extensions.

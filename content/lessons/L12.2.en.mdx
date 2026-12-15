@@ -1,0 +1,103 @@
+---
+id: L12.2
+module: M12
+lang: en
+title: "Rigid Body: hard objects falling and colliding"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L12.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/rigid_body/introduction.html
+  - physics/rigid_body/properties/settings.html
+  - physics/rigid_body/properties/collisions.html
+  - physics/rigid_body/world.html
+  - physics/rigid_body/tips.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Rigid Body** to make hard objects fall and collide: tell **Active** from **Passive**, set mass, collision shape, friction, bounciness and the **Rigid Body World**.
+
+## Watch
+
+<Figure src="images/physics_rigid-body_properties_settings_panel.png" caption="The Rigid Body Settings panel: Type, Mass, Dynamic, Animated." />
+
+## Understand
+
+### Two kinds of object
+
+**Rigid Body** simulates **hard, non-deforming objects** and works on **meshes** only. There are two types:
+
+- **Active** (dynamic): affected by gravity, falls, gets pushed by collisions. Think brick or ball.
+- **Passive** (static): stays put as an obstacle. Think floor or wall.
+
+Add them from **Physics ‣ Rigid Body**, or **Object ‣ Rigid Body ‣ Add Active / Add Passive**.
+
+Important: the simulation **overrides the displayed position** without changing the object's **real transform**. To commit the current pose, use **Object ‣ Apply ‣ Object Transform**.
+
+### Settings
+
+**Settings:** **Mass** (with a **Calculate Mass** button offering material presets), **Dynamic** (let the object be simulated), **Animated** (follow keyframes instead of physics).
+
+**Dynamics:** **Damping Translation/Rotation** (slows things so they settle) and **Deactivation** (lets resting objects "sleep").
+
+**Collisions:**
+- **Shape**: the shape used for collision: Box, Sphere, Capsule, Cylinder, Cone, **Convex Hull**, **Mesh**, Compound Parent.
+- **Friction** and **Bounciness**.
+- **Margin**: a safety thickness around the shape.
+
+### Rigid Body World
+
+The scene has one **Rigid Body World** (Scene Properties). There you set **Speed**, **Substeps Per Frame**, **Solver Iterations** and the frame range in the **Cache** subpanel (Start/End, Bake). When objects clip through each other or shake, **raise Substeps and Solver Iterations**.
+
+### Stability tips
+
+- A Passive object with keyframes needs **Animated** ticked.
+- **Object ‣ Rigid Body ‣ Bake To Keyframes** converts the result to keyframes you can edit.
+- Keep objects larger than about **20 cm** in Blender units; smaller ones get unstable.
+- For small or fast objects avoid the **Mesh** shape; use Convex Hull or a simple shape.
+
+## Try it
+
+1. Add a **Plane**, scale it up, then **Object ‣ Rigid Body ‣ Add Passive**. This is the floor.
+2. Select the Default Cube, lift it with <Kbd>G</Kbd> <Kbd>Z</Kbd>, then **Object ‣ Rigid Body ‣ Add Active**.
+3. Press <Kbd>Space</Kbd> to Play. The cube falls and rests on the floor.
+4. In the cube's Physics tab raise **Bounciness** to 0.7 and Play again. It bounces.
+5. Duplicate the cube a few times (<Kbd>Shift</Kbd> + <Kbd>D</Kbd>), stack them high and Play: the whole pile collapses.
+6. In **Scene ‣ Rigid Body World**, raise **Substeps Per Frame** if the pile jitters.
+
+**Self-check:** you can explain why the floor is Passive and the cubes are Active.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which object should be Passive?
+    <Option id="a">A still floor</Option>
+    <Option id="b">A rolling ball</Option>
+    <Option id="c">A falling brick</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What helps when objects jitter or pass through each other?
+    <Option id="a">Set Mass to 0</Option>
+    <Option id="b">Increase Substeps and Solver Iterations</Option>
+    <Option id="c">Delete the Rigid Body World</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which option makes a Passive object follow its keyframes?
+    <Option id="a">Dynamic</Option>
+    <Option id="b">Damping</Option>
+    <Option id="c">Animated</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Rigid Body introduction](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html)
+- [Rigid Body collisions](https://docs.blender.org/manual/en/latest/physics/rigid_body/properties/collisions.html)
+- [Rigid Body World](https://docs.blender.org/manual/en/latest/physics/rigid_body/world.html)
+- [Rigid Body tips](https://docs.blender.org/manual/en/latest/physics/rigid_body/tips.html)
+- Next lesson: **L12.3** Cloth and Soft Body: fabric and squishy objects.

@@ -1,0 +1,102 @@
+---
+id: L12.10
+module: M12
+lang: vi
+title: "Dựng nâng cao: chuyển cảnh, chồng lớp và hiệu ứng"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 9 phút
+prerequisites: [L12.9]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "I", action: "Bật/tắt Insert khi kéo" }
+  - { keys: "Ctrl", action: "Snap khi kéo" }
+manualRefs:
+  - video_editing/edit/montage/strips/transitions/index.html
+  - video_editing/edit/montage/editing.html
+  - video_editing/edit/montage/selecting.html
+  - video_editing/edit/montage/index.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Thêm **transition** (Cross, Wipe...) giữa hai clip, hiểu các chế độ **Overlap** khi kéo strip, và dùng **hiệu ứng strip** như Text hay Speed Control.
+
+## Xem
+
+<Figure src="images/video-editing_sequencer_strips_transitions_cross_example.png" caption="Chuyển cảnh Cross: clip thứ nhất mờ dần sang clip thứ hai." />
+
+## Hiểu
+
+### Transition: chuyển cảnh
+
+**Transition** nối hai strip chồng lên nhau một đoạn. Chọn hai strip (clip A rồi clip B, **chồng nhau vài khung**), rồi **Add ‣ Transition**:
+
+- **Cross**: mờ dần clip A sang clip B (chuyển cảnh phổ biến nhất).
+- **Gamma Cross**: như Cross nhưng pha trộn trong không gian gamma.
+- **Wipe**: quét ngang, quét tròn... (Single, Double, Iris, Clock).
+- **Sound Crossfade**: chuyển âm thanh êm giữa hai clip.
+
+**Độ dài chuyển cảnh = độ dài đoạn chồng nhau** của hai strip. Muốn chuyển cảnh dài hơn, kéo hai clip chồng nhau nhiều hơn.
+
+### Overlap Mode: kéo strip vào chỗ đang có strip khác
+
+Khi kéo một strip đè lên strip khác, **Overlap Mode** quyết định kết quả:
+
+- **Ripple**: đẩy các strip sau ra để nhường chỗ.
+- **Overwrite**: ghi đè lên đoạn bị trùm.
+- **Shuffle**: dời strip sang channel khác cho khỏi trùng.
+
+Khi đang kéo, bấm <Kbd>R</Kbd>, <Kbd>V</Kbd> hoặc <Kbd>S</Kbd> để đổi nhanh; <Kbd>I</Kbd> bật tắt **Insert**.
+
+### Chọn nhóm và chọn nhanh
+
+<Kbd>Ctrl</Kbd> + <Kbd>I</Kbd> đảo vùng chọn, <Kbd>B</Kbd> chọn vùng, <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> thêm cả tay cầm, <Kbd>Shift</Kbd> + <Kbd>G</Kbd> chọn các strip cùng nhóm.
+
+### Strip hiệu ứng
+
+Menu **Add ‣ Effect Strip** có nhiều strip đặc biệt: **Color** (nền một màu), **Text** (chữ, tiêu đề), **Adjustment Layer** (áp hiệu ứng cho mọi strip bên dưới), **Speed Control** (nhanh/chậm), **Glow**, **Alpha Over**... Strip còn có **Modifiers** (như Color Balance) trong Sidebar để chỉnh màu.
+
+Muốn xử lý nặng hơn, bạn có thể dùng **Compositor** (bài L12.6) cho video.
+
+## Làm thử
+
+1. Trong workspace **Video Editing**, đặt hai clip nối nhau trên cùng channel, rồi kéo clip B sang trái cho **chồng lên cuối clip A** khoảng 20 khung (đưa clip B lên channel 2).
+2. Chọn cả hai strip, **Add ‣ Transition ‣ Cross**. Tua qua đoạn chồng để thấy mờ dần.
+3. Thử thay bằng **Wipe**.
+4. **Add ‣ Effect Strip ‣ Text** đặt một tiêu đề lên đầu phim. Đổi chữ ở **Sidebar**.
+5. Kéo một strip đè lên strip khác khi giữ <Kbd>R</Kbd>, rồi <Kbd>S</Kbd>, quan sát khác biệt.
+6. Render thử một đoạn ngắn.
+
+**Tự kiểm tra:** bạn giải thích được độ dài chuyển cảnh lấy từ đâu.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Độ dài chuyển cảnh quyết định bởi gì?
+    <Option id="a">Số channel</Option>
+    <Option id="b">Đoạn chồng nhau của hai strip</Option>
+    <Option id="c">Độ phân giải</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Chế độ Overlap nào đẩy các strip sau ra?
+    <Option id="a">Ripple</Option>
+    <Option id="b">Overwrite</Option>
+    <Option id="c">Shuffle</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Strip nào dùng để thêm tiêu đề chữ?
+    <Option id="a">Speed Control</Option>
+    <Option id="b">Cross</Option>
+    <Option id="c">Text</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Transitions](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/transitions/index.html)
+- [Editing strips](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/editing.html)
+- [Selecting strips](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/selecting.html)
+- Bài tiếp theo: **L12.11** File .blend, data-block, Link và Append.
