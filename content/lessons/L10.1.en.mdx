@@ -1,0 +1,106 @@
+---
+id: L10.1
+module: M10
+lang: en
+title: "Grease Pencil: drawing 2D in 3D space"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L2.3]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Object Mode: Add ‣ Grease Pencil (Blank, Stroke, Monkey, Line Art…)" }
+  - { keys: "Tab", action: "Enter/exit Grease Pencil Edit Mode" }
+manualRefs:
+  - grease_pencil/introduction.html
+  - grease_pencil/structure.html
+  - grease_pencil/primitives.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand what **Grease Pencil** is, how it differs from a mesh, what **points, edit lines and strokes** are, and how to create your first Grease Pencil object from **Add** or from the **2D Animation** template.
+
+## Watch
+
+<Figure src="images/grease-pencil_introduction_example.png" caption="An illustration drawn with Grease Pencil, sitting right inside Blender's 3D space." />
+
+## Understand
+
+### Grease Pencil is an object type
+
+**Grease Pencil** takes drawing input from a mouse or pressure-sensitive stylus and places it in **3D space** as a collection of **points** called a **stroke**. Use it for **traditional 2D animation**, **cut-out animation**, motion graphics or **storyboarding**, and mix it with 3D scenes.
+
+The general workflow:
+
+1. New strokes are drawn in **Draw Mode**. To draw, the object needs a **keyframe** on the timeline (L10.7).
+2. Existing strokes are adjusted in **Edit Mode** and **Sculpt Mode**.
+3. Finally you add **materials**, **modifiers**, lighting and **visual effects**.
+
+Grease Pencil reads **pen pressure** from a graphics tablet.
+
+<Callout type="note" title="5.2 LTS note">
+Grease Pencil was rewritten in Blender 4.3, so 5.2 LTS and 5.3 behave the same here. Older tutorials from before 4.3 use a different interface (many names and panels changed), so follow them with care.
+</Callout>
+
+### Structure: points, edit lines, strokes
+
+<Figure src="images/grease-pencil_structure_example.png" caption="Grease Pencil structure: Point, Edit Line and Stroke." />
+
+- **Point**: the main element in editing, a single point in 3D space. Each point stores its **location, thickness, alpha (opacity), weight** and UV rotation for textures. A Grease Pencil point is the equivalent of a mesh **vertex**.
+- **Edit Line**: the **straight** line joining points, visible in Edit Mode or wireframe. It's invisible in renders.
+- **Stroke**: the **rendered** image of the points and edit lines, using a Grease Pencil **material**. Materials are linked **at stroke level** (L10.4).
+
+### Creating a Grease Pencil object
+
+**Way 1: add it to an existing scene.** In Object Mode: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Grease Pencil**:
+
+<Figure src="images/grease-pencil_primitives_all.png" caption="Grease Pencil primitives: Stroke (a sample stroke) and Monkey (2D Suzanne)." />
+
+- **Blank**: an empty object with no strokes.
+- **Stroke**: has a single sample stroke for reference.
+- **Monkey**: a 2D Suzanne head, very handy for testing.
+- **Scene / Collection / Object Line Art**: sets up an object with a **Line Art modifier** for the scene, collection or active object (L10.10).
+
+**Way 2: the template.** **File ‣ New ‣ 2D Animation** opens a file already set up for 2D drawing:
+
+- The default workspace is **2D Animation**.
+- The World background is **white**, and the color management View is **Standard**.
+- The drawing plane is **Front (X-Z)**.
+- **Line** and **Fill** layers and a few stroke materials are ready.
+- The timeline **automatically creates a keyframe** when you draw on an empty frame.
+
+## Try it
+
+1. Open Blender, **File ‣ New ‣ 2D Animation**. Look at the workspace and the layers in **Object Data ‣ Layers**.
+2. Try the second way: open **General** (a regular new file), delete the Cube, <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Grease Pencil ‣ Monkey**.
+3. Select the monkey, <Kbd>Tab</Kbd> into **Edit Mode**: you see the **points** and joining lines.
+4. Add **Grease Pencil ‣ Stroke**, enter Edit Mode and select a point, <Kbd>G</Kbd> to drag it and watch the stroke change.
+5. <Kbd>Tab</Kbd> back to Object Mode and orbit the view (<Kbd>Numpad 4</Kbd>/<Kbd>Numpad 6</Kbd>): the strokes lie flat in 3D space, not stuck onto the screen.
+
+**Self-check:** you can say why Grease Pencil isn't a mesh, and point out points, edit lines and strokes on a drawing.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    At what level are Grease Pencil materials linked?
+    <Option id="a">Point level</Option>
+    <Option id="b">Stroke level</Option>
+    <Option id="c">Layer level</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What is an Edit Line in Grease Pencil?
+    <Option id="a">The stroke's Bézier curve</Option>
+    <Option id="b">The rendered outline of the stroke</Option>
+    <Option id="c">The straight line joining points, only visible when editing and invisible in renders</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+A">In Object Mode, which shortcut opens the Add menu to add Grease Pencil?</Question>
+</Quiz>
+
+## Go deeper
+
+- [Grease Pencil: introduction](https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html), [Structure](https://docs.blender.org/manual/en/latest/grease_pencil/structure.html)
+- [Primitives](https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html)
+- Next lesson: **L10.2** Draw Mode: your first strokes.

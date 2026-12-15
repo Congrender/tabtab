@@ -1,0 +1,108 @@
+---
+id: L10.6
+module: M10
+lang: vi
+title: "Edit Mode, Sculpt Mode và Trace Image"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L10.5]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "1 / 2 / 3", action: "Chế độ chọn: Points / Strokes / Segments (trong Edit Mode)" }
+  - { keys: "Alt + S", action: "Radius: đổi độ dày nét của phần đã chọn" }
+  - { keys: "Shift + W", action: "Bend (uốn) phần đã chọn" }
+  - { keys: "Ctrl + C", action: "Copy nét trước khi dùng brush Clone" }
+manualRefs:
+  - grease_pencil/modes/edit/introduction.html
+  - grease_pencil/selecting.html
+  - grease_pencil/modes/edit/tools/toolbar.html
+  - grease_pencil/modes/sculpting/introduction.html
+  - grease_pencil/modes/sculpting/tools.html
+  - grease_pencil/modes/object/trace_image.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Sửa nét đã vẽ bằng **Edit Mode** (chọn điểm/nét, dịch, xoay, scale, uốn), làm mượt và chỉnh dáng nét bằng **Sculpt Mode**, và biết cách biến một ảnh đen trắng thành nét bằng **Trace Image**.
+
+## Xem
+
+<Figure src="images/grease-pencil_selecting_mode-buttons.png" caption="Ba nút chế độ chọn trên header: Points, Strokes, Segments." />
+
+## Hiểu
+
+### Edit Mode: sửa nét đã vẽ
+
+Draw Mode chỉ để **tạo** nét. Muốn sửa, chuyển sang **Edit Mode**. Ở đây bạn chọn **điểm** (point) của nét rồi di chuyển (<Kbd>G</Kbd>), xoay (<Kbd>R</Kbd>), scale (<Kbd>S</Kbd>) như mesh.
+
+Ba **chế độ chọn**, phím <Kbd>1</Kbd>, <Kbd>2</Kbd>, <Kbd>3</Kbd>:
+
+- **Points**: chọn từng điểm.
+- **Strokes**: chọn cả nét.
+- **Segments**: chọn đoạn nét giữa hai điểm giao.
+
+<Figure src="images/grease-pencil_selecting_example.png" caption="Ví dụ chọn điểm, nét trong Edit Mode." />
+
+Thanh công cụ Edit Mode có các công cụ biến đổi quen thuộc, cộng thêm các công cụ riêng cho nét:
+
+- **Radius** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>): đổi độ dày nét.
+- **Bend** (<Kbd>Shift</Kbd> + <Kbd>W</Kbd>): uốn cong phần đã chọn.
+- **Shear** và **To Sphere**.
+- **Pen**: sửa nét theo kiểu **Bézier** với tay cầm, hợp để chỉnh hình dáng chính xác.
+
+### Sculpt Mode: chỉnh nét bằng brush
+
+**Sculpt Mode** chỉnh nét như đắp nặn, nhưng chỉ tác động lên điểm của nét. Chọn brush trong thanh công cụ hoặc Asset Shelf:
+
+- **Smooth**: làm mượt nét run tay.
+- **Thickness**: làm nét dày/mỏng.
+- **Strength**: đổi độ đậm.
+- **Randomize**: làm nét lệch ngẫu nhiên (kiểu vẽ tay).
+- **Grab**, **Pull**, **Twist**, **Pinch**: kéo, đẩy, xoay, kẹp điểm.
+- **Clone**: dán lại nét đã copy (<Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> trước).
+
+<Figure src="images/grease-pencil_modes_sculpting_tools_brushes.png" caption="Các brush trong Sculpt Mode." />
+
+Sculpt có **Selection Mask** (phím <Kbd>1</Kbd>, <Kbd>2</Kbd>, <Kbd>3</Kbd>) để chỉ chỉnh điểm/nét/đoạn đã chọn, và **Auto-Masking** để brush chỉ ảnh hưởng nét ở dưới con trỏ (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>A</Kbd> mở menu).
+
+### Trace Image: từ ảnh sang nét
+
+**Object ‣ Convert ‣ Trace Image to Grease Pencil** tạo nét bao quanh các vùng của một ảnh. Cần một **Image Empty** (Add ‣ Image ‣ Reference) làm nguồn. Tùy chọn gồm **Target Object** (nơi đặt nét), **Radius**, **Color Threshold** (ngưỡng đen/trắng) và **Turn Policy** (cách xử lý góc).
+
+Dùng **ảnh nhỏ, đen trắng, tương phản mạnh**: ảnh lớn hoặc nhiều chi tiết cho ra rất nhiều điểm, nặng máy.
+
+## Làm thử
+
+1. Vẽ vài nét bất kỳ ở Draw Mode, rồi chuyển sang **Edit Mode**.
+2. Bấm <Kbd>1</Kbd>, <Kbd>2</Kbd>, <Kbd>3</Kbd> để thấy ba kiểu chọn. Chọn một điểm và dịch bằng <Kbd>G</Kbd>.
+3. Chọn cả nét, thử **Radius** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>) và **Bend** (<Kbd>Shift</Kbd> + <Kbd>W</Kbd>).
+4. Chuyển sang **Sculpt Mode**, dùng **Smooth** trên nét run, rồi **Thickness** để làm nét mảnh ở đầu.
+5. Thêm một ảnh đen trắng đơn giản làm Image Empty, rồi chạy **Trace Image** để thấy nét sinh ra.
+
+**Tự kiểm tra:** bạn biết dùng Smooth trong Sculpt để cứu một đường vẽ run tay mà không phải vẽ lại.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Alt+S">Phím tắt của Radius trong Edit Mode (đổi độ dày)?</Question>
+  <Question kind="choice" answer="b">
+    Trace Image cần nguồn gì?
+    <Option id="a">Một mesh</Option>
+    <Option id="b">Một Image Empty (ảnh tham chiếu)</Option>
+    <Option id="c">Một video</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Brush nào làm mượt nét vẽ run tay?
+    <Option id="a">Smooth</Option>
+    <Option id="b">Pinch</Option>
+    <Option id="c">Randomize</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Edit Mode](https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/introduction.html), [Selecting](https://docs.blender.org/manual/en/latest/grease_pencil/selecting.html)
+- [Sculpt Mode](https://docs.blender.org/manual/en/latest/grease_pencil/modes/sculpting/introduction.html), [Trace Image](https://docs.blender.org/manual/en/latest/grease_pencil/modes/object/trace_image.html)
+- Bài tiếp theo: **L10.7** Vẽ từng khung hình: keyframe và Onion Skinning.

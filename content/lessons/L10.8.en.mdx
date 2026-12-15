@@ -1,0 +1,94 @@
+---
+id: L10.8
+module: M10
+lang: en
+title: "Multiframe and Interpolate"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L10.7]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Ctrl + E", action: "Interpolate: create a breakdown by dragging" }
+  - { keys: "Shift + Ctrl + E", action: "Interpolate Sequence: breakdowns for every frame in between" }
+manualRefs:
+  - grease_pencil/multiframe.html
+  - grease_pencil/modes/draw/tools/interpolate.html
+  - grease_pencil/animation/interpolation.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Multiframe** to edit several frames at once, and **Interpolate** to generate **breakdown** frames between two keyframes so you do not draw every frame by hand.
+
+## Watch
+
+<Figure src="images/grease-pencil_multiframe_panel.png" caption="The Multiframe pop-over with the Use Falloff option." />
+
+## Understand
+
+### Multiframe: work on many frames at once
+
+Changing the color, position or smoothness of one detail across 10 frames one by one takes forever. **Multiframe** lets you **draw, edit and sculpt** (even weight paint) on **several keyframes at the same time**.
+
+1. Select the keyframes to change (in the Dope Sheet or Timeline).
+2. Turn on the **Multiframe** button (faded lines icon) in the viewport header.
+3. Work as usual: select points in **all** selected keyframes and move/rotate/scale them, or use Sculpt/Weight brushes on all of them. **New strokes** are added to every keyframe, and the **Fill** tool fills in all selected keyframes.
+
+**Use Falloff** fades the effect along a curve from the current frame to farther frames. Note that **not every operator supports** Multiframe.
+
+### Interpolate: generate breakdowns
+
+For simple motion (a ball moving, an eye blinking) you only draw **two poses** and let Blender make the in-betweens:
+
+1. Put the playhead **between** two keyframes (in Draw or Edit Mode).
+2. Pick the **Interpolate** tool (<Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>) and **drag** left to right: the drag distance sets the **interpolation factor** (further drag is closer to the next keyframe).
+3. Release: a new **breakdown** keyframe is created.
+
+**Interpolate Sequence** (<Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>) creates breakdowns for **every frame** between two keyframes, spaced by **Step**.
+
+Main settings:
+
+- **Layer**: **Active** or **All** layers.
+- **Only Selected** (Edit Mode): interpolate only selected strokes.
+- **Exclude Breakdowns**: do not use existing breakdowns as start/end.
+- **Flip Mode**: swap stroke start and end. **Automatic** guesses the right direction per stroke.
+- **Smooth** and **Iterations**: smooth the new strokes to reduce jitter.
+- **Type** (Sequence): the interpolation method.
+
+Interpolate works best when both keyframes have **the same number of strokes in the same order**. With complex shapes the result can distort, and you need to draw or fix it by hand.
+
+## Try it
+
+1. Use the circle animation from L10.7 (frames 1 and 5). Put the playhead on frame 3.
+2. Pick the **Interpolate** tool, drag and release to create a breakdown. Play back to see smoother motion.
+3. Delete the breakdown (<Kbd>Alt</Kbd> + <Kbd>I</Kbd>) and try **Interpolate Sequence** with **Step = 1**.
+4. Select two keyframes, turn on **Multiframe**, go to Edit Mode, select a point in both frames and move it. Both keyframes change.
+5. Try enabling **Use Falloff**.
+
+**Self-check:** you know when Interpolate gives good results (simple shapes, same stroke count) and when to draw by hand.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+E">What is the shortcut for the Interpolate tool?</Question>
+  <Question kind="choice" answer="a">
+    What is Multiframe for?
+    <Option id="a">Drawing, editing and sculpting on several keyframes at once</Option>
+    <Option id="b">Raising the frames per second</Option>
+    <Option id="c">Exporting multiple files</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What does Interpolate Sequence do?
+    <Option id="a">Deletes all breakdowns</Option>
+    <Option id="b">Creates breakdowns for every frame between two keyframes</Option>
+    <Option id="c">Merges two keyframes</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Multiframe](https://docs.blender.org/manual/en/latest/grease_pencil/multiframe.html), [Interpolate tool](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/interpolate.html)
+- [Interpolation](https://docs.blender.org/manual/en/latest/grease_pencil/animation/interpolation.html)
+- Next lesson: **L10.9** Grease Pencil modifiers: Build, Mirror, Noise, Time Offset.

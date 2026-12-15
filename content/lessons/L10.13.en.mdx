@@ -1,0 +1,105 @@
+---
+id: L10.13
+module: M10
+lang: en
+title: "Project: a looping 2D bouncing ball animation"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 35 min
+prerequisites: [L10.7, L10.8, L10.9]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/introduction.html
+  - grease_pencil/animation/introduction.html
+  - grease_pencil/properties/onion_skinning.html
+  - grease_pencil/modifiers/edit/time_offset.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual and TabTab diagrams."
+---
+
+## Goal
+
+Make a **looping 2D animation** of a bouncing ball, in 13 frames, with Grease Pencil. You reuse the **2D Animation** template, Line/Color layers, **Onion Skinning**, **Fill** and **Time Offset**.
+
+## Watch
+
+<Figure src="images/tabtab_gp-bouncing-ball.en.svg" caption="Diagram of the 7 keyframes of the 13-frame loop: top, falling, contact (squashed), rebound and back to the top." />
+
+## Understand
+
+The bouncing ball is a classic exercise because it contains the core principles:
+
+- **Spacing**: slow at the top, fast near the ground.
+- **Squash and Stretch**: the ball **stretches** when falling fast and **squashes** on contact.
+- **Looping**: frame 13 must be **identical** to frame 1 for a smooth loop.
+
+Keyframe plan (24 fps, frames 1 to 13):
+
+| Frame | Pose |
+|---|---|
+| 1 | Top |
+| 3 | Falling (mid-air) |
+| 5 | Almost touching, ball stretched |
+| 7 | **Contact**, ball squashed |
+| 9 | Rebound, ball stretched |
+| 11 | Rising mid-air |
+| 13 | Top, **same as frame 1** |
+
+## Try it
+
+### Step 1: Setup
+
+1. Create a new file **File ‣ New ‣ 2D Animation**. Set **Frame Start = 1**, **End = 13**. Look straight from the front (<Kbd>Numpad 1</Kbd>).
+2. In the Layers tab, rename the layer to **Lines**. Add a layer **Color** below **Lines**. Enable **Autolock Inactive Layers**.
+3. In **Material**, create two materials: **BlackLine** (black Stroke, Fill off) and **OrangeFill** (orange Fill, Stroke off).
+
+### Step 2: The top frame (frame 1)
+
+4. At frame 1, layer **Lines**, material **BlackLine**: draw a circle with the **Circle** tool near the **top** of the screen. Press <Kbd>Return</Kbd> to confirm.
+5. On layer **Color** with material **OrangeFill**, use **Fill** and click inside the circle.
+6. Draw a horizontal **ground line** underneath (on its own "Ground" layer if you like).
+
+### Step 3: Main frames
+
+7. Enable **Onion Skinning** on **Lines** and **Color**, and turn on **Show Start Frame**.
+8. Go to frame 7 (contact): draw a **squashed** shape (Box or a flattened Circle) touching the ground and Fill it.
+9. Frames 3 and 5: draw the circle mid-air, stretching more as it gets closer to the ground. Use onion skin to set spacing (wider apart near the ground).
+10. Frames 9 and 11: repeat 5 and 3 in reverse.
+11. Frame 13: use **Duplicate Active Keyframe** from frame 1 so the last frame is **identical** to the first.
+
+### Step 4: Finishing
+
+12. Press Space to play. Adjust spacing if it feels jerky.
+13. Add **breakdown** frames with the **Interpolate** tool if you want it smoother.
+14. Try a light **Noise** modifier on Lines for a "boiling line" hand-drawn feel.
+15. Turn off Onion Skinning, set **End = 12** so the loop does not repeat the first frame twice, then **Render ‣ Render Animation** (<Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>) to a video or PNG sequence.
+
+**Self-check:** the animation loops with no hitch at the seam; the ball squashes at frame 7 and stretches as it dives.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Why should the last frame be identical to the first?
+    <Option id="a">To make the file smaller</Option>
+    <Option id="b">So the loop joins smoothly with no jump</Option>
+    <Option id="c">To render faster</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How should the ball look on the contact frame?
+    <Option id="a">Squashed</Option>
+    <Option id="b">Stretched</Option>
+    <Option id="c">Transparent</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which feature helps you place the ball relative to neighboring frames?
+    <Option id="a">Mirror</Option>
+    <Option id="b">Fill</Option>
+    <Option id="c">Onion Skinning</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Grease Pencil](https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html), [Animation](https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html)
+- [Onion Skinning](https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html), [Time Offset](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html)
+- Module 10 complete. Next up: **Module 11** Geometry Nodes.

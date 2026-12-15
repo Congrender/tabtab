@@ -1,0 +1,98 @@
+---
+id: L10.5
+module: M10
+lang: vi
+title: "Layer và Mask: tổ chức bản vẽ"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L10.4]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift + Ctrl + M", action: "Merge Down: gộp layer với layer bên dưới" }
+manualRefs:
+  - grease_pencil/properties/layers.html
+  - grease_pencil/properties/strokes.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Chia bản vẽ thành **layer** và **group**, dùng **Blend Mode** và **Opacity**, và dùng **Mask** để một layer cắt hình của layer khác.
+
+## Xem
+
+<Figure src="images/grease-pencil_properties_layers_panel.png" caption="Bảng Layers: cây layer, group và các biểu tượng bên phải." />
+
+## Hiểu
+
+### Layer là gì
+
+Mỗi nét thuộc về **đúng một layer**. Layer giống tờ giấy bóng trong phim hoạt hình truyền thống: bạn đặt nền, nhân vật, nét viền, đổ bóng lên từng tờ riêng để sửa mà không ảnh hưởng tờ khác. Layer nằm ở tab **Object Data** (biểu tượng Grease Pencil) trong bảng **Layers**. Layer **trên cùng** hiển thị **đè lên** layer bên dưới.
+
+Hai nút bên cạnh danh sách: **Add Layer** và **Add Group**. **Group** gom nhiều layer thành một nhóm có thể thu gọn, ẩn hay đổi Blend Mode cả nhóm.
+
+Biểu tượng bên phải mỗi layer:
+
+- **Use Mask**: layer này có dùng mask không.
+- **Onion Skinning**: bật/tắt onion skin cho layer (L10.7).
+- **Hide** (con mắt) và **Lock** (khóa).
+
+### Thiết lập của layer
+
+- **Blend Mode**: cách layer trộn với phía dưới (Regular, Add, Multiply…).
+- **Opacity**: độ mờ cả layer.
+- **Lights**: layer có nhận ánh sáng của scene không.
+
+Menu **Specials** có các lệnh hay dùng:
+
+- **Duplicate** và **Duplicate Empty Keyframes**.
+- **Autolock Inactive Layers**: tự khóa mọi layer không đang chọn, tránh vẽ nhầm layer. Rất đáng bật.
+- **Merge Down** (<Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>M</Kbd>): gộp vào layer bên dưới.
+- **Mask with Layer Above/Below**.
+
+### Mask
+
+Bảng **Masks** cho phép **bất kỳ layer nào làm mặt nạ** cho layer khác: layer được che chỉ hiện phần nằm trong (hoặc ngoài, tùy tùy chọn đảo) vùng có nét của layer mask. Cách làm: bật **Use Masks** ở layer cần che, rồi thêm layer mask vào danh sách.
+
+<Figure src="images/grease-pencil_properties_masks_example-01.png" caption="Ví dụ Mask: layer bị che chỉ hiện trong vùng của layer mask." />
+
+Thực tế rất hữu ích để tô màu **không tràn** ra ngoài nét hoặc để bóng đổ chỉ nằm trong thân nhân vật.
+
+### Thứ tự nét
+
+Trong **Strokes** ở tab Object Data, **Depth Order** quyết định cách xếp chiều sâu: **2D Layers** (giữ thứ tự layer, hợp hoạt hình 2D) hoặc **3D Location** (theo vị trí thật trong không gian).
+
+## Làm thử
+
+1. Mở object Grease Pencil, tạo layer mới tên "Nen", "Net", "Mau". Kéo để xếp thứ tự (Mau dưới Net).
+2. Bật **Autolock Inactive Layers**. Chọn từng layer và vẽ để thấy layer khác bị khóa.
+3. Vẽ hình tròn ở layer "Net", tô màu ở layer "Mau" bằng Fill.
+4. Đổi **Opacity** layer "Mau" còn 50%, rồi thử **Blend Mode** Multiply.
+5. Tạo một **Group**, kéo hai layer vào, thử ẩn cả nhóm.
+6. Thử **Merge Down** rồi hoàn tác (<Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>).
+
+**Tự kiểm tra:** bạn giải thích được vì sao nên vẽ nét viền và màu tô ở hai layer khác nhau.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+Ctrl+M">Phím tắt của Merge Down (gộp layer xuống dưới)?</Question>
+  <Question kind="choice" answer="a">
+    Mỗi nét thuộc về bao nhiêu layer?
+    <Option id="a">Đúng một layer</Option>
+    <Option id="b">Nhiều layer cùng lúc</Option>
+    <Option id="c">Không thuộc layer nào</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Autolock Inactive Layers giúp gì?
+    <Option id="a">Tự xóa layer trống</Option>
+    <Option id="b">Khóa layer không chọn để khỏi vẽ nhầm</Option>
+    <Option id="c">Tự gộp layer</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Layers](https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html), [Strokes](https://docs.blender.org/manual/en/latest/grease_pencil/properties/strokes.html)
+- Bài tiếp theo: **L10.6** Edit Mode, Sculpt Mode và Trace Image.

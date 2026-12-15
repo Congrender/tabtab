@@ -1,0 +1,111 @@
+---
+id: L10.4
+module: M10
+lang: en
+title: "Materials and Fill: coloring strokes and closed areas"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L10.3]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Ctrl", action: "With Fill: invert the Direction (Normal/Inverted)" }
+  - { keys: "U", action: "Open the Material menu in the viewport" }
+manualRefs:
+  - grease_pencil/materials/introduction.html
+  - grease_pencil/materials/properties.html
+  - grease_pencil/modes/draw/tools/fill.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand **Grease Pencil materials** (different from 3D shader materials), create separate materials for **strokes** and **fills**, and use the **Fill** tool to color closed areas.
+
+## Watch
+
+<Figure src="images/grease-pencil_materials_introduction_sample.png" caption="Each stroke has one material: the line color (Stroke) and the fill color (Fill) are separate." />
+
+## Understand
+
+### Grease Pencil materials
+
+Grease Pencil does **not** use shader nodes. Every stroke uses **one material**, and that material has **two independent components**, toggled by the checkbox in each panel header:
+
+- **Stroke**: how the **line** is drawn.
+- **Fill**: how the **inside** of the stroke is filled (best seen when the stroke is closed).
+
+Materials live in the object's **material slots**, in the Material tab. Press <Kbd>U</Kbd> in the viewport to pick one quickly.
+
+<Figure src="images/grease-pencil_materials_introduction_slots-panel.png" caption="The material slot list. Each slot has hide, lock and show-in-ghost buttons." />
+
+Each slot has **Show in Ghosts** (visible in onion skin), **Hide**, and **Lock** (strokes using it cannot be edited). The **Specials** menu holds slot cleanup commands.
+
+### Stroke
+
+<Figure src="images/grease-pencil_materials_properties_panel.png" caption="The material properties panel: Stroke and Fill." />
+
+- **Line Type**: **Line** (continuous), **Dots** or **Squares**.
+- **Style**: **Solid** or **Texture** (uses an image).
+- **Base Color**: the line color.
+- **Holdout**: turns the stroke into a "hole" (not shown, used to cut out the background).
+- **Self Overlap**: lets the stroke overlap itself.
+
+### Fill
+
+- **Style**: **Solid**, **Gradient** (**Linear** or **Radial**) or **Texture**.
+- **Base Color** (and a second color for Gradient).
+
+<Figure src="images/grease-pencil_materials_properties_fill-gradient.png" caption="Gradient fill: a blend between two colors." />
+
+### The Fill tool
+
+The **Fill** tool quickly fills an area enclosed by strokes. It **only works on closed regions**, so if color "leaks" or nothing fills, check whether the outline has a gap.
+
+1. Pick a material with the **Fill** component enabled.
+2. Choose the **Fill** tool and click inside the closed region.
+3. Hold <Kbd>Ctrl</Kbd> to flip **Direction** (Normal / Inverted), which fills the outside instead of the inside.
+
+Settings worth knowing:
+
+- **Fill Solver**: **Delaunay** (based on stroke geometry) or **Pixel** (flood fill on pixels, with **Precision**, **Dilate/Contract**, **Thickness**).
+- **Boundary**: what counts as a boundary: **All**, **Strokes**, or **Edit Lines**.
+- **Layers**: which layers are used for boundaries (**Visible**, **Active**, **Above/Below**…).
+- **Size** and **Size Unit**: the size of the boundary search area.
+
+<Figure src="images/grease-pencil_modes_draw_tools_fill_example-01.png" caption="Fill colors an area enclosed by strokes." />
+
+## Try it
+
+1. Create a Grease Pencil object and open the **Material** tab. Create a new material named "Line", enable **Stroke**, disable **Fill**, set **Base Color** to black.
+2. Add a second material "Color" with **Fill** enabled, orange.
+3. Select "Line" and draw a closed shape with the **Circle** or **Box** tool.
+4. Select "Color", use the **Fill** tool and click inside the shape.
+5. Change **Fill Style** to **Gradient** to see the blend. Then switch **Fill Solver** between Delaunay and Pixel.
+6. Leave a gap in an outline on purpose and try Fill to see when it fails.
+
+**Self-check:** you can say why a shape has an outline but "no color inside" (Fill not enabled or never filled).
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="U">Which key opens the quick Material menu in the viewport?</Question>
+  <Question kind="choice" answer="b">
+    What components does a Grease Pencil material have?
+    <Option id="a">Shader nodes, like 3D objects</Option>
+    <Option id="b">Stroke and Fill, independent of each other</Option>
+    <Option id="c">Only a line color</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What kind of area can the Fill tool color?
+    <Option id="a">Any area</Option>
+    <Option id="b">Areas outside the camera frame</Option>
+    <Option id="c">Closed areas enclosed by strokes</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Materials](https://docs.blender.org/manual/en/latest/grease_pencil/materials/introduction.html), [Properties](https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html)
+- [Fill tool](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/fill.html)
+- Next lesson: **L10.5** Layers and Masks: organizing a drawing.

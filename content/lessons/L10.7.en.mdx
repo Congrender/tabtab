@@ -1,0 +1,99 @@
+---
+id: L10.7
+module: M10
+lang: en
+title: "Frame-by-frame drawing: keyframes and Onion Skinning"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L10.6]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift + I", action: "Insert Blank Keyframe" }
+  - { keys: "Alt + I", action: "Delete Active Keyframe" }
+  - { keys: "← / →", action: "Step one frame back / forward" }
+manualRefs:
+  - grease_pencil/animation/introduction.html
+  - grease_pencil/properties/onion_skinning.html
+  - grease_pencil/modes/draw/stroke_menu.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Understand Grease Pencil **keyframes** (each keyframe is a "drawing sheet"), create and manage them, and use **Onion Skinning** to see neighboring frames while drawing frame by frame.
+
+## Watch
+
+<Figure src="images/grease-pencil_animation_introduction_example.png" caption="Hand-drawn animation: each keyframe holds a different drawing." />
+
+## Understand
+
+### Keyframes hold drawings
+
+In Grease Pencil, a **keyframe** does not store position or rotation values. It stores the **whole drawing** (the set of strokes) of one layer at that frame. The drawing is **held** until the next keyframe. That is traditional animation: each sheet of paper is a keyframe.
+
+To draw, there must be a keyframe at the current frame. Two ways:
+
+- Enable **Auto Key**: drawing on a frame with no keyframe makes Blender **create it** automatically.
+- Create one from the **Stroke ‣ Animation** menu (below).
+
+### Managing keyframes
+
+The **Stroke ‣ Animation** menu has:
+
+- **Insert Blank Keyframe** (<Kbd>Shift</Kbd> + <Kbd>I</Kbd>): inserts an **empty** keyframe at the current frame.
+- **Duplicate Active Keyframe**: copies the active keyframe to the current frame, handy to redraw lightly from the old one.
+- **Delete Active Keyframe** (<Kbd>Alt</Kbd> + <Kbd>I</Kbd>).
+
+The **Dope Sheet** has a **Grease Pencil** mode to view, drag and duplicate each layer's keyframes like regular keyframes (see Module 8).
+
+### Onion Skinning: see the neighboring frames
+
+When drawing frame 5 you need to see frames 4 and 6 to know where the object has moved. **Onion Skinning** shows faint **previous** (green) and **next** (blue) drawings on top of the current frame.
+
+- The **main** switch is in **Viewport Overlays** (Onion Skins).
+- Each layer has its own **Onion Skinning** toggle (onion icon) in the Layers panel.
+- Settings are in Object Data tab ‣ **Onion Skinning**:
+  - **Mode**: **Keyframes**, **Frames**, or **Selected**.
+  - **Opacity** and **Keyframes Before/After** (how many drawings show).
+  - **Custom Colors**: your own before/after colors.
+  - **Fade**: further drawings fade out.
+  - **Show Start Frame**: always shows the first frame of the animation. Very useful for **looping animation**, to match the last frame to the first.
+
+<Figure src="images/grease-pencil_properties_onion-skinning_panel.png" caption="The Onion Skinning panel: mode, frames before/after, colors and Fade." />
+
+## Try it
+
+1. Open the **2D Animation** template. At frame 1, draw a small circle on the left (Auto Key on).
+2. Go to frame 5 (press → a few times or type the number) and draw the circle a bit further right. A new keyframe appears automatically.
+3. Enable **Onion Skins** in Viewport Overlays and see the frame-1 drawing faintly at frame 5.
+4. Open the **Onion Skinning** panel, try **Mode = Frames**, change frames before/after, and enable **Fade**.
+5. At frame 9 try **Insert Blank Keyframe** (<Kbd>Shift</Kbd> + <Kbd>I</Kbd>), then **Duplicate Active Keyframe** at frame 12.
+6. Press Space to play back the animation.
+
+**Self-check:** you can explain why, at a frame between two keyframes, the screen shows the previous keyframe's drawing.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+I">What is the shortcut for Insert Blank Keyframe?</Question>
+  <Question kind="choice" answer="b">
+    What does a Grease Pencil keyframe store?
+    <Option id="a">Only position and rotation</Option>
+    <Option id="b">The whole drawing (strokes) of the layer at that frame</Option>
+    <Option id="c">Only color</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    When is Onion Skinning's Show Start Frame most useful?
+    <Option id="a">Still paintings</Option>
+    <Option id="b">Coloring</Option>
+    <Option id="c">Looping animation, to match the last frame to the first</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Animation](https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html), [Onion Skinning](https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html)
+- [Stroke menu](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_menu.html)
+- Next lesson: **L10.8** Multiframe and Interpolate.

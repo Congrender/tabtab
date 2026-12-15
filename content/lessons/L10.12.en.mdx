@@ -1,0 +1,116 @@
+---
+id: L10.12
+module: M10
+lang: en
+title: "Freestyle: outlines when rendering 3D"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L10.10]
+tracks: [twod, animation]
+manualRefs:
+  - render/freestyle/introduction.html
+  - render/freestyle/render.html
+  - render/freestyle/view_layer/freestyle.html
+  - render/freestyle/view_layer/line_set.html
+  - render/freestyle/view_layer/line_style/index.html
+  - render/freestyle/material.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual. Opening image: ATV buggy by Rylan Wright (RONIN), CC BY."
+---
+
+## Goal
+
+Understand **Freestyle**, the tool that draws **outlines** onto 3D renders, and know the **View Map → Line Set → Line Style** chain so you can enable outlines, choose which edges to draw, and set their color and thickness.
+
+## Watch
+
+<Figure src="images/render_freestyle_introduction_example-1.png" caption="Freestyle gives a cartoon-like outline. Model: ATV buggy by Rylan Wright (RONIN), CC BY." />
+
+## Understand
+
+### How Freestyle differs from Line Art
+
+**Freestyle** is an **edge/line-based** render feature, not a photoreal one. It uses mesh data and Z-depth to draw lines onto the **rendered image**. It can give "hand drawn", "painted" or hard technical line looks.
+
+- **Line Art** (L10.10) creates **real Grease Pencil strokes** you can edit and animate.
+- **Freestyle** draws lines **into the render**, inside the normal rendering workflow.
+
+### Enable Freestyle
+
+Turn on **Properties ‣ Render ‣ Freestyle**.
+
+<Figure src="images/render_freestyle_render_freestyle-panel.png" caption="The Freestyle panel in the Render tab." />
+
+**Line Thickness Mode**: **Absolute** (a fixed pixel thickness) or **Relative** (thickness scales with image height relative to 480 pixels).
+
+### Three levels: View Map, Line Set, Line Style
+
+Most settings live in the **View Layer** tab:
+
+- **View Map**: each View Layer has **one** view map holding edge-detection settings (Crease Angle, Culling…). **Control Mode** is **Parameter Editor** or **Python Scripting**. Beginners use the Parameter Editor.
+- **Line Set**: a view map can have several line sets. Each line set **selects** which edges get drawn.
+- **Line Style**: each line set uses **one** line style that decides how lines look (color, alpha, thickness…). Several line sets may share a line style.
+
+You can choose **As Render Pass** so Freestyle outputs a separate layer, then combine it with an **Alpha Over** node in the Compositor.
+
+### Line Set: which edges
+
+<Figure src="images/render_freestyle_parameter-editor_line-set_panel.png" caption="The Freestyle Line Set panel." />
+
+**Select By** lets you pick edges by:
+
+- **Visibility**: **Visible** (not occluded), **Hidden** (occluded by at least one surface) or **Quantitative Invisibility** (occluded by a number of surfaces within a range).
+- **Edge Types**. **You must pick at least one** to get lines. Common ones:
+  - **Silhouette**: outlines around closed objects (good for organic shapes, poor for boxy ones).
+  - **Crease**: edges sharper than the **Crease Angle**.
+  - **Border**: boundary edges of open meshes.
+  - **Edge Marks**: edges you marked yourself (Edge ‣ Mark Freestyle Edge).
+
+<Figure src="images/render_freestyle_parameter-editor_line-set_edge-types-basic.png" caption="Some edge types: Silhouette (green), Crease (black), Border (blue), Edge Marks (red)." />
+
+### Line Style: how lines look
+
+A Line Style has tabs: **Strokes**, **Color**, **Alpha**, **Thickness**, **Geometry**, **Texture**. Each can take **modifiers** (for example thickness that changes with distance to the camera).
+
+<Figure src="images/render_freestyle_parameter-editor_line-style_thickness_tab.png" caption="The Thickness tab of a line style." />
+
+Line color can also be set **per material** in **Material ‣ Freestyle Line**.
+
+### Limitations
+
+Freestyle is **memory heavy** for big scenes, works only with **meshes made of faces**, does **not** draw intersection edges, has **no Z depth** in the line output, and does **not** support panoramic cameras.
+
+## Try it
+
+1. Add Suzanne and a camera (or use a sample scene), and enable **Render ‣ Freestyle**.
+2. In the **View Layer** tab, open the **Freestyle** panels; in the Line Set choose **Silhouette** and **Crease**.
+3. Render (<Kbd>F12</Kbd>): black outlines appear around the object.
+4. In **Line Style**, raise thickness in the **Thickness** tab and change the line color in the **Color** tab.
+5. Switch the Line Set to **Silhouette** only, then add **Crease** to compare.
+6. Try **Visibility ‣ Hidden** to see occluded edges.
+
+**Self-check:** you can say what View Map, Line Set and Line Style each do.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="F12">Which key renders an image so you can see the Freestyle lines?</Question>
+  <Question kind="choice" answer="b">
+    How many line styles does each line set use?
+    <Option id="a">Unlimited</Option>
+    <Option id="b">One</Option>
+    <Option id="c">None</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What must you choose in a Line Set to get any lines?
+    <Option id="a">A texture</Option>
+    <Option id="b">A panoramic camera</Option>
+    <Option id="c">At least one Edge Type</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Freestyle](https://docs.blender.org/manual/en/latest/render/freestyle/introduction.html), [Render properties](https://docs.blender.org/manual/en/latest/render/freestyle/render.html)
+- [View Layer](https://docs.blender.org/manual/en/latest/render/freestyle/view_layer/freestyle.html), [Line Set](https://docs.blender.org/manual/en/latest/render/freestyle/view_layer/line_set.html), [Line Style](https://docs.blender.org/manual/en/latest/render/freestyle/view_layer/line_style/index.html)
+- Next lesson: **L10.13** Project: a looping 2D bouncing ball animation.

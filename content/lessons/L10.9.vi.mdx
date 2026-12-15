@@ -1,0 +1,117 @@
+---
+id: L10.9
+module: M10
+lang: vi
+title: "Modifier cho Grease Pencil: Build, Mirror, Noise, Time Offset"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L10.8]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/modifiers/introduction.html
+  - grease_pencil/modifiers/generate/build.html
+  - grease_pencil/modifiers/generate/mirror.html
+  - grease_pencil/modifiers/deform/noise.html
+  - grease_pencil/modifiers/edit/time_offset.html
+  - grease_pencil/modifiers/color/tint.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **modifier** của object Grease Pencil để tạo hiệu ứng không phá hủy nét gốc: **Build** (nét hiện dần như đang vẽ), **Mirror** (đối xứng), **Noise** (rung nét) và **Time Offset** (lặp, đảo, lệch thời gian).
+
+## Xem
+
+<Figure src="images/grease-pencil_modifiers_introduction_interface.png" caption="Tab Modifiers của object Grease Pencil, với danh sách modifier xếp chồng." />
+
+## Hiểu
+
+### Modifier của Grease Pencil
+
+Giống modifier của mesh (Module 4): bạn thêm ở tab **Modifiers** (cờ lê), chúng chạy **từ trên xuống dưới**, và **không phá hủy** nét gốc cho tới khi bạn **Apply**. Chúng chia làm bốn nhóm:
+
+- **Edit**: đổi dữ liệu nét (Time Offset, Weight…).
+- **Generate**: tạo nét mới (Build, Mirror, Array, Line Art, Outline, Simplify…).
+- **Deform**: làm biến dạng (Noise, Smooth, Thickness, Offset, Hook, Armature…).
+- **Color**: đổi màu (Tint, Opacity, Hue/Saturation).
+
+Lưu ý khi **Apply** một modifier **không nằm đầu** danh sách: Blender bỏ qua thứ tự và áp dụng riêng modifier đó, nên hãy đưa nó lên đầu trước khi Apply.
+
+### Build: nét hiện dần
+
+**Build** làm nét **xuất hiện hoặc biến mất** trong một khoảng khung hình, tạo cảm giác đường đang được vẽ hay xóa.
+
+<Figure src="images/grease-pencil_modifiers_generate_build_panel.png" caption="Modifier Build." />
+
+- **Mode**: **Sequential** (từng nét một), **Concurrent** (nhiều nét cùng lúc), **Additive** (chỉ dựng các nét mới so với keyframe trước, dùng với Additive Drawing).
+- **Transition**: **Grow** (hiện dần như đang vẽ), **Shrink** (xóa dần từ cuối nét), **Vanish** (biến mất từ đầu nét).
+- **Timing**: **Natural Drawing Speed** (theo tốc độ bút lúc bạn vẽ), hoặc theo số khung.
+
+### Mirror
+
+**Mirror** tạo bản **đối xứng** qua trục **X, Y hoặc Z** (có thể chọn một Object làm tâm đối xứng). Vẽ nửa mặt, được cả mặt.
+
+<Figure src="images/grease-pencil_modifiers_generate_mirror_panel.png" caption="Modifier Mirror: chọn trục đối xứng." />
+
+### Noise
+
+**Noise** làm nét **rung** nhẹ, hợp với phong cách vẽ tay "boiling line" (đường viền nhún nhảy qua từng khung). Có thể rung **Position** (vị trí), **Strength**, **Thickness**, **UV**, chỉnh bằng **Noise Scale** và **Noise Offset**.
+
+### Time Offset
+
+**Time Offset** dịch thời gian của keyframe. Rất tiện để **lặp** đoạn vẽ ngắn (đi bộ, khói, mưa):
+
+- **Mode**: **Regular**, **Reverse** (chạy ngược), **Fixed Frame** (hiển thị một khung cố định, hợp để đổi khẩu hình miệng), **Ping Pong** (tiến rồi lùi), **Chain** (nối nhiều mode).
+- **Repeat**: số chu kỳ.
+- **Frame Offset**, **Scale** (tốc độ phát), **Keep Loop** (chuyển khung cuối lên đầu để vòng lặp khít), **Custom Range**.
+
+Nhân bản object rồi đặt Time Offset khác nhau cho từng bản giúp các bản chạy **lệch pha**, trông tự nhiên.
+
+### Một vài modifier khác
+
+- **Tint**: nhuộm màu cả nét và fill, có **Factor**.
+- **Outline**: tạo viền quanh hình.
+- **Thickness**: đổi độ dày hàng loạt.
+
+<Figure src="images/grease-pencil_modifiers_color_tint_factor-05.png" caption="Tint với Factor 0.5." />
+
+## Làm thử
+
+1. Từ hoạt hình ở L10.7, mở tab **Modifiers**. Thêm **Build** (Generate), chọn **Sequential** + **Grow** và quan sát nét hiện dần khi phát.
+2. Thêm **Mirror** trục X rồi vẽ nửa hình: nửa kia xuất hiện. Xóa hoặc tắt Mirror khi xong.
+3. Thêm **Noise** (Deform) với Noise Scale nhỏ, Position bật: nét rung nhẹ.
+4. Thêm **Time Offset** mode **Ping Pong** rồi **Repeat** vài lần.
+5. Đổi thứ tự modifier bằng cách kéo để thấy kết quả đổi theo.
+
+**Tự kiểm tra:** bạn giải thích được vì sao Time Offset + Keep Loop giúp một chu kỳ ngắn lặp mượt.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Modifier nào làm nét hiện dần như đang được vẽ?
+    <Option id="a">Build (Grow)</Option>
+    <Option id="b">Mirror</Option>
+    <Option id="c">Tint</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Mode nào của Time Offset hiển thị một khung cố định, hợp để đổi khẩu hình miệng?
+    <Option id="a">Reverse</Option>
+    <Option id="b">Ping Pong</Option>
+    <Option id="c">Fixed Frame</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Modifier chạy theo thứ tự nào?
+    <Option id="a">Từ dưới lên</Option>
+    <Option id="b">Từ trên xuống dưới</Option>
+    <Option id="c">Ngẫu nhiên</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Modifiers](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html), [Build](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html), [Mirror](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/mirror.html)
+- [Noise](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/noise.html), [Time Offset](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html), [Tint](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/tint.html)
+- Bài tiếp theo: **L10.10** Line Art: biến vật thể 3D thành nét vẽ.

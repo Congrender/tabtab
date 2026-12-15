@@ -1,0 +1,108 @@
+---
+id: L10.6
+module: M10
+lang: en
+title: "Edit Mode, Sculpt Mode and Trace Image"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L10.5]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "1 / 2 / 3", action: "Select mode: Points / Strokes / Segments (in Edit Mode)" }
+  - { keys: "Alt + S", action: "Radius: change the thickness of the selection" }
+  - { keys: "Shift + W", action: "Bend the selection" }
+  - { keys: "Ctrl + C", action: "Copy strokes before using the Clone brush" }
+manualRefs:
+  - grease_pencil/modes/edit/introduction.html
+  - grease_pencil/selecting.html
+  - grease_pencil/modes/edit/tools/toolbar.html
+  - grease_pencil/modes/sculpting/introduction.html
+  - grease_pencil/modes/sculpting/tools.html
+  - grease_pencil/modes/object/trace_image.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Fix drawn strokes in **Edit Mode** (select points/strokes, move, rotate, scale, bend), smooth and reshape them in **Sculpt Mode**, and turn a black-and-white image into strokes with **Trace Image**.
+
+## Watch
+
+<Figure src="images/grease-pencil_selecting_mode-buttons.png" caption="The three select-mode buttons in the header: Points, Strokes, Segments." />
+
+## Understand
+
+### Edit Mode: fix drawn strokes
+
+Draw Mode only **creates** strokes. To change them, switch to **Edit Mode**. There you select stroke **points** and move (<Kbd>G</Kbd>), rotate (<Kbd>R</Kbd>) and scale (<Kbd>S</Kbd>) them like a mesh.
+
+Three **select modes**, keys <Kbd>1</Kbd>, <Kbd>2</Kbd>, <Kbd>3</Kbd>:
+
+- **Points**: individual points.
+- **Strokes**: whole strokes.
+- **Segments**: the part of a stroke between two intersections.
+
+<Figure src="images/grease-pencil_selecting_example.png" caption="Example of selecting points and strokes in Edit Mode." />
+
+The Edit Mode toolbar has the usual transform tools plus stroke-specific ones:
+
+- **Radius** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>): change stroke thickness.
+- **Bend** (<Kbd>Shift</Kbd> + <Kbd>W</Kbd>): bend the selection.
+- **Shear** and **To Sphere**.
+- **Pen**: edit strokes as **Bézier** curves with handles, good for precise shapes.
+
+### Sculpt Mode: reshape with brushes
+
+**Sculpt Mode** reshapes strokes like clay, but only the points of strokes are affected. Pick a brush in the toolbar or Asset Shelf:
+
+- **Smooth**: smooths shaky strokes.
+- **Thickness**: thicken/thin strokes.
+- **Strength**: change opacity.
+- **Randomize**: random jitter (a hand-drawn look).
+- **Grab**, **Pull**, **Twist**, **Pinch**: drag, push, rotate and squeeze points.
+- **Clone**: paste previously copied strokes (<Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> first).
+
+<Figure src="images/grease-pencil_modes_sculpting_tools_brushes.png" caption="Brushes in Sculpt Mode." />
+
+Sculpt has a **Selection Mask** (keys <Kbd>1</Kbd>, <Kbd>2</Kbd>, <Kbd>3</Kbd>) to affect only selected points/strokes/segments, and **Auto-Masking** so a brush only affects the stroke under the cursor (<Kbd>Shift</Kbd> + <Kbd>Alt</Kbd> + <Kbd>A</Kbd> opens the menu).
+
+### Trace Image: from picture to strokes
+
+**Object ‣ Convert ‣ Trace Image to Grease Pencil** creates strokes around the regions of an image. It needs an **Image Empty** (Add ‣ Image ‣ Reference) as the source. Options include **Target Object** (where strokes go), **Radius**, **Color Threshold** (black/white cutoff) and **Turn Policy** (how corners are resolved).
+
+Use **small, black-and-white, high-contrast images**: large or detailed images produce a huge number of points and become heavy.
+
+## Try it
+
+1. Draw a few strokes in Draw Mode, then switch to **Edit Mode**.
+2. Press <Kbd>1</Kbd>, <Kbd>2</Kbd>, <Kbd>3</Kbd> to see the three select modes. Select a point and move it with <Kbd>G</Kbd>.
+3. Select a whole stroke and try **Radius** (<Kbd>Alt</Kbd> + <Kbd>S</Kbd>) and **Bend** (<Kbd>Shift</Kbd> + <Kbd>W</Kbd>).
+4. Switch to **Sculpt Mode**, use **Smooth** on a shaky line, then **Thickness** to thin out the tip.
+5. Add a simple black-and-white image as an Image Empty and run **Trace Image** to see strokes appear.
+
+**Self-check:** you can rescue a shaky line with Smooth in Sculpt Mode instead of redrawing it.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Alt+S">What is the shortcut for Radius in Edit Mode (change thickness)?</Question>
+  <Question kind="choice" answer="b">
+    What does Trace Image need as its source?
+    <Option id="a">A mesh</Option>
+    <Option id="b">An Image Empty (reference image)</Option>
+    <Option id="c">A video</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which brush smooths a shaky line?
+    <Option id="a">Smooth</Option>
+    <Option id="b">Pinch</Option>
+    <Option id="c">Randomize</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Edit Mode](https://docs.blender.org/manual/en/latest/grease_pencil/modes/edit/introduction.html), [Selecting](https://docs.blender.org/manual/en/latest/grease_pencil/selecting.html)
+- [Sculpt Mode](https://docs.blender.org/manual/en/latest/grease_pencil/modes/sculpting/introduction.html), [Trace Image](https://docs.blender.org/manual/en/latest/grease_pencil/modes/object/trace_image.html)
+- Next lesson: **L10.7** Frame-by-frame drawing: keyframes and Onion Skinning.
