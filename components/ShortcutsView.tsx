@@ -6,6 +6,7 @@ import type { Lang, Shortcut, ShortcutCtx } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
 import { readerHref } from "@/lib/manual-shared";
 import KeyPhrase from "./KeyPhrase";
+import { today, useHydrated, useStore } from "@/lib/store";
 
 const CTXS: ShortcutCtx[] = ["general", "viewport", "object", "edit", "sculpt", "anim", "node"];
 const ctxLabel = (lang: Lang, c: ShortcutCtx) => t(lang, `sc_ctx_${c}` as DictKey);
@@ -82,14 +83,30 @@ function Quiz({ lang, list }: { lang: Lang; list: Shortcut[] }) {
   const [score, setScore] = useState({ ok: 0, total: 0 });
   const [fb, setFb] = useState<{ ok: boolean; got: string } | null>(null);
   const started = order.length > 0;
-  const q = started ? pool[order[qi % order.length]] : null;
+  const finished = started && qi >= order.length;
+  const q = started && !finished ? pool[order[qi]] : null;
 
-  const start = () => {
-    const idx = pool.map((_, i) => i);
-    for (let i = idx.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [idx[i], idx[j]] = [idx[j], idx[i]];
-    }
+  const srs = useStore((st) => st.srs);
+  const review = useStore((st) => st.reviewShortcut);
+  const hydrated = useHydrated();
+  const [extra, setExtra] = useState(false);
+  const day = today();
+  const dueIdx = pool.map((_, i) => i).filter((i) => !srs[pool[i].id] || srs[pool[i].id].due <= day);
+  const known = pool.filter((x) => (srs[x.id]?.box ?? 0) >= 3).length;
+  const fresh = pool.filter((x) => !srs[x.id]).length;
+
+  const start = (more = false) => {
+    const shuffle = (a: number[]) => {
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    // overdue/missed first (lowest box), then new keys, capped at 15 per round; "practice more" uses everything
+    const base = more ? pool.map((_, i) => i) : dueIdx;
+    const idx = shuffle(base).sort((a, b) => (srs[pool[a].id]?.box ?? -1) - (srs[pool[b].id]?.box ?? -1) || 0).slice(0, more ? 30 : 15);
+    setExtra(more);
     setOrder(idx);
     setQi(0);
     setScore({ ok: 0, total: 0 });
@@ -105,6 +122,7 @@ function Quiz({ lang, list }: { lang: Lang; list: Shortcut[] }) {
       e.preventDefault();
       const ok = got === norm(combos(q)[0]);
       setFb({ ok, got });
+      review(q.id, ok);
       setScore((s) => ({ ok: s.ok + (ok ? 1 : 0), total: s.total + 1 }));
       setTimeout(() => {
         setFb(null);
@@ -120,7 +138,7 @@ function Quiz({ lang, list }: { lang: Lang; list: Shortcut[] }) {
       <h2 className="mb-3 flex items-center gap-2 font-semibold">
         <Zap size={18} className="text-accent-ink" aria-hidden /> {t(lang, "sc_quiz")}
       </h2>
-      {started && (
+      {started && !finished && (
         <div className="mb-2 flex justify-between text-sm text-muted">
           <span>{q && ctxLabel(lang, q.ctx)}</span>
           <span className="font-mono">
@@ -136,10 +154,28 @@ function Quiz({ lang, list }: { lang: Lang; list: Shortcut[] }) {
       >
         {!q ? (
           <div className="space-y-3">
-            <p className="text-sm text-muted">{t(lang, "sc_quiz_intro")}</p>
-            <button type="button" onClick={start} className="h-10 rounded-md bg-accent px-5 font-semibold text-on-accent hover:opacity-90">
-              {t(lang, "sc_quiz_start")}
-            </button>
+            {finished && <p className="font-semibold">{t(lang, "sc_quiz_score")}: {score.ok}/{score.total}</p>}
+            <p className="text-sm text-muted">{finished && dueIdx.length === 0 ? t(lang, "sc_srs_done") : t(lang, "sc_quiz_intro")}</p>
+            {hydrated && (
+              <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
+                <span>{t(lang, "sc_srs_due")}: <b className="text-accent-ink">{dueIdx.length}</b></span>
+                <span>{t(lang, "sc_srs_new")}: {fresh}</span>
+                <span>{t(lang, "sc_srs_known")}: {known}/{pool.length}</span>
+              </p>
+            )}
+            <div className="flex flex-wrap justify-center gap-2">
+              {(dueIdx.length > 0 || !hydrated) && (
+                <button type="button" onClick={() => start()} className="h-10 rounded-md bg-accent px-5 font-semibold text-on-accent hover:opacity-90">
+                  {t(lang, "sc_quiz_start")}
+                </button>
+              )}
+              {hydrated && dueIdx.length === 0 && (
+                <button type="button" onClick={() => start(true)} className="h-10 rounded-md border border-line px-5 font-semibold hover:bg-hover">
+                  {t(lang, "sc_srs_more")}
+                </button>
+              )}
+            </div>
+            <p className="mx-auto max-w-sm text-[11px] text-muted">{t(lang, "sc_srs_hint")}</p>
           </div>
         ) : fb ? (
           <div>
@@ -162,12 +198,12 @@ function Quiz({ lang, list }: { lang: Lang; list: Shortcut[] }) {
           </div>
         )}
       </div>
-      {started && (
+      {started && !finished && (
         <div className="mt-2 flex gap-4 text-sm">
           <button type="button" onClick={() => setQi((i) => i + 1)} className="text-muted hover:text-ink">
             {t(lang, "sc_quiz_skip")}
           </button>
-          <button type="button" onClick={start} className="flex items-center gap-1 text-muted hover:text-ink">
+          <button type="button" onClick={() => start(extra)} className="flex items-center gap-1 text-muted hover:text-ink">
             <RotateCcw size={14} aria-hidden /> {t(lang, "sc_quiz_reset")}
           </button>
         </div>
