@@ -1,0 +1,111 @@
+---
+id: L11.2
+module: M11
+lang: en
+title: "Building a node group: links, Viewer and Spreadsheet"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.1]
+tracks: [procedural, modeling]
+shortcuts:
+  - { keys: "Shift + A", action: "Add a node" }
+  - { keys: "Ctrl + RMB", action: "Drag to cut links" }
+  - { keys: "M", action: "Mute / unmute node" }
+  - { keys: "F", action: "Join selected nodes in a new Frame" }
+  - { keys: "Shift + Ctrl + LMB", action: "Link a node or socket to the Viewer" }
+manualRefs:
+  - modeling/geometry_nodes/inspection.html
+  - modeling/geometry_nodes/output/viewer.html
+  - editors/spreadsheet.html
+  - interface/controls/nodes/parts.html
+  - interface/controls/nodes/editing.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Add nodes, connect sockets, read socket colors, and **inspect** each step with the **Viewer**, **Spreadsheet**, node warnings and **Node Timings**.
+
+## Watch
+
+<Figure src="images/editors_spreadsheet_interface.png" caption="The Spreadsheet shows data: each column is an attribute, each row is an element (vertex, face…)." />
+
+## Understand
+
+### Adding and connecting nodes
+
+- <Kbd>Shift</Kbd> + <Kbd>A</Kbd> in the editor opens the **Add** menu. Type a name to search.
+- **Connect** by dragging from an output socket on the right of one node to an input socket on the left of another.
+- <Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd> drag across links to **cut** them (Cut Links).
+- <Kbd>M</Kbd> **mutes** a node: it is skipped and data passes straight through.
+- <Kbd>F</Kbd> puts the selected nodes in a **Frame** (a labeled box) to keep graphs tidy.
+- <Kbd>H</Kbd> collapses a node, <Kbd>Ctrl</Kbd> + <Kbd>H</Kbd> hides unconnected sockets.
+
+### Socket colors
+
+A socket's color shows its data type. Common in Geometry Nodes: **Geometry** (sea green), **Boolean** (light pink), **Float** (light gray), **Integer** (lime green), **Vector** (dark blue), **Color** (yellow), **String** (light blue). You can only link compatible sockets.
+
+<Figure src="images/interface_controls_nodes_parts_sockets.png" caption="Socket colors by data type." />
+
+### Viewer: look at data mid-way
+
+The **Viewer** node shows geometry or values **at any point** in the node group, in both the viewport and the Spreadsheet.
+
+- <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> on a node or socket links it to the Viewer.
+- Assign a number: select a Viewer and press <Kbd>Ctrl</Kbd> + <Kbd>1</Kbd>, then press <Kbd>1</Kbd> to activate it later (works for 1 to 9).
+- Connect a **field** (such as Noise Texture) to the Viewer along with **Geometry** to **paint the values on the shape**. The Geometry socket must be first.
+- The viewport's View menu has a **Viewer Node** toggle to show/hide viewers and compare with the final result.
+
+<Figure src="images/modeling_geometry-nodes_viewer_example-1.jpg" caption="The Viewer showing a Noise Texture value on a cube." />
+
+### Spreadsheet: a table of data
+
+The **Spreadsheet** editor lists an object's attributes: each **column** is an attribute (like `position`), each **row** is an element, and the first column is the **index**. On the left you choose:
+
+- **Object Evaluation State**: **Evaluated** (after all modifiers), **Original** (source data) or **Viewer Node** (data from a Viewer).
+- **Domain**: the element type, like Vertex, Edge, Face, Face Corner (mesh) or Point, Spline (curve), with counts.
+
+### Other inspection tools
+
+- **Socket Inspection**: hover a socket to see its value or the number of elements in a geometry (it must be connected to the Group Output to have data).
+- **Node warnings**: a warning icon in the node title when inputs are invalid.
+- **Node Timings** (overlay): how long each node took, useful to find slow spots.
+- **Named Attributes** (overlay): shows which nodes read, write or remove attributes by name.
+
+## Try it
+
+1. Use the cube with the Geometry Nodes modifier from L11.1. Add a **Subdivision Surface** node (Level 3) and a **Set Position** node between Group Input and Group Output.
+2. Switch an area to the **Spreadsheet**. Choose Domain **Vertex** and look at the `position` column.
+3. Add a **Viewer** node and link it with <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>LMB</Kbd> on the **Subdivision Surface** node. The Spreadsheet switches to the Viewer's data.
+4. Add a **Noise Texture** and connect **Fac** to the Viewer's **Value** to see the values painted on the shape.
+5. Turn on the **Node Timings** overlay in the editor header.
+6. Select the **Set Position** node, press <Kbd>M</Kbd> to mute, press again to unmute.
+
+**Self-check:** you can use Viewer + Spreadsheet to tell how much a node increases the vertex count.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="M">Which key mutes the selected node?</Question>
+  <Question kind="choice" answer="c">
+    What is the fastest way to link a node to the Viewer?
+    <Option id="a">Delete all links</Option>
+    <Option id="b">Press Shift+A</Option>
+    <Option id="c">Shift+Ctrl+LMB on the node or socket</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What does each row in the Spreadsheet represent?
+    <Option id="a">A node</Option>
+    <Option id="b">An element such as a vertex or face</Option>
+    <Option id="c">A modifier</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Viewer](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/output/viewer.html)
+- [Inspection](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/inspection.html)
+- [Spreadsheet](https://docs.blender.org/manual/en/latest/editors/spreadsheet.html)
+- [Editing nodes](https://docs.blender.org/manual/en/latest/interface/controls/nodes/editing.html)
+- Next lesson: **L11.3** Primitives, Transform, Join and Set Position.

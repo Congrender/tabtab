@@ -1,0 +1,104 @@
+---
+id: L11.4
+module: M11
+lang: vi
+title: "Field và attribute: dữ liệu theo từng phần tử"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.3]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/fields.html
+  - modeling/geometry_nodes/geometry/read/position.html
+  - modeling/geometry_nodes/geometry/read/input_index.html
+  - modeling/geometry_nodes/geometry/read/named_attribute.html
+  - modeling/geometry_nodes/attributes_reference.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **field** (phép tính cho từng phần tử), phân biệt **node data-flow** với **node field**, và đọc dữ liệu bằng **Position**, **Index**, **Named Attribute**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_fields_title.png" caption="Field nối vào Set Position: Position và Index được tính ra một vector cho mỗi điểm." />
+
+## Hiểu
+
+### Field là gì
+
+Một **field** là một **hàm**: một bộ chỉ dẫn biến một số đầu vào thành một đầu ra, và có thể tính **nhiều lần** với dữ liệu khác nhau. Trong Geometry Nodes, field cho phép phép tính cho **kết quả khác nhau ở mỗi phần tử** (mỗi đỉnh, mỗi mặt…).
+
+Ví dụ ở hình trên: field nối vào **Set Position** dùng hai đầu vào là **Position** và **Index** và biến chúng thành một vector duy nhất bằng một lệnh. Set Position chạy field này cho từng điểm.
+
+### Nhận biết field
+
+- Liên kết xuất phát từ socket field được vẽ bằng **nét đứt**. Còn lại là **nét liền**.
+- Socket field có hình **thoi** (kim cương).
+- Nối socket thường vào socket field là được, nhưng nối socket field vào ô chỉ nhận giá trị đơn thì bị lỗi và vẽ bằng **nét đỏ liền**.
+
+<Figure src="images/modeling_geometry-nodes_fields_visualization.webp" caption="Nét đứt là field. Nối field vào ô chỉ nhận một giá trị thì liên kết đỏ báo lỗi." />
+
+### Hai loại node
+
+- **Node data-flow**: có input và output **Geometry**. Chúng thực sự **thay đổi** hình ra khỏi modifier (Set Position, Transform, Join…).
+- **Node field**: biểu diễn **chỉ dẫn** để các node data-flow chạy. Có node **input** (đưa dữ liệu của hình vào, như Position, Index, ID) và node **function** (tính toán trên dữ liệu, như Math, Compare, Random Value).
+
+Node input **không có ý nghĩa nếu đứng một mình**: chúng chỉ ra giá trị khi được **chạy trong ngữ cảnh** của một node data-flow.
+
+### Ngữ cảnh field
+
+Field luôn chạy **trong ngữ cảnh node data-flow** mà nó nối vào, thường gồm loại thành phần hình và **domain** (Point, Edge, Face…). Vì thế **cùng một cây field** dùng ở hai nơi có thể cho kết quả khác nhau, nếu hình ở hai nơi khác nhau. Nếu cần **giữ** giá trị của lúc trước, dùng **Capture Attribute** (L11.11).
+
+### Ba node đọc dữ liệu cơ bản
+
+- **Position**: vector vị trí của từng phần tử. Ở domain khác (cạnh, mặt) giá trị được nội suy.
+- **Index**: số thứ tự từ 0 của phần tử. Thứ tự này thấy ở cột đầu của Spreadsheet. **Đừng dựa vào index quá nhiều**: nó có thể đổi khi bạn đổi node tạo hình hoặc khi Blender cập nhật thuật toán.
+- **Named Attribute**: đọc attribute theo **tên**, kèm **Data Type**. Có output **Exists** báo attribute có tồn tại không.
+
+### Domain
+
+**Domain** là loại phần tử mà attribute gắn vào: **Point**, **Edge**, **Face**, **Face Corner** (mesh), **Spline** (curve), **Instance**. Spreadsheet cho bạn chọn domain để xem.
+
+## Làm thử
+
+1. Dựng node group: **Grid** (Vertices 30 × 30) ‣ **Set Position** ‣ Group Output.
+2. Thêm node **Position** và nối **Position** vào ô **Position** của Set Position: không có gì đổi (mặc định đã như thế).
+3. Thêm **Separate XYZ** và **Combine XYZ**. Nối Position ‣ Separate XYZ, rồi Combine XYZ với **Z = X** (dùng đầu ra X làm Z). Nối kết quả Combine XYZ vào **Offset** của Set Position. Lưới nghiêng thành mặt dốc.
+4. Thay bằng **Index**: nối Index qua **Math (Multiply 0.001)** vào Z của Combine XYZ. Quan sát hình dạng khác.
+5. Mở Spreadsheet, so cột `position` và index.
+
+**Tự kiểm tra:** bạn chỉ ra liên kết nào trong cây là nét đứt (field) và vì sao.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Liên kết field được vẽ như thế nào?
+    <Option id="a">Nét liền màu đỏ</Option>
+    <Option id="b">Nét đứt</Option>
+    <Option id="c">Nét đôi</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Node nào thực sự thay đổi hình ra khỏi modifier?
+    <Option id="a">Node data-flow (có Geometry vào và ra)</Option>
+    <Option id="b">Node Position</Option>
+    <Option id="c">Node Math</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Domain Face Corner thuộc loại hình nào?
+    <Option id="a">Curve</Option>
+    <Option id="b">Point Cloud</Option>
+    <Option id="c">Mesh</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Fields](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/fields.html)
+- [Position](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/position.html)
+- [Index](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/input_index.html)
+- [Named Attribute](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/named_attribute.html)
+- Bài tiếp theo: **L11.5** Math, Compare, Map Range và Random Value.

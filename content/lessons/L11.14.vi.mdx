@@ -1,0 +1,103 @@
+---
+id: L11.14
+module: M11
+lang: vi
+title: "Dự án: cánh đồng cây rải trên địa hình"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 40 phút
+prerequisites: [L11.5, L11.8, L11.9, L11.12]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/point/distribute_points_on_faces.html
+  - modeling/geometry_nodes/instances/instance_on_points.html
+  - modeling/geometry_nodes/texture/noise.html
+  - modeling/geometry_nodes/utilities/math/map_range.html
+  - modeling/geometry_nodes/group.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dựng một **node group hoàn chỉnh** tạo địa hình đồi bằng noise rồi **rải cây** lên đó, có các input để chỉnh **độ cao, cỡ đồi, mật độ cây** và **hạt giống** ngay trong panel modifier. Bạn dùng lại hầu hết kỹ năng của Module 11.
+
+## Xem
+
+<Figure src="images/tabtab_gn-scatter-terrain.svg" caption="Sơ đồ node group: Grid ‣ Set Position (nâng bằng Noise) ‣ Distribute Points ‣ Instance on Points ‣ Join Geometry." />
+
+## Hiểu
+
+Ý tưởng: dùng **một mặt phẳng** làm nền, **đẩy các đỉnh lên** theo noise thành đồi, **rải điểm** lên mặt đồi, **đặt cây** (instance) vào điểm, và gộp lại.
+
+Luồng dữ liệu:
+
+1. **Grid** tạo mặt phẳng nhiều đỉnh.
+2. **Set Position** nâng đỉnh theo **Noise Texture** đã qua **Map Range** (độ cao).
+3. **Distribute Points on Faces** (Poisson Disk) rải điểm lên địa hình, có output **Rotation**.
+4. **Instance on Points** đặt cây lên các điểm, với **Scale** ngẫu nhiên.
+5. **Join Geometry** gộp địa hình và cây, ra **Group Output**.
+6. Các thông số chính gom vào **Group Input** để chỉnh ở panel Modifier.
+
+Nhớ các bài: L11.3 (Grid, Set Position), L11.5 (Noise, Map Range, Random Value), L11.8 (Instance on Points), L11.9 (Distribute), L11.12 (Group Input).
+
+## Làm thử
+
+### Bước 1: Địa hình
+
+1. Tạo object mới (một mặt phẳng), thêm modifier **Geometry Nodes** ‣ **New**. Xóa liên kết giữa Group Input và Group Output (<Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>).
+2. Thêm **Grid** (Size X/Y = 20, Vertices X/Y = 100). Nối vào **Set Position**.
+3. Thêm **Noise Texture** (Scale 0.3, Detail 4). Nối **Fac** vào **Map Range** (To Min 0, To Max 3). Nối kết quả vào **Z** của **Combine XYZ**, rồi vào **Offset** của Set Position.
+4. Dùng **Viewer** để xem hình ở bước này. Bạn có địa hình đồi.
+
+### Bước 2: Rải cây
+
+5. Nối ra khỏi Set Position sang **Distribute Points on Faces**. Chọn **Poisson Disk**, **Distance Min 0.8**, **Density Max** khoảng 3.
+6. Thêm **Instance on Points**. Nối **Points** và nối **Rotation** (output của Distribute) vào ô Rotation.
+7. Dựng cây đơn giản: **Cylinder** (thân, Radius 0.1, Depth 1) và **Cone** (tán, Radius Bottom 0.5, Depth 1.2) dịch lên 1 bằng **Transform Geometry**, gộp bằng **Join Geometry**. Nối vào ô **Instance**.
+8. Thêm **Random Value** (Float, Min 0.6, Max 1.4) nối vào **Scale** để cây cao thấp khác nhau.
+
+### Bước 3: Ghép và đặt input
+
+9. Dùng **Join Geometry** gộp **địa hình** (đầu ra Set Position) với **Instances**. Nối ra **Group Output**.
+10. Trong Sidebar ‣ tab **Group**, tạo input: **Height** (Float, mặc định 3) nối vào Map Range To Max, **Noise Scale** (Float, 0.3) nối vào Scale của Noise, **Density** (Float, 3) nối vào Density Max, **Seed** (Integer) nối vào Seed của Distribute **và** Seed của Random Value.
+11. Ra tab **Modifiers**: kéo các giá trị để đổi địa hình và mật độ cây.
+
+### Bước 4: Hoàn thiện
+
+12. Thêm **Set Material** hoặc gán material theo thân/tán nếu muốn (xem bài material).
+13. Thêm **Selection** cho Distribute: dùng **Compare** (Position Z **Less Than** 2.5) để **không mọc cây trên đỉnh đồi**.
+14. Dùng **Spreadsheet** (Domain Instance) kiểm số cây, và bật **Node Timings** để xem node nào chậm.
+15. Khi cần render, đặt **Realize Instances** ở **cuối** cây nếu chương trình hoặc bước sau yêu cầu.
+
+**Tự kiểm tra:** bạn đổi **Seed** và **Density** trong panel Modifier mà không mở node editor, và cây không mọc trên đỉnh đồi.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Output Rotation của Distribute Points dùng để làm gì trong dự án?
+    <Option id="a">Căn cây theo pháp tuyến mặt đất</Option>
+    <Option id="b">Đổi màu cây</Option>
+    <Option id="c">Tăng số cây</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Vì sao đưa Height, Density, Seed ra Group Input?
+    <Option id="a">Để node chạy nhanh hơn</Option>
+    <Option id="b">Để file nhỏ hơn</Option>
+    <Option id="c">Để chỉnh ở panel Modifier không cần mở node editor</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Node nào đặt cây lên các điểm bằng instance?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Instance on Points</Option>
+    <Option id="c">Map Range</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Distribute Points on Faces](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html)
+- [Instance on Points](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/instance_on_points.html)
+- [Noise Texture](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/texture/noise.html)
+- [Group](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/group.html)
+- Hoàn thành Module 11. Tiếp theo: **Module 12** Mô phỏng, hậu kỳ và quy trình.

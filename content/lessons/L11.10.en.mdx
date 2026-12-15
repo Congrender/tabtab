@@ -1,0 +1,95 @@
+---
+id: L11.10
+module: M11
+lang: en
+title: "Changing meshes: Extrude, Scale Elements and Subdivision"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L11.6]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/mesh/operations/extrude_mesh.html
+  - modeling/geometry_nodes/mesh/operations/scale_elements.html
+  - modeling/geometry_nodes/mesh/operations/subdivision_surface.html
+  - modeling/geometry_nodes/mesh/operations/dual_mesh.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use mesh-editing nodes familiar from Edit Mode: **Extrude Mesh**, **Scale Elements**, **Subdivision Surface**, combined with **Selection** to build forms.
+
+## Watch
+
+<Figure src="images/node-types_GeometryNodeExtrudeMesh.webp" caption="The Extrude Mesh node: Mode, Selection, Offset and Offset Scale." />
+
+## Understand
+
+### Extrude Mesh
+
+**Extrude Mesh** creates new edges or faces on selected elements and **moves them** by an offset. It is like the Extrude tool in Edit Mode, but it **always removes the back faces** of the extrusion. Three **Modes**:
+
+- **Vertices**: adds a freestanding edge to each vertex.
+- **Edges**: adds a face to each edge.
+- **Faces**: extrudes faces.
+
+Inputs: **Selection** (which elements), **Offset** (the normal by default), **Offset Scale** (a multiplier) and **Individual** (Faces mode only): extrude **each face separately** instead of connected groups.
+
+### Scale Elements
+
+**Scale Elements** scales selected **faces or edges**, with a **Scale** and **Center** (pivot) for each element. Connected elements scale together using the average. **Scale Mode**: **Uniform** or **Single Axis** (along one axis). It pairs well with Extrude in Individual mode: extrude, then **shrink** the top face to make a frustum, steps or window frames.
+
+### Subdivision Surface
+
+**Subdivision Surface** subdivides the mesh smoothly (Catmull-Clark). The main input is **Level**. It has **Edge Crease** and **Vertex Crease** (keep sharp corners), **UV Smooth**, **Boundary Smooth** and **Limit Surface**. Put it **last** in the tree (after Selection, Extrude) so the other nodes run on a low-poly shape, which is faster.
+
+### Dual Mesh
+
+**Dual Mesh** turns each face into a vertex and vice versa (for example an ico sphere becomes hexagons and pentagons), a trick for unusual patterns.
+
+### Pattern: a city from faces
+
+1. Grid ‣ **Extrude Mesh** (Faces, **Individual** on, Offset Scale from Random Value) ‣ blocks of random height like a city.
+2. Add **Scale Elements** (Face, Scale 0.8) before Extrude so blocks have gaps.
+
+## Try it
+
+1. Build **Grid** (Size 10, Vertices 10 × 10) into **Extrude Mesh**. Set **Mode Faces** and turn on **Individual**.
+2. Connect **Random Value** (Float, Min 0.2, Max 2) to **Offset Scale**. You get blocks of different heights like a city.
+3. Insert **Scale Elements** (Domain Face, Scale 0.8) **before** Extrude so every cell shrinks, leaving gaps between blocks.
+4. Add **Subdivision Surface** (Level 1) at the end to see the blocks soften.
+5. Connect **Box Selection** to Extrude's **Selection** to extrude only one area.
+
+**Self-check:** you can explain why placing Subdivision Surface at the end of the tree is lighter.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What does the Individual option of Extrude Mesh do?
+    <Option id="a">Extrudes the whole mesh as one</Option>
+    <Option id="b">Extrudes each face separately instead of connected groups</Option>
+    <Option id="c">Deletes back faces and edges</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which node scales faces or edges around their own centers?
+    <Option id="a">Scale Elements</Option>
+    <Option id="b">Join Geometry</Option>
+    <Option id="c">Realize Instances</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which method does Subdivision Surface use?
+    <Option id="a">Boolean</Option>
+    <Option id="b">Poisson Disk</Option>
+    <Option id="c">Catmull-Clark</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Extrude Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/extrude_mesh.html)
+- [Scale Elements](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/scale_elements.html)
+- [Subdivision Surface](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/subdivision_surface.html)
+- [Dual Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/operations/dual_mesh.html)
+- Next lesson: **L11.11** Advanced attributes: Capture, Store, Transfer and Sample.

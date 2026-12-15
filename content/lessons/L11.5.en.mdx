@@ -1,0 +1,108 @@
+---
+id: L11.5
+module: M11
+lang: en
+title: "Math, Compare, Map Range and Random Value"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.4]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/utilities/math/math.html
+  - modeling/geometry_nodes/utilities/math/compare.html
+  - modeling/geometry_nodes/utilities/math/map_range.html
+  - modeling/geometry_nodes/utilities/random_value.html
+  - modeling/geometry_nodes/utilities/vector/vector_math.html
+  - modeling/geometry_nodes/utilities/switch.html
+  - modeling/geometry_nodes/texture/noise.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use math nodes to make **values that change per element**: **Math**, **Compare**, **Map Range**, **Random Value**, **Noise Texture** and **Switch**.
+
+## Watch
+
+<Figure src="images/node-types_ShaderNodeMapRange.webp" caption="The Map Range node: remaps a value from one range to another." />
+
+## Understand
+
+All the nodes below are **field nodes** (L11.4): they compute per element.
+
+### Math
+
+**Math** performs over 40 operations on numbers: add, multiply, power, sin/cos, rounding, **Snap**, **Wrap**, **Ping-Pong**… The input sockets change with the chosen operation. Trigonometry uses **radians**.
+
+### Vector Math
+
+**Vector Math** works on vectors: add, subtract, multiply, **Scale**, **Cross Product**, **Dot Product**, **Length**, **Normalize**… Some operations output a number, others a vector. Use it for directions and distances.
+
+### Compare
+
+**Compare** compares two values and outputs a **Boolean** (true/false). Choose the data **Type** and **Operation** (Less Than, Greater Than, Equal…). Vectors add a **Mode** like Element-Wise, Length, Dot Product. **Equal** has an **Epsilon** tolerance. The Boolean result often feeds another node's **Selection** input (L11.6).
+
+### Map Range
+
+**Map Range** remaps a value from **From Min/Max** to **To Min/Max**. **Interpolation Type**: **Linear**, **Stepped Linear**, **Smooth Step**, **Smoother Step**. Enable **Clamp** to keep the result in the target range. It is very common for turning **0 to 1** noise into a needed range, such as a height.
+
+### Random Value
+
+**Random Value** makes **white-noise-like** random values (Float, Integer, Vector, Boolean). It has **Min/Max**, or **Probability** for Boolean. Two important inputs:
+
+- **ID**: sets the random seed **per element**. By default it uses the geometry's `id` attribute if present, otherwise the index.
+- **Seed**: change it to get a different set of random values.
+
+For **one** random value for the whole geometry, connect a constant (like an **Integer**) to the ID input. Values are not guaranteed to be unique.
+
+### Noise Texture
+
+**Noise Texture** (ported from shaders) evaluates Perlin noise by position. It has **Scale**, **Detail**, **Roughness**, **Distortion**. When **Vector** is unconnected it defaults to the element's **Position**. Noise is roughly 0 to 1, so it usually goes through **Map Range** or **Math** to change its range.
+
+### Switch
+
+**Switch** picks one of two inputs by a Boolean. With regular values only the chosen input is evaluated. With fields both may be evaluated. There are also **Menu Switch** and **Index Switch** to choose among many options.
+
+## Try it
+
+1. Build **Grid** (Size 10 × 10, Vertices 80 × 80) ‣ **Set Position** ‣ Group Output.
+2. Add **Noise Texture**, connect **Fac** to **Map Range** (To Min = 0, To Max = 1.5). Connect the result to **Z** of **Combine XYZ**, then to Set Position's **Offset**. You get rolling hills.
+3. Change the noise **Scale** for bigger or smaller hills.
+4. Try **Smooth Step** in Map Range and compare.
+5. Add **Random Value** (Float, Min 0, Max 0.1) and add it to the height with **Math (Add)** to see per-vertex roughness.
+6. Add **Compare** (Position Z **Greater Than** 1.0) and connect it to the Viewer to see where it is higher than 1.
+
+**Self-check:** you can explain why Random Value varies per vertex while an Integer plugged into the ID input gives every vertex the same value.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which node outputs true/false by comparing two values?
+    <Option id="a">Compare</Option>
+    <Option id="b">Map Range</Option>
+    <Option id="c">Join Geometry</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    How do you get a single random value for the whole geometry?
+    <Option id="a">Keep changing Seed</Option>
+    <Option id="b">Use Math Add</Option>
+    <Option id="c">Connect a constant value to the ID input</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What is Map Range often used for with a 0 to 1 noise value?
+    <Option id="a">Merging geometry</Option>
+    <Option id="b">Remapping it to another range such as a height</Option>
+    <Option id="c">Deleting points</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Math](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/math/math.html)
+- [Compare](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/math/compare.html)
+- [Map Range](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/math/map_range.html)
+- [Random Value](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/random_value.html)
+- [Noise Texture](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/texture/noise.html)
+- Next lesson: **L11.6** Selection: Selection, Delete and Separate Geometry.

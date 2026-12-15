@@ -1,0 +1,99 @@
+---
+id: L11.3
+module: M11
+lang: en
+title: "Primitives, Transform, Join and Set Position"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L11.2]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/mesh/primitives/grid.html
+  - modeling/geometry_nodes/mesh/primitives/cube.html
+  - modeling/geometry_nodes/mesh/primitives/uv_sphere.html
+  - modeling/geometry_nodes/geometry/operations/transform_geometry.html
+  - modeling/geometry_nodes/geometry/join_geometry.html
+  - modeling/geometry_nodes/geometry/write/set_position.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Create geometry **from numbers** with primitive nodes, then move and combine it with **Transform Geometry**, **Join Geometry** and **Set Position**.
+
+## Watch
+
+<Figure src="images/node-types_GeometryNodeMeshGrid.webp" caption="The Grid node: creates a plane on the XY plane with a Size and vertex counts." />
+
+## Understand
+
+### Primitives: create geometry without a source
+
+Nodes in **Mesh ‣ Primitives** create new geometry and **do not need a Group Input**. Examples:
+
+- **Grid**: a plane on the **XY** plane. It has **Size X/Y** and **Vertices X/Y** (fewer than 2 produces nothing).
+- **Cube**: a box with **Size** and vertex counts per axis. The inside is hollow like a normal cube.
+- **UV Sphere**, **Cylinder**, **Cone**, **Ico Sphere**, **Mesh Circle**, **Mesh Line**…
+
+Tip: these nodes have a **UV Map** output, but to keep it after Apply you must store it with **Store Named Attribute** (on the Face Corner domain).
+
+### Transform Geometry
+
+Moves, rotates and scales the **entire geometry** at once (not per element). **Mode** is **Components** (three fields: **Translation**, **Rotation**, **Scale**) or **Matrix** (one transformation matrix). To move individual points use Set Position, and to move instances individually use the Translate/Rotate/Scale Instances nodes (L11.8).
+
+### Join Geometry
+
+**Join Geometry** merges several separate geometries into **one**. If the inputs are different types (mesh and curve), the output contains both. When meshes with different materials are merged, their material slots are combined. An attribute present on some inputs but not others is filled with defaults on the others. Index order follows the order of the multi-input socket.
+
+### Set Position
+
+**Set Position** changes the position of **each point** (or each instance). Its inputs:
+
+- **Selection**: which points change (all by default).
+- **Position**: the new position, by default the current one (the node does nothing).
+- **Offset**: an extra vector added per point.
+
+Because Position and Offset are **fields** (lesson L11.4), every point can get a different value, for example raising vertices by noise to make terrain.
+
+## Try it
+
+1. Create a new object (a plane), add a Geometry Nodes modifier ‣ **New**. **Cut** the link between Group Input and Group Output (<Kbd>Ctrl</Kbd> + <Kbd>RMB</Kbd>).
+2. Add a **Grid** node (Size 4 × 4, Vertices 20 × 20) and connect it to **Group Output**.
+3. Add **Set Position** between them. Type **Offset Z = 0.5**: the whole grid lifts.
+4. Add a **Cube** (Size 1) and **Transform Geometry** (Translation Z = 1). Use **Join Geometry** to merge Grid and Cube.
+5. Open the **Spreadsheet** to see that the vertex count after Join equals the sum of both shapes.
+6. Try adding a **UV Sphere** to the Join socket and move it with a Transform.
+
+**Self-check:** you can tell how Transform Geometry differs from Set Position.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which node merges several geometries into one?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Set Position</Option>
+    <Option id="c">Viewer</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    On which plane does Grid create its mesh?
+    <Option id="a">YZ</Option>
+    <Option id="b">XZ</Option>
+    <Option id="c">XY</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which node changes the position of individual points?
+    <Option id="a">Transform Geometry</Option>
+    <Option id="b">Set Position</Option>
+    <Option id="c">Join Geometry</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Grid](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/mesh/primitives/grid.html)
+- [Transform Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/transform_geometry.html)
+- [Join Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/join_geometry.html)
+- [Set Position](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/write/set_position.html)
+- Next lesson: **L11.4** Fields and attributes.

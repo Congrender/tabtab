@@ -1,0 +1,109 @@
+---
+id: L11.7
+module: M11
+lang: en
+title: "Curves: from curve to mesh"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.6]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/curve/primitives/curve_line.html
+  - modeling/geometry_nodes/curve/primitives/curve_circle.html
+  - modeling/geometry_nodes/curve/primitives/curve_spiral.html
+  - modeling/geometry_nodes/curve/operations/resample_curve.html
+  - modeling/geometry_nodes/curve/operations/fillet_curve.html
+  - modeling/geometry_nodes/curve/operations/curve_to_mesh.html
+  - modeling/geometry_nodes/generate/curve_to_tube.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Create **curves** with nodes (Curve Line, Curve Circle, Spiral), shape them with **Resample** and **Fillet**, then turn them into a mesh with **Curve to Mesh** or **Curve to Tube**.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_curve_fillet-curve_example_1.png" caption="Fillet Curve rounds corners, then Curve to Mesh with a Curve Circle as the profile makes a pipe." />
+
+## Understand
+
+### Curves in Geometry Nodes
+
+A **curve** is geometry made of **splines**, each with **control points**. Curves are used for pipes, cables, rails, fence lines and paths. A curve is only a line with no body, so to get a body you convert it to a mesh.
+
+### Creating curves with nodes
+
+- **Curve Line**: a straight line. **Mode Points** (Start and End) or **Direction** (Start, direction and Length).
+- **Curve Circle**: a poly-spline circle. **Mode Radius** (Resolution and Radius) or **Points** (through three points).
+- There are also **Curve Spiral**, **Arc**, **Star**, **Quadrilateral**, **Bézier Segment**…
+
+### Resample Curve
+
+**Resample Curve** converts each spline into a **poly spline** with evenly spaced points. **Mode**:
+
+- **Count**: a fixed number of points.
+- **Length**: distance between points (rounded down so a whole number of points fits).
+- **Evaluated**: uses the resolution of Bézier/NURBS splines.
+
+A **field** can give each spline a different count.
+
+### Fillet Curve
+
+**Fillet Curve** rounds corners at control points, like the Bevel Modifier on 2D. The rounded part is always a piece of a circle. It has **Radius**, **Limit Radius** (so fillets do not overlap) and **Mode**: **Bézier** (two points per corner, segments depend on resolution) or **Poly** (choose the **Count** of points).
+
+### Curve to Mesh
+
+**Curve to Mesh** turns splines into a mesh. With a **Profile Curve**, that cross-section is **swept along** each spline. With no profile, each spline becomes a chain of edges.
+
+- **Scale**: scales the profile at each point (often connected to **Radius**).
+- **Fill Caps**: closes the ends when the profile is closed.
+- **Miter Scale** and **Limit**: keep an even width around sharp turns.
+
+The classic recipe: **Curve ‣ Curve to Mesh** with a **Curve Circle** as Profile makes a pipe.
+
+### Curve to Tube
+
+**Curve to Tube** is a faster way: it creates a tube around a curve with **Scale** (multiplies the curve's Radius), **Profile Mode Round** (with **Resolution**) or **Custom**, **Shade Smooth**, caps and UV generation. Good for cables and pipes.
+
+## Try it
+
+1. Build a **Curve Spiral** (or a **Curve Line** you adjust) into **Curve to Mesh**.
+2. Add a **Curve Circle** (Radius 0.1) into the **Profile Curve** of Curve to Mesh and enable **Fill Caps**. You get a spiral tube.
+3. Add **Resample Curve** (Count 20) before Curve to Mesh to see the tube made of straight pieces. Raise Count to 100 for smoothness.
+4. Add **Fillet Curve** (Radius 0.5, Mode Poly, Count 8) before Curve to Mesh. Use a bent path (Join several Lines) to see the rounded corners.
+5. Try **Curve to Tube** instead and compare the steps.
+
+**Self-check:** you can explain why a curve has no body until it goes through Curve to Mesh or Curve to Tube.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Which node sweeps a profile along a curve into a mesh?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Curve to Mesh</Option>
+    <Option id="c">Set Position</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does Resample Curve in Count mode do?
+    <Option id="a">Deletes splines</Option>
+    <Option id="b">Changes color</Option>
+    <Option id="c">Sets a fixed number of evenly spaced points on each spline</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which mesh modifier is Fillet Curve similar to?
+    <Option id="a">Bevel</Option>
+    <Option id="b">Mirror</Option>
+    <Option id="c">Array</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Curve to Mesh](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/curve_to_mesh.html)
+- [Curve to Tube](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/generate/curve_to_tube.html)
+- [Resample Curve](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/resample_curve.html)
+- [Fillet Curve](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/curve/operations/fillet_curve.html)
+- Next lesson: **L11.8** Instances: lightweight copies with Instance on Points.

@@ -1,0 +1,92 @@
+---
+id: L11.9
+module: M11
+lang: vi
+title: "Rải điểm lên bề mặt: Distribute Points và Scatter"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L11.8]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/point/distribute_points_on_faces.html
+  - modeling/geometry_nodes/generate/scatter_on_surface.html
+  - modeling/geometry_nodes/input/scene/collection_info.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Rải điểm và instance lên mặt mesh bằng **Distribute Points on Faces** và node **Scatter on Surface**, điều khiển mật độ, khoảng cách và vùng rải.
+
+## Xem
+
+<Figure src="images/node-types_GeometryNodeDistributePointsOnFaces.webp" caption="Node Distribute Points on Faces: Points, Normal và Rotation." />
+
+## Hiểu
+
+### Distribute Points on Faces
+
+**Distribute Points on Faces** đặt các **điểm** lên **bề mặt** của mesh (phải có mặt). Attribute của điểm, góc, mặt (kể cả vertex weight, UV) được chuyển sang điểm mới. Node cũng tạo **ID** ổn định cho mỗi điểm (dùng trong Random Value và Instance on Points), nên khi đổi mật độ hoặc biến dạng mesh, các điểm còn lại giữ nguyên giá trị.
+
+- **Distribution Method**: **Random** (nhanh nhất) hoặc **Poisson Disk** (ngẫu nhiên nhưng giữ **khoảng cách tối thiểu** giữa các điểm, trông đều và tự nhiên hơn).
+- **Density**: số điểm trên mỗi **mét vuông**. Ở Poisson Disk còn có **Density Max** và **Distance Min**.
+- **Selection**: chọn mặt tham gia.
+- **Seed**: đổi cách rải.
+- Output **Normal** và **Rotation**: pháp tuyến và góc xoay (Euler) dựng từ pháp tuyến, tiện để **căn instance đứng vuông góc với mặt**. Trục Z của rotation này là tùy ý.
+
+Muốn mật độ thay đổi theo vùng (như thảm cỏ dày ở chỗ này, thưa ở chỗ kia), nhân **Density** với một **field** (như Vertex Weight hoặc Noise).
+
+### Scatter on Surface
+
+**Scatter on Surface** là node gộp mọi bước trên: rải **điểm hoặc instance** lên mesh, với mật độ, ngẫu nhiên và Poisson Disk. Hợp cho cỏ, đá, mảnh vụn trên địa hình.
+
+- **Density Method**: **Density** (điểm trên diện tích) hoặc **Amount** (tổng số điểm cố định).
+- **Distribution Method**: **Random** hoặc **Poisson Disk** (với **Minimum Distance**).
+- **Distribution Mask**: field 0 đến 1 giới hạn vùng rải.
+- **Instancing**: nguồn instance từ **Data-Block** (object, collection) hoặc **Geometry**; **Pick Instance** để chọn ngẫu nhiên từ collection.
+- **Viewport Visibility**: tỷ lệ phần trăm instance hiển thị trong viewport (để viewport nhẹ).
+- **Realize Instances**, **Keep Surface**, **Surface Offset** (đẩy ra theo pháp tuyến).
+- **Seed** và **Instance Seed**.
+
+Cách làm thủ công (Distribute + Instance on Points + Randomize Transforms) cho bạn **kiểm soát từng bước**, còn Scatter on Surface **nhanh** khi đúng ý.
+
+## Làm thử
+
+1. Dựng **Grid** (Size 10, Vertices 30 × 30) ‣ **Set Position** (Offset Z theo Noise như L11.5) cho ra địa hình.
+2. Thêm **Distribute Points on Faces** (Random, Density 5). Nối **Points** ra **Instance on Points**, và **Rotation** ra ô **Rotation** của nó. Dùng **Cone** làm Instance.
+3. Đổi sang **Poisson Disk**, đặt **Distance Min 0.4** và so sánh mức đều.
+4. Thử **Scatter on Surface** thay cho cụm 2 node: chọn **Instancing ‣ Geometry** và nối Cone.
+5. Đặt **Viewport Visibility** 50% để thấy viewport nhẹ đi.
+
+**Tự kiểm tra:** bạn nói được Poisson Disk khác Random chỗ nào và dùng Rotation output để làm gì.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Poisson Disk khác Random ở điểm nào?
+    <Option id="a">Giữ khoảng cách tối thiểu giữa các điểm</Option>
+    <Option id="b">Nhanh hơn Random</Option>
+    <Option id="c">Không dùng được trên mesh</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Density của Distribute Points on Faces tính theo đơn vị nào?
+    <Option id="a">Số điểm mỗi mét</Option>
+    <Option id="b">Số điểm mỗi object</Option>
+    <Option id="c">Số điểm mỗi mét vuông</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Output Rotation dùng để làm gì?
+    <Option id="a">Xoay camera</Option>
+    <Option id="b">Căn instance theo pháp tuyến mặt</Option>
+    <Option id="c">Đổi màu điểm</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Distribute Points on Faces](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html)
+- [Scatter on Surface](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/generate/scatter_on_surface.html)
+- [Collection Info](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/input/scene/collection_info.html)
+- Bài tiếp theo: **L11.10** Biến đổi mesh: Extrude, Scale Elements và Subdivision.

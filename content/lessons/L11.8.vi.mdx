@@ -1,0 +1,103 @@
+---
+id: L11.8
+module: M11
+lang: vi
+title: "Instance: nhân bản nhẹ bằng Instance on Points"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.7]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/instances.html
+  - modeling/geometry_nodes/instances/instance_on_points.html
+  - modeling/geometry_nodes/instances/realize_instances.html
+  - modeling/geometry_nodes/instances/randomize_transforms.html
+  - modeling/geometry_nodes/input/scene/object_info.html
+  - modeling/geometry_nodes/input/scene/collection_info.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **instance** (bản sao nhẹ), dùng **Instance on Points** để đặt một hình lên nhiều điểm, **Randomize Transforms** để tạo biến thể, và biết khi nào cần **Realize Instances**.
+
+## Xem
+
+<Figure src="images/modeling_geometry-nodes_instances-nested.png" caption="Instance lồng nhau: mặt phẳng, quả cầu và các nón chỉ lưu ba mesh duy nhất." />
+
+## Hiểu
+
+### Instance là gì
+
+**Instance** cho phép **nhân bản hình học và lưu trong object mà không nhân đôi dữ liệu**. Mỗi instance chỉ nhớ **hình gốc nào** và **biến đổi** (vị trí, xoay, scale) so với hình gốc. Vì vậy 1.000 cái cây instance chỉ tốn bộ nhớ của **một** cây, và render engine như Cycles xử lý rất tốt.
+
+Instance có thể tham chiếu **một hình**, **một object** hoặc **một collection**. Instance chứa được cả instance khác (**lồng nhau**), tối đa **tám cấp** để xem trong viewport và render.
+
+### Instance on Points
+
+**Instance on Points** thêm **một tham chiếu hình học vào mỗi điểm** của hình đầu vào. Hoạt động với mọi hình có miền Point (mesh, point cloud, control point của curve). Input chính:
+
+- **Points**: hình có các điểm đặt instance.
+- **Selection**: điểm nào được đặt (đúng) hay bỏ qua (sai).
+- **Instance**: hình đặt lên mỗi điểm.
+- **Pick Instance** + **Instance Index**: chọn **một trong nhiều** instance (thường dùng với **Collection Info**). Mặc định dùng ID điểm, nếu không thì index.
+- **Rotation** và **Scale**: xoay và cỡ cho từng instance.
+
+### Lấy hình để instance
+
+- **Object Info**: lấy hình hoặc transform của một object. Bật **As Instance** nếu muốn instance cả object (kể cả loại không có hình như đèn). Kéo object thả vào editor là có ngay node.
+- **Collection Info**: lấy cả collection. Bật **Separate Children** để mỗi con là một instance riêng, rồi dùng **Pick Instance** để chọn ngẫu nhiên. **Reset Children** bỏ transform của con.
+- Hoặc nối **hình tạo bằng node** (Cube, Cone…) trực tiếp.
+
+### Randomize Transforms
+
+**Randomize Transforms** đặt **dịch chuyển, xoay, scale ngẫu nhiên** lên instance. **Offset**, **Rotation**, **Scale** là mức tối đa. Có **Local Space**, **Scale Axes** (Uniform hoặc Axes), **Flipping** và **Seed**. Dùng cho đá, cỏ, cây để bớt giống nhau.
+
+### Xử lý instance và Realize
+
+Hầu hết node xử lý **từng hình gốc một lần**, không phải từng instance. Ví dụ Subdivision Surface cuối cây chỉ chia **ba mesh** chứ không phải từng bản sao, nên kết quả **giống nhau ở mọi instance**. Muốn mỗi bản khác nhau thì phải **Realize Instances**: chuyển instance thành hình thật.
+
+**Realize Instances** có **Selection**, **Realize All**/**Depth** cho instance lồng nhau. Cái giá là tốn bộ nhớ và chậm hơn nếu nhiều hình phức tạp. Quy tắc: **chỉ realize ở cuối, khi cần**.
+
+## Làm thử
+
+1. Dựng **Grid** (Size 10, Vertices 10 × 10) ‣ **Mesh to Points** hoặc dùng luôn Grid làm điểm. Với Grid, đặt vào ổ **Points** của **Instance on Points**.
+2. Dùng **Cone** (Radius Bottom 0.2, Depth 1) làm **Instance**. Nối kết quả vào Group Output: có 100 nón trên lưới.
+3. Thêm **Random Value** (Float 0.5 đến 1.5) nối vào **Scale** của Instance on Points. Các nón có cỡ khác nhau.
+4. Thay Random Value bằng node **Randomize Transforms** sau Instance on Points và đổi **Seed**.
+5. Mở Spreadsheet, chọn Domain **Instance** để thấy 100 instance.
+6. Thêm **Realize Instances** cuối: Spreadsheet nay báo hàng nghìn đỉnh thật.
+
+**Tự kiểm tra:** bạn nói được vì sao instance nhẹ hơn nhân đôi mesh và khi nào cần Realize.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="c">
+    Node nào đặt một hình lên nhiều điểm bằng instance?
+    <Option id="a">Join Geometry</Option>
+    <Option id="b">Transform Geometry</Option>
+    <Option id="c">Instance on Points</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Realize Instances làm gì?
+    <Option id="a">Biến instance thành hình thật</Option>
+    <Option id="b">Xóa instance</Option>
+    <Option id="c">Đổi màu instance</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Vì sao instance nhẹ?
+    <Option id="a">Chúng không có hình</Option>
+    <Option id="b">Chúng không nhân đôi dữ liệu hình gốc</Option>
+    <Option id="c">Chúng chỉ hiện trong viewport</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Instances](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html)
+- [Instance on Points](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/instance_on_points.html)
+- [Realize Instances](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/realize_instances.html)
+- [Randomize Transforms](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances/randomize_transforms.html)
+- Bài tiếp theo: **L11.9** Rải điểm lên bề mặt: Distribute Points và Scatter.

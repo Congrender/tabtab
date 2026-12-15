@@ -1,0 +1,99 @@
+---
+id: L11.12
+module: M11
+lang: en
+title: "Node groups, modifier inputs, gizmos and node tools"
+blenderVersion: "5.3"
+level: Advanced
+duration: 12 min
+prerequisites: [L11.2]
+tracks: [procedural, modeling]
+shortcuts:
+  - { keys: "Ctrl + G", action: "Make a node group from selected nodes" }
+  - { keys: "Tab", action: "Enter / exit editing a node group" }
+  - { keys: "Alt + G", action: "Ungroup a node group" }
+manualRefs:
+  - modeling/geometry_nodes/group.html
+  - modeling/geometry_nodes/gizmos.html
+  - modeling/geometry_nodes/tools.html
+  - editors/geometry_node.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Pack nodes into a reusable **node group**, expose **inputs** in the modifier panel, know how **Gizmos** control values in the viewport, and turn a node group into a **node-based tool**.
+
+## Watch
+
+<Figure src="images/modeling_geometry-nodes_gizmos_grid-with-gizmo-node.png" caption="A node group with gizmos: each Size field has a gizmo icon to drag in the viewport." />
+
+## Understand
+
+### Node groups
+
+A **Group node** combines a set of nodes into **one node**, exposing only the inputs and outputs you need. Benefits: a tidier graph, reuse, easy sharing.
+
+- Select nodes and press <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> to **make a group**. Press <Kbd>Tab</Kbd> to **enter** and edit it, <Kbd>Tab</Kbd> again to exit. <Kbd>Alt</Kbd> + <Kbd>G</Kbd> ungroups.
+- Inside there are **Group Input** (brings inputs in) and **Group Output** (receives results). You can place **several** Group Input/Output nodes to avoid long links.
+- Edit the input and output sockets in the **Group** tab of the Sidebar: add, rename, data type, default value, min/max.
+- One node group used in many places: edit it once and all uses update.
+
+### Inputs in the Modifier panel
+
+A node group attached directly to a modifier **shows its inputs in the Modifiers tab**, so you can change numbers without opening the node editor. For outputs you can choose a **destination attribute** to write results to. So **designing good inputs** (clear names, sensible defaults, min/max) makes a node group usable as a tool, even by people who do not know nodes.
+
+A Menu Switch also becomes a **dropdown** in the modifier panel and hides settings that are not in use.
+
+### Gizmos
+
+A **gizmo** lets you change an input by **dragging in the viewport** instead of typing a number. Inputs that support gizmos have an extra icon; the gizmo shows when the node is selected, and clicking the icon **pins** it so it is always shown. Built-in nodes do **not** have their own gizmos yet, but you can **build your own** in a node group with the **Linear Gizmo**, **Dial Gizmo** and **Transform Gizmo** nodes. Gizmos often **propagate** through simple math (a double link means success) and up to the modifier.
+
+The tricky part is the two-way dependency: dragging the gizmo changes the value, and a changed value must also move the gizmo, so **the gizmo's position has to depend on the value**.
+
+### Node-based tools
+
+A node group can become a **tool** run from a menu like a regular operator.
+
+- Change the header's **Node Tree Sub-Type** to **Tool**. A node group created in this mode automatically gets **Tool Usage** enabled.
+- Set **Supported Modes & Object Types** (mesh, hair curves, grease pencil, point cloud; Object, Edit, Sculpt Mode…).
+- Inputs added to Group Input show in the **Adjust Last Operation** panel when the tool runs.
+- The tool appears in the viewport's **Non-Assets** menu. To move it to another menu, use it in other files or share it: **Mark as Asset** (right-click the node group name).
+- Note: tools do **not** support inspection features like the Viewer, and mesh **shape keys** are removed when a tool runs.
+
+## Try it
+
+1. Open the L11.9 file (terrain + trees). Select the nodes that **scatter trees** and press <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> to group them, named "Scatter".
+2. Press <Kbd>Tab</Kbd> to enter, open Sidebar ‣ **Group** tab: add inputs **Density** (Float, default 5, Min 0) and **Seed** (Integer).
+3. Connect Group Input ‣ **Density** to Distribute Points and **Seed** to its Seed. Exit with <Kbd>Tab</Kbd>.
+4. Go to the **Modifiers** tab: you see Density and Seed. Drag the values.
+5. Add a third input **Grid Size** (Float) connected to the Grid's **Size**. It also appears in the Modifier panel.
+6. (Optional) Add a second Group Input farther away to keep the graph tidy.
+
+**Self-check:** you change the tree density without opening the node editor.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+G">Which shortcut groups selected nodes into a node group?</Question>
+  <Question kind="choice" answer="b">
+    Where do a modifier node group's inputs appear?
+    <Option id="a">Only in the Spreadsheet</Option>
+    <Option id="b">In the Modifiers tab, editable without the node editor</Option>
+    <Option id="c">In the Render tab</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What do you do to move a node-based tool to another menu or share it?
+    <Option id="a">Apply the modifier</Option>
+    <Option id="b">Rename the object</Option>
+    <Option id="c">Mark as Asset</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Group](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/group.html)
+- [Gizmos](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/gizmos.html)
+- [Node-Based Tools](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/tools.html)
+- [Geometry Node Editor](https://docs.blender.org/manual/en/latest/editors/geometry_node.html)
+- Next lesson: **L11.13** Zones: Repeat, For Each, Simulation, Bake.

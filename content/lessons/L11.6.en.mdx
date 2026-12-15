@@ -1,0 +1,91 @@
+---
+id: L11.6
+module: M11
+lang: en
+title: "Selection: Selection, Delete and Separate Geometry"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L11.5]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/geometry/read/selection.html
+  - modeling/geometry_nodes/geometry/selection/box_selection.html
+  - modeling/geometry_nodes/geometry/operations/delete_geometry.html
+  - modeling/geometry_nodes/geometry/operations/separate_geometry.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use **Selection** to limit a node to part of the geometry, and use **Delete Geometry**, **Separate Geometry** and **Box Selection** to remove or split parts.
+
+## Watch
+
+<Figure src="images/node-types_GeometryNodeDeleteGeometry.webp" caption="The Delete Geometry node: removes the part chosen by a Boolean field." />
+
+## Understand
+
+### Selection: a Boolean field
+
+Many nodes have a **Selection** input that takes a **Boolean field**: **true** means the node **acts** on that element, **false** means skip it. **Selection** is the main way to work on **part** of a geometry, and it also reduces the amount of computation. Such Booleans often come from **Compare**, **Box Selection**, **Random Value (Boolean)**… (L11.5).
+
+There are ready-made selection nodes such as **Box Selection** (elements inside a box with **Center** and **Size**), **Sphere Selection**, **Normal Selection**…
+
+### Delete Geometry
+
+**Delete Geometry** removes the selected part, like Delete in Edit Mode.
+
+- **Domain**: Point, Edge, Face, Spline or Instance (removes a whole instance if selected).
+- **Mode** (mesh only): **All** (vertices, edges, faces), **Only Edges & Faces** (keep vertices), **Only Faces** (delete only faces).
+
+### Separate Geometry
+
+**Separate Geometry** splits the geometry into **two outputs**: **Selection** (the chosen part) and **Inverted** (the rest). Useful to process the two parts differently (say different transforms or colors) and then **Join Geometry** them again. If the domain does not apply to a component (like curves when choosing Face), that component appears in **both** outputs.
+
+### A typical pattern
+
+1. Make a Boolean field with **Compare**: for example Position Z greater than 0.5.
+2. Connect it to **Selection** of **Delete Geometry** ‣ only the low part remains.
+3. Or connect it to **Separate Geometry** ‣ process each half and **Join Geometry** again.
+
+## Try it
+
+1. Build a **UV Sphere** connected to **Group Output**.
+2. Add **Delete Geometry** (Domain **Point**). Add **Box Selection** to Selection (Center 0,0,0.5, Size 3,3,1): the top of the sphere is removed.
+3. Replace it with **Compare** (Position ‣ Separate XYZ ‣ Z **Greater Than** 0.3) into Selection: the top half is removed again, but by a condition.
+4. Try **Mode = Only Faces** to keep the vertices.
+5. Switch to **Separate Geometry**, send **Inverted** through **Transform Geometry** (Translation X = 3), then **Join Geometry** it with **Selection**.
+
+**Self-check:** you can say why **Selection** is both a control tool and a speed-up.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What kind of data does a Selection input take?
+    <Option id="a">An image</Option>
+    <Option id="b">A Boolean field</Option>
+    <Option id="c">A string</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    How many geometry outputs does Separate Geometry give?
+    <Option id="a">Two: Selection and Inverted</Option>
+    <Option id="b">One</Option>
+    <Option id="c">Three</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What does Delete Geometry's Only Faces mode do?
+    <Option id="a">Deletes vertices and edges too</Option>
+    <Option id="b">Deletes the object</Option>
+    <Option id="c">Deletes only the selected faces</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Selection](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/read/selection.html)
+- [Box Selection](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/selection/box_selection.html)
+- [Delete Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/delete_geometry.html)
+- [Separate Geometry](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/operations/separate_geometry.html)
+- Next lesson: **L11.7** Curves: from curve to mesh.

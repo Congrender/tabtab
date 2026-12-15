@@ -1,0 +1,108 @@
+---
+id: L11.5
+module: M11
+lang: vi
+title: "Math, Compare, Map Range và Random Value"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 12 phút
+prerequisites: [L11.4]
+tracks: [procedural, modeling]
+manualRefs:
+  - modeling/geometry_nodes/utilities/math/math.html
+  - modeling/geometry_nodes/utilities/math/compare.html
+  - modeling/geometry_nodes/utilities/math/map_range.html
+  - modeling/geometry_nodes/utilities/random_value.html
+  - modeling/geometry_nodes/utilities/vector/vector_math.html
+  - modeling/geometry_nodes/utilities/switch.html
+  - modeling/geometry_nodes/texture/noise.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng các node toán để tạo **giá trị đổi theo từng phần tử**: **Math**, **Compare**, **Map Range**, **Random Value**, **Noise Texture** và **Switch**.
+
+## Xem
+
+<Figure src="images/node-types_ShaderNodeMapRange.webp" caption="Node Map Range: đổi giá trị từ khoảng này sang khoảng khác." />
+
+## Hiểu
+
+Các node dưới đây đều là **node field** (L11.4): chúng tính cho từng phần tử.
+
+### Math
+
+**Math** làm hơn 40 phép toán trên số: cộng, nhân, lũy thừa, sin/cos, làm tròn, **Snap**, **Wrap**, **Ping-Pong**… Ổ nhập đổi theo phép toán đã chọn. Lượng giác dùng **radian**.
+
+### Vector Math
+
+**Vector Math** làm phép toán trên vector: cộng, trừ, nhân, **Scale**, **Cross Product**, **Dot Product**, **Length**, **Normalize**… Một số phép ra số, một số ra vector. Dùng khi tính hướng hoặc khoảng cách.
+
+### Compare
+
+**Compare** so sánh hai giá trị và ra **Boolean** (đúng/sai). Chọn **Type** dữ liệu và **Operation** (Less Than, Greater Than, Equal…). Với vector có thêm **Mode** như Element-Wise, Length, Dot Product. **Equal** có ngưỡng **Epsilon**. Kết quả Boolean hay nối vào ô **Selection** của node khác (L11.6).
+
+### Map Range
+
+**Map Range** đổi một giá trị từ khoảng **From Min/Max** sang **To Min/Max**. **Interpolation Type**: **Linear**, **Stepped Linear**, **Smooth Step**, **Smoother Step**. Bật **Clamp** để kẹp trong khoảng đích. Rất hay dùng để đổi đầu ra **0 đến 1** của noise sang khoảng cần, như độ cao.
+
+### Random Value
+
+**Random Value** tạo giá trị **ngẫu nhiên kiểu noise trắng** (Float, Integer, Vector, Boolean). Có **Min/Max**, hoặc **Probability** cho Boolean. Hai ổ quan trọng:
+
+- **ID**: quyết định hạt giống cho **từng phần tử**. Mặc định lấy từ attribute `id` của hình nếu có, nếu không thì dùng index.
+- **Seed**: đổi nó để ra bộ giá trị ngẫu nhiên khác.
+
+Muốn **một** giá trị ngẫu nhiên cho cả hình, nối một số cố định (như **Integer**) vào ổ ID. Các giá trị không đảm bảo khác nhau hoàn toàn.
+
+### Noise Texture
+
+**Noise Texture** (đưa từ shader sang) tính noise Perlin theo vị trí. Có **Scale**, **Detail**, **Roughness**, **Distortion**. Khi **Vector** không nối, nó mặc định lấy **Position** của phần tử. Noise ra khoảng 0 đến 1, nên thường qua **Map Range** hoặc **Math** để đổi khoảng.
+
+### Switch
+
+**Switch** chọn một trong hai đầu vào theo một Boolean. Với giá trị thường, chỉ đầu vào được chọn mới bị tính. Với field thì cả hai có thể bị tính. Có thêm **Menu Switch** và **Index Switch** để chọn trong nhiều lựa chọn.
+
+## Làm thử
+
+1. Dựng **Grid** (Size 10 × 10, Vertices 80 × 80) ‣ **Set Position** ‣ Group Output.
+2. Thêm **Noise Texture**, nối **Fac** vào **Map Range** (To Min = 0, To Max = 1.5). Nối kết quả vào **Z** của **Combine XYZ**, rồi vào **Offset** của Set Position. Bạn có địa hình đồi.
+3. Đổi **Scale** của noise để đồi to hơn hoặc nhỏ hơn.
+4. Thử **Smooth Step** trong Map Range và so sánh.
+5. Thêm **Random Value** (Float, Min 0, Max 0.1) và cộng vào độ cao bằng **Math (Add)** để thấy nhiễu từng đỉnh.
+6. Thêm **Compare** (Position Z **Greater Than** 1.0) và nối vào Viewer để thấy chỗ cao hơn 1.
+
+**Tự kiểm tra:** bạn giải thích được vì sao Random Value thay đổi cho từng đỉnh mà Integer nối vào ổ ID thì làm mọi đỉnh nhận cùng giá trị.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Node nào cho kết quả đúng/sai (Boolean) khi so sánh hai giá trị?
+    <Option id="a">Compare</Option>
+    <Option id="b">Map Range</Option>
+    <Option id="c">Join Geometry</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn một giá trị ngẫu nhiên duy nhất cho cả hình thì làm gì?
+    <Option id="a">Đổi Seed liên tục</Option>
+    <Option id="b">Dùng Math Add</Option>
+    <Option id="c">Nối một số cố định vào ổ ID</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Map Range thường dùng để làm gì với noise 0 đến 1?
+    <Option id="a">Gộp hình</Option>
+    <Option id="b">Đổi sang một khoảng giá trị khác như độ cao</Option>
+    <Option id="c">Xóa điểm</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Math](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/math/math.html)
+- [Compare](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/math/compare.html)
+- [Map Range](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/math/map_range.html)
+- [Random Value](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/utilities/random_value.html)
+- [Noise Texture](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/texture/noise.html)
+- Bài tiếp theo: **L11.6** Chọn lọc: Selection, Delete và Separate Geometry.
