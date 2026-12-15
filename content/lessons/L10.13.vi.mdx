@@ -1,0 +1,105 @@
+---
+id: L10.13
+module: M10
+lang: vi
+title: "Dự án: hoạt hình 2D vòng lặp quả bóng nảy"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 35 phút
+prerequisites: [L10.7, L10.8, L10.9]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/introduction.html
+  - grease_pencil/animation/introduction.html
+  - grease_pencil/properties/onion_skinning.html
+  - grease_pencil/modifiers/edit/time_offset.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual và sơ đồ của TabTab."
+---
+
+## Mục tiêu
+
+Làm một **hoạt hình 2D vòng lặp** quả bóng nảy, trong 13 khung hình, bằng Grease Pencil. Bạn dùng lại template **2D Animation**, layer Line/Color, **Onion Skinning**, **Fill** và **Time Offset**.
+
+## Xem
+
+<Figure src="images/tabtab_gp-bouncing-ball.svg" caption="Sơ đồ 7 keyframe của vòng lặp 13 khung: đỉnh, rơi, chạm đất (bẹp), nảy lên và quay lại đỉnh." />
+
+## Hiểu
+
+Hoạt hình bóng nảy là bài tập kinh điển vì nó chứa các nguyên tắc cốt lõi:
+
+- **Spacing**: bóng chậm ở đỉnh và nhanh khi gần đất.
+- **Squash and Stretch**: bóng **dài ra** khi rơi nhanh, **bẹp** khi chạm đất.
+- **Vòng lặp**: khung 13 phải **giống hệt** khung 1 để lặp mượt.
+
+Kế hoạch keyframe (24 fps, khung 1 đến 13):
+
+| Khung | Tư thế |
+|---|---|
+| 1 | Đỉnh |
+| 3 | Rơi (giữa trời) |
+| 5 | Sắp chạm đất, bóng dài ra |
+| 7 | **Chạm đất**, bóng bẹp |
+| 9 | Nảy lên, bóng dài ra |
+| 11 | Lên giữa trời |
+| 13 | Đỉnh, **giống khung 1** |
+
+## Làm thử
+
+### Bước 1: Chuẩn bị
+
+1. Tạo file mới **File ‣ New ‣ 2D Animation**. Đặt **Frame Start = 1**, **End = 13**. Nhìn thẳng từ trước (<Kbd>Numpad 1</Kbd>).
+2. Mở tab Layers, đổi tên layer thành **Net** (nét viền). Thêm layer **Mau** (màu) dưới **Net**. Bật **Autolock Inactive Layers**.
+3. Trong **Material**, tạo hai material: **NetDen** (Stroke đen, tắt Fill) và **MauCam** (Fill cam, tắt Stroke).
+
+### Bước 2: Khung đỉnh (khung 1)
+
+4. Ở khung 1, layer **Net**, material **NetDen**: vẽ vòng tròn bằng công cụ **Circle** ở phía **trên** màn hình. Nhấn <Kbd>Return</Kbd> để chốt.
+5. Qua layer **Mau**, material **MauCam**, dùng **Fill** bấm vào trong vòng tròn.
+6. Vẽ một **đường đất** ngang dưới (layer riêng "Dat" nếu muốn).
+
+### Bước 3: Các khung chính
+
+7. Bật **Onion Skinning** ở layer **Net** và **Mau**, bật **Show Start Frame**.
+8. Đi tới khung 7 (chạm đất): vẽ vòng **bẹp** (Box hoặc Circle kéo dẹt) sát đường đất, và tô bằng Fill.
+9. Khung 3 và 5: vẽ vòng tròn ở giữa trời, càng gần đất bóng càng **dài ra**. Dùng onion skin để căn khoảng cách (xa nhau hơn khi gần đất).
+10. Khung 9 và 11: lặp lại ngược lại khung 5 và 3.
+11. Khung 13: dùng **Duplicate Active Keyframe** từ khung 1 để khung cuối **giống hệt** khung đầu.
+
+### Bước 4: Hoàn thiện
+
+12. Bấm Space xem hoạt hình. Chỉnh khoảng cách giữa các bóng nếu thấy khựng.
+13. Thêm khung **breakdown** bằng công cụ **Interpolate** nếu muốn mượt hơn.
+14. Thử thêm modifier **Noise** nhẹ ở Net để nét "nhún nhảy" kiểu hoạt hình tay.
+15. Tắt Onion Skinning, đặt **End = 12** để vòng lặp không lặp lại khung đầu hai lần, rồi **Render ‣ Render Animation** (<Kbd>Ctrl</Kbd> + <Kbd>F12</Kbd>) ra video hoặc ảnh PNG.
+
+**Tự kiểm tra:** hoạt hình lặp liên tục không giật ở chỗ nối; bóng bẹp ở khung 7 và dài ra khi lao xuống.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Vì sao khung cuối nên giống hệt khung đầu?
+    <Option id="a">Để file nhẹ hơn</Option>
+    <Option id="b">Để vòng lặp nối mượt, không giật</Option>
+    <Option id="c">Để render nhanh hơn</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Bóng nên trông thế nào ở khung chạm đất?
+    <Option id="a">Bẹp (squash)</Option>
+    <Option id="b">Dài ra (stretch)</Option>
+    <Option id="c">Trong suốt</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Tính năng nào giúp căn vị trí bóng so với các khung lân cận?
+    <Option id="a">Mirror</Option>
+    <Option id="b">Fill</Option>
+    <Option id="c">Onion Skinning</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Grease Pencil](https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html), [Animation](https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html)
+- [Onion Skinning](https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html), [Time Offset](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html)
+- Hoàn thành Module 10. Tiếp theo: **Module 11** Geometry Nodes.

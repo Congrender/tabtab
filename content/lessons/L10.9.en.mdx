@@ -1,0 +1,117 @@
+---
+id: L10.9
+module: M10
+lang: en
+title: "Grease Pencil modifiers: Build, Mirror, Noise, Time Offset"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L10.8]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/modifiers/introduction.html
+  - grease_pencil/modifiers/generate/build.html
+  - grease_pencil/modifiers/generate/mirror.html
+  - grease_pencil/modifiers/deform/noise.html
+  - grease_pencil/modifiers/edit/time_offset.html
+  - grease_pencil/modifiers/color/tint.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use Grease Pencil **modifiers** for non-destructive effects: **Build** (strokes appear as if being drawn), **Mirror** (symmetry), **Noise** (jitter) and **Time Offset** (loop, reverse, shift time).
+
+## Watch
+
+<Figure src="images/grease-pencil_modifiers_introduction_interface.png" caption="The Modifiers tab of a Grease Pencil object with a stack of modifiers." />
+
+## Understand
+
+### Grease Pencil modifiers
+
+Like mesh modifiers (Module 4): add them in the **Modifiers** tab (wrench), they run **top to bottom**, and they are **non-destructive** to the original strokes until you **Apply** one. They fall into four groups:
+
+- **Edit**: change stroke data (Time Offset, Weight…).
+- **Generate**: create new strokes (Build, Mirror, Array, Line Art, Outline, Simplify…).
+- **Deform**: distort (Noise, Smooth, Thickness, Offset, Hook, Armature…).
+- **Color**: change color (Tint, Opacity, Hue/Saturation).
+
+Note that **applying** a modifier that is **not first** in the stack ignores the stack order and applies just that one, so move it to the top before applying.
+
+### Build: strokes appear gradually
+
+**Build** makes strokes **appear or disappear** over a frame range, giving the feel of lines being drawn or erased.
+
+<Figure src="images/grease-pencil_modifiers_generate_build_panel.png" caption="The Build modifier." />
+
+- **Mode**: **Sequential** (one stroke at a time), **Concurrent** (several at once), **Additive** (builds only strokes new since the previous keyframe, used with Additive Drawing).
+- **Transition**: **Grow** (drawn gradually), **Shrink** (erased from the end of a stroke), **Vanish** (disappears from the start of a stroke).
+- **Timing**: **Natural Drawing Speed** (the pen speed when you drew), or by number of frames.
+
+### Mirror
+
+**Mirror** creates a **symmetrical** copy across the **X, Y or Z** axis (optionally using an Object as the mirror center). Draw half a face, get a whole one.
+
+<Figure src="images/grease-pencil_modifiers_generate_mirror_panel.png" caption="The Mirror modifier: choose the axis." />
+
+### Noise
+
+**Noise** makes strokes **jitter** slightly, ideal for the hand-drawn "boiling line" look (outlines wobbling from frame to frame). It can affect **Position**, **Strength**, **Thickness** and **UV**, tuned with **Noise Scale** and **Noise Offset**.
+
+### Time Offset
+
+**Time Offset** shifts keyframe timing. It is perfect for **looping** a short drawn cycle (walking, smoke, rain):
+
+- **Mode**: **Regular**, **Reverse**, **Fixed Frame** (shows one fixed frame, good for swapping mouth shapes), **Ping Pong** (forward then back), **Chain** (combine modes).
+- **Repeat**: number of cycles.
+- **Frame Offset**, **Scale** (playback speed), **Keep Loop** (moves the end frame to the start so the loop closes), **Custom Range**.
+
+Duplicate the object and give each copy a different Time Offset so they run **out of phase** and look natural.
+
+### A few more modifiers
+
+- **Tint**: colors strokes and fills, with a **Factor**.
+- **Outline**: adds an outline around the shape.
+- **Thickness**: changes thickness in bulk.
+
+<Figure src="images/grease-pencil_modifiers_color_tint_factor-05.png" caption="Tint with Factor 0.5." />
+
+## Try it
+
+1. From the L10.7 animation, open the **Modifiers** tab. Add **Build** (Generate), choose **Sequential** + **Grow** and watch strokes appear during playback.
+2. Add **Mirror** on X and draw half a shape: the other half appears. Remove or disable Mirror when done.
+3. Add **Noise** (Deform) with a small Noise Scale and Position on: strokes shake slightly.
+4. Add **Time Offset** in **Ping Pong** mode and set **Repeat** to a few cycles.
+5. Drag to reorder modifiers and see the result change.
+
+**Self-check:** you can explain why Time Offset + Keep Loop makes a short cycle loop smoothly.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Which modifier makes strokes appear as if being drawn?
+    <Option id="a">Build (Grow)</Option>
+    <Option id="b">Mirror</Option>
+    <Option id="c">Tint</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which Time Offset mode shows one fixed frame, good for swapping mouth shapes?
+    <Option id="a">Reverse</Option>
+    <Option id="b">Ping Pong</Option>
+    <Option id="c">Fixed Frame</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    In what order does the modifier stack run?
+    <Option id="a">Bottom to top</Option>
+    <Option id="b">Top to bottom</Option>
+    <Option id="c">Random</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Modifiers](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/introduction.html), [Build](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/build.html), [Mirror](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/mirror.html)
+- [Noise](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/deform/noise.html), [Time Offset](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/edit/time_offset.html), [Tint](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/color/tint.html)
+- Next lesson: **L10.10** Line Art: turning 3D objects into drawn lines.

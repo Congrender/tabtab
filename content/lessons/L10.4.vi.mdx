@@ -1,0 +1,111 @@
+---
+id: L10.4
+module: M10
+lang: vi
+title: "Material và Fill: tô màu nét và vùng kín"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L10.3]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Ctrl", action: "Khi dùng Fill: đảo hướng (Normal/Inverted)" }
+  - { keys: "U", action: "Mở menu Material trong viewport" }
+manualRefs:
+  - grease_pencil/materials/introduction.html
+  - grease_pencil/materials/properties.html
+  - grease_pencil/modes/draw/tools/fill.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **material của Grease Pencil** (khác material shader 3D), tạo material riêng cho **nét** và **vùng tô**, rồi dùng công cụ **Fill** để tô màu các vùng kín.
+
+## Xem
+
+<Figure src="images/grease-pencil_materials_introduction_sample.png" caption="Mỗi nét có một material: màu nét (Stroke) và màu tô (Fill) tách riêng." />
+
+## Hiểu
+
+### Material của Grease Pencil
+
+Grease Pencil **không** dùng node shader. Mỗi nét gắn với **một material**, và material này có **hai thành phần độc lập**, bật/tắt bằng hộp kiểm ở tiêu đề mỗi bảng:
+
+- **Stroke**: cách vẽ **đường nét**.
+- **Fill**: cách tô **vùng bên trong** nét (nét phải khép kín mới thấy rõ).
+
+Các material nằm trong **material slot** của object, ở tab Material. Bấm <Kbd>U</Kbd> trong viewport để chọn nhanh material.
+
+<Figure src="images/grease-pencil_materials_introduction_slots-panel.png" caption="Danh sách material slot. Bên phải mỗi slot có các nút ẩn, khóa và hiện trong ghost." />
+
+Mỗi slot có công tắc **Show in Ghosts** (hiện trong onion skin), **Hide** (ẩn) và **Lock** (khóa, không sửa được nét dùng material đó). Menu **Specials** chứa các lệnh dọn slot.
+
+### Stroke
+
+<Figure src="images/grease-pencil_materials_properties_panel.png" caption="Bảng thuộc tính material: Stroke và Fill." />
+
+- **Line Type**: **Line** (đường liền), **Dots** (chấm) hoặc **Squares** (ô vuông).
+- **Style**: **Solid** (màu đặc) hoặc **Texture** (dùng ảnh).
+- **Base Color**: màu nét.
+- **Holdout**: biến nét thành vùng "đục lỗ" (không hiển thị, dùng để cắt nền).
+- **Self Overlap**: cho phép nét tự chồng lên chính nó.
+
+### Fill
+
+- **Style**: **Solid**, **Gradient** (chuyển màu **Linear** hoặc **Radial**) hoặc **Texture**.
+- **Base Color** (và màu thứ hai với Gradient).
+
+<Figure src="images/grease-pencil_materials_properties_fill-gradient.png" caption="Fill kiểu Gradient: chuyển giữa hai màu." />
+
+### Công cụ Fill (tô vùng kín)
+
+Công cụ **Fill** tô nhanh một vùng bao bởi nét. **Chỉ tô được vùng kín**, nên nếu thấy màu "tràn" hoặc không tô được, hãy kiểm tra xem nét có hở không.
+
+1. Chọn material có bật thành phần **Fill**.
+2. Chọn công cụ **Fill**, bấm vào bên trong vùng kín.
+3. Giữ <Kbd>Ctrl</Kbd> để đổi **Direction** (Normal / Inverted), tức tô vùng ngoài thay vì trong.
+
+Các thiết lập đáng biết:
+
+- **Fill Solver**: **Delaunay** (dựa theo hình học nét) hoặc **Pixel** (tô tràn theo điểm ảnh, có **Precision**, **Dilate/Contract**, **Thickness**).
+- **Boundary**: chọn những gì tính là đường biên: **All**, **Strokes**, hoặc **Edit Lines**.
+- **Layers**: tô dựa trên layer nào (**Visible**, **Active**, **Above/Below**…).
+- **Size** và **Size Unit**: kích thước vùng tìm biên.
+
+<Figure src="images/grease-pencil_modes_draw_tools_fill_example-01.png" caption="Fill tô một vùng khép kín bởi các nét." />
+
+## Làm thử
+
+1. Tạo object Grease Pencil, mở tab **Material**. Tạo material mới, đặt tên "Net" và bật **Stroke**, tắt **Fill**. Chọn **Base Color** đen.
+2. Thêm material thứ hai "To" bật **Fill**, chọn màu cam.
+3. Chọn material "Net", vẽ một hình khép kín bằng công cụ **Circle** hoặc **Box**.
+4. Chọn material "To", dùng công cụ **Fill** bấm vào trong hình để tô.
+5. Thử đổi **Fill Style** sang **Gradient** để thấy chuyển màu. Rồi đổi **Fill Solver** giữa Delaunay và Pixel.
+6. Cố tình để hở một nét, thử Fill để thấy khi nào không tô được.
+
+**Tự kiểm tra:** bạn nói được tại sao một hình có nét nhưng "không có màu bên trong" (chưa bật Fill hoặc chưa tô).
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="U">Phím nào mở menu chọn Material nhanh trong viewport?</Question>
+  <Question kind="choice" answer="b">
+    Material của Grease Pencil gồm những thành phần nào?
+    <Option id="a">Node shader như vật thể 3D</Option>
+    <Option id="b">Stroke và Fill, độc lập nhau</Option>
+    <Option id="c">Chỉ màu nét</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Công cụ Fill chỉ tô được vùng như thế nào?
+    <Option id="a">Bất kỳ vùng nào</Option>
+    <Option id="b">Vùng nằm ngoài khung camera</Option>
+    <Option id="c">Vùng kín được bao bởi nét</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Materials](https://docs.blender.org/manual/en/latest/grease_pencil/materials/introduction.html), [Properties](https://docs.blender.org/manual/en/latest/grease_pencil/materials/properties.html)
+- [Fill tool](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/fill.html)
+- Bài tiếp theo: **L10.5** Layer và Mask: tổ chức bản vẽ.

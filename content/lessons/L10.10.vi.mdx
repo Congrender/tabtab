@@ -1,0 +1,101 @@
+---
+id: L10.10
+module: M10
+lang: vi
+title: "Line Art: biến vật thể 3D thành nét vẽ"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L10.9]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/modifiers/generate/line_art.html
+  - grease_pencil/primitives.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng modifier **Line Art** để tự động sinh **nét viền kiểu vẽ tay** từ vật thể 3D, chọn **nguồn** (Scene, Collection, Object), chọn **loại cạnh** cần vẽ, và chỉnh độ dày, màu của nét.
+
+## Xem
+
+<Figure src="images/grease-pencil_modifiers_generate_line-art_panel.png" caption="Bảng modifier Line Art." />
+
+## Hiểu
+
+### Line Art làm gì
+
+**Line Art** nhìn cảnh 3D **qua camera** và tạo ra các **nét Grease Pencil** dọc theo cạnh và đường viền của vật thể. Kết quả là nét thật (sửa được, tô được, đưa vào hoạt hình 2D), không phải ảnh render. Hợp để làm phong cách **hoạt hình 2D / manga** từ mô hình 3D.
+
+Điều kiện: scene phải có **camera đang hoạt động**. Nét chỉ sinh ở phần **camera nhìn thấy**.
+
+### Cách thêm nhanh
+
+Add ‣ **Grease Pencil** có ba primitive Line Art: **Scene Line Art**, **Collection Line Art**, **Object Line Art**. Mỗi cái tạo sẵn object Grease Pencil kèm modifier Line Art đã cấu hình. Bạn cũng có thể thêm modifier **Line Art** (nhóm Generate) vào một object Grease Pencil bất kỳ.
+
+### Các thiết lập chính
+
+- **Source Type**:
+  - **Scene**: dùng mọi vật thể hiển thị.
+  - **Collection**: chỉ vật thể trong một collection.
+  - **Object**: chỉ một object (Mesh, Text, Curve…).
+- **Layer** và **Material**: layer Grease Pencil và material dùng cho nét sinh ra. Muốn nét đen thì tạo material nét đen.
+- **Line Radius** và **Opacity**: độ dày và độ đậm của nét.
+- **Fill Strokes**: tạo hình **tô đặc** thay vì chỉ viền.
+
+### Edge Types: vẽ những cạnh nào
+
+Chọn loại cạnh bạn muốn Line Art tạo nét:
+
+- **Contour**: đường viền chia mặt hướng camera và mặt quay lưng. Có thể lấy chỉ **Silhouette** (viền ngoài cả cụm) hoặc **Individual Silhouette** (viền từng object).
+- **Crease**: nơi góc giữa hai mặt đủ nhỏ, ngưỡng **Crease Threshold**.
+- **Intersections**: nơi các mặt cắt nhau.
+- **Material Borders**: biên giữa hai vùng khác material.
+- **Edge Marks**: cạnh bạn đã đánh dấu Freestyle (xem L10.12).
+- **Loose**: cạnh không thuộc mặt nào.
+- **Light Contour** và **Cast Shadow**: đường chia sáng/tối và bóng đổ, tính từ một object đèn tham chiếu.
+
+### Lưu ý hiệu năng
+
+Mỗi modifier Line Art tự tính lại toàn bộ che khuất. Dùng **nhiều** Line Art trong cùng một cảnh sẽ **chậm đáng kể**. Hãy dùng ít modifier, hoặc bật **Use Cache** cho các modifier phía sau (một số thiết lập sẽ không còn dùng được).
+
+## Làm thử
+
+1. Xóa mọi thứ, thêm **Suzanne** (Add ‣ Mesh ‣ Monkey) và một camera nhìn vào nó (<Kbd>Ctrl</Kbd> + <Kbd>Numpad 0</Kbd> để đặt camera theo khung nhìn).
+2. Thêm **Add ‣ Grease Pencil ‣ Object Line Art**, chọn Suzanne làm nguồn.
+3. Chuyển sang tab **Modifiers**, thấy Line Art đã được tạo sẵn. Thử đổi **Line Radius**.
+4. Bật/tắt từng **Edge Type** (Contour, Crease, Intersections) và quan sát nét thay đổi.
+5. Đổi **Source Type** sang **Scene** rồi đưa thêm một khối khác vào cảnh.
+6. Bật **Fill Strokes** để thấy hình tô đặc.
+
+**Tự kiểm tra:** bạn giải thích được vì sao scene không có camera thì Line Art không hiện nét.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Line Art cần gì để hiện được nét?
+    <Option id="a">Một ánh sáng Sun</Option>
+    <Option id="b">Camera đang hoạt động trong scene</Option>
+    <Option id="c">Một texture</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Edge type nào cho đường viền chia mặt hướng camera và mặt quay lưng?
+    <Option id="a">Contour</Option>
+    <Option id="b">Loose</Option>
+    <Option id="c">Material Borders</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Vì sao dùng nhiều modifier Line Art làm máy chậm?
+    <Option id="a">Chúng bắt buộc render bằng Cycles</Option>
+    <Option id="b">Chúng tạo ảnh 8K</Option>
+    <Option id="c">Mỗi modifier tính lại toàn bộ che khuất</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Line Art modifier](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html)
+- [Grease Pencil primitives](https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html)
+- Bài tiếp theo: **L10.11** Visual Effects: Blur, Glow, Shadow, Rim.

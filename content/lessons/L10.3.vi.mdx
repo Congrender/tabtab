@@ -1,0 +1,115 @@
+---
+id: L10.3
+module: M10
+lang: vi
+title: "Công cụ hình học: Line, Arc, Circle, Box, Curve và Erase"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L10.2]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift", action: "Khi kéo Line: khóa ngang/dọc/45°. Với Arc: thành cung hoàn hảo" }
+  - { keys: "Alt", action: "Vẽ hình từ tâm ra" }
+  - { keys: "Numpad + / Numpad −", action: "Tăng / giảm số điểm của hình" }
+  - { keys: "Return", action: "Xác nhận hình" }
+  - { keys: "Esc", action: "Hủy hình" }
+manualRefs:
+  - grease_pencil/modes/draw/tools/line.html
+  - grease_pencil/modes/draw/tools/arc.html
+  - grease_pencil/modes/draw/tools/circle.html
+  - grease_pencil/modes/draw/tools/box.html
+  - grease_pencil/modes/draw/tools/polyline.html
+  - grease_pencil/modes/draw/tools/curve.html
+  - grease_pencil/modes/draw/tools/erase.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng các công cụ vẽ hình **Line, Arc, Circle, Box, Polyline, Curve** để tạo nét gọn và chính xác, chỉnh hình bằng các **manipulator** trước khi chốt, và dùng công cụ **Erase** với ba chế độ xóa.
+
+## Xem
+
+<Figure src="images/grease-pencil_modes_draw_tools_line_example-01.png" caption="Công cụ Line: kéo từ điểm đầu tới điểm cuối, nét thẳng được tạo ra." />
+
+## Hiểu
+
+### Các công cụ hình học
+
+Vẽ tay rất tự nhiên nhưng khó ra đường thẳng hay vòng tròn đẹp. Vì vậy Draw Mode có sẵn các công cụ hình, nằm cùng nhóm trên thanh công cụ:
+
+- **Line**: đoạn thẳng.
+- **Arc**: cung tròn.
+- **Circle**: hình tròn / ellipse.
+- **Box**: hình chữ nhật.
+- **Polyline**: đường gấp khúc, bấm từng điểm.
+- **Curve**: đường cong kiểu Bézier.
+
+### Cách dùng chung
+
+1. Chọn công cụ trên thanh công cụ.
+2. **Kéo** <Kbd>LMB</Kbd> từ điểm đầu tới điểm cuối rồi thả.
+3. Hình hiện ra cùng các **manipulator** (điểm điều khiển màu vàng/xanh lơ). Kéo chúng để chỉnh hình.
+4. Bấm <Kbd>Return</Kbd> (hoặc <Kbd>MMB</Kbd>) để **chốt**. <Kbd>Esc</Kbd> hoặc <Kbd>RMB</Kbd> để **hủy**.
+
+Trong lúc hình còn "mở", **Numpad +** và **Numpad −** (hoặc lăn **wheel**) đổi số điểm, <Kbd>F</Kbd> đổi độ dày, <Kbd>Shift</Kbd> + <Kbd>F</Kbd> đổi độ đậm.
+
+### Phím phụ của từng công cụ
+
+- **Line**: giữ <Kbd>Shift</Kbd> để khóa góc ngang, dọc hoặc 45°. Giữ <Kbd>Alt</Kbd> để vẽ từ tâm. Bấm <Kbd>E</Kbd> để nối dài (extrude) điểm cuối.
+- **Arc**: có **một** manipulator xanh lơ điều khiển độ cong. <Kbd>Shift</Kbd> cho cung hoàn hảo, <Kbd>Alt</Kbd> vẽ từ tâm, <Kbd>M</Kbd> lật chiều cung.
+- **Curve**: có **hai** manipulator xanh lơ như tay cầm Bézier. Giữ <Kbd>Shift</Kbd> để chỉ còn một manipulator.
+
+<Figure src="images/grease-pencil_modes_draw_tools_curve_example-01.png" caption="Công cụ Curve: hai manipulator xanh lơ uốn đường cong." />
+
+### Thiết lập trong Tool Settings
+
+- **Subdivisions**: số điểm chia trên hình. Nhiều điểm thì mượt hơn.
+- **Thickness Profile**: bật **Use Curve** để vẽ đường cong độ dày dọc nét (đầu nét nhọn, giữa nét dày…).
+
+### Erase: xóa nét
+
+Công cụ **Erase** xóa phần nét bạn lướt qua. Có ba **chế độ**:
+
+- **Dissolve**: xóa từng đoạn nhỏ dưới brush, có kiểu **Soft** (mềm, mờ dần) hoặc **Hard**.
+- **Point**: xóa từng **điểm**.
+- **Stroke**: xóa **cả nét** bị chạm.
+
+<Figure src="images/grease-pencil_modes_draw_tools_erase_soft-01.png" caption="Erase kiểu Dissolve Soft: nét bị xóa mờ dần quanh brush." />
+
+Brush Erase cũng lấy từ **Asset Shelf** như brush Draw.
+
+## Làm thử
+
+1. Ở Draw Mode, chọn **Line**, kéo một đoạn thẳng. Thử giữ <Kbd>Shift</Kbd> để ra đoạn ngang chuẩn, bấm <Kbd>Return</Kbd> chốt.
+2. Chọn **Box**, vẽ chữ nhật. Thử <Kbd>Alt</Kbd> để vẽ từ tâm.
+3. Chọn **Circle**, vẽ một vòng tròn. Dùng **Numpad +/−** thấy số điểm đổi.
+4. Chọn **Arc**, kéo rồi kéo manipulator xanh lơ để uốn cung. Bấm <Kbd>M</Kbd> lật chiều. Sau đó thử **Curve** với hai manipulator.
+5. Chọn **Erase**. Thử lần lượt **Dissolve**, **Point**, **Stroke** trên cùng một nét để thấy khác biệt.
+
+**Tự kiểm tra:** bạn vẽ được một ngôi nhà đơn giản (box + đường gấp khúc) chỉ bằng công cụ hình, không vẽ tay.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Return">Phím nào chốt một hình đang hiện manipulator?</Question>
+  <Question kind="choice" answer="c">
+    Chế độ Erase nào xóa cả nét bị chạm?
+    <Option id="a">Dissolve</Option>
+    <Option id="b">Point</Option>
+    <Option id="c">Stroke</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Công cụ Line, giữ Shift khi kéo để làm gì?
+    <Option id="a">Khóa góc ngang, dọc hoặc 45°</Option>
+    <Option id="b">Vẽ từ tâm</Option>
+    <Option id="c">Lật chiều</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Line](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/line.html), [Arc](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/arc.html), [Circle](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/circle.html), [Box](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/box.html)
+- [Polyline](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/polyline.html), [Curve](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/curve.html), [Erase](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/erase.html)
+- Bài tiếp theo: **L10.4** Material và Fill: tô màu nét và vùng kín.

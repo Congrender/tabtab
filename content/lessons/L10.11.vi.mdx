@@ -1,0 +1,113 @@
+---
+id: L10.11
+module: M10
+lang: vi
+title: "Visual Effects: Blur, Glow, Shadow, Rim"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L10.10]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/visual_effects/introduction.html
+  - grease_pencil/visual_effects/blur.html
+  - grease_pencil/visual_effects/glow.html
+  - grease_pencil/visual_effects/shadow.html
+  - grease_pencil/visual_effects/rim.html
+  - grease_pencil/visual_effects/pixelate.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Thêm hiệu ứng thời gian thực lên bản vẽ bằng **Visual Effects** (**Blur, Glow, Shadow, Rim**) và biết khi nào nên dùng chúng thay vì Compositor.
+
+## Xem
+
+<Figure src="images/grease-pencil_visual-effects_introduction_interface.png" caption="Tab Visual Effects: giao diện giống modifier." />
+
+## Hiểu
+
+### Visual Effects là gì
+
+Tab **Visual Effects** (Properties) có các hiệu ứng **thời gian thực** cho object Grease Pencil. Chúng coi cả object như **một bức ảnh**, nên:
+
+- Tác động lên **toàn bộ object**, không giới hạn theo layer, material hay vertex group như modifier.
+- **Không thể Apply** vào dữ liệu.
+
+Chúng hợp để xem nhanh trong viewport. Có thể dùng cho render cuối, nhưng nếu cần chính xác hơn thì dùng **Compositor** (Module 6).
+
+### Blur
+
+Làm **mờ Gaussian**. Chỉnh **Samples** (số mẫu, 0 là tắt), **Size X/Y** (độ mờ theo pixel) và **Rotation**. Bật **Use Depth of Field** để dùng khoảng lấy nét của camera (chỉ hiện trong camera view).
+
+<Figure src="images/grease-pencil_visual-effects_blur_factor-50.png" caption="Blur với Size 50, 50." />
+
+### Glow
+
+Thêm **vầng sáng** quanh vật.
+
+- **Mode**: **Luminance** (sáng theo độ sáng cả vật) hoặc **Color** (chỉ một màu chọn trước).
+- **Threshold**: giới hạn màu bị ảnh hưởng.
+- **Glow Color**, **Blend Mode**, **Opacity**, **Size X/Y**, **Samples**.
+- **Glow Under**: chỉ phát sáng vào vùng trong suốt (alpha).
+
+<Figure src="images/grease-pencil_visual-effects_glow_luminance.png" caption="Glow ở chế độ Luminance." />
+
+### Shadow
+
+Tạo **bóng đổ giả**: bản bóng đen của vật được dịch sang một bên, đặt phía sau. Chỉnh **Shadow Color**, **Offset X/Y**, **Scale**, **Rotation**, **Blur** để mềm viền, và **Wave Effect** để bóng gợn sóng (như bóng trên nước).
+
+<Figure src="images/grease-pencil_visual-effects_shadow_simple.png" caption="Shadow đơn giản: bóng dịch sang bên." />
+
+### Rim
+
+**Rim** mô phỏng **ánh sáng viền** quanh đường bao vật. Chỉnh **Rim Color**, **Mask Color** (màu giữ nguyên), **Blend Mode**, **Offset X/Y** (lệch bao nhiêu), **Blur**.
+
+<Figure src="images/grease-pencil_visual-effects_rim_blur.png" caption="Rim kèm Blur cho viền sáng mềm." />
+
+### Hiệu ứng khác
+
+Còn có **Pixelate** (đổi hình thành pixel, chỉnh **Size**), **Wave Distortion** (gợn sóng), **Colorize**, **Flip**, **Swirl**.
+
+<Figure src="images/grease-pencil_visual-effects_pixelate_size-20.png" caption="Pixelate với Size 20." />
+
+## Làm thử
+
+1. Chọn object Grease Pencil có hình vẽ, mở tab **Visual Effects**.
+2. Thêm **Rim**: chỉnh **Rim Color** sáng, **Offset** nhẹ, bật **Blur**.
+3. Thêm **Shadow**: đặt **Offset X** dương, **Blur** khoảng 10.
+4. Thêm **Glow** và thử Mode **Luminance**, rồi **Color**.
+5. Đổi thứ tự hiệu ứng và quan sát khác biệt.
+6. Thử **Pixelate** để có kiểu pixel art.
+
+**Tự kiểm tra:** bạn giải thích được vì sao Visual Effects không thể dùng cho riêng một layer.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Visual Effects tác động lên phần nào của object?
+    <Option id="a">Chỉ layer đang chọn</Option>
+    <Option id="b">Toàn bộ object, như một bức ảnh</Option>
+    <Option id="c">Chỉ nét viền</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Hiệu ứng nào tạo bóng đổ giả dịch sang bên?
+    <Option id="a">Shadow</Option>
+    <Option id="b">Glow</Option>
+    <Option id="c">Blur</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Nếu cần kiểm soát hiệu ứng chính xác hơn cho render cuối, nên dùng gì?
+    <Option id="a">Thêm modifier Tint</Option>
+    <Option id="b">Tăng Samples của Blur</Option>
+    <Option id="c">Compositor</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Visual Effects](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/introduction.html), [Blur](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/blur.html), [Glow](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/glow.html)
+- [Shadow](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/shadow.html), [Rim](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/rim.html), [Pixelate](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/pixelate.html)
+- Bài tiếp theo: **L10.12** Freestyle: nét viền khi render 3D.

@@ -1,0 +1,98 @@
+---
+id: L10.5
+module: M10
+lang: en
+title: "Layers and Masks: organizing a drawing"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L10.4]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift + Ctrl + M", action: "Merge Down: merge the layer into the one below" }
+manualRefs:
+  - grease_pencil/properties/layers.html
+  - grease_pencil/properties/strokes.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Split a drawing into **layers** and **groups**, use **Blend Mode** and **Opacity**, and use **Masks** so one layer clips the drawing of another.
+
+## Watch
+
+<Figure src="images/grease-pencil_properties_layers_panel.png" caption="The Layers panel: layer tree, groups and the icons on the right." />
+
+## Understand
+
+### What a layer is
+
+Each stroke belongs to **exactly one layer**. A layer is like a sheet of cel in traditional animation: put the background, character, outlines and shadows on separate sheets so you can edit one without touching the others. Layers are in the **Object Data** tab (Grease Pencil icon) in the **Layers** panel. The **top** layer is drawn **over** the ones below.
+
+Next to the list are **Add Layer** and **Add Group**. A **Group** collects several layers into a collapsible set that can be hidden or given a Blend Mode as a whole.
+
+Icons on the right of each layer:
+
+- **Use Mask**: whether this layer uses masks.
+- **Onion Skinning**: toggles onion skin for the layer (L10.7).
+- **Hide** (eye) and **Lock**.
+
+### Layer settings
+
+- **Blend Mode**: how the layer mixes with what is below (Regular, Add, Multiply…).
+- **Opacity**: transparency of the whole layer.
+- **Lights**: whether the layer receives scene lighting.
+
+The **Specials** menu has handy commands:
+
+- **Duplicate** and **Duplicate Empty Keyframes**.
+- **Autolock Inactive Layers**: automatically locks every layer except the active one so you cannot draw on the wrong layer. Well worth enabling.
+- **Merge Down** (<Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>M</Kbd>): merge into the layer below.
+- **Mask with Layer Above/Below**.
+
+### Masks
+
+The **Masks** panel lets **any layer act as a mask** for another: the masked layer shows only where the mask layer has strokes (or outside it, with the invert option). To use it, enable **Use Masks** on the layer to be clipped, then add mask layers to the list.
+
+<Figure src="images/grease-pencil_properties_masks_example-01.png" caption="Mask example: the masked layer only shows inside the mask layer's area." />
+
+It is very useful to color **without spilling** outside the outline, or to keep a shadow inside a character's body.
+
+### Stroke depth order
+
+In **Strokes** in the Object Data tab, **Depth Order** decides how depth is sorted: **2D Layers** (keep layer order, ideal for 2D animation) or **3D Location** (by true position in space).
+
+## Try it
+
+1. On a Grease Pencil object, create layers "Background", "Lines", "Color". Drag to order them (Color below Lines).
+2. Enable **Autolock Inactive Layers**. Select each layer and draw to see the others lock.
+3. Draw a circle on "Lines" and color it on "Color" with Fill.
+4. Set "Color" **Opacity** to 50%, then try **Blend Mode** Multiply.
+5. Create a **Group**, drag two layers into it and try hiding the whole group.
+6. Try **Merge Down**, then undo (<Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>).
+
+**Self-check:** you can explain why outlines and fills are best on separate layers.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+Ctrl+M">What is the shortcut for Merge Down?</Question>
+  <Question kind="choice" answer="a">
+    How many layers does each stroke belong to?
+    <Option id="a">Exactly one layer</Option>
+    <Option id="b">Several layers at once</Option>
+    <Option id="c">None</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    What does Autolock Inactive Layers do?
+    <Option id="a">Deletes empty layers</Option>
+    <Option id="b">Locks non-active layers so you cannot draw on the wrong one</Option>
+    <Option id="c">Merges layers automatically</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Layers](https://docs.blender.org/manual/en/latest/grease_pencil/properties/layers.html), [Strokes](https://docs.blender.org/manual/en/latest/grease_pencil/properties/strokes.html)
+- Next lesson: **L10.6** Edit Mode, Sculpt Mode and Trace Image.

@@ -1,0 +1,101 @@
+---
+id: L10.10
+module: M10
+lang: en
+title: "Line Art: turning 3D objects into drawn lines"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 12 min
+prerequisites: [L10.9]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/modifiers/generate/line_art.html
+  - grease_pencil/primitives.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Use the **Line Art** modifier to automatically generate **hand-drawn style outlines** from 3D objects, pick the **source** (Scene, Collection, Object), choose which **edge types** to draw, and set line thickness and color.
+
+## Watch
+
+<Figure src="images/grease-pencil_modifiers_generate_line-art_panel.png" caption="The Line Art modifier panel." />
+
+## Understand
+
+### What Line Art does
+
+**Line Art** looks at the 3D scene **through the camera** and creates **Grease Pencil strokes** along the edges and outlines of objects. The result is real strokes (editable, fillable, usable in 2D animation), not a render image. It is great for **2D animation / manga** looks from 3D models.
+
+Requirement: the scene needs an **active camera**. Strokes are only created on parts the **camera can see**.
+
+### Quick setup
+
+Add ‣ **Grease Pencil** offers three Line Art primitives: **Scene Line Art**, **Collection Line Art**, **Object Line Art**. Each creates a Grease Pencil object with a pre-configured Line Art modifier. You can also add the **Line Art** modifier (Generate group) to any Grease Pencil object.
+
+### Main settings
+
+- **Source Type**:
+  - **Scene**: all visible objects.
+  - **Collection**: only objects in one collection.
+  - **Object**: a single object (Mesh, Text, Curve…).
+- **Layer** and **Material**: the Grease Pencil layer and material for the generated strokes. For black lines, create a black stroke material.
+- **Line Radius** and **Opacity**: thickness and opacity of the strokes.
+- **Fill Strokes**: create **solid filled** shapes instead of only outlines.
+
+### Edge Types: which edges to draw
+
+Pick the edge types you want strokes for:
+
+- **Contour**: the line separating camera-facing and back-facing faces. You can take just the **Silhouette** (the outer outline of everything) or **Individual Silhouette** (each object separately).
+- **Crease**: where the angle between faces is small enough, set by **Crease Threshold**.
+- **Intersections**: where faces cut through each other.
+- **Material Borders**: borders between areas of different materials.
+- **Edge Marks**: edges you marked for Freestyle (see L10.12).
+- **Loose**: edges that belong to no face.
+- **Light Contour** and **Cast Shadow**: light/shadow dividing lines and cast shadows, computed from a reference light object.
+
+### Performance note
+
+Each Line Art modifier recomputes all occlusion itself. Using **several** Line Art modifiers in one scene is **noticeably slower**. Use few modifiers, or enable **Use Cache** on the later ones (some settings then become unavailable).
+
+## Try it
+
+1. Clear the scene, add **Suzanne** (Add ‣ Mesh ‣ Monkey) and a camera aimed at it (<Kbd>Ctrl</Kbd> + <Kbd>Numpad 0</Kbd> to set the camera from your view).
+2. Add **Add ‣ Grease Pencil ‣ Object Line Art** and choose Suzanne as the source.
+3. Go to the **Modifiers** tab and see the ready-made Line Art. Try changing **Line Radius**.
+4. Toggle each **Edge Type** (Contour, Crease, Intersections) and watch the lines change.
+5. Change **Source Type** to **Scene** and add another shape to the scene.
+6. Enable **Fill Strokes** to see solid shapes.
+
+**Self-check:** you can explain why Line Art shows nothing when the scene has no camera.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What does Line Art need to produce strokes?
+    <Option id="a">A Sun light</Option>
+    <Option id="b">An active camera in the scene</Option>
+    <Option id="c">A texture</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which edge type gives the line between camera-facing and back-facing faces?
+    <Option id="a">Contour</Option>
+    <Option id="b">Loose</Option>
+    <Option id="c">Material Borders</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Why do many Line Art modifiers slow things down?
+    <Option id="a">They force Cycles rendering</Option>
+    <Option id="b">They create 8K images</Option>
+    <Option id="c">Each modifier recomputes all occlusion</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Line Art modifier](https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html)
+- [Grease Pencil primitives](https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html)
+- Next lesson: **L10.11** Visual Effects: Blur, Glow, Shadow, Rim.

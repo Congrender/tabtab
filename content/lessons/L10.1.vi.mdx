@@ -1,0 +1,106 @@
+---
+id: L10.1
+module: M10
+lang: vi
+title: "Grease Pencil là gì: vẽ 2D trong không gian 3D"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L2.3]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift + A", action: "Object Mode: Add ‣ Grease Pencil (Blank, Stroke, Monkey, Line Art…)" }
+  - { keys: "Tab", action: "Vào/ra Edit Mode của Grease Pencil" }
+manualRefs:
+  - grease_pencil/introduction.html
+  - grease_pencil/structure.html
+  - grease_pencil/primitives.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **Grease Pencil** là gì, nó khác mesh ở đâu, gồm **điểm, đường chỉnh sửa và nét vẽ**, và biết cách tạo object Grease Pencil đầu tiên từ **Add** hoặc từ template **2D Animation**.
+
+## Xem
+
+<Figure src="images/grease-pencil_introduction_example.png" caption="Một bức minh họa vẽ bằng Grease Pencil, đặt ngay trong không gian 3D của Blender." />
+
+## Hiểu
+
+### Grease Pencil là một loại object
+
+**Grease Pencil** nhận nét vẽ từ chuột hoặc bút cảm ứng lực và đặt vào **không gian 3D** dưới dạng một tập hợp **điểm**, gọi là **stroke** (nét vẽ). Nó dùng để làm **hoạt hình 2D truyền thống**, **cut-out**, motion graphics, hoặc **storyboard**, và trộn được với cảnh 3D.
+
+Quy trình chung:
+
+1. Nét mới được vẽ ở **Draw Mode**. Muốn vẽ, object cần một **keyframe** trên timeline (L10.7).
+2. Nét đã vẽ được chỉnh ở **Edit Mode** và **Sculpt Mode**.
+3. Cuối cùng bạn thêm **material**, **modifier**, ánh sáng và **hiệu ứng hình ảnh**.
+
+Grease Pencil đọc được **độ ép của bút** từ bảng vẽ (graphics tablet).
+
+<Callout type="note" title="Ghi chú 5.2 LTS">
+Grease Pencil được viết lại từ Blender 4.3, nên 5.2 LTS và 5.3 giống nhau ở phần này. Hướng dẫn cũ trước 4.3 dùng giao diện khác (nhiều tên gọi và bảng đã đổi), hãy cẩn thận khi làm theo.
+</Callout>
+
+### Cấu trúc: điểm, đường chỉnh sửa, nét
+
+<Figure src="images/grease-pencil_structure_example.png" caption="Cấu trúc Grease Pencil: Point, Edit Line và Stroke." />
+
+- **Point (điểm)**: phần tử chính khi chỉnh sửa, ứng với một điểm trong không gian 3D. Mỗi điểm lưu **vị trí, độ dày, độ trong suốt (alpha), weight** và xoay UV cho texture. Point của Grease Pencil tương đương **vertex** của mesh.
+- **Edit Line**: đường **thẳng** nối các điểm, thấy ở Edit Mode hoặc wireframe. Nó không hiện khi render.
+- **Stroke**: ảnh được **render** từ các điểm và đường nối, với một **material** Grease Pencil. Material gắn ở **mức stroke** (L10.4).
+
+### Tạo object Grease Pencil
+
+**Cách 1: thêm vào cảnh có sẵn.** Ở Object Mode: <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Grease Pencil**:
+
+<Figure src="images/grease-pencil_primitives_all.png" caption="Các primitive Grease Pencil: Stroke (một nét mẫu) và Monkey (khỉ Suzanne 2D)." />
+
+- **Blank**: object trống, chưa có nét.
+- **Stroke**: có một nét mẫu để tham chiếu.
+- **Monkey**: đầu khỉ Suzanne 2D, rất tiện để thử nghiệm.
+- **Scene / Collection / Object Line Art**: tạo sẵn object với **Line Art modifier** cho cảnh, collection hoặc object đang chọn (L10.10).
+
+**Cách 2: template.** **File ‣ New ‣ 2D Animation** mở file mới đã cấu hình sẵn cho vẽ 2D:
+
+- Workspace mặc định là **2D Animation**.
+- Nền World màu **trắng**, color management View là **Standard**.
+- Mặt phẳng vẽ là **Front (X-Z)**.
+- Có sẵn layer **Line** và **Fill** cùng vài material nét.
+- Timeline **tự tạo keyframe** khi bạn vẽ trên khung trống.
+
+## Làm thử
+
+1. Mở Blender, **File ‣ New ‣ 2D Animation**. Quan sát workspace và các layer trong **Object Data ‣ Layers**.
+2. Thử cách thứ hai: mở **General** (file mới thường), xóa Cube, <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Grease Pencil ‣ Monkey**.
+3. Chọn khỉ, <Kbd>Tab</Kbd> vào **Edit Mode**: thấy các **điểm** và đường nối.
+4. Thêm **Grease Pencil ‣ Stroke**, vào Edit Mode và chọn một điểm, <Kbd>G</Kbd> kéo thử để thấy nét đổi hình.
+5. <Kbd>Tab</Kbd> ra Object Mode, xoay khung nhìn (<Kbd>Numpad 4</Kbd>/<Kbd>Numpad 6</Kbd>): các nét nằm phẳng trong không gian 3D, không phải ảnh dán lên màn hình.
+
+**Tự kiểm tra:** bạn nói được vì sao Grease Pencil không phải mesh, và chỉ ra điểm, đường chỉnh sửa, nét trên một nét vẽ.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Material của Grease Pencil được gắn ở mức nào?
+    <Option id="a">Mức point</Option>
+    <Option id="b">Mức stroke</Option>
+    <Option id="c">Mức layer</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Edit Line trong Grease Pencil là gì?
+    <Option id="a">Đường cong Bézier của stroke</Option>
+    <Option id="b">Viền được render của nét</Option>
+    <Option id="c">Đường thẳng nối các điểm, chỉ thấy khi chỉnh sửa, không hiện khi render</Option>
+  </Question>
+  <Question kind="keys" answer="Shift+A">Ở Object Mode, phím nào mở menu Add để thêm Grease Pencil?</Question>
+</Quiz>
+
+## Tra sâu
+
+- [Grease Pencil: giới thiệu](https://docs.blender.org/manual/en/latest/grease_pencil/introduction.html), [Structure](https://docs.blender.org/manual/en/latest/grease_pencil/structure.html)
+- [Primitives](https://docs.blender.org/manual/en/latest/grease_pencil/primitives.html)
+- Bài tiếp theo: **L10.2** Draw Mode: nét vẽ đầu tiên.

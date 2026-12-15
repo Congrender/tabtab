@@ -1,0 +1,109 @@
+---
+id: L10.2
+module: M10
+lang: en
+title: "Draw Mode: your first strokes"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 10 min
+prerequisites: [L10.1]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "F", action: "Change brush size by dragging the mouse, LMB to confirm" }
+  - { keys: "Shift + F", action: "Change brush strength by dragging the mouse" }
+  - { keys: "[ / ]", action: "Decrease / increase brush size" }
+  - { keys: "Ctrl + Z", action: "Undo the last stroke" }
+manualRefs:
+  - grease_pencil/modes/draw/introduction.html
+  - grease_pencil/modes/draw/stroke_placement.html
+  - grease_pencil/modes/draw/drawing_planes.html
+  - grease_pencil/modes/draw/brushes/draw.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Enter **Draw Mode**, draw freehand strokes with the **Draw brush**, adjust **size** and **strength**, and understand the two settings unique to drawing in 3D space: **Stroke Placement** (where strokes go) and **Drawing Plane** (which plane they lie on).
+
+## Watch
+
+<Figure src="images/grease-pencil_modes_draw_introduction_header-stroke-controls.png" caption="The Draw Mode header: Stroke Placement (Origin) and Drawing Plane (Front X-Z)." />
+
+## Understand
+
+### Draw Mode
+
+**Draw Mode** is the **only** mode that creates new strokes. Pick it from the viewport header's mode selector. The toolbar changes to drawing tools, and a **circle in the active material's color** follows the cursor. You choose a tool, then draw. The most common is **Draw** (freehand). There are also shape tools (L10.3), area fill (L10.4) and erasers.
+
+To draw, the object needs a **keyframe** at the current frame. With the **2D Animation** template or **Auto Key** on, the keyframe is created as you draw (details in L10.7).
+
+### The Draw brush: size and strength
+
+Brushes come from the **Asset Shelf** (or the brush selector in Tool Settings): pencil, ink, marker… are all variations of the same Draw brush. Key settings:
+
+- **Material**: the material for new strokes (L10.4).
+- **Size**: brush size in pixels. Press <Kbd>F</Kbd> then drag the mouse left/right, <Kbd>LMB</Kbd> to confirm. You can type a number, or use <Kbd>[</Kbd> and <Kbd>]</Kbd> to decrease/increase.
+- **Strength**: the maximum opacity of each stroke. <Kbd>Shift</Kbd> + <Kbd>F</Kbd> then drag to change it.
+- Two **Pressure** buttons for size and strength: with a tablet, pressing harder gives a bigger/stronger stroke. The default curve is a straight rising line.
+
+### Stroke Placement: where strokes go
+
+In 3D space the screen only has two dimensions, so Blender must know at what **depth** to place a stroke. Choose it in the header (only affects **new** strokes):
+
+- **Origin**: strokes are placed at the Grease Pencil object's **origin**.
+- **3D Cursor**: strokes are placed at the **3D cursor**.
+- **Surface**: strokes **stick to mesh surfaces** (with an **Offset** to float them off the surface). Great for drawing on 3D objects.
+- **Stroke**: strokes **stick to other strokes**; **Target** picks which points stick (All Points, End Points, First Point).
+
+### Drawing Plane: which plane strokes lie on
+
+Choose the plane strokes are forced onto (only affects **new** strokes):
+
+<Figure src="images/grease-pencil_modes_draw_drawing-planes_front.png" caption="Drawing Plane = Front (X-Z) with the Canvas overlay on: the grid shows the drawing plane." />
+
+- **View**: follows the current viewport direction.
+- **Front (X-Z)**, **Side (Y-Z)**, **Top (X-Y)**: fixed planes along axes.
+- **Cursor**: follows the 3D cursor's orientation.
+
+Enable **Canvas** in Viewport Overlays to **see** the active plane. For 2D animation, keeping **Front (X-Z)** and looking straight on (<Kbd>Numpad 1</Kbd>) is simplest.
+
+### A few drawing options
+
+- **Additive Drawing**: when you create a new frame, the previous frame's strokes are **kept as a base** (good for building a drawing up gradually).
+- **AutoMerge**: new strokes **join** the start or end of earlier strokes on the active layer.
+- **Multiframe**: draw on several frames at once (L10.8).
+
+## Try it
+
+1. Use the **2D Animation** file, or create **Grease Pencil ‣ Blank** with **Auto Key** on. Look straight on (<Kbd>Numpad 1</Kbd>).
+2. Pick **Draw Mode** in the mode selector. Draw a few strokes with the mouse or pen. Try <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+3. Press <Kbd>F</Kbd>, drag to change size, <Kbd>LMB</Kbd> to confirm. Try <Kbd>[</Kbd>, <Kbd>]</Kbd> and <Kbd>Shift</Kbd> + <Kbd>F</Kbd>.
+4. Pick other brushes in the Asset Shelf and compare how the lines feel.
+5. Turn on **Canvas** in Viewport Overlays. Switch **Drawing Plane** to **Side (Y-Z)** and draw a stroke; orbit the view to see it lying on a different plane.
+6. In Object Mode add a **UV Sphere**, return to Draw Mode, set **Stroke Placement = Surface** and draw on the sphere: the stroke sticks to the surface.
+
+**Self-check:** you can explain why a stroke looks "on the screen" from one view and floating in space when you orbit.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="F">Which key starts dragging the mouse to change the brush size?</Question>
+  <Question kind="choice" answer="b">
+    To make strokes stick to the surface of a 3D object, which Stroke Placement do you choose?
+    <Option id="a">Origin</Option>
+    <Option id="b">Surface</Option>
+    <Option id="c">3D Cursor</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Changing the Drawing Plane affects which strokes?
+    <Option id="a">Only strokes drawn afterwards</Option>
+    <Option id="b">Every existing stroke</Option>
+    <Option id="c">Only the selected stroke</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Draw Mode](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/introduction.html), [Stroke Placement](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_placement.html)
+- [Drawing Plane](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/drawing_planes.html), [Draw Brushes](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/brushes/draw.html)
+- Next lesson: **L10.3** Shape tools: Line, Arc, Circle, Box, Curve and Erase.

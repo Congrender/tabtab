@@ -1,0 +1,94 @@
+---
+id: L10.8
+module: M10
+lang: vi
+title: "Multiframe và Interpolate"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 8 phút
+prerequisites: [L10.7]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Ctrl + E", action: "Interpolate: tạo khung breakdown bằng cách kéo chuột" }
+  - { keys: "Shift + Ctrl + E", action: "Interpolate Sequence: tạo breakdown cho mọi khung ở giữa" }
+manualRefs:
+  - grease_pencil/multiframe.html
+  - grease_pencil/modes/draw/tools/interpolate.html
+  - grease_pencil/animation/interpolation.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Multiframe** để sửa nhiều khung cùng lúc, và **Interpolate** để tự sinh khung **breakdown** giữa hai keyframe, đỡ phải vẽ từng khung tay.
+
+## Xem
+
+<Figure src="images/grease-pencil_multiframe_panel.png" caption="Pop-over Multiframe với tùy chọn Use Falloff." />
+
+## Hiểu
+
+### Multiframe: làm trên nhiều khung một lần
+
+Muốn đổi màu, dịch hoặc làm mượt cùng một chi tiết ở 10 khung, làm từng khung sẽ rất lâu. **Multiframe** cho phép **vẽ, sửa, sculpt** (kể cả weight paint) trên **nhiều keyframe cùng lúc**.
+
+1. Chọn các keyframe cần sửa (trong Dope Sheet hoặc Timeline).
+2. Bật nút **Multiframe** (biểu tượng các đường mờ) ở header viewport.
+3. Làm việc như bình thường: chọn điểm trong **mọi** keyframe đã chọn rồi dịch/xoay/scale, hoặc dùng brush Sculpt/Weight lên tất cả. Nét **vẽ mới** được thêm vào mọi keyframe. Công cụ **Fill** cũng tô trên mọi keyframe đã chọn.
+
+**Use Falloff** làm hiệu ứng giảm dần theo đường cong từ khung hiện tại ra các khung xa. Lưu ý **không phải toán tử nào cũng hỗ trợ** Multiframe.
+
+### Interpolate: sinh khung breakdown
+
+Với chuyển động đơn giản (quả bóng dịch chuyển, mắt chớp), bạn chỉ cần vẽ **hai tư thế** rồi để Blender sinh khung giữa:
+
+1. Đặt playhead **giữa** hai keyframe (ở Draw hoặc Edit Mode).
+2. Chọn công cụ **Interpolate** (<Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>), **kéo chuột** trái sang phải: khoảng kéo là **hệ số nội suy** (kéo càng xa càng gần keyframe sau).
+3. Thả chuột: một keyframe **breakdown** mới được tạo.
+
+**Interpolate Sequence** (<Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>E</Kbd>) tạo breakdown cho **mọi khung** giữa hai keyframe, cách nhau theo **Step**.
+
+Các thiết lập chính:
+
+- **Layer**: chỉ layer **Active** hay **All**.
+- **Only Selected** (Edit Mode): chỉ nội suy nét đã chọn.
+- **Exclude Breakdowns**: không dùng breakdown cũ làm điểm đầu/cuối.
+- **Flip Mode**: đảo đầu và cuối nét. **Automatic** tự đoán đúng hướng cho từng nét.
+- **Smooth** và **Iterations**: làm mượt nét mới tạo để bớt rung.
+- **Type** (với Sequence): kiểu nội suy.
+
+Interpolate hoạt động tốt nhất khi hai keyframe có **cùng số nét theo cùng thứ tự**. Với hình phức tạp, kết quả có thể méo và bạn cần vẽ tay hoặc chỉnh lại.
+
+## Làm thử
+
+1. Dùng hoạt hình quả tròn ở L10.7 (khung 1 và 5). Đặt playhead ở khung 3.
+2. Bật công cụ **Interpolate**, kéo chuột rồi thả để tạo breakdown. Phát lại xem chuyển động mượt hơn.
+3. Xóa breakdown (<Kbd>Alt</Kbd> + <Kbd>I</Kbd>) rồi thử **Interpolate Sequence** với **Step = 1**.
+4. Chọn hai keyframe, bật **Multiframe**, vào Edit Mode, chọn một điểm ở cả hai khung rồi dịch. Cả hai keyframe cùng đổi.
+5. Thử bật **Use Falloff**.
+
+**Tự kiểm tra:** bạn biết khi nào Interpolate cho kết quả tốt (hình đơn giản, cùng số nét) và khi nào nên vẽ tay.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+E">Phím tắt của công cụ Interpolate?</Question>
+  <Question kind="choice" answer="a">
+    Multiframe dùng để làm gì?
+    <Option id="a">Vẽ, sửa, sculpt trên nhiều keyframe cùng lúc</Option>
+    <Option id="b">Tăng số khung hình/giây</Option>
+    <Option id="c">Xuất nhiều file</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Interpolate Sequence làm gì?
+    <Option id="a">Xóa mọi breakdown</Option>
+    <Option id="b">Tạo breakdown cho mọi khung giữa hai keyframe</Option>
+    <Option id="c">Gộp hai keyframe</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Multiframe](https://docs.blender.org/manual/en/latest/grease_pencil/multiframe.html), [Interpolate tool](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/tools/interpolate.html)
+- [Interpolation](https://docs.blender.org/manual/en/latest/grease_pencil/animation/interpolation.html)
+- Bài tiếp theo: **L10.9** Modifier cho Grease Pencil: Build, Mirror, Noise, Time Offset.

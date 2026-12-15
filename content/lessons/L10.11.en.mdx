@@ -1,0 +1,113 @@
+---
+id: L10.11
+module: M10
+lang: en
+title: "Visual Effects: Blur, Glow, Shadow, Rim"
+blenderVersion: "5.3"
+level: Intermediate
+duration: 8 min
+prerequisites: [L10.10]
+tracks: [twod, animation]
+manualRefs:
+  - grease_pencil/visual_effects/introduction.html
+  - grease_pencil/visual_effects/blur.html
+  - grease_pencil/visual_effects/glow.html
+  - grease_pencil/visual_effects/shadow.html
+  - grease_pencil/visual_effects/rim.html
+  - grease_pencil/visual_effects/pixelate.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Add real-time effects to a drawing with **Visual Effects** (**Blur, Glow, Shadow, Rim**) and know when to use the Compositor instead.
+
+## Watch
+
+<Figure src="images/grease-pencil_visual-effects_introduction_interface.png" caption="The Visual Effects tab: an interface similar to modifiers." />
+
+## Understand
+
+### What Visual Effects are
+
+The **Visual Effects** tab (Properties) has **real-time** effects for Grease Pencil objects. They treat the whole object as **a single image**, so:
+
+- They affect the **whole object**, with no limiting to a layer, material or vertex group as modifiers allow.
+- They **cannot be applied** to the data.
+
+They are best for quick viewport visualization. You can use them in final renders, but for more precision use the **Compositor** (Module 6).
+
+### Blur
+
+A **Gaussian blur**. Set **Samples** (0 turns it off), **Size X/Y** (blur in pixels) and **Rotation**. Enable **Use Depth of Field** to use the camera's focal distance (only in camera view).
+
+<Figure src="images/grease-pencil_visual-effects_blur_factor-50.png" caption="Blur with Size 50, 50." />
+
+### Glow
+
+Adds a **glowing halo** around the object.
+
+- **Mode**: **Luminance** (glow follows the brightness of the whole object) or **Color** (only one chosen color).
+- **Threshold**: limits which colors are affected.
+- **Glow Color**, **Blend Mode**, **Opacity**, **Size X/Y**, **Samples**.
+- **Glow Under**: glow only into transparent (alpha) areas.
+
+<Figure src="images/grease-pencil_visual-effects_glow_luminance.png" caption="Glow in Luminance mode." />
+
+### Shadow
+
+Makes a **fake cast shadow**: a dark silhouette of the object displaced sideways behind it. Adjust **Shadow Color**, **Offset X/Y**, **Scale**, **Rotation**, **Blur** to soften edges, and **Wave Effect** for a rippling shadow (like on water).
+
+<Figure src="images/grease-pencil_visual-effects_shadow_simple.png" caption="A simple Shadow: the silhouette displaced sideways." />
+
+### Rim
+
+**Rim** simulates a **rim light** along the object's outline. Set **Rim Color**, **Mask Color** (a color kept unchanged), **Blend Mode**, **Offset X/Y** (how far it shifts) and **Blur**.
+
+<Figure src="images/grease-pencil_visual-effects_rim_blur.png" caption="Rim with Blur for a soft light edge." />
+
+### Other effects
+
+There are also **Pixelate** (turns the drawing into pixels, set **Size**), **Wave Distortion**, **Colorize**, **Flip** and **Swirl**.
+
+<Figure src="images/grease-pencil_visual-effects_pixelate_size-20.png" caption="Pixelate with Size 20." />
+
+## Try it
+
+1. Select a Grease Pencil object with a drawing and open the **Visual Effects** tab.
+2. Add **Rim**: set a bright **Rim Color**, a small **Offset**, and enable **Blur**.
+3. Add **Shadow**: positive **Offset X**, **Blur** around 10.
+4. Add **Glow** and try **Luminance** mode, then **Color**.
+5. Reorder the effects and compare.
+6. Try **Pixelate** for a pixel-art look.
+
+**Self-check:** you can explain why Visual Effects cannot target a single layer.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What part of the object do Visual Effects affect?
+    <Option id="a">Only the active layer</Option>
+    <Option id="b">The whole object, like a single image</Option>
+    <Option id="c">Only the outlines</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Which effect makes a fake shadow displaced sideways?
+    <Option id="a">Shadow</Option>
+    <Option id="b">Glow</Option>
+    <Option id="c">Blur</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    For more precise control of an effect in the final render, what should you use?
+    <Option id="a">Add a Tint modifier</Option>
+    <Option id="b">Raise Blur Samples</Option>
+    <Option id="c">The Compositor</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Visual Effects](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/introduction.html), [Blur](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/blur.html), [Glow](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/glow.html)
+- [Shadow](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/shadow.html), [Rim](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/rim.html), [Pixelate](https://docs.blender.org/manual/en/latest/grease_pencil/visual_effects/pixelate.html)
+- Next lesson: **L10.12** Freestyle: outlines when rendering 3D.

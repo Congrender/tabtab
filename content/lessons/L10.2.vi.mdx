@@ -1,0 +1,109 @@
+---
+id: L10.2
+module: M10
+lang: vi
+title: "Draw Mode: nét vẽ đầu tiên"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 10 phút
+prerequisites: [L10.1]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "F", action: "Đổi cỡ brush bằng cách kéo chuột, LMB để xác nhận" }
+  - { keys: "Shift + F", action: "Đổi strength của brush bằng cách kéo chuột" }
+  - { keys: "[ / ]", action: "Giảm / tăng cỡ brush" }
+  - { keys: "Ctrl + Z", action: "Hoàn tác nét vừa vẽ" }
+manualRefs:
+  - grease_pencil/modes/draw/introduction.html
+  - grease_pencil/modes/draw/stroke_placement.html
+  - grease_pencil/modes/draw/drawing_planes.html
+  - grease_pencil/modes/draw/brushes/draw.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Vào **Draw Mode**, vẽ nét tay tự do bằng **brush Draw**, chỉnh **cỡ** và **strength**, và hiểu hai thiết lập đặc thù của vẽ trong không gian 3D: **Stroke Placement** (nét nằm ở đâu) và **Drawing Plane** (nét nằm trên mặt phẳng nào).
+
+## Xem
+
+<Figure src="images/grease-pencil_modes_draw_introduction_header-stroke-controls.png" caption="Header Draw Mode: Stroke Placement (Origin) và Drawing Plane (Front X-Z)." />
+
+## Hiểu
+
+### Draw Mode
+
+**Draw Mode** là chế độ **duy nhất** tạo nét mới. Chọn nó ở bộ chọn chế độ trên header viewport. Thanh công cụ đổi thành bộ công cụ vẽ, và một **vòng tròn cùng màu material đang chọn** đi theo con trỏ. Bạn chọn một công cụ rồi vẽ. Công cụ phổ biến nhất là **Draw** (vẽ tay tự do). Cũng có công cụ vẽ hình (L10.3), tô vùng (L10.4) và xóa.
+
+Để vẽ được, object cần một **keyframe** ở khung hiện tại. Dùng template **2D Animation** hoặc bật **Auto Key** thì keyframe tự tạo khi bạn vẽ (chi tiết ở L10.7).
+
+### Brush Draw: cỡ và strength
+
+Brush lấy từ **Asset Shelf** (hoặc ô chọn brush trong Tool Settings): bút chì, mực, marker… đều là biến thể của cùng một brush Draw. Các thông số chính:
+
+- **Material**: material dùng cho nét mới (L10.4).
+- **Size**: cỡ brush theo pixel. Bấm <Kbd>F</Kbd> rồi kéo chuột sang trái/phải, <Kbd>LMB</Kbd> để chốt. Có thể gõ số, hoặc dùng <Kbd>[</Kbd> và <Kbd>]</Kbd> để giảm/tăng.
+- **Strength**: độ đậm tối đa của mỗi nét. <Kbd>Shift</Kbd> + <Kbd>F</Kbd> rồi kéo để đổi.
+- Hai nút **Pressure** cho size và strength: khi có bảng vẽ, ép mạnh thì nét to hơn/đậm hơn. Mặc định đường cong là đường thẳng đi lên.
+
+### Stroke Placement: nét nằm ở đâu
+
+Trong không gian 3D, màn hình chỉ có hai chiều nên Blender phải biết đặt nét ở **độ sâu** nào. Chọn ở header (chỉ ảnh hưởng nét **mới**):
+
+- **Origin**: nét đặt tại **origin** của object Grease Pencil.
+- **3D Cursor**: nét đặt tại vị trí **con trỏ 3D**.
+- **Surface**: nét **dính vào bề mặt mesh** (có ô **Offset** để cách bề mặt một đoạn). Rất hay để vẽ lên vật 3D.
+- **Stroke**: nét **dính vào các nét khác**; **Target** chọn điểm nào dính (All Points, End Points, First Point).
+
+### Drawing Plane: nét nằm trên mặt phẳng nào
+
+Chọn mặt phẳng mà nét bị ép lên (chỉ ảnh hưởng nét **mới**):
+
+<Figure src="images/grease-pencil_modes_draw_drawing-planes_front.png" caption="Drawing Plane = Front (X-Z) với overlay Canvas bật: lưới cho thấy mặt phẳng vẽ." />
+
+- **View**: theo hướng nhìn hiện tại của viewport.
+- **Front (X-Z)**, **Side (Y-Z)**, **Top (X-Y)**: mặt phẳng cố định theo trục.
+- **Cursor**: theo hướng của con trỏ 3D.
+
+Bật **Canvas** trong Viewport Overlays để **thấy** mặt phẳng đang dùng. Với hoạt hình 2D, giữ **Front (X-Z)** và nhìn thẳng từ phía trước (<Kbd>Numpad 1</Kbd>) là gọn nhất.
+
+### Vài tùy chọn vẽ
+
+- **Additive Drawing**: khi tạo khung mới, các nét của khung trước được **giữ làm nền** (hợp để vẽ dần thêm).
+- **AutoMerge**: nét mới **nối** với đầu hoặc cuối nét đã vẽ trên layer đang chọn.
+- **Multiframe**: vẽ lên nhiều khung cùng lúc (L10.8).
+
+## Làm thử
+
+1. Dùng file **2D Animation** hoặc tạo **Grease Pencil ‣ Blank** rồi **Auto Key** bật. Nhìn thẳng từ trước (<Kbd>Numpad 1</Kbd>).
+2. Chọn **Draw Mode** ở bộ chọn chế độ. Vẽ vài nét bằng chuột hoặc bút. Thử <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd>.
+3. Bấm <Kbd>F</Kbd>, kéo để đổi cỡ, <Kbd>LMB</Kbd> chốt. Thử <Kbd>[</Kbd>, <Kbd>]</Kbd> và <Kbd>Shift</Kbd> + <Kbd>F</Kbd>.
+4. Chọn các brush khác trong Asset Shelf và so sánh cảm giác nét.
+5. Bật **Canvas** trong Viewport Overlays. Đổi **Drawing Plane** sang **Side (Y-Z)** rồi vẽ một nét; xoay khung nhìn để thấy nó nằm trên mặt phẳng khác.
+6. Thêm **UV Sphere** ở Object Mode, quay lại Draw Mode, đặt **Stroke Placement = Surface** và vẽ lên mặt cầu: nét dính vào bề mặt.
+
+**Tự kiểm tra:** bạn giải thích được vì sao nét vẽ lúc nằm "trên" màn hình lúc nằm lơ lửng trong không gian khi xoay khung nhìn.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="F">Phím nào bật chế độ kéo chuột để đổi cỡ brush?</Question>
+  <Question kind="choice" answer="b">
+    Muốn nét vẽ dính vào bề mặt của một vật 3D, chọn Stroke Placement nào?
+    <Option id="a">Origin</Option>
+    <Option id="b">Surface</Option>
+    <Option id="c">3D Cursor</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Thay đổi Drawing Plane ảnh hưởng đến nét nào?
+    <Option id="a">Chỉ các nét mới vẽ sau đó</Option>
+    <Option id="b">Mọi nét đã vẽ</Option>
+    <Option id="c">Chỉ nét đang chọn</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Draw Mode](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/introduction.html), [Stroke Placement](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_placement.html)
+- [Drawing Plane](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/drawing_planes.html), [Draw Brushes](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/brushes/draw.html)
+- Bài tiếp theo: **L10.3** Công cụ hình học: Line, Arc, Circle, Box, Curve và Erase.

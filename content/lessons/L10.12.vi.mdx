@@ -1,0 +1,116 @@
+---
+id: L10.12
+module: M10
+lang: vi
+title: "Freestyle: nét viền khi render 3D"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L10.10]
+tracks: [twod, animation]
+manualRefs:
+  - render/freestyle/introduction.html
+  - render/freestyle/render.html
+  - render/freestyle/view_layer/freestyle.html
+  - render/freestyle/view_layer/line_set.html
+  - render/freestyle/view_layer/line_style/index.html
+  - render/freestyle/material.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual. Hình minh họa mở đầu: ATV buggy by Rylan Wright (RONIN), CC BY."
+---
+
+## Mục tiêu
+
+Hiểu **Freestyle**, công cụ vẽ **nét viền** lên ảnh render 3D, và biết chuỗi **View Map → Line Set → Line Style** để bật nét viền, chọn loại cạnh cần vẽ, rồi chỉnh màu, độ dày.
+
+## Xem
+
+<Figure src="images/render_freestyle_introduction_example-1.png" caption="Freestyle cho nét viền kiểu hoạt hình. Mô hình: ATV buggy by Rylan Wright (RONIN), CC BY." />
+
+## Hiểu
+
+### Freestyle khác Line Art thế nào
+
+**Freestyle** là bộ render **dựa trên cạnh (edge) / đường nét**, không theo ảnh thực. Nó dùng dữ liệu mesh và độ sâu Z để vẽ nét lên **ảnh render**. Muốn phong cách "vẽ tay", "tranh sơn", hay đường nét kỹ thuật cứng đều làm được.
+
+- **Line Art** (L10.10) tạo ra **nét Grease Pencil** thật, sửa và hoạt hình hóa được.
+- **Freestyle** vẽ nét **vào ảnh render**, nằm ngay trong quy trình render thường.
+
+### Bật Freestyle
+
+Bật ô **Properties ‣ Render ‣ Freestyle**.
+
+<Figure src="images/render_freestyle_render_freestyle-panel.png" caption="Bảng Freestyle trong tab Render." />
+
+**Line Thickness Mode**: **Absolute** (độ dày cố định theo pixel) hoặc **Relative** (độ dày tự co giãn theo chiều cao ảnh so với mốc 480 pixel).
+
+### Ba tầng: View Map, Line Set, Line Style
+
+Phần thiết lập chính nằm ở tab **View Layer**:
+
+- **View Map**: mỗi View Layer có **một** view map, chứa cách nhận diện cạnh (Crease Angle, Culling…). Có **Control Mode**: **Parameter Editor** (đặt tham số) hoặc **Python Scripting**. Beginner dùng Parameter Editor.
+- **Line Set**: một view map có thể có nhiều line set. Mỗi line set **chọn** những cạnh nào sẽ được vẽ.
+- **Line Style**: mỗi line set dùng **một** line style quyết định nét trông thế nào (màu, độ trong, độ dày…). Nhiều line set có thể dùng chung một line style.
+
+Có thể chọn **As Render Pass** để Freestyle ra một lớp riêng, rồi ghép lại bằng nút **Alpha Over** trong Compositor.
+
+### Line Set: chọn cạnh nào
+
+<Figure src="images/render_freestyle_parameter-editor_line-set_panel.png" caption="Bảng Freestyle Line Set." />
+
+**Select By**: chọn cạnh theo:
+
+- **Visibility**: **Visible** (không bị che), **Hidden** (bị che bởi ít nhất một mặt) hoặc **Quantitative Invisibility** (bị che bởi một số mặt trong khoảng cho trước).
+- **Edge Types**: loại cạnh. **Phải chọn ít nhất một loại** thì mới có nét. Hay dùng:
+  - **Silhouette**: viền quanh vật kín (hợp vật hữu cơ, kém với hộp góc cạnh).
+  - **Crease**: cạnh có góc nhọn hơn **Crease Angle**.
+  - **Border**: cạnh biên của mesh hở.
+  - **Edge Marks**: cạnh bạn tự đánh dấu (Edge ‣ Mark Freestyle Edge).
+
+<Figure src="images/render_freestyle_parameter-editor_line-set_edge-types-basic.png" caption="Vài loại cạnh: Silhouette (xanh lá), Crease (đen), Border (xanh dương), Edge Marks (đỏ)." />
+
+### Line Style: nét trông ra sao
+
+Line Style có nhiều tab: **Strokes**, **Color**, **Alpha**, **Thickness**, **Geometry**, **Texture**, mỗi tab có thể thêm **modifier** (ví dụ độ dày thay đổi theo khoảng cách camera).
+
+<Figure src="images/render_freestyle_parameter-editor_line-style_thickness_tab.png" caption="Tab Thickness của line style." />
+
+Màu nét cũng có thể đặt **theo từng material** ở **Material ‣ Freestyle Line**.
+
+### Giới hạn cần biết
+
+Freestyle **tốn bộ nhớ** với cảnh nặng, chỉ làm việc với **mesh có mặt** (không dùng được cho đường cong thuần), **không vẽ nét giao nhau** (intersection), **không có Z depth** trong ảnh nét, và **không hỗ trợ camera panorama**.
+
+## Làm thử
+
+1. Thêm Suzanne và camera (hoặc dùng cảnh mẫu), bật **Render ‣ Freestyle**.
+2. Ở tab **View Layer**, mở panel **Freestyle**; trong Line Set chọn **Silhouette** và **Crease**.
+3. Render (<Kbd>F12</Kbd>): thấy nét viền đen quanh vật.
+4. Ở **Line Style**, tab **Thickness** tăng độ dày, tab **Color** đổi nét sang màu khác.
+5. Đổi Line Set sang chỉ **Silhouette**, rồi thử thêm **Crease** để thấy khác biệt.
+6. Thử **Visibility ‣ Hidden** để thấy cả cạnh bị che.
+
+**Tự kiểm tra:** bạn kể được ba tầng View Map, Line Set, Line Style làm việc gì.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="F12">Phím nào render ảnh để xem nét Freestyle?</Question>
+  <Question kind="choice" answer="b">
+    Mỗi line set dùng bao nhiêu line style?
+    <Option id="a">Không giới hạn</Option>
+    <Option id="b">Một</Option>
+    <Option id="c">Không dùng line style</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Cần chọn tối thiểu gì trong Line Set để có nét?
+    <Option id="a">Một texture</Option>
+    <Option id="b">Một camera panorama</Option>
+    <Option id="c">Ít nhất một Edge Type</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Freestyle](https://docs.blender.org/manual/en/latest/render/freestyle/introduction.html), [Render properties](https://docs.blender.org/manual/en/latest/render/freestyle/render.html)
+- [View Layer](https://docs.blender.org/manual/en/latest/render/freestyle/view_layer/freestyle.html), [Line Set](https://docs.blender.org/manual/en/latest/render/freestyle/view_layer/line_set.html), [Line Style](https://docs.blender.org/manual/en/latest/render/freestyle/view_layer/line_style/index.html)
+- Bài tiếp theo: **L10.13** Dự án: hoạt hình 2D vòng lặp quả bóng nảy.

@@ -1,0 +1,99 @@
+---
+id: L10.7
+module: M10
+lang: vi
+title: "Vẽ từng khung hình: keyframe và Onion Skinning"
+blenderVersion: "5.3"
+level: Trung cấp
+duration: 12 phút
+prerequisites: [L10.6]
+tracks: [twod, animation]
+shortcuts:
+  - { keys: "Shift + I", action: "Insert Blank Keyframe: chèn keyframe trống" }
+  - { keys: "Alt + I", action: "Delete Active Keyframe: xóa keyframe đang chọn" }
+  - { keys: "← / →", action: "Lùi / tiến một khung hình" }
+manualRefs:
+  - grease_pencil/animation/introduction.html
+  - grease_pencil/properties/onion_skinning.html
+  - grease_pencil/modes/draw/stroke_menu.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **keyframe** của Grease Pencil (mỗi keyframe là một "tờ vẽ"), tạo và quản lý keyframe, và dùng **Onion Skinning** để thấy các khung lân cận khi vẽ hoạt hình từng khung.
+
+## Xem
+
+<Figure src="images/grease-pencil_animation_introduction_example.png" caption="Hoạt hình vẽ tay: mỗi keyframe giữ một bản vẽ khác nhau." />
+
+## Hiểu
+
+### Keyframe giữ nét vẽ
+
+Ở Grease Pencil, **keyframe** không lưu giá trị vị trí hay xoay, mà lưu **cả bản vẽ** (tập hợp các nét) của một layer tại khung đó. Bản vẽ này **giữ nguyên** cho tới keyframe kế tiếp. Đó chính là hoạt hình truyền thống: mỗi tờ giấy là một keyframe.
+
+Để vẽ phải có keyframe ở khung hiện tại. Hai cách:
+
+- Bật **Auto Key**: vẽ lên khung chưa có keyframe thì Blender **tự tạo keyframe** đó.
+- Tạo bằng menu **Stroke ‣ Animation** (xem dưới).
+
+### Quản lý keyframe
+
+Trong menu **Stroke ‣ Animation** có:
+
+- **Insert Blank Keyframe** (<Kbd>Shift</Kbd> + <Kbd>I</Kbd>): chèn keyframe **trống** ở khung hiện tại.
+- **Duplicate Active Keyframe**: nhân bản keyframe đang chọn sang khung hiện tại, tiện để vẽ chỉnh nhẹ từ bản cũ.
+- **Delete Active Keyframe** (<Kbd>Alt</Kbd> + <Kbd>I</Kbd>).
+
+Cửa sổ **Dope Sheet** có chế độ **Grease Pencil** để xem, kéo và nhân bản keyframe của từng layer như với keyframe thường (xem Module 8).
+
+### Onion Skinning: nhìn các khung lân cận
+
+Khi vẽ khung 5, bạn cần thấy khung 4 và 6 để biết vật đã đi tới đâu. **Onion Skinning** hiện mờ các bản vẽ **trước** (màu xanh lá) và **sau** (màu xanh dương) lên khung hiện tại.
+
+- Công tắc **chính** nằm ở **Viewport Overlays** (Onion Skins).
+- Từng layer có nút **Onion Skinning** riêng (biểu tượng củ hành) trong bảng Layers.
+- Thiết lập ở tab Object Data ‣ **Onion Skinning**:
+  - **Mode**: **Keyframes** (theo keyframe), **Frames** (theo số khung), **Selected**.
+  - **Opacity**, **Keyframes Before/After** (số lượng bản vẽ hiện).
+  - **Custom Colors**: tự đặt màu trước/sau.
+  - **Fade**: các bản xa nhạt dần.
+  - **Show Start Frame**: luôn hiện cả khung đầu của hoạt hình. Rất hữu ích với **hoạt hình lặp**, để khớp khung cuối với khung đầu.
+
+<Figure src="images/grease-pencil_properties_onion-skinning_panel.png" caption="Bảng Onion Skinning: chế độ, số khung trước/sau, màu và Fade." />
+
+## Làm thử
+
+1. Mở file **2D Animation**. Đặt timeline ở khung 1, vẽ một vòng tròn nhỏ ở trái (Auto Key bật).
+2. Sang khung 5 (bấm → vài lần hoặc nhập số), vẽ vòng tròn ở vị trí hơi dịch sang phải. Keyframe mới tự xuất hiện.
+3. Bật **Onion Skins** trong Viewport Overlays, thấy bản vẽ khung 1 mờ ở khung 5.
+4. Mở bảng **Onion Skinning**, thử **Mode = Frames** và đổi số khung trước/sau, bật **Fade**.
+5. Tại khung 9 thử **Insert Blank Keyframe** (<Kbd>Shift</Kbd> + <Kbd>I</Kbd>) rồi dùng **Duplicate Active Keyframe** ở khung 12.
+6. Nhấn Space phát lại để xem hoạt hình.
+
+**Tự kiểm tra:** bạn giải thích được vì sao khi lùi về khung giữa hai keyframe, bản vẽ trên màn hình giống keyframe trước.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Shift+I">Phím tắt chèn keyframe trống (Insert Blank Keyframe)?</Question>
+  <Question kind="choice" answer="b">
+    Keyframe của Grease Pencil lưu gì?
+    <Option id="a">Chỉ vị trí và xoay</Option>
+    <Option id="b">Cả bản vẽ (các nét) của layer tại khung đó</Option>
+    <Option id="c">Chỉ màu</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Show Start Frame của Onion Skinning hữu ích nhất cho trường hợp nào?
+    <Option id="a">Vẽ tranh tĩnh</Option>
+    <Option id="b">Tô màu</Option>
+    <Option id="c">Hoạt hình lặp, cần khớp khung cuối với khung đầu</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Animation](https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html), [Onion Skinning](https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html)
+- [Stroke menu](https://docs.blender.org/manual/en/latest/grease_pencil/modes/draw/stroke_menu.html)
+- Bài tiếp theo: **L10.8** Multiframe và Interpolate.
