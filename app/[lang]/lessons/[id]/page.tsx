@@ -16,6 +16,7 @@ import Callout from "@/components/mdx/Callout";
 import Sandbox from "@/components/sandbox/Sandbox";
 import { Quiz, Question, Option } from "@/components/mdx/Quiz";
 import LessonActions from "@/components/LessonActions";
+import PracticeFiles from "@/components/PracticeFiles";
 import TrackVisit from "@/components/TrackVisit";
 import { topicsOfLesson } from "@/lib/topics";
 
@@ -142,6 +143,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
 
       <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
         {lesson.sources.length > 0 && <ManualDrawer lang={lang} sources={lesson.sources} variant="button" />}
+        <PracticeFiles lesson={id} lang={lang} />
         {topicsOfLesson(id).length > 0 && (
           <section className="rounded-lg border border-line bg-raised p-4">
             <h2 className="text-[12px] font-semibold uppercase leading-[18px] tracking-wide text-muted">{t(lang, "lesson_topics")}</h2>
