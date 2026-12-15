@@ -1,0 +1,96 @@
+---
+id: L12.3
+module: M12
+lang: vi
+title: "Cloth và Soft Body: vải và vật mềm"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L12.1, L9.7]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/cloth/introduction.html
+  - physics/cloth/settings/physical_properties.html
+  - physics/cloth/settings/shape.html
+  - physics/cloth/settings/collisions.html
+  - physics/soft_body/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Cloth** để mô phỏng vải (khăn, cờ, rèm), ghim vải bằng **Pin Group**, cho vải va chạm với vật khác, và biết **Soft Body** dùng khi nào.
+
+## Xem
+
+<Figure src="images/physics_cloth_introduction_example1.jpg" caption="Vải rơi phủ lên vật thể bằng Cloth." />
+
+## Hiểu
+
+### Cloth là một modifier
+
+Bật **Cloth** ở tab Physics sẽ thêm một **Cloth modifier** cho mesh. Mesh cần **đủ lưới** (nhiều đỉnh, bạn có thể Subdivide) để vải uốn mượt. Kết quả được cache; muốn chốt hình dạng cuối, **Apply** modifier.
+
+### Thông số chính
+
+**Physical Properties:**
+- **Vertex Mass**: khối lượng vải.
+- **Air Viscosity**: sức cản không khí.
+- **Stiffness**: **Tension, Compression, Shear, Bending**. Vải dày, cứng thì tăng **Bending**; vải lụa mỏng thì giảm.
+- **Damping**: giảm dao động.
+
+**Shape:** **Pin Group** là một **vertex group** đánh dấu đỉnh được **ghim** (đứng yên). Tô trọng số bằng Weight Paint (L9.8): đỉnh có trọng số cao bị giữ. Rất hợp để treo rèm hoặc lá cờ vào cột.
+
+**Collisions:**
+- **Object Collisions**: vải va chạm với vật khác.
+- **Self Collisions**: vải không tự xuyên qua chính nó.
+- **Distance**: khoảng cách giữ giữa vải và vật.
+- **Quality**: số bước tính; cao hơn thì chính xác nhưng chậm.
+
+**Lưu ý:** vật mà vải va chạm cần bật **Collision** (L12.1). Bật Collision ở vải không đủ.
+
+### Soft Body
+
+**Soft Body** cho vật **nảy, rung, biến dạng** như thạch. Nó làm được trên mesh, curve, surface và lattice, hợp với chuyển động phụ (tóc, bụng rung). Nếu muốn vải cứng mô phỏng chân thực, **Cloth tốt hơn**.
+
+## Làm thử
+
+1. Thêm **Plane** lên cao, vào Edit Mode (<Kbd>Tab</Kbd>), **Subdivide** vài lần cho nhiều lưới, ra Object Mode.
+2. Thêm một **UV Sphere** hoặc Cube bên dưới làm vật đỡ. Chọn nó, tab Physics, bật **Collision**.
+3. Chọn Plane, tab Physics ‣ **Cloth**. Bấm <Kbd>Space</Kbd> để Play: vải rơi phủ lên vật.
+4. Thử đổi **Bending** (tăng/giảm) và Play lại để thấy vải cứng hay mềm.
+5. Muốn ghim: tạo vertex group cho vài đỉnh một cạnh, đặt nó vào **Shape ‣ Pin Group** rồi Play.
+6. Hài lòng thì **Bake** (nhớ lưu file trước) hoặc **Apply** modifier để chốt hình.
+
+**Tự kiểm tra:** bạn giải thích được vì sao vật đỡ phải bật Collision.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Pin Group dùng để làm gì?
+    <Option id="a">Đổi màu vải</Option>
+    <Option id="b">Giữ một số đỉnh vải đứng yên</Option>
+    <Option id="c">Tăng số lưới</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Vật mà vải va chạm cần bật gì?
+    <Option id="a">Collision</Option>
+    <Option id="b">Cloth</Option>
+    <Option id="c">Soft Body</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn chốt hình dạng vải cuối cùng thì làm gì?
+    <Option id="a">Xóa Plane</Option>
+    <Option id="b">Đổi Gravity</Option>
+    <Option id="c">Apply Cloth modifier</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Cloth introduction](https://docs.blender.org/manual/en/latest/physics/cloth/introduction.html)
+- [Cloth shape and pinning](https://docs.blender.org/manual/en/latest/physics/cloth/settings/shape.html)
+- [Cloth collisions](https://docs.blender.org/manual/en/latest/physics/cloth/settings/collisions.html)
+- [Soft Body](https://docs.blender.org/manual/en/latest/physics/soft_body/introduction.html)
+- Bài tiếp theo: **L12.4** Fluid: khói, lửa và chất lỏng.

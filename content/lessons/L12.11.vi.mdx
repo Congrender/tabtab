@@ -1,0 +1,99 @@
+---
+id: L12.11
+module: M12
+lang: vi
+title: "File .blend: data-block, Link, Append và Pack"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L1.7]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Ctrl+S", action: "Lưu file" }
+  - { keys: "Shift+Ctrl+S", action: "Lưu thành file mới" }
+  - { keys: "Ctrl+Alt+S", action: "Lưu phiên bản đánh số" }
+manualRefs:
+  - files/introduction.html
+  - files/blend/open_save.html
+  - files/data_blocks.html
+  - files/linked_libraries/link_append.html
+  - files/blend/packed_data.html
+  - files/file_paths.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Hiểu **file .blend** là một cơ sở dữ liệu gồm các **data-block**, biết lưu an toàn, phục hồi file, **Link/Append** dữ liệu từ file khác và **Pack** tài nguyên.
+
+## Xem
+
+<Figure src="images/files_data-blocks_outliner-blender-file-view.png" caption="Outliner ở chế độ Blender File liệt kê mọi data-block của file." />
+
+## Hiểu
+
+### File .blend là một cơ sở dữ liệu
+
+Mỗi **blend-file** chứa **mọi thứ** của dự án: scene, object, mesh, material, texture, node tree... Chúng được lưu thành các **data-block**. Data-block có tên **duy nhất trong từng loại**, có thể **tham chiếu** lẫn nhau (object dùng mesh, mesh dùng material), nhân đôi, và một số loại có thể **link** giữa các file. Xem tất cả bằng **Outliner ‣ Blender File**.
+
+Không phải mọi thứ là data-block: xương, strip dựng phim hay vertex group nằm bên trong data-block khác.
+
+### Lưu và phục hồi
+
+- <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> lưu, <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> lưu thành tên mới.
+- <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd> **Save Incremental**: lưu số tăng dần (`file_01`, `file_02`...) không ghi đè bản cũ. Rất hợp để giữ lịch sử.
+- Tùy chọn **Compress** giảm dung lượng file nhưng lưu/mở chậm hơn.
+- **File ‣ Recover ‣ Auto Save** mở bản tự lưu gần nhất; **Last Session** mở bản `quit.blend` lúc thoát. Auto Save **không lưu** thay đổi trong Sculpt, Texture Paint và Edit Mode.
+- Khi mở file có **Trusted Source** bật, script và driver trong file sẽ chạy tự động. Chỉ bật với file bạn tin tưởng.
+
+### Link và Append: dùng lại dữ liệu từ file khác
+
+- **File ‣ Link**: tạo **tham chiếu**. Sửa file nguồn thì file hiện tại cập nhật khi tải lại. Dữ liệu link **không sửa trực tiếp** được; dùng **Library Overrides** để chỉnh một phần.
+- **File ‣ Append**: **sao chép** dữ liệu vào file hiện tại, hoàn toàn độc lập, sửa thoải mái.
+
+Chọn **Link** khi muốn nhiều file dùng chung một nguồn (nhân vật, props). Chọn **Append** khi chỉ lấy một lần rồi chỉnh riêng.
+
+### Pack: gói tài nguyên vào file
+
+Texture và font ngoài có thể được **Pack** vào .blend để chia sẻ **một file duy nhất**: **File ‣ External Data ‣ Pack Resources** (hoặc bật **Automatically Pack Resources**). Biểu tượng **hộp quà** cạnh đường dẫn cho biết dữ liệu đã được pack. Video của Sequencer và Movie Clip thì **không pack** được. **Unpack Resources** trả chúng ra thư mục.
+
+### Đường dẫn
+
+Đường dẫn bắt đầu bằng `//` là **tương đối** so với file .blend. Trong đường dẫn xuất render bạn có thể dùng **mẫu** như `{blend_name}` để tên file lấy theo tên .blend.
+
+## Làm thử
+
+1. Lưu cảnh hiện tại thành `thu_nghiem_01.blend`. Bấm <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>S</Kbd> để tạo `thu_nghiem_02.blend`.
+2. Đổi Outliner sang **Blender File** và mở rộng các mục Objects, Meshes, Materials.
+3. Mở file mới. **File ‣ Append**, chọn `thu_nghiem_01.blend` ‣ **Object** ‣ một object. Nó thành bản sao độc lập.
+4. Thử **File ‣ Link** với cùng file và so sánh: object link có biểu tượng chuỗi và không sửa được.
+5. Với cảnh có texture ngoài, **File ‣ External Data ‣ Pack Resources** rồi lưu: các texture nằm trong .blend.
+
+**Tự kiểm tra:** bạn nêu được khi nào chọn Link, khi nào chọn Append.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="keys" answer="Ctrl+Alt+S">Phím tắt Save Incremental?</Question>
+  <Question kind="choice" answer="a">
+    Link khác Append ở điểm nào?
+    <Option id="a">Link tạo tham chiếu, Append sao chép</Option>
+    <Option id="b">Link sao chép, Append tạo tham chiếu</Option>
+    <Option id="c">Không khác gì</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Pack Resources để làm gì?
+    <Option id="a">Nén mô hình</Option>
+    <Option id="b">Xóa texture</Option>
+    <Option id="c">Gói tài nguyên ngoài vào trong file .blend</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Files introduction](https://docs.blender.org/manual/en/latest/files/introduction.html)
+- [Data-blocks](https://docs.blender.org/manual/en/latest/files/data_blocks.html)
+- [Opening and saving](https://docs.blender.org/manual/en/latest/files/blend/open_save.html)
+- [Link and Append](https://docs.blender.org/manual/en/latest/files/linked_libraries/link_append.html)
+- [Packed data](https://docs.blender.org/manual/en/latest/files/blend/packed_data.html)
+- Bài tiếp theo: **L12.12** Import và Export: OBJ, FBX, USD, glTF.

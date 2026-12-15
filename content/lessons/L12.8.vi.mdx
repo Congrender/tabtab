@@ -1,0 +1,93 @@
+---
+id: L12.8
+module: M12
+lang: vi
+title: "Motion tracking: bám chuyển động từ video"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L6.5]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Home", action: "Hiện toàn bộ clip" }
+  - { keys: "T", action: "Mở/đóng Toolbar" }
+  - { keys: "N", action: "Mở/đóng Sidebar" }
+manualRefs:
+  - editors/clip/introduction.html
+  - movie_clip/movie_clips.html
+  - movie_clip/tracking/introduction.html
+  - movie_clip/tracking/clip/marker.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Nạp một video vào **Movie Clip Editor**, đặt **marker** để theo dõi điểm chuyển động, và hiểu cách dữ liệu tracking áp lên camera hoặc vật 3D để ghép CG vào cảnh quay thật.
+
+## Xem
+
+<Figure src="images/editors_clip_introduction_example.png" caption="Movie Clip Editor đang theo dõi các điểm trên một đoạn phim." />
+
+## Hiểu
+
+### Tracking để làm gì
+
+**Motion tracking** phân tích video thật để **lấy lại chuyển động** của camera hoặc của một vật. Nhờ vậy bạn đặt được mô hình 3D vào cảnh quay mà nó **dính chặt** với nền khi camera chuyển động (đây là kỹ thuật "match move").
+
+### Movie Clip và editor
+
+**Movie Clip** là data-block chứa video hoặc chuỗi ảnh (File Path, **Start Frame**, **Frame Offset**, **Color Space**). Mở trong **Movie Clip Editor**, có hai chế độ: **Tracking** (theo dõi) và **Mask** (vẽ mặt nạ). Các kiểu xem: **Clip**, **Graph**, **Dope Sheet**.
+
+Phím hữu ích: <Kbd>Home</Kbd> hiện cả clip, <Kbd>T</Kbd> bật Toolbar, <Kbd>N</Kbd> bật Sidebar.
+
+### Marker: điểm theo dõi
+
+Mỗi **marker** có hai vùng:
+
+- **Pattern**: vùng nhỏ chứa chi tiết để so khớp (một góc, một đốm tương phản).
+- **Search**: vùng lớn hơn, nơi Blender tìm Pattern ở khung kế tiếp.
+
+Chọn điểm **tương phản mạnh, không bị che, không phản chiếu**. Di chuyển marker bằng <Kbd>G</Kbd>, đổi cỡ <Kbd>S</Kbd>, xoay <Kbd>R</Kbd>. Sau đó **Track** tới/lui; nếu điểm trượt thì sửa tay ở khung đó.
+
+Cũng có **Plane Track**: theo dõi một **mặt phẳng** (ví dụ màn hình, biển hiệu) để thay hình vào.
+
+### Từ dữ liệu tới cảnh 3D
+
+Sau khi theo dõi đủ điểm, Blender **giải** chuyển động camera (Camera Tracking) hoặc của vật (Object Tracking) rồi áp vào cảnh 3D thông qua **constraint**. Nếu ống kính méo, dùng bảng **Lens** và công cụ **Annotation** để hiệu chỉnh.
+
+## Làm thử
+
+1. Chuyển một khung sang **Movie Clip Editor** (hoặc workspace **Motion Tracking**). Bấm **Open** và chọn một video ngắn của bạn.
+2. Chuyển sang chế độ **Tracking**. Nhấn <Kbd>Home</Kbd> để thấy toàn bộ clip.
+3. Đặt vài **marker** lên các điểm tương phản rõ (<Kbd>Ctrl</Kbd> + **LMB** hoặc dùng công cụ Marker).
+4. Bấm **Track Forwards** để theo dõi tới cuối clip. Điểm nào trượt thì xóa.
+5. Mở **Sidebar** (<Kbd>N</Kbd>) để xem thông số của track.
+6. Chuyển sang chế độ xem **Graph** để thấy đường đi của các điểm.
+
+**Tự kiểm tra:** bạn phân biệt được vùng Pattern và vùng Search, và chọn được điểm tốt để theo dõi.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Vùng Pattern của marker là gì?
+    <Option id="a">Vùng tìm kiếm lớn</Option>
+    <Option id="b">Vùng nhỏ chứa chi tiết để so khớp</Option>
+    <Option id="c">Vùng tô màu</Option>
+  </Question>
+  <Question kind="keys" answer="T">Phím tắt mở/đóng Toolbar trong Movie Clip Editor?</Question>
+  <Question kind="choice" answer="a">
+    Nên chọn điểm theo dõi như thế nào?
+    <Option id="a">Tương phản mạnh, không bị che</Option>
+    <Option id="b">Vùng trắng trơn</Option>
+    <Option id="c">Vật phản chiếu</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Movie Clip Editor](https://docs.blender.org/manual/en/latest/editors/clip/introduction.html)
+- [Movie clips](https://docs.blender.org/manual/en/latest/movie_clip/movie_clips.html)
+- [Motion tracking](https://docs.blender.org/manual/en/latest/movie_clip/tracking/introduction.html)
+- [Tracking markers](https://docs.blender.org/manual/en/latest/movie_clip/tracking/clip/marker.html)
+- Bài tiếp theo: **L12.9** Video Sequencer: dựng video cơ bản.

@@ -1,0 +1,107 @@
+---
+id: L12.6
+module: M12
+lang: en
+title: "Compositor: processing renders with nodes"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L6.12]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift+Ctrl+LMB", action: "Link a node to the Viewer" }
+manualRefs:
+  - compositing/introduction.html
+  - compositing/usage.html
+  - compositing/compositing_workspace.html
+  - compositing/types/output/viewer.html
+  - compositing/types/output/file_output.html
+  - compositing/types/input/image.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Enable the **Compositor**, wire a render through nodes to a final result, preview with **Viewer** and save with **File Output**.
+
+## Watch
+
+<Figure src="images/node-types_CompositorNodeViewer.webp" caption="The Viewer node: see the image at any point in the node chain." />
+
+## Understand
+
+### What the Compositor is for
+
+**Compositing** is **post-processing a render**: adjust color, add glow, blur, layer images, denoise, **without re-rendering**. You build a **chain of nodes**; the image flows through them to a final result.
+
+### Enabling it
+
+1. Switch to the **Compositing** workspace (or open a Compositor area).
+2. Click **New** to create a node tree.
+3. In **Output Properties ‣ Post Processing**, enable **Compositing** (Compositing Pipeline) so renders use the node tree.
+
+The default Compositing workspace has an Image Editor (view the image), Properties, the Compositor (with an Asset Shelf) and a Timeline.
+
+### Node flow
+
+- **Group Input** (the render, with passes like Image, Alpha, Depth) ‣ processing nodes ‣ **Group Output**.
+- The node tree's **Image** output is the frame's **final result**.
+- A node **not connected to the output** (or a Viewer) is ignored.
+- Data comes in three types: **Float**, **Vector**, **Color**.
+
+### Viewer: look midway
+
+**Viewer** shows the image **at the point you connect it**, so you can inspect each step without changing the final result.
+
+- Quick-link with <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + **LMB** on a node.
+- The image appears as the Compositor **Backdrop** or in the Image Editor.
+
+### Saving
+
+- Still: click **Render**, then **Save Image** (PNG when you need alpha, **EXR** for Z-depth).
+- Animation: **Render Animation**.
+- The **File Output** node writes images to a folder automatically. Set **Directory** and **File Name**; **####** is the frame number; a slash in an input name makes a **subfolder**.
+
+The compositor runs on the GPU; images larger than **8k** are cropped or scaled.
+
+## Try it
+
+1. Open a renderable scene (for example the mug from L6.14). Switch to the **Compositing** workspace.
+2. Click **New**. You see the render image node connected to **Group Output**.
+3. Render with **Render ‣ Render Image** (<Kbd>F12</Kbd>) to have an image.
+4. Add a **Hue/Saturation/Value** node (<Kbd>Shift</Kbd> + <Kbd>A</Kbd>) between them. Raise **Saturation** and watch the image change.
+5. Add a **Viewer** and link it with <Kbd>Shift</Kbd> + <Kbd>Ctrl</Kbd> + **LMB**. Compare before and after.
+6. **Save Image** in the Image Editor.
+
+**Self-check:** you can say which output is the final result and why unconnected nodes are ignored.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What does the Compositor let you do?
+    <Option id="a">Build models</Option>
+    <Option id="b">Process images after rendering, without re-rendering</Option>
+    <Option id="c">Rig characters</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Which node shows the image at a point midway in the chain?
+    <Option id="a">File Output</Option>
+    <Option id="b">Group Output</Option>
+    <Option id="c">Viewer</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    What happens to a node not connected to an output?
+    <Option id="a">It is ignored</Option>
+    <Option id="b">It still affects the result</Option>
+    <Option id="c">It quits Blender</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Compositing introduction](https://docs.blender.org/manual/en/latest/compositing/introduction.html)
+- [Compositing usage](https://docs.blender.org/manual/en/latest/compositing/usage.html)
+- [Viewer node](https://docs.blender.org/manual/en/latest/compositing/types/output/viewer.html)
+- [File Output node](https://docs.blender.org/manual/en/latest/compositing/types/output/file_output.html)
+- Next lesson: **L12.7** Post effects: Glare, Denoise, Vignette, Film Grain, Alpha Over, Chroma Key.

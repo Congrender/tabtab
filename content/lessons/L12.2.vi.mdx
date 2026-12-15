@@ -1,0 +1,103 @@
+---
+id: L12.2
+module: M12
+lang: vi
+title: "Rigid Body: vật cứng rơi và va chạm"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L12.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/rigid_body/introduction.html
+  - physics/rigid_body/properties/settings.html
+  - physics/rigid_body/properties/collisions.html
+  - physics/rigid_body/world.html
+  - physics/rigid_body/tips.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dùng **Rigid Body** để cho vật cứng rơi và va chạm: phân biệt **Active** và **Passive**, chỉnh khối lượng, hình va chạm, ma sát, độ nảy và **Rigid Body World**.
+
+## Xem
+
+<Figure src="images/physics_rigid-body_properties_settings_panel.png" caption="Panel Settings của Rigid Body: Type, Mass, Dynamic, Animated." />
+
+## Hiểu
+
+### Hai loại vật
+
+**Rigid Body** mô phỏng **vật cứng không biến dạng**, chỉ dùng cho **mesh**. Có hai loại:
+
+- **Active** (động): chịu trọng lực, rơi, bị đẩy khi va chạm. Ví dụ viên gạch, quả bóng.
+- **Passive** (tĩnh): đứng yên làm vật cản. Ví dụ sàn nhà, bức tường.
+
+Thêm bằng tab **Physics ‣ Rigid Body**, hoặc **Object ‣ Rigid Body ‣ Add Active / Add Passive**.
+
+Lưu ý quan trọng: mô phỏng **ghi đè vị trí** hiển thị mà **không đổi transform thật** của object. Muốn chốt vị trí hiện tại, dùng **Object ‣ Apply ‣ Object Transform**.
+
+### Các thông số
+
+**Settings:** **Mass** (khối lượng, có nút **Calculate Mass** với các chất liệu mẫu), **Dynamic** (bật để vật chịu mô phỏng), **Animated** (vật theo keyframe thay vì vật lý).
+
+**Dynamics:** **Damping Translation/Rotation** (giảm tốc, giúp vật nhanh dừng) và **Deactivation** (cho vật nằm yên thì "ngủ").
+
+**Collisions:**
+- **Shape**: hình dùng để tính va chạm: Box, Sphere, Capsule, Cylinder, Cone, **Convex Hull**, **Mesh**, Compound Parent.
+- **Friction** (ma sát) và **Bounciness** (độ nảy).
+- **Margin**: độ dày an toàn quanh hình.
+
+### Rigid Body World
+
+Cả cảnh có một **Rigid Body World** (Scene Properties). Ở đó bạn đặt **Speed**, **Substeps Per Frame**, **Solver Iterations** và khoảng khung hình trong mục **Cache** (Start/End, Bake). Khi vật xuyên nhau hoặc run, hãy **tăng Substeps và Solver Iterations**.
+
+### Mẹo ổn định
+
+- Vật Passive có keyframe thì tick **Animated**.
+- **Object ‣ Rigid Body ‣ Bake To Keyframes** biến kết quả thành keyframe để sửa tay.
+- Vật nên lớn hơn khoảng **20 cm** trong đơn vị Blender; nhỏ hơn dễ mất ổn định.
+- Với vật nhỏ hoặc nhanh, tránh Shape **Mesh**; dùng Convex Hull hoặc hình đơn giản.
+
+## Làm thử
+
+1. Thêm **Plane**, phóng to, chọn **Object ‣ Rigid Body ‣ Add Passive**. Đây là sàn.
+2. Chọn Default Cube, nâng lên cao bằng <Kbd>G</Kbd> <Kbd>Z</Kbd>, rồi **Object ‣ Rigid Body ‣ Add Active**.
+3. Bấm <Kbd>Space</Kbd> để Play. Khối rơi và nằm lên sàn.
+4. Trong tab Physics của Cube, tăng **Bounciness** lên 0,7 và Play lại. Khối nảy.
+5. Nhân bản khối vài lần (<Kbd>Shift</Kbd> + <Kbd>D</Kbd>), xếp chồng lên cao rồi Play: cả đống đổ xuống.
+6. Trong **Scene ‣ Rigid Body World**, thử tăng **Substeps Per Frame** nếu đống khối bị run.
+
+**Tự kiểm tra:** bạn giải thích được vì sao sàn nên là Passive còn khối là Active.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Vật nào nên là Passive?
+    <Option id="a">Sàn nhà đứng yên</Option>
+    <Option id="b">Quả bóng đang lăn</Option>
+    <Option id="c">Viên gạch rơi</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Vật xuyên nhau hoặc run thì nên làm gì?
+    <Option id="a">Giảm Mass về 0</Option>
+    <Option id="b">Tăng Substeps và Solver Iterations</Option>
+    <Option id="c">Xóa Rigid Body World</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Muốn vật Passive di chuyển theo keyframe thì bật gì?
+    <Option id="a">Dynamic</Option>
+    <Option id="b">Damping</Option>
+    <Option id="c">Animated</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Rigid Body introduction](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html)
+- [Rigid Body collisions](https://docs.blender.org/manual/en/latest/physics/rigid_body/properties/collisions.html)
+- [Rigid Body World](https://docs.blender.org/manual/en/latest/physics/rigid_body/world.html)
+- [Rigid Body tips](https://docs.blender.org/manual/en/latest/physics/rigid_body/tips.html)
+- Bài tiếp theo: **L12.3** Cloth và Soft Body: vải và vật mềm.

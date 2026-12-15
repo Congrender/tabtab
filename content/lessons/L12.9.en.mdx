@@ -1,0 +1,93 @@
+---
+id: L12.9
+module: M12
+lang: en
+title: "Video Sequencer: basic video editing"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L6.13]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift+A", action: "Add a strip" }
+  - { keys: "K", action: "Cut strip" }
+manualRefs:
+  - editors/video_sequencer/introduction.html
+  - video_editing/edit/montage/strips/introduction.html
+  - video_editing/edit/montage/strips/movie.html
+  - video_editing/edit/montage/strips/image.html
+  - video_editing/edit/montage/strips/sound.html
+  - video_editing/workspaces.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Open the **Video Editing** workspace, add **strips** (video, image, sound) to the editing timeline, cut and arrange them, then export a video.
+
+## Watch
+
+<Figure src="images/editors_vse_combi-sequencer-preview.png" caption="The Video Sequencer with Preview and Sequencer areas." />
+
+## Understand
+
+### Blender edits video too
+
+The **Video Sequencer** (VSE) is a built-in video editor: combine clips, images, audio, text and 3D scenes into a film. The **Video Editing** workspace is the convenient place. It has **Sequencer**, **Preview** or **Sequencer & Preview** views.
+
+### Strips: the unit of editing
+
+Everything on the timeline is a **strip**. Add them with <Kbd>Shift</Kbd> + <Kbd>A</Kbd> (Add): the strip lands at the **playhead**.
+
+- **Movie**: video. **Fit Method** (Scale to Fit / Scale to Fill) controls how it fits the frame.
+- **Image/Sequence**: a still or image sequence; default length **25 frames**.
+- **Sound**: audio. Overlapping sounds are mixed.
+
+Each strip lives on a **channel** (row). A strip on a higher channel covers the ones below.
+
+### Cutting and arranging
+
+- <Kbd>K</Kbd> cuts the strip at the playhead.
+- Drag a strip to move it; drag an edge to change its length.
+- Quick selecting: <Kbd>A</Kbd> all, <Kbd>Alt</Kbd> + <Kbd>A</Kbd> none, <Kbd>B</Kbd> box select.
+- **Snapping**: hold <Kbd>Ctrl</Kbd> while dragging to snap to frames/strips.
+
+### Setup before export
+
+In **Output Properties** set **Resolution**, **Frame Range**, **File Format** and **Output path**. Then **Render ‣ Render Animation** to export. Pick **FFmpeg Video** if you want an MP4.
+
+### Mixing with 3D
+
+A **Scene** strip puts a 3D scene on the editing timeline, handy for assembling several renders.
+
+## Try it
+
+1. Open the **Video Editing** workspace. Put the playhead at frame 1.
+2. <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Movie**, pick a clip. A video strip (and audio if present) appears.
+3. Move the playhead to the middle of the clip and press <Kbd>K</Kbd> to cut. Delete the second half with <Kbd>X</Kbd>.
+4. Add an **Image** (such as a render) after the clip, on the same channel.
+5. Add a **Sound** file as background music on a lower channel.
+6. In **Output Properties** set **FFmpeg Video** and **Render ‣ Render Animation**.
+
+**Self-check:** you can add, cut and arrange strips and know the export settings.
+
+## Check
+
+<Quiz>
+  <Question kind="keys" answer="Shift+A">Shortcut to add a strip in the Sequencer?</Question>
+  <Question kind="keys" answer="K">Shortcut to cut a strip at the playhead?</Question>
+  <Question kind="choice" answer="c">
+    What about a strip on a higher channel?
+    <Option id="a">It is muted</Option>
+    <Option id="b">It is deleted</Option>
+    <Option id="c">It covers the strips below</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Video Sequencer](https://docs.blender.org/manual/en/latest/editors/video_sequencer/introduction.html)
+- [Strips](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/introduction.html)
+- [Movie strip](https://docs.blender.org/manual/en/latest/video_editing/edit/montage/strips/movie.html)
+- [Video Editing workspaces](https://docs.blender.org/manual/en/latest/video_editing/workspaces.html)
+- Next lesson: **L12.10** Advanced editing: transitions, overlays and effects.

@@ -1,0 +1,97 @@
+---
+id: L12.5
+module: M12
+lang: vi
+title: "Particles và Force Field: hạt và lực tác động"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 9 phút
+prerequisites: [L12.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/particles/introduction.html
+  - physics/forces/force_fields/introduction.html
+  - physics/forces/force_fields/types/wind.html
+  - physics/forces/force_fields/types/vortex.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Biết **Particle System** phát hạt từ một mesh (Emitter) hoặc tạo tóc/cỏ (Hair), và dùng **Force Field** như Wind, Vortex để tác động lên mô phỏng.
+
+## Xem
+
+<Figure src="images/physics_particles_particle-system-panel_panel.png" caption="Panel Particle System trong tab Particles." />
+
+## Hiểu
+
+### Particles là gì
+
+**Particles** là **rất nhiều phần tử** (thường hàng nghìn) phát ra từ một mesh. Mỗi hạt có thể là một chấm sáng hoặc một mesh, có **tuổi thọ**, và bị ảnh hưởng bởi trọng lực, gió, va chạm. Bạn thấy chúng như một **Particle Modifier**, nhưng mọi thông số nằm ở **tab Particles**.
+
+Có hai loại chính:
+
+- **Emitter**: hạt **bay ra** từ mesh: tia lửa, bụi, mưa, khói, ma thuật. Chỉnh **Number** (số hạt), **Frame Start/End** (khi nào phát), **Lifetime** (tuổi thọ).
+- **Hair**: hạt tạo thành **sợi cong**: tóc, lông thú, cỏ. Có thể **chải, cắt, thêm** trong **Particle Edit Mode**.
+
+### Cách hiển thị (Render)
+
+Hạt có thể render thành **Halo** (chấm sáng cho lửa, mây), **Object/Collection** (mỗi hạt "mang" một vật khác, ví dụ đàn cá, đàn ong), hoặc **Path** (sợi cho Hair).
+
+### Force Field: lực từ bên ngoài
+
+**Force Field** là cách thêm chuyển động cho mô phỏng. Tạo bằng **Add ‣ Force Field** (một Empty mang trường lực). Nhiều loại, trong đó dễ dùng nhất:
+
+- **Wind**: gió thổi đều theo một hướng. Hợp thổi cờ, thổi hạt.
+- **Vortex**: lực xoáy quanh một trục, như lốc xoáy.
+- **Force**: hút hoặc đẩy theo hướng tâm.
+
+Thông số chung: **Shape** (Point, Line, Plane...), **Strength** (độ mạnh, có thể **âm** để đảo chiều), **Flow**. **Curve Guide** là loại đặc biệt, chỉ gắn trên **curve object**.
+
+### Hai lưu ý
+
+- Force Field **tự động tác động mọi thứ** (Particles, Soft Body, Rigid Body, Cloth). Muốn một vật bỏ qua, giảm loại trường lực đó trong **Field Weights** của vật.
+- Sau khi đổi Force Field hoặc Collision, phải **Free Cache** (xóa cache) rồi chạy lại. Blender không tự làm.
+
+## Làm thử
+
+1. Chọn Default Cube, mở tab **Particles**, bấm **+** để tạo Particle System. Mặc định là **Emitter**.
+2. Bấm <Kbd>Space</Kbd>: hạt phát ra và rơi xuống do trọng lực. Chỉnh **Number** và **Lifetime**.
+3. Trong tab Render của particle, thử đổi **Render As** sang **Object** và chọn một mesh nhỏ làm hạt.
+4. Thêm gió: **Add ‣ Force Field ‣ Wind**, xoay Empty cho hướng thổi. Play lại: hạt bị thổi lệch.
+5. Đổi sang **Vortex** (hoặc thêm Vortex) để thấy hạt xoáy.
+6. Nếu kết quả không đổi, hãy **Free Cache** trong tab Physics của vật.
+
+**Tự kiểm tra:** bạn phân biệt được Emitter và Hair, và biết Strength âm làm gì.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Particle loại nào dùng để làm tóc, lông, cỏ?
+    <Option id="a">Emitter</Option>
+    <Option id="b">Hair</Option>
+    <Option id="c">Halo</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Force Field loại nào thổi hạt theo một hướng?
+    <Option id="a">Wind</Option>
+    <Option id="b">Vortex</Option>
+    <Option id="c">Texture</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Sau khi đổi Force Field cần làm gì?
+    <Option id="a">Khởi động lại Blender</Option>
+    <Option id="b">Xóa Camera</Option>
+    <Option id="c">Free Cache rồi chạy lại</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Particles introduction](https://docs.blender.org/manual/en/latest/physics/particles/introduction.html)
+- [Force fields](https://docs.blender.org/manual/en/latest/physics/forces/force_fields/introduction.html)
+- [Wind field](https://docs.blender.org/manual/en/latest/physics/forces/force_fields/types/wind.html)
+- [Vortex field](https://docs.blender.org/manual/en/latest/physics/forces/force_fields/types/vortex.html)
+- Bài tiếp theo: **L12.6** Compositor: xử lý ảnh bằng node.

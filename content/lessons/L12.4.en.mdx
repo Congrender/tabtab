@@ -1,0 +1,92 @@
+---
+id: L12.4
+module: M12
+lang: en
+title: "Fluid: smoke, fire and liquid"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L12.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/fluid/introduction.html
+  - physics/fluid/type/domain/index.html
+  - physics/fluid/type/flow.html
+  - physics/fluid/type/effector.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Build a **Fluid** simulation from a **Domain**, **Flow** and **Effector**, know the difference between **smoke/fire (Gas)** and **liquid**, then Bake.
+
+## Watch
+
+<Figure src="images/physics_fluid_introduction_liquid-example.png" caption="A liquid simulated with Fluid." />
+
+## Understand
+
+### Three roles in a Fluid simulation
+
+Fluid needs at least **two things**: a **Domain** and at least one **Flow**.
+
+- **Domain**: the **box** that contains the whole simulation, using the mesh's bounding box. Anything outside is ignored. A Domain is either **Gas** (smoke, fire) or **Liquid**. **This type cannot be changed midway**, so choose correctly at the start.
+- **Flow**: the **source** that emits smoke, fire or liquid. **Flow Type**: **Smoke**, **Fire + Smoke**, **Fire**, **Liquid**. **Flow Behavior**: **Inflow** (keeps adding), **Outflow** (removes), **Geometry** (only the initial shape). A Flow must sit **inside** the Domain.
+- **Effector**: an object that **acts on** the fluid: **Collision** (obstacle) or **Guide** (steers it).
+
+### Key Domain settings
+
+- **Resolution Divisions**: number of **voxels** (small cells) per side. Higher means more detail but **slower and much more RAM**. Keep it low while testing.
+- **Time Scale**: speed of the simulation.
+- **Adaptive Time Steps**: automatically splits time steps for stability with fast motion.
+
+### Workflow
+
+1. Create the **Domain** (a Cube around the region) ‣ Physics ‣ **Fluid** ‣ Type **Domain** ‣ pick Gas or Liquid.
+2. Create the **Flow** (a small mesh inside) ‣ Fluid ‣ Type **Flow**.
+3. Add an **Effector** if you need an obstacle.
+4. Assign a **material** to the Domain if you want smoke/fire color and density (Volume).
+5. **Save the file**, then **Bake** in the Domain's Cache panel.
+
+The **Quick Smoke** and **Quick Liquid** tools (Object ‣ Quick Effects) set up most of this for you.
+
+## Try it
+
+1. Open a new file. Select the Default Cube, **Object ‣ Quick Effects ‣ Quick Smoke**. Blender creates the Domain and Flow.
+2. Press <Kbd>Space</Kbd> to Play: smoke rises from the cube. If slow, lower the Domain's **Resolution Divisions**.
+3. Delete everything and repeat with **Quick Liquid**: a block of liquid falls inside a box.
+4. Add a **Collision Effector**: a small Cube placed in the box, Physics tab ‣ Fluid ‣ Type **Effector**. The liquid hits it.
+5. **Save the file** then **Bake** (Domain's Cache panel).
+
+**Self-check:** you can say why switching a Domain from Gas to Liquid midway is a bad idea.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    What does a Fluid simulation need at minimum?
+    <Option id="a">A Domain and at least one Flow</Option>
+    <Option id="b">Only an Effector</Option>
+    <Option id="c">Only a Camera</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    What happens with high Resolution Divisions?
+    <Option id="a">Faster</Option>
+    <Option id="b">Nothing changes</Option>
+    <Option id="c">More detail but slower and more RAM</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Which Flow Behavior keeps adding material?
+    <Option id="a">Outflow</Option>
+    <Option id="b">Inflow</Option>
+    <Option id="c">Geometry</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Fluid introduction](https://docs.blender.org/manual/en/latest/physics/fluid/introduction.html)
+- [Fluid Domain](https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/index.html)
+- [Fluid Flow](https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html)
+- [Fluid Effector](https://docs.blender.org/manual/en/latest/physics/fluid/type/effector.html)
+- Next lesson: **L12.5** Particles and Force Fields.

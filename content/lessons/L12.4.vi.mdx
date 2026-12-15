@@ -1,0 +1,92 @@
+---
+id: L12.4
+module: M12
+lang: vi
+title: "Fluid: khói, lửa và chất lỏng"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 10 phút
+prerequisites: [L12.1]
+tracks: [animation, procedural]
+manualRefs:
+  - physics/fluid/introduction.html
+  - physics/fluid/type/domain/index.html
+  - physics/fluid/type/flow.html
+  - physics/fluid/type/effector.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Dựng một mô phỏng **Fluid** gồm **Domain**, **Flow** và **Effector**, biết khác nhau giữa **khói/lửa (Gas)** và **chất lỏng (Liquid)**, rồi Bake.
+
+## Xem
+
+<Figure src="images/physics_fluid_introduction_liquid-example.png" caption="Chất lỏng mô phỏng bằng Fluid." />
+
+## Hiểu
+
+### Ba vai trong một mô phỏng Fluid
+
+Fluid cần ít nhất **hai thứ**: một **Domain** và ít nhất một **Flow**.
+
+- **Domain**: **hộp** chứa toàn bộ mô phỏng, dùng đường bao (bounding box) của mesh. Mọi thứ ngoài hộp bị bỏ qua. Domain có hai loại: **Gas** (khói, lửa) hoặc **Liquid** (chất lỏng). **Loại này không đổi được giữa chừng**, hãy chọn đúng từ đầu.
+- **Flow**: **nguồn** phát ra khói, lửa hoặc chất lỏng. **Flow Type**: **Smoke**, **Fire + Smoke**, **Fire**, **Liquid**. **Flow Behavior**: **Inflow** (liên tục thêm vào), **Outflow** (hút đi), **Geometry** (chỉ là hình ban đầu). Flow phải nằm **trong** Domain.
+- **Effector**: vật **tác động** lên chất lỏng: **Collision** (vật cản) hoặc **Guide** (dẫn hướng).
+
+### Thông số quan trọng của Domain
+
+- **Resolution Divisions**: số **voxel** (ô nhỏ) trên mỗi cạnh. Càng cao càng chi tiết nhưng **chậm và tốn RAM nhiều**. Khi thử, đặt thấp.
+- **Time Scale**: tốc độ chạy của mô phỏng.
+- **Adaptive Time Steps**: tự chia bước thời gian để ổn định khi chuyển động nhanh.
+
+### Quy trình làm việc
+
+1. Tạo **Domain** (Cube bao quanh vùng) ‣ Physics ‣ **Fluid** ‣ Type **Domain** ‣ chọn Gas hoặc Liquid.
+2. Tạo **Flow** (một mesh nhỏ bên trong) ‣ Fluid ‣ Type **Flow**.
+3. Thêm **Effector** nếu cần vật cản.
+4. Gán **material** cho Domain nếu muốn khói/lửa có màu và mật độ (Volume).
+5. **Lưu file**, rồi **Bake** trong panel Cache của Domain.
+
+Có sẵn công cụ nhanh **Quick Smoke** và **Quick Liquid** (Object ‣ Quick Effects) tự dựng hầu hết các bước trên.
+
+## Làm thử
+
+1. Mở file mới. Chọn Default Cube, **Object ‣ Quick Effects ‣ Quick Smoke**. Blender tự tạo Domain và Flow.
+2. Bấm <Kbd>Space</Kbd> để Play: khói bốc lên từ khối. Nếu chậm, giảm **Resolution Divisions** của Domain.
+3. Xóa mọi thứ, làm lại với **Quick Liquid**: một khối chất lỏng rơi trong hộp.
+4. Thử thêm một **Effector Collision**: một Cube nhỏ đặt trong hộp, tab Physics ‣ Fluid ‣ Type **Effector**. Chất lỏng sẽ va vào nó.
+5. **Lưu file** rồi **Bake** (panel Cache của Domain).
+
+**Tự kiểm tra:** bạn nói được vì sao đổi Domain từ Gas sang Liquid giữa chừng là không nên.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="a">
+    Mô phỏng Fluid cần tối thiểu những gì?
+    <Option id="a">Một Domain và ít nhất một Flow</Option>
+    <Option id="b">Chỉ một Effector</Option>
+    <Option id="c">Chỉ một Camera</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Resolution Divisions cao thì sao?
+    <Option id="a">Nhanh hơn</Option>
+    <Option id="b">Không đổi gì</Option>
+    <Option id="c">Chi tiết hơn nhưng chậm và tốn RAM</Option>
+  </Question>
+  <Question kind="choice" answer="b">
+    Flow Behavior nào liên tục thêm chất vào?
+    <Option id="a">Outflow</Option>
+    <Option id="b">Inflow</Option>
+    <Option id="c">Geometry</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Fluid introduction](https://docs.blender.org/manual/en/latest/physics/fluid/introduction.html)
+- [Fluid Domain](https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/index.html)
+- [Fluid Flow](https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html)
+- [Fluid Effector](https://docs.blender.org/manual/en/latest/physics/fluid/type/effector.html)
+- Bài tiếp theo: **L12.5** Particles và Force Field.

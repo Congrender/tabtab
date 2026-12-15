@@ -1,0 +1,104 @@
+---
+id: L12.14
+module: M12
+lang: vi
+title: "Dự án: tháp gạch đổ, hậu kỳ và dựng phim"
+blenderVersion: "5.3"
+level: Nâng cao
+duration: 45 phút
+prerequisites: [L12.2, L12.7, L12.9, L6.8]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Shift+R", action: "Lặp lại thao tác trước" }
+manualRefs:
+  - physics/rigid_body/introduction.html
+  - physics/baking.html
+  - compositing/introduction.html
+  - editors/video_sequencer/introduction.html
+credits: "Nội dung chuyển thể từ Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Hình: Blender Manual."
+---
+
+## Mục tiêu
+
+Làm một clip ngắn từ đầu đến cuối: mô phỏng **tháp gạch bị bóng húc đổ** bằng Rigid Body, **Bake**, render **EEVEE**, thêm **hậu kỳ** trong Compositor, rồi dựng thêm **tiêu đề** và xuất **MP4** bằng Sequencer.
+
+## Xem
+
+<Figure src="images/tabtab_m12-pipeline.svg" caption="Sáu bước của dự án: dựng cảnh, Rigid Body, Bake, Render, Compositor, Sequencer." />
+
+## Hiểu
+
+Dự án gom các kỹ năng của Module 12 vào một quy trình hoàn chỉnh. Hãy giữ nguyên **thứ tự**, vì mỗi bước cần bước trước đã xong:
+
+1. **Dựng cảnh** (gạch, sàn, quả bóng, đèn, camera).
+2. **Rigid Body**: sàn Passive, gạch và bóng Active.
+3. **Bake** mô phỏng (lưu file trước).
+4. **Render** chuỗi ảnh bằng EEVEE.
+5. **Compositor**: Bloom, Vignette, Film Grain.
+6. **Sequencer**: tiêu đề chữ và xuất MP4.
+
+### Mẹo chuẩn bị
+
+Gạch nên **đủ lớn** (khoảng 0,6 × 0,3 × 0,3 m) để mô phỏng ổn định. Dùng **Convex Hull** hoặc Box cho Shape. Nếu tháp run, tăng **Substeps** và **Solver Iterations** ở Rigid Body World.
+
+## Làm thử
+
+**1. Dựng cảnh**
+- Xóa mọi thứ. Thêm **Plane** lớn làm sàn. Thêm một **Cube**, đặt kích thước 0,6 × 0,3 × 0,3 (Dimensions ở Sidebar), đặt nằm trên sàn.
+- Dựng tháp: <Kbd>Shift</Kbd> + <Kbd>D</Kbd> rồi <Kbd>Z</Kbd> 0,3 <Kbd>Enter</Kbd>, sau đó nhấn <Kbd>Shift</Kbd> + <Kbd>R</Kbd> để lặp thêm khoảng 8 lần. Có thể xoay một số viên 90° cho giống tường.
+- Thêm **UV Sphere** làm bóng, đặt cách tháp vài mét, **Apply Scale**.
+- Thêm một **Sun** và camera nhìn vào tháp.
+
+**2. Rigid Body**
+- Sàn: **Object ‣ Rigid Body ‣ Add Passive**.
+- Gạch và bóng: chọn tất cả rồi **Add Active**. Tăng **Mass** của bóng (ví dụ 20).
+
+**3. Bóng bay vào tháp**
+- Chọn bóng, tab Physics, tick **Animated**. Ở khung 1, bấm <Kbd>I</Kbd> trên Location **và** Animated. Ở khung 20, đưa bóng sát tháp, key Location và **bỏ tick Animated** rồi key lại Animated.
+- Play: bóng lao tới, chuyển sang vật lý và húc đổ tháp.
+
+**4. Bake**
+- **Lưu file.** Trong **Scene ‣ Rigid Body World ‣ Cache**, đặt khoảng 1–120 và bấm **Bake**.
+
+**5. Render**
+- Chọn **EEVEE**, độ phân giải 1920×1080, **Frame Range** 1–120, định dạng **PNG**. Render Animation ra chuỗi ảnh.
+
+**6. Hậu kỳ**
+- Trong Compositor thêm **Bloom** (Threshold vừa phải), **Vignette**, **Film Grain**, nối tới Group Output. Render lại ra chuỗi ảnh đã xử lý.
+
+**7. Dựng và xuất**
+- Workspace **Video Editing**, <Kbd>Shift</Kbd> + <Kbd>A</Kbd> ‣ **Image/Sequence**, chọn chuỗi ảnh. Thêm **Text** ở đầu, **Cross** nếu cần.
+- **Output**: FFmpeg Video, MP4. **Render Animation**.
+
+**Tự kiểm tra:** bạn có một file MP4 với tháp đổ, hậu kỳ và tiêu đề.
+
+## Kiểm tra
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    Vì sao phải lưu file trước khi Bake?
+    <Option id="a">Để giảm dung lượng</Option>
+    <Option id="b">Bake chỉ ghi được khi file đã lưu ra ổ đĩa</Option>
+    <Option id="c">Để tắt vật lý</Option>
+  </Question>
+  <Question kind="choice" answer="a">
+    Làm sao cho bóng bay theo keyframe rồi chuyển sang vật lý?
+    <Option id="a">Key tick Animated rồi bỏ tick</Option>
+    <Option id="b">Đổi Gravity</Option>
+    <Option id="c">Dùng Cloth</Option>
+  </Question>
+  <Question kind="choice" answer="c">
+    Nên làm bước nào sau Bake?
+    <Option id="a">Dựng lại cảnh</Option>
+    <Option id="b">Xóa Rigid Body World</Option>
+    <Option id="c">Render chuỗi ảnh</Option>
+  </Question>
+</Quiz>
+
+## Tra sâu
+
+- [Rigid Body](https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html)
+- [Baking](https://docs.blender.org/manual/en/latest/physics/baking.html)
+- [Compositing](https://docs.blender.org/manual/en/latest/compositing/introduction.html)
+- [Video Sequencer](https://docs.blender.org/manual/en/latest/editors/video_sequencer/introduction.html)
+- Hoàn thành Module 12 và toàn bộ lộ trình M0–M12. Tiếp theo: tự làm dự án của riêng bạn, dùng Tìm kiếm để tra từng chủ đề khi cần.

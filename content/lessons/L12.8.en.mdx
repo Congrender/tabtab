@@ -1,0 +1,93 @@
+---
+id: L12.8
+module: M12
+lang: en
+title: "Motion tracking: following motion in video"
+blenderVersion: "5.3"
+level: Advanced
+duration: 10 min
+prerequisites: [L6.5]
+tracks: [animation, procedural]
+shortcuts:
+  - { keys: "Home", action: "Frame all" }
+  - { keys: "T", action: "Toggle Toolbar" }
+  - { keys: "N", action: "Toggle Sidebar" }
+manualRefs:
+  - editors/clip/introduction.html
+  - movie_clip/movie_clips.html
+  - movie_clip/tracking/introduction.html
+  - movie_clip/tracking/clip/marker.html
+credits: "Adapted from the Blender 5.3 Manual, Blender Documentation Team, CC-BY-SA 4.0. Images: Blender Manual."
+---
+
+## Goal
+
+Load a video into the **Movie Clip Editor**, place **markers** to follow motion points, and understand how tracking data drives a camera or 3D object so CG fits into real footage.
+
+## Watch
+
+<Figure src="images/editors_clip_introduction_example.png" caption="The Movie Clip Editor tracking points on footage." />
+
+## Understand
+
+### What tracking is for
+
+**Motion tracking** analyses real video to **recover the motion** of the camera or an object. That lets you place a 3D model in the footage so it **stays locked** to the scene as the camera moves (the "match move" technique).
+
+### Movie Clip and the editor
+
+A **Movie Clip** is a data-block holding a video or image sequence (File Path, **Start Frame**, **Frame Offset**, **Color Space**). Open it in the **Movie Clip Editor**, which has two modes: **Tracking** and **Mask**. View types: **Clip**, **Graph**, **Dope Sheet**.
+
+Useful keys: <Kbd>Home</Kbd> frames the whole clip, <Kbd>T</Kbd> toggles the Toolbar, <Kbd>N</Kbd> the Sidebar.
+
+### Markers: tracked points
+
+Each **marker** has two areas:
+
+- **Pattern**: a small area holding the detail to match (a corner, a high-contrast speck).
+- **Search**: a larger area where Blender looks for the Pattern in the next frame.
+
+Pick points with **strong contrast, not occluded, not reflective**. Move a marker with <Kbd>G</Kbd>, scale <Kbd>S</Kbd>, rotate <Kbd>R</Kbd>. Then **Track** forwards/backwards; if a point slips, fix it by hand at that frame.
+
+There are also **Plane Tracks**: tracking a **flat surface** (a screen, a sign) so you can swap its image.
+
+### From data to the 3D scene
+
+With enough tracked points, Blender **solves** the camera motion (Camera Tracking) or an object's motion (Object Tracking) and applies it to the 3D scene through **constraints**. If the lens distorts, use the **Lens** panel and the **Annotation** tool to calibrate.
+
+## Try it
+
+1. Switch an area to the **Movie Clip Editor** (or the **Motion Tracking** workspace). Click **Open** and pick a short video of yours.
+2. Switch to **Tracking** mode. Press <Kbd>Home</Kbd> to see the whole clip.
+3. Place a few **markers** on clearly contrasting points (<Kbd>Ctrl</Kbd> + **LMB** or use the Marker tool).
+4. Click **Track Forwards** to follow them to the end. Delete any that slip.
+5. Open the **Sidebar** (<Kbd>N</Kbd>) to see the track's settings.
+6. Switch the view to **Graph** to see the points' paths.
+
+**Self-check:** you can tell Pattern from Search and pick good points to track.
+
+## Check
+
+<Quiz>
+  <Question kind="choice" answer="b">
+    What is a marker's Pattern area?
+    <Option id="a">The large search area</Option>
+    <Option id="b">The small area holding the detail to match</Option>
+    <Option id="c">A paint area</Option>
+  </Question>
+  <Question kind="keys" answer="T">Shortcut to toggle the Toolbar in the Movie Clip Editor?</Question>
+  <Question kind="choice" answer="a">
+    What makes a good point to track?
+    <Option id="a">High contrast and not occluded</Option>
+    <Option id="b">A plain white area</Option>
+    <Option id="c">A reflective surface</Option>
+  </Question>
+</Quiz>
+
+## Go deeper
+
+- [Movie Clip Editor](https://docs.blender.org/manual/en/latest/editors/clip/introduction.html)
+- [Movie clips](https://docs.blender.org/manual/en/latest/movie_clip/movie_clips.html)
+- [Motion tracking](https://docs.blender.org/manual/en/latest/movie_clip/tracking/introduction.html)
+- [Tracking markers](https://docs.blender.org/manual/en/latest/movie_clip/tracking/clip/marker.html)
+- Next lesson: **L12.9** Video Sequencer: basic video editing.
