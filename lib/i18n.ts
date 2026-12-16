@@ -311,7 +311,7 @@ const dict = {
     vi: "Nguyên văn Blender 5.3 Manual, © Blender Documentation Team, giấy phép CC BY-SA 4.0. Hình ảnh tải từ docs.blender.org.",
     en: "Verbatim Blender 5.3 Manual, © Blender Documentation Team, licensed CC BY-SA 4.0. Images load from docs.blender.org.",
   },
-  rd_lang_note: { vi: "Manual chỉ có bản tiếng Anh; phần giải thích tiếng Việt nằm ở bài học, Kiến thức và Danh mục.", en: "" },
+  rd_lang_note: { vi: "Manual chỉ có bản tiếng Anh. Dòng chữ màu cam dưới mỗi thiết lập là giải thích tiếng Việt của TabTab (đang bổ sung dần theo chương).", en: "" },
   rd_drawer: { vi: "Tra manual", en: "Manual" },
   rd_drawer_sub: { vi: "Đọc {n} trang nguồn ngay cạnh bài", en: "Read the {n} source pages beside the lesson" },
   rd_close: { vi: "Đóng", en: "Close" },

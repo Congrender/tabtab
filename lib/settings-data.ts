@@ -37,7 +37,8 @@ export function searchSettings(ix: SettingIndex, query: string, limit = 6): Sett
     else if (n.includes(k)) s = 3;
     else if (words.length > 1 && words.every((w) => n.includes(w))) s = 4;
     else if (k.length >= 3 && ix.vis[i] && words.every((w) => ix.vis[i].includes(w))) s = 5;
-    if (s >= 0) hits.push([s * 1000 + Math.min(n.length, 999), i]);
+    // Within a tier: real settings before enum options, then shorter names first.
+    if (s >= 0) hits.push([s * 1000 + (ix.rows[i][4] ? 500 : 0) + Math.min(n.length, 499), i]);
   }
   hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const out: SettingRow[] = [];
