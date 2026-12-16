@@ -5,11 +5,12 @@ import { ChevronRight, Search } from "lucide-react";
 import type { Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
 import { manualHref } from "@/lib/manual-data";
-import { fold, loadChapterSettings, pageLabel, type ChapterRow } from "@/lib/settings-data";
+import { DEEP_LABELS, fold, loadChapterSettings, loadDeepCards, pageLabel, type ChapterRow, type DeepCard } from "@/lib/settings-data";
 
 /** Pages of one manual chapter; each opens to list its settings with the manual's definition and the VI line. */
-export default function OptionsChapter({ lang, chapter, pages }: { lang: Lang; chapter: string; pages: [number, string, string, number, number][] }) {
+export default function OptionsChapter({ lang, chapter, pages, hasDeep }: { lang: Lang; chapter: string; pages: [number, string, string, number, number][]; hasDeep: boolean }) {
   const [rows, setRows] = useState<ChapterRow[] | null>(null);
+  const [deep, setDeep] = useState<Record<string, DeepCard>>({});
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [q, setQ] = useState("");
   const k = fold(q.trim());
@@ -17,10 +18,11 @@ export default function OptionsChapter({ lang, chapter, pages }: { lang: Lang; c
     if (!open.size && !k) return;
     let live = true;
     loadChapterSettings(chapter).then((r) => live && setRows(r));
+    if (hasDeep && lang === "vi") loadDeepCards(chapter).then((d) => live && setDeep(d));
     return () => {
       live = false;
     };
-  }, [chapter, open.size, k]);
+  }, [chapter, open.size, k, hasDeep, lang]);
   const byPage = useMemo(() => {
     const m = new Map<number, ChapterRow[]>();
     for (const r of rows ?? []) if (!k || fold(r[2]).includes(k) || fold(r[7]).includes(k)) m.set(r[0], [...(m.get(r[0]) ?? []), r]);
@@ -76,6 +78,7 @@ export default function OptionsChapter({ lang, chapter, pages }: { lang: Lang; c
                             {r[1] === 2 && r[5] && <span className="ml-2 text-[12px] text-muted">{t(lang, "opt_option_of", { p: r[5] })}</span>}
                           </dt>
                           {lang === "vi" && r[7] && <dd className="text-sm text-accent-ink" lang="vi">{r[7]}</dd>}
+                          {lang === "vi" && deep[`${path}#${r[3]}`] && <DeepBox card={deep[`${path}#${r[3]}`]} />}
                           {r[6] && <dd className="text-[13px] leading-5 text-muted" lang="en">{r[6]}</dd>}
                         </div>
                       )
@@ -89,5 +92,22 @@ export default function OptionsChapter({ lang, chapter, pages }: { lang: Lang; c
         })}
       </ul>
     </div>
+  );
+}
+
+function DeepBox({ card }: { card: DeepCard }) {
+  return (
+    <dd className="tt-deep my-1" lang="vi">
+      <details>
+        <summary>{DEEP_LABELS.title}</summary>
+        {(["what", "when", "tip"] as const).map((k) =>
+          card[k] ? (
+            <p key={k}>
+              <strong>{DEEP_LABELS[k]}:</strong> {card[k]}
+            </p>
+          ) : null
+        )}
+      </details>
+    </dd>
   );
 }

@@ -10,7 +10,8 @@ Writes
     [pageIndex, kind 0/1/2, name, anchor, section, parent, EN definition, VI line]
 - public/data/settings-index.json : compact rows for Ctrl K, loaded on demand
     [name, pageIndex, anchor, section, parent, vi]
-- content/settings/stats.json : per chapter totals and how many have a VI line
+- public/data/settings-deep/<chapter>.json : "<page>#<anchor>" -> {what, when, tip} "Hiểu sâu" cards
+- content/settings/stats.json : per chapter totals, how many have a VI line / a deep card
 - content/settings/keys.json : chapter -> record keys, the keys VI files must use
 
 Kinds: "h" = section heading (anchor = its section id), "s" = setting/property (a <dt>),
@@ -59,6 +60,13 @@ for f in os.listdir(vdir) if os.path.isdir(vdir) else []:
     if f.endswith(".json"):
         vi.update(json.load(open(os.path.join(vdir, f), encoding="utf-8")))
 
+# "Hiểu sâu" cards: content/settings/deep/<chapter>.json = {key: {"what", "when", "tip"}} (tip optional)
+deep = {}
+ddir = os.path.join(ROOT, "content", "settings", "deep")
+for f in os.listdir(ddir) if os.path.isdir(ddir) else []:
+    if f.endswith(".json"):
+        deep.update(json.load(open(os.path.join(ddir, f), encoding="utf-8")))
+
 by_ch, rows = {}, []
 for path in pages:
     fp = os.path.join(HTML, path)
@@ -103,24 +111,29 @@ for path in pages:
 import shutil
 os.makedirs(os.path.join(ROOT, "content", "settings"), exist_ok=True)
 outdir = os.path.join(ROOT, "public", "data", "settings")
-shutil.rmtree(outdir, ignore_errors=True)
-os.makedirs(outdir)
+deepdir = os.path.join(ROOT, "public", "data", "settings-deep")
+for d in (outdir, deepdir):
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
 KIND = {"h": 0, "s": 1, "o": 2}
 stats = []
 for ch, recs in sorted(by_ch.items()):
     # [pageIndex, kind 0=heading 1=setting 2=option, name, anchor, section, parent, EN definition, VI line]
     json.dump([[page_ix[r["page"]], KIND[r["kind"]], r["name"], r["anchor"], r["section"], r["parent"], r["def"], vi.get(r["key"], "")] for r in recs],
               open(os.path.join(outdir, f"{ch}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    chdeep = {r["page"] + "#" + r["anchor"]: deep[r["key"]] for r in recs if r["key"] in deep}
+    if chdeep:
+        json.dump(chdeep, open(os.path.join(deepdir, f"{ch}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for r in recs:
         rows.append([r["name"], page_ix[r["page"]], r["anchor"], r["section"], r["parent"], vi.get(r["key"], "")])
     stats.append({"chapter": ch, "total": len(recs), "settings": sum(r["kind"] != "h" for r in recs),
                   "vi": sum(r["key"] in vi for r in recs), "viSettings": sum(r["key"] in vi and r["kind"] != "h" for r in recs),
-                  "pages": len({r["page"] for r in recs})})
+                  "pages": len({r["page"] for r in recs}), "deep": len(chdeep)})
 json.dump(rows, open(os.path.join(ROOT, "public", "data", "settings-index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump(stats, open(os.path.join(ROOT, "content", "settings", "stats.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 # Keys of every record, for writing VI files (content/settings/vi/<chapter>.json uses these keys).
 json.dump({ch: [r["key"] for r in recs] for ch, recs in sorted(by_ch.items())}, open(os.path.join(ROOT, "content", "settings", "keys.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-unknown = set(vi) - {r["key"] for recs in by_ch.values() for r in recs}
+unknown = (set(vi) | set(deep)) - {r["key"] for recs in by_ch.values() for r in recs}
 if unknown:
     print("WARNING: VI keys not found in manual:", len(unknown), sorted(unknown)[:5])
-print(len(rows), "rows;", sum(s["vi"] for s in stats), "with VI")
+print(len(rows), "rows;", sum(s["vi"] for s in stats), "with VI;", len(deep), "deep cards")

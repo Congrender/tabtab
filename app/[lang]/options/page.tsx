@@ -19,6 +19,7 @@ export default async function OptionsPage({ params }: PageProps<"/[lang]/options
   const settings = chapters.reduce((n, c) => n + c.settings, 0);
   const vi = chapters.reduce((n, c) => n + c.viSettings, 0);
   const pages = chapters.reduce((n, c) => n + c.pages, 0);
+  const deep = chapters.reduce((n, c) => n + c.deep, 0);
   return (
     <div>
       <Link href={`/${lang}/catalog/`} className="text-sm font-semibold text-accent-ink hover:underline">
@@ -31,6 +32,7 @@ export default async function OptionsPage({ params }: PageProps<"/[lang]/options
         <span className="font-semibold">{t(lang, "opt_coverage")}:</span>
         <Bar value={vi} max={settings} />
         <span className="font-mono text-muted">{t(lang, "opt_vi_n", { a: fmt(vi), b: fmt(settings) })}</span>
+        {deep > 0 && <span className="text-muted">· {t(lang, "opt_deep", { n: fmt(deep) })}</span>}
       </div>
       {refGroups.map((g) => {
         const mine = chapters.filter((c) => c.group === g.id);
@@ -46,6 +48,7 @@ export default async function OptionsPage({ params }: PageProps<"/[lang]/options
                   <span className="block font-semibold group-hover:text-accent-ink">{c.title[lang]}</span>
                   <span className="mt-1 block text-[12px] text-muted">
                     {t(lang, "opt_settings", { n: fmt(c.settings) })} · {t(lang, "opt_pages", { n: fmt(c.pages) })}
+                    {c.deep > 0 && ` · ${t(lang, "opt_deep", { n: fmt(c.deep) })}`}
                   </span>
                   <span className="mt-3 flex items-center gap-2 text-[12px] text-muted">
                     <Bar value={c.viSettings} max={c.settings} />

@@ -33,7 +33,7 @@ export default async function OptionsChapterPage({ params }: PageProps<"/[lang]/
       <p className="mt-2 text-muted">
         {t(lang, "opt_settings", { n: fmt(c.settings) })} · {t(lang, "opt_pages", { n: fmt(c.pages) })} · {t(lang, "opt_vi_n", { a: fmt(c.viSettings), b: fmt(c.settings) })}
       </p>
-      <OptionsChapter lang={lang} chapter={chapter} pages={chapterPages(chapter)} />
+      <OptionsChapter lang={lang} chapter={chapter} pages={chapterPages(chapter)} hasDeep={c.deep > 0} />
       <p className="mt-10 max-w-3xl text-[12px] leading-[18px] text-muted">{t(lang, "cat_credit")}</p>
     </div>
   );

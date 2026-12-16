@@ -7,6 +7,25 @@ export type SettingRow = [string, number, string, string, string, string];
 export type ChapterRow = [number, 0 | 1 | 2, string, string, string, string, string, string];
 
 export const loadSettingsIndex = () => loadData<SettingRow>("settings-index.json");
+
+/** "Hiểu sâu" card: what it really does, when to change it (with values), a tip or common mistake. */
+export interface DeepCard {
+  what: string;
+  when: string;
+  tip?: string;
+}
+const deepCache: Record<string, Promise<Record<string, DeepCard>>> = {};
+/** "<page>#<anchor>" -> card, from public/data/settings-deep/<chapter>.json (only chapters that have cards). */
+export function loadDeepCards(chapter: string): Promise<Record<string, DeepCard>> {
+  deepCache[chapter] ??= fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/settings-deep/${chapter}.json`)
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => {
+      delete deepCache[chapter];
+      return {};
+    });
+  return deepCache[chapter];
+}
+export const DEEP_LABELS = { title: "Hiểu sâu", what: "Thực chất là gì", when: "Khi nào chỉnh", tip: "Mẹo & lỗi hay gặp" } as const;
 export const loadChapterSettings = (chapter: string) => loadData<ChapterRow>(`settings/${chapter}.json`);
 
 // Lets "dieu huong" match "điều hướng".
