@@ -3,11 +3,31 @@ import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
 import { chapterOf, readerHash } from "@/lib/manual-shared";
-import { loadChapterSettings } from "@/lib/settings-data";
+import { DEEP_LABELS, loadChapterSettings, loadDeepCards } from "@/lib/settings-data";
 import { useManual } from "@/lib/manual-data";
 import stats from "@/content/settings/stats.json";
 
 const hasVi = new Set(stats.filter((c) => c.vi > 0).map((c) => c.chapter));
+const hasDeep = new Set(stats.filter((c) => c.deep > 0).map((c) => c.chapter));
+
+/** A collapsed "Hiểu sâu" card built with DOM nodes (text only, no HTML). */
+function deepCard(card: { what: string; when: string; tip?: string }) {
+  const box = document.createElement("details");
+  box.className = "tt-deep";
+  box.lang = "vi";
+  const sum = document.createElement("summary");
+  sum.textContent = DEEP_LABELS.title;
+  box.appendChild(sum);
+  for (const k of ["what", "when", "tip"] as const) {
+    if (!card[k]) continue;
+    const p = document.createElement("p");
+    const b = document.createElement("strong");
+    b.textContent = DEEP_LABELS[k] + ": ";
+    p.append(b, card[k]!);
+    box.appendChild(p);
+  }
+  return box;
+}
 
 /** An anchor of this page: a section id, or "dt-<n>" = the n-th <dt> (numbered like scripts/build-settings.py). */
 export function findAnchor(root: HTMLElement, hash: string): HTMLElement | null {
@@ -82,9 +102,10 @@ export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings
     const pi = pages.findIndex((r) => r[0] === path);
     if (pi < 0) return;
     let live = true;
-    loadChapterSettings(chapterOf(path)).then((rows) => {
+    const ch = chapterOf(path);
+    Promise.all([loadChapterSettings(ch), hasDeep.has(ch) ? loadDeepCards(ch) : Promise.resolve({} as Record<string, never>)]).then(([rows, deep]) => {
       if (!live) return;
-      el.querySelectorAll(".tt-vi").forEach((x) => x.remove());
+      el.querySelectorAll(".tt-vi, .tt-deep").forEach((x) => x.remove());
       for (const r of rows) {
         if (r[0] !== pi || !r[7]) continue;
         const target = findAnchor(el, r[3]);
@@ -96,6 +117,13 @@ export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings
         note.textContent = r[7];
         if (at.tagName === "DT") at.appendChild(note);
         else at.after(note);
+        const card = deep[`${path}#${r[3]}`];
+        if (card) {
+          // Under a <dt> the card goes at the top of its <dd>; under a heading, right after the VI line.
+          const dd = at.tagName === "DT" && at.nextElementSibling?.tagName === "DD" ? at.nextElementSibling : null;
+          if (dd) dd.prepend(deepCard(card));
+          else note.after(deepCard(card));
+        }
       }
     });
     return () => {

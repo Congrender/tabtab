@@ -1,0 +1,357 @@
+{
+ "render/cycles/render_settings/index.html|Device": {
+  "what": "Cycles tính toán trên CPU hoặc GPU. Kết quả gần như giống hệt nhau, chỉ khác tốc độ và bộ nhớ dùng được.",
+  "when": "Có card NVIDIA/AMD/Intel Arc hoặc Mac Apple Silicon thì bật trong Edit › Preferences › System (OptiX/HIP/oneAPI/Metal) rồi chọn GPU Compute ở đây.",
+  "tip": "Đổi sang GPU mà vẫn chậm: thường vì chưa bật thiết bị trong Preferences. Cảnh quá lớn so với VRAM sẽ báo lỗi hết bộ nhớ, khi đó quay về CPU."
+ },
+ "render/cycles/render_settings/sampling.html|Render (Max) Samples": {
+  "what": "Số tia Cycles bắn qua mỗi pixel. Mẫu càng nhiều ảnh càng ít hạt nhiễu, thời gian render tăng gần tỉ lệ thuận.",
+  "when": "Có Denoise và Noise Threshold thì 128–512 mẫu thường đủ cho ảnh tĩnh; nội thất, kính, ánh sáng gián tiếp nhiều có thể cần 1024+.",
+  "tip": "Đừng tăng mẫu mù quáng: hạt nhiễu cứng đầu thường do đèn nhỏ, caustics hoặc bounce, nên xem Light Paths và Clamping trước."
+ },
+ "render/cycles/render_settings/sampling.html|Viewport (Max) Samples": {
+  "what": "Số mẫu khi xem chế độ Rendered trong viewport.",
+  "when": "Để thấp (32–64) kèm Denoise viewport để xem trước nhanh; ảnh cuối do Render Samples quyết định.",
+  "tip": "Đặt 0 thì viewport render mãi không dừng, làm máy nóng và quạt kêu."
+ },
+ "render/cycles/render_settings/sampling.html|Noise Threshold": {
+  "what": "Adaptive sampling: Cycles ngừng lấy mẫu những pixel đã đủ sạch, dồn mẫu cho vùng còn nhiễu. Đây là cách tiết kiệm thời gian lớn nhất.",
+  "when": "0.01 là mặc định tốt; 0.005–0.001 cho ảnh cần rất sạch; 0.05–0.1 cho bản nháp.",
+  "tip": "Ngưỡng quá thấp làm adaptive gần như vô tác dụng. Xem pass Sample Count để biết vùng nào ngốn mẫu."
+ },
+ "render/cycles/render_settings/sampling.html|Time Limit": {
+  "what": "Giới hạn thời gian render mỗi khung, Cycles dừng khi hết giờ dù chưa đủ mẫu.",
+  "when": "Hữu ích khi render animation có hạn chót: đặt ví dụ 60 giây/khung và để Max Samples cao.",
+  "tip": "Các khung nặng nhẹ khác nhau sẽ có độ nhiễu khác nhau, có thể gây nhấp nháy trong animation."
+ },
+ "render/cycles/render_settings/sampling.html|Denoise (Render)": {
+  "what": "Bộ khử nhiễu dùng AI xóa hạt nhiễu còn lại sau khi render, cho phép dùng ít mẫu hơn nhiều.",
+  "when": "Gần như luôn bật cho ảnh cuối. Kết hợp Passes = Albedo + Normal để giữ chi tiết texture.",
+  "tip": "Ít mẫu quá (dưới ~32) thì denoise sinh vệt loang, mất chi tiết nhỏ. Với animation, nhiễu mỗi khung khác nhau có thể gây nhấp nháy."
+ },
+ "render/cycles/render_settings/sampling.html|Denoiser": {
+  "what": "Chọn thuật toán khử nhiễu: OpenImageDenoise (Intel, chất lượng cao, chạy CPU/GPU) hay OptiX (NVIDIA, rất nhanh trên GPU).",
+  "when": "Render cuối: OpenImageDenoise. Viewport trên card NVIDIA: OptiX hoặc DLSS cho phản hồi nhanh.",
+  "tip": "OptiX chỉ có khi máy có GPU NVIDIA hỗ trợ."
+ },
+ "render/cycles/render_settings/sampling.html|Passes": {
+  "what": "Dữ liệu phụ đưa cho bộ khử nhiễu: Albedo (màu gốc) và Normal (hướng bề mặt) giúp nó phân biệt chi tiết thật với nhiễu.",
+  "when": "Để Albedo + Normal cho hầu hết trường hợp.",
+  "tip": "Texture rất mịn (vải, chữ nhỏ) bị nhòe sau denoise thì kiểm tra đã dùng Albedo + Normal và Prefilter = Accurate chưa."
+ },
+ "render/cycles/render_settings/sampling.html|Light Tree": {
+  "what": "Cycles ưu tiên lấy mẫu những đèn gần và sáng ảnh hưởng tới điểm đang tính, thay vì chọn đèn ngẫu nhiên.",
+  "when": "Bật (mặc định) cho cảnh nhiều đèn, đèn emission, thành phố về đêm.",
+  "tip": "Cảnh chỉ một hai đèn có thể nhanh hơn chút khi tắt, nhưng hiếm khi đáng."
+ },
+ "render/cycles/render_settings/sampling.html|Use Animated Seed": {
+  "what": "Mỗi khung dùng mẫu nhiễu khác nhau.",
+  "when": "Bật khi render animation: nhiễu chuyển động trông như hạt phim tự nhiên, dễ chịu hơn nhiễu đứng yên dính trên màn hình.",
+  "tip": "Nếu dùng denoise mạnh cho animation, kiểm tra kỹ nhấp nháy; có thể cần thêm mẫu."
+ },
+ "render/cycles/render_settings/sampling.html|Training Samples": {
+  "what": "Path Guiding học xem ánh sáng tới từ đâu trong vài trăm mẫu đầu, rồi bắn tia thông minh hơn: giảm nhiễu mạnh ở cảnh ánh sáng gián tiếp khó (phòng sáng qua khe cửa).",
+  "when": "Bật Path Guiding (chỉ CPU) cho nội thất khó; Training Samples 128–256.",
+  "tip": "Chỉ chạy trên CPU; render GPU sẽ bỏ qua tùy chọn này."
+ },
+ "render/cycles/render_settings/light_paths.html|Total": {
+  "what": "Số lần tối đa một tia được nảy trước khi Cycles dừng theo nó. Nhiều lần nảy thì ánh sáng gián tiếp đầy đủ, cảnh sáng hơn.",
+  "when": "Ngoại thất: 4–8 thường đủ. Nội thất, kính, nước: 12 trở lên.",
+  "tip": "Cảnh tối bất thường hoặc kính đen: kiểm tra Total, Transmission và Transparent có quá thấp không."
+ },
+ "render/cycles/render_settings/light_paths.html|Transmission": {
+  "what": "Số lần tia được đi xuyên vật truyền sáng (kính, nước, chất lỏng).",
+  "when": "Ly thủy tinh có hai mặt trước/sau và chất lỏng bên trong cần 8–12+.",
+  "tip": "Kính hay chai lọ bị đen sậm là dấu hiệu Transmission (hoặc Total) quá thấp."
+ },
+ "render/cycles/render_settings/light_paths.html|Transparent": {
+  "what": "Số lớp trong suốt (alpha) tia được đi xuyên qua, ví dụ lá cây hay tóc dùng texture alpha.",
+  "when": "Tán cây, cỏ, tóc thẻ alpha xếp chồng nhiều lớp cần 16–32+.",
+  "tip": "Thấy mảng đen hoặc lấm tấm đen ở lá cây là vì Transparent bounce không đủ."
+ },
+ "render/cycles/render_settings/light_paths.html|Direct Light": {
+  "what": "Clamping: giới hạn độ sáng tối đa của mỗi mẫu ánh sáng trực tiếp, cắt bỏ các đốm sáng lóe (firefly).",
+  "when": "Thường để 0 (tắt) cho trực tiếp; firefly thường đến từ gián tiếp.",
+  "tip": "Clamp quá thấp làm ảnh mất độ sáng và phản chiếu mạnh."
+ },
+ "render/cycles/render_settings/light_paths.html|Indirect Light": {
+  "what": "Giới hạn độ sáng mẫu ánh sáng đã nảy. Đây là cách diệt firefly hiệu quả nhất.",
+  "when": "Thử 5–10. Cảnh nội thất nhiều đốm sáng: giảm dần tới khi hết đốm.",
+  "tip": "Thấp quá làm ánh sáng gián tiếp bị tối và phản chiếu đèn trong gương yếu đi."
+ },
+ "render/cycles/render_settings/light_paths.html|Filter Glossy": {
+  "what": "Làm mờ phản chiếu bóng sau lần nảy mờ đầu tiên để tránh firefly do đường sáng khó (caustics giả).",
+  "when": "Đặt khoảng 1.0 khi thấy đốm sáng ở bề mặt bóng.",
+  "tip": "Làm phản chiếu thứ cấp kém chính xác, nhưng mắt thường gần như không thấy."
+ },
+ "render/cycles/render_settings/light_paths.html|Caustics": {
+  "what": "Caustics là vệt sáng hội tụ khi ánh sáng đi qua kính, nước hoặc dội từ kim loại bóng. Path tracing thường rất khó tính chúng nên sinh nhiều nhiễu.",
+  "when": "Tắt Reflective/Refractive Caustics khi không cần vệt sáng hội tụ: cảnh sạch nhiễu hơn hẳn.",
+  "tip": "Cần caustics thật (đáy hồ bơi, ly nước dưới nắng): bật lại, dùng Shadow Caustics trên đèn và object để chỉ tính chỗ cần."
+ },
+ "render/cycles/render_settings/light_paths.html|Method": {
+  "what": "Fast GI Approximation thay ánh sáng gián tiếp sau vài lần nảy bằng ambient occlusion, giảm thời gian render đáng kể.",
+  "when": "Hữu ích cho viewport và bản nháp, hoặc ảnh không cần ánh sáng gián tiếp chính xác.",
+  "tip": "Ảnh có thể tối hoặc phẳng hơn ở góc khuất so với GI thật."
+ },
+ "render/cycles/render_settings/film.html|Exposure": {
+  "what": "Độ phơi sáng của chính ảnh render (đo bằng stop): +1 sáng gấp đôi.",
+  "when": "Dùng khi cảnh tổng thể tối/sáng mà không muốn chỉnh từng đèn.",
+  "tip": "Khác Exposure trong Color Management: cái ở đây ảnh hưởng dữ liệu ảnh (pass, EXR), cái kia chỉ ảnh hưởng hiển thị."
+ },
+ "render/cycles/render_settings/film.html|Width": {
+  "what": "Độ rộng bộ lọc khử răng cưa: mỗi mẫu được trải ra pixel lân cận một chút.",
+  "when": "1.5 px mặc định là cân bằng; giảm còn ~1.0 nếu muốn ảnh sắc hơn.",
+  "tip": "Quá nhỏ dễ thấy răng cưa và moiré; quá lớn ảnh mềm như mất nét."
+ },
+ "render/cycles/render_settings/film.html|Transparent Glass": {
+  "what": "Khi Film Transparent bật, kính được giữ trong suốt trên nền alpha thay vì bị coi là đục.",
+  "when": "Bật khi cần ghép sản phẩm thủy tinh lên nền khác ở hậu kỳ.",
+  "tip": "Chỉ có tác dụng khi bật Transparent của Film."
+ },
+ "render/cycles/render_settings/performance.html|Persistent Data": {
+  "what": "Giữ dữ liệu cảnh (BVH, texture, mesh) trong bộ nhớ sau khi render xong, để lần render tiếp theo khỏi phải chuẩn bị lại từ đầu.",
+  "when": "Bật khi render animation với camera/đèn di chuyển mà hình không đổi nhiều, hoặc khi render thử lặp lại nhiều lần: bỏ được vài giây tới vài phút chuẩn bị mỗi khung.",
+  "tip": "Tốn thêm RAM/VRAM suốt thời gian làm việc. Cảnh nặng sát giới hạn bộ nhớ thì tắt đi."
+ },
+ "render/cycles/render_settings/performance.html|Tile Size": {
+  "what": "Ảnh lớn được render theo từng ô để giảm bộ nhớ cho render pass; ô đã xong được lưu tạm ra đĩa.",
+  "when": "Mặc định 2048 hợp với GPU. Chỉ giảm khi render ảnh rất lớn nhiều pass bị hết bộ nhớ.",
+  "tip": "Khác Blender 2.x: ô nhỏ không còn giúp GPU nhanh hơn, nên đừng đặt 32 hay 64 như mẹo cũ."
+ },
+ "render/cycles/render_settings/performance.html|Threads Mode": {
+  "what": "Số luồng CPU Cycles được dùng.",
+  "when": "Fixed và giảm vài luồng khi cần vừa render vừa làm việc khác trên máy.",
+  "tip": "Render GPU thì CPU vẫn cần vài luồng để điều phối."
+ },
+ "render/cycles/render_settings/performance.html|Use Compact BVH": {
+  "what": "Nén cấu trúc tăng tốc dò tia (BVH) để tiết kiệm RAM.",
+  "when": "Bật khi cảnh cực nặng sắp hết RAM khi render CPU.",
+  "tip": "Render chậm hơn; chỉ dùng khi thật sự thiếu bộ nhớ."
+ },
+ "render/cycles/render_settings/motion_blur.html|Shutter": {
+  "what": "Thời gian màn trập mở, tính theo khung: 0.5 tương ứng góc màn trập 180° của máy quay điện ảnh.",
+  "when": "0.5 cho cảm giác điện ảnh tự nhiên; 1.0 vệt mờ dài; 0.1–0.25 cho hành động sắc nét.",
+  "tip": "Motion blur trong Cycles tăng thời gian chuẩn bị và bộ nhớ, nhất là blur do biến dạng."
+ },
+ "render/cycles/render_settings/simplify.html|Max Subdivision": {
+  "what": "Giới hạn số cấp chia của mọi modifier Subdivision Surface trong cảnh.",
+  "when": "Đặt 1–2 cho viewport khi cảnh nặng để làm việc mượt, giữ giá trị cao cho Render.",
+  "tip": "Quên đặt lại giá trị Render thì ảnh cuối bị thô."
+ },
+ "render/cycles/render_settings/simplify.html|Texture Size Limit": {
+  "what": "Tự thu nhỏ texture lớn hơn giới hạn khi render.",
+  "when": "Hữu ích khi cảnh nhiều texture 4K/8K làm GPU hết VRAM: đặt 2048 hoặc 4096.",
+  "tip": "Vật gần camera có thể bị mờ texture."
+ },
+ "render/cycles/render_settings/simplify.html|Camera Cull": {
+  "what": "Bỏ qua các object nằm ngoài khung nhìn camera (phải bật Camera Cull trên từng object).",
+  "when": "Dùng cho cảnh rừng, thành phố lớn để tiết kiệm bộ nhớ và thời gian.",
+  "tip": "Vật ngoài khung vẫn có thể cần cho bóng đổ và phản chiếu; tăng Margin nếu thấy thiếu."
+ },
+ "render/cycles/render_settings/subdivision.html|Dicing Rate Render, Viewport": {
+  "what": "Kích thước micropolygon (pixel) khi dùng Adaptive Subdivision: Cycles tự chia mịn chỗ gần camera, thô chỗ xa.",
+  "when": "1 px cho displacement chi tiết; 2–4 px để nhẹ hơn.",
+  "tip": "Cần bật Adaptive Subdivision trên modifier Subdivision và vật liệu Displacement = Displacement and Bump."
+ },
+ "render/cycles/render_settings/volumes.html|Biased": {
+  "what": "Dùng thuật toán volume dạng bước dò cũ thay cho null scattering mặc định.",
+  "when": "Thử khi khói/mây quá nhiễu và chấp nhận sai lệch nhỏ.",
+  "tip": "Bước dò lớn làm mất chi tiết volume mỏng."
+ },
+ "render/cycles/object_settings/object_data.html|Mask – Shadow Catcher": {
+  "what": "Object trở thành 'bắt bóng': trong ảnh render nó vô hình nhưng giữ lại bóng và ánh sáng mà vật khác đổ lên.",
+  "when": "Ghép vật 3D vào ảnh/video thật: làm một mặt phẳng làm sàn, bật Shadow Catcher, bật Film Transparent rồi ghép trong Compositor.",
+  "tip": "Cần bật Film Transparent để thấy hiệu quả; pass Shadow Catcher cho phép chỉnh độ đậm bóng riêng."
+ },
+ "render/cycles/object_settings/object_data.html|Camera": {
+  "what": "Object có hiện trước camera hay không, nhưng vẫn có thể đổ bóng, phản chiếu, chiếu sáng.",
+  "when": "Tắt để giấu tấm hắt sáng (emission plane) khỏi camera mà vẫn giữ ánh sáng của nó.",
+  "tip": "Muốn ẩn hoàn toàn thì dùng nút ẩn render (camera icon) ở Outliner."
+ },
+ "render/cycles/material_settings.html|Displacement": {
+  "what": "Chọn cách áp đầu vào Displacement của vật liệu: chỉ bump (giả), dời hình thật, hoặc cả hai.",
+  "when": "Gạch, đá, vỏ cây nhìn gần: Displacement and Bump kèm Adaptive Subdivision.",
+  "tip": "Để mặc định Bump Only thì nối displacement map vào chỉ tạo bóng giả, mép vật vẫn phẳng."
+ },
+ "render/cycles/material_settings.html|Emission Sampling": {
+  "what": "Cycles có coi bề mặt phát sáng là đèn để chủ động lấy mẫu hay không.",
+  "when": "Auto là ổn. Mesh phát sáng lớn nhưng yếu (màn hình nền): đặt None để đỡ tốn thời gian.",
+  "tip": "Đèn neon, dải LED dùng emission mà nhiễu nhiều: kiểm tra đang để Auto/Front."
+ },
+ "render/cycles/light_settings.html|Portals Area Lights": {
+  "what": "Area light đặt ở cửa sổ có thể làm 'cổng' hướng dẫn Cycles lấy mẫu ánh sáng môi trường đi vào phòng.",
+  "when": "Nội thất chiếu sáng bằng HDRI qua cửa sổ: thêm Area light khít cửa sổ, bật Portal.",
+  "tip": "Portal không tự phát sáng; cửa phải khớp kích thước khung cửa sổ."
+ },
+ "render/cycles/light_settings.html|Spread Area Lights": {
+  "what": "Độ tỏa của chùm sáng Area light: 180° tỏa mọi hướng như tấm softbox, nhỏ thì như đèn có tổ ong định hướng.",
+  "when": "Giảm Spread để chiếu một vệt sáng gọn trên tường hoặc tạo đèn hắt kiểu studio.",
+  "tip": "Spread nhỏ với đèn lớn có thể gây nhiễu nhiều hơn."
+ },
+ "render/cycles/world_settings.html|Map Resolution": {
+  "what": "Độ phân giải bản đồ dùng để biết vùng nào của HDRI sáng nhất (ví dụ mặt trời) nhằm bắn tia về đó nhiều hơn.",
+  "when": "Auto là ổn; HDRI có mặt trời rất nhỏ và sáng thì tăng lên 2048–4096.",
+  "tip": "Bóng đổ mềm/nhòe bất thường dưới HDRI ngoài trời có thể do map quá thấp."
+ },
+ "render/eevee/render_settings/sampling.html|Samples|2": {
+  "what": "Số mẫu EEVEE gộp cho ảnh cuối. Mỗi mẫu hơi rung camera, bóng và hiệu ứng để làm mịn khử răng cưa, bóng mềm, DOF, motion blur.",
+  "when": "64 mặc định đủ cho đa số; 128–256 khi bóng mềm hoặc DOF còn lấm tấm.",
+  "tip": "Tăng mẫu không sửa được lỗi do thiếu raytracing hay light probe."
+ },
+ "render/eevee/render_settings/raytracing.html|Method": {
+  "what": "Cách EEVEE tìm phản chiếu và ánh sáng gián tiếp: dò tia trên ảnh màn hình (Screen-Trace) hay chỉ dùng light probe.",
+  "when": "Screen-Trace cho phản chiếu sàn bóng, kính; cảnh tĩnh nội thất nên thêm light probe để bù phần ngoài màn hình.",
+  "tip": "Screen-Trace không thấy vật ngoài khung hình hoặc bị che, nên phản chiếu có thể bị hụt ở mép ảnh."
+ },
+ "render/eevee/render_settings/raytracing.html|Resolution": {
+  "what": "Độ phân giải tính raytracing so với ảnh: 1:1 sắc nhất, 1:2, 1:4 nhanh hơn nhưng mờ.",
+  "when": "1:2 là cân bằng; 1:1 cho phản chiếu gương sắc nét khi render cuối.",
+  "tip": "Phản chiếu bị mờ/vỡ khối thì tăng độ phân giải trước khi tăng mẫu."
+ },
+ "render/eevee/render_settings/raytracing.html|Method|2": {
+  "what": "Fast GI tính nhanh phần ánh sáng gián tiếp: chỉ AO (nhanh nhất) hay Global Illumination (có ánh sáng dội màu).",
+  "when": "Global Illumination cho nội thất muốn màu tường hắt sang vật; AO cho cảnh ngoài trời đơn giản.",
+  "tip": "GI màn hình vẫn có giới hạn như Screen-Trace; light probe volume giúp ổn định hơn."
+ },
+ "render/eevee/render_settings/performance.html|Shadow Pool": {
+  "what": "Bộ nhớ GPU dành cho shadow map ảo của mọi đèn.",
+  "when": "Thấy bóng bị thiếu, vỡ ô vuông hoặc nhấp nháy trong cảnh nhiều đèn: tăng pool.",
+  "tip": "Pool lớn tốn VRAM; card yếu có thể không đủ bộ nhớ."
+ },
+ "render/eevee/render_settings/film.html|Overscan": {
+  "what": "Render rộng hơn khung hình để hiệu ứng màn hình (phản chiếu, AO, bloom) có thông tin ở mép ảnh.",
+  "when": "Bật 3–10% khi thấy mép ảnh bị tối hoặc thiếu phản chiếu.",
+  "tip": "Tốn thêm thời gian render tương ứng."
+ },
+ "render/eevee/render_settings/volumes.html|Resolution": {
+  "what": "Kích thước ô lưới EEVEE dùng để tính sương mù, khói: ô nhỏ chi tiết hơn.",
+  "when": "1:8 cho viewport, 1:4 hoặc 1:2 cho render cuối.",
+  "tip": "Thấy volume bị khối, răng cưa: giảm kích thước ô (tăng độ phân giải) và tăng Steps."
+ },
+ "render/eevee/light_settings.html|Resolution Limit": {
+  "what": "Kích thước nhỏ nhất của pixel shadow map: điều khiển độ nét bóng của đèn này.",
+  "when": "Bóng đổ nhòe, mất chi tiết: giảm giá trị. Cảnh nặng: tăng để đỡ tốn bộ nhớ.",
+  "tip": "Bóng nét còn phụ thuộc Radius/Angle của đèn; đèn to luôn cho bóng mềm."
+ },
+ "render/eevee/material_settings.html|Render Method": {
+  "what": "Dithered: trong suốt dạng chấm, tương thích mọi tính năng. Blended: trong suốt có màu thật nhưng không có render pass và raytracing.",
+  "when": "Mặc định Dithered; chỉ đổi sang Blended cho kính màu, bong bóng, vật trong suốt nhiều lớp cần màu chính xác.",
+  "tip": "Blended dễ lỗi thứ tự vẽ khi các lớp trong suốt chồng nhau."
+ },
+ "render/eevee/material_settings.html|Backface Culling": {
+  "what": "Ẩn mặt sau của đa giác cho vật liệu này.",
+  "when": "Bật cho mesh kín (đa số) để render nhanh hơn; bắt buộc cân nhắc với lá cây hai mặt.",
+  "tip": "Mặt bị biến mất khi xoay camera thường do normal ngược kết hợp Backface Culling."
+ },
+ "render/color_management/displays_views.html|AgX": {
+  "what": "View transform mặc định: nén dải sáng rộng của cảnh vào màn hình một cách tự nhiên, vùng quá sáng chuyển dần về trắng thay vì cháy màu gắt.",
+  "when": "Dùng cho hầu hết ảnh chân thực.",
+  "tip": "Màu trông nhạt hơn mong đợi là bình thường; thêm Look (Punchy…) hoặc chỉnh trong Compositor. Không dùng cho texture hay UI cần màu đúng như file gốc."
+ },
+ "render/color_management/displays_views.html|Standard": {
+  "what": "Không nén tông: giá trị 0–1 hiển thị y nguyên, trên 1 bị cắt trắng.",
+  "when": "Dùng cho hình phong cách, toon, đồ họa thông tin, hoặc khi cần màu khớp chính xác mã màu thương hiệu.",
+  "tip": "Cảnh có đèn mạnh dễ cháy sáng và màu bão hòa gắt."
+ },
+ "render/color_management/displays_views.html|False Color": {
+  "what": "Hiện ảnh dưới dạng bản đồ nhiệt độ sáng để canh phơi sáng.",
+  "when": "Bật tạm khi chỉnh đèn: xám ở giữa là phơi sáng chuẩn, đỏ/trắng là quá sáng, tím/xanh đậm là quá tối.",
+  "tip": "Nhớ trả về AgX trước khi render cuối."
+ },
+ "render/color_management/color_spaces.html|Non-Color": {
+  "what": "Báo cho Blender biết ảnh chứa dữ liệu (độ nhám, normal, độ cao), không phải màu, nên không được chuyển đổi gamma.",
+  "when": "Đặt cho mọi map roughness, metallic, normal, displacement, AO trong node Image Texture.",
+  "tip": "Quên đặt Non-Color cho normal map là lỗi rất hay gặp: bề mặt trông sai sáng tối, bump lệch."
+ },
+ "render/output/properties/format.html|Percentage": {
+  "what": "Thu nhỏ độ phân giải render theo phần trăm mà giữ nguyên tỉ lệ khung.",
+  "when": "Render thử ở 25–50% cho nhanh, trả về 100% khi render cuối.",
+  "tip": "Hay quên trả về 100% rồi ra ảnh cuối bị nhỏ."
+ },
+ "render/output/properties/format.html|Frame Rate": {
+  "what": "Số khung mỗi giây của animation.",
+  "when": "24 cho phim, 25 cho chuẩn PAL (Việt Nam), 30/60 cho video mạng và game.",
+  "tip": "Đổi FPS sau khi đã animation thì chuyển động nhanh/chậm đi; dùng Time Stretching nếu cần giữ thời lượng."
+ },
+ "render/output/properties/output.html|File Format Image": {
+  "what": "Định dạng file lưu khung render.",
+  "when": "PNG cho ảnh thường; OpenEXR (Multilayer) khi cần hậu kỳ (giữ dải sáng và pass); JPEG chỉ để xem nhanh.",
+  "tip": "Render animation nên ra chuỗi ảnh PNG/EXR rồi ghép video sau, để máy tắt giữa chừng không mất hết."
+ },
+ "render/output/properties/output.html|CRF Custom Quality": {
+  "what": "CRF điều khiển chất lượng video H.264/H.265: số nhỏ đẹp hơn, file lớn hơn.",
+  "when": "18–23 cho video đẹp; ~17 gần như không mất chất lượng.",
+  "tip": "Giá trị không so được giữa codec khác nhau."
+ },
+ "render/cameras.html|Focal Length/Field of View": {
+  "what": "Tiêu cự quyết định góc nhìn: nhỏ là góc rộng (phối cảnh mạnh), lớn là tele (nén không gian).",
+  "when": "24–35 mm cho nội thất/kiến trúc, 50 mm như mắt nhìn, 85–135 mm cho chân dung và sản phẩm.",
+  "tip": "Góc rộng quá gần vật làm méo hình; lùi camera và tăng tiêu cự để có hình cân đối hơn."
+ },
+ "render/cameras.html|F-Stop": {
+  "what": "Khẩu độ: số càng nhỏ thì vùng nét càng mỏng, hậu cảnh càng nhòe (cần bật Depth of Field).",
+  "when": "f/1.4–2.8 cho chân dung, sản phẩm nhòe nền; f/8+ cho cảnh rộng nét hết.",
+  "tip": "DOF phụ thuộc tỉ lệ cảnh: cảnh dựng sai đơn vị (quá to/nhỏ) sẽ nhòe sai mức."
+ },
+ "render/cameras.html|Focus Distance": {
+  "what": "Khoảng cách tới mặt phẳng nét.",
+  "when": "Chọn Focus Object (thường là Empty) thay vì nhập số để nét bám theo vật khi animation.",
+  "tip": "Bật Viewport Display › Limits để thấy điểm lấy nét trong viewport."
+ },
+ "render/cameras.html|Clip Start, End": {
+  "what": "Khoảng gần/xa mà camera nhìn thấy.",
+  "when": "Cảnh lớn bị cắt ở xa: tăng Clip End; vật sát ống kính bị cắt: giảm Clip Start.",
+  "tip": "Tỉ lệ End/Start quá lớn gây lỗi z-fighting (mặt nhấp nháy) trong viewport."
+ },
+ "render/cameras.html|Shift": {
+  "what": "Dịch khung hình mà không xoay camera, giữ đường thẳng đứng của công trình song song.",
+  "when": "Kiến trúc: đặt camera thẳng đứng, dùng Shift Y để lấy cả nóc nhà mà tường không bị chụm.",
+  "tip": "Shift quá lớn làm phối cảnh trông lạ."
+ },
+ "render/lights/light_object.html|Power": {
+  "what": "Công suất đèn tính bằng watt 'vật lý', không phải watt bóng đèn ngoài đời.",
+  "when": "Đèn điểm trong phòng: 50–1000 W tùy kích thước cảnh; ánh nắng dùng đèn Sun với Strength 3–10.",
+  "tip": "Cảnh dựng sai tỉ lệ (vật to 100 m) cần đèn mạnh bất thường; kiểm tra đơn vị trước."
+ },
+ "render/lights/light_object.html|Radius": {
+  "what": "Kích thước nguồn sáng: lớn thì bóng mềm, điểm sáng phản chiếu to.",
+  "when": "Đèn studio mềm mại: tăng radius hoặc dùng Area light lớn.",
+  "tip": "Radius 0 cho bóng sắc gắt và dễ nhiễu trong Cycles."
+ },
+ "render/lights/light_object.html|Temperature": {
+  "what": "Đặt màu đèn bằng nhiệt độ Kelvin như đèn thật.",
+  "when": "2700–3000 K đèn vàng trong nhà, 5000–6500 K ánh sáng ban ngày.",
+  "tip": "Kết hợp với Color sẽ nhân màu; để Color trắng nếu chỉ muốn dùng Kelvin."
+ },
+ "render/shader_nodes/shader/principled.html|Roughness": {
+  "what": "Độ nhám quyết định phản chiếu sắc hay mờ. Đây là thông số quan trọng nhất sau màu để vật trông thật.",
+  "when": "Gương/chrome 0–0.1, nhựa bóng 0.2–0.3, gỗ mộc 0.5–0.7, vải/đất 0.8–1.",
+  "tip": "Bề mặt đời thật hiếm khi đều tuyệt đối: nối texture nhám (vết tay, bụi) để tăng độ thật."
+ },
+ "render/shader_nodes/shader/principled.html|Metallic": {
+  "what": "Chuyển mô hình vật liệu sang kim loại: không còn khuếch tán, phản chiếu mang màu Base Color.",
+  "when": "Kim loại thật: 1. Phi kim: 0. Giá trị giữa chỉ dùng cho vùng chuyển như kim loại phủ bụi.",
+  "tip": "Đặt 0.5 cho 'hơi kim loại' thường trông giả; nên dùng map để phân vùng."
+ },
+ "render/shader_nodes/shader/principled.html|IOR": {
+  "what": "Chiết suất quyết định mức phản xạ ở góc nhìn thẳng và độ bẻ cong ánh sáng khi truyền qua.",
+  "when": "Nước 1.33, nhựa/kính 1.45–1.5, kim cương 2.42.",
+  "tip": "Muốn giảm/tăng độ bóng mà không đổi khúc xạ thì dùng IOR Level thay vì sửa IOR."
+ },
+ "render/shader_nodes/shader/principled.html|Alpha": {
+  "what": "Độ đục: 0 vô hình, 1 đục hoàn toàn. Khác Transmission (kính vẫn có phản chiếu, khúc xạ).",
+  "when": "Nối Alpha của ảnh PNG cho lá cây, tóc thẻ, decal.",
+  "tip": "Dùng Alpha cho kính là sai: kính sẽ biến mất cả phản chiếu. Kính dùng Transmission Weight = 1."
+ },
+ "render/shader_nodes/displacement/normal_map.html|Space": {
+  "what": "Không gian của normal map. Tangent là chuẩn phổ biến (màu tím xanh) và hoạt động khi mesh biến dạng.",
+  "when": "Map tải về từ thư viện vật liệu hầu như đều là Tangent.",
+  "tip": "Map DirectX (thường đuôi _DX) bị ngược kênh xanh lá: lồi thành lõm; đổi sang bản _GL hoặc đảo kênh G."
+ },
+ "render/shader_nodes/textures/image.html|Color Space": {
+  "what": "Cho Blender biết ảnh là màu (sRGB) hay dữ liệu (Non-Color).",
+  "when": "Ảnh màu/albedo: sRGB. Roughness, metallic, normal, height: Non-Color.",
+  "tip": "Sai Color Space là nguyên nhân số một khiến vật liệu PBR tải về trông 'sai sai'."
+ }
+}

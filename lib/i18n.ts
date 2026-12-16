@@ -359,6 +359,7 @@ const dict = {
   opt_loading: { vi: "Đang tải danh sách thiết lập…", en: "Loading settings…" },
   opt_more: { vi: "Hiện {n} kết quả đầu, gõ cụ thể hơn để thu hẹp.", en: "Showing the first {n} matches; type more to narrow down." },
   opt_coverage: { vi: "Độ phủ tiếng Việt", en: "Vietnamese coverage" },
+  opt_deep: { vi: "{n} thẻ Hiểu sâu", en: "{n} in-depth cards (Vietnamese)" },
   not_found: { vi: "Không tìm thấy trang này.", en: "Page not found." },
   back_home: { vi: "Về trang chính", en: "Back home" },
   skip_content: { vi: "Bỏ qua tới nội dung", en: "Skip to content" },

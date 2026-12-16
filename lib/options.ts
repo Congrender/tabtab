@@ -11,6 +11,7 @@ export interface ChapterStats {
   vi: number;
   viSettings: number;
   pages: number;
+  deep: number;
 }
 export const optionStats = statsJson as ChapterStats[];
 
