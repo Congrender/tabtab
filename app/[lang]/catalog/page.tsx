@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { typeStats } from "@/lib/catalog";
 import { refGroups } from "@/lib/manual";
+import { optionStats } from "@/lib/options";
 import type { Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
 
@@ -21,6 +22,18 @@ export default async function CatalogPage({ params }: PageProps<"/[lang]/catalog
       <h1 className="mt-1 text-[28px] font-extrabold leading-9 tracking-tight">{t(lang, "cat_title")}</h1>
       <p className="mt-2 max-w-3xl text-muted">{t(lang, "cat_sub", { n: fmt(total) })}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Link href={`/${lang}/options/`} className="group flex flex-col rounded-lg border border-accent/40 bg-raised p-5 hover:border-accent sm:col-span-2 lg:col-span-3">
+          <span className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-md bg-accent-soft text-accent-ink">
+              <Icon name="SlidersHorizontal" size={20} />
+            </span>
+            <span>
+              <span className="block text-lg font-semibold group-hover:text-accent-ink">{t(lang, "opt_eyebrow")}</span>
+              <span className="block text-[12px] text-muted">{t(lang, "opt_settings", { n: fmt(optionStats.reduce((n, c) => n + c.settings, 0)) })}</span>
+            </span>
+          </span>
+          <span className="mt-3 text-sm leading-[22px] text-muted">{t(lang, "opt_card", { n: fmt(optionStats.reduce((n, c) => n + c.total, 0)) })}</span>
+        </Link>
         {types.map((x) => {
           const g = refGroups.find((r) => r.id === x.group);
           return (
