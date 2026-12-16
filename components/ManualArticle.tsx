@@ -111,19 +111,17 @@ export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings
         const target = findAnchor(el, r[3]);
         const at = target?.tagName === "SECTION" ? target.querySelector("h2,h3,h4") : target;
         if (!at) continue;
-        const note = document.createElement(at.tagName === "DT" ? "span" : "p");
+        // Under a <dt> the Vietnamese note goes at the END of its <dd> (after the English text); under a heading, right after it.
+        const dd = at.tagName === "DT" && at.nextElementSibling?.tagName === "DD" ? at.nextElementSibling : null;
+        const note = document.createElement(dd ? "div" : "p");
         note.className = "tt-vi";
         note.lang = "vi";
         note.textContent = r[7];
-        if (at.tagName === "DT") at.appendChild(note);
+        if (dd) dd.appendChild(note);
+        else if (at.tagName === "DT") at.appendChild(note);
         else at.after(note);
         const card = deep[`${path}#${r[3]}`];
-        if (card) {
-          // Under a <dt> the card goes at the top of its <dd>; under a heading, right after the VI line.
-          const dd = at.tagName === "DT" && at.nextElementSibling?.tagName === "DD" ? at.nextElementSibling : null;
-          if (dd) dd.prepend(deepCard(card));
-          else note.after(deepCard(card));
-        }
+        if (card) note.after(deepCard(card));
       }
     });
     return () => {
