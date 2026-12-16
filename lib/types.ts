@@ -38,7 +38,7 @@ export interface Trouble {
 }
 
 export interface SearchDoc {
-  kind: "lesson" | "module" | "mode" | "help" | "manual" | "topic" | "catalog" | "shortcut" | "term" | "news";
+  kind: "lesson" | "module" | "mode" | "help" | "manual" | "topic" | "catalog" | "shortcut" | "term" | "news" | "setting" | "fulltext";
   id: string;
   title: string;
   /** secondary text, includes the other language for cross-language search */

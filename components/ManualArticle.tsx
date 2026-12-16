@@ -2,6 +2,35 @@
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
+import { chapterOf, readerHash } from "@/lib/manual-shared";
+import { loadChapterSettings } from "@/lib/settings-data";
+import { useManual } from "@/lib/manual-data";
+import stats from "@/content/settings/stats.json";
+
+const hasVi = new Set(stats.filter((c) => c.vi > 0).map((c) => c.chapter));
+
+/** An anchor of this page: a section id, or "dt-<n>" = the n-th <dt> (numbered like scripts/build-settings.py). */
+export function findAnchor(root: HTMLElement, hash: string): HTMLElement | null {
+  const id = decodeURIComponent(hash);
+  const m = /^dt-(\d+)$/.exec(id);
+  if (m) return (root.querySelectorAll("dt")[+m[1]] as HTMLElement | undefined) ?? null;
+  return document.getElementById(id);
+}
+
+/** Scroll to an anchor and flash it (and the text right after a <dt>) so the reader sees which line was meant. */
+export function jumpTo(root: HTMLElement, hash: string, smooth = false) {
+  const el = findAnchor(root, hash);
+  if (!el) return;
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: el.tagName === "DT" ? "center" : "start" });
+  const marks = [el.tagName === "SECTION" ? (el.querySelector("h1,h2,h3,h4,h5,h6") as HTMLElement | null) ?? el : el];
+  if (el.tagName === "DT" && el.nextElementSibling?.tagName === "DD") marks.push(el.nextElementSibling as HTMLElement);
+  root.querySelectorAll(".tt-target").forEach((x) => x.classList.remove("tt-target"));
+  marks.forEach((x) => {
+    x.classList.remove("tt-target");
+    void x.offsetWidth; // restart the animation
+    x.classList.add("tt-target");
+  });
+}
 
 const cache = new Map<string, Promise<string | null>>();
 /** Verbatim article body written by scripts/build-manual-pages.py */
@@ -34,6 +63,45 @@ export interface Heading {
 export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings }: { lang: Lang; path: string; hash?: string; onNavigate: (path: string, hash?: string) => void; onHeadings?: (h: Heading[]) => void }) {
   const [html, setHtml] = useState<string | null | undefined>(undefined);
   const box = useRef<HTMLDivElement>(null);
+  const pages = useManual(lang === "vi" && hasVi.has(chapterOf(path)));
+
+  // Ctrl K picked another line of the page that is already open: no reload happens, so jump here.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const u = new URL((e as CustomEvent<string>).detail, window.location.origin);
+      if (box.current && u.hash && u.searchParams.get("p") === path) jumpTo(box.current, u.hash.slice(1), true);
+    };
+    window.addEventListener(readerHash, on);
+    return () => window.removeEventListener(readerHash, on);
+  }, [path]);
+
+  // Vietnamese one-liners (Settings index, tier 2) shown under each explained setting of the page.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !html || !pages || lang !== "vi") return;
+    const pi = pages.findIndex((r) => r[0] === path);
+    if (pi < 0) return;
+    let live = true;
+    loadChapterSettings(chapterOf(path)).then((rows) => {
+      if (!live) return;
+      el.querySelectorAll(".tt-vi").forEach((x) => x.remove());
+      for (const r of rows) {
+        if (r[0] !== pi || !r[7]) continue;
+        const target = findAnchor(el, r[3]);
+        const at = target?.tagName === "SECTION" ? target.querySelector("h2,h3,h4") : target;
+        if (!at) continue;
+        const note = document.createElement(at.tagName === "DT" ? "span" : "p");
+        note.className = "tt-vi";
+        note.lang = "vi";
+        note.textContent = r[7];
+        if (at.tagName === "DT") at.appendChild(note);
+        else at.after(note);
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [html, pages, path, lang]);
 
   useEffect(() => {
     let live = true;
@@ -50,7 +118,7 @@ export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings
     onHeadings?.(
       [...el.querySelectorAll("section > h2, section > h3")].map((h) => ({ id: h.parentElement!.id, text: h.textContent ?? "", level: h.tagName === "H2" ? 2 : 3 })).filter((h) => h.id)
     );
-    if (hash) document.getElementById(decodeURIComponent(hash))?.scrollIntoView();
+    if (hash) jumpTo(el, hash);
   }, [html, hash, onHeadings]);
 
   if (html === undefined) return <p className="py-10 text-muted" aria-busy="true">{t(lang, "rd_loading")}</p>;
@@ -70,7 +138,7 @@ export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings
         } else if (a.getAttribute("href")?.startsWith("#")) {
           e.preventDefault();
           const id = decodeURIComponent(a.getAttribute("href")!.slice(1));
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+          jumpTo(e.currentTarget, id, true);
           history.replaceState(null, "", `#${id}`);
         }
       }}

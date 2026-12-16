@@ -102,4 +102,6 @@ export const kindLabel = (lang: Lang) => ({
   shortcut: t(lang, "sc_eyebrow"),
   term: t(lang, "gl_eyebrow"),
   news: "5.3",
+  setting: lang === "vi" ? "Thiết lập" : "Setting",
+  fulltext: "Manual",
 });

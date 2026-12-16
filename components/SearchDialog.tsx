@@ -8,6 +8,9 @@ import type { Lang, SearchDoc } from "@/lib/types";
 import { t } from "@/lib/i18n";
 import { useManual, useCatalogIndex, useSearchDocs, manualHref } from "@/lib/manual-data";
 import { catalogTypes } from "@/lib/catalog-shared";
+import { loadSettingsIndex, makeSettingIndex, pageLabel, searchSettings, type SettingIndex } from "@/lib/settings-data";
+import { searchFullText, type FullTextHit } from "@/lib/fulltext";
+import { readerHash } from "@/lib/manual-shared";
 import { useStore } from "@/lib/store";
 import groups from "@/content/reference-groups.json";
 
@@ -16,9 +19,9 @@ export const openSearch = "tabtab:search";
 
 const CHAPTER: Record<string, { vi: string; en: string }> = Object.fromEntries(groups.flatMap((g) => g.chapters.map((c) => [c.id, c.title])));
 
-type Hit = SearchDoc & { group: string };
-const ORDER = ["lesson", "topic", "module", "mode", "catalog", "shortcut", "help", "term", "news", "manual"] as const;
-const LIMIT: Record<string, number> = { catalog: 6, manual: 5, shortcut: 4, term: 4 };
+type Hit = SearchDoc & { group: string; html?: string };
+const ORDER = ["lesson", "topic", "module", "mode", "catalog", "setting", "shortcut", "help", "term", "news", "manual", "fulltext"] as const;
+const LIMIT: Record<string, number> = { catalog: 6, setting: 6, manual: 5, fulltext: 5, shortcut: 4, term: 4 };
 const GROUP: Record<string, { icon: string; label: { vi: string; en: string } }> = {
   recent: { icon: "History", label: { vi: "Xem gần đây", en: "Recently viewed" } },
   lesson: { icon: "BookOpen", label: { vi: "Bài học", en: "Lessons" } },
@@ -30,7 +33,9 @@ const GROUP: Record<string, { icon: string; label: { vi: string; en: string } }>
   help: { icon: "LifeBuoy", label: { vi: "Gỡ rối", en: "Fix it" } },
   term: { icon: "Languages", label: { vi: "Thuật ngữ", en: "Glossary" } },
   news: { icon: "Sparkles", label: { vi: "Mới trong 5.3", en: "New in 5.3" } },
+  setting: { icon: "SlidersHorizontal", label: { vi: "Thiết lập & tùy chọn", en: "Settings & options" } },
   manual: { icon: "Library", label: { vi: "Tài liệu gốc", en: "Manual" } },
+  fulltext: { icon: "FileSearch", label: { vi: "Trong nội dung manual", en: "In manual text" } },
 };
 
 // Lets "dieu huong" match "điều hướng".
@@ -71,7 +76,25 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
       { keys: [{ name: "_t", weight: 3 }, { name: "_s", weight: 1 }], threshold: 0.3, ignoreLocation: true }
     );
   }, [catalog, lang]);
+  const [settingIx, setSettingIx] = useState<SettingIndex | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadSettingsIndex().then((rows) => live && setSettingIx(makeSettingIndex(rows)));
+    return () => {
+      live = false;
+    };
+  }, []);
   const [q, setQ] = useState("");
+  const [full, setFull] = useState<{ q: string; hits: FullTextHit[] }>({ q: "", hits: [] });
+  useEffect(() => {
+    const k = q.trim();
+    if (k.length < 3) return;
+    let live = true;
+    searchFullText(k).then((hits) => live && hits && setFull({ q: k, hits }));
+    return () => {
+      live = false;
+    };
+  }, [q]);
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const fuse = useMemo(
@@ -91,11 +114,24 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
       return [...rec, ...docs.filter((d) => d.kind === "help").slice(0, 4).map((d) => ({ ...d, group: d.kind }))];
     }
     const app = fuse.search(k, { limit: 80 }).map((r) => r.item);
-    const pool: SearchDoc[] = [...app, ...catalogFuse.search(k, { limit: 6 }).map((r) => r.item), ...manualFuse.search(k, { limit: 5 }).map((r) => r.item)];
+    const settings: SearchDoc[] = settingIx && manual
+      ? searchSettings(settingIx, q).map(([name, pi, anchor, section, parent, vi]) => {
+          const page = manual[pi];
+          const where = [page && pageLabel(page[0], page[1]), section].filter(Boolean).join(" › ") + (parent ? ` · ${lang === "vi" ? "tùy chọn của" : "option of"} ${parent}` : "");
+          return { kind: "setting", id: `${page?.[0]}#${anchor}`, title: name, sub: lang === "vi" && vi ? `${vi} — ${where}` : where, href: `${manualHref(lang, page?.[0] ?? "")}#${anchor}` };
+        })
+      : [];
+    // Full-text hits arrive a moment later; keep the last ones only while they belong to this query.
+    const fullHits: Hit[] = full.q === q.trim()
+      ? full.hits.map((h) => ({ kind: "fulltext", id: h.path + (h.anchor ? "#" + h.anchor : ""), title: h.title, sub: "", html: h.excerpt, href: `${manualHref(lang, h.path)}${h.anchor ? "#" + h.anchor : ""}`, group: "fulltext" }))
+      : [];
+    const pool: SearchDoc[] = [...app, ...catalogFuse.search(k, { limit: 6 }).map((r) => r.item), ...settings, ...manualFuse.search(k, { limit: 5 }).map((r) => r.item), ...fullHits];
     const out: Hit[] = [];
-    for (const g of ORDER) out.push(...pool.filter((d) => d.kind === g).slice(0, LIMIT[g] ?? 5).map((d) => ({ ...d, group: g })));
+    // A setting whose name is exactly the query ("persistent data") is what the reader wants: show that group first.
+    const order = settings[0] && fold(settings[0].title).toLowerCase() === k.toLowerCase() ? ["setting", ...ORDER.filter((g) => g !== "setting")] : ORDER;
+    for (const g of order) out.push(...pool.filter((d) => d.kind === g).slice(0, LIMIT[g] ?? 5).map((d) => ({ ...d, group: g })));
     return out;
-  }, [q, fuse, catalogFuse, manualFuse, docs, recent, lang]);
+  }, [q, fuse, catalogFuse, manualFuse, settingIx, manual, full, docs, recent, lang]);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     list.current?.querySelector(`#sr-${sel}`)?.scrollIntoView({ block: "nearest" });
@@ -117,6 +153,8 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
       visit({ kind: "manual", id: d.id, title: d.title, href: `/manual/read/?p=${d.id}` });
     }
     router.push(d.href);
+    // Same reader page, new anchor: the reader listens for this to scroll and highlight.
+    if (d.href.includes("#")) setTimeout(() => window.dispatchEvent(new CustomEvent(readerHash, { detail: d.href })), 0);
   };
 
   let last: string | null = null;
@@ -175,6 +213,8 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
                   <span className="min-w-0">
                     <span className="block truncate text-sm">{d.title}</span>
                     {d.sub && <span className="block truncate text-[12px] text-muted">{d.sub}</span>}
+                    {/* Pagefind excerpt: text is HTML-escaped by Pagefind, only <mark> is added */}
+                    {d.html && <span className="search-excerpt line-clamp-2 block text-[12px] text-muted" dangerouslySetInnerHTML={{ __html: d.html }} />}
                   </span>
                   {i === sel && <CornerDownLeft size={16} className="shrink-0 text-accent-ink" aria-hidden />}
                 </div>

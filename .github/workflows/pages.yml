@@ -29,6 +29,8 @@ jobs:
         run: BASE_PATH="/${GITHUB_REPOSITORY#*/}" npx next build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+      - name: Full-text search index (Pagefind)
+        run: node scripts/build-fulltext.mjs out
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
