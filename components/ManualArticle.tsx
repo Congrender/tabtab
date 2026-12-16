@@ -105,23 +105,37 @@ export default function ManualArticle({ lang, path, hash, onNavigate, onHeadings
     const ch = chapterOf(path);
     Promise.all([loadChapterSettings(ch), hasDeep.has(ch) ? loadDeepCards(ch) : Promise.resolve({} as Record<string, never>)]).then(([rows, deep]) => {
       if (!live) return;
-      el.querySelectorAll(".tt-vi, .tt-deep").forEach((x) => x.remove());
+      el.querySelectorAll(".tt-vi, .tt-vi-btn").forEach((x) => x.remove());
       for (const r of rows) {
         if (r[0] !== pi || !r[7]) continue;
         const target = findAnchor(el, r[3]);
         const at = target?.tagName === "SECTION" ? target.querySelector("h2,h3,h4") : target;
         if (!at) continue;
-        // Under a <dt> the Vietnamese note goes at the END of its <dd> (after the English text); under a heading, right after it.
+        // A small "VI" button next to the name opens/closes the Vietnamese note (hover shows it as a tooltip).
+        // Under a <dt> the note sits at the END of its <dd>; under a heading, right after it.
         const dd = at.tagName === "DT" && at.nextElementSibling?.tagName === "DD" ? at.nextElementSibling : null;
-        const note = document.createElement(dd ? "div" : "p");
+        const note = document.createElement("div");
         note.className = "tt-vi";
         note.lang = "vi";
+        note.hidden = true;
         note.textContent = r[7];
-        if (dd) dd.appendChild(note);
-        else if (at.tagName === "DT") at.appendChild(note);
-        else at.after(note);
         const card = deep[`${path}#${r[3]}`];
-        if (card) note.after(deepCard(card));
+        if (card) note.appendChild(deepCard(card));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tt-vi-btn";
+        btn.textContent = "VI";
+        btn.title = r[7];
+        btn.setAttribute("aria-expanded", "false");
+        btn.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          note.hidden = !note.hidden;
+          btn.setAttribute("aria-expanded", String(!note.hidden));
+        };
+        at.appendChild(btn);
+        if (dd) dd.appendChild(note);
+        else at.after(note);
       }
     });
     return () => {
