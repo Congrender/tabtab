@@ -19,6 +19,16 @@ import LessonActions from "@/components/LessonActions";
 import PracticeFiles from "@/components/PracticeFiles";
 import TrackVisit from "@/components/TrackVisit";
 import { topicsOfLesson } from "@/lib/topics";
+import Icon from "@/components/Icon";
+import { sectionOf } from "@/lib/lesson-sections";
+
+const TONE = {
+  accent: "bg-accent-soft text-accent-ink",
+  info: "bg-info-soft text-link",
+  success: "bg-success-soft text-success",
+  warning: "bg-warning-soft text-warning",
+  neutral: "bg-sunken text-muted",
+} as const;
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -57,7 +67,20 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
       source: file.body,
       options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
       components: {
-        h2: ({ children }: { children?: ReactNode }) => <h2 id={slug(text(children))}>{children}</h2>,
+        h2: ({ children }: { children?: ReactNode }) => {
+          const id = slug(text(children));
+          const sec = sectionOf(id);
+          return (
+            <h2 id={id} className="lesson-h2">
+              {sec && (
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-md ${TONE[sec.tone]}`}>
+                  <Icon name={sec.icon} size={20} />
+                </span>
+              )}
+              <span className="min-w-0">{children}</span>
+            </h2>
+          );
+        },
         Kbd,
         Figure,
         Callout,
@@ -163,7 +186,8 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
             <ul className="space-y-1 border-l border-line text-sm">
               {toc.map((x) => (
                 <li key={x.id}>
-                  <a href={`#${x.id}`} className="-ml-px block border-l-2 border-transparent py-1 pl-3 text-muted hover:border-accent hover:text-ink">
+                  <a href={`#${x.id}`} className="-ml-px flex items-center gap-2 border-l-2 border-transparent py-1 pl-3 text-muted hover:border-accent hover:text-ink">
+                    {sectionOf(x.id) && <Icon name={sectionOf(x.id)!.icon} size={14} className="shrink-0" />}
                     {x.label}
                   </a>
                 </li>
