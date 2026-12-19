@@ -11,6 +11,7 @@ export default function GlossaryView({ lang, terms, rows, labels }: { lang: Lang
   const [tab, setTab] = useState<"terms" | "convert">("terms");
   const [q, setQ] = useState("");
   const [cq, setCq] = useState("");
+  const [letter, setLetter] = useState<string | null>(null);
   // Deep links from search: #t-<id> opens the term, #convert opens the table.
   useEffect(() => {
     const h = decodeURIComponent(window.location.hash.slice(1));
@@ -18,8 +19,10 @@ export default function GlossaryView({ lang, terms, rows, labels }: { lang: Lang
     else if (h.startsWith("t-")) requestAnimationFrame(() => document.getElementById(h)?.scrollIntoView({ block: "center" }));
   }, []);
   const k = fold(q.trim());
-  const shown = useMemo(() => (k ? terms.filter((x) => fold(`${x.term} ${x.aliases.join(" ")} ${x.vi ?? ""}`).includes(k)) : terms), [terms, k]);
-  const letters = [...new Set(shown.map((x) => fold(x.term)[0].toUpperCase()))];
+  const matched = useMemo(() => (k ? terms.filter((x) => fold(`${x.term} ${x.aliases.join(" ")} ${x.vi ?? ""}`).includes(k)) : terms), [terms, k]);
+  const letters = [...new Set(matched.map((x) => fold(x.term)[0].toUpperCase()))];
+  const active = letter && letters.includes(letter) ? letter : null;
+  const shown = useMemo(() => (active ? matched.filter((x) => fold(x.term)[0].toUpperCase() === active) : matched), [matched, active]);
   const ck = fold(cq.trim());
   const crows = ck ? rows.filter((r) => fold(`${r.concept.vi} ${r.concept.en} ${r.blender} ${r.houdini} ${r.c4d} ${r.maya}`).includes(ck)) : rows;
   const tabCls = (on: boolean) => `h-10 border-b-2 px-1 text-sm font-semibold ${on ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`;
@@ -39,20 +42,21 @@ export default function GlossaryView({ lang, terms, rows, labels }: { lang: Lang
       {tab === "terms" ? (
         <div role="tabpanel" className="mt-5">
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(lang, "gl_filter")} aria-label={t(lang, "gl_filter")} className={input} />
-          {!k && (
-            <nav className="mt-3 flex flex-wrap gap-1" aria-label="A–Z">
-              {letters.map((l) => (
-                <a key={l} href={`#l-${l}`} className="grid h-8 w-8 place-items-center rounded-md border border-line text-sm text-muted hover:border-line-strong hover:text-ink">
-                  {l}
-                </a>
-              ))}
-            </nav>
-          )}
+          <nav className="mt-3 flex flex-wrap gap-1" aria-label="A–Z">
+            <button type="button" aria-pressed={!active} onClick={() => setLetter(null)} className={`grid h-8 min-w-8 place-items-center rounded-md border px-2 text-sm ${!active ? "border-accent bg-accent-soft text-accent-ink" : "border-line text-muted hover:border-line-strong hover:text-ink"}`}>
+              {t(lang, "cat_all")}
+            </button>
+            {letters.map((l) => (
+              <button key={l} type="button" aria-pressed={active === l} onClick={() => setLetter(active === l ? null : l)} className={`grid h-8 w-8 place-items-center rounded-md border text-sm ${active === l ? "border-accent bg-accent-soft text-accent-ink" : "border-line text-muted hover:border-line-strong hover:text-ink"}`}>
+                {l}
+              </button>
+            ))}
+          </nav>
           {shown.length === 0 && <p className="mt-8 text-center text-muted">{t(lang, "gl_none")}</p>}
           <dl className="mt-5 grid gap-3 md:grid-cols-2">
             {shown.map((x, i) => {
               const l = fold(x.term)[0].toUpperCase();
-              const first = !k && (i === 0 || fold(shown[i - 1].term)[0].toUpperCase() !== l);
+              const first = !k && !active && (i === 0 || fold(shown[i - 1].term)[0].toUpperCase() !== l);
               return (
                 <div key={x.id} id={`t-${x.id}`} className="relative scroll-mt-24 rounded-lg border border-line bg-raised p-4 target:border-accent">
                   {first && <span id={`l-${l}`} className="absolute -top-24" aria-hidden />}

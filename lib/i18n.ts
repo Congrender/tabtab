@@ -313,6 +313,7 @@ const dict = {
   },
   rd_lang_note: { vi: "Manual chỉ có bản tiếng Anh. Dòng chữ màu cam dưới mỗi thiết lập là giải thích tiếng Việt của TabTab (đang bổ sung dần theo chương).", en: "" },
   rd_drawer: { vi: "Tra manual", en: "Manual" },
+  cat_drawer_sub: { vi: "Đọc trang manual ngay cạnh mục này", en: "Read the manual page beside this entry" },
   rd_drawer_sub: { vi: "Đọc {n} trang nguồn ngay cạnh bài", en: "Read the {n} source pages beside the lesson" },
   rd_close: { vi: "Đóng", en: "Close" },
   cat_eyebrow: { vi: "Danh mục", en: "Catalog" },
