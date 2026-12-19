@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BookOpen, BookOpenText, ExternalLink, GraduationCap, Quote, SlidersHorizontal } from "lucide-react";
 import Icon from "@/components/Icon";
+import ManualDrawer from "@/components/ManualDrawer";
 import KeyPhrase from "@/components/KeyPhrase";
 import TrackVisit from "@/components/TrackVisit";
 import LessonDoneMark from "@/components/LessonDoneMark";
@@ -112,6 +113,7 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
       </div>
 
       <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+        <ManualDrawer lang={lang} sources={[{ path: e.path, title: e.name }]} variant="button" sub={t(lang, "cat_drawer_sub")} />
         {lessonIds.length > 0 && (
           <section className="rounded-lg border border-accent bg-raised p-4">
             <h2 className="flex items-center gap-2 text-[12px] font-semibold uppercase leading-[18px] tracking-wide text-accent-ink">

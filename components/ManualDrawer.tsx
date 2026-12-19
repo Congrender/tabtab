@@ -12,7 +12,7 @@ import ManualArticle from "./ManualArticle";
  * Lesson sources that open in a side drawer, so the learner can read the manual
  * next to the lesson without leaving it. Links inside the drawer stay in the drawer.
  */
-export default function ManualDrawer({ lang, sources, variant = "list" }: { lang: Lang; sources: { path: string; title: string }[]; variant?: "list" | "button" }) {
+export default function ManualDrawer({ lang, sources, variant = "list", sub }: { lang: Lang; sources: { path: string; title: string }[]; variant?: "list" | "button"; sub?: string }) {
   const [stack, setStack] = useState<{ path: string; hash?: string }[]>([]);
   const cur = stack[stack.length - 1];
   const close = useRef<HTMLButtonElement>(null);
@@ -42,7 +42,7 @@ export default function ManualDrawer({ lang, sources, variant = "list" }: { lang
           <BookOpenText size={20} aria-hidden className="shrink-0 text-accent-ink" />
           <span>
             <span className="block font-semibold">{t(lang, "rd_drawer")}</span>
-            <span className="block text-sm text-muted">{t(lang, "rd_drawer_sub", { n: sources.length })}</span>
+            <span className="block text-sm text-muted">{sub ?? t(lang, "rd_drawer_sub", { n: sources.length })}</span>
           </span>
         </button>
       ) : (
