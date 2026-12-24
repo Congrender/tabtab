@@ -35,6 +35,20 @@ export function Seg({ label, options, value, onChange }: { label: string; option
   );
 }
 
+/** A row of measurements under the view. */
+export function Facts({ items }: { items: (readonly [string, string])[] }) {
+  return (
+    <div role="list" className="grid grid-cols-3 gap-px border-y border-hub-line bg-hub-line">
+      {items.map(([k, v]) => (
+        <div role="listitem" key={k} className="bg-hub-card px-3 py-2">
+          <div className="text-[12px] leading-4 text-hub-muted">{k}</div>
+          <div className="font-mono text-[13px] leading-5">{v}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Things to try. `now` is whether the current settings satisfy the task; once reached, it stays ticked. */
 export interface Task {
   id: string;

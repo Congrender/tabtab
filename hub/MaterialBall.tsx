@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useHub, type L10n } from "./context";
 import { CannotDraw, Interactive, Range, Seg, useTasks } from "./sandbox";
-import { linear, useShade } from "./shade";
+import { FILM, STUDIO, linear, useShade } from "./shade";
 
 /** A PBR ball (GGX reflections, Fresnel, clear coat) in a studio built from formulas. A concept, not a render from the software. */
 export interface MaterialNames {
@@ -25,19 +25,7 @@ const PRESETS: { id: string; name: L10n; m: Material }[] = [
   { id: "car", name: { vi: "Sơn xe", en: "Car paint" }, m: { color: "#1b4fb8", metal: 0.6, rough: 0.5, ior: 1.5, coat: 1 } },
 ];
 
-const TONE = "c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));";
-const SHADER = `uniform vec3 C;uniform float me,ro,io,co;
-const float PI=3.14159265;
-float box(vec3 d,vec3 c,vec2 s,float soft){vec3 n=normalize(c);float t=dot(d,n);if(t<=0.)return 0.;vec3 q=d*length(c)/t-c;vec3 u=normalize(cross(vec3(0.,1.,.01),n)),v=cross(n,u);vec2 a=abs(vec2(dot(q,u),dot(q,v)))-s;return (1.-smoothstep(-soft,soft,a.x))*(1.-smoothstep(-soft,soft,a.y));}
-vec3 env(vec3 d){vec3 c=mix(vec3(.10,.11,.13),vec3(.26,.28,.32),smoothstep(-.2,.9,d.y));if(d.y<0.)c=mix(c,vec3(.17,.165,.16),smoothstep(0.,-.12,d.y));
- c+=vec3(1.,.97,.92)*7.*box(d,vec3(-2.6,2.6,1.8),vec2(1.1,.8),.06);c+=vec3(.75,.86,1.)*3.*box(d,vec3(3.4,.9,.8),vec2(.35,1.5),.05);c+=vec3(1.)*2.*box(d,vec3(.4,3.4,-1.8),vec2(1.6,.35),.08);return c;}
-float h1(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-vec2 seq(float i,float r){return fract(vec2(i*.754877666+r,i*.569840291+fract(r*97.31)));}
-mat3 basis(vec3 n){vec3 a=abs(n.y)<.99?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t=normalize(cross(a,n));return mat3(t,cross(n,t),n);}
-vec3 ggx(vec2 u,float a){float ph=2.*PI*u.x,c=sqrt((1.-u.y)/(1.+(a*a-1.)*u.y)),s=sqrt(max(0.,1.-c*c));return vec3(s*cos(ph),s*sin(ph),c);}
-float gs(float x,float a){float k=a*.5;return x/(x*(1.-k)+k);}
-vec3 spec(vec3 n,vec3 v,float r,vec3 f0,float rnd,out vec3 F){float a=max(.002,r*r);mat3 B=basis(n);vec3 s=vec3(0.);F=vec3(0.);const int N=40;
- for(int i=0;i<N;i++){vec3 h=B*ggx(seq(float(i)+.5,rnd),a);float vh=max(dot(v,h),1e-4);vec3 l=reflect(-v,h);float nl=dot(n,l),nh=max(dot(n,h),1e-4),nv=max(dot(n,v),1e-3);vec3 f=f0+(1.-f0)*pow(1.-vh,5.);F+=f;if(nl>0.)s+=env(l)*f*gs(nl,a)*gs(nv,a)*vh/(nh*nv);}F/=float(N);return s/float(N);}
+const SHADER = `uniform vec3 C;uniform float me,ro,io,co;${STUDIO}
 void main(){vec2 q=(gl_FragCoord.xy-.5*R)/min(R.x,R.y)*2.3;float rn=fract(h1(vec3(gl_FragCoord.xy,7.13))+fr*.61803399);vec3 col;float r2=dot(q,q);
  vec3 bg=mix(vec3(.050,.056,.072),vec3(.115,.125,.15),smoothstep(-1.6,1.6,q.y));float sh=exp(-pow(length((q-vec2(.05,-1.06))*vec2(.85,6.)),2.)*1.4);bg*=1.-.7*sh;
  if(r2<1.){vec3 n=vec3(q,sqrt(1.-r2)),v=vec3(0.,0.,1.);float nv=n.z;mat3 B=basis(n);vec3 dif=vec3(0.);for(int i=0;i<24;i++){vec2 u=seq(float(i)+.5,rn);float s=sqrt(u.y);dif+=env(B*vec3(s*cos(6.2831853*u.x),s*sin(6.2831853*u.x),sqrt(1.-u.y)));}dif/=24.;
@@ -50,7 +38,7 @@ export default function MaterialBall({ names }: { names: MaterialNames }) {
   const { lang, tr } = useHub();
   const [m, setM] = useState<Material>(PRESETS[0].m);
   const set = (x: Partial<Material>) => setM((o) => ({ ...o, ...x }));
-  const { canvas, failed } = useShade(SHADER, { C: linear(m.color), me: m.metal, ro: m.rough, io: m.ior, co: m.coat }, TONE);
+  const { canvas, failed } = useShade(SHADER, { C: linear(m.color), me: m.metal, ro: m.rough, io: m.ior, co: m.coat }, FILM);
   const preset = PRESETS.find((p) => p.m === m)?.id ?? "";
   const title = tr("Quả cầu vật liệu", "Material ball");
 

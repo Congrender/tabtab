@@ -9,11 +9,40 @@ import { useEffect, useRef, useState } from "react";
 export type Uniforms = Record<string, number | number[]>;
 const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 
-export function useShade(fragment: string, uniforms: Uniforms, tone: string, frames = 24) {
+/** Film-like curve, for `tone`. */
+export const FILM = "c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));";
+
+/** GLSL helpers: sampling, and GGX reflections (`spec`) of whatever `env` returns. Define vec3 env(vec3 direction) after it. */
+export const TOOLS = `
+vec3 env(vec3 d);
+const float PI=3.14159265;
+float box(vec3 d,vec3 c,vec2 s,float soft){vec3 n=normalize(c);float t=dot(d,n);if(t<=0.)return 0.;vec3 q=d*length(c)/t-c;vec3 u=normalize(cross(vec3(0.,1.,.01),n)),v=cross(n,u);vec2 a=abs(vec2(dot(q,u),dot(q,v)))-s;return (1.-smoothstep(-soft,soft,a.x))*(1.-smoothstep(-soft,soft,a.y));}
+float h1(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+vec2 seq(float i,float r){return fract(vec2(i*.754877666+r,i*.569840291+fract(r*97.31)));}
+mat3 basis(vec3 n){vec3 a=abs(n.y)<.99?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t=normalize(cross(a,n));return mat3(t,cross(n,t),n);}
+vec3 ggx(vec2 u,float a){float ph=2.*PI*u.x,c=sqrt((1.-u.y)/(1.+(a*a-1.)*u.y)),s=sqrt(max(0.,1.-c*c));return vec3(s*cos(ph),s*sin(ph),c);}
+float gs(float x,float a){float k=a*.5;return x/(x*(1.-k)+k);}
+vec3 spec(vec3 n,vec3 v,float r,vec3 f0,float rnd,out vec3 F){float a=max(.002,r*r);mat3 B=basis(n);vec3 s=vec3(0.);F=vec3(0.);const int N=40;
+ for(int i=0;i<N;i++){vec3 h=B*ggx(seq(float(i)+.5,rnd),a);float vh=max(dot(v,h),1e-4);vec3 l=reflect(-v,h);float nl=dot(n,l),nh=max(dot(n,h),1e-4),nv=max(dot(n,v),1e-3);vec3 f=f0+(1.-f0)*pow(1.-vh,5.);F+=f;if(nl>0.)s+=env(l)*f*gs(nl,a)*gs(nv,a)*vh/(nh*nv);}F/=float(N);return s/float(N);}
+`;
+
+/** TOOLS with a ready `env`: a studio with three softboxes. */
+export const STUDIO = `${TOOLS}
+vec3 env(vec3 d){vec3 c=mix(vec3(.10,.11,.13),vec3(.26,.28,.32),smoothstep(-.2,.9,d.y));if(d.y<0.)c=mix(c,vec3(.17,.165,.16),smoothstep(0.,-.12,d.y));
+ c+=vec3(1.,.97,.92)*7.*box(d,vec3(-2.6,2.6,1.8),vec2(1.1,.8),.06);c+=vec3(.75,.86,1.)*3.*box(d,vec3(3.4,.9,.8),vec2(.35,1.5),.05);c+=vec3(1.)*2.*box(d,vec3(.4,3.4,-1.8),vec2(1.6,.35),.08);return c;}
+`;
+
+/**
+ * `resolve` (GLSL defining vec3 resolve(vec2 pixel), with the averaged picture in `T` and the pass count in `fr`)
+ * can filter the picture before `tone`. It is skipped on devices without float buffers.
+ */
+export function useShade(fragment: string, uniforms: Uniforms, tone: string, frames = 24, resolve = "vec3 resolve(vec2 p){return texture2D(T,p/R).rgb/fr;}") {
   const canvas = useRef<HTMLCanvasElement>(null);
   const draw = useRef<(() => void) | null>(null);
   const current = useRef(uniforms);
   current.current = uniforms;
+  const passes = useRef(frames);
+  passes.current = frames;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -39,7 +68,7 @@ export function useShade(fragment: string, uniforms: Uniforms, tone: string, fra
       return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
     };
     const main = program(`#define POST(c) ${float ? "(c)" : "tone(c)"}\n${fragment}`);
-    const show = float ? program("uniform sampler2D T;void main(){gl_FragColor=vec4(tone(texture2D(T,gl_FragCoord.xy/R).rgb/fr),1.);}") : null;
+    const show = float ? program(`uniform sampler2D T;${resolve}\nvoid main(){gl_FragColor=vec4(tone(resolve(gl_FragCoord.xy)),1.);}`) : null;
     if (!main || (float && !show)) return setFailed(true);
     const sum = show && { texture: gl.createTexture(), buffer: gl.createFramebuffer() };
 
@@ -52,11 +81,13 @@ export function useShade(fragment: string, uniforms: Uniforms, tone: string, fra
     const loc = (p: WebGLProgram, n: string) => gl.getUniformLocation(p, n);
     draw.current = () => {
       cancelAnimationFrame(frame);
-      gl.useProgram(main);
-      gl.uniform2f(loc(main, "R"), c.width, c.height);
-      for (const [name, v] of Object.entries(current.current)) {
-        if (typeof v === "number") gl.uniform1f(loc(main, name), v);
-        else gl.uniform3f(loc(main, name), v[0], v[1], v[2]);
+      for (const p of show ? [show, main] : [main]) {
+        gl.useProgram(p);
+        gl.uniform2f(loc(p, "R"), c.width, c.height);
+        for (const [name, v] of Object.entries(current.current)) {
+          if (typeof v === "number") gl.uniform1f(loc(p, name), v);
+          else gl.uniform3f(loc(p, name), v[0], v[1], v[2]);
+        }
       }
       if (sum) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, sum.buffer);
@@ -76,7 +107,6 @@ export function useShade(fragment: string, uniforms: Uniforms, tone: string, fra
           gl.bindFramebuffer(gl.FRAMEBUFFER, null);
           gl.disable(gl.BLEND);
           gl.useProgram(show);
-          gl.uniform2f(loc(show, "R"), c.width, c.height);
           gl.uniform1f(loc(show, "fr"), k);
         } else if (k === 1) gl.disable(gl.BLEND);
         else {
@@ -85,7 +115,7 @@ export function useShade(fragment: string, uniforms: Uniforms, tone: string, fra
           gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
         }
         gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (k < frames) frame = requestAnimationFrame(pass);
+        if (k < passes.current) frame = requestAnimationFrame(pass);
       };
       pass();
     };
@@ -113,9 +143,9 @@ export function useShade(fragment: string, uniforms: Uniforms, tone: string, fra
       cancelAnimationFrame(frame);
       draw.current = null;
     };
-  }, [fragment, tone, frames]);
+  }, [fragment, tone, resolve]);
 
-  const key = JSON.stringify(uniforms);
+  const key = JSON.stringify([uniforms, frames]);
   useEffect(() => draw.current?.(), [key]);
   return { canvas, failed };
 }
