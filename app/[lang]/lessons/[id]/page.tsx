@@ -19,6 +19,8 @@ import LessonActions from "@/components/LessonActions";
 import PracticeFiles from "@/components/PracticeFiles";
 import TrackVisit from "@/components/TrackVisit";
 import { topicsOfLesson } from "@/lib/topics";
+import { Verified } from "@/hub/ui";
+import { verified } from "@/lib/coverage";
 import Icon from "@/components/Icon";
 import { sectionOf } from "@/lib/lesson-sections";
 
@@ -90,6 +92,18 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
         Option,
         NavDemo: () => <Sandbox lang={lang} name="NavDemo" />,
         GRSDemo: () => <Sandbox lang={lang} name="GRSDemo" />,
+        MaterialDemo: () => <Sandbox lang={lang} name="MaterialDemo" />,
+        ScrewDemo: () => <Sandbox lang={lang} name="ScrewDemo" />,
+        NodesDemo: () => <Sandbox lang={lang} name="NodesDemo" />,
+        SeamDemo: () => <Sandbox lang={lang} name="SeamDemo" />,
+        GlassDemo: () => <Sandbox lang={lang} name="GlassDemo" />,
+        LampDemo: () => <Sandbox lang={lang} name="LampDemo" />,
+        ThreePointDemo: () => <Sandbox lang={lang} name="ThreePointDemo" />,
+        WorldDemo: () => <Sandbox lang={lang} name="WorldDemo" />,
+        LensDemo: () => <Sandbox lang={lang} name="LensDemo" />,
+        SamplesDemo: () => <Sandbox lang={lang} name="SamplesDemo" />,
+        ViewTransformDemo: () => <Sandbox lang={lang} name="ViewTransformDemo" />,
+        InterpolationDemo: () => <Sandbox lang={lang} name="InterpolationDemo" />,
         SubdivDemo: () => <Sandbox lang={lang} name="SubdivDemo" />,
       },
     });
@@ -106,7 +120,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
           </Link>
         </nav>
         <h1 className="mt-2 text-[28px] font-extrabold leading-9 tracking-tight sm:text-[32px] sm:leading-10">
-          <span className="mr-2 text-accent-ink">{lesson.id}</span>
+          <span className="mr-2 text-accent-ink">{lesson.id}</span>{" "}
           {fm?.title ?? lesson.title[lang]}
         </h1>
         <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">
@@ -115,6 +129,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
           </span>
           <span>{t(lang, levelKey(mod.level))}</span>
           <span>Blender 5.3</span>
+          {file && <Verified entry={verified[id]} />}
         </p>
         {fm?.prerequisites?.length ? (
           <p className="mt-3 text-sm">

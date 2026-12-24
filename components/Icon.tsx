@@ -1,10 +1,10 @@
 import {
-  Aperture, Atom, BookOpen, Box, Boxes, Brush, Compass, Film, GraduationCap, Keyboard, LayoutDashboard,
+  Aperture, Atom, ChartNoAxesColumn, MessageSquareText, BookOpen, Box, Boxes, Brush, Compass, Film, GraduationCap, Keyboard, LayoutDashboard,
   LayoutPanelLeft, Library, LifeBuoy, PersonStanding, Rocket, Route, Shapes, Sparkles, Wrench, Hammer, Link2, Palette, PenTool, Network, Layers, Languages, ArrowRight, ChevronRight, History, Play, Target, Sprout, Repeat, Laptop, Search, Trophy, Lightbulb, SlidersHorizontal, FileSearch, Eye, MousePointerClick, CircleCheck, BookOpenText, type LucideProps,
 } from "lucide-react";
 
 const ICONS = {
-  Aperture, Atom, BookOpen, Box, Boxes, Brush, Compass, Film, GraduationCap, Keyboard, LayoutDashboard,
+  Aperture, Atom, ChartNoAxesColumn, MessageSquareText, BookOpen, Box, Boxes, Brush, Compass, Film, GraduationCap, Keyboard, LayoutDashboard,
   LayoutPanelLeft, Library, LifeBuoy, PersonStanding, Rocket, Route, Shapes, Sparkles, Wrench, Hammer, Link2, Palette, PenTool, Network, Layers, Languages, ArrowRight, ChevronRight, History, Play, Target, Sprout, Repeat, Laptop, Search, Trophy, Lightbulb, SlidersHorizontal, FileSearch, Eye, MousePointerClick, CircleCheck, BookOpenText,
 };
 

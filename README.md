@@ -90,8 +90,16 @@ frontmatter (`title`, `prerequisites`, `shortcuts`, `manualRefs`, `credits`) và
 Mục tiêu / Xem / Hiểu / Làm thử / Kiểm tra / Tra sâu. Thành phần có sẵn:
 `<Kbd>`, `<Figure>`, `<BeforeAfter>`, `<Callout type="tip|note|warning">`,
 `<Quiz><Question kind="keys|choice" answer="…"><Option id="a">…</Option></Question></Quiz>`,
-`<NavDemo />`, `<GRSDemo />` (chỗ cho sandbox 3D ở bản 1.0).
+`<NavDemo />`, `<GRSDemo />`, `<SubdivDemo />`, `<MaterialDemo />` (phần tương tác; thêm thẻ mới thì ghi cả vào `content/coverage.json`).
 Bài chưa có file MDX vẫn hiện, kèm liên kết tới các trang manual nguồn.
+
+## Độ phủ, nhãn kiểm chứng, góp ý
+
+- `hub/`: bộ dùng chung cho mọi app Hub, xem `hub/README.md` trước khi sửa.
+- `content/coverage.json`: mục tiêu, bài nên thử trước, chương không làm. Mọi con số khác tự đếm khi build.
+- `content/verified.json`: bài đã làm lại trong Blender thật, ví dụ
+  `"L1.3": { "checked": "2027-01-05", "soft": "Blender 5.3.1" }`. Bài không có tên ở đây hiện nhãn "chưa thử".
+- Góp ý vào GitHub Issues với nhãn `gop-y`; gắn thêm `da-nhan` thì phiếu mới hiện cho mọi người ở trang Góp ý.
 
 ## Giao diện
 

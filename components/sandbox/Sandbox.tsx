@@ -11,6 +11,18 @@ const Loading = () => <div className="my-6 h-[520px] animate-pulse rounded-lg bo
 const DEMOS = {
   NavDemo: dynamic(() => import("./NavDemo"), { ssr: false, loading: Loading }),
   GRSDemo: dynamic(() => import("./GRSDemo"), { ssr: false, loading: Loading }),
+  MaterialDemo: dynamic(() => import("./MaterialDemo"), { ssr: false, loading: Loading }),
+  ScrewDemo: dynamic(() => import("./ScrewDemo"), { ssr: false, loading: Loading }),
+  NodesDemo: dynamic(() => import("./NodesDemo"), { ssr: false, loading: Loading }),
+  SeamDemo: dynamic(() => import("./SeamDemo"), { ssr: false, loading: Loading }),
+  GlassDemo: dynamic(() => import("./GlassDemo"), { ssr: false, loading: Loading }),
+  LampDemo: dynamic(() => import("./LampDemo"), { ssr: false, loading: Loading }),
+  ThreePointDemo: dynamic(() => import("./ThreePointDemo"), { ssr: false, loading: Loading }),
+  WorldDemo: dynamic(() => import("./WorldDemo"), { ssr: false, loading: Loading }),
+  LensDemo: dynamic(() => import("./LensDemo"), { ssr: false, loading: Loading }),
+  SamplesDemo: dynamic(() => import("./SamplesDemo"), { ssr: false, loading: Loading }),
+  ViewTransformDemo: dynamic(() => import("./ViewTransformDemo"), { ssr: false, loading: Loading }),
+  InterpolationDemo: dynamic(() => import("./InterpolationDemo"), { ssr: false, loading: Loading }),
   SubdivDemo: dynamic(() => import("./SubdivDemo"), { ssr: false, loading: Loading }),
 };
 

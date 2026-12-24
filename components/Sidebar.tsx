@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen, Settings } from "lucide-react";
 import type { Lang, Track } from "@/lib/types";
-import { HUB_MAIN, HUB_SUPPORT, type HubItem } from "@/lib/hub";
+import { HUB_MAIN, HUB_PROJECT, HUB_SUPPORT, type HubItem } from "@/lib/hub";
 import { t } from "@/lib/i18n";
 import { useHydrated, useStore } from "@/lib/store";
 import { trackLessons } from "@/lib/path";
@@ -77,9 +77,13 @@ export default function Sidebar({ lang, lessons, tracks, collapsed, onNav }: { l
       </Link>
       <nav aria-label="Main" className={`thin flex-1 overflow-y-auto ${collapsed ? "p-2" : "p-3"}`}>
         <ul className="space-y-0.5">{HUB_MAIN.map(item)}</ul>
-        <p className={`mb-1 mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted ${collapsed ? "sr-only" : "px-3"}`}>{t(lang, "nav_support")}</p>
-        {collapsed && <hr className="mx-2 my-3 border-line" />}
-        <ul className="space-y-0.5">{HUB_SUPPORT.map(item)}</ul>
+        {([["nav_project", HUB_PROJECT], ["nav_support", HUB_SUPPORT]] as const).map(([title, items]) => (
+          <div key={title}>
+            <p className={`mb-1 mt-5 text-[11px] font-semibold uppercase tracking-wide text-muted ${collapsed ? "sr-only" : "px-3"}`}>{t(lang, title)}</p>
+            {collapsed && <hr className="mx-2 my-3 border-line" />}
+            <ul className="space-y-0.5">{items.map(item)}</ul>
+          </div>
+        ))}
       </nav>
       <div className={`space-y-2 border-t border-line ${collapsed ? "p-2" : "p-3"}`}>
         {collapsed ? (

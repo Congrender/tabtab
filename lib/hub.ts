@@ -2,7 +2,7 @@ import type { L10n } from "./types";
 
 /**
  * Shared "Hub" frame used by every learning app (TabTab for Blender, Buddini for Houdini, …).
- * Six fixed sections in a fixed order, plus a Support group. Only the catalog label changes per app.
+ * Six fixed sections in a fixed order, plus a Project and a Support group. Only the catalog label changes per app.
  * `ready: false` items stay visible in the sidebar with a "coming soon" badge.
  */
 export interface HubItem {
@@ -24,6 +24,12 @@ export const HUB_MAIN: HubItem[] = [
   { id: "catalog", path: "/catalog/", icon: "Boxes", label: { vi: "Danh mục", en: "Catalog" }, ready: true },
   { id: "shortcuts", path: "/shortcuts/", icon: "Keyboard", label: { vi: "Phím tắt", en: "Shortcuts" }, ready: true },
   { id: "manual", path: "/manual/", icon: "Library", label: { vi: "Tài liệu gốc", en: "Manual" }, ready: true },
+];
+
+/** How far the app has come, and how to report what is wrong. */
+export const HUB_PROJECT: HubItem[] = [
+  { id: "coverage", path: "/coverage/", icon: "ChartNoAxesColumn", label: { vi: "Độ phủ", en: "Coverage" }, ready: true },
+  { id: "feedback", path: "/feedback/", icon: "MessageSquareText", label: { vi: "Góp ý", en: "Feedback" }, ready: true },
 ];
 
 export const HUB_SUPPORT: HubItem[] = [
