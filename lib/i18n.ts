@@ -6,6 +6,7 @@ const dict = {
   nav_path: { vi: "Lộ trình", en: "Path" },
   nav_modes: { vi: "Bản đồ Mode", en: "Mode map" },
   nav_help: { vi: "Gỡ rối", en: "Fix it" },
+  nav_project: { vi: "Dự án", en: "Project" },
   nav_support: { vi: "Hỗ trợ", en: "Support" },
   nav_collapse: { vi: "Thu gọn", en: "Collapse" },
   nav_expand: { vi: "Mở rộng thanh bên", en: "Expand sidebar" },

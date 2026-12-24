@@ -11,6 +11,7 @@ const Loading = () => <div className="my-6 h-[520px] animate-pulse rounded-lg bo
 const DEMOS = {
   NavDemo: dynamic(() => import("./NavDemo"), { ssr: false, loading: Loading }),
   GRSDemo: dynamic(() => import("./GRSDemo"), { ssr: false, loading: Loading }),
+  MaterialDemo: dynamic(() => import("./MaterialDemo"), { ssr: false, loading: Loading }),
   SubdivDemo: dynamic(() => import("./SubdivDemo"), { ssr: false, loading: Loading }),
 };
 
