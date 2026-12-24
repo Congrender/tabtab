@@ -104,6 +104,10 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
         SamplesDemo: () => <Sandbox lang={lang} name="SamplesDemo" />,
         ViewTransformDemo: () => <Sandbox lang={lang} name="ViewTransformDemo" />,
         InterpolationDemo: () => <Sandbox lang={lang} name="InterpolationDemo" />,
+        StackDemo: () => <Sandbox lang={lang} name="StackDemo" />,
+        IKDemo: () => <Sandbox lang={lang} name="IKDemo" />,
+        FieldDemo: () => <Sandbox lang={lang} name="FieldDemo" />,
+        InstanceDemo: () => <Sandbox lang={lang} name="InstanceDemo" />,
         SubdivDemo: () => <Sandbox lang={lang} name="SubdivDemo" />,
       },
     });
