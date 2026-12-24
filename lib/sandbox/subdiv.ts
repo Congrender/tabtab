@@ -9,7 +9,8 @@ type V3 = [number, number, number];
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const mul = (a: V3, s: number): V3 => [a[0] * s, a[1] * s, a[2] * s];
 
-export function catmullClark(m: PolyMesh): PolyMesh {
+/** `smoothBoundary` also rounds open borders; otherwise their vertices stay where they are. */
+export function catmullClark(m: PolyMesh, smoothBoundary = false): PolyMesh {
   const { verts, faces } = m;
   const facePts: V3[] = faces.map((f) => mul(f.reduce<V3>((s, i) => add(s, verts[i]), [0, 0, 0]), 1 / f.length));
   const edgeKey = (a: number, b: number) => (a < b ? `${a}_${b}` : `${b}_${a}`);
@@ -36,7 +37,8 @@ export function catmullClark(m: PolyMesh): PolyMesh {
     const n = vFaces[i].length;
     const boundary = vEdges[i].some((k) => edgeFaces.get(k)!.length < 2);
     if (boundary || n < 3) {
-      out.push(p);
+      const ends = smoothBoundary ? vEdges[i].filter((k) => edgeFaces.get(k)!.length < 2).map((k) => k.split("_").map(Number).find((v) => v !== i)!) : [];
+      out.push(ends.length === 2 ? add(mul(p, 0.75), mul(add(verts[ends[0]], verts[ends[1]]), 0.125)) : p);
       return;
     }
     const F = mul(vFaces[i].reduce<V3>((s, fi) => add(s, facePts[fi]), [0, 0, 0]), 1 / n);

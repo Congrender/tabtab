@@ -23,6 +23,10 @@ const DEMOS = {
   SamplesDemo: dynamic(() => import("./SamplesDemo"), { ssr: false, loading: Loading }),
   ViewTransformDemo: dynamic(() => import("./ViewTransformDemo"), { ssr: false, loading: Loading }),
   InterpolationDemo: dynamic(() => import("./InterpolationDemo"), { ssr: false, loading: Loading }),
+  StackDemo: dynamic(() => import("./StackDemo"), { ssr: false, loading: Loading }),
+  IKDemo: dynamic(() => import("./IKDemo"), { ssr: false, loading: Loading }),
+  FieldDemo: dynamic(() => import("./FieldDemo"), { ssr: false, loading: Loading }),
+  InstanceDemo: dynamic(() => import("./InstanceDemo"), { ssr: false, loading: Loading }),
   SubdivDemo: dynamic(() => import("./SubdivDemo"), { ssr: false, loading: Loading }),
 };
 
