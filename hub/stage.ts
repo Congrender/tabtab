@@ -54,6 +54,7 @@ async function makeStage(el: HTMLElement, { camera, target = [0, 0, 0], fov = 32
     T,
     scene,
     cam,
+    renderer,
     render,
     canvas: renderer.domElement,
     dispose() {

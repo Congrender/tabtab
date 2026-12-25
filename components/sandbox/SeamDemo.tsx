@@ -4,6 +4,7 @@ import type * as THREE from "three";
 import { useHub } from "@/hub/context";
 import { CannotDraw, Facts, Interactive, useTasks } from "@/hub/sandbox";
 import { clear, useStage, type Stage } from "@/hub/stage";
+import { checker } from "@/lib/sandbox/checker";
 import { CORNERS, EDGES, EDGE_FACES, FACES, islands, pack } from "@/lib/sandbox/uvbox";
 
 /** Mark seams on a box and watch it unwrap. */
@@ -12,25 +13,6 @@ const NAMES = { vi: ["Trước", "Phải", "Sau", "Trái", "Trên", "Dưới"], 
 /** One answer: every edge is cut except the five that hold the cross together. */
 const FOLDS = [[0, 1], [1, 2], [0, 3], [0, 4], [0, 5]];
 const ANSWER = EDGE_FACES.map((pair) => !FOLDS.some((f) => f.every((x) => pair.includes(x))));
-
-/** Same idea as Blender's UV Grid / Color Grid test images. */
-function checker() {
-  const c = document.createElement("canvas");
-  c.width = c.height = 1024;
-  const g = c.getContext("2d")!;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.font = "bold 46px sans-serif";
-  for (let i = 0; i < 64; i++) {
-    const [x, y] = [i % 8, i >> 3];
-    const odd = (x + y) % 2;
-    g.fillStyle = `hsl(${x * 40 + y * 9} ${odd ? 62 : 48}% ${odd ? 66 : 38}%)`;
-    g.fillRect(x * 128, y * 128, 128, 128);
-    g.fillStyle = odd ? "#12151c" : "#fff";
-    g.fillText("ABCDEFGH"[x] + (8 - y), x * 128 + 64, y * 128 + 68);
-  }
-  return c;
-}
 
 export default function SeamDemo() {
   const { lang, tr } = useHub();

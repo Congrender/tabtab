@@ -13,7 +13,7 @@ import Kbd, { ShortcutText } from "@/components/Kbd";
 import Figure from "@/components/mdx/Figure";
 import BeforeAfter from "@/components/mdx/BeforeAfter";
 import Callout from "@/components/mdx/Callout";
-import Sandbox from "@/components/sandbox/Sandbox";
+import Sandbox, { type DemoName } from "@/components/sandbox/Sandbox";
 import { Quiz, Question, Option } from "@/components/mdx/Quiz";
 import LessonActions from "@/components/LessonActions";
 import PracticeFiles from "@/components/PracticeFiles";
@@ -21,6 +21,7 @@ import TrackVisit from "@/components/TrackVisit";
 import { topicsOfLesson } from "@/lib/topics";
 import { Verified } from "@/hub/ui";
 import { verified } from "@/lib/coverage";
+import coverage from "@/content/coverage.json";
 import Icon from "@/components/Icon";
 import { sectionOf } from "@/lib/lesson-sections";
 
@@ -90,25 +91,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/lessons/
         Quiz: (p: { children?: ReactNode }) => <Quiz {...p} lang={lang} lessonId={id} />,
         Question,
         Option,
-        NavDemo: () => <Sandbox lang={lang} name="NavDemo" />,
-        GRSDemo: () => <Sandbox lang={lang} name="GRSDemo" />,
-        MaterialDemo: () => <Sandbox lang={lang} name="MaterialDemo" />,
-        ScrewDemo: () => <Sandbox lang={lang} name="ScrewDemo" />,
-        NodesDemo: () => <Sandbox lang={lang} name="NodesDemo" />,
-        SeamDemo: () => <Sandbox lang={lang} name="SeamDemo" />,
-        GlassDemo: () => <Sandbox lang={lang} name="GlassDemo" />,
-        LampDemo: () => <Sandbox lang={lang} name="LampDemo" />,
-        ThreePointDemo: () => <Sandbox lang={lang} name="ThreePointDemo" />,
-        WorldDemo: () => <Sandbox lang={lang} name="WorldDemo" />,
-        LensDemo: () => <Sandbox lang={lang} name="LensDemo" />,
-        SamplesDemo: () => <Sandbox lang={lang} name="SamplesDemo" />,
-        ViewTransformDemo: () => <Sandbox lang={lang} name="ViewTransformDemo" />,
-        InterpolationDemo: () => <Sandbox lang={lang} name="InterpolationDemo" />,
-        StackDemo: () => <Sandbox lang={lang} name="StackDemo" />,
-        IKDemo: () => <Sandbox lang={lang} name="IKDemo" />,
-        FieldDemo: () => <Sandbox lang={lang} name="FieldDemo" />,
-        InstanceDemo: () => <Sandbox lang={lang} name="InstanceDemo" />,
-        SubdivDemo: () => <Sandbox lang={lang} name="SubdivDemo" />,
+        ...Object.fromEntries(coverage.interactive.tags.map((name) => [name, () => <Sandbox lang={lang} name={name as DemoName} />])),
       },
     });
     content = compiled.content;
