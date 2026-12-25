@@ -3,6 +3,7 @@ import { useRef, useState, type ReactNode } from "react";
 import type * as THREE from "three";
 import { useHub } from "@/hub/context";
 import { CannotDraw, Interactive, useTasks, type Task } from "@/hub/sandbox";
+import { FILM, useShade, type Uniforms } from "@/hub/shade";
 import { clear, useStage, type Stage } from "@/hub/stage";
 import type { PolyMesh } from "@/lib/sandbox/subdiv";
 import { edgeFaces, triangles, type Edge, type V3 } from "@/lib/sandbox/mesh";
@@ -64,6 +65,10 @@ export interface Part {
   smooth?: number;
   /** draw the mesh's edges, in this color */
   wire?: number | null;
+  /** texture coordinates of a face's corner, used with `map` */
+  uv?: (face: number, corner: number) => [number, number];
+  /** a picture for the faces; `key` names it, so it is only uploaded once */
+  map?: { key: string; draw: () => HTMLCanvasElement; wrap?: "repeat" | "extend" | "mirror" };
   /** clicking a face reports this name */
   pick?: string;
   lines?: [V3, V3][];
@@ -81,7 +86,19 @@ export interface Part {
 export type Pick = (name: string, face: number, at: V3) => void;
 
 const up = ([x, y, z]: V3): V3 => [x, z, -y];
-function build({ T }: Stage, root: THREE.Group, parts: Part[]) {
+type Textures = Map<string, THREE.Texture>;
+function build({ T }: Stage, root: THREE.Group, parts: Part[], textures: Textures) {
+  const picture = ({ key, draw, wrap = "repeat" }: NonNullable<Part["map"]>) => {
+    const id = `${key} ${wrap}`;
+    if (!textures.has(id)) {
+      const t = new T.CanvasTexture(draw());
+      t.colorSpace = T.SRGBColorSpace;
+      t.anisotropy = 8;
+      t.wrapS = t.wrapT = { repeat: T.RepeatWrapping, extend: T.ClampToEdgeWrapping, mirror: T.MirroredRepeatWrapping }[wrap];
+      textures.set(id, t);
+    }
+    return textures.get(id)!;
+  };
   const place = (o: THREE.Object3D, p: Part) => { if (p.front) o.renderOrder = 5; root.add(o); return o; };
   for (const p of parts) {
     const one = typeof p.color === "number" ? p.color : CLAY;
@@ -91,7 +108,7 @@ function build({ T }: Stage, root: THREE.Group, parts: Part[]) {
       const t = triangles(p.mesh, p.smooth);
       const colorOf = typeof p.color === "function" ? p.color : null;
       const keep = colorOf ? p.mesh.faces.map((_, i) => colorOf(i)) : null;
-      const pos: number[] = [], nor: number[] = [], col: number[] = [], faceOf: number[] = [];
+      const pos: number[] = [], nor: number[] = [], col: number[] = [], uvs: number[] = [], faceOf: number[] = [];
       const c = new T.Color();
       for (let i = 0; i < t.faceOf.length; i++) {
         const hex = keep ? keep[t.faceOf[i]] : one;
@@ -99,11 +116,13 @@ function build({ T }: Stage, root: THREE.Group, parts: Part[]) {
         pos.push(t.position[i * 3], t.position[i * 3 + 1], t.position[i * 3 + 2]);
         nor.push(t.normal[i * 3], t.normal[i * 3 + 1], t.normal[i * 3 + 2]);
         if (keep) col.push(...c.setHex(hex).toArray());
+        if (p.uv) uvs.push(...p.uv(t.faceOf[i], t.cornerOf[i]));
         if (i % 3 === 0) faceOf.push(t.faceOf[i]);
       }
       const g = new T.BufferGeometry().setAttribute("position", new T.Float32BufferAttribute(pos, 3)).setAttribute("normal", new T.Float32BufferAttribute(nor, 3));
       if (keep) g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
-      const look = { ...flat, color: keep ? WHITE : one, vertexColors: !!keep, side: T.DoubleSide, depthWrite: p.opacity === undefined, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
+      if (p.uv) g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
+      const look = { ...flat, color: keep ? WHITE : one, vertexColors: !!keep, side: T.DoubleSide, depthWrite: p.opacity === undefined, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, map: p.map ? picture(p.map) : null };
       const mesh = place(new T.Mesh(g, p.unlit ? new T.MeshBasicMaterial(look) : new T.MeshStandardMaterial({ ...look, roughness: 0.6 })), p);
       if (p.pick) mesh.userData = { pick: p.pick, faceOf };
       if (p.wire !== null) {
@@ -165,10 +184,11 @@ export function View3D({ parts, camera = [3.6, -5.6, 3.6], target = [0, 0, 0.5],
     group.rotation.x = -Math.PI / 2;
     s.scene.add(group);
     root.current = group;
+    const textures: Textures = new Map();
     return (list) => {
-      group.traverse((o) => (((o as THREE.Mesh).material as THREE.SpriteMaterial | undefined)?.map as THREE.Texture | undefined)?.dispose());
+      group.traverse((o) => { if (o.type === "Sprite") (o as THREE.Sprite).material.map?.dispose(); });
       clear(group);
-      build(s, group, list);
+      build(s, group, list, textures);
     };
   }, parts);
   const click = (e: React.PointerEvent) => {
@@ -193,3 +213,46 @@ export const segments = (m: PolyMesh, edges: Edge[]): [V3, V3][] => edges.map(([
 /** The three world axes as colored arrows. */
 export const axes = (at: V3 = [0, 0, 0], size = 1, dirs: [V3, V3, V3] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], front = true): Part[] =>
   dirs.map((d, i) => ({ arrow: [at, [at[0] + d[0] * size, at[1] + d[1] * size, at[2] + d[2] * size]], color: [RED, GREEN, BLUE][i], front }));
+
+/** GLSL: `ray` turns a pixel into a camera ray for `ShadeView`. Y is up. */
+export const RAY = `uniform float yaw,pitch;
+void ray(vec2 frag,float far,float lens,vec3 at,out vec3 o,out vec3 d){vec2 q=(frag-.5*R)/R.y;q*=max(1.,1.25*R.y/R.x);o=at+far*vec3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch));vec3 f=normalize(at-o),x=normalize(cross(f,vec3(0.,1.,0.))),y=cross(x,f);d=normalize(f*lens+q.x*x+q.y*y);}
+`;
+/** A fragment shader that can be turned by dragging or with the arrow keys. */
+export function ShadeView({ shader, uniforms, label, frames = 24, yaw = 0.5, pitch = 0.45, tone = FILM }: { shader: string; uniforms: Uniforms; label: string; frames?: number; yaw?: number; pitch?: number; tone?: string }) {
+  const [turn, setTurn] = useState([yaw, pitch]);
+  const last = useRef<[number, number] | null>(null);
+  const { canvas, failed } = useShade(shader, { ...uniforms, yaw: turn[0], pitch: turn[1] }, tone, frames);
+  const by = (x: number, y: number) => setTurn(([a, b]) => [a - x, Math.max(0.05, Math.min(1.45, b + y))]);
+  const key = (e: React.KeyboardEvent) => {
+    const step = ({ ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] } as Record<string, [number, number]>)[e.key];
+    if (step) { e.preventDefault(); by(...step); }
+  };
+  return (
+    <div className="relative h-[280px] bg-[#12151c] sm:h-[380px]">
+      <canvas ref={canvas} tabIndex={0} role="img" aria-label={label} onKeyDown={key} onPointerDown={(e) => { last.current = [e.clientX, e.clientY]; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (last.current) { by((e.clientX - last.current[0]) * 0.008, (e.clientY - last.current[1]) * 0.008); last.current = [e.clientX, e.clientY]; } }} onPointerUp={() => { last.current = null; }} onPointerCancel={() => { last.current = null; }} className="absolute inset-0 h-full w-full cursor-grab touch-pan-y" />
+      <CannotDraw show={failed} />
+    </div>
+  );
+}
+
+/** A draggable, keyboard-friendly handle inside an SVG whose user units are given by `viewBox`. */
+export function Knob({ at, onMove, label, color = "#ffa040", size = 7, square, step = 0.1, onPick }: { at: [number, number]; onMove: (to: [number, number]) => void; label: string; color?: string; size?: number; square?: boolean; step?: number; onPick?: () => void }) {
+  const held = useRef(false);
+  const move = (e: React.PointerEvent<SVGGElement>) => {
+    if (!held.current) return;
+    const svg = e.currentTarget.ownerSVGElement!;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+    onMove([p.x, p.y]);
+  };
+  const key = (e: React.KeyboardEvent) => {
+    const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, [number, number]>)[e.key];
+    if (d) { e.preventDefault(); onMove([at[0] + d[0] * step, at[1] + d[1] * step]); }
+  };
+  return (
+    <g role="button" tabIndex={0} aria-label={label} transform={`translate(${at[0]} ${at[1]})`} className="cursor-grab outline-none [&:focus-visible>.halo]:opacity-60" style={{ touchAction: "none" }} onKeyDown={key} onFocus={onPick} onPointerDown={(e) => { held.current = true; e.currentTarget.setPointerCapture(e.pointerId); onPick?.(); }} onPointerMove={move} onPointerUp={() => { held.current = false; }} onPointerCancel={() => { held.current = false; }}>
+      <circle className="halo" r={size * 2.2} fill={color} opacity={0.001} />
+      {square ? <rect x={-size} y={-size} width={size * 2} height={size * 2} fill={color} stroke="#12151c" strokeWidth={size * 0.25} /> : <circle r={size} fill={color} stroke="#12151c" strokeWidth={size * 0.25} />}
+    </g>
+  );
+}

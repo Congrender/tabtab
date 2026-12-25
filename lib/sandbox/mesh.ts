@@ -222,6 +222,7 @@ export function triangles(m: PolyMesh, angle = 0) {
   const position: number[] = [];
   const normalOut: number[] = [];
   const faceOf: number[] = [];
+  const cornerOf: number[] = [];
   m.faces.forEach((f, i) => {
     const c = f.map((v) => {
       if (angle <= 0) return normals[i];
@@ -235,7 +236,7 @@ export function triangles(m: PolyMesh, angle = 0) {
       let best = good(0);
       for (let k = 1; k < n && best < -1e-9; k++) { const g = good(k); if (g > best) [s, best] = [k, g]; }
     }
-    for (let j = 1; j < n - 1; j++) for (const k of [s, s + j, s + j + 1]) { position.push(...m.verts[f[k % n]]); normalOut.push(...c[k % n]); faceOf.push(i); }
+    for (let j = 1; j < n - 1; j++) for (const k of [s, s + j, s + j + 1]) { position.push(...m.verts[f[k % n]]); normalOut.push(...c[k % n]); faceOf.push(i); cornerOf.push(k % n); }
   });
-  return { position, normal: normalOut, faceOf };
+  return { position, normal: normalOut, faceOf, cornerOf };
 }
