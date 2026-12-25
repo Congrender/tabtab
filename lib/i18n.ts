@@ -155,10 +155,10 @@ const dict = {
   ov_search: { vi: "Tìm công cụ, khái niệm, trang manual…", en: "Search tools, concepts, manual pages…" },
   ov_pages: { vi: "trang", en: "pages" },
   ov_lessons: { vi: "bài học", en: "lessons" },
-  ov_cover: { vi: "TabTab đã phủ tới đâu", en: "How much TabTab covers" },
+  ov_cover: { vi: "Đã giải thích bao nhiêu trang manual", en: "How much of the manual is explained" },
   ov_cover_sub: {
-    vi: "Mỗi thanh là một nhóm của manual. Màu cam là trang đã được dạy trong bài học, màu xanh là trang đã có chủ đề Kiến thức tóm tắt; phần còn lại hiện mới tra được ở trang gốc.",
-    en: "Each bar is a manual group. Orange is pages taught in a lesson, blue is pages summarised by a topic; the rest can only be read in the original manual for now.",
+    vi: "Mỗi thanh là một nhóm của Blender Manual. Đây là bản tóm tắt; trang Độ phủ liệt kê từng trang còn thiếu và tiến độ của bài học, phần tương tác, danh mục, thiết lập.",
+    en: "Each bar is a group of the Blender Manual. This is the short version; the Coverage page lists every missing page and the progress of lessons, interactive parts, catalog and settings.",
   },
   ov_cover_taught: { vi: "Đã có bài học", en: "Taught in a lesson" },
   ov_cover_manual: { vi: "Chỉ có trang gốc", en: "Manual only" },
@@ -225,7 +225,8 @@ const dict = {
   topic_more: { vi: "Chủ đề liên quan", en: "Related topics" },
   lesson_topics: { vi: "Kiến thức liên quan", en: "Related topics" },
   ov_topics: { vi: "chủ đề", en: "topics" },
-  ov_cover_explained: { vi: "Có chủ đề Kiến thức", en: "Covered by a topic" },
+  ov_cover_explained: { vi: "Có giải thích ở Kiến thức hoặc Danh mục", en: "Explained in a topic or the catalog" },
+  ov_cover_link: { vi: "Xem chi tiết ở Độ phủ", en: "See details in Coverage" },
   sc_eyebrow: { vi: "Phím tắt", en: "Shortcuts" },
   sc_title: { vi: "Phím tắt Blender 5.3, nhìn là nhớ", en: "Blender 5.3 shortcuts at a glance" },
   sc_sub: {
