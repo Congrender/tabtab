@@ -35,7 +35,7 @@ export interface GroupStats {
   lessons: number;
   /** topics in this group */
   topics: number;
-  /** pages summarised by a topic but not (yet) taught in a lesson */
+  /** pages explained by a topic (or any other refs passed in) but not (yet) taught in a lesson */
   explained: number;
   chapters: Record<string, number>;
 }

@@ -302,6 +302,7 @@ export default function Dashboard({ lang, lessons, modules, tracks, groups, stat
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-accent" />{t(lang, "ov_cover_taught")}</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-select" />{t(lang, "ov_cover_explained")}</span>
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-sunken ring-1 ring-line-strong" />{t(lang, "ov_cover_manual")}</span>
+        <Link href={`/${lang}/coverage/`} className="ml-auto text-[13px] font-semibold text-accent-ink hover:underline">{t(lang, "ov_cover_link")}</Link>
       </p>
     </section>
   );
