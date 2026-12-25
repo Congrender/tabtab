@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Pause, Play } from "lucide-react";
 import type * as THREE from "three";
 import { useHub } from "@/hub/context";
@@ -256,6 +256,32 @@ export function Knob({ at, onMove, label, color = "#ffa040", size = 7, square, s
       {square ? <rect x={-size} y={-size} width={size * 2} height={size * 2} fill={color} stroke="#12151c" strokeWidth={size * 0.25} /> : <circle r={size} fill={color} stroke="#12151c" strokeWidth={size * 0.25} />}
     </g>
   );
+}
+
+/** Calls `step` about 24 times a second while playing and on screen. */
+export function useSteps(ref: RefObject<Element | null>, playing: boolean, step: () => void) {
+  const visible = useOnScreen(ref);
+  const latest = useRef(step);
+  latest.current = step;
+  useEffect(() => {
+    if (!playing || !visible) return;
+    let last = 0;
+    let id = requestAnimationFrame(function tick(ms) {
+      if (ms - last > 38) { last = ms; latest.current(); }
+      id = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [ref, playing, visible]);
+}
+/** Whether a simulation may start by itself. */
+export const calm = () => typeof matchMedia === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function PlayButton({ playing, onClick }: { playing: boolean; onClick: () => void }) {
+  const { tr } = useHub();
+  return <button type="button" onClick={onClick} className="inline-flex min-h-10 items-center gap-2 rounded-hub bg-hub-accent px-4 text-sm font-semibold text-hub-on-accent">{playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}{playing ? tr("Dừng", "Stop") : tr("Chạy", "Play")}</button>;
+}
+/** A chain of nodes above or below the picture. `on` marks the active ones. */
+export function Nodes({ items }: { items: (readonly [string, boolean?])[] }) {
+  return <div aria-hidden className="flex flex-wrap items-center gap-y-2 border-t border-hub-line bg-[#171b24] px-4 py-3 text-[12px] font-semibold text-white sm:text-[13px]">{items.map(([t, on], i) => <span key={t} className="flex items-center">{i > 0 && <span className="w-3 border-t-2 border-[#00d6a3] sm:w-6" />}<span className={`rounded-hub border px-2.5 py-1.5 ${on ? "border-[#ffa040] bg-[#5a3a12]" : "border-white/25 bg-[#262c39]"}`}>{t}</span></span>)}</div>;
 }
 
 /** A playhead that loops over frames 0 to `length`, and rests while its box is off screen. */

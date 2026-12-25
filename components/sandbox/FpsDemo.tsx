@@ -21,7 +21,7 @@ export default function FpsDemo() {
   const note = cut ? tr(`Cảnh dừng ở khung ${p.end}, trước key cuối, nên bóng không bao giờ tới đích.`, `The scene stops at frame ${p.end}, before the last key, so the ball never arrives.`)
     : p.fps <= 12 ? tr(`${p.fps} FPS: key vẫn ở khung ${p.key} nhưng mỗi khung ở lại lâu hơn, nên bóng đi chậm và giật từng nấc.`, `${p.fps} FPS: the key is still on frame ${p.key}, but each frame stays longer, so the ball is slow and jerky.`)
       : p.fps >= 60 ? tr(`60 FPS: rất mượt, nhưng cùng số khung thì hết nhanh hơn. Muốn giữ ${two(1)} giây phải dời key ra xa hơn.`, `60 FPS: very smooth, but the same number of frames is over sooner. To keep a move of ${two(1)} second, place the key farther along.`)
-        : tr(`Bóng đi từ khung 1 tới khung ${p.key}. ${p.key - 1} khung chia ${p.fps} FPS bằng ${two(move)} giây.`, `The ball travels from frame 1 to frame ${p.key}. ${p.key - 1} frames divided by ${p.fps} FPS is ${two(move)} seconds.`);
+        : tr(`Bóng đi từ khung 1 tới khung ${p.key}. ${p.key - 1} khung chia ${p.fps} FPS bằng ${two(move)} giây.`, `The ball travels from frame 1 to frame ${p.key}. ${p.key - 1} frames divided by ${p.fps} FPS is ${two(move)} s.`);
   return (
     <Frame
       title={tr("Khung hình, FPS và giây", "Frames, FPS and seconds")}
