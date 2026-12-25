@@ -240,3 +240,13 @@ export function triangles(m: PolyMesh, angle = 0) {
   });
   return { position, normal: normalOut, faceOf, cornerOf };
 }
+/** Blender's octahedral bone from head to tail. */
+export function bone(head: V3, tail: V3, width = 0.1): PolyMesh {
+  const d = sub(tail, head);
+  const n = unit(d);
+  const x = unit(Math.abs(n[1]) < 0.9 ? cross([0, 1, 0], n) : cross([1, 0, 0], n));
+  const y = cross(n, x);
+  const at = add(head, mul(d, 0.12));
+  const side = ([a, b]: number[]) => add(at, add(mul(x, a * width), mul(y, b * width)));
+  return { verts: [head, ...[[1, 1], [-1, 1], [-1, -1], [1, -1]].map(side), tail], faces: [0, 1, 2, 3].flatMap((i) => [[0, 1 + ((i + 1) % 4), 1 + i], [5, 1 + i, 1 + ((i + 1) % 4)]]) };
+}

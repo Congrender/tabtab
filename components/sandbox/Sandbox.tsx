@@ -59,6 +59,18 @@ const DEMOS = {
   ProceduralDemo: dynamic(() => import("./ProceduralDemo"), { ssr: false, loading: Loading }),
   ReliefDemo: dynamic(() => import("./ReliefDemo"), { ssr: false, loading: Loading }),
   CompositionDemo: dynamic(() => import("./CompositionDemo"), { ssr: false, loading: Loading }),
+  FpsDemo: dynamic(() => import("./FpsDemo"), { ssr: false, loading: Loading }),
+  SlopeDemo: dynamic(() => import("./SlopeDemo"), { ssr: false, loading: Loading }),
+  CyclesDemo: dynamic(() => import("./CyclesDemo"), { ssr: false, loading: Loading }),
+  InbetweenDemo: dynamic(() => import("./InbetweenDemo"), { ssr: false, loading: Loading }),
+  NlaDemo: dynamic(() => import("./NlaDemo"), { ssr: false, loading: Loading }),
+  TrackDemo: dynamic(() => import("./TrackDemo"), { ssr: false, loading: Loading }),
+  PathDemo: dynamic(() => import("./PathDemo"), { ssr: false, loading: Loading }),
+  DriverDemo: dynamic(() => import("./DriverDemo"), { ssr: false, loading: Loading }),
+  PoseDemo: dynamic(() => import("./PoseDemo"), { ssr: false, loading: Loading }),
+  WeightDemo: dynamic(() => import("./WeightDemo"), { ssr: false, loading: Loading }),
+  BendyDemo: dynamic(() => import("./BendyDemo"), { ssr: false, loading: Loading }),
+  ShapeKeyDemo: dynamic(() => import("./ShapeKeyDemo"), { ssr: false, loading: Loading }),
   SubdivDemo: dynamic(() => import("./SubdivDemo"), { ssr: false, loading: Loading }),
 };
 

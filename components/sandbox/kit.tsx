@@ -1,8 +1,9 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Pause, Play } from "lucide-react";
 import type * as THREE from "three";
 import { useHub } from "@/hub/context";
-import { CannotDraw, Interactive, useTasks, type Task } from "@/hub/sandbox";
+import { CannotDraw, Interactive, useOnScreen, useTasks, type Task } from "@/hub/sandbox";
 import { FILM, useShade, type Uniforms } from "@/hub/shade";
 import { clear, useStage, type Stage } from "@/hub/stage";
 import type { PolyMesh } from "@/lib/sandbox/subdiv";
@@ -254,5 +255,39 @@ export function Knob({ at, onMove, label, color = "#ffa040", size = 7, square, s
       <circle className="halo" r={size * 2.2} fill={color} opacity={0.001} />
       {square ? <rect x={-size} y={-size} width={size * 2} height={size * 2} fill={color} stroke="#12151c" strokeWidth={size * 0.25} /> : <circle r={size} fill={color} stroke="#12151c" strokeWidth={size * 0.25} />}
     </g>
+  );
+}
+
+/** A playhead that loops over frames 0 to `length`, and rests while its box is off screen. */
+export function usePlayhead(length: number, fps = 24) {
+  const [frame, setFrame] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const visible = useOnScreen(box);
+  const now = useRef(0);
+  now.current = frame;
+  useEffect(() => {
+    if (!playing || !visible) return;
+    const began = performance.now() - (now.current % length) * (1000 / fps);
+    let id = requestAnimationFrame(function step(ms) {
+      setFrame((Math.max(0, ms - began) * (fps / 1000)) % length);
+      id = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [playing, visible, length, fps]);
+  return { frame: Math.min(frame, length), length, playing, box, toggle: () => setPlaying((v) => !v), seek: (f: number) => { setPlaying(false); setFrame(f); }, reset: () => { setPlaying(false); setFrame(0); } };
+}
+/** Play button and frame slider. `keys` marks the frames that hold keyframes. */
+export function Timeline({ head, keys = [], first = 1 }: { head: ReturnType<typeof usePlayhead>; keys?: number[]; first?: number }) {
+  const { tr } = useHub();
+  return (
+    <div ref={head.box} className="flex items-center gap-3 border-t border-hub-line px-4 py-2">
+      <button type="button" onClick={head.toggle} aria-label={head.playing ? tr("Dừng", "Pause") : tr("Phát", "Play")} className="grid size-11 shrink-0 place-items-center rounded-hub border border-hub-line hover:border-hub-line2">{head.playing ? <Pause size={18} /> : <Play size={18} />}</button>
+      <div className="relative min-w-0 flex-1 pt-2">
+        {keys.map((k, i) => <span key={i} aria-hidden className="absolute top-0 size-2 -translate-x-1/2 rotate-45 bg-hub-accent" style={{ left: `calc(${(k / head.length) * 100}% + ${8 - (k / head.length) * 16}px)` }} />)}
+        <input type="range" aria-label={tr("Khung hiện tại", "Current Frame")} min={0} max={head.length} step={1} value={Math.floor(head.frame)} onChange={(e) => head.seek(+e.target.value)} className="block h-8 w-full accent-hub-accent" />
+      </div>
+      <span className="w-10 shrink-0 text-right font-mono text-sm">{Math.floor(head.frame) + first}</span>
+    </div>
   );
 }
