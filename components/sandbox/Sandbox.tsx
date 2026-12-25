@@ -84,6 +84,18 @@ const DEMOS = {
   ParticlesDemo: dynamic(() => import("./ParticlesDemo"), { ssr: false, loading: Loading }),
   PostDemo: dynamic(() => import("./PostDemo"), { ssr: false, loading: Loading }),
   LinkDemo: dynamic(() => import("./LinkDemo"), { ssr: false, loading: Loading }),
+  BrushDemo: dynamic(() => import("./BrushDemo"), { ssr: false, loading: Loading }),
+  BrushTypesDemo: dynamic(() => import("./BrushTypesDemo"), { ssr: false, loading: Loading }),
+  RemeshDemo: dynamic(() => import("./RemeshDemo"), { ssr: false, loading: Loading }),
+  DyntopoDemo: dynamic(() => import("./DyntopoDemo"), { ssr: false, loading: Loading }),
+  MultiresDemo: dynamic(() => import("./MultiresDemo"), { ssr: false, loading: Loading }),
+  MaskDemo: dynamic(() => import("./MaskDemo"), { ssr: false, loading: Loading }),
+  StrokeDemo: dynamic(() => import("./StrokeDemo"), { ssr: false, loading: Loading }),
+  LayersDemo: dynamic(() => import("./LayersDemo"), { ssr: false, loading: Loading }),
+  OnionDemo: dynamic(() => import("./OnionDemo"), { ssr: false, loading: Loading }),
+  InterpolateDemo: dynamic(() => import("./InterpolateDemo"), { ssr: false, loading: Loading }),
+  GpModifiersDemo: dynamic(() => import("./GpModifiersDemo"), { ssr: false, loading: Loading }),
+  LineArtDemo: dynamic(() => import("./LineArtDemo"), { ssr: false, loading: Loading }),
   SubdivDemo: dynamic(() => import("./SubdivDemo"), { ssr: false, loading: Loading }),
 };
 
