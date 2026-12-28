@@ -60,6 +60,31 @@ def from_socket(s):
     return s.name, value
 
 
+def live(p, owner):
+    """A property as a new constraint, modifier or node really has it: Blender sets some of them on creation."""
+    value = getattr(owner, p.identifier)
+    if p.type == "ENUM":
+        return p.name, p.enum_items[value].name if value in p.enum_items else ""
+    if getattr(p, "is_array", False):
+        value = value[0]
+    return p.name, math.degrees(value) if p.type == "FLOAT" and p.subtype == "ANGLE" else value
+
+
+def added(cls):
+    """A new constraint or Grease Pencil modifier of this class."""
+    if issubclass(cls, bpy.types.Constraint):
+        stack, kinds = bpy.data.objects.new("check", None).constraints, bpy.types.Constraint
+    else:
+        stack, kinds = bpy.data.objects.new("check", bpy.data.grease_pencils.new("check")).modifiers, bpy.types.Modifier
+    for kind in kinds.bl_rna.properties["type"].enum_items.keys():
+        try:
+            new = stack.new(type=kind) if kinds is bpy.types.Constraint else stack.new("check", kind)
+        except (RuntimeError, TypeError):
+            continue
+        if isinstance(new, cls):
+            return new
+
+
 def reader(rna):
     """prop -> (name, default) for one guide"""
     if rna.startswith("group:"):
@@ -74,7 +99,11 @@ def reader(rna):
     props = cls.bl_rna.properties
     if issubclass(cls, bpy.types.Node):
         node = new_node(rna)
-        return lambda p: from_socket(node.inputs[p]) if p in node.inputs else from_prop(props[p])
+        sockets = {s.name: s for s in reversed(node.inputs)}  # also the ones hidden until a menu is changed
+        return lambda p: from_socket(sockets[p]) if p in sockets else live(props[p], node)
+    if issubclass(cls, bpy.types.Constraint) or rna.startswith("GreasePencil"):
+        owner = added(cls)
+        return lambda p: live(props[p], owner)
     return lambda p: from_prop(props[p])
 
 

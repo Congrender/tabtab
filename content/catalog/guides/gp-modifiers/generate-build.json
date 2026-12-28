@@ -1,0 +1,165 @@
+{
+ "rna": "GreasePencilBuildModifier",
+ "when": [
+  {
+   "vi": "Nét tự vẽ ra trên màn hình: chữ ký, sơ đồ, hình minh họa cho video giảng bài.",
+   "en": "Strokes that draw themselves: signatures, diagrams, drawings for explainer videos."
+  }
+ ],
+ "start": {
+  "vi": "Vẽ xong hình, thêm modifier, chọn Timing là Number of Frames, nhập số khung, rồi bấm Space để xem.",
+  "en": "Finish the drawing, add the modifier, set Timing to Number of Frames, enter a number and press Space."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Vẽ theo kiểu nào",
+    "en": "How it draws"
+   },
+   "items": [
+    {
+     "name": "Mode",
+     "prop": "mode",
+     "def": "Sequential",
+     "text": {
+      "vi": "Sequential vẽ lần lượt từng nét. Concurrent vẽ mọi nét cùng lúc. Additive chỉ vẽ phần mới so với keyframe trước.",
+      "en": "Sequential draws one stroke after another. Concurrent draws them together. Additive draws only what is new since the last keyframe."
+     },
+     "try": {
+      "vi": "Sequential cho chữ viết.",
+      "en": "Sequential for handwriting."
+     },
+     "fig": "gpbuild-mode",
+     "caps": [
+      {
+       "vi": "Sequential",
+       "en": "Sequential"
+      },
+      {
+       "vi": "Concurrent",
+       "en": "Concurrent"
+      }
+     ]
+    },
+    {
+     "name": "Transition",
+     "prop": "transition",
+     "def": "Grow",
+     "text": {
+      "vi": "Grow vẽ ra. Shrink xóa từ cuối. Vanish xóa từ đầu.",
+      "en": "Grow draws. Shrink erases from the end. Vanish erases from the start."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Mất bao lâu",
+    "en": "How long it takes"
+   },
+   "items": [
+    {
+     "name": "Timing",
+     "prop": "time_mode",
+     "def": "Number of Frames",
+     "text": {
+      "vi": "Tính theo số khung, theo tốc độ tay vẽ thật, hoặc theo Percentage Factor.",
+      "en": "Uses a number of frames, the real speed of your hand, or a Percentage Factor."
+     },
+     "try": {
+      "vi": "Natural Drawing Speed cho chữ viết tay.",
+      "en": "Natural Drawing Speed for handwriting."
+     }
+    },
+    {
+     "name": "Frames",
+     "prop": "length",
+     "def": "100",
+     "text": {
+      "vi": "Số khung để vẽ xong.",
+      "en": "How many frames the drawing takes."
+     },
+     "try": {
+      "vi": "24 đến 48 cho một hình đơn giản.",
+      "en": "24 to 48 for a simple drawing."
+     },
+     "fig": "gpbuild-frame",
+     "caps": [
+      {
+       "vi": "Khung 15",
+       "en": "Frame 15"
+      },
+      {
+       "vi": "Khung 55",
+       "en": "Frame 55"
+      },
+      {
+       "vi": "Khung 101",
+       "en": "Frame 101"
+      }
+     ]
+    },
+    {
+     "name": "Delay",
+     "prop": "start_delay",
+     "def": "0",
+     "text": {
+      "vi": "Chờ bao nhiêu khung rồi mới bắt đầu.",
+      "en": "How many frames to wait first."
+     },
+     "try": {
+      "vi": "So le từng layer để vẽ lần lượt.",
+      "en": "Stagger it per layer so they draw in turn."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Chữ ký tự viết",
+    "en": "Signature that writes itself"
+   },
+   "rows": [
+    [
+     "Mode",
+     {
+      "vi": "Sequential",
+      "en": "Sequential"
+     }
+    ],
+    [
+     "Timing",
+     {
+      "vi": "Natural Drawing Speed",
+      "en": "Natural Drawing Speed"
+     }
+    ],
+    [
+     "Speed Factor",
+     {
+      "vi": "1.2",
+      "en": "1.2"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vùng tô hiện lên lộn xộn",
+    "en": "The fill appears in an odd way"
+   },
+   "a": {
+    "vi": "Tách nét và vùng tô ra hai layer, rồi chỉ áp Build cho layer nét ở phần Influence.",
+    "en": "Put lines and fills on two layers and limit Build to the line layer under Influence."
+   }
+  }
+ ],
+ "related": [
+  "gp-modifiers/edit-time-offset",
+  "gp-modifiers/generate-length"
+ ]
+}

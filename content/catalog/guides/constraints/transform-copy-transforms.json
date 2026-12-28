@@ -1,0 +1,145 @@
+{
+ "rna": "CopyTransformsConstraint",
+ "when": [
+  {
+   "vi": "Object hoặc bone nằm trùng hẳn với mục tiêu: vị trí, góc xoay và cỡ.",
+   "en": "An object or bone sits exactly on its target: location, rotation and scale."
+  },
+  {
+   "vi": "Chuyển qua lại giữa hai bộ xương, ví dụ IK và FK.",
+   "en": "Switch between two sets of bones, such as IK and FK."
+  }
+ ],
+ "start": {
+  "vi": "Thêm constraint, chọn Target, rồi đặt keyframe cho Influence để bắt đầu hoặc ngừng dính.",
+  "en": "Add the constraint, pick the Target, then keyframe Influence to stick or let go."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chép tất cả",
+    "en": "Copy everything"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật hoặc bone để chép.",
+      "en": "The object or bone to copy."
+     }
+    },
+    {
+     "name": "Influence",
+     "prop": "influence",
+     "def": "1.0",
+     "text": {
+      "vi": "Trượt dần từ chỗ cũ sang mục tiêu.",
+      "en": "Slides from its own place to the target."
+     },
+     "try": {
+      "vi": "Đặt keyframe 0 rồi 1 cách nhau một khung để tay bắt lấy đồ vật.",
+      "en": "Keyframe 0 then 1 one frame apart for a hand that grabs an object."
+     },
+     "fig": "copyall-influence",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Pha với giá trị riêng",
+    "en": "Mix with its own values"
+   },
+   "items": [
+    {
+     "name": "Mix",
+     "prop": "mix_mode",
+     "def": "Replace",
+     "text": {
+      "vi": "Replace bỏ giá trị riêng. Các kiểu Before và After Original cộng thêm vào.",
+      "en": "Replace drops its own values. The Before and After Original modes add to them."
+     },
+     "try": {
+      "vi": "Before Original (Split Channels) khi vẫn muốn chỉnh tay.",
+      "en": "Before Original (Split Channels) when you still want to adjust by hand."
+     }
+    },
+    {
+     "name": "Remove Target Shear",
+     "prop": "remove_target_shear",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bỏ độ xiên của mục tiêu trước khi chép.",
+      "en": "Removes the target's shear before copying."
+     },
+     "try": {
+      "vi": "Bật khi cha của mục tiêu có tỉ lệ không đều.",
+      "en": "On when the target's parent is scaled unevenly."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Chuyển IK sang FK",
+    "en": "Switch between IK and FK"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Bone chính",
+      "en": "Main bones"
+     },
+     {
+      "vi": "một Copy Transforms tới IK",
+      "en": "one Copy Transforms to IK"
+     }
+    ],
+    [
+     "Influence",
+     {
+      "vi": "một custom property qua driver",
+      "en": "a custom property through a driver"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Tỉ lệ cũng bị đổi theo",
+    "en": "The scale changes too"
+   },
+   "a": {
+    "vi": "Dùng riêng Copy Location và Copy Rotation.",
+    "en": "Use Copy Location and Copy Rotation separately."
+   }
+  }
+ ],
+ "related": [
+  "constraints/transform-copy-location",
+  "constraints/transform-copy-rotation",
+  "constraints/relationship-child-of"
+ ]
+}

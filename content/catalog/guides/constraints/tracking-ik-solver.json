@@ -1,0 +1,214 @@
+{
+ "rna": "KinematicConstraint",
+ "when": [
+  {
+   "vi": "Kéo bàn tay hoặc bàn chân là cả cánh tay, cẳng chân tự gập theo.",
+   "en": "Move a hand or foot and the whole arm or leg bends to follow."
+  },
+  {
+   "vi": "Giữ bàn chân dính đất trong khi thân di chuyển.",
+   "en": "Keep a foot planted while the body moves."
+  }
+ ],
+ "start": {
+  "vi": "Trong Pose Mode, chọn bone điều khiển trước, chọn bone cuối của tay sau, rồi bấm Shift+I. Đặt Chain Length bằng 2.",
+  "en": "In Pose Mode select the control bone first and the last arm bone second, then press Shift+I. Set Chain Length to 2."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chuỗi xương",
+    "en": "The chain"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Bone hoặc object mà đầu chuỗi phải chạm tới. Bone này không được là con của chuỗi.",
+      "en": "The bone or object the end of the chain must reach. It must not be a child of the chain."
+     },
+     "fig": "ik-target",
+     "caps": [
+      {
+       "vi": "Chưa có IK",
+       "en": "No IK"
+      },
+      {
+       "vi": "Target gần",
+       "en": "Near target"
+      },
+      {
+       "vi": "Target cao",
+       "en": "High target"
+      }
+     ]
+    },
+    {
+     "name": "Chain Length",
+     "prop": "chain_count",
+     "def": "0",
+     "text": {
+      "vi": "Số bone tham gia, đếm từ bone cuối. 0 là chạy hết tới gốc.",
+      "en": "How many bones take part, counted from the last. 0 goes all the way to the root."
+     },
+     "try": {
+      "vi": "2 cho tay và chân.",
+      "en": "2 for arms and legs."
+     },
+     "fig": "ik-chain",
+     "caps": [
+      {
+       "vi": "0, cả chuỗi gập",
+       "en": "0, the whole chain bends"
+      },
+      {
+       "vi": "2, chỉ hai bone cuối",
+       "en": "2, just the last two"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hướng khuỷu tay, đầu gối",
+    "en": "Which way the elbow points"
+   },
+   "items": [
+    {
+     "name": "Pole Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật để khuỷu tay hoặc đầu gối chĩa về.",
+      "en": "What the elbow or knee points at."
+     },
+     "try": {
+      "vi": "Đặt một bone trước đầu gối, sau khuỷu tay.",
+      "en": "Put a bone in front of the knee and behind the elbow."
+     },
+     "fig": "ik-pole",
+     "caps": [
+      {
+       "vi": "Pole bên trái",
+       "en": "Pole on the left"
+      },
+      {
+       "vi": "Pole bên phải",
+       "en": "Pole on the right"
+      }
+     ]
+    },
+    {
+     "name": "Pole Angle",
+     "prop": "pole_angle",
+     "def": "0",
+     "text": {
+      "vi": "Xoay hướng gập nếu bị lệch.",
+      "en": "Turns the bend if it points the wrong way."
+     },
+     "try": {
+      "vi": "Thường là 90 hoặc -90.",
+      "en": "Usually 90 or -90."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ chính xác",
+    "en": "Accuracy"
+   },
+   "items": [
+    {
+     "name": "Iterations",
+     "prop": "iterations",
+     "def": "500",
+     "text": {
+      "vi": "Số lần thử tìm tư thế.",
+      "en": "How many attempts to find the pose."
+     },
+     "try": {
+      "vi": "Để nguyên.",
+      "en": "Leave it."
+     }
+    },
+    {
+     "name": "Stretch",
+     "prop": "use_stretch",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Cho phép chuỗi giãn ra, nếu bone có đặt IK Stretch trong Bone Properties.",
+      "en": "Lets the chain stretch, if the bones have IK Stretch in Bone Properties."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Chân nhân vật",
+    "en": "Character leg"
+   },
+   "rows": [
+    [
+     "Chain Length",
+     {
+      "vi": "2",
+      "en": "2"
+     }
+    ],
+    [
+     "Pole Target",
+     {
+      "vi": "bone trước đầu gối",
+      "en": "bone in front of the knee"
+     }
+    ],
+    [
+     {
+      "vi": "Tư thế nghỉ",
+      "en": "Rest pose"
+     },
+     {
+      "vi": "gối gập nhẹ",
+      "en": "knee slightly bent"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Đầu gối gập ngược",
+    "en": "The knee bends backward"
+   },
+   "a": {
+    "vi": "Trong Edit Mode, dời khớp gối ra trước một chút để IK biết hướng gập. Thêm Pole Target nếu cần.",
+    "en": "In Edit Mode move the knee a little forward so IK knows which way to bend. Add a Pole Target if needed."
+   }
+  },
+  {
+   "q": {
+    "vi": "Cả thân bị kéo theo",
+    "en": "The whole body moves along"
+   },
+   "a": {
+    "vi": "Chain Length đang là 0. Đặt 2.",
+    "en": "Chain Length is 0. Set it to 2."
+   }
+  }
+ ],
+ "related": [
+  "constraints/tracking-spline-ik",
+  "constraints/transform-copy-rotation",
+  "constraints/tracking-stretch-to"
+ ]
+}

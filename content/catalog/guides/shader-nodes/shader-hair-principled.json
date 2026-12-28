@@ -1,0 +1,238 @@
+{
+ "rna": "ShaderNodeBsdfHairPrincipled",
+ "when": [
+  {
+   "vi": "Tóc và lông thật trong Cycles.",
+   "en": "Realistic hair and fur in Cycles."
+  }
+ ],
+ "start": {
+  "vi": "Gán vật liệu này cho tóc, đổi Color Parametrization sang Melanin Concentration, rồi kéo Melanin.",
+  "en": "Put this material on the hair, set Color Parametrization to Melanin Concentration, then drag Melanin."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Màu tóc",
+    "en": "Hair color"
+   },
+   "items": [
+    {
+     "name": "Color Parametrization",
+     "prop": "parametrization",
+     "def": "Direct Coloring",
+     "text": {
+      "vi": "Chọn màu trực tiếp, hoặc dùng sắc tố như tóc thật.",
+      "en": "Pick a color directly, or use pigment like real hair."
+     },
+     "try": {
+      "vi": "Melanin Concentration cho tóc tự nhiên, Direct Coloring cho tóc nhuộm.",
+      "en": "Melanin Concentration for natural hair, Direct Coloring for dyed."
+     }
+    },
+    {
+     "name": "Melanin",
+     "prop": "Melanin",
+     "def": "0.8",
+     "text": {
+      "vi": "0 trắng, 0.25 vàng, 0.5 nâu, 1 đen.",
+      "en": "0 is white, 0.25 blond, 0.5 brown and 1 black."
+     },
+     "try": {
+      "vi": "0.8 đến 0.95 cho tóc châu Á.",
+      "en": "0.8 to 0.95 for black hair."
+     },
+     "fig": "hair-melanin",
+     "caps": [
+      {
+       "vi": "0.2",
+       "en": "0.2"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "0.95",
+       "en": "0.95"
+      }
+     ]
+    },
+    {
+     "name": "Melanin Redness",
+     "prop": "Melanin Redness",
+     "def": "1.0",
+     "text": {
+      "vi": "Thêm ánh đỏ.",
+      "en": "Adds red."
+     },
+     "try": {
+      "vi": "0.2 tóc nâu lạnh, 1 tóc hung.",
+      "en": "0.2 for cool brown, 1 for ginger."
+     },
+     "fig": "hair-redness",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Tint",
+     "prop": "Tint",
+     "def": "1.0",
+     "text": {
+      "vi": "Màu nhuộm phủ thêm lên tóc. Trắng là không nhuộm.",
+      "en": "Dye on top of the pigment. White means none."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ bóng",
+    "en": "Shine"
+   },
+   "items": [
+    {
+     "name": "Roughness",
+     "prop": "Roughness",
+     "def": "0.3",
+     "text": {
+      "vi": "Vệt sáng dọc sợi tóc rộng hay hẹp.",
+      "en": "How wide the highlight is along the strand."
+     },
+     "try": {
+      "vi": "0.2 đến 0.4.",
+      "en": "0.2 to 0.4."
+     },
+     "fig": "hair-roughness",
+     "caps": [
+      {
+       "vi": "0.1",
+       "en": "0.1"
+      },
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      },
+      {
+       "vi": "0.8",
+       "en": "0.8"
+      }
+     ]
+    },
+    {
+     "name": "Coat",
+     "prop": "Coat",
+     "def": "0.0",
+     "text": {
+      "vi": "Lớp bóng thêm, hợp với lông thú.",
+      "en": "Extra shine, good for fur."
+     },
+     "try": {
+      "vi": "0.2 đến 0.5 cho lông động vật.",
+      "en": "0.2 to 0.5 for animal fur."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Khác nhau giữa các sợi",
+    "en": "Differences between strands"
+   },
+   "items": [
+    {
+     "name": "Random Color",
+     "prop": "Random Color",
+     "def": "0.0",
+     "text": {
+      "vi": "Mỗi sợi đậm nhạt khác nhau.",
+      "en": "Each strand is a little darker or lighter."
+     },
+     "try": {
+      "vi": "0.1 đến 0.3.",
+      "en": "0.1 to 0.3."
+     }
+    },
+    {
+     "name": "Random Roughness",
+     "prop": "Random Roughness",
+     "def": "0.0",
+     "text": {
+      "vi": "Mỗi sợi bóng khác nhau.",
+      "en": "Each strand is a little shinier or duller."
+     },
+     "try": {
+      "vi": "Khoảng 0.1.",
+      "en": "About 0.1."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Tóc đen tự nhiên",
+    "en": "Natural black hair"
+   },
+   "rows": [
+    [
+     "Melanin",
+     {
+      "vi": "0.9",
+      "en": "0.9"
+     }
+    ],
+    [
+     "Roughness",
+     {
+      "vi": "0.25",
+      "en": "0.25"
+     }
+    ],
+    [
+     "Random Color",
+     {
+      "vi": "0.15",
+      "en": "0.15"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Tóc đen kịt hoặc nhiều hạt",
+    "en": "Hair is pitch black or noisy"
+   },
+   "a": {
+    "vi": "Tăng Max Bounces › Transmission và Transparent, tóc sáng cần nhiều lần nảy.",
+    "en": "Raise Max Bounces for Transmission and Transparent. Light hair needs many bounces."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không hiện trong EEVEE",
+    "en": "It does not show in EEVEE"
+   },
+   "a": {
+    "vi": "Node này chỉ chạy trong Cycles.",
+    "en": "This node only works in Cycles."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-hair",
+  "shader-nodes/input-hair-info",
+  "shader-nodes/color-color-ramp"
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "rna": "ShaderNodeMapRange",
+ "when": [
+  {
+   "vi": "Đổi một khoảng số sang khoảng khác: nhiễu 0.35 đến 0.65 thành roughness 0.2 đến 0.8.",
+   "en": "Turn one range into another: noise from 0.35 to 0.65 into roughness from 0.2 to 0.8."
+  }
+ ],
+ "start": {
+  "vi": "Đặt From Min và From Max theo giá trị vào, To Min và To Max theo giá trị bạn cần.",
+  "en": "Set From Min and From Max to what comes in, and To Min and To Max to what you need."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Khoảng vào và ra",
+    "en": "In and out"
+   },
+   "items": [
+    {
+     "name": "From Min",
+     "prop": "From Min",
+     "def": "0.0",
+     "text": {
+      "vi": "Giá trị vào ứng với To Min.",
+      "en": "The input that becomes To Min."
+     },
+     "try": {
+      "vi": "0.35 cho Noise Texture.",
+      "en": "0.35 for Noise Texture."
+     }
+    },
+    {
+     "name": "From Max",
+     "prop": "From Max",
+     "def": "1.0",
+     "text": {
+      "vi": "Giá trị vào ứng với To Max.",
+      "en": "The input that becomes To Max."
+     },
+     "try": {
+      "vi": "0.65 cho Noise Texture.",
+      "en": "0.65 for Noise Texture."
+     },
+     "fig": "maprange-from",
+     "caps": [
+      {
+       "vi": "0 → 1",
+       "en": "0 → 1"
+      },
+      {
+       "vi": "0.35 → 0.65",
+       "en": "0.35 → 0.65"
+      },
+      {
+       "vi": "0.5 → 0.52",
+       "en": "0.5 → 0.52"
+      }
+     ]
+    },
+    {
+     "name": "To Min",
+     "prop": "To Min",
+     "def": "0.0",
+     "text": {
+      "vi": "Giá trị ra nhỏ nhất.",
+      "en": "The lowest output."
+     }
+    },
+    {
+     "name": "To Max",
+     "prop": "To Max",
+     "def": "1.0",
+     "text": {
+      "vi": "Giá trị ra lớn nhất. Đổi chỗ với To Min để đảo ngược.",
+      "en": "The highest output. Swap it with To Min to invert."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Kiểu chuyển",
+    "en": "Shape of the change"
+   },
+   "items": [
+    {
+     "name": "Interpolation Type",
+     "prop": "interpolation_type",
+     "def": "Linear",
+     "text": {
+      "vi": "Linear đều. Stepped Linear chia bậc. Smooth Step mềm hai đầu.",
+      "en": "Linear is even. Stepped Linear makes steps. Smooth Step eases both ends."
+     },
+     "try": {
+      "vi": "Stepped Linear cho bậc màu.",
+      "en": "Stepped Linear for color bands."
+     },
+     "fig": "maprange-type",
+     "caps": [
+      {
+       "vi": "Linear",
+       "en": "Linear"
+      },
+      {
+       "vi": "Stepped Linear",
+       "en": "Stepped Linear"
+      }
+     ]
+    },
+    {
+     "name": "Clamp",
+     "prop": "clamp",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Chặn giá trị ra ngoài khoảng.",
+      "en": "Stops results from leaving the range."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Độ nhám loang lổ",
+    "en": "Uneven roughness"
+   },
+   "rows": [
+    [
+     "From",
+     {
+      "vi": "0.35, 0.65",
+      "en": "0.35, 0.65"
+     }
+    ],
+    [
+     "To",
+     {
+      "vi": "0.25, 0.55",
+      "en": "0.25, 0.55"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Kết quả chỉ một màu",
+    "en": "The result is a single value"
+   },
+   "a": {
+    "vi": "From Min và From Max không khớp với giá trị thật. Dùng Viewer để xem khoảng vào.",
+    "en": "From Min and From Max do not match the input. Check it with a Viewer."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/color-color-ramp",
+  "shader-nodes/utilities-math-clamp",
+  "shader-nodes/utilities-math-float-curve"
+ ]
+}

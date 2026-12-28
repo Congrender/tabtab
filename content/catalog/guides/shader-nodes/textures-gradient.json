@@ -1,0 +1,108 @@
+{
+ "rna": "ShaderNodeTexGradient",
+ "when": [
+  {
+   "vi": "Chuyển màu đều: bầu trời, mặt nạ mờ dần, đèn tròn.",
+   "en": "Smooth blends: skies, fading masks, round spots."
+  }
+ ],
+ "start": {
+  "vi": "Nối Texture Coordinate › Generated qua Mapping vào Vector, rồi cho Color Ramp phía sau.",
+  "en": "Plug Texture Coordinate › Generated through Mapping into Vector, with a Color Ramp after it."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Kiểu chuyển",
+    "en": "Kind of blend"
+   },
+   "items": [
+    {
+     "name": "Gradient Type",
+     "prop": "gradient_type",
+     "def": "Linear",
+     "text": {
+      "vi": "Linear thẳng theo X. Spherical tròn từ tâm ra. Radial quét theo góc.",
+      "en": "Linear runs along X. Spherical fades out from the center. Radial sweeps around."
+     },
+     "try": {
+      "vi": "Spherical cho mặt nạ tròn.",
+      "en": "Spherical for a round mask."
+     },
+     "fig": "gradient-type",
+     "caps": [
+      {
+       "vi": "Linear",
+       "en": "Linear"
+      },
+      {
+       "vi": "Spherical",
+       "en": "Spherical"
+      },
+      {
+       "vi": "Radial",
+       "en": "Radial"
+      }
+     ]
+    },
+    {
+     "name": "Vector",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Tọa độ. Kiểu tròn lấy tâm ở 0, 0, 0, nên thường cần Mapping.",
+      "en": "Coordinates. The round types are centered on 0, 0, 0, so you often need Mapping."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Mặt nạ mờ từ dưới lên",
+    "en": "Fade from bottom to top"
+   },
+   "rows": [
+    [
+     "Vector",
+     {
+      "vi": "Generated",
+      "en": "Generated"
+     }
+    ],
+    [
+     "Mapping › Rotation Y",
+     {
+      "vi": "90°",
+      "en": "90°"
+     }
+    ],
+    [
+     "Gradient Type",
+     {
+      "vi": "Linear",
+      "en": "Linear"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Chỉ thấy đen hoặc trắng",
+    "en": "All black or all white"
+   },
+   "a": {
+    "vi": "Tọa độ vượt khoảng 0 đến 1. Dùng Generated, hoặc chỉnh Location và Scale trong Mapping.",
+    "en": "The coordinates are outside 0 to 1. Use Generated, or change Location and Scale in Mapping."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/color-color-ramp",
+  "shader-nodes/utilities-vector-mapping",
+  "shader-nodes/input-texture-coordinate"
+ ]
+}

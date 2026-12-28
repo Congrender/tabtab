@@ -1,0 +1,162 @@
+{
+ "rna": "ShaderNodeDisplacement",
+ "when": [
+  {
+   "vi": "Đẩy bề mặt thật khi render: đất đá, gạch sâu, vỏ cây.",
+   "en": "Really move the surface at render time: rocks, deep bricks, bark."
+  }
+ ],
+ "start": {
+  "vi": "Nối texture vào Height, nối Displacement vào ổ Displacement của Material Output, rồi đổi Material Properties › Settings › Displacement sang Displacement and Bump.",
+  "en": "Plug a texture into Height, plug Displacement into the Displacement of Material Output, then set Material Properties › Settings › Displacement to Displacement and Bump."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đẩy bao nhiêu",
+    "en": "How far"
+   },
+   "items": [
+    {
+     "name": "Height",
+     "prop": "Height",
+     "def": "0.0",
+     "text": {
+      "vi": "Texture độ cao.",
+      "en": "The height texture."
+     }
+    },
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "0.01",
+     "text": {
+      "vi": "Độ cao tối đa tính bằng mét.",
+      "en": "The greatest height in meters."
+     },
+     "try": {
+      "vi": "0.02 đến 0.1 cho gạch đá cỡ thật.",
+      "en": "0.02 to 0.1 for real-size stone."
+     },
+     "fig": "displacement-scale",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Midlevel",
+     "prop": "Midlevel",
+     "def": "0.5",
+     "text": {
+      "vi": "Độ xám được coi là không đổi.",
+      "en": "The gray that counts as no change."
+     },
+     "try": {
+      "vi": "0.5 khi vừa lồi vừa lõm, 0 khi chỉ lồi.",
+      "en": "0.5 for bumps and dents, 0 for bumps only."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cần lưới dày",
+    "en": "It needs dense mesh"
+   },
+   "items": [
+    {
+     "name": "Space",
+     "prop": "space",
+     "def": "Object Space",
+     "text": {
+      "vi": "Object Space thì Scale của vật cũng làm tăng độ cao.",
+      "en": "In Object Space the object's own scale changes the height too."
+     },
+     "fig": "displacement-method",
+     "caps": [
+      {
+       "vi": "Bump Only",
+       "en": "Bump Only"
+      },
+      {
+       "vi": "Displacement Only",
+       "en": "Displacement Only"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Đá",
+    "en": "Rock"
+   },
+   "rows": [
+    [
+     "Height",
+     {
+      "vi": "Noise Texture",
+      "en": "Noise Texture"
+     }
+    ],
+    [
+     "Scale",
+     {
+      "vi": "0.1",
+      "en": "0.1"
+     }
+    ],
+    [
+     {
+      "vi": "Lưới",
+      "en": "Mesh"
+     },
+     {
+      "vi": "Subdivision Surface › Adaptive Subdivision",
+      "en": "Subdivision Surface › Adaptive Subdivision"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật chỉ đổi bóng, viền vẫn phẳng",
+    "en": "Only the shading changes"
+   },
+   "a": {
+    "vi": "Displacement trong Material Properties đang là Bump Only.",
+    "en": "Displacement in Material Properties is still set to Bump Only."
+   }
+  },
+  {
+   "q": {
+    "vi": "Bề mặt gãy góc",
+    "en": "The surface looks faceted"
+   },
+   "a": {
+    "vi": "Lưới quá thưa. Thêm Subdivision Surface và bật Adaptive Subdivision.",
+    "en": "The mesh is too coarse. Add Subdivision Surface with Adaptive Subdivision."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/displacement-bump",
+  "shader-nodes/displacement-vector-displacement",
+  "modifiers/deform-displace"
+ ]
+}

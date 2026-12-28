@@ -1,0 +1,201 @@
+{
+ "rna": "ShaderNodeTexSky",
+ "when": [
+  {
+   "vi": "Ánh sáng ngoài trời thật mà không cần ảnh HDRI.",
+   "en": "Realistic outdoor light with no HDRI."
+  },
+  {
+   "vi": "Đổi giờ trong ngày bằng một số.",
+   "en": "Change the time of day with one number."
+  }
+ ],
+ "start": {
+  "vi": "Mở World, bấm chấm vàng ở Color, chọn Sky Texture, rồi kéo Sun Elevation.",
+  "en": "Open World, click the yellow dot next to Color, choose Sky Texture, then drag Sun Elevation."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Mặt trời",
+    "en": "The sun"
+   },
+   "items": [
+    {
+     "name": "Sky Type",
+     "prop": "sky_type",
+     "def": "Multiple Scattering",
+     "text": {
+      "vi": "Multiple Scattering đúng nhất. Preetham và Hosek/Wilkie là kiểu cũ.",
+      "en": "Multiple Scattering is the most accurate. Preetham and Hosek/Wilkie are older models."
+     },
+     "try": {
+      "vi": "Để mặc định.",
+      "en": "Keep the default."
+     }
+    },
+    {
+     "name": "Sun Elevation",
+     "prop": "sun_elevation",
+     "def": "15",
+     "text": {
+      "vi": "Độ cao mặt trời, quyết định giờ trong ngày.",
+      "en": "How high the sun is, which sets the time of day."
+     },
+     "try": {
+      "vi": "2 đến 5 độ cho hoàng hôn, 45 trở lên cho giữa trưa.",
+      "en": "2 to 5 degrees for sunset, 45 and up for midday."
+     },
+     "fig": "sky-elevation",
+     "caps": [
+      {
+       "vi": "2°",
+       "en": "2°"
+      },
+      {
+       "vi": "15°",
+       "en": "15°"
+      },
+      {
+       "vi": "60°",
+       "en": "60°"
+      }
+     ]
+    },
+    {
+     "name": "Sun Rotation",
+     "prop": "sun_rotation",
+     "def": "0",
+     "text": {
+      "vi": "Mặt trời ở hướng nào.",
+      "en": "Which direction the sun is in."
+     }
+    },
+    {
+     "name": "Sun Size",
+     "prop": "sun_size",
+     "def": "0.545",
+     "text": {
+      "vi": "Mặt trời to thì bóng mềm.",
+      "en": "A bigger sun gives softer shadows."
+     }
+    },
+    {
+     "name": "Sun Intensity",
+     "prop": "sun_intensity",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ mạnh của mặt trời so với bầu trời.",
+      "en": "How strong the sun is compared to the sky."
+     },
+     "try": {
+      "vi": "0.2 đến 0.5 khi muốn bóng dịu.",
+      "en": "0.2 to 0.5 for gentler shadows."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Không khí",
+    "en": "The air"
+   },
+   "items": [
+    {
+     "name": "Air",
+     "prop": "air_density",
+     "def": "1.0",
+     "text": {
+      "vi": "Nhiều không khí thì trời ngả vàng đỏ.",
+      "en": "More air makes the sky warmer."
+     }
+    },
+    {
+     "name": "Aerosols",
+     "prop": "aerosol_density",
+     "def": "1.0",
+     "text": {
+      "vi": "Bụi và hơi ẩm, làm trời mờ quanh mặt trời.",
+      "en": "Dust and haze that blur the sky around the sun."
+     },
+     "try": {
+      "vi": "0 cho trời trong, 3 đến 8 cho thành phố.",
+      "en": "0 for clear days, 3 to 8 for a city."
+     },
+     "fig": "sky-aerosol",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "8",
+       "en": "8"
+      }
+     ]
+    },
+    {
+     "name": "Ozone",
+     "prop": "ozone_density",
+     "def": "1.0",
+     "text": {
+      "vi": "Làm bầu trời xanh hơn.",
+      "en": "Makes the sky bluer."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Hoàng hôn",
+    "en": "Sunset"
+   },
+   "rows": [
+    [
+     "Sun Elevation",
+     {
+      "vi": "3°",
+      "en": "3°"
+     }
+    ],
+    [
+     "Aerosols",
+     {
+      "vi": "2",
+      "en": "2"
+     }
+    ],
+    [
+     "Color Management › Exposure",
+     {
+      "vi": "-2",
+      "en": "-2"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Ảnh trắng xóa",
+    "en": "The render is all white"
+   },
+   "a": {
+    "vi": "Bầu trời sáng như thật. Hạ Strength của Background xuống 0.05 đến 0.2, hoặc giảm Exposure.",
+    "en": "The sky is as bright as the real one. Lower the Background Strength to 0.05 to 0.2, or lower Exposure."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/textures-environment",
+  "shader-nodes/shader-background",
+  "shader-nodes/output-world"
+ ]
+}

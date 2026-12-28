@@ -1,0 +1,125 @@
+{
+ "rna": "DampedTrackConstraint",
+ "when": [
+  {
+   "vi": "Quay một vật hoặc bone về phía mục tiêu mà không bị lật: mắt, súng, anten.",
+   "en": "Turn an object or bone toward a target with no flipping: eyes, guns, antennas."
+  },
+  {
+   "vi": "Dùng trong rig khi Track To bị giật.",
+   "en": "Use it in rigs where Track To jumps."
+  }
+ ],
+ "start": {
+  "vi": "Thêm constraint, chọn Target, rồi đổi Track Axis tới khi mặt trước của vật chĩa đúng hướng.",
+  "en": "Add the constraint, pick the Target, then change Track Axis until the front of the object points the right way."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Hướng",
+    "en": "Direction"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật cần hướng tới.",
+      "en": "What to point at."
+     }
+    },
+    {
+     "name": "Track Axis",
+     "prop": "track_axis",
+     "def": "Y",
+     "text": {
+      "vi": "Trục chĩa về mục tiêu. Với bone, Y là dọc theo thân bone.",
+      "en": "The axis that points at the target. On a bone, Y runs along the bone."
+     },
+     "try": {
+      "vi": "Y cho bone, -Y cho nhân vật nhìn ra trước.",
+      "en": "Y for bones, -Y for characters that face forward."
+     },
+     "fig": "damped-kind",
+     "caps": [
+      {
+       "vi": "Chưa có",
+       "en": "Without"
+      },
+      {
+       "vi": "Track To dựng thẳng lại",
+       "en": "Track To stands it upright"
+      },
+      {
+       "vi": "Damped Track giữ độ nghiêng",
+       "en": "Damped Track keeps the tilt"
+      }
+     ]
+    },
+    {
+     "name": "Influence",
+     "prop": "influence",
+     "def": "1.0",
+     "text": {
+      "vi": "Mức ảnh hưởng, từ 0 đến 1.",
+      "en": "How much it applies, from 0 to 1."
+     },
+     "try": {
+      "vi": "0.5 để đầu chỉ quay một nửa còn mắt quay hẳn.",
+      "en": "0.5 lets the head turn halfway while the eyes turn fully."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Mắt nhìn theo",
+    "en": "Eyes that follow"
+   },
+   "rows": [
+    [
+     "Target",
+     {
+      "vi": "một Empty trước mặt",
+      "en": "an Empty in front of the face"
+     }
+    ],
+    [
+     "Track Axis",
+     {
+      "vi": "Y",
+      "en": "Y"
+     }
+    ],
+    [
+     "Influence",
+     {
+      "vi": "1.0",
+      "en": "1.0"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật lăn quanh trục nhìn",
+    "en": "The object rolls around its view axis"
+   },
+   "a": {
+    "vi": "Damped Track không giữ trục lên. Thêm Locked Track phía sau, hoặc dùng Track To.",
+    "en": "Damped Track does not keep an up axis. Add Locked Track after it, or use Track To."
+   }
+  }
+ ],
+ "related": [
+  "constraints/tracking-track-to",
+  "constraints/tracking-locked-track",
+  "constraints/tracking-ik-solver"
+ ]
+}

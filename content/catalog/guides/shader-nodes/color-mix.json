@@ -1,0 +1,163 @@
+{
+ "rna": "ShaderNodeMix",
+ "when": [
+  {
+   "vi": "Chồng hai màu hoặc hai texture: bẩn lên gỗ, bóng tối lên màu gốc.",
+   "en": "Layer two colors or textures: dirt over wood, shadows over a base color."
+  }
+ ],
+ "start": {
+  "vi": "Thêm Mix Color, nối màu gốc vào A, lớp phủ vào B, rồi chọn kiểu hòa trộn.",
+  "en": "Add Mix Color, plug the base into A and the layer into B, then choose a blend mode."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Pha thế nào",
+    "en": "How it blends"
+   },
+   "items": [
+    {
+     "name": "Mix",
+     "prop": "blend_type",
+     "def": "Mix",
+     "text": {
+      "vi": "Mix thay thế. Multiply làm tối. Screen làm sáng. Overlay tăng tương phản.",
+      "en": "Mix replaces. Multiply darkens. Screen brightens. Overlay adds contrast."
+     },
+     "try": {
+      "vi": "Multiply cho vết bẩn và AO.",
+      "en": "Multiply for dirt and AO."
+     },
+     "fig": "mix-blend",
+     "caps": [
+      {
+       "vi": "Multiply",
+       "en": "Multiply"
+      },
+      {
+       "vi": "Screen",
+       "en": "Screen"
+      },
+      {
+       "vi": "Overlay",
+       "en": "Overlay"
+      }
+     ]
+    },
+    {
+     "name": "Factor",
+     "prop": "Factor",
+     "def": "1.0",
+     "text": {
+      "vi": "0 chỉ có A, 1 là áp trọn B.",
+      "en": "0 is only A and 1 applies B fully."
+     },
+     "try": {
+      "vi": "Nối mặt nạ vào để chỉ phủ vài chỗ.",
+      "en": "Plug in a mask to cover only some places."
+     },
+     "fig": "mix-factor",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giới hạn",
+    "en": "Limits"
+   },
+   "items": [
+    {
+     "name": "Clamp Factor",
+     "prop": "clamp_factor",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Giữ Factor trong 0 đến 1.",
+      "en": "Keeps Factor between 0 and 1."
+     }
+    },
+    {
+     "name": "Clamp Result",
+     "prop": "clamp_result",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giữ màu ra trong 0 đến 1.",
+      "en": "Keeps the result between 0 and 1."
+     },
+     "try": {
+      "vi": "Bật khi Add làm màu quá sáng.",
+      "en": "On when Add makes colors too bright."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Vết bẩn trên sơn",
+    "en": "Dirt on paint"
+   },
+   "rows": [
+    [
+     "A",
+     {
+      "vi": "màu sơn",
+      "en": "paint color"
+     }
+    ],
+    [
+     "B",
+     {
+      "vi": "nâu đậm",
+      "en": "dark brown"
+     }
+    ],
+    [
+     "Factor",
+     {
+      "vi": "Noise → Color Ramp",
+      "en": "Noise → Color Ramp"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Kết quả tối hơn mong muốn",
+    "en": "It is darker than expected"
+   },
+   "a": {
+    "vi": "Multiply với màu đậm luôn làm tối. Hạ Factor hoặc dùng màu B nhạt hơn.",
+    "en": "Multiply always darkens. Lower Factor or use a lighter B."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-mix",
+  "shader-nodes/color-color-ramp",
+  "shader-nodes/color-hue-saturation"
+ ]
+}

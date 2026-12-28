@@ -1,0 +1,167 @@
+{
+ "rna": "CopyLocationConstraint",
+ "when": [
+  {
+   "vi": "Vật này đi theo vật kia nhưng không xoay theo: đèn theo xe, camera theo nhân vật.",
+   "en": "One object goes where another goes without turning: a light on a car, a camera on a character."
+  },
+  {
+   "vi": "Chỉ khóa một hai trục, ví dụ bóng đổ giả trượt dưới chân.",
+   "en": "Lock only one or two axes, such as a fake shadow sliding under the feet."
+  }
+ ],
+ "start": {
+  "vi": "Thêm constraint, chọn Target, rồi tắt các Axis không muốn chép.",
+  "en": "Add the constraint, pick the Target, then turn off the axes you do not want."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chép gì",
+    "en": "What to copy"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật để lấy vị trí. Nếu là Armature thì chọn thêm bone.",
+      "en": "Where the position comes from. With an Armature you also pick a bone."
+     }
+    },
+    {
+     "name": "Axis",
+     "prop": "use_x",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Bật tắt riêng X, Y, Z.",
+      "en": "Turns X, Y and Z on or off."
+     },
+     "try": {
+      "vi": "Tắt Z để vật ở nguyên độ cao.",
+      "en": "Turn Z off to keep the height."
+     },
+     "fig": "copyloc-axis",
+     "caps": [
+      {
+       "vi": "Chưa có",
+       "en": "Without"
+      },
+      {
+       "vi": "Chỉ X",
+       "en": "X only"
+      },
+      {
+       "vi": "X và Y",
+       "en": "X and Y"
+      }
+     ]
+    },
+    {
+     "name": "Invert",
+     "prop": "invert_x",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Đảo dấu, đi sang phải thành đi sang trái.",
+      "en": "Flips the sign, so right becomes left."
+     },
+     "try": {
+      "vi": "Dùng cho vật đi ngược chiều, như đối trọng thang máy.",
+      "en": "For things that move the other way, such as an elevator counterweight."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giữ khoảng cách riêng",
+    "en": "Keep your own offset"
+   },
+   "items": [
+    {
+     "name": "Offset",
+     "prop": "use_offset",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Cộng vị trí riêng của object vào vị trí chép.",
+      "en": "Adds the object's own location to the copied one."
+     },
+     "try": {
+      "vi": "Bật rồi dời object để giữ khoảng cách.",
+      "en": "Turn it on, then move the object to keep some distance."
+     }
+    },
+    {
+     "name": "Influence",
+     "prop": "influence",
+     "def": "1.0",
+     "text": {
+      "vi": "Đặt 0.5 là đứng giữa vị trí cũ và mục tiêu.",
+      "en": "At 0.5 it stands between its own place and the target."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Camera đi theo nhân vật",
+    "en": "Camera that follows a character"
+   },
+   "rows": [
+    [
+     "Axis",
+     {
+      "vi": "X, Y",
+      "en": "X, Y"
+     }
+    ],
+    [
+     "Offset",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     {
+      "vi": "Thêm",
+      "en": "Also add"
+     },
+     {
+      "vi": "Track To",
+      "en": "Track To"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật nhảy vào đúng chỗ mục tiêu",
+    "en": "The object jumps right onto the target"
+   },
+   "a": {
+    "vi": "Đó là cách chép mặc định. Bật Offset, hoặc dùng Child Of để giữ khoảng cách.",
+    "en": "That is the default. Turn on Offset, or use Child Of to keep the distance."
+   }
+  }
+ ],
+ "related": [
+  "constraints/transform-copy-rotation",
+  "constraints/transform-copy-transforms",
+  "constraints/relationship-child-of"
+ ]
+}

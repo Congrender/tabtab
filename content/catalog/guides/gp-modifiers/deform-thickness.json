@@ -1,0 +1,156 @@
+{
+ "rna": "GreasePencilThickModifierData",
+ "when": [
+  {
+   "vi": "Làm đậm hoặc mảnh cả bản vẽ mà không vẽ lại.",
+   "en": "Make the whole drawing bolder or thinner without redrawing."
+  },
+  {
+   "vi": "Đưa mọi nét về cùng một độ dày.",
+   "en": "Give all strokes the same thickness."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier rồi kéo Thickness Factor.",
+  "en": "Add the modifier and drag Thickness Factor."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Độ dày",
+    "en": "Thickness"
+   },
+   "items": [
+    {
+     "name": "Thickness Factor",
+     "prop": "thickness_factor",
+     "def": "1.0",
+     "text": {
+      "vi": "Nhân độ dày đang có, vẫn giữ chỗ đậm chỗ nhạt.",
+      "en": "Multiplies the thickness and keeps thick and thin parts."
+     },
+     "try": {
+      "vi": "1.5 đến 2 khi hình lên màn hình nhỏ.",
+      "en": "1.5 to 2 for small screens."
+     },
+     "fig": "gpthick-factor",
+     "caps": [
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "2",
+       "en": "2"
+      }
+     ]
+    },
+    {
+     "name": "Uniform Thickness",
+     "prop": "use_uniform_thickness",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bỏ độ dày đã vẽ, dùng một số cho mọi điểm.",
+      "en": "Ignores the drawn thickness and uses one number everywhere."
+     },
+     "try": {
+      "vi": "Bật cho icon và sơ đồ.",
+      "en": "On for icons and diagrams."
+     },
+     "fig": "gpthick-uniform",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    },
+    {
+     "name": "Thickness",
+     "prop": "thickness",
+     "def": "0.02",
+     "text": {
+      "vi": "Độ dày khi Uniform Thickness bật.",
+      "en": "The thickness when Uniform Thickness is on."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Thay đổi dọc theo nét",
+    "en": "Along the stroke"
+   },
+   "items": [
+    {
+     "name": "Custom Curve",
+     "prop": "use_custom_curve",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Vẽ độ dày từ đầu tới cuối nét bằng đường cong.",
+      "en": "Shapes the thickness from start to end with a curve."
+     },
+     "try": {
+      "vi": "Hạ hai đầu xuống 0 để nét thon như bút lông.",
+      "en": "Lower both ends to 0 for brush-like strokes."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Nét thon hai đầu",
+    "en": "Tapered strokes"
+   },
+   "rows": [
+    [
+     "Uniform Thickness",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Custom Curve",
+     {
+      "vi": "hai đầu bằng 0",
+      "en": "both ends at 0"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Nét không đổi",
+    "en": "Nothing changes"
+   },
+   "a": {
+    "vi": "Kiểm tra phần Influence: có thể modifier chỉ áp cho layer hoặc material khác.",
+    "en": "Check Influence: the modifier may be limited to another layer or material."
+   }
+  }
+ ],
+ "related": [
+  "gp-modifiers/color-opacity",
+  "gp-modifiers/generate-outline",
+  "gp-modifiers/generate-multiple-strokes"
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "rna": "ShaderNodeVolumePrincipled",
+ "when": [
+  {
+   "vi": "Khói, mây, sương, lửa: vật thể không có bề mặt.",
+   "en": "Smoke, clouds, fog and fire: things with no surface."
+  }
+ ],
+ "start": {
+  "vi": "Tạo khối hộp, xóa shader ở Surface, nối Principled Volume vào ổ Volume, rồi chỉnh Density.",
+  "en": "Make a box, remove the Surface shader, plug Principled Volume into the Volume socket, then set Density."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đậm hay loãng",
+    "en": "Thick or thin"
+   },
+   "items": [
+    {
+     "name": "Density",
+     "prop": "Density",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ đặc. Nối Noise Texture vào đây để có mây.",
+      "en": "How thick it is. Plug a Noise Texture here for clouds."
+     },
+     "try": {
+      "vi": "0.02 cho sương cả phòng, 1 đến 5 cho khói, 10 trở lên cho mây.",
+      "en": "0.02 for a foggy room, 1 to 5 for smoke, 10 and up for clouds."
+     },
+     "fig": "volume-density",
+     "caps": [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "5",
+       "en": "5"
+      },
+      {
+       "vi": "25",
+       "en": "25"
+      }
+     ]
+    },
+    {
+     "name": "Color",
+     "prop": "Color",
+     "def": "0.5",
+     "text": {
+      "vi": "Màu khói. Mặc định xám 0.5.",
+      "en": "The color of the smoke. Mid gray by default."
+     },
+     "try": {
+      "vi": "0.9 cho mây trắng, 0.1 cho khói đen.",
+      "en": "0.9 for white clouds, 0.1 for black smoke."
+     }
+    },
+    {
+     "name": "Density Attribute",
+     "prop": "Density Attribute",
+     "def": "density",
+     "text": {
+      "vi": "Tên dữ liệu mật độ lấy từ mô phỏng khói hoặc tệp VDB.",
+      "en": "The name of the density data from a smoke simulation or VDB file."
+     },
+     "try": {
+      "vi": "Để nguyên với khói của Blender.",
+      "en": "Leave it for Blender's own smoke."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hướng tán xạ",
+    "en": "Scattering"
+   },
+   "items": [
+    {
+     "name": "Anisotropy",
+     "prop": "Anisotropy",
+     "def": "0.0",
+     "text": {
+      "vi": "Dương thì ánh sáng đi tiếp về trước, làm viền mây sáng rực khi ngược nắng.",
+      "en": "Above 0 light keeps going forward, which lights up cloud edges against the sun."
+     },
+     "try": {
+      "vi": "0.3 đến 0.6 cho mây và sương.",
+      "en": "0.3 to 0.6 for clouds and fog."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Lửa",
+    "en": "Fire"
+   },
+   "items": [
+    {
+     "name": "Blackbody Intensity",
+     "prop": "Blackbody Intensity",
+     "def": "0.0",
+     "text": {
+      "vi": "Bật sáng theo nhiệt độ.",
+      "en": "Makes it glow by temperature."
+     },
+     "try": {
+      "vi": "1 cho lửa.",
+      "en": "1 for fire."
+     },
+     "fig": "volume-fire",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Temperature",
+     "prop": "Temperature",
+     "def": "1000.0",
+     "text": {
+      "vi": "Nhiệt độ Kelvin: thấp thì đỏ, cao thì trắng xanh.",
+      "en": "Kelvin temperature: low is red, high is blue-white."
+     },
+     "try": {
+      "vi": "1500 đến 2500 cho lửa.",
+      "en": "1500 to 2500 for fire."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Sương trong phòng",
+    "en": "Foggy room"
+   },
+   "rows": [
+    [
+     "Density",
+     {
+      "vi": "0.02",
+      "en": "0.02"
+     }
+    ],
+    [
+     "Anisotropy",
+     {
+      "vi": "0.4",
+      "en": "0.4"
+     }
+    ],
+    [
+     {
+      "vi": "Đèn",
+      "en": "Light"
+     },
+     {
+      "vi": "Spot chiếu qua cửa",
+      "en": "a Spot through a window"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không thấy gì",
+    "en": "Nothing shows"
+   },
+   "a": {
+    "vi": "Shader phải nối vào ổ Volume, và khối hộp phải kín. Với khói mô phỏng, kiểm tra đã bake.",
+    "en": "The shader goes into the Volume socket and the box must be closed. For simulated smoke check that it is baked."
+   }
+  },
+  {
+   "q": {
+    "vi": "Có vạch hoặc hạt",
+    "en": "There are bands or noise"
+   },
+   "a": {
+    "vi": "Tăng Samples, và chỉnh Volumes trong Render Properties.",
+    "en": "Raise Samples and adjust Volumes in Render Properties."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-volume-scatter",
+  "shader-nodes/shader-volume-absorption",
+  "shader-nodes/input-volume-info"
+ ]
+}

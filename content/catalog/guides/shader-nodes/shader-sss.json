@@ -1,0 +1,153 @@
+{
+ "rna": "ShaderNodeSubsurfaceScattering",
+ "when": [
+  {
+   "vi": "Da, sáp, sữa, ngọc: ánh sáng lọt vào trong rồi tỏa ra.",
+   "en": "Skin, wax, milk, jade: light enters and spreads inside."
+  }
+ ],
+ "start": {
+  "vi": "Chọn Color, đặt Scale theo cỡ vật, rồi đặt một đèn phía sau để thấy hiệu ứng.",
+  "en": "Pick a Color, set Scale to suit the object's size, then put a light behind it to see the effect."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Ánh sáng đi bao xa",
+    "en": "How far light travels"
+   },
+   "items": [
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "0.005",
+     "text": {
+      "vi": "Khoảng cách ánh sáng lan bên trong, tính bằng mét.",
+      "en": "How far light spreads inside, in meters."
+     },
+     "try": {
+      "vi": "0.005 cho da người đúng cỡ thật, 0.05 đến 0.1 cho nến lớn.",
+      "en": "0.005 for real-size skin, 0.05 to 0.1 for a big candle."
+     },
+     "fig": "sss-scale",
+     "caps": [
+      {
+       "vi": "0.005",
+       "en": "0.005"
+      },
+      {
+       "vi": "0.1",
+       "en": "0.1"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      }
+     ]
+    },
+    {
+     "name": "Radius",
+     "prop": "Radius",
+     "def": "1.0",
+     "text": {
+      "vi": "Đỏ, lục, lam mỗi màu đi xa bao nhiêu. Da có đỏ xa nhất, mặc định 1, 0.2, 0.1.",
+      "en": "How far red, green and blue each travel. On skin red goes farthest: 1, 0.2, 0.1."
+     },
+     "try": {
+      "vi": "Giữ mặc định cho da, 0.2, 1, 0.2 cho ngọc xanh.",
+      "en": "Keep it for skin, use 0.2, 1, 0.2 for green jade."
+     },
+     "fig": "sss-radius",
+     "caps": [
+      {
+       "vi": "1, 0.2, 0.1",
+       "en": "1, 0.2, 0.1"
+      },
+      {
+       "vi": "0.2, 1, 0.2",
+       "en": "0.2, 1, 0.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách tính",
+    "en": "Method"
+   },
+   "items": [
+    {
+     "name": "Subsurface Method",
+     "prop": "falloff",
+     "def": "Random Walk",
+     "text": {
+      "vi": "Random Walk chính xác. Christensen-Burley nhanh hơn. Bản Skin tính thêm chiết suất.",
+      "en": "Random Walk is accurate. Christensen-Burley is faster. The Skin version uses the refractive index."
+     },
+     "try": {
+      "vi": "Random Walk cho lưới kín.",
+      "en": "Random Walk for closed meshes."
+     }
+    },
+    {
+     "name": "Roughness",
+     "prop": "Roughness",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ nhám nơi ánh sáng vào ra. Chỉ có ở Cycles.",
+      "en": "Roughness where light enters and leaves. Cycles only."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Nến",
+    "en": "Candle"
+   },
+   "rows": [
+    [
+     "Color",
+     {
+      "vi": "vàng kem",
+      "en": "cream"
+     }
+    ],
+    [
+     "Scale",
+     {
+      "vi": "0.05",
+      "en": "0.05"
+     }
+    ],
+    [
+     "Radius",
+     {
+      "vi": "1, 0.6, 0.3",
+      "en": "1, 0.6, 0.3"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật trông như phát sáng, mất chi tiết",
+    "en": "The object glows and loses detail"
+   },
+   "a": {
+    "vi": "Scale quá lớn so với vật. Bấm Ctrl+A › Scale rồi hạ Scale.",
+    "en": "Scale is too large for the object. Apply Ctrl+A › Scale and lower it."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-principled",
+  "shader-nodes/shader-translucent",
+  "shader-nodes/shader-volume-scatter"
+ ]
+}
