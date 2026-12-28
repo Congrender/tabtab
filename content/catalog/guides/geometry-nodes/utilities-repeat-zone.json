@@ -1,0 +1,112 @@
+{
+ "rna": "GeometryNodeRepeatInput",
+ "when": [
+  {
+   "vi": "Lặp cùng một nhóm node nhiều lần: fractal, cành cây, làm mượt dần.",
+   "en": "Run the same nodes many times: fractals, branches, gradual smoothing."
+  }
+ ],
+ "start": {
+  "vi": "Đặt node cần lặp giữa Repeat Input và Repeat Output, rồi tăng Iterations từng bước một.",
+  "en": "Put the nodes between Repeat Input and Repeat Output, then raise Iterations one step at a time."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Lặp",
+    "en": "Repeating"
+   },
+   "items": [
+    {
+     "name": "Iterations",
+     "prop": "Iterations",
+     "def": "1",
+     "text": {
+      "vi": "Số lần chạy.",
+      "en": "How many times it runs."
+     },
+     "try": {
+      "vi": "Tăng từng số một, vì hình có thể nặng lên rất nhanh.",
+      "en": "Go up one at a time, the geometry can grow very fast."
+     },
+     "fig": "repeat-iterations",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "3",
+       "en": "3"
+      }
+     ]
+    },
+    {
+     "name": "Iteration",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ổ ra trong vùng: đang là lần thứ mấy, bắt đầu từ 0.",
+      "en": "An output inside the zone: which pass this is, from 0."
+     },
+     "try": {
+      "vi": "Nối vào Seed để mỗi lần ngẫu nhiên khác nhau.",
+      "en": "Plug it into Seed so every pass is different."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Khối fractal",
+    "en": "Fractal block"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "Extrude Mesh, Individual",
+      "en": "Extrude Mesh, Individual"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Scale Elements 0.6",
+      "en": "Scale Elements 0.6"
+     }
+    ],
+    [
+     "Iterations",
+     {
+      "vi": "3",
+      "en": "3"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Blender treo khi tăng Iterations",
+    "en": "Blender freezes as Iterations goes up"
+   },
+   "a": {
+    "vi": "Số mặt nhân lên mỗi lần. Giảm xuống, hoặc chỉ làm tiếp với phần Top bằng Selection.",
+    "en": "Faces multiply each pass. Lower it, or continue with the Top selection only."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/simulation-simulation-zone",
+  "geometry-nodes/utilities-for-each-geometry-zone",
+  "geometry-nodes/mesh-operations-extrude-mesh"
+ ]
+}

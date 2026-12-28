@@ -1,0 +1,192 @@
+{
+ "rna": "CompositorNodeLensdist",
+ "when": [
+  {
+   "vi": "Thêm độ cong và viền màu của ống kính thật để ảnh bớt \"máy tính\".",
+   "en": "Add the bend and color fringes of a real lens so a render looks less digital."
+  }
+ ],
+ "start": {
+  "vi": "Đặt Dispersion 0.01 đến 0.03 và bật Fit.",
+  "en": "Set Dispersion to 0.01 to 0.03 and turn Fit on."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Bẻ cong",
+    "en": "Bending"
+   },
+   "items": [
+    {
+     "name": "Distortion",
+     "prop": "Distortion",
+     "def": "0.0",
+     "text": {
+      "vi": "Số dương phình ra như mắt cá, số âm hút vào giữa.",
+      "en": "Positive bulges like a fisheye, negative pinches in."
+     },
+     "try": {
+      "vi": "0.02 đến 0.05 cho ống kính rộng.",
+      "en": "0.02 to 0.05 for a wide lens."
+     },
+     "fig": "lens-distortion",
+     "caps": [
+      {
+       "vi": "-0.3",
+       "en": "-0.3"
+      },
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      }
+     ]
+    },
+    {
+     "name": "Fit",
+     "prop": "Fit",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Phóng ảnh để che các góc đen.",
+      "en": "Scales the image to hide black corners."
+     },
+     "try": {
+      "vi": "Bật khi Distortion dương.",
+      "en": "Turn it on with positive Distortion."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Viền màu",
+    "en": "Color fringes"
+   },
+   "items": [
+    {
+     "name": "Dispersion",
+     "prop": "Dispersion",
+     "def": "0.0",
+     "text": {
+      "vi": "Tách đỏ và lam ở rìa ảnh.",
+      "en": "Splits red and blue near the edges."
+     },
+     "try": {
+      "vi": "0.01 đến 0.03, cao hơn trông giả.",
+      "en": "0.01 to 0.03, more looks fake."
+     },
+     "fig": "lens-dispersion",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.08",
+       "en": "0.08"
+      },
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      }
+     ]
+    },
+    {
+     "name": "Jitter",
+     "prop": "Jitter",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Nhanh hơn nhưng có hạt.",
+      "en": "Faster but grainy."
+     }
+    },
+    {
+     "name": "Type",
+     "prop": "Type",
+     "def": "Radial",
+     "text": {
+      "vi": "Radial bẻ cong từ tâm. Horizontal chỉ tách màu theo chiều ngang.",
+      "en": "Radial bends from the center. Horizontal only splits colors sideways."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Ảnh chụp ống kính cũ",
+    "en": "Old lens look"
+   },
+   "rows": [
+    [
+     "Distortion",
+     {
+      "vi": "0.03",
+      "en": "0.03"
+     }
+    ],
+    [
+     "Dispersion",
+     {
+      "vi": "0.02",
+      "en": "0.02"
+     }
+    ],
+    [
+     "Fit",
+     {
+      "vi": "bật",
+      "en": "on"
+     }
+    ],
+    [
+     {
+      "vi": "Thêm",
+      "en": "Plus"
+     },
+     {
+      "vi": "Vignette",
+      "en": "Vignette"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bốn góc bị đen",
+    "en": "The corners are black"
+   },
+   "a": {
+    "vi": "Bật Fit, hoặc render rộng hơn rồi cắt bằng Crop.",
+    "en": "Turn Fit on, or render larger and use Crop."
+   }
+  },
+  {
+   "q": {
+    "vi": "Ảnh quay thật cần khớp với 3D",
+    "en": "Real footage must match the 3D"
+   },
+   "a": {
+    "vi": "Dùng Movie Distortion với dữ liệu đo từ tracking thay vì đoán số.",
+    "en": "Use Movie Distortion with the solved lens data instead of guessing."
+   }
+  }
+ ],
+ "related": [
+  "compositor-nodes/camera-lens-effects-chromatic-aberration",
+  "compositor-nodes/camera-lens-effects-vignette",
+  "compositor-nodes/transform-movie-distortion"
+ ]
+}

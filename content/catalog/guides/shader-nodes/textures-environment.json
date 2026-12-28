@@ -1,0 +1,152 @@
+{
+ "rna": "ShaderNodeTexEnvironment",
+ "when": [
+  {
+   "vi": "Chiếu sáng cả cảnh bằng một ảnh HDRI, có phản chiếu thật.",
+   "en": "Light the whole scene with an HDRI and get real reflections."
+  }
+ ],
+ "start": {
+  "vi": "Mở World, bấm chấm vàng ở Color, chọn Environment Texture, rồi mở tệp .hdr hoặc .exr.",
+  "en": "Open World, click the yellow dot next to Color, choose Environment Texture and open an .hdr or .exr file."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Ảnh",
+    "en": "The image"
+   },
+   "items": [
+    {
+     "name": "Image",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ảnh toàn cảnh 360 độ.",
+      "en": "A 360 degree panorama."
+     },
+     "try": {
+      "vi": "Tệp .exr hoặc .hdr, từ 2K để chiếu sáng, 8K nếu thấy nền.",
+      "en": ".exr or .hdr, 2K for lighting, 8K if the background shows."
+     },
+     "fig": "env-image",
+     "caps": [
+      {
+       "vi": "Rừng ban ngày",
+       "en": "Forest by day"
+      },
+      {
+       "vi": "Chạng vạng",
+       "en": "Dusk"
+      },
+      {
+       "vi": "Mặt trời lặn",
+       "en": "Sundown"
+      }
+     ]
+    },
+    {
+     "name": "Projection Method",
+     "prop": "projection",
+     "def": "Equirectangular",
+     "text": {
+      "vi": "Cách ảnh bọc quanh cảnh.",
+      "en": "How the image wraps around the scene."
+     },
+     "try": {
+      "vi": "Equirectangular cho hầu hết HDRI.",
+      "en": "Equirectangular for nearly every HDRI."
+     }
+    },
+    {
+     "name": "Texture Interpolation",
+     "prop": "interpolation",
+     "def": "Linear",
+     "text": {
+      "vi": "Cách làm mượt pixel.",
+      "en": "How pixels are blended."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Xoay ánh sáng",
+    "en": "Turning the light"
+   },
+   "items": [
+    {
+     "name": "Vector",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Nối Texture Coordinate › Generated qua Mapping, rồi xoay Rotation Z.",
+      "en": "Plug Texture Coordinate › Generated through Mapping and change Rotation Z."
+     },
+     "fig": "env-turn",
+     "caps": [
+      {
+       "vi": "Rotation Z 0°",
+       "en": "Rotation Z 0°"
+      },
+      {
+       "vi": "Rotation Z 120°",
+       "en": "Rotation Z 120°"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Ánh sáng HDRI, nền màu trơn",
+    "en": "HDRI light on a plain background"
+   },
+   "rows": [
+    [
+     "Film › Transparent",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Strength",
+     {
+      "vi": "1",
+      "en": "1"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Nền bị mờ, vỡ hạt",
+    "en": "The background is blurry"
+   },
+   "a": {
+    "vi": "Ảnh độ phân giải thấp. Dùng bản 8K, hoặc ẩn nền bằng Film › Transparent.",
+    "en": "The image is too small. Use an 8K version or hide it with Film › Transparent."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không có bóng rõ",
+    "en": "There are no clear shadows"
+   },
+   "a": {
+    "vi": "HDRI trời mây cho bóng mềm. Thêm Sun Light cùng hướng.",
+    "en": "A cloudy HDRI gives soft shadows. Add a Sun light from the same side."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/textures-sky",
+  "shader-nodes/utilities-vector-mapping",
+  "shader-nodes/shader-background"
+ ]
+}

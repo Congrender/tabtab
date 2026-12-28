@@ -1,0 +1,135 @@
+{
+ "rna": "GeometryNodeSetPosition",
+ "when": [
+  {
+   "vi": "Dời, uốn, làm gợn sóng, tạo đồi núi: mọi biến dạng đều đi qua node này.",
+   "en": "Move, bend, ripple or build hills: every deformation goes through this node."
+  }
+ ],
+ "start": {
+  "vi": "Nối một Noise Texture vào Offset, thêm Vector Math nhân với Normal để đẩy ra theo mặt.",
+  "en": "Plug a Noise Texture into Offset, with a Vector Math that multiplies it by Normal to push along the surface."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Dời đi đâu",
+    "en": "Where to move"
+   },
+   "items": [
+    {
+     "name": "Offset",
+     "prop": "Offset",
+     "def": "0.0",
+     "text": {
+      "vi": "Cộng thêm vào vị trí đang có.",
+      "en": "Added to the current position."
+     },
+     "try": {
+      "vi": "Dùng ổ này trong đa số trường hợp.",
+      "en": "Use this one most of the time."
+     },
+     "fig": "setpos-offset",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "Noise theo Z",
+       "en": "Noise on Z"
+      },
+      {
+       "vi": "Noise, chỉ một nửa",
+       "en": "Noise, half selected"
+      }
+     ]
+    },
+    {
+     "name": "Position",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Đặt thẳng vị trí mới. Để trống thì giữ vị trí cũ.",
+      "en": "Sets a new position directly. Left empty, points stay where they are."
+     },
+     "try": {
+      "vi": "Dùng khi có sẵn tọa độ đích, ví dụ từ Raycast.",
+      "en": "Use it when you have a target, for example from Raycast."
+     }
+    },
+    {
+     "name": "Selection",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ dời những điểm được chọn.",
+      "en": "Moves only the selected points."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Đồi núi",
+    "en": "Hills"
+   },
+   "rows": [
+    [
+     "Grid",
+     {
+      "vi": "200 × 200 đỉnh",
+      "en": "200 × 200 vertices"
+     }
+    ],
+    [
+     "Offset Z",
+     {
+      "vi": "Noise Texture × 2",
+      "en": "Noise Texture × 2"
+     }
+    ],
+    [
+     {
+      "vi": "Sau cùng",
+      "en": "Finally"
+     },
+     {
+      "vi": "Set Shade Smooth",
+      "en": "Set Shade Smooth"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Hình chỉ trôi lên, không gồ ghề",
+    "en": "The whole shape just moves up"
+   },
+   "a": {
+    "vi": "Offset là một số giống nhau cho mọi điểm. Cần nối field, như Noise Texture hoặc Position.",
+    "en": "Offset is the same number for every point. Plug in a field such as Noise Texture or Position."
+   }
+  },
+  {
+   "q": {
+    "vi": "Kết quả góc cạnh",
+    "en": "The result looks blocky"
+   },
+   "a": {
+    "vi": "Lưới quá ít đỉnh. Tăng Vertices của Grid hoặc thêm Subdivide Mesh.",
+    "en": "The mesh has too few vertices. Raise the Grid's vertices or add Subdivide Mesh."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/texture-noise",
+  "geometry-nodes/geometry-read-position",
+  "geometry-nodes/geometry-read-normal",
+  "geometry-nodes/mesh-operations-subdivide-mesh"
+ ]
+}

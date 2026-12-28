@@ -1,0 +1,175 @@
+{
+ "rna": "ShaderNodeBump",
+ "when": [
+  {
+   "vi": "Thêm vết lồi lõm nhỏ mà không thêm lưới: da, vải, tường.",
+   "en": "Add small dents with no extra mesh: skin, cloth, walls."
+  }
+ ],
+ "start": {
+  "vi": "Nối texture đen trắng vào Height, nối Normal ra Normal của Principled BSDF, đặt Strength khoảng 0.3.",
+  "en": "Plug a black and white texture into Height, plug Normal into the Normal of Principled BSDF, and set Strength near 0.3."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Mức nổi",
+    "en": "How deep"
+   },
+   "items": [
+    {
+     "name": "Strength",
+     "prop": "Strength",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ mạnh của hiệu ứng.",
+      "en": "How strong the effect is."
+     },
+     "try": {
+      "vi": "0.1 đến 0.4.",
+      "en": "0.1 to 0.4."
+     },
+     "fig": "bump-strength",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Distance",
+     "prop": "Distance",
+     "def": "0.001",
+     "text": {
+      "vi": "Độ cao giả tính bằng mét khi Height bằng 1.",
+      "en": "The pretend height in meters when Height is 1."
+     },
+     "try": {
+      "vi": "0.001 cho da, 0.01 đến 0.05 cho tường.",
+      "en": "0.001 for skin, 0.01 to 0.05 for walls."
+     }
+    },
+    {
+     "name": "Height",
+     "prop": "Height",
+     "def": "1.0",
+     "text": {
+      "vi": "Texture độ cao. Trắng là cao, đen là thấp.",
+      "en": "The height texture. White is high and black is low."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Chiều",
+    "en": "Direction"
+   },
+   "items": [
+    {
+     "name": "Invert",
+     "prop": "invert",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Lồi thành lõm.",
+      "en": "Turns bumps into dents."
+     },
+     "try": {
+      "vi": "Bật khi vữa gạch bị lồi ra.",
+      "en": "On when brick mortar sticks out."
+     },
+     "fig": "bump-invert",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    },
+    {
+     "name": "Normal",
+     "prop": "Normal",
+     "def": "0.0",
+     "text": {
+      "vi": "Nối Normal Map vào đây để dùng cả hai.",
+      "en": "Plug a Normal Map here to use both."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Tường sơn",
+    "en": "Painted wall"
+   },
+   "rows": [
+    [
+     "Noise › Scale",
+     {
+      "vi": "200",
+      "en": "200"
+     }
+    ],
+    [
+     "Strength",
+     {
+      "vi": "0.15",
+      "en": "0.15"
+     }
+    ],
+    [
+     "Distance",
+     {
+      "vi": "0.002 m",
+      "en": "0.002 m"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bề mặt gồ ghề quá mức",
+    "en": "The surface looks far too rough"
+   },
+   "a": {
+    "vi": "Hạ Strength và Distance. Chi tiết càng nhỏ càng cần số nhỏ.",
+    "en": "Lower Strength and Distance. Fine detail needs small numbers."
+   }
+  },
+  {
+   "q": {
+    "vi": "Viền vật vẫn phẳng",
+    "en": "The outline is still smooth"
+   },
+   "a": {
+    "vi": "Bump chỉ đổi ánh sáng. Muốn đổi hình thật, dùng Displacement.",
+    "en": "Bump only changes shading. Use Displacement for a real change of shape."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/displacement-normal-map",
+  "shader-nodes/displacement-displacement",
+  "shader-nodes/textures-noise"
+ ]
+}

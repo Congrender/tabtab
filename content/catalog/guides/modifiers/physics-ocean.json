@@ -1,0 +1,194 @@
+{
+ "rna": "OceanModifier",
+ "when": [
+  {
+   "vi": "Mặt biển, hồ có sóng chuyển động mà không cần mô phỏng chất lỏng.",
+   "en": "Moving seas and lakes without a fluid simulation."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier cho một Plane, rồi đặt keyframe cho Time: 0 ở frame 1, 10 ở frame 250.",
+  "en": "Add the modifier to a Plane, then keyframe Time: 0 on frame 1, 10 on frame 250."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Sóng",
+    "en": "Waves"
+   },
+   "items": [
+    {
+     "name": "Scale",
+     "prop": "wave_scale",
+     "def": "1.0",
+     "text": {
+      "vi": "Chiều cao của sóng.",
+      "en": "How high the waves are."
+     },
+     "try": {
+      "vi": "0.5 cho biển lặng, 2 đến 3 cho biển động.",
+      "en": "0.5 for a calm sea, 2 to 3 for a rough one."
+     },
+     "fig": "ocean-scale",
+     "caps": [
+      {
+       "vi": "0.4",
+       "en": "0.4"
+      },
+      {
+       "vi": "2.5",
+       "en": "2.5"
+      }
+     ]
+    },
+    {
+     "name": "Choppiness",
+     "prop": "choppiness",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ nhọn của đỉnh sóng.",
+      "en": "How sharp the wave tops are."
+     },
+     "try": {
+      "vi": "0.8 đến 1.3. Cao quá thì sóng tự cắt nhau.",
+      "en": "0.8 to 1.3. Too high and the waves fold over themselves."
+     }
+    },
+    {
+     "name": "Wind Velocity",
+     "prop": "wind_velocity",
+     "def": "30 m/s",
+     "text": {
+      "vi": "Gió mạnh tạo sóng dài và lớn.",
+      "en": "Stronger wind makes longer, larger waves."
+     },
+     "try": {
+      "vi": "5 đến 10 cho hồ, 20 đến 30 cho biển.",
+      "en": "5 to 10 for a lake, 20 to 30 for a sea."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Kích thước và chi tiết",
+    "en": "Size and detail"
+   },
+   "items": [
+    {
+     "name": "Spatial Size",
+     "prop": "spatial_size",
+     "def": "50",
+     "text": {
+      "vi": "Bề rộng thật của mảnh biển, tính bằng mét.",
+      "en": "The real width of the patch, in meters."
+     },
+     "try": {
+      "vi": "50 cho cảnh có thuyền.",
+      "en": "50 for a scene with a boat."
+     }
+    },
+    {
+     "name": "Resolution Viewport",
+     "prop": "viewport_resolution",
+     "def": "7",
+     "text": {
+      "vi": "Độ chi tiết khi làm việc. Tăng 1 là nặng hơn rất nhiều.",
+      "en": "Detail while you work. One step up is much heavier."
+     },
+     "try": {
+      "vi": "7 đến 10.",
+      "en": "7 to 10."
+     }
+    },
+    {
+     "name": "Resolution Render",
+     "prop": "resolution",
+     "def": "7",
+     "text": {
+      "vi": "Độ chi tiết khi render.",
+      "en": "Detail in the render."
+     },
+     "try": {
+      "vi": "14 đến 18.",
+      "en": "14 to 18."
+     }
+    },
+    {
+     "name": "Time",
+     "prop": "time",
+     "def": "1.0",
+     "text": {
+      "vi": "Thời điểm của sóng. Phải có keyframe thì sóng mới chuyển động.",
+      "en": "The moment in time. It needs keyframes for the waves to move."
+     },
+     "try": {
+      "vi": "Tăng khoảng 1 mỗi giây.",
+      "en": "About 1 per second."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Biển buổi chiều",
+    "en": "Late afternoon sea"
+   },
+   "rows": [
+    [
+     "Resolution Render",
+     {
+      "vi": "16",
+      "en": "16"
+     }
+    ],
+    [
+     "Repeat X, Y",
+     {
+      "vi": "2",
+      "en": "2"
+     }
+    ],
+    [
+     {
+      "vi": "Vật liệu",
+      "en": "Material"
+     },
+     {
+      "vi": "Principled BSDF, Roughness 0.1, IOR 1.33",
+      "en": "Principled BSDF, Roughness 0.1, IOR 1.33"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Thấy hoa văn lặp lại",
+    "en": "A repeating pattern shows"
+   },
+   "a": {
+    "vi": "Tăng Spatial Size thay vì tăng Repeat, và hạ thấp camera.",
+    "en": "Raise Spatial Size instead of Repeat, and lower the camera."
+   }
+  },
+  {
+   "q": {
+    "vi": "Biển đứng yên",
+    "en": "The sea does not move"
+   },
+   "a": {
+    "vi": "Time chưa có keyframe.",
+    "en": "Time has no keyframes."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/deform-wave",
+  "modifiers/deform-displace",
+  "modifiers/physics-fluid"
+ ]
+}

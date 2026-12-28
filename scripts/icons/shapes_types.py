@@ -1,4 +1,4 @@
-"""One drawing per catalog type, used in lists and for entries that have no drawing of their own yet, plus the nodes drawn so far."""
+"""One drawing per catalog type."""
 from draw import *
 import shapes_modifiers as M
 import shapes_mesh as T
@@ -12,7 +12,4 @@ TYPES = {
     "shader-nodes": ring(12, 12, 8.4) + fill("M12 3.6 A8.4 8.4 0 0 1 12 20.4 C15 17 15 7 12 3.6 Z", "c", 0.4),
     "geometry-nodes": cube(12, 12, 8.6, "c", 1.8),
     "compositor-nodes": line("M12 4 L20.6 8.6 L12 13.2 L3.4 8.6 Z") + line("M3.4 12.6 L12 17.2 L20.6 12.6", "n") + line("M3.4 16.4 L12 21 L20.6 16.4", "n"),
-}
-NODES = {
-    "shader-nodes/shader-principled": ring(12, 12, 8.4) + fill("M12 3.6 A8.4 8.4 0 0 1 12 20.4 C15 17 15 7 12 3.6 Z", "c", 0.4) + dot(8.4, 8.8, 1.4, "n"),
 }

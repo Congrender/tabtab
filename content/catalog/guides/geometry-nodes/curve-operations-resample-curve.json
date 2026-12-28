@@ -1,0 +1,120 @@
+{
+ "rna": "GeometryNodeResampleCurve",
+ "when": [
+  {
+   "vi": "Chia đều điểm trên đường cong trước khi đặt vật, uốn hoặc biến thành ống.",
+   "en": "Space the points evenly before placing objects, bending the curve or making a tube."
+  }
+ ],
+ "start": {
+  "vi": "Chọn Length rồi đặt khoảng cách mong muốn giữa hai điểm.",
+  "en": "Choose Length and set the gap you want between points."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chia theo cách nào",
+    "en": "How to divide"
+   },
+   "items": [
+    {
+     "name": "Mode",
+     "prop": "Mode",
+     "def": "Count",
+     "text": {
+      "vi": "Count là số điểm cố định. Length là khoảng cách cố định. Evaluated giữ đúng độ mịn của curve.",
+      "en": "Count is a fixed number. Length is a fixed gap. Evaluated keeps the curve's own resolution."
+     },
+     "try": {
+      "vi": "Length khi các đường dài ngắn khác nhau.",
+      "en": "Length when the curves differ in length."
+     }
+    },
+    {
+     "name": "Count",
+     "prop": "Count",
+     "def": "10",
+     "text": {
+      "vi": "Số điểm trên mỗi spline.",
+      "en": "Points on each spline."
+     },
+     "fig": "resample-count",
+     "caps": [
+      {
+       "vi": "6",
+       "en": "6"
+      },
+      {
+       "vi": "15",
+       "en": "15"
+      },
+      {
+       "vi": "40",
+       "en": "40"
+      }
+     ]
+    },
+    {
+     "name": "Length",
+     "prop": "Length",
+     "def": "0.1",
+     "text": {
+      "vi": "Khoảng cách giữa hai điểm, tính bằng mét.",
+      "en": "The gap between points, in meters."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cọc hàng rào cách đều",
+    "en": "Evenly spaced fence posts"
+   },
+   "rows": [
+    [
+     "Mode",
+     {
+      "vi": "Length",
+      "en": "Length"
+     }
+    ],
+    [
+     "Length",
+     {
+      "vi": "1.5 m",
+      "en": "1.5 m"
+     }
+    ],
+    [
+     {
+      "vi": "Tiếp theo",
+      "en": "Then"
+     },
+     {
+      "vi": "Instance on Points",
+      "en": "Instance on Points"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Đường cong bị gãy khúc",
+    "en": "The curve has corners"
+   },
+   "a": {
+    "vi": "Số điểm quá ít. Tăng Count, hoặc giảm Length.",
+    "en": "There are too few points. Raise Count or lower Length."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/curve-operations-curve-to-mesh",
+  "geometry-nodes/curve-operations-curve-to-points",
+  "geometry-nodes/curve-read-spline-parameter"
+ ]
+}

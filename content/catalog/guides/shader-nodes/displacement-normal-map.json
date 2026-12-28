@@ -1,0 +1,167 @@
+{
+ "rna": "ShaderNodeNormalMap",
+ "when": [
+  {
+   "vi": "Dùng ảnh normal map màu tím xanh từ bộ texture hoặc từ bản bake.",
+   "en": "Use a purple-blue normal map from a texture set or a bake."
+  }
+ ],
+ "start": {
+  "vi": "Nối Image Texture (Non-Color) vào Color, nối Normal ra Normal của Principled BSDF.",
+  "en": "Plug an Image Texture set to Non-Color into Color, and Normal into the Normal of Principled BSDF."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Mức và chiều",
+    "en": "Amount and direction"
+   },
+   "items": [
+    {
+     "name": "Strength",
+     "prop": "Strength",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ rõ của chi tiết.",
+      "en": "How visible the detail is."
+     },
+     "try": {
+      "vi": "0.5 đến 1.",
+      "en": "0.5 to 1."
+     },
+     "fig": "normalmap-strength",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Convention",
+     "prop": "convention",
+     "def": "OpenGL",
+     "text": {
+      "vi": "Chiều của kênh xanh lục. Sai thì lồi thành lõm.",
+      "en": "The direction of the green channel. If wrong, bumps look like dents."
+     },
+     "try": {
+      "vi": "OpenGL cho Blender và Unity, DirectX cho Unreal.",
+      "en": "OpenGL for Blender and Unity, DirectX for Unreal."
+     },
+     "fig": "normalmap-mode",
+     "caps": [
+      {
+       "vi": "OpenGL",
+       "en": "OpenGL"
+      },
+      {
+       "vi": "DirectX",
+       "en": "DirectX"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hệ tọa độ",
+    "en": "Space"
+   },
+   "items": [
+    {
+     "name": "Space",
+     "prop": "space",
+     "def": "Tangent Space",
+     "text": {
+      "vi": "Loại normal map. Ảnh màu tím xanh là Tangent Space.",
+      "en": "The kind of map. Purple-blue images are Tangent Space."
+     },
+     "try": {
+      "vi": "Để Tangent Space.",
+      "en": "Keep Tangent Space."
+     }
+    },
+    {
+     "name": "UV Map",
+     "prop": "uv_map",
+     "def": "",
+     "text": {
+      "vi": "Lớp UV dùng khi bake.",
+      "en": "The UV layer used for the bake."
+     },
+     "try": {
+      "vi": "Để trống nếu vật chỉ có một UV.",
+      "en": "Leave it empty with a single UV map."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bộ texture tải về",
+    "en": "Downloaded texture set"
+   },
+   "rows": [
+    [
+     "Color Space",
+     {
+      "vi": "Non-Color",
+      "en": "Non-Color"
+     }
+    ],
+    [
+     "Convention",
+     {
+      "vi": "theo tên tệp, _gl hoặc _dx",
+      "en": "from the file name, _gl or _dx"
+     }
+    ],
+    [
+     "Strength",
+     {
+      "vi": "1",
+      "en": "1"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bề mặt loang lổ, ánh sáng sai",
+    "en": "Shading looks blotchy and wrong"
+   },
+   "a": {
+    "vi": "Ảnh đang ở sRGB. Đổi Color Space sang Non-Color.",
+    "en": "The image is set to sRGB. Change Color Space to Non-Color."
+   }
+  },
+  {
+   "q": {
+    "vi": "Chi tiết lồi lõm ngược",
+    "en": "Bumps look inverted"
+   },
+   "a": {
+    "vi": "Đổi Convention.",
+    "en": "Change the Convention."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/displacement-bump",
+  "shader-nodes/textures-image",
+  "shader-nodes/displacement-displacement"
+ ]
+}

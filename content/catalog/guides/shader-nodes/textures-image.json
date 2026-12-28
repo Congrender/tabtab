@@ -1,0 +1,200 @@
+{
+ "rna": "ShaderNodeTexImage",
+ "when": [
+  {
+   "vi": "Dán ảnh lên vật: nhãn chai, gỗ chụp thật, bộ texture tải về.",
+   "en": "Put pictures on objects: bottle labels, photographed wood, downloaded texture sets."
+  }
+ ],
+ "start": {
+  "vi": "Kéo tệp ảnh thả vào Shader Editor, nối Color vào Base Color. Vật cần có UV.",
+  "en": "Drag the image file into the Shader Editor and plug Color into Base Color. The object needs UVs."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Ảnh",
+    "en": "The image"
+   },
+   "items": [
+    {
+     "name": "Color Space",
+     "prop": "",
+     "def": "sRGB",
+     "text": {
+      "vi": "Cách đọc màu của ảnh.",
+      "en": "How the colors in the file are read."
+     },
+     "try": {
+      "vi": "sRGB cho ảnh màu. Non-Color cho roughness, normal, height.",
+      "en": "sRGB for color. Non-Color for roughness, normal and height."
+     }
+    },
+    {
+     "name": "Interpolation",
+     "prop": "interpolation",
+     "def": "Linear",
+     "text": {
+      "vi": "Cách làm mượt giữa các pixel.",
+      "en": "How pixels are blended."
+     },
+     "try": {
+      "vi": "Closest cho pixel art.",
+      "en": "Closest for pixel art."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Dán lên vật thế nào",
+    "en": "How it is laid on"
+   },
+   "items": [
+    {
+     "name": "Projection",
+     "prop": "projection",
+     "def": "Flat",
+     "text": {
+      "vi": "Flat theo UV. Box chiếu từ sáu phía, không cần UV. Sphere và Tube bọc quanh.",
+      "en": "Flat follows the UVs. Box projects from six sides without UVs. Sphere and Tube wrap around."
+     },
+     "try": {
+      "vi": "Box với tọa độ Object cho đá, tường, đất.",
+      "en": "Box with Object coordinates for rocks, walls and ground."
+     },
+     "fig": "image-projection",
+     "caps": [
+      {
+       "vi": "Flat, tọa độ Object",
+       "en": "Flat with Object coordinates"
+      },
+      {
+       "vi": "Box",
+       "en": "Box"
+      },
+      {
+       "vi": "Sphere",
+       "en": "Sphere"
+      }
+     ]
+    },
+    {
+     "name": "Extension",
+     "prop": "extension",
+     "def": "Repeat",
+     "text": {
+      "vi": "Ngoài mép ảnh thì lặp lại, kéo dài màu mép, để trống, hoặc lật gương.",
+      "en": "Past the edge it repeats, extends the edge color, stays empty or mirrors."
+     },
+     "try": {
+      "vi": "Clip cho decal và nhãn dán.",
+      "en": "Clip for decals and labels."
+     },
+     "fig": "image-extension",
+     "caps": [
+      {
+       "vi": "Repeat",
+       "en": "Repeat"
+      },
+      {
+       "vi": "Extend",
+       "en": "Extend"
+      },
+      {
+       "vi": "Clip",
+       "en": "Clip"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bộ texture PBR",
+    "en": "PBR texture set"
+   },
+   "rows": [
+    [
+     "Base Color",
+     {
+      "vi": "sRGB",
+      "en": "sRGB"
+     }
+    ],
+    [
+     "Roughness, Metallic",
+     {
+      "vi": "Non-Color",
+      "en": "Non-Color"
+     }
+    ],
+    [
+     "Normal",
+     {
+      "vi": "Non-Color → Normal Map",
+      "en": "Non-Color → Normal Map"
+     }
+    ]
+   ]
+  },
+  {
+   "title": {
+    "vi": "Tường không cần UV",
+    "en": "Wall without UVs"
+   },
+   "rows": [
+    [
+     "Texture Coordinate",
+     {
+      "vi": "Object",
+      "en": "Object"
+     }
+    ],
+    [
+     "Projection",
+     {
+      "vi": "Box",
+      "en": "Box"
+     }
+    ],
+    [
+     "Blend",
+     {
+      "vi": "0.2",
+      "en": "0.2"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật màu hồng",
+    "en": "The object turns pink"
+   },
+   "a": {
+    "vi": "Blender không tìm thấy tệp ảnh. Chọn File › External Data › Find Missing Files.",
+    "en": "Blender cannot find the file. Use File › External Data › Find Missing Files."
+   }
+  },
+  {
+   "q": {
+    "vi": "Ảnh bị kéo giãn",
+    "en": "The image is stretched"
+   },
+   "a": {
+    "vi": "Unwrap lại lưới, và bấm Ctrl+A › Scale trước khi unwrap.",
+    "en": "Unwrap the mesh again, after applying Ctrl+A › Scale."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/input-texture-coordinate",
+  "shader-nodes/utilities-vector-mapping",
+  "shader-nodes/displacement-normal-map"
+ ]
+}

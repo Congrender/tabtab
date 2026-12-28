@@ -24,10 +24,12 @@ export interface GuideItem {
 }
 /** content/catalog/guides/<type>/<id>.json. Without "groups" the entry is explained; with them it is a deep dive. */
 export interface Guide {
-  /** Blender type used by scripts/blender/check-guides.py */
-  rna: string;
+  /** Blender type, operator or node group used by scripts/blender/check-guides.py; needed only with "groups" */
+  rna?: string;
   when: L10n[];
   start?: L10n;
+  /** the few settings to learn first, for entries without a deep dive */
+  keys?: { name: string; text: L10n }[];
   groups?: { title: L10n; items: GuideItem[] }[];
   recipes?: { title: L10n; rows: [string | L10n, L10n][]; note?: L10n }[];
   pitfalls: { q: L10n; a: L10n }[];
@@ -51,6 +53,7 @@ function check(key: string, g: Guide) {
     Object.values(v).forEach(walk);
   };
   walk(g);
+  if (!g.pitfalls?.length) fail("no pitfalls");
   for (const it of g.groups?.flatMap((x) => x.items) ?? [])
     (it.caps ?? []).forEach((_, i) => {
       if (!it.fig || !fs.existsSync(path.join(process.cwd(), "public", figSrc(it.fig, i)))) fail(`no picture ${i} for ${it.name}`);

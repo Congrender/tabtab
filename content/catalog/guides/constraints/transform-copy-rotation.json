@@ -1,0 +1,176 @@
+{
+ "rna": "CopyRotationConstraint",
+ "when": [
+  {
+   "vi": "Nhiều vật xoay cùng nhau: cánh quạt, bánh xe, ngón tay.",
+   "en": "Several things turn together: fans, wheels, fingers."
+  },
+  {
+   "vi": "Xoay ngược chiều hoặc xoay một phần theo vật khác.",
+   "en": "Turn the other way, or only part of the way."
+  }
+ ],
+ "start": {
+  "vi": "Thêm constraint, chọn Target, rồi giảm Influence nếu chỉ muốn xoay một phần.",
+  "en": "Add the constraint, pick the Target, then lower Influence for a partial turn."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chép trục nào",
+    "en": "Which axes"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật để lấy góc xoay.",
+      "en": "Where the rotation comes from."
+     }
+    },
+    {
+     "name": "Axis",
+     "prop": "use_x",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Chép riêng từng trục.",
+      "en": "Copies each axis separately."
+     },
+     "try": {
+      "vi": "Bánh xe chỉ cần một trục quay.",
+      "en": "A wheel needs just its spinning axis."
+     }
+    },
+    {
+     "name": "Invert",
+     "prop": "invert_x",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Xoay ngược chiều mục tiêu.",
+      "en": "Turns the opposite way."
+     },
+     "try": {
+      "vi": "Bật cho hai bánh răng ăn khớp.",
+      "en": "On for two gears that mesh."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Pha với góc riêng",
+    "en": "Mix with its own rotation"
+   },
+   "items": [
+    {
+     "name": "Mix",
+     "prop": "mix_mode",
+     "def": "Replace",
+     "text": {
+      "vi": "Replace bỏ góc riêng của object. Add và hai kiểu Original giữ lại rồi cộng thêm.",
+      "en": "Replace drops the object's own rotation. Add and the Original modes keep it and add to it."
+     },
+     "try": {
+      "vi": "After Original khi muốn tự xoay thêm bằng tay.",
+      "en": "After Original when you still want to turn it by hand."
+     },
+     "fig": "copyrot-mix",
+     "caps": [
+      {
+       "vi": "Replace",
+       "en": "Replace"
+      },
+      {
+       "vi": "Add",
+       "en": "Add"
+      }
+     ]
+    },
+    {
+     "name": "Influence",
+     "prop": "influence",
+     "def": "1.0",
+     "text": {
+      "vi": "Mức xoay theo.",
+      "en": "How far it follows."
+     },
+     "try": {
+      "vi": "0.3 đến 0.5 cho xương phụ quanh khớp.",
+      "en": "0.3 to 0.5 for helper bones around a joint."
+     },
+     "fig": "copyrot-influence",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bánh răng ăn khớp",
+    "en": "Meshing gears"
+   },
+   "rows": [
+    [
+     "Axis",
+     {
+      "vi": "trục quay",
+      "en": "the spinning axis"
+     }
+    ],
+    [
+     "Invert",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Order",
+     {
+      "vi": "Default",
+      "en": "Default"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Xoay loạn khi chỉ chép một trục",
+    "en": "Rotation goes wild with a single axis"
+   },
+   "a": {
+    "vi": "Góc Euler bị khóa trục. Đổi Order để trục cần chép đứng cuối, hoặc đổi Target/Owner sang Local Space.",
+    "en": "Euler angles are locking up. Change Order so the copied axis comes last, or set Target/Owner to Local Space."
+   }
+  }
+ ],
+ "related": [
+  "constraints/transform-copy-location",
+  "constraints/transform-copy-transforms",
+  "constraints/transform-transformation"
+ ]
+}

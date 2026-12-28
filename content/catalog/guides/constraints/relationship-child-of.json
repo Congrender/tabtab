@@ -1,0 +1,182 @@
+{
+ "rna": "ChildOfConstraint",
+ "when": [
+  {
+   "vi": "Nhân vật cầm rồi đặt đồ vật xuống: đổi cha theo thời gian.",
+   "en": "A character picks something up and puts it down: the parent changes over time."
+  },
+  {
+   "vi": "Muốn quan hệ cha con nhưng bỏ qua xoay hoặc tỉ lệ.",
+   "en": "You want parenting without rotation or scale."
+  }
+ ],
+ "start": {
+  "vi": "Thêm constraint, chọn Target, bấm Set Inverse nếu vật nhảy chỗ, rồi đặt keyframe cho Influence.",
+  "en": "Add the constraint, pick the Target, press Set Inverse if the object jumps, then keyframe Influence."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Theo cái gì",
+    "en": "What to follow"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật làm cha.",
+      "en": "The parent."
+     }
+    },
+    {
+     "name": "Location",
+     "prop": "use_location_x",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Đi theo vị trí, chọn riêng từng trục.",
+      "en": "Follows location, axis by axis."
+     }
+    },
+    {
+     "name": "Rotation",
+     "prop": "use_rotation_x",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Đi vòng theo khi cha xoay.",
+      "en": "Swings around when the parent turns."
+     },
+     "try": {
+      "vi": "Tắt để vật không xoay theo.",
+      "en": "Off to stop it turning."
+     },
+     "fig": "childof-rotation",
+     "caps": [
+      {
+       "vi": "Ban đầu",
+       "en": "At the start"
+      },
+      {
+       "vi": "Cha dời và xoay",
+       "en": "Parent moved and turned"
+      },
+      {
+       "vi": "Tắt Rotation",
+       "en": "Rotation off"
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "prop": "use_scale_x",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Lớn nhỏ theo cha.",
+      "en": "Grows and shrinks with the parent."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giữ chỗ và chuyển cha",
+    "en": "Staying put and switching"
+   },
+   "items": [
+    {
+     "name": "Set Inverse",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ghi lại vị trí lúc này để vật không nhảy khi gắn cha.",
+      "en": "Remembers the current place so the object does not jump."
+     },
+     "try": {
+      "vi": "Bấm ở đúng khung hình lúc tay chạm vào đồ vật.",
+      "en": "Press it on the frame where the hand touches the object."
+     }
+    },
+    {
+     "name": "Influence",
+     "prop": "influence",
+     "def": "1.0",
+     "text": {
+      "vi": "0 là thả ra, 1 là gắn chặt.",
+      "en": "0 lets go and 1 holds on."
+     },
+     "try": {
+      "vi": "Đặt hai keyframe sát nhau, kiểu Constant.",
+      "en": "Two keyframes next to each other, set to Constant."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cầm rồi đặt cốc",
+    "en": "Pick up a cup and put it down"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Khung 20",
+      "en": "Frame 20"
+     },
+     {
+      "vi": "Influence 0",
+      "en": "Influence 0"
+     }
+    ],
+    [
+     {
+      "vi": "Khung 21",
+      "en": "Frame 21"
+     },
+     {
+      "vi": "Influence 1, Set Inverse",
+      "en": "Influence 1, Set Inverse"
+     }
+    ],
+    [
+     {
+      "vi": "Khung 60",
+      "en": "Frame 60"
+     },
+     {
+      "vi": "Influence 0",
+      "en": "Influence 0"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Cốc nhảy về chỗ cũ khi thả",
+    "en": "The cup jumps back when released"
+   },
+   "a": {
+    "vi": "Trước khi về 0, bấm Object › Apply › Visual Transform rồi đặt keyframe vị trí.",
+    "en": "Before going back to 0, use Object › Apply › Visual Transform and keyframe the location."
+   }
+  }
+ ],
+ "related": [
+  "constraints/transform-copy-transforms",
+  "constraints/relationship-armature",
+  "constraints/relationship-pivot"
+ ]
+}

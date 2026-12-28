@@ -1,0 +1,168 @@
+{
+ "rna": "ShaderNodeValToRGB",
+ "when": [
+  {
+   "vi": "Đổi đen trắng của một texture thành màu bạn chọn.",
+   "en": "Turn the grays of a texture into the colors you choose."
+  },
+  {
+   "vi": "Tăng tương phản cho mặt nạ.",
+   "en": "Give a mask more contrast."
+  }
+ ],
+ "start": {
+  "vi": "Đặt sau Noise Texture, kéo hai điểm lại gần nhau để vân rõ, rồi bấm vào từng điểm để chọn màu.",
+  "en": "Put it after a Noise Texture, pull the two stops closer for a clear pattern, then click each stop to pick a color."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Các điểm màu",
+    "en": "The stops"
+   },
+   "items": [
+    {
+     "name": "Factor",
+     "prop": "Factor",
+     "def": "0.5",
+     "text": {
+      "vi": "Giá trị vào, từ 0 (trái) đến 1 (phải).",
+      "en": "The value coming in, from 0 on the left to 1 on the right."
+     }
+    },
+    {
+     "name": "Color Ramp",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Thêm điểm bằng dấu +, hoặc Ctrl và bấm chuột trái trên dải.",
+      "en": "Add stops with +, or Ctrl and left click on the ramp."
+     },
+     "try": {
+      "vi": "2 điểm cho mặt nạ, 3 đến 5 cho màu tự nhiên.",
+      "en": "2 stops for masks, 3 to 5 for natural color."
+     },
+     "fig": "ramp-stops",
+     "caps": [
+      {
+       "vi": "0 → 1",
+       "en": "0 → 1"
+      },
+      {
+       "vi": "0.4 → 0.6",
+       "en": "0.4 → 0.6"
+      },
+      {
+       "vi": "0.49 → 0.51",
+       "en": "0.49 → 0.51"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách nối màu",
+    "en": "Between the stops"
+   },
+   "items": [
+    {
+     "name": "Color Ramp › Interpolation",
+     "prop": "",
+     "def": "Linear",
+     "text": {
+      "vi": "Linear chuyển đều. Constant cắt thẳng thành mảng. Ease và B-Spline mềm hơn.",
+      "en": "Linear blends evenly. Constant gives hard areas. Ease and B-Spline are softer."
+     },
+     "try": {
+      "vi": "Constant cho kiểu hoạt hình.",
+      "en": "Constant for a cartoon look."
+     },
+     "fig": "ramp-colors",
+     "caps": [
+      {
+       "vi": "Linear",
+       "en": "Linear"
+      },
+      {
+       "vi": "Constant",
+       "en": "Constant"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Mặt nạ sắc nét",
+    "en": "Sharp mask"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Đen",
+      "en": "Black"
+     },
+     {
+      "vi": "0.49",
+      "en": "0.49"
+     }
+    ],
+    [
+     {
+      "vi": "Trắng",
+      "en": "White"
+     },
+     {
+      "vi": "0.51",
+      "en": "0.51"
+     }
+    ]
+   ]
+  },
+  {
+   "title": {
+    "vi": "Bóng kiểu hoạt hình",
+    "en": "Cartoon shading"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Trước đó",
+      "en": "Before it"
+     },
+     {
+      "vi": "Shader to RGB (EEVEE)",
+      "en": "Shader to RGB (EEVEE)"
+     }
+    ],
+    [
+     "Interpolation",
+     {
+      "vi": "Constant",
+      "en": "Constant"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Giá trị trên 1 bị cắt",
+    "en": "Values above 1 are cut"
+   },
+   "a": {
+    "vi": "Color Ramp chỉ đọc 0 đến 1. Dùng Map Range phía trước.",
+    "en": "Color Ramp only reads 0 to 1. Put a Map Range before it."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/utilities-math-map-range",
+  "shader-nodes/textures-noise",
+  "shader-nodes/color-shader-to-rgb"
+ ]
+}

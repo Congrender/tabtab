@@ -1,0 +1,143 @@
+{
+ "rna": "FunctionNodeAlignRotationToVector",
+ "when": [
+  {
+   "vi": "Cho vật đứng vuông góc với mặt, hướng theo đường cong, hoặc nhìn về một điểm.",
+   "en": "Make objects stand on a surface, follow a curve, or face a point."
+  }
+ ],
+ "start": {
+  "vi": "Nối Normal vào Vector, để Axis là Z, rồi nối Rotation sang Instance on Points.",
+  "en": "Plug Normal into Vector, keep Axis on Z, then link Rotation to Instance on Points."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Trục nào hướng đi đâu",
+    "en": "Which axis goes where"
+   },
+   "items": [
+    {
+     "name": "Vector",
+     "prop": "Vector",
+     "def": "0, 0, 1",
+     "text": {
+      "vi": "Hướng cần nhìn theo.",
+      "en": "The direction to face."
+     },
+     "try": {
+      "vi": "Normal cho cây cỏ, Curve Tangent cho xe trên đường.",
+      "en": "Normal for plants, Curve Tangent for cars on a road."
+     },
+     "fig": "align-normal",
+     "caps": [
+      {
+       "vi": "Không có",
+       "en": "Without"
+      },
+      {
+       "vi": "Vector = Normal",
+       "en": "Vector = Normal"
+      }
+     ]
+    },
+    {
+     "name": "Axis",
+     "prop": "axis",
+     "def": "Z",
+     "text": {
+      "vi": "Trục của vật sẽ quay về hướng đó.",
+      "en": "The object's axis that turns to that direction."
+     },
+     "try": {
+      "vi": "Z nếu vật đứng, X hoặc Y nếu vật có mũi hướng ngang.",
+      "en": "Z for upright things, X or Y for things that point forward."
+     }
+    },
+    {
+     "name": "Pivot Axis",
+     "prop": "pivot_axis",
+     "def": "Auto",
+     "text": {
+      "vi": "Chỉ cho xoay quanh một trục.",
+      "en": "Allows turning around one axis only."
+     }
+    },
+    {
+     "name": "Factor",
+     "prop": "Factor",
+     "def": "1.0",
+     "text": {
+      "vi": "0 là không xoay, 1 là xoay hẳn.",
+      "en": "0 does nothing and 1 aligns fully."
+     },
+     "try": {
+      "vi": "0.5 cho cây mọc nghiêng nhẹ trên dốc.",
+      "en": "0.5 for trees that lean a little on slopes."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cây trên dốc",
+    "en": "Trees on a slope"
+   },
+   "rows": [
+    [
+     "Vector",
+     {
+      "vi": "Normal",
+      "en": "Normal"
+     }
+    ],
+    [
+     "Factor",
+     {
+      "vi": "0.3",
+      "en": "0.3"
+     }
+    ],
+    [
+     {
+      "vi": "Thêm",
+      "en": "Plus"
+     },
+     {
+      "vi": "Rotate Rotation, Local, Z ngẫu nhiên",
+      "en": "Rotate Rotation, Local, random Z"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật nằm ngang",
+    "en": "Objects lie on their side"
+   },
+   "a": {
+    "vi": "Sai Axis, hoặc vật gốc chưa Apply Rotation.",
+    "en": "The Axis is wrong, or the source object's rotation wasn't applied."
+   }
+  },
+  {
+   "q": {
+    "vi": "Mọi vật quay cùng một kiểu quanh trục",
+    "en": "They all face the same way around the axis"
+   },
+   "a": {
+    "vi": "Thêm Rotate Rotation ở chế độ Local với góc Z ngẫu nhiên.",
+    "en": "Add Rotate Rotation in Local mode with a random Z angle."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/instances-instance-on-points",
+  "geometry-nodes/utilities-rotation-rotate-rotation",
+  "geometry-nodes/curve-read-curve-tangent"
+ ]
+}

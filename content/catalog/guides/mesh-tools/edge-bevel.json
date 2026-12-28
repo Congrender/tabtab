@@ -1,0 +1,203 @@
+{
+ "rna": "mesh.bevel",
+ "when": [
+  {
+   "vi": "Vát vài cạnh hoặc góc cụ thể ngay trên lưới.",
+   "en": "Bevel a few specific edges or corners right on the mesh."
+  },
+  {
+   "vi": "Cần sửa lại sau này thì dùng Bevel Modifier.",
+   "en": "If you may change it later, use the Bevel Modifier."
+  }
+ ],
+ "start": {
+  "vi": "Chọn cạnh, bấm Ctrl+B, kéo chuột, lăn chuột để thêm đoạn, bấm trái.",
+  "en": "Select edges, press Ctrl+B, move the mouse, scroll to add segments, click."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Độ rộng và độ tròn",
+    "en": "Width and roundness"
+   },
+   "items": [
+    {
+     "name": "Width",
+     "prop": "offset",
+     "def": "0 m",
+     "text": {
+      "vi": "Độ rộng của phần vát. Bấm A để chuyển chuột về chỉnh độ rộng.",
+      "en": "How wide the bevel is. Press A to make the mouse control the width."
+     },
+     "try": {
+      "vi": "1% đến 3% kích thước vật.",
+      "en": "1% to 3% of the object's size."
+     }
+    },
+    {
+     "name": "Segments",
+     "prop": "segments",
+     "def": "1",
+     "text": {
+      "vi": "Số đoạn chia. Lăn chuột, hoặc bấm S rồi kéo.",
+      "en": "The number of strips. Scroll, or press S and drag."
+     },
+     "try": {
+      "vi": "2 đến 3.",
+      "en": "2 to 3."
+     },
+     "fig": "bevel-segments",
+     "caps": [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "3",
+       "en": "3"
+      },
+      {
+       "vi": "8",
+       "en": "8"
+      }
+     ]
+    },
+    {
+     "name": "Profile Shape",
+     "prop": "profile",
+     "def": "0.5",
+     "text": {
+      "vi": "Độ cong của phần vát. Bấm P rồi kéo.",
+      "en": "The curve of the bevel. Press P and drag."
+     },
+     "try": {
+      "vi": "0.5 cho tròn, 1 để giữ góc vuông.",
+      "en": "0.5 for round, 1 to hold a square corner."
+     },
+     "fig": "bevel-shape",
+     "caps": [
+      {
+       "vi": "0.1",
+       "en": "0.1"
+      },
+      {
+       "vi": "0.25",
+       "en": "0.25"
+      },
+      {
+       "vi": "0.9",
+       "en": "0.9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Đỉnh và chỗ giao",
+    "en": "Points and corners"
+   },
+   "items": [
+    {
+     "name": "Affect",
+     "prop": "affect",
+     "def": "Edges",
+     "text": {
+      "vi": "Bấm V để chuyển sang vát đỉnh.",
+      "en": "Press V to bevel points instead."
+     },
+     "try": {
+      "vi": "Vertices để bo góc của mặt phẳng.",
+      "en": "Vertices to round the corners of a flat shape."
+     }
+    },
+    {
+     "name": "Clamp Overlap",
+     "prop": "clamp_overlap",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bấm C để chặn phần vát đè lên cạnh khác.",
+      "en": "Press C to stop the bevel from running into other edges."
+     },
+     "try": {
+      "vi": "Bật khi thấy mặt chồng nhau.",
+      "en": "On when faces overlap."
+     }
+    },
+    {
+     "name": "Loop Slide",
+     "prop": "loop_slide",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Cho phần vát trượt theo cạnh kề để giữ dáng.",
+      "en": "Lets the bevel slide along neighboring edges to keep the shape."
+     },
+     "try": {
+      "vi": "Tắt nếu bề rộng bị lệch.",
+      "en": "Off if the width comes out uneven."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bo góc hình phẳng",
+    "en": "Round the corners of a flat shape"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Phím",
+      "en": "Keys"
+     },
+     {
+      "vi": "Shift+Ctrl+B",
+      "en": "Shift+Ctrl+B"
+     }
+    ],
+    [
+     "Segments",
+     {
+      "vi": "6",
+      "en": "6"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Phần vát rộng hẹp khác nhau theo hướng",
+    "en": "The bevel is wider in one direction"
+   },
+   "a": {
+    "vi": "Áp Scale trong Object Mode bằng Ctrl+A.",
+    "en": "Apply Scale in Object Mode with Ctrl+A."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vát không được bao nhiêu thì dừng",
+    "en": "The bevel stops too early"
+   },
+   "a": {
+    "vi": "Clamp Overlap đang bật, hoặc có đỉnh trùng. Tắt nó hoặc bấm M › By Distance.",
+    "en": "Clamp Overlap is on or there are doubles. Turn it off or press M › By Distance."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-bevel",
+  "mesh-tools/vertex-bevel-vertices",
+  "mesh-tools/edge-edge-data"
+ ]
+}

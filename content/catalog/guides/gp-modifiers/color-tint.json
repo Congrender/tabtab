@@ -1,0 +1,139 @@
+{
+ "rna": "GreasePencilTintModifier",
+ "when": [
+  {
+   "vi": "Đổi màu cả bản vẽ theo cảnh: ban đêm, nháy đỏ khi bị thương.",
+   "en": "Recolor a whole drawing for a scene: night, a red flash."
+  },
+  {
+   "vi": "Chuyển màu theo khoảng cách tới một vật.",
+   "en": "Blend a color by the distance to an object."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier, chọn Color, rồi kéo Strength.",
+  "en": "Add the modifier, pick a Color, then drag Strength."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Màu và mức nhuộm",
+    "en": "Color and amount"
+   },
+   "items": [
+    {
+     "name": "Strength",
+     "prop": "factor",
+     "def": "0.5",
+     "text": {
+      "vi": "0 giữ màu gốc, 1 thay hẳn. Vượt 1 thì phủ mạnh cả vùng trong suốt.",
+      "en": "0 keeps the original and 1 replaces it. Above 1 it also covers faint areas."
+     },
+     "try": {
+      "vi": "0.3 cho ánh đêm nhẹ.",
+      "en": "0.3 for a gentle night look."
+     },
+     "fig": "gptint-factor",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Color",
+     "prop": "color",
+     "def": "1.0",
+     "text": {
+      "vi": "Màu dùng khi Tint Type là Uniform. Mặc định là trắng.",
+      "en": "The color used with Uniform. White by default."
+     }
+    },
+    {
+     "name": "Mode",
+     "prop": "color_mode",
+     "def": "Stroke & Fill",
+     "text": {
+      "vi": "Nhuộm nét, vùng tô, hoặc cả hai.",
+      "en": "Tints strokes, fills or both."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Nhuộm theo vùng",
+    "en": "Tint by area"
+   },
+   "items": [
+    {
+     "name": "Tint Type",
+     "prop": "tint_mode",
+     "def": "Uniform",
+     "text": {
+      "vi": "Uniform một màu đều. Gradient chuyển màu quanh một object.",
+      "en": "Uniform is one color. Gradient blends around an object."
+     }
+    },
+    {
+     "name": "Radius",
+     "prop": "radius",
+     "def": "1.0",
+     "text": {
+      "vi": "Khoảng cách chuyển màu tính từ object, khi dùng Gradient.",
+      "en": "How far the gradient reaches from the object."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cảnh đêm",
+    "en": "Night scene"
+   },
+   "rows": [
+    [
+     "Color",
+     {
+      "vi": "xanh dương đậm",
+      "en": "dark blue"
+     }
+    ],
+    [
+     "Strength",
+     {
+      "vi": "0.4",
+      "en": "0.4"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Màu không hiện trong viewport",
+    "en": "The color does not show"
+   },
+   "a": {
+    "vi": "Bật Use Lights hoặc kiểm tra kiểu hiển thị. Material Preview và Rendered hiện đúng màu.",
+    "en": "Check the shading mode. Material Preview and Rendered show the right color."
+   }
+  }
+ ],
+ "related": [
+  "gp-modifiers/color-hue-saturation",
+  "gp-modifiers/color-opacity"
+ ]
+}

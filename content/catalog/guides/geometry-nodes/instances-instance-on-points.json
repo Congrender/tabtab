@@ -1,0 +1,181 @@
+{
+ "rna": "GeometryNodeInstanceOnPoints",
+ "when": [
+  {
+   "vi": "Đặt một vật lên hàng nghìn điểm mà máy vẫn nhẹ, vì mọi bản sao dùng chung một lưới.",
+   "en": "Put an object on thousands of points and stay fast, because every copy shares one mesh."
+  }
+ ],
+ "start": {
+  "vi": "Nối điểm vào Points và vật cần rải vào Instance. Vật lấy từ Object Info với As Instance bật.",
+  "en": "Plug points into Points and the object into Instance. Get the object from Object Info with As Instance on."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đặt cái gì",
+    "en": "What to place"
+   },
+   "items": [
+    {
+     "name": "Instance",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật được đặt lên mỗi điểm.",
+      "en": "The thing placed on every point."
+     },
+     "fig": "instanceon-instance",
+     "caps": [
+      {
+       "vi": "Điểm",
+       "en": "Points"
+      },
+      {
+       "vi": "Có Instance",
+       "en": "With an instance"
+      }
+     ]
+    },
+    {
+     "name": "Pick Instance",
+     "prop": "Pick Instance",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bật thì mỗi điểm lấy một vật trong nhóm, thay vì cả nhóm.",
+      "en": "When on, each point takes one item from the set instead of the whole set."
+     },
+     "try": {
+      "vi": "Bật khi dùng Collection Info với Separate Children.",
+      "en": "Turn it on with Collection Info and Separate Children."
+     }
+    },
+    {
+     "name": "Instance Index",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chọn vật thứ mấy. Để trống thì lần lượt theo số thứ tự điểm.",
+      "en": "Which item to use. Left empty it goes in order of the point index."
+     },
+     "try": {
+      "vi": "Random Value kiểu Integer.",
+      "en": "A Random Value set to Integer."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hướng và cỡ",
+    "en": "Direction and size"
+   },
+   "items": [
+    {
+     "name": "Rotation",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Góc xoay từng bản. Rải trên mặt cong thì nối Rotation của Distribute Points on Faces.",
+      "en": "Rotation of each copy. On curved surfaces plug in Rotation from Distribute Points on Faces."
+     }
+    },
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "1.0",
+     "text": {
+      "vi": "Cỡ từng bản.",
+      "en": "Size of each copy."
+     },
+     "try": {
+      "vi": "Random Value từ 0.7 đến 1.3 cho tự nhiên.",
+      "en": "A Random Value from 0.7 to 1.3 looks natural."
+     },
+     "fig": "instanceon-random",
+     "caps": [
+      {
+       "vi": "Đều nhau",
+       "en": "All the same"
+      },
+      {
+       "vi": "Xoay và cỡ ngẫu nhiên",
+       "en": "Random rotation and scale"
+      }
+     ]
+    },
+    {
+     "name": "Selection",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ đặt lên những điểm được chọn.",
+      "en": "Places copies on the selected points only."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Rừng nhiều loại cây",
+    "en": "Forest with several trees"
+   },
+   "rows": [
+    [
+     "Collection Info",
+     {
+      "vi": "Separate Children, Reset Children",
+      "en": "Separate Children, Reset Children"
+     }
+    ],
+    [
+     "Pick Instance",
+     {
+      "vi": "bật",
+      "en": "on"
+     }
+    ],
+    [
+     "Scale",
+     {
+      "vi": "Random Value 0.7 – 1.3",
+      "en": "Random Value 0.7 – 1.3"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật nằm lệch hoặc xoay sai",
+    "en": "Copies sit off the point or face the wrong way"
+   },
+   "a": {
+    "vi": "Gốc tọa độ của vật gốc chưa đặt ở đáy, hoặc chưa Apply Rotation & Scale.",
+    "en": "The source object's origin isn't at its base, or its rotation and scale weren't applied."
+   }
+  },
+  {
+   "q": {
+    "vi": "Set Position không có tác dụng lên từng đỉnh",
+    "en": "Set Position doesn't move single vertices"
+   },
+   "a": {
+    "vi": "Instance chưa phải lưới thật. Thêm Realize Instances trước.",
+    "en": "Instances are not real mesh yet. Add Realize Instances first."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/point-distribute-points-on-faces",
+  "geometry-nodes/instances-realize-instances",
+  "geometry-nodes/input-scene-collection-info",
+  "geometry-nodes/utilities-random-value"
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "rna": "ShaderNodeBsdfGlass",
+ "when": [
+  {
+   "vi": "Kính, nước, đá quý, khi bạn muốn một node đơn giản thay cho Principled BSDF.",
+   "en": "Glass, water and gems when you want one simple node instead of Principled BSDF."
+  }
+ ],
+ "start": {
+  "vi": "Nối BSDF vào Surface của Material Output, giữ IOR 1.45 đến 1.5, rồi tăng nhẹ Roughness nếu muốn kính mờ.",
+  "en": "Plug BSDF into the Surface of Material Output, keep IOR near 1.45 to 1.5, and raise Roughness a little for frosted glass."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Màu và độ mờ",
+    "en": "Color and frosting"
+   },
+   "items": [
+    {
+     "name": "Color",
+     "prop": "Color",
+     "def": "1.0",
+     "text": {
+      "vi": "Màu ánh sáng khi đi qua. Mặc định là trắng, tức là trong suốt.",
+      "en": "The color light takes as it passes. White by default, which is clear."
+     },
+     "try": {
+      "vi": "Màu rất nhạt, vì màu đậm làm kính đen lại.",
+      "en": "Very pale colors. Strong ones turn the glass dark."
+     },
+     "fig": "glass-color",
+     "caps": [
+      {
+       "vi": "Trắng",
+       "en": "White"
+      },
+      {
+       "vi": "Xanh nhạt",
+       "en": "Pale green"
+      },
+      {
+       "vi": "Xanh đậm",
+       "en": "Deep green"
+      }
+     ]
+    },
+    {
+     "name": "Roughness",
+     "prop": "Roughness",
+     "def": "0.0",
+     "text": {
+      "vi": "0 trong vắt, cao thì mờ như kính phòng tắm.",
+      "en": "0 is perfectly clear, higher is frosted."
+     },
+     "try": {
+      "vi": "0.1 đến 0.3 cho kính mờ.",
+      "en": "0.1 to 0.3 for frosted glass."
+     },
+     "fig": "glass-roughness",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.15",
+       "en": "0.15"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Bẻ cong ánh sáng",
+    "en": "Bending light"
+   },
+   "items": [
+    {
+     "name": "IOR",
+     "prop": "IOR",
+     "def": "1.5",
+     "text": {
+      "vi": "Chiết suất: hình phía sau bị bẻ cong bao nhiêu.",
+      "en": "Index of refraction: how much it bends what is behind it."
+     },
+     "try": {
+      "vi": "Nước 1.33, kính 1.5, kim cương 2.42.",
+      "en": "Water 1.33, glass 1.5, diamond 2.42."
+     },
+     "fig": "glass-ior",
+     "caps": [
+      {
+       "vi": "1.05",
+       "en": "1.05"
+      },
+      {
+       "vi": "1.33",
+       "en": "1.33"
+      },
+      {
+       "vi": "2.4",
+       "en": "2.4"
+      }
+     ]
+    },
+    {
+     "name": "Thickness",
+     "prop": "Thin Film Thickness",
+     "def": "0.0",
+     "text": {
+      "vi": "Lớp màng mỏng tạo màu cầu vồng, đơn vị nm.",
+      "en": "A thin film that gives rainbow colors, in nm."
+     },
+     "try": {
+      "vi": "300 đến 600 cho bong bóng xà phòng.",
+      "en": "300 to 600 for soap bubbles."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cốc nước",
+    "en": "Glass of water"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Kính",
+      "en": "Glass"
+     },
+     {
+      "vi": "IOR 1.5",
+      "en": "IOR 1.5"
+     }
+    ],
+    [
+     {
+      "vi": "Nước",
+      "en": "Water"
+     },
+     {
+      "vi": "IOR 1.33",
+      "en": "IOR 1.33"
+     }
+    ],
+    [
+     {
+      "vi": "Mô hình",
+      "en": "Model"
+     },
+     {
+      "vi": "thành cốc có độ dày",
+      "en": "the glass has real thickness"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Kính đen sì",
+    "en": "The glass is black"
+   },
+   "a": {
+    "vi": "Tăng Light Paths › Max Bounces › Transmission, và cho cảnh có nền hoặc HDRI để kính phản chiếu.",
+    "en": "Raise Light Paths › Max Bounces › Transmission, and give the scene a background or HDRI to reflect."
+   }
+  },
+  {
+   "q": {
+    "vi": "Bóng của kính quá đậm",
+    "en": "The shadow is too dark"
+   },
+   "a": {
+    "vi": "Bật Caustics, hoặc pha Transparent BSDF bằng Light Path › Is Shadow Ray.",
+    "en": "Turn on caustics, or mix in Transparent BSDF with Light Path › Is Shadow Ray."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-principled",
+  "shader-nodes/shader-refraction",
+  "shader-nodes/shader-transparent"
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "rna": "CurveModifier",
+ "when": [
+  {
+   "vi": "Uốn vật dài theo đường cong: xích, đường ray, chữ chạy vòng.",
+   "en": "Bend a long object along a curve: chains, rails, text on a path."
+  },
+  {
+   "vi": "Kết hợp với Array để có xe tăng, băng chuyền.",
+   "en": "Combine it with Array for tank tracks and conveyor belts."
+  }
+ ],
+ "start": {
+  "vi": "Đặt Origin của lưới và của đường cong cùng một chỗ, thêm modifier rồi chọn đường cong ở Curve Object.",
+  "en": "Put the Origins of the mesh and the curve in the same place, add the modifier and pick the curve in Curve Object."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Uốn theo đường",
+    "en": "Following the path"
+   },
+   "items": [
+    {
+     "name": "Curve Object",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Đường cong để uốn theo.",
+      "en": "The curve to follow."
+     },
+     "try": {
+      "vi": "Bezier hoặc Path đều được.",
+      "en": "Bezier and Path both work."
+     },
+     "fig": "curve-segments",
+     "caps": [
+      {
+       "vi": "Vật gốc",
+       "en": "The original"
+      },
+      {
+       "vi": "Ít vòng cạnh",
+       "en": "Few edge loops"
+      },
+      {
+       "vi": "Nhiều vòng cạnh",
+       "en": "Many edge loops"
+      }
+     ]
+    },
+    {
+     "name": "Deformation Axis",
+     "prop": "deform_axis",
+     "def": "X",
+     "text": {
+      "vi": "Trục dài của vật, sẽ chạy dọc theo đường cong.",
+      "en": "The long axis of the object, which will run along the curve."
+     },
+     "try": {
+      "vi": "X nếu vật nằm ngang theo X.",
+      "en": "X if the object lies along X."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Dây xích",
+    "en": "Chain"
+   },
+   "rows": [
+    [
+     "Array",
+     {
+      "vi": "Relative, đủ dài bằng đường cong",
+      "en": "Relative, as long as the curve"
+     }
+    ],
+    [
+     "Curve",
+     {
+      "vi": "đặt dưới Array",
+      "en": "below Array"
+     }
+    ],
+    [
+     {
+      "vi": "Chuyển động",
+      "en": "Animation"
+     },
+     {
+      "vi": "dời vật theo trục X",
+      "en": "move the object along X"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật bị gãy khúc",
+    "en": "The object bends in straight pieces"
+   },
+   "a": {
+    "vi": "Lưới có quá ít đoạn dọc chiều dài. Thêm Loop Cut hoặc Subdivision Surface.",
+    "en": "The mesh has too few segments along its length. Add loop cuts or Subdivision Surface."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vật bay xa khỏi đường cong",
+    "en": "The object flies away from the curve"
+   },
+   "a": {
+    "vi": "Origin của hai object lệch nhau. Đưa cả hai về cùng vị trí và áp Scale.",
+    "en": "The two Origins are apart. Move them to the same place and apply Scale."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-array",
+  "modifiers/generate-curve-to-tube",
+  "modifiers/deform-simple-deform"
+ ]
+}

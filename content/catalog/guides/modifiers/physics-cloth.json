@@ -1,0 +1,192 @@
+{
+ "rna": "ClothSettings",
+ "when": [
+  {
+   "vi": "Khăn phủ, rèm, cờ, quần áo rủ tự nhiên.",
+   "en": "Tablecloths, curtains, flags and clothes that hang naturally."
+  },
+  {
+   "vi": "Gối, bóng bay, nệm phồng nhờ Pressure.",
+   "en": "Cushions, balloons and mattresses inflated with Pressure."
+  }
+ ],
+ "start": {
+  "vi": "Chia mặt vải thật nhiều, bật Cloth ở tab Physics, bật Collision cho vật bên dưới, rồi bấm Play từ frame 1.",
+  "en": "Subdivide the cloth well, turn on Cloth in the Physics tab, turn on Collision for the object below, then play from frame 1."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chất vải",
+    "en": "Fabric"
+   },
+   "items": [
+    {
+     "name": "Quality Steps",
+     "prop": "quality",
+     "def": "5",
+     "text": {
+      "vi": "Số lần tính mỗi frame. Cao hơn thì vải ổn định và ít lọt qua vật.",
+      "en": "Calculations per frame. More steps are steadier and pass through objects less."
+     },
+     "try": {
+      "vi": "5 để thử, 10 đến 15 cho bản cuối.",
+      "en": "5 for tests, 10 to 15 for the final result."
+     }
+    },
+    {
+     "name": "Vertex Mass",
+     "prop": "mass",
+     "def": "0.3 kg",
+     "text": {
+      "vi": "Độ nặng của vải.",
+      "en": "How heavy the fabric is."
+     },
+     "try": {
+      "vi": "0.15 cho lụa, 1 cho vải bò.",
+      "en": "0.15 for silk, 1 for denim."
+     }
+    },
+    {
+     "name": "Bending",
+     "prop": "bending_stiffness",
+     "def": "0.5",
+     "text": {
+      "vi": "Độ khó gập. Thấp thì nhiều nếp nhỏ, cao thì nếp to và cứng.",
+      "en": "How hard it is to fold. Low gives many small folds, high gives a few large stiff ones."
+     },
+     "try": {
+      "vi": "0.05 cho lụa, 10 cho vải bò, 150 cho da.",
+      "en": "0.05 for silk, 10 for denim, 150 for leather."
+     },
+     "fig": "cloth-bending",
+     "caps": [
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "60",
+       "en": "60"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giữ và va chạm",
+    "en": "Holding and colliding"
+   },
+   "items": [
+    {
+     "name": "Pin Group",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Nhóm đỉnh đứng yên, giữ vải khỏi rơi.",
+      "en": "A group of points that stay in place and hold the cloth."
+     },
+     "try": {
+      "vi": "Hai góc trên của lá cờ, hàng móc của rèm.",
+      "en": "Two corners of a flag, the hooks of a curtain."
+     },
+     "fig": "cloth-pin",
+     "caps": [
+      {
+       "vi": "Không ghim: vải rơi",
+       "en": "Not pinned: it falls"
+      },
+      {
+       "vi": "Ghim ba điểm",
+       "en": "Pinned at three points"
+      }
+     ]
+    },
+    {
+     "name": "Self Collisions",
+     "prop": "",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giữ vải không xuyên qua chính nó.",
+      "en": "Stops the cloth from passing through itself."
+     },
+     "try": {
+      "vi": "Bật khi có nhiều nếp chồng nhau.",
+      "en": "On when folds pile up."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Khăn trải bàn",
+    "en": "Tablecloth"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Lưới",
+      "en": "Mesh"
+     },
+     {
+      "vi": "80 x 80 trở lên",
+      "en": "80 x 80 or more"
+     }
+    ],
+    [
+     {
+      "vi": "Bàn",
+      "en": "Table"
+     },
+     {
+      "vi": "Collision, Thickness Outer 0.005 m",
+      "en": "Collision, Thickness Outer 0.005 m"
+     }
+    ],
+    [
+     {
+      "vi": "Sau đó",
+      "en": "Then"
+     },
+     {
+      "vi": "Solidify và Subdivision Surface bên dưới Cloth",
+      "en": "Solidify and Subdivision Surface below Cloth"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vải lọt qua vật",
+    "en": "The cloth falls through the object"
+   },
+   "a": {
+    "vi": "Tăng Quality Steps và Collision Quality, tăng Thickness Outer, và kiểm tra tỉ lệ thật của cảnh.",
+    "en": "Raise Quality Steps and Collision Quality, raise Thickness Outer, and check the real scale of the scene."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vải cứng như giấy",
+    "en": "The cloth is stiff like paper"
+   },
+   "a": {
+    "vi": "Lưới quá thưa. Chia nhỏ thêm trước khi mô phỏng.",
+    "en": "The mesh is too coarse. Subdivide it before simulating."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/physics-collision",
+  "modifiers/physics-soft-body",
+  "modifiers/generate-solidify"
+ ]
+}

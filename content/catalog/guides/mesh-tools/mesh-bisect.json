@@ -1,0 +1,162 @@
+{
+ "rna": "mesh.bisect",
+ "when": [
+  {
+   "vi": "Cắt cả lưới bằng một mặt phẳng: xem bên trong, bỏ nửa dưới, chia mảnh.",
+   "en": "Cut a whole mesh with a flat plane: look inside, remove the lower half, split it."
+  }
+ ],
+ "start": {
+  "vi": "Chọn tất cả bằng A, chọn Mesh › Bisect, kéo một đường ngang qua vật, rồi chỉnh trong Adjust Last Operation.",
+  "en": "Select all with A, choose Mesh › Bisect, drag a line across the object, then adjust it in Adjust Last Operation."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Bỏ và lấp",
+    "en": "Remove and fill"
+   },
+   "items": [
+    {
+     "name": "Clear Outer",
+     "prop": "clear_outer",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Xóa phần nằm phía trước mặt cắt. Clear Inner xóa phía còn lại.",
+      "en": "Deletes what is in front of the plane. Clear Inner deletes the other side."
+     },
+     "try": {
+      "vi": "Bật một trong hai để lấy nửa vật.",
+      "en": "Turn on one of them to keep half."
+     }
+    },
+    {
+     "name": "Fill",
+     "prop": "use_fill",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bịt chỗ cắt bằng mặt mới.",
+      "en": "Closes the cut with a new face."
+     },
+     "try": {
+      "vi": "Bật khi vật phải đặc ruột.",
+      "en": "On when the object should look solid."
+     },
+     "fig": "bisect-fill",
+     "caps": [
+      {
+       "vi": "Chỉ cắt",
+       "en": "Cut only"
+      },
+      {
+       "vi": "Clear Outer",
+       "en": "Clear Outer"
+      },
+      {
+       "vi": "Thêm Fill",
+       "en": "With Fill"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Vị trí mặt cắt",
+    "en": "Where the plane is"
+   },
+   "items": [
+    {
+     "name": "Plane Point",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Điểm mà mặt cắt đi qua.",
+      "en": "The point the plane goes through."
+     },
+     "try": {
+      "vi": "Nhập số để cắt đúng độ cao.",
+      "en": "Type numbers to cut at an exact height."
+     }
+    },
+    {
+     "name": "Plane Normal",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Hướng của mặt cắt.",
+      "en": "The direction of the plane."
+     },
+     "try": {
+      "vi": "0, 0, 1 để cắt nằm ngang.",
+      "en": "0, 0, 1 for a level cut."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cắt bỏ đáy vật quét",
+    "en": "Trim the bottom of a scan"
+   },
+   "rows": [
+    [
+     "Plane Normal",
+     {
+      "vi": "0, 0, 1",
+      "en": "0, 0, 1"
+     }
+    ],
+    [
+     "Clear Inner",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Fill",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không cắt được gì",
+    "en": "Nothing is cut"
+   },
+   "a": {
+    "vi": "Bisect chỉ cắt phần đang chọn. Bấm A trước.",
+    "en": "Bisect only cuts what is selected. Press A first."
+   }
+  },
+  {
+   "q": {
+    "vi": "Chỗ lấp là một mặt lớn nhiều cạnh",
+    "en": "The filled part is one large n-gon"
+   },
+   "a": {
+    "vi": "Bình thường với vật tĩnh. Cần lưới đẹp thì xóa mặt đó và dùng Grid Fill.",
+    "en": "That is fine for static objects. For a clean mesh, delete it and use Grid Fill."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/mesh-knife-topology-tool",
+  "modifiers/generate-booleans",
+  "modifiers/generate-mirror"
+ ]
+}

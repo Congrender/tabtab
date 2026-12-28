@@ -1,0 +1,153 @@
+{
+ "rna": "ShaderNodeMapping",
+ "when": [
+  {
+   "vi": "Dời, xoay, phóng texture trên bề mặt.",
+   "en": "Move, turn or resize a texture on a surface."
+  }
+ ],
+ "start": {
+  "vi": "Bấm vào node texture rồi bấm Ctrl+T (add-on Node Wrangler) để tự thêm Mapping và Texture Coordinate.",
+  "en": "Select the texture node and press Ctrl+T (Node Wrangler add-on) to add Mapping and Texture Coordinate."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chỉnh tọa độ",
+    "en": "Changing the coordinates"
+   },
+   "items": [
+    {
+     "name": "Location",
+     "prop": "Location",
+     "def": "0.0",
+     "text": {
+      "vi": "Dời texture. Đặt keyframe để texture trôi.",
+      "en": "Moves the texture. Keyframe it to make it slide."
+     }
+    },
+    {
+     "name": "Rotation",
+     "prop": "Rotation",
+     "def": "0.0",
+     "text": {
+      "vi": "Xoay texture. Với UV chỉ cần Z.",
+      "en": "Turns it. With UVs you only need Z."
+     },
+     "try": {
+      "vi": "90 độ để đổi chiều vân gỗ.",
+      "en": "90 degrees to turn wood grain."
+     },
+     "fig": "mapping-rotation",
+     "caps": [
+      {
+       "vi": "0°",
+       "en": "0°"
+      },
+      {
+       "vi": "30°",
+       "en": "30°"
+      },
+      {
+       "vi": "90°",
+       "en": "90°"
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "1.0",
+     "text": {
+      "vi": "Số lớn thì texture nhỏ lại và lặp nhiều hơn.",
+      "en": "Higher numbers make the texture smaller and repeat more."
+     },
+     "try": {
+      "vi": "Ba trục bằng nhau, trừ khi muốn kéo giãn.",
+      "en": "Keep all axes equal unless you want stretching."
+     },
+     "fig": "mapping-scale",
+     "caps": [
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "2",
+       "en": "2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách tính",
+    "en": "Type"
+   },
+   "items": [
+    {
+     "name": "Vector Type",
+     "prop": "vector_type",
+     "def": "Point",
+     "text": {
+      "vi": "Point sửa tọa độ. Texture sửa chính texture nên Scale lớn làm vân to ra.",
+      "en": "Point changes the coordinates. Texture changes the texture itself, so a higher Scale makes it bigger."
+     },
+     "try": {
+      "vi": "Giữ Point.",
+      "en": "Keep Point."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Vân gỗ kéo dài",
+    "en": "Stretched wood grain"
+   },
+   "rows": [
+    [
+     "Scale",
+     {
+      "vi": "1, 1, 0.1",
+      "en": "1, 1, 0.1"
+     }
+    ],
+    [
+     {
+      "vi": "Tọa độ",
+      "en": "Coordinates"
+     },
+     {
+      "vi": "Object",
+      "en": "Object"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Chỉnh Scale mà texture chạy khỏi chỗ",
+    "en": "The texture moves when you change Scale"
+   },
+   "a": {
+    "vi": "Phép phóng tính từ gốc tọa độ. Dùng Object hoặc bù bằng Location.",
+    "en": "Scaling happens around the origin of the coordinates. Use Object coordinates or fix it with Location."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/input-texture-coordinate",
+  "shader-nodes/textures-image",
+  "shader-nodes/utilities-vector-vector-rotate"
+ ]
+}

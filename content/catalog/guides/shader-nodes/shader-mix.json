@@ -1,0 +1,155 @@
+{
+ "rna": "ShaderNodeMixShader",
+ "when": [
+  {
+   "vi": "Hai vật liệu trên một vật: sơn tróc lộ kim loại, tuyết phủ trên đá.",
+   "en": "Two materials on one object: paint chipped to metal, snow on rock."
+  },
+  {
+   "vi": "Pha trong suốt với bất kỳ shader nào bằng một mặt nạ.",
+   "en": "Blend transparency with any shader using a mask."
+  }
+ ],
+ "start": {
+  "vi": "Nối hai shader vào hai ổ Shader, rồi đưa một ảnh đen trắng vào Factor.",
+  "en": "Plug two shaders into the Shader sockets, then a black and white image into Factor."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Pha bao nhiêu",
+    "en": "How much of each"
+   },
+   "items": [
+    {
+     "name": "Factor",
+     "prop": "Factor",
+     "def": "0.5",
+     "text": {
+      "vi": "0 chỉ có shader trên, 1 chỉ có shader dưới.",
+      "en": "0 shows only the upper shader and 1 only the lower."
+     },
+     "try": {
+      "vi": "Nối mặt nạ thay vì để số cố định.",
+      "en": "Plug in a mask rather than a fixed number."
+     },
+     "fig": "mixshader-mask",
+     "caps": [
+      {
+       "vi": "Factor 0.5",
+       "en": "Factor 0.5"
+      },
+      {
+       "vi": "Factor là Noise qua Color Ramp",
+       "en": "Factor from Noise and Color Ramp"
+      }
+     ]
+    },
+    {
+     "name": "Shader",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ổ trên là shader khi Factor bằng 0, ổ dưới là khi bằng 1.",
+      "en": "The upper socket is used at 0 and the lower at 1."
+     },
+     "fig": "mixshader-factor",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Sơn tróc",
+    "en": "Chipped paint"
+   },
+   "rows": [
+    [
+     "Shader 1",
+     {
+      "vi": "sơn",
+      "en": "paint"
+     }
+    ],
+    [
+     "Shader 2",
+     {
+      "vi": "kim loại",
+      "en": "metal"
+     }
+    ],
+    [
+     "Factor",
+     {
+      "vi": "Noise Texture → Color Ramp",
+      "en": "Noise Texture → Color Ramp"
+     }
+    ]
+   ]
+  },
+  {
+   "title": {
+    "vi": "Lớp bóng ở rìa",
+    "en": "Shiny edges"
+   },
+   "rows": [
+    [
+     "Factor",
+     {
+      "vi": "Layer Weight › Fresnel",
+      "en": "Layer Weight › Fresnel"
+     }
+    ],
+    [
+     "Shader 2",
+     {
+      "vi": "Glossy BSDF",
+      "en": "Glossy BSDF"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Hai vật liệu bị lộn chỗ",
+    "en": "The two materials are swapped"
+   },
+   "a": {
+    "vi": "Đảo mặt nạ bằng Invert Color hoặc đổi hai dây.",
+    "en": "Invert the mask with Invert Color, or swap the two links."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vùng chuyển bị mờ đục",
+    "en": "The border is muddy"
+   },
+   "a": {
+    "vi": "Kéo hai điểm của Color Ramp lại gần nhau để mặt nạ rõ.",
+    "en": "Move the Color Ramp stops closer for a crisper mask."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-add",
+  "shader-nodes/color-color-ramp",
+  "shader-nodes/input-layer-weight"
+ ]
+}

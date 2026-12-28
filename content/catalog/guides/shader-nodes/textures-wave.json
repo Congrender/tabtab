@@ -1,0 +1,197 @@
+{
+ "rna": "ShaderNodeTexWave",
+ "when": [
+  {
+   "vi": "Vân gỗ, đá hoa, sọc vải, vòng tròn lan.",
+   "en": "Wood grain, marble, striped cloth, ripples."
+  }
+ ],
+ "start": {
+  "vi": "Tăng Distortion lên 4, Detail lên 3, rồi nối qua Color Ramp hai màu gỗ.",
+  "en": "Raise Distortion to 4 and Detail to 3, then plug it through a Color Ramp with two wood colors."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Dạng sóng",
+    "en": "The wave"
+   },
+   "items": [
+    {
+     "name": "Wave Type",
+     "prop": "wave_type",
+     "def": "Bands",
+     "text": {
+      "vi": "Bands là sọc. Rings là vòng.",
+      "en": "Bands makes stripes and Rings makes circles."
+     },
+     "try": {
+      "vi": "Rings cho mặt cắt gỗ.",
+      "en": "Rings for sawn wood."
+     },
+     "fig": "wave-type",
+     "caps": [
+      {
+       "vi": "Bands",
+       "en": "Bands"
+      },
+      {
+       "vi": "Rings",
+       "en": "Rings"
+      }
+     ]
+    },
+    {
+     "name": "Wave Profile",
+     "prop": "wave_profile",
+     "def": "Sine",
+     "text": {
+      "vi": "Sine mềm. Saw một bên gắt. Triangle đều hai bên.",
+      "en": "Sine is soft. Saw has one hard side. Triangle is even."
+     },
+     "try": {
+      "vi": "Saw cho vân gỗ.",
+      "en": "Saw for wood grain."
+     },
+     "fig": "wave-profile",
+     "caps": [
+      {
+       "vi": "Sine",
+       "en": "Sine"
+      },
+      {
+       "vi": "Saw",
+       "en": "Saw"
+      },
+      {
+       "vi": "Triangle",
+       "en": "Triangle"
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "5.0",
+     "text": {
+      "vi": "Số lớn thì sọc hẹp.",
+      "en": "Higher numbers make narrower stripes."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Làm méo",
+    "en": "Distorting"
+   },
+   "items": [
+    {
+     "name": "Distortion",
+     "prop": "Distortion",
+     "def": "0.0",
+     "text": {
+      "vi": "Mức uốn éo.",
+      "en": "How much the stripes bend."
+     },
+     "try": {
+      "vi": "2 đến 6 cho gỗ, 10 trở lên cho đá hoa.",
+      "en": "2 to 6 for wood, 10 and up for marble."
+     },
+     "fig": "wave-distortion",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "4",
+       "en": "4"
+      },
+      {
+       "vi": "15",
+       "en": "15"
+      }
+     ]
+    },
+    {
+     "name": "Detail",
+     "prop": "Detail",
+     "def": "2.0",
+     "text": {
+      "vi": "Chi tiết của phần méo.",
+      "en": "Detail in the distortion."
+     }
+    },
+    {
+     "name": "Detail Scale",
+     "prop": "Detail Scale",
+     "def": "1.0",
+     "text": {
+      "vi": "Cỡ của phần méo.",
+      "en": "Size of the distortion."
+     },
+     "try": {
+      "vi": "0.5 đến 1.5.",
+      "en": "0.5 to 1.5."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Vân gỗ",
+    "en": "Wood grain"
+   },
+   "rows": [
+    [
+     "Wave Type",
+     {
+      "vi": "Bands",
+      "en": "Bands"
+     }
+    ],
+    [
+     "Distortion",
+     {
+      "vi": "4",
+      "en": "4"
+     }
+    ],
+    [
+     "Color Ramp",
+     {
+      "vi": "nâu nhạt, nâu đậm",
+      "en": "light brown, dark brown"
+     }
+    ],
+    [
+     "Mapping › Scale",
+     {
+      "vi": "1, 1, 0.1",
+      "en": "1, 1, 0.1"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vân quá đều",
+    "en": "The grain is too regular"
+   },
+   "a": {
+    "vi": "Cộng thêm Noise vào Vector, hoặc tăng Detail Scale.",
+    "en": "Add some Noise to the Vector, or raise Detail Scale."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/textures-noise",
+  "shader-nodes/utilities-vector-mapping",
+  "shader-nodes/color-color-ramp"
+ ]
+}

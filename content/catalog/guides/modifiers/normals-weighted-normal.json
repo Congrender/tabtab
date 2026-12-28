@@ -1,0 +1,154 @@
+{
+ "rna": "WeightedNormalModifier",
+ "when": [
+  {
+   "vi": "Vật cứng có bo cạnh nhưng mặt phẳng lại loang bóng.",
+   "en": "A hard object with beveled edges whose flat faces show gradients."
+  },
+  {
+   "vi": "Làm sạch bóng sau Boolean và Bevel mà không thêm mặt.",
+   "en": "Clean up shading after Boolean and Bevel without adding faces."
+  }
+ ],
+ "start": {
+  "vi": "Bật Shade Smooth cho object, rồi đặt modifier này ở cuối danh sách.",
+  "en": "Turn on Shade Smooth for the object, then put this modifier last."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Cách tính bóng",
+    "en": "How shading is calculated"
+   },
+   "items": [
+    {
+     "name": "Weighting Mode",
+     "prop": "mode",
+     "def": "Face Area",
+     "text": {
+      "vi": "Mặt lớn quyết định hướng bóng nhiều hơn mặt nhỏ.",
+      "en": "Large faces decide the shading more than small ones."
+     },
+     "try": {
+      "vi": "Face Area cho hầu hết vật cứng.",
+      "en": "Face Area for most hard objects."
+     },
+     "fig": "weighted-normal",
+     "caps": [
+      {
+       "vi": "Chưa có modifier",
+       "en": "Without the modifier"
+      },
+      {
+       "vi": "Có modifier",
+       "en": "With the modifier"
+      }
+     ]
+    },
+    {
+     "name": "Weight",
+     "prop": "weight",
+     "def": "50",
+     "text": {
+      "vi": "Mức ưu tiên cho mặt lớn. 50 là đều, cao hơn là mạnh hơn.",
+      "en": "How much large faces are favored. 50 is neutral, higher is stronger."
+     },
+     "try": {
+      "vi": "50 đến 100.",
+      "en": "50 to 100."
+     }
+    },
+    {
+     "name": "Keep Sharp",
+     "prop": "keep_sharp",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giữ các cạnh đã đánh dấu Sharp.",
+      "en": "Respects edges marked as Sharp."
+     },
+     "try": {
+      "vi": "Bật khi vật có cạnh sắc không bo.",
+      "en": "On when some edges are sharp and not beveled."
+     }
+    },
+    {
+     "name": "Face Influence",
+     "prop": "use_face_influence",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Dùng độ ưu tiên mặt do Bevel ghi lại qua Face Strength.",
+      "en": "Uses the face priorities that Bevel stores through Face Strength."
+     },
+     "try": {
+      "vi": "Bật cùng Bevel có Face Strength Affected.",
+      "en": "On together with Bevel set to Face Strength Affected."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Vật cứng sạch bóng",
+    "en": "Clean hard surface"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "Boolean",
+      "en": "Boolean"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Bevel, Limit Method Angle",
+      "en": "Bevel, Limit Method Angle"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Weighted Normal, Keep Sharp",
+      "en": "Weighted Normal, Keep Sharp"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không thấy khác gì",
+    "en": "Nothing changes"
+   },
+   "a": {
+    "vi": "Object đang Shade Flat. Chuột phải chọn Shade Smooth.",
+    "en": "The object is shaded flat. Right-click and choose Shade Smooth."
+   }
+  },
+  {
+   "q": {
+    "vi": "Bóng sai lại sau khi thêm modifier khác",
+    "en": "Shading breaks again after another modifier"
+   },
+   "a": {
+    "vi": "Weighted Normal phải nằm dưới cùng.",
+    "en": "Weighted Normal must stay at the bottom."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-bevel",
+  "modifiers/normals-smooth-by-angle",
+  "mesh-tools/mesh-shading"
+ ]
+}

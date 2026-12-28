@@ -1,0 +1,135 @@
+{
+ "rna": "WeldModifier",
+ "when": [
+  {
+   "vi": "Gộp đỉnh trùng nhau mà không phải Apply, ví dụ sau Array hoặc Mirror.",
+   "en": "Join doubled points without applying anything, for example after Array or Mirror."
+  },
+  {
+   "vi": "Lưới nhập từ phần mềm khác bị tách rời từng mặt.",
+   "en": "An imported mesh whose faces are all separate."
+  }
+ ],
+ "start": {
+  "vi": "Đặt modifier ngay dưới thứ tạo ra đỉnh trùng, giữ Distance nhỏ.",
+  "en": "Put the modifier right below whatever creates the doubles and keep Distance small."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Gộp đỉnh",
+    "en": "Joining points"
+   },
+   "items": [
+    {
+     "name": "Distance",
+     "prop": "merge_threshold",
+     "def": "0.001 m",
+     "text": {
+      "vi": "Hai đỉnh gần hơn khoảng này sẽ thành một.",
+      "en": "Points closer than this become one."
+     },
+     "try": {
+      "vi": "Giữ 0.001 m. Tăng rất ít một.",
+      "en": "Keep 0.001 m. Raise it in tiny steps."
+     },
+     "fig": "weld-merge",
+     "caps": [
+      {
+       "vi": "Các mặt rời nhau",
+       "en": "Separate faces"
+      },
+      {
+       "vi": "Có Weld",
+       "en": "With Weld"
+      }
+     ]
+    },
+    {
+     "name": "Mode",
+     "prop": "mode",
+     "def": "All",
+     "text": {
+      "vi": "All xét mọi đỉnh. Connected chỉ gộp các đỉnh nối với nhau bằng cạnh.",
+      "en": "All looks at every point. Connected joins only points linked by edges."
+     },
+     "try": {
+      "vi": "All để hàn các mảnh rời.",
+      "en": "All to weld separate pieces."
+     }
+    },
+    {
+     "name": "Vertex Group",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Giới hạn việc gộp trong một nhóm đỉnh.",
+      "en": "Limits the joining to one group of points."
+     },
+     "try": {
+      "vi": "Dùng khi chỉ muốn hàn đường nối.",
+      "en": "Use it to weld only the seam."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Array liền khối",
+    "en": "Seamless Array"
+   },
+   "rows": [
+    [
+     "Array",
+     {
+      "vi": "Offset 1.0",
+      "en": "Offset 1.0"
+     }
+    ],
+    [
+     "Weld",
+     {
+      "vi": "Distance 0.001 m",
+      "en": "Distance 0.001 m"
+     }
+    ],
+    [
+     "Subdivision Surface",
+     {
+      "vi": "dưới cùng",
+      "en": "at the bottom"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Chi tiết nhỏ bị dính vào nhau",
+    "en": "Small details collapse"
+   },
+   "a": {
+    "vi": "Distance đang lớn hơn chi tiết. Giảm xuống.",
+    "en": "Distance is larger than the detail. Lower it."
+   }
+  },
+  {
+   "q": {
+    "vi": "Subdivision Surface vẫn hở",
+    "en": "Subdivision Surface still shows gaps"
+   },
+   "a": {
+    "vi": "Weld phải nằm phía trên Subdivision Surface trong danh sách.",
+    "en": "Weld must be above Subdivision Surface in the list."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/mesh-merge",
+  "modifiers/generate-array",
+  "modifiers/generate-mirror"
+ ]
+}

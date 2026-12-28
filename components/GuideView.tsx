@@ -61,6 +61,26 @@ export function GuideIntro({ guide, lang }: { guide: Guide; lang: Lang }) {
   );
 }
 
+/** The few settings to learn first, on entries without a deep dive. */
+export function GuideKeys({ guide, lang }: { guide: Guide; lang: Lang }) {
+  if (!guide.keys?.length) return null;
+  return (
+    <section>
+      <SectionTitle icon="SlidersHorizontal">{t(lang, "gd_keys")}</SectionTitle>
+      <dl className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-raised">
+        {guide.keys.map((k) => (
+          <div key={k.name} className="grid gap-x-6 gap-y-0.5 p-4 sm:grid-cols-[180px_minmax(0,1fr)]">
+            <dt className="min-w-0 break-words font-semibold" lang="en">
+              {k.name}
+            </dt>
+            <dd className="leading-[26px]">{k.text[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function GuideDeep({ guide, lang }: { guide: Guide; lang: Lang }) {
   if (!guide.groups) return null;
   return (

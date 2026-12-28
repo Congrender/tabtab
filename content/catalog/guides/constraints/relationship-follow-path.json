@@ -1,0 +1,196 @@
+{
+ "rna": "FollowPathConstraint",
+ "when": [
+  {
+   "vi": "Vật chạy dọc một đường cong: xe trên đường, máy bay, camera bay quanh cảnh.",
+   "en": "Move along a curve: a car on a road, a plane, a camera flying through the scene."
+  }
+ ],
+ "start": {
+  "vi": "Vẽ một Curve, đưa object về đúng gốc bằng Alt+G, thêm constraint, chọn Target, rồi bấm Animate Path.",
+  "en": "Draw a Curve, clear the object's location with Alt+G, add the constraint, pick the Target, then press Animate Path."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đang ở đâu trên đường",
+    "en": "Where on the path"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Curve để chạy theo.",
+      "en": "The curve to follow."
+     }
+    },
+    {
+     "name": "Fixed Position",
+     "prop": "use_fixed_location",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Dùng tỉ lệ 0 đến 1 thay cho số khung hình.",
+      "en": "Uses a 0 to 1 position instead of a number of frames."
+     },
+     "try": {
+      "vi": "Bật, dễ đặt keyframe hơn.",
+      "en": "On, it is easier to keyframe."
+     }
+    },
+    {
+     "name": "Offset Factor",
+     "prop": "offset_factor",
+     "def": "0.0",
+     "text": {
+      "vi": "Vị trí trên đường khi Fixed Position bật: 0 là đầu, 1 là cuối.",
+      "en": "The place on the path with Fixed Position on: 0 is the start and 1 the end."
+     },
+     "try": {
+      "vi": "Keyframe 0 ở đầu và 1 ở cuối cảnh.",
+      "en": "Keyframe 0 at the start and 1 at the end."
+     },
+     "fig": "followpath-offset",
+     "caps": [
+      {
+       "vi": "0.05",
+       "en": "0.05"
+      },
+      {
+       "vi": "0.4",
+       "en": "0.4"
+      },
+      {
+       "vi": "0.8",
+       "en": "0.8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Quay theo đường",
+    "en": "Turning with the path"
+   },
+   "items": [
+    {
+     "name": "Follow Curve",
+     "prop": "use_curve_follow",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Vật quay đầu theo hướng của đường.",
+      "en": "The object turns to face along the path."
+     },
+     "try": {
+      "vi": "Bật cho xe, tắt cho camera có Track To.",
+      "en": "On for vehicles, off for a camera with Track To."
+     },
+     "fig": "followpath-curve",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    },
+    {
+     "name": "Forward Axis",
+     "prop": "forward_axis",
+     "def": "Y",
+     "text": {
+      "vi": "Trục nào của vật là phía trước.",
+      "en": "Which axis of the object is its front."
+     }
+    },
+    {
+     "name": "Up Axis",
+     "prop": "up_axis",
+     "def": "Z",
+     "text": {
+      "vi": "Trục nào hướng lên.",
+      "en": "Which axis points up."
+     }
+    },
+    {
+     "name": "Curve Radius",
+     "prop": "use_curve_radius",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Vật to nhỏ theo bán kính từng điểm của đường.",
+      "en": "The object grows and shrinks with the radius of the curve's points."
+     },
+     "try": {
+      "vi": "Để tắt trừ khi bạn đã chỉnh bán kính.",
+      "en": "Off unless you edited the radius."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Camera bay quanh nhà",
+    "en": "Camera flying around a house"
+   },
+   "rows": [
+    [
+     "Fixed Position",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Offset Factor",
+     {
+      "vi": "0 → 1",
+      "en": "0 → 1"
+     }
+    ],
+    [
+     {
+      "vi": "Thêm",
+      "en": "Also add"
+     },
+     {
+      "vi": "Track To",
+      "en": "Track To"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật chạy song song, cách xa đường",
+    "en": "The object runs beside the path"
+   },
+   "a": {
+    "vi": "Vị trí riêng của vật được cộng vào. Bấm Alt+G để đưa Location về 0.",
+    "en": "The object's own location is added. Press Alt+G to clear it."
+   }
+  }
+ ],
+ "related": [
+  "constraints/tracking-clamp-to",
+  "constraints/tracking-track-to",
+  "constraints/tracking-spline-ik"
+ ]
+}

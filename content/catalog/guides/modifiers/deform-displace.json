@@ -1,0 +1,197 @@
+{
+ "rna": "DisplaceModifier",
+ "when": [
+  {
+   "vi": "Tạo gồ ghề thật trên lưới: địa hình, đá, vỏ cây, nước.",
+   "en": "Make real bumps in a mesh: terrain, rocks, bark, water."
+  },
+  {
+   "vi": "Chỉ cần gồ ghề nhỏ trên bề mặt thì dùng node Bump trong vật liệu cho nhẹ.",
+   "en": "For tiny surface bumps, a Bump node in the material is lighter."
+  }
+ ],
+ "start": {
+  "vi": "Thêm Subdivision Surface với nhiều cấp, thêm Displace bên dưới, bấm New ở Texture rồi chọn kiểu Clouds.",
+  "en": "Add Subdivision Surface with several levels, add Displace below it, click New in Texture and choose Clouds."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Độ gồ ghề",
+    "en": "How strong"
+   },
+   "items": [
+    {
+     "name": "Strength",
+     "prop": "strength",
+     "def": "1.0",
+     "text": {
+      "vi": "Đẩy xa bao nhiêu. Số âm đẩy ngược lại.",
+      "en": "How far points move. Negative values push the other way."
+     },
+     "try": {
+      "vi": "Bắt đầu ở 5% kích thước vật.",
+      "en": "Start at 5% of the object's size."
+     },
+     "fig": "displace-strength",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.4",
+       "en": "0.4"
+      },
+      {
+       "vi": "1.2",
+       "en": "1.2"
+      }
+     ]
+    },
+    {
+     "name": "Midlevel",
+     "prop": "mid_level",
+     "def": "0.5",
+     "text": {
+      "vi": "Mức xám được coi là không đẩy. Sáng hơn thì lồi, tối hơn thì lõm.",
+      "en": "The gray level that means no movement. Lighter goes out, darker goes in."
+     },
+     "try": {
+      "vi": "0.5, hoặc 0 để chỉ lồi ra.",
+      "en": "0.5, or 0 to push outward only."
+     }
+    },
+    {
+     "name": "Texture",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Hình xám quyết định chỗ nào cao, chỗ nào thấp.",
+      "en": "The gray image that says where it is high and low."
+     },
+     "try": {
+      "vi": "Clouds cho địa hình, ảnh Height Map cho vật thật.",
+      "en": "Clouds for terrain, a height map for real materials."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ mịn và hướng",
+    "en": "Detail and direction"
+   },
+   "items": [
+    {
+     "name": "Direction",
+     "prop": "direction",
+     "def": "Normal",
+     "text": {
+      "vi": "Đẩy theo hướng của mặt, hoặc theo một trục cố định.",
+      "en": "Pushes along the face normals, or along one fixed axis."
+     },
+     "try": {
+      "vi": "Z cho địa hình, Normal cho đá.",
+      "en": "Z for terrain, Normal for rocks."
+     }
+    },
+    {
+     "name": "Coordinates",
+     "prop": "texture_coords",
+     "def": "Local",
+     "text": {
+      "vi": "Cách đặt texture lên vật. Object cho phép dời texture bằng một Empty.",
+      "en": "How the texture sits on the object. Object lets you move it with an Empty."
+     },
+     "try": {
+      "vi": "UV khi dùng ảnh.",
+      "en": "UV when you use an image."
+     }
+    },
+    {
+     "name": "Subdivision Surface",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Số mặt có sẵn quyết định chi tiết. Đây là modifier khác, đặt phía trên.",
+      "en": "The faces already there limit the detail. This is another modifier, placed above."
+     },
+     "try": {
+      "vi": "Simple, 5 đến 6 cấp.",
+      "en": "Simple, 5 to 6 levels."
+     },
+     "fig": "displace-faces",
+     "caps": [
+      {
+       "vi": "Ít mặt",
+       "en": "Few faces"
+      },
+      {
+       "vi": "Nhiều mặt",
+       "en": "Many faces"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Hòn đá",
+    "en": "Rock"
+   },
+   "rows": [
+    [
+     "Subdivision Surface",
+     {
+      "vi": "5",
+      "en": "5"
+     }
+    ],
+    [
+     "Displace 1",
+     {
+      "vi": "Clouds, Size 1, Strength 0.5",
+      "en": "Clouds, Size 1, Strength 0.5"
+     }
+    ],
+    [
+     "Displace 2",
+     {
+      "vi": "Clouds, Size 0.2, Strength 0.1",
+      "en": "Clouds, Size 0.2, Strength 0.1"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không thấy gì thay đổi",
+    "en": "Nothing changes"
+   },
+   "a": {
+    "vi": "Chưa có Texture, hoặc lưới quá ít mặt.",
+    "en": "There is no Texture, or the mesh has too few faces."
+   }
+  },
+  {
+   "q": {
+    "vi": "Bề mặt rách ở góc cạnh",
+    "en": "The surface tears at corners"
+   },
+   "a": {
+    "vi": "Đỉnh ở cạnh bị tách. Dùng Merge By Distance và Shade Smooth.",
+    "en": "The points at the edges are split. Use Merge By Distance and Shade Smooth."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/displacement-displacement",
+  "modifiers/generate-subdivision-surface",
+  "modifiers/physics-ocean"
+ ]
+}

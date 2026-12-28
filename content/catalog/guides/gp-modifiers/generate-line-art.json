@@ -1,0 +1,222 @@
+{
+ "rna": "GreasePencilLineartModifier",
+ "when": [
+  {
+   "vi": "Tự vẽ nét viền cho mô hình 3D: phong cách anime, bản vẽ kỹ thuật, truyện tranh.",
+   "en": "Draw outlines for 3D models: anime style, technical drawings, comics."
+  },
+  {
+   "vi": "Nét tự cập nhật khi camera hoặc vật di chuyển.",
+   "en": "Lines update when the camera or the model moves."
+  }
+ ],
+ "start": {
+  "vi": "Đặt camera nhìn vào vật, bấm Shift+A › Grease Pencil › Collection Line Art, rồi chỉnh Line Radius.",
+  "en": "Point the camera at the model, press Shift+A › Grease Pencil › Collection Line Art, then set Line Radius."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Lấy nét từ đâu",
+    "en": "Where lines come from"
+   },
+   "items": [
+    {
+     "name": "Source Type",
+     "prop": "source_type",
+     "def": "Collection",
+     "text": {
+      "vi": "Vẽ cho cả Scene, một Collection, hoặc một Object.",
+      "en": "Draws a whole Scene, a Collection or one Object."
+     },
+     "try": {
+      "vi": "Collection, để nền không bị vẽ.",
+      "en": "Collection, so the background is left out."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Những cạnh nào thành nét",
+    "en": "Which edges become lines"
+   },
+   "items": [
+    {
+     "name": "Contour",
+     "prop": "use_contour",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Đường viền ngoài của vật.",
+      "en": "The outline of the shape."
+     },
+     "try": {
+      "vi": "Luôn bật.",
+      "en": "Always on."
+     }
+    },
+    {
+     "name": "Crease",
+     "prop": "use_crease",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Các cạnh gập.",
+      "en": "Edges where faces fold."
+     },
+     "try": {
+      "vi": "Bật cho vật cứng, tắt cho nhân vật mềm.",
+      "en": "On for hard objects, off for soft characters."
+     }
+    },
+    {
+     "name": "Crease Threshold",
+     "prop": "crease_threshold",
+     "def": "140",
+     "text": {
+      "vi": "Góc giữa hai mặt nhỏ hơn số này thì vẽ.",
+      "en": "Draws an edge when the angle between its faces is below this."
+     },
+     "try": {
+      "vi": "Tăng lên 160 nếu thiếu nét.",
+      "en": "Raise to 160 if lines are missing."
+     }
+    },
+    {
+     "name": "Intersections",
+     "prop": "use_intersection",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Chỗ hai vật xuyên vào nhau.",
+      "en": "Where two objects pass through each other."
+     },
+     "fig": "lineart-on",
+     "caps": [
+      {
+       "vi": "Mô hình",
+       "en": "The model"
+      },
+      {
+       "vi": "Có Line Art",
+       "en": "With Line Art"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Kiểu nét",
+    "en": "Line style"
+   },
+   "items": [
+    {
+     "name": "Line Radius",
+     "prop": "radius",
+     "def": "0.0025",
+     "text": {
+      "vi": "Độ dày nét, tính bằng mét.",
+      "en": "How thick the line is, in meters."
+     },
+     "try": {
+      "vi": "0.0025 đến 0.01, tùy vật ở gần hay xa.",
+      "en": "0.0025 to 0.01, depending on the distance."
+     },
+     "fig": "lineart-radius",
+     "caps": [
+      {
+       "vi": "Mảnh",
+       "en": "Thin"
+      },
+      {
+       "vi": "Vừa",
+       "en": "Medium"
+      },
+      {
+       "vi": "Dày",
+       "en": "Thick"
+      }
+     ]
+    },
+    {
+     "name": "Opacity",
+     "prop": "opacity",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ đậm của nét.",
+      "en": "How solid the line is."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Kiểu anime",
+    "en": "Anime look"
+   },
+   "rows": [
+    [
+     "Contour, Crease",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Line Radius",
+     {
+      "vi": "0.005",
+      "en": "0.005"
+     }
+    ],
+    [
+     {
+      "vi": "Thêm",
+      "en": "Also add"
+     },
+     {
+      "vi": "Thickness (Custom Curve)",
+      "en": "Thickness (Custom Curve)"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không thấy nét nào",
+    "en": "No lines at all"
+   },
+   "a": {
+    "vi": "Cảnh cần có camera, và Layer cùng Material trong modifier phải được chọn.",
+    "en": "The scene needs a camera, and Layer and Material must be set in the modifier."
+   }
+  },
+  {
+   "q": {
+    "vi": "Máy chậm khi chạy hoạt hình",
+    "en": "Playback is slow"
+   },
+   "a": {
+    "vi": "Bật Use Cache khi có nhiều modifier Line Art, hoặc bấm Bake Line Art.",
+    "en": "Turn on Use Cache with several Line Art modifiers, or press Bake Line Art."
+   }
+  }
+ ],
+ "related": [
+  "gp-modifiers/deform-thickness",
+  "gp-modifiers/deform-noise",
+  "gp-modifiers/generate-simplify"
+ ]
+}

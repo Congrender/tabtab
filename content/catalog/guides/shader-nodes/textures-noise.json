@@ -1,0 +1,220 @@
+{
+ "rna": "ShaderNodeTexNoise",
+ "when": [
+  {
+   "vi": "Làm bề mặt bớt đều: vết bẩn, mây, đất, độ nhám loang lổ.",
+   "en": "Break up a clean surface: dirt, clouds, soil, uneven roughness."
+  }
+ ],
+ "start": {
+  "vi": "Nối Factor vào một Color Ramp để tăng tương phản, rồi nối ra Roughness hoặc Base Color.",
+  "en": "Plug Factor into a Color Ramp for more contrast, then into Roughness or Base Color."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Cỡ và chi tiết",
+    "en": "Size and detail"
+   },
+   "items": [
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "5.0",
+     "text": {
+      "vi": "Vân to hay nhỏ. Số lớn thì vân nhỏ.",
+      "en": "Size of the pattern. Higher numbers make it smaller."
+     },
+     "try": {
+      "vi": "2 đến 5 cho mảng lớn, 50 trở lên cho hạt mịn.",
+      "en": "2 to 5 for big patches, 50 and up for fine grain."
+     },
+     "fig": "noise-scale",
+     "caps": [
+      {
+       "vi": "1.5",
+       "en": "1.5"
+      },
+      {
+       "vi": "5",
+       "en": "5"
+      },
+      {
+       "vi": "15",
+       "en": "15"
+      }
+     ]
+    },
+    {
+     "name": "Detail",
+     "prop": "Detail",
+     "def": "2.0",
+     "text": {
+      "vi": "Số lớp nhiễu nhỏ chồng thêm.",
+      "en": "How many smaller layers are added."
+     },
+     "try": {
+      "vi": "4 đến 8 cho đá và mây.",
+      "en": "4 to 8 for rock and clouds."
+     },
+     "fig": "noise-detail",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "2",
+       "en": "2"
+      },
+      {
+       "vi": "12",
+       "en": "12"
+      }
+     ]
+    },
+    {
+     "name": "Roughness",
+     "prop": "Roughness",
+     "def": "0.5",
+     "text": {
+      "vi": "Các lớp nhỏ mạnh hay yếu.",
+      "en": "How strong the small layers are."
+     },
+     "try": {
+      "vi": "0.5 đến 0.65.",
+      "en": "0.5 to 0.65."
+     },
+     "fig": "noise-roughness",
+     "caps": [
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      },
+      {
+       "vi": "0.8",
+       "en": "0.8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Biến dạng",
+    "en": "Twisting it"
+   },
+   "items": [
+    {
+     "name": "Distortion",
+     "prop": "Distortion",
+     "def": "0.0",
+     "text": {
+      "vi": "Xoáy vân như khói hoặc đá hoa.",
+      "en": "Swirls the pattern like smoke or marble."
+     },
+     "try": {
+      "vi": "0.5 đến 2.",
+      "en": "0.5 to 2."
+     },
+     "fig": "noise-distortion",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "4",
+       "en": "4"
+      }
+     ]
+    },
+    {
+     "name": "Dimensions",
+     "prop": "noise_dimensions",
+     "def": "3D",
+     "text": {
+      "vi": "4D thêm ô W để vân biến đổi theo thời gian.",
+      "en": "4D adds a W value that changes the pattern over time."
+     },
+     "try": {
+      "vi": "3D bình thường, 4D khi cần hoạt hình.",
+      "en": "3D normally, 4D for animation."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Vết bẩn trên mặt bóng",
+    "en": "Smudges on a shiny surface"
+   },
+   "rows": [
+    [
+     "Scale",
+     {
+      "vi": "4",
+      "en": "4"
+     }
+    ],
+    [
+     "Detail",
+     {
+      "vi": "6",
+      "en": "6"
+     }
+    ],
+    [
+     "Color Ramp",
+     {
+      "vi": "0.4 → 0.6",
+      "en": "0.4 → 0.6"
+     }
+    ],
+    [
+     {
+      "vi": "Nối vào",
+      "en": "Plug into"
+     },
+     {
+      "vi": "Roughness",
+      "en": "Roughness"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vân mờ xám, không rõ",
+    "en": "The pattern looks gray and flat"
+   },
+   "a": {
+    "vi": "Nhiễu nằm quanh 0.5. Thêm Color Ramp hoặc Map Range từ 0.35 tới 0.65.",
+    "en": "Noise stays close to 0.5. Add a Color Ramp or Map Range from 0.35 to 0.65."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vân bị kéo dài theo một chiều",
+    "en": "The pattern is stretched"
+   },
+   "a": {
+    "vi": "Vật chưa áp Scale. Bấm Ctrl+A › Scale và dùng tọa độ Object.",
+    "en": "The object's scale is not applied. Use Ctrl+A › Scale and Object coordinates."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/color-color-ramp",
+  "shader-nodes/textures-voronoi",
+  "shader-nodes/textures-wave"
+ ]
+}

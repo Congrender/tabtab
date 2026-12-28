@@ -1,0 +1,168 @@
+{
+ "rna": "TrackToConstraint",
+ "when": [
+  {
+   "vi": "Camera hoặc đèn luôn nhìn vào một vật, kể cả khi cả hai cùng di chuyển.",
+   "en": "A camera or light that always looks at something, even while both move."
+  },
+  {
+   "vi": "Bảng chữ, biển hiệu, mắt nhân vật cần quay theo mục tiêu mà vẫn đứng thẳng.",
+   "en": "Signs, labels or eyes that turn toward a target and still stay upright."
+  }
+ ],
+ "start": {
+  "vi": "Chọn camera trước, chọn vật sau, rồi bấm Object › Constraints › Add Constraint (with Targets) › Track To.",
+  "en": "Select the camera first, the object second, then use Object › Constraints › Add Constraint (with Targets) › Track To."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Hướng nhìn",
+    "en": "Where it looks"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật cần nhìn theo.",
+      "en": "What to look at."
+     },
+     "try": {
+      "vi": "Một Empty dễ di chuyển hơn vật thật.",
+      "en": "An Empty is easier to move than the real object."
+     },
+     "fig": "track-on",
+     "caps": [
+      {
+       "vi": "Chưa có",
+       "en": "Without"
+      },
+      {
+       "vi": "Có Track To",
+       "en": "With Track To"
+      }
+     ]
+    },
+    {
+     "name": "Track Axis",
+     "prop": "track_axis",
+     "def": "-Z",
+     "text": {
+      "vi": "Trục của object chĩa về mục tiêu. Camera và đèn dùng -Z.",
+      "en": "The object's axis that points at the target. Cameras and lights use -Z."
+     },
+     "try": {
+      "vi": "-Z cho camera, -Y cho nhân vật dựng quay mặt ra trước.",
+      "en": "-Z for cameras, -Y for characters that face forward."
+     }
+    },
+    {
+     "name": "Up",
+     "prop": "up_axis",
+     "def": "Y",
+     "text": {
+      "vi": "Trục của object luôn hướng lên trời. Phải khác trục ở Track Axis.",
+      "en": "The object's axis that keeps pointing up. It must differ from Track Axis."
+     },
+     "try": {
+      "vi": "Y cho camera, Z cho vật thường.",
+      "en": "Y for cameras, Z for other objects."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ mạnh",
+    "en": "Strength"
+   },
+   "items": [
+    {
+     "name": "Target Z",
+     "prop": "use_target_z",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Lấy hướng lên theo trục Z của mục tiêu thay vì của thế giới.",
+      "en": "Takes \"up\" from the target's Z axis instead of the world's."
+     },
+     "try": {
+      "vi": "Bật khi muốn mục tiêu xoay thì camera nghiêng theo.",
+      "en": "On when the camera should tilt with the target."
+     }
+    },
+    {
+     "name": "Influence",
+     "prop": "influence",
+     "def": "1.0",
+     "text": {
+      "vi": "0 là tắt, 1 là theo hẳn. Đặt keyframe được để chuyển dần.",
+      "en": "0 is off and 1 follows fully. Keyframe it to blend in and out."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Camera quay quanh sản phẩm",
+    "en": "Camera around a product"
+   },
+   "rows": [
+    [
+     "Target",
+     {
+      "vi": "Empty ở tâm sản phẩm",
+      "en": "Empty at the center of the product"
+     }
+    ],
+    [
+     "Track Axis",
+     {
+      "vi": "-Z",
+      "en": "-Z"
+     }
+    ],
+    [
+     "Up",
+     {
+      "vi": "Y",
+      "en": "Y"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Dòng Target bị đỏ",
+    "en": "The Target field is red"
+   },
+   "a": {
+    "vi": "Track Axis và Up đang trùng nhau. Đổi một trong hai.",
+    "en": "Track Axis and Up are the same. Change one of them."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vật lật đột ngột khi mục tiêu đi qua đỉnh đầu",
+    "en": "The object flips when the target passes overhead"
+   },
+   "a": {
+    "vi": "Đó là giới hạn của kiểu giữ trục lên. Dùng Damped Track.",
+    "en": "That is the limit of keeping an axis up. Use Damped Track."
+   }
+  }
+ ],
+ "related": [
+  "constraints/tracking-damped-track",
+  "constraints/tracking-locked-track",
+  "constraints/relationship-follow-path"
+ ]
+}

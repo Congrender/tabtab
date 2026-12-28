@@ -1,0 +1,184 @@
+{
+ "rna": "ShaderNodeTexVoronoi",
+ "when": [
+  {
+   "vi": "Ô và vết nứt: da bò sát, đá lát, đất khô, bọt, kính vỡ.",
+   "en": "Cells and cracks: reptile skin, paving, dry mud, foam, broken glass."
+  }
+ ],
+ "start": {
+  "vi": "Đổi Feature sang Distance to Edge, nối Distance vào Color Ramp để có đường nứt.",
+  "en": "Set Feature to Distance to Edge and plug Distance into a Color Ramp to get cracks."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Lấy ra cái gì",
+    "en": "What to get"
+   },
+   "items": [
+    {
+     "name": "Feature",
+     "prop": "feature",
+     "def": "F1",
+     "text": {
+      "vi": "F1 đo tới tâm ô gần nhất. Smooth F1 làm mềm. Distance to Edge đo tới vạch ranh giới.",
+      "en": "F1 measures to the nearest cell center. Smooth F1 softens it. Distance to Edge measures to the border."
+     },
+     "try": {
+      "vi": "Distance to Edge cho vết nứt.",
+      "en": "Distance to Edge for cracks."
+     },
+     "fig": "voronoi-feature",
+     "caps": [
+      {
+       "vi": "F1",
+       "en": "F1"
+      },
+      {
+       "vi": "Smooth F1",
+       "en": "Smooth F1"
+      },
+      {
+       "vi": "Distance to Edge",
+       "en": "Distance to Edge"
+      }
+     ]
+    },
+    {
+     "name": "Distance Metric",
+     "prop": "distance",
+     "def": "Euclidean",
+     "text": {
+      "vi": "Cách đo khoảng cách, quyết định ô tròn hay vuông.",
+      "en": "How distance is measured, which makes cells round or square."
+     },
+     "try": {
+      "vi": "Euclidean cho tự nhiên, Chebychev cho mạch điện.",
+      "en": "Euclidean for nature, Chebychev for circuits."
+     },
+     "fig": "voronoi-metric",
+     "caps": [
+      {
+       "vi": "Euclidean",
+       "en": "Euclidean"
+      },
+      {
+       "vi": "Manhattan",
+       "en": "Manhattan"
+      },
+      {
+       "vi": "Chebychev",
+       "en": "Chebychev"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hình dạng ô",
+    "en": "Cell shape"
+   },
+   "items": [
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "5.0",
+     "text": {
+      "vi": "Số lớn thì ô nhỏ.",
+      "en": "Higher numbers make smaller cells."
+     }
+    },
+    {
+     "name": "Randomness",
+     "prop": "Randomness",
+     "def": "1.0",
+     "text": {
+      "vi": "0 là lưới đều, 1 là ngẫu nhiên.",
+      "en": "0 is an even grid and 1 is random."
+     },
+     "try": {
+      "vi": "1 cho đá, 0.3 cho gạch lệch nhẹ.",
+      "en": "1 for stone, 0.3 for slightly uneven tiles."
+     },
+     "fig": "voronoi-randomness",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Smoothness",
+     "prop": "Smoothness",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ mềm giữa các ô, khi dùng Smooth F1.",
+      "en": "How soft the cells blend, with Smooth F1."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Đất nứt",
+    "en": "Cracked mud"
+   },
+   "rows": [
+    [
+     "Feature",
+     {
+      "vi": "Distance to Edge",
+      "en": "Distance to Edge"
+     }
+    ],
+    [
+     "Color Ramp",
+     {
+      "vi": "0 → 0.05",
+      "en": "0 → 0.05"
+     }
+    ],
+    [
+     {
+      "vi": "Nối vào",
+      "en": "Plug into"
+     },
+     {
+      "vi": "Bump › Height",
+      "en": "Bump › Height"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Muốn mỗi ô một màu",
+    "en": "You want one color per cell"
+   },
+   "a": {
+    "vi": "Dùng ổ Color thay cho Distance, rồi qua Color Ramp hoặc Hue/Saturation.",
+    "en": "Use the Color output instead of Distance, then a Color Ramp or Hue/Saturation."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/textures-noise",
+  "shader-nodes/color-color-ramp",
+  "shader-nodes/displacement-bump"
+ ]
+}

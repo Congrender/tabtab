@@ -1,0 +1,172 @@
+{
+ "rna": "mesh.remove_doubles",
+ "when": [
+  {
+   "vi": "Gộp vài đỉnh thành một: khép góc, tạo chóp.",
+   "en": "Turn several points into one: close a corner, make a tip."
+  },
+  {
+   "vi": "Dọn đỉnh trùng của cả lưới bằng By Distance.",
+   "en": "Clean doubles in a whole mesh with By Distance."
+  }
+ ],
+ "start": {
+  "vi": "Chọn đỉnh, bấm M, chọn nơi gộp về.",
+  "en": "Select points, press M and choose where they go."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Gộp về đâu",
+    "en": "Where they go"
+   },
+   "items": [
+    {
+     "name": "At Center",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Gộp về điểm giữa của vùng chọn.",
+      "en": "Joins them at the middle of the selection."
+     },
+     "try": {
+      "vi": "Dùng cho chóp và góc.",
+      "en": "Use it for tips and corners."
+     },
+     "fig": "merge-steps",
+     "caps": [
+      {
+       "vi": "Vùng chọn",
+       "en": "Selection"
+      },
+      {
+       "vi": "At Center",
+       "en": "At Center"
+      }
+     ]
+    },
+    {
+     "name": "At Last",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Gộp về đỉnh bạn chọn sau cùng. At First là đỉnh chọn đầu tiên.",
+      "en": "Joins them at the point selected last. At First uses the first one."
+     },
+     "try": {
+      "vi": "Dùng khi một đỉnh đã nằm đúng chỗ.",
+      "en": "Use it when one point is already right."
+     }
+    },
+    {
+     "name": "Collapse",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Mỗi nhóm đỉnh nối nhau gộp riêng về giữa nhóm.",
+      "en": "Each connected group joins at its own middle."
+     },
+     "try": {
+      "vi": "Bỏ nhanh cả một vòng cạnh.",
+      "en": "A quick way to remove a whole ring of edges."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Dọn đỉnh trùng",
+    "en": "Cleaning doubles"
+   },
+   "items": [
+    {
+     "name": "Merge Distance",
+     "prop": "threshold",
+     "def": "0.0001 m",
+     "text": {
+      "vi": "Dùng với By Distance: các đỉnh gần hơn khoảng này sẽ gộp.",
+      "en": "For By Distance: points closer than this are joined."
+     },
+     "try": {
+      "vi": "0.0001 đến 0.001 m.",
+      "en": "0.0001 to 0.001 m."
+     }
+    },
+    {
+     "name": "Unselected",
+     "prop": "use_unselected",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Cho đỉnh đang chọn gộp vào cả đỉnh không chọn.",
+      "en": "Lets selected points join unselected ones too."
+     },
+     "try": {
+      "vi": "Bật khi khâu một đường nối.",
+      "en": "On when stitching a seam."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Dọn lưới nhập vào",
+    "en": "Clean an imported mesh"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "A",
+      "en": "A"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "M › By Distance",
+      "en": "M › By Distance"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Shift+N",
+      "en": "Shift+N"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Chi tiết nhỏ bị dính lại",
+    "en": "Small details collapse"
+   },
+   "a": {
+    "vi": "Merge Distance quá lớn. Mở Adjust Last Operation và giảm xuống.",
+    "en": "Merge Distance is too large. Lower it in Adjust Last Operation."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không thấy At First và At Last",
+    "en": "At First and At Last are missing"
+   },
+   "a": {
+    "vi": "Chúng chỉ hiện ở chế độ chọn đỉnh, khi bạn đã bấm chọn từng đỉnh.",
+    "en": "They only appear in vertex mode after you click points one at a time."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-weld",
+  "mesh-tools/mesh-cleanup",
+  "mesh-tools/mesh-delete"
+ ]
+}

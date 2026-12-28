@@ -1,0 +1,122 @@
+{
+ "rna": "ShaderNodeEmission",
+ "when": [
+  {
+   "vi": "Đèn neon, màn hình, lửa, đom đóm: vật tự sáng.",
+   "en": "Neon, screens, fire, fireflies: things that glow."
+  },
+  {
+   "vi": "Xem thử một texture mà không bị ánh sáng làm đổi màu.",
+   "en": "Preview a texture without lighting changing its color."
+  }
+ ],
+ "start": {
+  "vi": "Nối Emission vào Surface, chọn Color, rồi tăng Strength lên 5.",
+  "en": "Plug Emission into Surface, pick a Color, then raise Strength to 5."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Ánh sáng phát ra",
+    "en": "The light"
+   },
+   "items": [
+    {
+     "name": "Color",
+     "prop": "Color",
+     "def": "1.0",
+     "text": {
+      "vi": "Màu ánh sáng. Nối Image Texture vào đây để làm màn hình. Mặc định trắng.",
+      "en": "The light's color. Plug an Image Texture here for a screen. White by default."
+     }
+    },
+    {
+     "name": "Strength",
+     "prop": "Strength",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ sáng. Từ 1 trở xuống chỉ như màu phẳng, cao hơn thì chiếu sáng xung quanh.",
+      "en": "Brightness. At 1 it looks like flat color, above that it lights things nearby."
+     },
+     "try": {
+      "vi": "1 cho màn hình, 5 đến 20 cho đèn neon.",
+      "en": "1 for screens, 5 to 20 for neon."
+     },
+     "fig": "emission-strength",
+     "caps": [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "5",
+       "en": "5"
+      },
+      {
+       "vi": "20",
+       "en": "20"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Đèn neon",
+    "en": "Neon sign"
+   },
+   "rows": [
+    [
+     "Color",
+     {
+      "vi": "hồng hoặc xanh đậm",
+      "en": "deep pink or blue"
+     }
+    ],
+    [
+     "Strength",
+     {
+      "vi": "10",
+      "en": "10"
+     }
+    ],
+    [
+     "Compositor",
+     {
+      "vi": "Glare › Bloom",
+      "en": "Glare › Bloom"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Đèn bị trắng xóa, mất màu",
+    "en": "The light goes white"
+   },
+   "a": {
+    "vi": "Strength quá cao. Hạ xuống, dùng màu đậm hơn, và giữ View Transform là AgX.",
+    "en": "Strength is too high. Lower it, use a deeper color and keep View Transform on AgX."
+   }
+  },
+  {
+   "q": {
+    "vi": "Ảnh nhiều hạt",
+    "en": "The render is noisy"
+   },
+   "a": {
+    "vi": "Vật sáng nhỏ gây hạt. Thêm Area Light cùng màu bên cạnh để chiếu sáng, giữ Emission cho phần nhìn thấy.",
+    "en": "Small glowing objects are noisy. Light the scene with an Area Light of the same color and keep Emission for the look."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/shader-principled",
+  "shader-nodes/color-blackbody",
+  "compositor-nodes/filter-glare"
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "rna": "LimitDistanceConstraint",
+ "when": [
+  {
+   "vi": "Vật buộc dây: chó bị xích, bóng bay, tay không vươn quá dài.",
+   "en": "Things on a leash: a dog on a chain, a balloon, a hand that cannot reach too far."
+  },
+  {
+   "vi": "Giữ vật luôn chạy trên mặt cầu quanh một tâm.",
+   "en": "Keep something on a sphere around a center."
+  }
+ ],
+ "start": {
+  "vi": "Thêm constraint, chọn Target, nhập Distance, rồi chọn Clamp Region.",
+  "en": "Add the constraint, pick the Target, enter a Distance, then choose the Clamp Region."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Khoảng cách",
+    "en": "Distance"
+   },
+   "items": [
+    {
+     "name": "Distance",
+     "prop": "distance",
+     "def": "0.0",
+     "text": {
+      "vi": "Bán kính tính từ mục tiêu. Khi thêm qua giao diện, Blender lấy khoảng cách hiện tại.",
+      "en": "The radius around the target. When you pick a target Blender uses the current distance."
+     },
+     "try": {
+      "vi": "Bấm Reset Distance để lấy lại khoảng cách đang có.",
+      "en": "Press Reset Distance to read the current distance again."
+     }
+    },
+    {
+     "name": "Clamp Region",
+     "prop": "limit_mode",
+     "def": "Inside",
+     "text": {
+      "vi": "Inside không cho ra ngoài. Outside không cho vào trong. On Surface giữ đúng khoảng cách.",
+      "en": "Inside stops it leaving. Outside stops it coming in. On Surface keeps the exact distance."
+     },
+     "try": {
+      "vi": "Inside cho dây xích, On Surface cho vật quay quanh.",
+      "en": "Inside for a leash, On Surface for things that orbit."
+     },
+     "fig": "limitdist-mode",
+     "caps": [
+      {
+       "vi": "Vật ở ngoài, chưa có",
+       "en": "Outside, no limit"
+      },
+      {
+       "vi": "Inside kéo về mép",
+       "en": "Inside pulls it to the edge"
+      },
+      {
+       "vi": "Outside đẩy ra mép",
+       "en": "Outside pushes it out"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Khi kéo bằng tay",
+    "en": "When you drag it"
+   },
+   "items": [
+    {
+     "name": "Affect Transform",
+     "prop": "use_transform_limit",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Chặn luôn cả giá trị Location thay vì chỉ chặn hình hiển thị.",
+      "en": "Limits the Location values as well, not just what you see."
+     },
+     "try": {
+      "vi": "Bật để vật không trôi xa ngầm khi bạn kéo tiếp.",
+      "en": "On so the object does not keep drifting while you drag."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bóng bay buộc dây",
+    "en": "Balloon on a string"
+   },
+   "rows": [
+    [
+     "Clamp Region",
+     {
+      "vi": "Inside",
+      "en": "Inside"
+     }
+    ],
+    [
+     "Distance",
+     {
+      "vi": "1.5 m",
+      "en": "1.5 m"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Kéo ngược lại mà vật chưa nhúc nhích",
+    "en": "You drag back and nothing moves"
+   },
+   "a": {
+    "vi": "Location thật đã đi xa hơn giới hạn. Bật Affect Transform.",
+    "en": "The real Location went past the limit. Turn on Affect Transform."
+   }
+  }
+ ],
+ "related": [
+  "constraints/transform-limit-location",
+  "constraints/transform-copy-location",
+  "constraints/tracking-stretch-to"
+ ]
+}

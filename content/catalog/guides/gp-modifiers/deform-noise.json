@@ -1,0 +1,170 @@
+{
+ "rna": "GreasePencilNoiseModifier",
+ "when": [
+  {
+   "vi": "Nét rung nhẹ như vẽ tay từng khung.",
+   "en": "Lines that wobble as if every frame was drawn by hand."
+  },
+  {
+   "vi": "Phá bớt vẻ đều tăm tắp của Line Art.",
+   "en": "Make Line Art look less mechanical."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier, đặt Position khoảng 0.2, tăng Noise Scale, rồi bấm Space để xem độ rung.",
+  "en": "Add the modifier, set Position near 0.2, raise Noise Scale, then press Space to see the wobble."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Rung mạnh cỡ nào",
+    "en": "How strong"
+   },
+   "items": [
+    {
+     "name": "Position",
+     "prop": "factor",
+     "def": "0.5",
+     "text": {
+      "vi": "Điểm lệch khỏi chỗ cũ bao xa.",
+      "en": "How far points move."
+     },
+     "try": {
+      "vi": "0.1 đến 0.3 cho nét vẽ tay.",
+      "en": "0.1 to 0.3 for a hand-drawn look."
+     },
+     "fig": "gpnoise-position",
+     "caps": [
+      {
+       "vi": "Không có",
+       "en": "None"
+      },
+      {
+       "vi": "0.4",
+       "en": "0.4"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Strength",
+     "prop": "factor_strength",
+     "def": "0.0",
+     "text": {
+      "vi": "Đậm nhạt không đều dọc nét.",
+      "en": "Uneven opacity along the stroke."
+     }
+    },
+    {
+     "name": "Thickness",
+     "prop": "factor_thickness",
+     "def": "0.0",
+     "text": {
+      "vi": "Dày mỏng không đều dọc nét.",
+      "en": "Uneven thickness along the stroke."
+     },
+     "try": {
+      "vi": "0.3 cho nét bút chì.",
+      "en": "0.3 for a pencil line."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Kiểu rung",
+    "en": "Kind of wobble"
+   },
+   "items": [
+    {
+     "name": "Noise Scale",
+     "prop": "noise_scale",
+     "def": "0.0",
+     "text": {
+      "vi": "Nhiễu dày hay thưa dọc theo nét. Cao thì răng cưa.",
+      "en": "How dense the noise is along the stroke. High values look jagged."
+     },
+     "try": {
+      "vi": "0.1 đến 0.4.",
+      "en": "0.1 to 0.4."
+     },
+     "fig": "gpnoise-scale",
+     "caps": [
+      {
+       "vi": "0.1",
+       "en": "0.1"
+      },
+      {
+       "vi": "0.9",
+       "en": "0.9"
+      }
+     ]
+    },
+    {
+     "name": "Step",
+     "prop": "step",
+     "def": "4",
+     "text": {
+      "vi": "Cứ mấy khung thì đổi một lần.",
+      "en": "How many frames before it changes."
+     },
+     "try": {
+      "vi": "3 hoặc 4 ở 24 fps.",
+      "en": "3 or 4 at 24 fps."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Nét rung kiểu vẽ tay",
+    "en": "Hand-drawn wobble"
+   },
+   "rows": [
+    [
+     "Position",
+     {
+      "vi": "0.2",
+      "en": "0.2"
+     }
+    ],
+    [
+     "Noise Scale",
+     {
+      "vi": "0.2",
+      "en": "0.2"
+     }
+    ],
+    [
+     "Step",
+     {
+      "vi": "4",
+      "en": "4"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Nét vỡ thành răng cưa",
+    "en": "The line breaks into spikes"
+   },
+   "a": {
+    "vi": "Hạ Noise Scale, rồi thêm Smooth bên dưới.",
+    "en": "Lower Noise Scale and add Smooth below."
+   }
+  }
+ ],
+ "related": [
+  "gp-modifiers/deform-smooth",
+  "gp-modifiers/deform-offset",
+  "gp-modifiers/generate-line-art"
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "rna": "GeometryNodeJoinGeometry",
+ "when": [
+  {
+   "vi": "Gom nhiều nhánh node thành một kết quả: mặt đất cùng với cây vừa rải lên.",
+   "en": "Bring several branches into one result, such as the ground plus the trees scattered on it."
+  }
+ ],
+ "start": {
+  "vi": "Kéo mọi nhánh vào cùng một ổ Geometry. Ổ này nhận bao nhiêu dây cũng được.",
+  "en": "Drag every branch into the same Geometry socket. It accepts any number of links."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Gộp lại",
+    "en": "Joining"
+   },
+   "items": [
+    {
+     "name": "Geometry",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ổ vào nhiều dây. Các phần chỉ nằm chung, không dính đỉnh vào nhau.",
+      "en": "The multi-input socket. The parts only sit together, their vertices are not merged."
+     },
+     "fig": "join-parts",
+     "caps": [
+      {
+       "vi": "Mặt bàn",
+       "en": "Top"
+      },
+      {
+       "vi": "Chân bàn",
+       "en": "Leg"
+      },
+      {
+       "vi": "Đã gộp",
+       "en": "Joined"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Giữ mặt đất khi rải",
+    "en": "Keep the ground when scattering"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Dây 1",
+      "en": "Link 1"
+     },
+     {
+      "vi": "Group Input",
+      "en": "Group Input"
+     }
+    ],
+    [
+     {
+      "vi": "Dây 2",
+      "en": "Link 2"
+     },
+     {
+      "vi": "Instance on Points",
+      "en": "Instance on Points"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Mặt đất biến mất sau khi rải",
+    "en": "The ground vanished after scattering"
+   },
+   "a": {
+    "vi": "Bạn mới nối Points sang ngõ ra. Nối thêm hình gốc vào Join Geometry.",
+    "en": "Only the points reach the output. Link the original geometry into Join Geometry too."
+   }
+  },
+  {
+   "q": {
+    "vi": "Hai phần vẫn hở ở chỗ nối",
+    "en": "There is still a seam between parts"
+   },
+   "a": {
+    "vi": "Thêm Merge by Distance phía sau, hoặc dùng Mesh Boolean kiểu Union.",
+    "en": "Add Merge by Distance after it, or use Mesh Boolean set to Union."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/geometry-operations-merge-by-distance",
+  "geometry-nodes/mesh-operations-mesh-boolean",
+  "geometry-nodes/geometry-geometry-to-instance"
+ ]
+}

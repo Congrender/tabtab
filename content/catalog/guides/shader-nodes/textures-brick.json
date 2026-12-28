@@ -1,0 +1,221 @@
+{
+ "rna": "ShaderNodeTexBrick",
+ "when": [
+  {
+   "vi": "Tường gạch, sàn lát, ngói, mà không cần ảnh.",
+   "en": "Brick walls, tiled floors and roofs with no image."
+  }
+ ],
+ "start": {
+  "vi": "Chọn hai màu gạch và màu vữa, dùng tọa độ UV hoặc Object, rồi chỉnh Scale.",
+  "en": "Pick two brick colors and a mortar color, use UV or Object coordinates, then set Scale."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Màu",
+    "en": "Colors"
+   },
+   "items": [
+    {
+     "name": "Color 1/2",
+     "prop": "Color1",
+     "def": "0.8",
+     "text": {
+      "vi": "Hai màu gạch, mỗi viên pha ngẫu nhiên giữa hai màu.",
+      "en": "Two brick colors. Each brick gets a random blend."
+     },
+     "try": {
+      "vi": "Chọn hai màu gần nhau.",
+      "en": "Pick two that are close."
+     }
+    },
+    {
+     "name": "Mortar",
+     "prop": "Mortar",
+     "def": "0.0",
+     "text": {
+      "vi": "Màu vữa. Mặc định đen.",
+      "en": "The mortar color. Black by default."
+     },
+     "try": {
+      "vi": "Xám sáng cho tường thật.",
+      "en": "Light gray for a real wall."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Vữa",
+    "en": "Mortar"
+   },
+   "items": [
+    {
+     "name": "Mortar Size",
+     "prop": "Mortar Size",
+     "def": "0.02",
+     "text": {
+      "vi": "Bề rộng mạch vữa.",
+      "en": "How wide the joints are."
+     },
+     "try": {
+      "vi": "0.01 đến 0.03.",
+      "en": "0.01 to 0.03."
+     },
+     "fig": "brick-mortar",
+     "caps": [
+      {
+       "vi": "0.005",
+       "en": "0.005"
+      },
+      {
+       "vi": "0.02",
+       "en": "0.02"
+      },
+      {
+       "vi": "0.06",
+       "en": "0.06"
+      }
+     ]
+    },
+    {
+     "name": "Mortar Smooth",
+     "prop": "Mortar Smooth",
+     "def": "0.1",
+     "text": {
+      "vi": "Mép vữa mềm hay sắc.",
+      "en": "Soft or hard edges on the mortar."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách xếp",
+    "en": "Layout"
+   },
+   "items": [
+    {
+     "name": "Offset",
+     "prop": "offset",
+     "def": "0.5",
+     "text": {
+      "vi": "Hàng sau lệch bao nhiêu. 0 là xếp thẳng như gạch men.",
+      "en": "How far rows shift. 0 lines them up like tiles."
+     },
+     "try": {
+      "vi": "0.5 cho tường, 0 cho gạch men.",
+      "en": "0.5 for walls, 0 for tiles."
+     },
+     "fig": "brick-offset",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      }
+     ]
+    },
+    {
+     "name": "Brick Width",
+     "prop": "Brick Width",
+     "def": "0.5",
+     "text": {
+      "vi": "Chiều dài viên gạch.",
+      "en": "Length of a brick."
+     }
+    },
+    {
+     "name": "Row Height",
+     "prop": "Row Height",
+     "def": "0.25",
+     "text": {
+      "vi": "Chiều cao hàng.",
+      "en": "Height of a row."
+     },
+     "try": {
+      "vi": "1.2 và 0.18 cho ván sàn.",
+      "en": "1.2 and 0.18 for floor boards."
+     },
+     "fig": "brick-size",
+     "caps": [
+      {
+       "vi": "0.5 × 0.25",
+       "en": "0.5 × 0.25"
+      },
+      {
+       "vi": "1.2 × 0.18",
+       "en": "1.2 × 0.18"
+      },
+      {
+       "vi": "0.5 × 0.5",
+       "en": "0.5 × 0.5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Gạch men",
+    "en": "Tiles"
+   },
+   "rows": [
+    [
+     "Offset",
+     {
+      "vi": "0",
+      "en": "0"
+     }
+    ],
+    [
+     "Brick Width",
+     {
+      "vi": "0.5",
+      "en": "0.5"
+     }
+    ],
+    [
+     "Row Height",
+     {
+      "vi": "0.5",
+      "en": "0.5"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vân chỉ có ở một mặt hoặc bị sọc",
+    "en": "It works on one side only"
+   },
+   "a": {
+    "vi": "Texture nằm trên mặt XY. Dùng UV, hoặc xoay bằng Mapping.",
+    "en": "The pattern lies on the XY plane. Use UVs, or turn it with Mapping."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vữa không lõm xuống",
+    "en": "The mortar is flat"
+   },
+   "a": {
+    "vi": "Nối Factor qua Bump, bật Invert, rồi vào Normal.",
+    "en": "Plug Factor through Bump with Invert on, then into Normal."
+   }
+  }
+ ],
+ "related": [
+  "shader-nodes/textures-checker",
+  "shader-nodes/displacement-bump",
+  "shader-nodes/utilities-vector-mapping"
+ ]
+}

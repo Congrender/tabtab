@@ -1,0 +1,151 @@
+{
+ "rna": "GeometryNodeSimulationOutput",
+ "when": [
+  {
+   "vi": "Hạt bay, vệt loang, vật lớn dần: khi khung sau phụ thuộc vào khung trước.",
+   "en": "Flying particles, spreading marks, growth: anything where a frame depends on the one before it."
+  }
+ ],
+ "start": {
+  "vi": "Đặt các node cần lặp giữa Simulation Input và Simulation Output, rồi phát từ khung đầu tiên.",
+  "en": "Put the repeating nodes between Simulation Input and Simulation Output, then play from the first frame."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Trong vùng",
+    "en": "Inside the zone"
+   },
+   "items": [
+    {
+     "name": "Geometry",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Trạng thái của khung trước đi vào, trạng thái mới đi ra.",
+      "en": "The previous frame's state comes in and the new state goes out."
+     },
+     "fig": "simulation-frame",
+     "caps": [
+      {
+       "vi": "Khung 1",
+       "en": "Frame 1"
+      },
+      {
+       "vi": "Khung 15",
+       "en": "Frame 15"
+      },
+      {
+       "vi": "Khung 40",
+       "en": "Frame 40"
+      }
+     ]
+    },
+    {
+     "name": "Delta Time",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Số giây giữa hai khung.",
+      "en": "Seconds between two frames."
+     },
+     "try": {
+      "vi": "Nhân tốc độ với số này để tốc độ không đổi khi đổi fps.",
+      "en": "Multiply speeds by it so they don't change with the frame rate."
+     }
+    },
+    {
+     "name": "Skip",
+     "prop": "Skip",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bật thì bỏ qua tính toán trong vùng.",
+      "en": "When on, the zone's work is skipped."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Lưu lại",
+    "en": "Saving"
+   },
+   "items": [
+    {
+     "name": "Bake",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Tính trước và lưu vào file hoặc đĩa.",
+      "en": "Computes ahead and saves to the file or to disk."
+     },
+     "try": {
+      "vi": "Luôn Bake trước khi render.",
+      "en": "Always bake before the final render."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Hạt bay theo gió xoáy",
+    "en": "Particles in swirling wind"
+   },
+   "rows": [
+    [
+     "Set Position Offset",
+     {
+      "vi": "Noise Texture × Delta Time",
+      "en": "Noise Texture × Delta Time"
+     }
+    ],
+    [
+     "Noise",
+     {
+      "vi": "4D, W = Scene Time",
+      "en": "4D, W = Scene Time"
+     }
+    ],
+    [
+     "Bake",
+     {
+      "vi": "trước khi render",
+      "en": "before rendering"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không có gì chuyển động",
+    "en": "Nothing moves"
+   },
+   "a": {
+    "vi": "Đang ở giữa timeline. Quay về khung đầu rồi phát, mô phỏng không tua được.",
+    "en": "You are in the middle of the timeline. Go to the first frame and play, a simulation can't be scrubbed."
+   }
+  },
+  {
+   "q": {
+    "vi": "Render ra khác với viewport",
+    "en": "The render differs from the viewport"
+   },
+   "a": {
+    "vi": "Chưa Bake. Bake rồi render lại.",
+    "en": "It wasn't baked. Bake, then render again."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/utilities-repeat-zone",
+  "geometry-nodes/geometry-operations-bake",
+  "geometry-nodes/input-scene-scene-time"
+ ]
+}

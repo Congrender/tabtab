@@ -1,0 +1,158 @@
+{
+ "rna": "GeometryNodeRaycast",
+ "when": [
+  {
+   "vi": "Thả vật xuống mặt đất gồ ghề, hoặc bọc lưới này lên lưới kia theo một hướng.",
+   "en": "Drop things onto uneven ground, or wrap one mesh onto another in one direction."
+  }
+ ],
+ "start": {
+  "vi": "Nối mặt đất vào Target Geometry, để Ray Direction hướng xuống, rồi nối Hit Position vào Position của Set Position.",
+  "en": "Plug the ground into Target Geometry, keep Ray Direction pointing down, then link Hit Position to the Position of Set Position."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Bắn tia",
+    "en": "Casting the ray"
+   },
+   "items": [
+    {
+     "name": "Target Geometry",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Lưới cần tìm điểm chạm.",
+      "en": "The mesh to hit."
+     },
+     "fig": "raycast-on",
+     "caps": [
+      {
+       "vi": "Trước",
+       "en": "Before"
+      },
+      {
+       "vi": "Position = Hit Position",
+       "en": "Position = Hit Position"
+      }
+     ]
+    },
+    {
+     "name": "Ray Direction",
+     "prop": "Ray Direction",
+     "def": "0, 0, -1",
+     "text": {
+      "vi": "Hướng bắn. Mặc định là thẳng xuống.",
+      "en": "The direction. Straight down by default."
+     }
+    },
+    {
+     "name": "Ray Length",
+     "prop": "Ray Length",
+     "def": "100.0",
+     "text": {
+      "vi": "Bắn xa tối đa bao nhiêu mét.",
+      "en": "The longest distance, in meters."
+     }
+    },
+    {
+     "name": "Source Position",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Điểm bắt đầu. Để trống thì là vị trí của chính điểm đó.",
+      "en": "Where it starts. Left empty it is the point itself."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Lấy dữ liệu tại chỗ chạm",
+    "en": "Reading data at the hit"
+   },
+   "items": [
+    {
+     "name": "Interpolation",
+     "prop": "Interpolation",
+     "def": "Interpolated",
+     "text": {
+      "vi": "Pha giá trị giữa các đỉnh, hoặc lấy của phần tử gần nhất.",
+      "en": "Blends values between vertices, or takes the nearest one."
+     }
+    },
+    {
+     "name": "Is Hit",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ổ ra: tia có chạm hay không.",
+      "en": "An output: whether the ray hit anything."
+     },
+     "try": {
+      "vi": "Nối vào Selection để bỏ các tia trượt.",
+      "en": "Plug it into Selection to skip the misses."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cây đứng trên đồi",
+    "en": "Trees on a hill"
+   },
+   "rows": [
+    [
+     "Source",
+     {
+      "vi": "điểm ở trên cao",
+      "en": "points up high"
+     }
+    ],
+    [
+     "Selection",
+     {
+      "vi": "Is Hit",
+      "en": "Is Hit"
+     }
+    ],
+    [
+     "Rotation",
+     {
+      "vi": "Align Rotation to Vector, Hit Normal",
+      "en": "Align Rotation to Vector, Hit Normal"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Điểm chạy về gốc tọa độ",
+    "en": "Points fly to the world origin"
+   },
+   "a": {
+    "vi": "Tia không chạm trả về 0. Nối Is Hit vào Selection của Set Position.",
+    "en": "A missed ray returns zero. Link Is Hit to the Selection of Set Position."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không chạm gì cả",
+    "en": "Nothing is hit"
+   },
+   "a": {
+    "vi": "Điểm nằm dưới mặt đất, hoặc Object Info chưa để Relative.",
+    "en": "The points are below the ground, or Object Info is not set to Relative."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/geometry-sample-geometry-proximity",
+  "geometry-nodes/geometry-write-set-position",
+  "geometry-nodes/input-scene-object-info"
+ ]
+}

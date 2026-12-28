@@ -1,0 +1,151 @@
+{
+ "rna": "GreasePencilOutlineModifier",
+ "when": [
+  {
+   "vi": "Biến một nét dày thành đường viền rỗng, như chữ có viền.",
+   "en": "Turn a thick stroke into a hollow outline, like outlined lettering."
+  }
+ ],
+ "start": {
+  "vi": "Vẽ nét dày, thêm modifier, rồi chỉnh Thickness của viền.",
+  "en": "Draw a thick stroke, add the modifier, then set the Thickness of the outline."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đường viền",
+    "en": "The outline"
+   },
+   "items": [
+    {
+     "name": "Thickness",
+     "prop": "thickness",
+     "def": "1",
+     "text": {
+      "vi": "Độ dày của viền mới.",
+      "en": "How thick the new outline is."
+     },
+     "try": {
+      "vi": "2 đến 10.",
+      "en": "2 to 10."
+     },
+     "fig": "gpoutline-on",
+     "caps": [
+      {
+       "vi": "Nét gốc",
+       "en": "Original stroke"
+      },
+      {
+       "vi": "Có Outline",
+       "en": "With Outline"
+      }
+     ]
+    },
+    {
+     "name": "Keep Shape",
+     "prop": "use_keep_shape",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Giữ kích thước ngoài đúng bằng nét gốc.",
+      "en": "Keeps the outer size of the original."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     }
+    },
+    {
+     "name": "Outline Material",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vật liệu riêng cho viền.",
+      "en": "A separate material for the outline."
+     },
+     "try": {
+      "vi": "Chọn vật liệu có cả Stroke và Fill để vừa viền vừa tô.",
+      "en": "Pick one with both Stroke and Fill to get an outline and a fill."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ mịn",
+    "en": "Smoothness"
+   },
+   "items": [
+    {
+     "name": "Subdivisions",
+     "prop": "subdivision",
+     "def": "3",
+     "text": {
+      "vi": "Độ tròn ở hai đầu nét.",
+      "en": "How round the ends are."
+     },
+     "try": {
+      "vi": "3 đến 5.",
+      "en": "3 to 5."
+     }
+    },
+    {
+     "name": "Sample Length",
+     "prop": "sample_length",
+     "def": "0.0",
+     "text": {
+      "vi": "Khoảng cách giữa các điểm của viền. 0 là không chia lại.",
+      "en": "The distance between points on the outline. 0 leaves them alone."
+     },
+     "try": {
+      "vi": "0.02 khi viền gồ ghề.",
+      "en": "0.02 when the outline looks rough."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Chữ có viền",
+    "en": "Outlined letters"
+   },
+   "rows": [
+    [
+     "Thickness",
+     {
+      "vi": "4",
+      "en": "4"
+     }
+    ],
+    [
+     "Outline Material",
+     {
+      "vi": "Stroke + Fill",
+      "en": "Stroke + Fill"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Viền sai khi xoay góc nhìn",
+    "en": "The outline breaks when you turn the view"
+   },
+   "a": {
+    "vi": "Modifier tính theo camera của cảnh. Đặt camera rồi nhìn qua camera.",
+    "en": "It is computed from the scene camera. Add one and look through it."
+   }
+  }
+ ],
+ "related": [
+  "gp-modifiers/deform-thickness",
+  "gp-modifiers/generate-multiple-strokes",
+  "gp-modifiers/generate-envelope"
+ ]
+}

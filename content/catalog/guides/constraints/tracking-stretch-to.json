@@ -1,0 +1,159 @@
+{
+ "rna": "StretchToConstraint",
+ "when": [
+  {
+   "vi": "Vật co giãn nối hai điểm: lò xo, piston, tay cao su.",
+   "en": "Something elastic between two points: springs, pistons, rubber arms."
+  },
+  {
+   "vi": "Nhân vật hoạt hình cần co giãn khi bật nhảy.",
+   "en": "Cartoon characters that squash and stretch."
+  }
+ ],
+ "start": {
+  "vi": "Đặt bone hoặc vật chĩa theo trục Y, thêm constraint, chọn Target, rồi di chuyển mục tiêu.",
+  "en": "Point the bone or object along its Y axis, add the constraint, pick the Target, then move the target."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Độ dài",
+    "en": "Length"
+   },
+   "items": [
+    {
+     "name": "Target",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Điểm đầu kia của vật co giãn.",
+      "en": "The other end of the stretch."
+     }
+    },
+    {
+     "name": "Original Length",
+     "prop": "rest_length",
+     "def": "0.0",
+     "text": {
+      "vi": "Độ dài khi không co giãn. 0 là để Blender tự đo lần đầu.",
+      "en": "The length at rest. 0 lets Blender measure it the first time."
+     },
+     "try": {
+      "vi": "Bấm Reset Original Length sau khi đổi khoảng cách ban đầu.",
+      "en": "Press Reset Original Length after you change the starting distance."
+     },
+     "fig": "stretch-length",
+     "caps": [
+      {
+       "vi": "Ngắn hơn",
+       "en": "Shorter"
+      },
+      {
+       "vi": "Đúng độ dài gốc",
+       "en": "At its original length"
+      },
+      {
+       "vi": "Dài hơn",
+       "en": "Longer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giữ thể tích",
+    "en": "Keeping the volume"
+   },
+   "items": [
+    {
+     "name": "Maintain Volume",
+     "prop": "volume",
+     "def": "XZ",
+     "text": {
+      "vi": "Khi dài ra thì co ngang ở trục nào. None là không co.",
+      "en": "Which axes get thinner as it grows. None keeps the width."
+     },
+     "try": {
+      "vi": "XZ cho cao su, None cho piston.",
+      "en": "XZ for rubber, None for pistons."
+     },
+     "fig": "stretch-volume",
+     "caps": [
+      {
+       "vi": "XZ",
+       "en": "XZ"
+      },
+      {
+       "vi": "None",
+       "en": "None"
+      }
+     ]
+    },
+    {
+     "name": "Volume Variation",
+     "prop": "bulge",
+     "def": "1.0",
+     "text": {
+      "vi": "Mức phình ra hoặc thóp lại.",
+      "en": "How strongly it bulges or thins."
+     },
+     "try": {
+      "vi": "0.5 cho vật cứng hơn.",
+      "en": "0.5 for stiffer things."
+     }
+    },
+    {
+     "name": "Rotation",
+     "prop": "keep_axis",
+     "def": "Swing",
+     "text": {
+      "vi": "Cách xoay để giữ hướng. Swing quay đường ngắn nhất.",
+      "en": "How it turns to aim. Swing takes the shortest way."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Lò xo hoặc dây cao su",
+    "en": "Spring or rubber band"
+   },
+   "rows": [
+    [
+     "Maintain Volume",
+     {
+      "vi": "XZ",
+      "en": "XZ"
+     }
+    ],
+    [
+     "Volume Variation",
+     {
+      "vi": "1.0",
+      "en": "1.0"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật bị kéo sai chiều",
+    "en": "It stretches the wrong way"
+   },
+   "a": {
+    "vi": "Stretch To luôn dùng trục Y. Xoay lưới trong Edit Mode để chiều dài nằm theo Y.",
+    "en": "Stretch To always works along Y. Turn the mesh in Edit Mode so its length runs along Y."
+   }
+  }
+ ],
+ "related": [
+  "constraints/tracking-damped-track",
+  "constraints/transform-maintain-volume",
+  "constraints/tracking-ik-solver"
+ ]
+}

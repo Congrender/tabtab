@@ -1,0 +1,262 @@
+{
+ "rna": "group:Array",
+ "when": [
+  {
+   "vi": "Lặp một vật thành hàng, vòng tròn hoặc dọc theo đường cong: hàng rào, bậc thang, ghế quanh bàn.",
+   "en": "Repeat an object in a row, a circle or along a curve: fences, stairs, chairs around a table."
+  },
+  {
+   "vi": "Muốn đổi số lượng hay khoảng cách bất cứ lúc nào.",
+   "en": "You want to change the number or the spacing at any time."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier, giữ Shape là Line, tăng Count lên 5, rồi kéo Offset X để giãn khoảng cách.",
+  "en": "Add the modifier, keep Shape on Line, raise Count to 5, then drag Offset X to space the copies."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Hình dạng và số lượng",
+    "en": "Shape and number"
+   },
+   "items": [
+    {
+     "name": "Shape",
+     "prop": "Shape",
+     "def": "Line",
+     "text": {
+      "vi": "Cách xếp bản sao: Line thành hàng, Circle thành vòng, Curve dọc đường cong, Transform theo một object khác.",
+      "en": "How the copies are laid out: Line makes a row, Circle a ring, Curve follows a curve, Transform follows another object."
+     },
+     "try": {
+      "vi": "Line cho hàng rào, Circle cho ghế quanh bàn.",
+      "en": "Line for fences, Circle for chairs around a table."
+     },
+     "fig": "array-shape",
+     "caps": [
+      {
+       "vi": "Line",
+       "en": "Line"
+      },
+      {
+       "vi": "Circle",
+       "en": "Circle"
+      }
+     ]
+    },
+    {
+     "name": "Count",
+     "prop": "Count",
+     "def": "3",
+     "text": {
+      "vi": "Số bản sao, tính cả vật gốc.",
+      "en": "How many copies, the original included."
+     },
+     "try": {
+      "vi": "Bắt đầu với 5.",
+      "en": "Start with 5."
+     },
+     "fig": "array-count",
+     "caps": [
+      {
+       "vi": "2",
+       "en": "2"
+      },
+      {
+       "vi": "4",
+       "en": "4"
+      },
+      {
+       "vi": "6",
+       "en": "6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Khoảng cách",
+    "en": "Spacing"
+   },
+   "items": [
+    {
+     "name": "Offset Method",
+     "prop": "Offset Method",
+     "def": "Relative",
+     "text": {
+      "vi": "Relative đo theo kích thước vật. Offset đo bằng mét. Endpoint chia đều các bản sao tới một điểm cuối.",
+      "en": "Relative measures in object sizes. Offset measures in meters. Endpoint spreads the copies evenly to an end point."
+     },
+     "try": {
+      "vi": "Relative khi các bản sao cần nằm sát nhau.",
+      "en": "Relative when the copies must touch."
+     }
+    },
+    {
+     "name": "Offset",
+     "prop": "Offset",
+     "def": "1.0",
+     "text": {
+      "vi": "Với Relative, X bằng 1 là xếp sát nhau, 1.5 là hở nửa thân vật.",
+      "en": "With Relative, 1 on X puts the copies side by side and 1.5 leaves half an object between them."
+     },
+     "try": {
+      "vi": "1 cho gạch, 1.2 đến 2 cho cọc rào.",
+      "en": "1 for bricks, 1.2 to 2 for fence posts."
+     },
+     "fig": "array-gap",
+     "caps": [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "1.5",
+       "en": "1.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cho bớt đều",
+    "en": "Making it less regular"
+   },
+   "items": [
+    {
+     "name": "Randomize",
+     "prop": "Randomize",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Xê dịch, xoay và đổi cỡ từng bản sao một chút.",
+      "en": "Shifts, turns and resizes each copy a little."
+     },
+     "try": {
+      "vi": "Rotation vài độ và Scale 0.1 là đủ tự nhiên.",
+      "en": "A few degrees of Rotation and 0.1 of Scale already look natural."
+     },
+     "fig": "array-random",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật, giá trị lớn",
+       "en": "On, large values"
+      }
+     ]
+    },
+    {
+     "name": "Realize Instances",
+     "prop": "Realize Instances",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Biến bản sao thành lưới thật để modifier phía sau sửa được từng bản.",
+      "en": "Turns the copies into real mesh so later modifiers can change each one."
+     },
+     "try": {
+      "vi": "Tắt khi có hàng nghìn bản sao và chỉ cần render.",
+      "en": "Off when there are thousands of copies that only need rendering."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Ghế quanh bàn",
+    "en": "Chairs around a table"
+   },
+   "rows": [
+    [
+     "Shape",
+     {
+      "vi": "Circle",
+      "en": "Circle"
+     }
+    ],
+    [
+     "Count",
+     {
+      "vi": "6",
+      "en": "6"
+     }
+    ],
+    [
+     "Radius",
+     {
+      "vi": "1.2 m",
+      "en": "1.2 m"
+     }
+    ]
+   ]
+  },
+  {
+   "title": {
+    "vi": "Dây xích dọc đường cong",
+    "en": "Chain along a curve"
+   },
+   "rows": [
+    [
+     "Shape",
+     {
+      "vi": "Curve",
+      "en": "Curve"
+     }
+    ],
+    [
+     "Count Method",
+     {
+      "vi": "Distance",
+      "en": "Distance"
+     }
+    ],
+    [
+     "Curve Object",
+     {
+      "vi": "đường cong của bạn",
+      "en": "your curve"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bản sao to dần hoặc bị nghiêng",
+    "en": "The copies grow or tilt"
+   },
+   "a": {
+    "vi": "Object còn Scale hoặc Rotation riêng. Bấm Ctrl+A › All Transforms.",
+    "en": "The object still has its own Scale or Rotation. Press Ctrl+A › All Transforms."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không thấy các ô như trong bài hướng dẫn cũ",
+    "en": "The fields do not match an older tutorial"
+   },
+   "a": {
+    "vi": "Bản cũ nằm trong Array (Legacy). Array mới dựng trên Geometry Nodes nên tên ô khác.",
+    "en": "That one is now Array (Legacy). The new Array is built on Geometry Nodes, so its fields have other names."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-array-legacy",
+  "modifiers/generate-scatter-on-surface",
+  "modifiers/deform-curve"
+ ]
+}

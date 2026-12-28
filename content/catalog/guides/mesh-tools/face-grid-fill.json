@@ -1,0 +1,141 @@
+{
+ "rna": "mesh.fill_grid",
+ "when": [
+  {
+   "vi": "Lấp lỗ bằng lưới bốn cạnh gọn gàng: nắp trụ, miệng ống, chỗ hở trên nhân vật.",
+   "en": "Fill a hole with a neat grid of quads: cylinder caps, pipe ends, gaps in a character."
+  }
+ ],
+ "start": {
+  "vi": "Chọn vòng cạnh quanh lỗ (Alt và chuột trái), rồi bấm Ctrl+F › Grid Fill.",
+  "en": "Select the loop around the hole (Alt-click), then press Ctrl+F › Grid Fill."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Hướng lưới",
+    "en": "Grid direction"
+   },
+   "items": [
+    {
+     "name": "Span",
+     "prop": "span",
+     "def": "1",
+     "text": {
+      "vi": "Số cột của lưới lấp.",
+      "en": "How many columns the grid has."
+     },
+     "try": {
+      "vi": "Khoảng một phần tư số cạnh của lỗ.",
+      "en": "About a quarter of the edges around the hole."
+     },
+     "fig": "gridfill-steps",
+     "caps": [
+      {
+       "vi": "Lỗ hở",
+       "en": "The hole"
+      },
+      {
+       "vi": "Phím F: một n-gon",
+       "en": "F key: one n-gon"
+      },
+      {
+       "vi": "Grid Fill",
+       "en": "Grid Fill"
+      }
+     ]
+    },
+    {
+     "name": "Offset",
+     "prop": "offset",
+     "def": "0",
+     "text": {
+      "vi": "Xoay lưới quanh lỗ.",
+      "en": "Turns the grid around the hole."
+     },
+     "try": {
+      "vi": "Đổi đến khi các đường khớp với lưới bên ngoài.",
+      "en": "Change it until the lines match the mesh outside."
+     }
+    },
+    {
+     "name": "Simple Blending",
+     "prop": "use_interp_simple",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Nội suy đơn giản, không giữ độ cong xung quanh.",
+      "en": "Uses simple blending and ignores the curve around the hole."
+     },
+     "try": {
+      "vi": "Bật khi mặt lấp phồng lạ.",
+      "en": "On if the fill bulges oddly."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Nắp trụ sạch",
+    "en": "Clean cylinder cap"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Trụ",
+      "en": "Cylinder"
+     },
+     {
+      "vi": "16 hoặc 32 cạnh",
+      "en": "16 or 32 sides"
+     }
+    ],
+    [
+     "1",
+     {
+      "vi": "xóa mặt nắp",
+      "en": "delete the cap"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Grid Fill",
+      "en": "Grid Fill"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Báo lỗi không lấp được",
+    "en": "It refuses to fill"
+   },
+   "a": {
+    "vi": "Số cạnh quanh lỗ phải chẵn. Thêm hoặc bỏ một đỉnh.",
+    "en": "The number of edges around the hole must be even. Add or remove a point."
+   }
+  },
+  {
+   "q": {
+    "vi": "Lưới bị vặn",
+    "en": "The grid looks twisted"
+   },
+   "a": {
+    "vi": "Đổi Offset từng số một.",
+    "en": "Change Offset one step at a time."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/face-fill",
+  "mesh-tools/vertex-make-face-edge",
+  "mesh-tools/edge-bridge-edge-loops"
+ ]
+}

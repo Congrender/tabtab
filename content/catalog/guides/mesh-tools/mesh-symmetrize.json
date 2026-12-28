@@ -1,0 +1,115 @@
+{
+ "rna": "mesh.symmetrize",
+ "when": [
+  {
+   "vi": "Chép một nửa lưới sang nửa kia khi đã sửa lệch một bên.",
+   "en": "Copy one half of a mesh to the other after editing one side."
+  }
+ ],
+ "start": {
+  "vi": "Chọn tất cả bằng A, chọn Mesh › Symmetrize, rồi chọn Direction.",
+  "en": "Select all with A, choose Mesh › Symmetrize, then pick the Direction."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Hướng chép",
+    "en": "Copy direction"
+   },
+   "items": [
+    {
+     "name": "Direction",
+     "prop": "direction",
+     "def": "-X to +X",
+     "text": {
+      "vi": "Nửa nào được giữ làm mẫu và chép sang phía nào.",
+      "en": "Which half is the model and which side it is copied to."
+     },
+     "try": {
+      "vi": "Sai bên thì đổi sang chiều ngược lại.",
+      "en": "If it picks the wrong side, choose the opposite."
+     },
+     "fig": "symmetrize-direction",
+     "caps": [
+      {
+       "vi": "Trước, lệch hai bên",
+       "en": "Before, uneven"
+      },
+      {
+       "vi": "-X to +X",
+       "en": "-X to +X"
+      },
+      {
+       "vi": "+X to -X",
+       "en": "+X to -X"
+      }
+     ]
+    },
+    {
+     "name": "Threshold",
+     "prop": "threshold",
+     "def": "0.0001",
+     "text": {
+      "vi": "Đỉnh gần đường giữa hơn mức này được kéo vào đúng giữa.",
+      "en": "Points closer to the middle than this are moved onto it."
+     },
+     "try": {
+      "vi": "Tăng nhẹ khi đường giữa bị hở.",
+      "en": "Raise it a little if the middle has a gap."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Sửa khuôn mặt",
+    "en": "Fixing a face"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "sửa một bên",
+      "en": "edit one side"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "A, Symmetrize",
+      "en": "A, Symmetrize"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật bị cắt mất một phần",
+    "en": "Part of the object is cut away"
+   },
+   "a": {
+    "vi": "Origin không nằm ở giữa. Đặt lại Origin trước.",
+    "en": "The Origin is not in the middle. Set it first."
+   }
+  },
+  {
+   "q": {
+    "vi": "Shape Key hoặc trọng số bị sai",
+    "en": "Shape keys or weights go wrong"
+   },
+   "a": {
+    "vi": "Lưu tệp trước, vì lệnh này tạo lại nửa lưới.",
+    "en": "Save first, because this rebuilds half the mesh."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-mirror",
+  "mesh-tools/mesh-snap-symmetry",
+  "mesh-tools/mesh-mirror"
+ ]
+}

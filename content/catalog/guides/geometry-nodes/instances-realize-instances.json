@@ -1,0 +1,133 @@
+{
+ "rna": "GeometryNodeRealizeInstances",
+ "when": [
+  {
+   "vi": "Cần sửa từng đỉnh của các bản sao: biến dạng, gộp đỉnh, Boolean, xuất ra phần mềm khác.",
+   "en": "Edit single vertices of the copies: deform, merge, use booleans, or export to other software."
+  }
+ ],
+ "start": {
+  "vi": "Đặt node này ngay trước node cần lưới thật, càng muộn càng tốt.",
+  "en": "Place it right before the node that needs real mesh, as late as possible."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Biến thành lưới thật",
+    "en": "Making it real"
+   },
+   "items": [
+    {
+     "name": "Geometry",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Hình chứa instance. Ở ảnh dưới, Set Position chỉ làm méo được khối hộp khi đã có Realize Instances.",
+      "en": "The geometry with instances. Below, Set Position can only bend the boxes once Realize Instances is there."
+     },
+     "fig": "realize-deform",
+     "caps": [
+      {
+       "vi": "Không có Realize",
+       "en": "Without Realize"
+      },
+      {
+       "vi": "Có Realize",
+       "en": "With Realize"
+      }
+     ]
+    },
+    {
+     "name": "Selection",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ biến những instance được chọn.",
+      "en": "Realizes only the selected instances."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Instance lồng nhau",
+    "en": "Nested instances"
+   },
+   "items": [
+    {
+     "name": "Realize All",
+     "prop": "Realize All",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Mở hết mọi tầng instance lồng nhau.",
+      "en": "Opens every nested level."
+     },
+     "try": {
+      "vi": "Tắt khi chỉ muốn mở tầng ngoài.",
+      "en": "Turn it off to open the outer level only."
+     }
+    },
+    {
+     "name": "Depth",
+     "prop": "Depth",
+     "def": "0",
+     "text": {
+      "vi": "Số tầng cần mở khi Realize All tắt.",
+      "en": "How many levels to open when Realize All is off."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Đá dính liền mặt đất",
+    "en": "Rocks fused to the ground"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "Instance on Points",
+      "en": "Instance on Points"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Realize Instances",
+      "en": "Realize Instances"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Mesh Boolean, Union, Hole Tolerant",
+      "en": "Mesh Boolean, Union, Hole Tolerant"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Máy chậm hẳn hoặc treo",
+    "en": "Everything slows down or freezes"
+   },
+   "a": {
+    "vi": "Số đỉnh bằng số instance nhân số đỉnh của vật. Giảm Density hoặc dùng vật đơn giản hơn trước khi Realize.",
+    "en": "The vertex count is copies times vertices. Lower Density or use a simpler object before realizing."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/instances-instance-on-points",
+  "geometry-nodes/geometry-join-geometry",
+  "modifiers/geometry-nodes"
+ ]
+}

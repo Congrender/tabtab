@@ -1,0 +1,146 @@
+{
+ "rna": "GeometryNodeCurveToMesh",
+ "when": [
+  {
+   "vi": "Làm dây điện, ống nước, lan can, đường ray từ một đường cong.",
+   "en": "Make cables, pipes, railings or tracks from a curve."
+  }
+ ],
+ "start": {
+  "vi": "Nối đường cong vào Curve và một Curve Circle bán kính 0.05 vào Profile Curve.",
+  "en": "Plug your curve into Curve and a Curve Circle with radius 0.05 into Profile Curve."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Tiết diện",
+    "en": "The cross-section"
+   },
+   "items": [
+    {
+     "name": "Profile Curve",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Hình cắt ngang chạy dọc đường cong. Để trống thì chỉ ra cạnh, không có mặt.",
+      "en": "The shape swept along the curve. Left empty you get edges and no faces."
+     },
+     "fig": "curvemesh-profile",
+     "caps": [
+      {
+       "vi": "Để trống",
+       "en": "Empty"
+      },
+      {
+       "vi": "Curve Circle",
+       "en": "Curve Circle"
+      },
+      {
+       "vi": "Star",
+       "en": "Star"
+      }
+     ]
+    },
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "1.0",
+     "text": {
+      "vi": "Cỡ của tiết diện tại từng điểm.",
+      "en": "The size of the cross-section at each point."
+     },
+     "try": {
+      "vi": "Nối Spline Parameter để thuôn dần.",
+      "en": "Plug in Spline Parameter for a taper."
+     },
+     "fig": "curvemesh-scale",
+     "caps": [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "Spline Parameter",
+       "en": "Spline Parameter"
+      }
+     ]
+    },
+    {
+     "name": "Fill Caps",
+     "prop": "Fill Caps",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bịt hai đầu ống.",
+      "en": "Closes both ends."
+     },
+     "try": {
+      "vi": "Bật khi đầu ống lộ ra, hoặc khi cần Boolean.",
+      "en": "Turn it on when the ends show, or before a boolean."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Dây điện võng",
+    "en": "Hanging cable"
+   },
+   "rows": [
+    [
+     "Curve",
+     {
+      "vi": "Quadratic Bézier",
+      "en": "Quadratic Bézier"
+     }
+    ],
+    [
+     "Profile Curve",
+     {
+      "vi": "Curve Circle, 0.02",
+      "en": "Curve Circle, 0.02"
+     }
+    ],
+    [
+     "Fill Caps",
+     {
+      "vi": "tắt",
+      "en": "off"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Ống bị xoắn",
+    "en": "The tube twists"
+   },
+   "a": {
+    "vi": "Thêm Set Curve Normal, chọn Minimum Twist hoặc Z-Up.",
+    "en": "Add Set Curve Normal and choose Minimum Twist or Z-Up."
+   }
+  },
+  {
+   "q": {
+    "vi": "Lưới quá nặng",
+    "en": "The mesh is too heavy"
+   },
+   "a": {
+    "vi": "Giảm Resolution của Curve Circle, và dùng Resample Curve trước node này.",
+    "en": "Lower the Curve Circle's Resolution and put Resample Curve before this node."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/curve-operations-resample-curve",
+  "geometry-nodes/generate-curve-to-tube",
+  "geometry-nodes/curve-write-set-curve-radius",
+  "geometry-nodes/curve-primitives-curve-circle"
+ ]
+}

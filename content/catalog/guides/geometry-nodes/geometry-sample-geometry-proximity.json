@@ -1,0 +1,143 @@
+{
+ "rna": "GeometryNodeProximity",
+ "when": [
+  {
+   "vi": "Cho vật phản ứng khi vật khác lại gần: cỏ rạp xuống, ô gạch nhấc lên, đèn sáng dần.",
+   "en": "Make things react as another object gets close: grass flattens, tiles lift, lights fade in."
+  }
+ ],
+ "start": {
+  "vi": "Nối vật điều khiển vào ổ hình, lấy Distance qua Map Range, rồi nối vào Scale.",
+  "en": "Plug the controller into the geometry socket, run Distance through Map Range, then into Scale."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đo khoảng cách",
+    "en": "Measuring"
+   },
+   "items": [
+    {
+     "name": "Target Element",
+     "prop": "target_element",
+     "def": "Faces",
+     "text": {
+      "vi": "Đo tới điểm, cạnh hay mặt gần nhất.",
+      "en": "Measure to the closest point, edge or face."
+     },
+     "try": {
+      "vi": "Faces cho đa số trường hợp.",
+      "en": "Faces in most cases."
+     }
+    },
+    {
+     "name": "Distance",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ổ ra: khoảng cách, tính bằng mét.",
+      "en": "An output: the distance, in meters."
+     },
+     "fig": "proximity-distance",
+     "caps": [
+      {
+       "vi": "Bóng bên trái",
+       "en": "Ball at left"
+      },
+      {
+       "vi": "Giữa",
+       "en": "Middle"
+      },
+      {
+       "vi": "Bên phải",
+       "en": "Right"
+      }
+     ]
+    },
+    {
+     "name": "Position",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ổ ra: điểm gần nhất trên hình đích.",
+      "en": "An output: the closest spot on the target."
+     },
+     "try": {
+      "vi": "Nối vào Set Position để hút dính vào mặt.",
+      "en": "Plug it into Set Position to snap to the surface."
+     }
+    },
+    {
+     "name": "Sample Position",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Nơi đo từ đó. Để trống thì là vị trí từng điểm.",
+      "en": "Where to measure from. Left empty it is each point's position."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Ô gạch nhấc lên khi có người bước qua",
+    "en": "Tiles that rise underfoot"
+   },
+   "rows": [
+    [
+     "Map Range From",
+     {
+      "vi": "0 – 1.5 m",
+      "en": "0 – 1.5 m"
+     }
+    ],
+    [
+     "Map Range To",
+     {
+      "vi": "1 – 0",
+      "en": "1 – 0"
+     }
+    ],
+    [
+     {
+      "vi": "Nối vào",
+      "en": "Into"
+     },
+     {
+      "vi": "Translate Instances Z",
+      "en": "Translate Instances Z"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Phản ứng sai chỗ",
+    "en": "The effect is in the wrong place"
+   },
+   "a": {
+    "vi": "Object Info của vật điều khiển phải để Relative.",
+    "en": "Set the controller's Object Info to Relative."
+   }
+  },
+  {
+   "q": {
+    "vi": "Distance âm hay dương đều giống nhau",
+    "en": "Inside and outside look the same"
+   },
+   "a": {
+    "vi": "Node chỉ cho khoảng cách dương. Muốn phân biệt trong ngoài thì dùng Mesh to SDF Grid.",
+    "en": "The distance is never negative. To tell inside from outside, use Mesh to SDF Grid."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/geometry-sample-raycast",
+  "geometry-nodes/utilities-math-map-range",
+  "geometry-nodes/geometry-sample-sample-nearest"
+ ]
+}
