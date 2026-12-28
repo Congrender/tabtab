@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import Icon from "@/components/Icon";
+import ItemIcon from "@/components/ItemIcon";
 import CatalogList from "@/components/CatalogList";
 import { getEntries } from "@/lib/catalog";
+import { levelOf } from "@/lib/guide";
 import { catalogType, catalogTypes, catLabel } from "@/lib/catalog-shared";
 import { LANGS, type Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
@@ -32,7 +33,7 @@ export default async function CatalogTypePage({ params }: PageProps<"/[lang]/cat
         <ArrowLeft size={14} aria-hidden /> {t(lang, "cat_eyebrow")}
       </Link>
       <h1 className="mt-2 flex items-center gap-3 text-[28px] font-extrabold leading-9 tracking-tight">
-        <Icon name={x.icon} size={26} className="text-accent-ink" />
+        <ItemIcon id={type} size={40} />
         {x.title[lang]}
       </h1>
       <p className="mt-2 max-w-3xl text-muted">{x.blurb[lang]}</p>
@@ -40,7 +41,7 @@ export default async function CatalogTypePage({ params }: PageProps<"/[lang]/cat
         lang={lang}
         type={type}
         cats={cats}
-        entries={entries.map((e) => ({ id: e.id, name: e.name, cat: e.cat, line: lang === "vi" && e.vi ? e.vi : e.desc, shortcut: e.shortcut }))}
+        entries={entries.map((e) => ({ id: e.id, name: e.name, cat: e.cat, line: lang === "vi" && e.vi ? e.vi : e.desc, shortcut: e.shortcut, level: levelOf(type, e.id) }))}
       />
       <p className="mt-8 max-w-3xl text-[12px] leading-[18px] text-muted">{t(lang, "cat_credit")}</p>
     </div>

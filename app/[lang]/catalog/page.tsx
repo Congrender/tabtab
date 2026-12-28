@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { typeStats } from "@/lib/catalog";
+import ItemIcon from "@/components/ItemIcon";
+import { getEntries, typeStats } from "@/lib/catalog";
+import { levelOf } from "@/lib/guide";
 import { refGroups } from "@/lib/manual";
 import { optionStats } from "@/lib/options";
 import type { Lang } from "@/lib/types";
@@ -36,12 +38,11 @@ export default async function CatalogPage({ params }: PageProps<"/[lang]/catalog
         </Link>
         {types.map((x) => {
           const g = refGroups.find((r) => r.id === x.group);
+          const deep = getEntries(x.id).filter((e) => levelOf(x.id, e.id) === 3).length;
           return (
             <Link key={x.id} href={`/${lang}/catalog/${x.id}/`} className="group flex flex-col rounded-lg border border-line bg-raised p-5 hover:border-line-strong">
               <span className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-md bg-accent-soft text-accent-ink">
-                  <Icon name={x.icon} size={20} />
-                </span>
+                <ItemIcon id={x.id} size={40} />
                 <span>
                   <span className="block text-lg font-semibold group-hover:text-accent-ink">{x.title[lang]}</span>
                   <span className="block text-[12px] text-muted">
@@ -50,9 +51,9 @@ export default async function CatalogPage({ params }: PageProps<"/[lang]/catalog
                 </span>
               </span>
               <span className="mt-3 flex-1 text-sm leading-[22px] text-muted">{x.blurb[lang]}</span>
-              {lang === "vi" && (
+              {(lang === "vi" || deep > 0) && (
                 <span className={`mt-4 text-[12px] font-semibold ${x.described ? "text-accent-ink" : "text-muted"}`}>
-                  {x.described ? t(lang, "cat_vi_done", { n: fmt(x.described) }) : t(lang, "cat_vi_pending")}
+                  {[lang === "vi" && (x.described ? t(lang, "cat_vi_done", { n: fmt(x.described) }) : t(lang, "cat_vi_pending")), deep > 0 && t(lang, "lv_done", { n: deep })].filter(Boolean).join(" · ")}
                 </span>
               )}
             </Link>

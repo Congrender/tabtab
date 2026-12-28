@@ -1,0 +1,606 @@
+{
+  "rna": "ShaderNodeBsdfPrincipled",
+  "when": [
+    {
+      "vi": "Gần như mọi vật liệu: nhựa, gỗ, kim loại, kính, da, vải, sơn xe.",
+      "en": "Almost every material: plastic, wood, metal, glass, skin, fabric, car paint."
+    },
+    {
+      "vi": "Dùng bộ texture PBR tải về: mỗi ảnh nối vào ô cùng tên.",
+      "en": "PBR texture sets: each image goes into the input with the same name."
+    }
+  ],
+  "start": {
+    "vi": "Chỉnh ba ô trước: Base Color, Metallic, Roughness. Ba ô này đã đủ cho phần lớn vật liệu.",
+    "en": "Set three inputs first: Base Color, Metallic and Roughness. They cover most materials."
+  },
+  "groups": [
+    {
+      "title": {
+        "vi": "Bộ ba cơ bản",
+        "en": "The basic three"
+      },
+      "items": [
+        {
+          "name": "Base Color",
+          "prop": "Base Color",
+          "def": "0.8 / 0.8 / 0.8",
+          "text": {
+            "vi": "Màu của vật liệu. Với kim loại, đây là màu của ánh phản chiếu.",
+            "en": "The color of the material. For metal, it is the color of the reflection."
+          },
+          "try": {
+            "vi": "Tránh đen tuyệt đối và trắng tuyệt đối, vật thật hiếm khi như vậy.",
+            "en": "Avoid pure black and pure white. Real objects are rarely either."
+          }
+        },
+        {
+          "name": "Metallic",
+          "prop": "Metallic",
+          "def": "0.0",
+          "text": {
+            "vi": "Kim loại hay không. 0 là nhựa, gỗ, đá. 1 là kim loại.",
+            "en": "Metal or not. 0 is plastic, wood or stone. 1 is metal."
+          },
+          "try": {
+            "vi": "0 hoặc 1. Số ở giữa chỉ dùng cho chỗ chuyển tiếp, như mép gỉ.",
+            "en": "0 or 1. Values between are only for transitions, such as the edge of rust."
+          },
+          "fig": "principled-metallic",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            }
+          ]
+        },
+        {
+          "name": "Roughness",
+          "prop": "Roughness",
+          "def": "0.5",
+          "text": {
+            "vi": "Độ nhám. Thấp thì phản chiếu rõ như gương, cao thì mờ đều.",
+            "en": "How rough the surface is. Low gives mirror-like reflections, high gives an even matte look."
+          },
+          "try": {
+            "vi": "0.1 đến 0.3 cho nhựa bóng, 0.5 đến 0.8 cho gỗ, đá.",
+            "en": "0.1 to 0.3 for shiny plastic, 0.5 to 0.8 for wood and stone."
+          },
+          "fig": "principled-roughness",
+          "caps": [
+            {
+              "vi": "0.05",
+              "en": "0.05"
+            },
+            {
+              "vi": "0.4",
+              "en": "0.4"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Trong suốt",
+        "en": "See-through"
+      },
+      "items": [
+        {
+          "name": "Transmission › Weight",
+          "prop": "Transmission Weight",
+          "def": "0.0",
+          "text": {
+            "vi": "Cho ánh sáng đi xuyên qua, có bẻ cong như kính và nước. Roughness làm kính mờ.",
+            "en": "Lets light pass through and bend, like glass and water. Roughness frosts the glass."
+          },
+          "try": {
+            "vi": "1 cho kính và chất lỏng.",
+            "en": "1 for glass and liquids."
+          },
+          "fig": "principled-transmission",
+          "caps": [
+            {
+              "vi": "Roughness 0",
+              "en": "Roughness 0"
+            },
+            {
+              "vi": "Roughness 0.25",
+              "en": "Roughness 0.25"
+            },
+            {
+              "vi": "Roughness 0.5",
+              "en": "Roughness 0.5"
+            }
+          ]
+        },
+        {
+          "name": "IOR",
+          "prop": "IOR",
+          "def": "1.5",
+          "text": {
+            "vi": "Độ bẻ cong ánh sáng, cũng ảnh hưởng độ mạnh phản chiếu.",
+            "en": "How much light bends. It also affects how strong reflections are."
+          },
+          "try": {
+            "vi": "Nước 1.33, thủy tinh 1.5, kim cương 2.42.",
+            "en": "Water 1.33, glass 1.5, diamond 2.42."
+          },
+          "fig": "principled-ior",
+          "caps": [
+            {
+              "vi": "1.1",
+              "en": "1.1"
+            },
+            {
+              "vi": "1.33",
+              "en": "1.33"
+            },
+            {
+              "vi": "1.5",
+              "en": "1.5"
+            }
+          ]
+        },
+        {
+          "name": "Alpha",
+          "prop": "Alpha",
+          "def": "1.0",
+          "text": {
+            "vi": "Làm vật biến mất dần, không bẻ ánh sáng. Khác với Transmission.",
+            "en": "Fades the object out without bending light. This is different from Transmission."
+          },
+          "try": {
+            "vi": "Nối kênh Alpha của ảnh để cắt hình lá cây, nhãn dán.",
+            "en": "Connect the Alpha of an image to cut out leaves and stickers."
+          },
+          "fig": "principled-alpha",
+          "caps": [
+            {
+              "vi": "1",
+              "en": "1"
+            },
+            {
+              "vi": "0.5",
+              "en": "0.5"
+            },
+            {
+              "vi": "0.1",
+              "en": "0.1"
+            }
+          ]
+        },
+        {
+          "name": "Thin Wall",
+          "prop": "Thin Wall",
+          "def": {
+            "vi": "Tắt",
+            "en": "Off"
+          },
+          "text": {
+            "vi": "Coi bề mặt là một lớp mỏng không có bề dày: giấy, lá cây, tấm kính cửa sổ.",
+            "en": "Treats the surface as a thin sheet with no thickness: paper, leaves, window panes."
+          },
+          "try": {
+            "vi": "Bật khi kính chỉ là một mặt phẳng, để hình phía sau không bị méo.",
+            "en": "On when the glass is a single plane, so the view behind is not distorted."
+          },
+          "fig": "principled-thinwall",
+          "caps": [
+            {
+              "vi": "Tắt: quả cầu đặc",
+              "en": "Off: solid ball"
+            },
+            {
+              "vi": "Bật: vỏ mỏng như bong bóng",
+              "en": "On: thin shell like a bubble"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Da, sáp, sữa",
+        "en": "Skin, wax, milk"
+      },
+      "items": [
+        {
+          "name": "Subsurface › Weight",
+          "prop": "Subsurface Weight",
+          "def": "0.0",
+          "text": {
+            "vi": "Cho ánh sáng ngấm vào dưới bề mặt rồi tỏa ra, nên vật trông mềm.",
+            "en": "Lets light sink below the surface and come back out, so the object looks soft."
+          },
+          "try": {
+            "vi": "0 hoặc 1, rồi chỉnh độ sâu bằng Scale.",
+            "en": "0 or 1, then set the depth with Scale."
+          }
+        },
+        {
+          "name": "Subsurface › Scale",
+          "prop": "Subsurface Scale",
+          "def": "0.005 m",
+          "text": {
+            "vi": "Độ sâu ánh sáng ngấm vào. Phụ thuộc kích thước thật của vật.",
+            "en": "How deep the light goes. It depends on the real size of the object."
+          },
+          "try": {
+            "vi": "Vài milimét cho da người đúng tỉ lệ thật. Nếu vành tai trong suốt như sáp thì giảm xuống.",
+            "en": "A few millimeters for skin at real scale. Lower it if the ears look like wax."
+          },
+          "fig": "principled-subsurface",
+          "caps": [
+            {
+              "vi": "Weight 0",
+              "en": "Weight 0"
+            },
+            {
+              "vi": "Scale 0.1 m",
+              "en": "Scale 0.1 m"
+            },
+            {
+              "vi": "Scale 0.4 m, quá nhiều",
+              "en": "Scale 0.4 m, too much"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phản chiếu và lớp phủ",
+        "en": "Reflections and coatings"
+      },
+      "items": [
+        {
+          "name": "Specular › IOR Level",
+          "prop": "Specular IOR Level",
+          "def": "0.5",
+          "text": {
+            "vi": "Tăng giảm độ mạnh phản chiếu của vật không phải kim loại. 0.5 là không đổi.",
+            "en": "Raises or lowers reflections on non-metals. 0.5 means no change."
+          },
+          "try": {
+            "vi": "Giữ 0.5, đổi Roughness trước.",
+            "en": "Keep 0.5 and change Roughness first."
+          },
+          "fig": "principled-specular",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "0.5",
+              "en": "0.5"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            }
+          ]
+        },
+        {
+          "name": "Specular › Anisotropic",
+          "prop": "Anisotropic",
+          "def": "0.0",
+          "text": {
+            "vi": "Kéo dài vệt sáng theo một hướng, như đáy nồi hay kim loại chải xước. Chỉ có trong Cycles.",
+            "en": "Stretches highlights in one direction, like the bottom of a pan or brushed metal. Cycles only."
+          },
+          "try": {
+            "vi": "0.5 đến 0.9, kèm Metallic 1.",
+            "en": "0.5 to 0.9, with Metallic 1."
+          },
+          "fig": "principled-anisotropic",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "0.9",
+              "en": "0.9"
+            }
+          ]
+        },
+        {
+          "name": "Coat › Weight",
+          "prop": "Coat Weight",
+          "def": "0.0",
+          "text": {
+            "vi": "Thêm một lớp bóng trong suốt ở trên cùng: sơn xe, gỗ đánh véc-ni.",
+            "en": "Adds a clear glossy layer on top: car paint, varnished wood."
+          },
+          "try": {
+            "vi": "1, giữ Coat Roughness khoảng 0.03.",
+            "en": "1, with Coat Roughness around 0.03."
+          },
+          "fig": "principled-coat",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            }
+          ]
+        },
+        {
+          "name": "Sheen › Weight",
+          "prop": "Sheen Weight",
+          "def": "0.0",
+          "text": {
+            "vi": "Thêm viền sáng mềm như lông tơ của nhung, nỉ, hoặc một lớp bụi.",
+            "en": "Adds a soft bright rim like the fuzz on velvet and felt, or a layer of dust."
+          },
+          "try": {
+            "vi": "0.3 đến 1 cho vải.",
+            "en": "0.3 to 1 for fabric."
+          },
+          "fig": "principled-sheen",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            }
+          ]
+        },
+        {
+          "name": "Thin Film › Thickness",
+          "prop": "Thin Film Thickness",
+          "def": "0 nm",
+          "text": {
+            "vi": "Màng mỏng tạo màu cầu vồng: bong bóng xà phòng, vết dầu. 0 là tắt. Chỉ có trong Cycles.",
+            "en": "A thin film with rainbow colors: soap bubbles, oil stains. 0 turns it off. Cycles only."
+          },
+          "try": {
+            "vi": "300 đến 600 nm.",
+            "en": "300 to 600 nm."
+          },
+          "fig": "principled-thinfilm",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "300 nm",
+              "en": "300 nm"
+            },
+            {
+              "vi": "550 nm",
+              "en": "550 nm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tự phát sáng",
+        "en": "Glowing"
+      },
+      "items": [
+        {
+          "name": "Emission › Strength",
+          "prop": "Emission Strength",
+          "def": "0.0",
+          "text": {
+            "vi": "Độ sáng vật tự phát ra. Màu lấy từ Emission Color.",
+            "en": "How much light the object gives off. The color comes from Emission Color."
+          },
+          "try": {
+            "vi": "1 cho màn hình, 5 trở lên khi muốn vật chiếu sáng xung quanh.",
+            "en": "1 for a screen, 5 or more to light the surroundings."
+          },
+          "fig": "principled-emission",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            },
+            {
+              "vi": "6",
+              "en": "6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "title": {
+        "vi": "Nhựa bóng",
+        "en": "Shiny plastic"
+      },
+      "rows": [
+        [
+          "Metallic",
+          {
+            "vi": "0",
+            "en": "0"
+          }
+        ],
+        [
+          "Roughness",
+          {
+            "vi": "0.2",
+            "en": "0.2"
+          }
+        ],
+        [
+          "IOR",
+          {
+            "vi": "1.5",
+            "en": "1.5"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vàng",
+        "en": "Gold"
+      },
+      "rows": [
+        [
+          "Base Color",
+          {
+            "vi": "vàng cam nhạt",
+            "en": "light orange yellow"
+          }
+        ],
+        [
+          "Metallic",
+          {
+            "vi": "1",
+            "en": "1"
+          }
+        ],
+        [
+          "Roughness",
+          {
+            "vi": "0.2",
+            "en": "0.2"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thủy tinh",
+        "en": "Clear glass"
+      },
+      "rows": [
+        [
+          "Base Color",
+          {
+            "vi": "trắng",
+            "en": "white"
+          }
+        ],
+        [
+          "Transmission Weight",
+          {
+            "vi": "1",
+            "en": "1"
+          }
+        ],
+        [
+          "Roughness",
+          {
+            "vi": "0",
+            "en": "0"
+          }
+        ],
+        [
+          "IOR",
+          {
+            "vi": "1.5",
+            "en": "1.5"
+          }
+        ]
+      ],
+      "note": {
+        "vi": "Vật cần có bề dày thật. Nếu chỉ là một mặt phẳng thì bật Thin Wall.",
+        "en": "The object needs real thickness. If it is a single plane, turn on Thin Wall."
+      }
+    },
+    {
+      "title": {
+        "vi": "Sơn xe",
+        "en": "Car paint"
+      },
+      "rows": [
+        [
+          "Metallic",
+          {
+            "vi": "0 đến 0.5",
+            "en": "0 to 0.5"
+          }
+        ],
+        [
+          "Roughness",
+          {
+            "vi": "0.4",
+            "en": "0.4"
+          }
+        ],
+        [
+          "Coat Weight",
+          {
+            "vi": "1",
+            "en": "1"
+          }
+        ],
+        [
+          "Coat Roughness",
+          {
+            "vi": "0.03",
+            "en": "0.03"
+          }
+        ]
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "q": {
+        "vi": "Kim loại trông đen",
+        "en": "Metal looks black"
+      },
+      "a": {
+        "vi": "Kim loại chỉ phản chiếu xung quanh, mà cảnh đang trống. Thêm HDRI ở World hoặc vài đèn Area lớn.",
+        "en": "Metal only reflects its surroundings, and the scene is empty. Add an HDRI in World or a few large Area lights."
+      }
+    },
+    {
+      "q": {
+        "vi": "Texture Roughness hoặc Normal cho kết quả sai",
+        "en": "A Roughness or Normal texture looks wrong"
+      },
+      "a": {
+        "vi": "Đổi Color Space của Image Texture sang Non-Color. Ảnh Normal phải đi qua node Normal Map.",
+        "en": "Set Color Space on the Image Texture to Non-Color. A normal image must go through a Normal Map node."
+      }
+    },
+    {
+      "q": {
+        "vi": "Kính không trong suốt trong EEVEE",
+        "en": "Glass is not see-through in EEVEE"
+      },
+      "a": {
+        "vi": "Bật Raytracing trong Render, và bật Raytraced Transmission ở phần Settings của vật liệu.",
+        "en": "Turn on Raytracing in the Render tab and Raytraced Transmission in the material settings."
+      }
+    }
+  ],
+  "related": [
+    "shader-nodes/shader-glass",
+    "shader-nodes/textures-image",
+    "shader-nodes/displacement-normal-map",
+    "shader-nodes/displacement-bump"
+  ]
+}

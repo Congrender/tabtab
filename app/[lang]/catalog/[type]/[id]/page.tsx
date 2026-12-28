@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, BookOpenText, ExternalLink, GraduationCap, Quote, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, BookOpen, BookOpenText, ExternalLink, GraduationCap, Play, Quote, SlidersHorizontal } from "lucide-react";
 import Icon from "@/components/Icon";
+import ItemIcon from "@/components/ItemIcon";
+import LevelBadge from "@/components/LevelBadge";
+import { GuideDeep, GuideIntro, GuidePitfalls, GuideRecipes } from "@/components/GuideView";
+import SettingsTable from "@/components/SettingsTable";
 import ManualDrawer from "@/components/ManualDrawer";
 import KeyPhrase from "@/components/KeyPhrase";
+import { SectionTitle } from "@/components/ui";
 import TrackVisit from "@/components/TrackVisit";
 import LessonDoneMark from "@/components/LessonDoneMark";
 import { entryOf, getEntries, lessonsForEntry, topicsForEntry } from "@/lib/catalog";
 import { catalogType, catalogTypes, catLabel } from "@/lib/catalog-shared";
 import { getLessons } from "@/lib/content";
+import { guideOf, hasDemo, levelOf, settingsOf } from "@/lib/guide";
 import { MANUAL_BASE, readerHref } from "@/lib/manual-shared";
 import { LANGS, type Lang } from "@/lib/types";
 import { t, type DictKey } from "@/lib/i18n";
@@ -40,6 +46,13 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
   const lessons = getLessons(lang);
   const lessonIds = lessonsForEntry(e);
   const topics = topicsForEntry(x, e);
+  const guide = guideOf(type, id);
+  const settings = settingsOf(e);
+  const related = (guide?.related ?? []).flatMap((key) => {
+    const [ty, i] = key.split("/");
+    const o = entryOf(ty, i);
+    return o ? [{ key, name: o.name }] : [];
+  });
   const same = getEntries(type).filter((o) => o.cat === e.cat && o.id !== e.id);
   const href = MANUAL_BASE + e.path;
 
@@ -51,9 +64,17 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
           <Link href={`/${lang}/catalog/${type}/`} className="inline-flex items-center gap-1 text-sm text-muted hover:text-ink">
             <ArrowLeft size={14} aria-hidden /> {x.title[lang]} · {catLabel(e.cat, lang)}
           </Link>
-          <h1 className="mt-2 text-[28px] font-extrabold leading-9 tracking-tight sm:text-[34px] sm:leading-[42px]">{e.name}</h1>
-          {lang === "vi" && e.vi && <p className="mt-2 text-lg leading-[28px]">{e.vi}</p>}
+          <div className="mt-3 flex items-center gap-4">
+            <ItemIcon id={`${type}/${id}`} size={56} />
+            <div className="min-w-0">
+              <h1 className="text-[28px] font-extrabold leading-9 tracking-tight sm:text-[34px] sm:leading-[42px]">{e.name}</h1>
+              <LevelBadge level={levelOf(type, id)} lang={lang} />
+            </div>
+          </div>
+          {lang === "vi" && e.vi && <p className="mt-3 text-lg leading-[28px]">{e.vi}</p>}
         </header>
+
+        {guide && <GuideIntro guide={guide} lang={lang} />}
 
         {(e.shortcut || FACTS.some(([k]) => e[k])) && (
           <dl className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
@@ -74,6 +95,14 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
           </dl>
         )}
 
+        {guide && (
+          <>
+            <GuideDeep guide={guide} lang={lang} />
+            <GuideRecipes guide={guide} lang={lang} />
+            <GuidePitfalls guide={guide} lang={lang} />
+          </>
+        )}
+
         {e.desc && (
           <figure className="rounded-lg border-l-4 border-line-strong bg-sunken p-4">
             <figcaption className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-muted">
@@ -85,7 +114,14 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
           </figure>
         )}
 
-        {e.options && e.options.length > 0 && (
+        {settings.length > 0 && (
+          <section>
+            <SectionTitle icon="SlidersHorizontal">{t(lang, "cat_settings")}</SectionTitle>
+            <SettingsTable lang={lang} path={e.path} sections={settings} />
+          </section>
+        )}
+
+        {settings.length === 0 && e.options && e.options.length > 0 && (
           <section>
             <h2 className="mb-3 flex items-center gap-2 text-[20px] font-bold leading-[28px]">
               <SlidersHorizontal size={20} className="text-accent-ink" aria-hidden />
@@ -129,11 +165,31 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
                       <LessonDoneMark id={lid} />
                       <span>
                         <span className="font-mono text-muted">{lid}</span> {l.title[lang]}
+                        {hasDemo(lid) && (
+                          <span className="mt-0.5 flex items-center gap-1 text-[12px] text-muted">
+                            <Play size={11} aria-hidden /> {t(lang, "cat_demo")}
+                          </span>
+                        )}
                       </span>
                     </Link>
                   </li>
                 );
               })}
+            </ul>
+          </section>
+        )}
+        {related.length > 0 && (
+          <section className="rounded-lg border border-line bg-raised p-4">
+            <h2 className="text-[12px] font-semibold uppercase leading-[18px] tracking-wide text-muted">{t(lang, "cat_related")}</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {related.map((o) => (
+                <li key={o.key}>
+                  <Link href={`/${lang}/catalog/${o.key}/`} className="flex min-h-6 items-center gap-2 text-link hover:underline">
+                    <ItemIcon id={o.key} size={24} />
+                    {o.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         )}
@@ -161,7 +217,8 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
             <ul className="mt-3 max-h-80 space-y-1.5 overflow-y-auto text-sm">
               {same.map((o) => (
                 <li key={o.id}>
-                  <Link href={`/${lang}/catalog/${type}/${o.id}/`} className="text-link hover:underline">
+                  <Link href={`/${lang}/catalog/${type}/${o.id}/`} className="flex min-h-6 items-center gap-2 text-link hover:underline">
+                    <ItemIcon id={`${type}/${o.id}`} size={24} />
                     {o.name}
                   </Link>
                 </li>

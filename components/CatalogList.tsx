@@ -3,7 +3,10 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Lang } from "@/lib/types";
 import { t } from "@/lib/i18n";
+import type { Level } from "@/lib/catalog-shared";
+import ItemIcon from "./ItemIcon";
 import KeyPhrase from "./KeyPhrase";
+import LevelBadge from "./LevelBadge";
 
 interface Row {
   id: string;
@@ -11,17 +14,20 @@ interface Row {
   cat: string;
   line: string;
   shortcut?: string;
+  level: Level;
 }
 
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").toLowerCase();
 
 export default function CatalogList({ lang, type, cats, entries }: { lang: Lang; type: string; cats: { id: string; label: string; n: number }[]; entries: Row[] }) {
   const [cat, setCat] = useState<string | null>(null);
+  const [level, setLevel] = useState<Level | null>(null);
   const [q, setQ] = useState("");
+  const levels = ([3, 2] as const).map((v) => ({ v, n: entries.filter((e) => e.level === v).length })).filter((x) => x.n);
   const shown = useMemo(() => {
     const k = fold(q.trim());
-    return entries.filter((e) => (!cat || e.cat === cat) && (!k || fold(`${e.name} ${e.line}`).includes(k)));
-  }, [entries, cat, q]);
+    return entries.filter((e) => (!cat || e.cat === cat) && (!level || e.level === level) && (!k || fold(`${e.name} ${e.line}`).includes(k)));
+  }, [entries, cat, level, q]);
   const groups = cats.filter((c) => !cat || c.id === cat).map((c) => ({ ...c, rows: shown.filter((e) => e.cat === c.id) })).filter((c) => c.rows.length);
   const chip = (on: boolean) => `inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm ${on ? "border-accent bg-accent-soft text-accent-ink" : "border-line text-muted hover:border-line-strong hover:text-ink"}`;
 
@@ -37,6 +43,16 @@ export default function CatalogList({ lang, type, cats, entries }: { lang: Lang;
         />
         <span className="text-sm text-muted">{t(lang, "cat_entries", { n: shown.length })}</span>
       </div>
+      {levels.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, "cat_level")}>
+          <span className="text-sm text-muted">{t(lang, "cat_level")}</span>
+          {levels.map(({ v, n }) => (
+            <button key={v} type="button" className={chip(level === v)} aria-pressed={level === v} onClick={() => setLevel(level === v ? null : v)}>
+              {t(lang, v === 3 ? "lv_3" : "lv_2")} <span className="text-[12px] opacity-70">{n}</span>
+            </button>
+          ))}
+        </div>
+      )}
       {cats.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t(lang, "cat_eyebrow")}>
           <button type="button" className={chip(!cat)} aria-pressed={!cat} onClick={() => setCat(null)}>
@@ -61,9 +77,12 @@ export default function CatalogList({ lang, type, cats, entries }: { lang: Lang;
             <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-raised">
               {g.rows.map((e) => (
                 <li key={e.id}>
-                  <Link href={`/${lang}/catalog/${type}/${e.id}/`} className="flex items-start gap-4 px-4 py-3 hover:bg-sunken">
+                  <Link href={`/${lang}/catalog/${type}/${e.id}/`} className="flex items-start gap-3 px-4 py-3 hover:bg-sunken">
+                    <ItemIcon id={`${type}/${e.id}`} size={36} className="mt-0.5" />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold">{e.name}</span>
+                      <span className="flex flex-wrap items-center gap-2 font-semibold">
+                        {e.name} <LevelBadge level={e.level} lang={lang} />
+                      </span>
                       <span className="mt-0.5 line-clamp-2 text-sm leading-[22px] text-muted">{e.line}</span>
                     </span>
                     {e.shortcut && e.shortcut.length <= 18 && (

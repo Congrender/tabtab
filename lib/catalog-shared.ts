@@ -15,6 +15,9 @@ export interface CatalogType {
 export const catalogTypes = typesJson as CatalogType[];
 export const catalogType = (id: string) => catalogTypes.find((t) => t.id === id);
 
+/** 1 = one-line summary, 2 = explained, 3 = deep dive (see lib/guide.ts) */
+export type Level = 1 | 2 | 3;
+
 /** Sub-folder names in the manual, used as categories inside a type. */
 const CAT: Record<string, L10n> = {
   attribute: { vi: "Thuộc tính", en: "Attribute" },

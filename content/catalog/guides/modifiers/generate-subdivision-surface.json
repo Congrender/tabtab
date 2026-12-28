@@ -1,0 +1,371 @@
+{
+  "rna": "SubsurfModifier",
+  "when": [
+    {
+      "vi": "Dựng hình mềm như nhân vật, chai lọ, nệm: chỉnh lưới thưa, nhận về mặt mịn.",
+      "en": "Soft shapes such as characters, bottles and cushions: you edit a coarse mesh and get a smooth one."
+    },
+    {
+      "vi": "Muốn khung nhìn nhẹ mà ảnh render vẫn mịn.",
+      "en": "You want a light viewport and a smooth render."
+    },
+    {
+      "vi": "Muốn khắc chi tiết lên từng cấp thì dùng Multiresolution.",
+      "en": "To sculpt detail on each level, use Multiresolution instead."
+    }
+  ],
+  "start": {
+    "vi": "Chọn object, bấm Ctrl+2 trong Object Mode để thêm modifier với hai cấp. Chuột phải chọn Shade Smooth.",
+    "en": "Select the object and press Ctrl+2 in Object Mode to add the modifier with two levels. Right-click and choose Shade Smooth."
+  },
+  "groups": [
+    {
+      "title": {
+        "vi": "Độ mịn",
+        "en": "Smoothness"
+      },
+      "items": [
+        {
+          "name": "Levels Viewport",
+          "prop": "levels",
+          "def": "1",
+          "text": {
+            "vi": "Số lần chia nhỏ khi làm việc. Mỗi cấp nhân số mặt lên khoảng bốn lần.",
+            "en": "How many times the mesh is split while you work. Each level makes about four times as many faces."
+          },
+          "try": {
+            "vi": "1 đến 2. Từ 4 trở lên máy dễ khựng.",
+            "en": "1 to 2. From 4 up, the viewport can stall."
+          },
+          "fig": "subsurf-levels",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            },
+            {
+              "vi": "3",
+              "en": "3"
+            }
+          ]
+        },
+        {
+          "name": "Levels Render",
+          "prop": "render_levels",
+          "def": "2",
+          "text": {
+            "vi": "Số lần chia nhỏ khi render. Đặt riêng để khung nhìn vẫn nhẹ.",
+            "en": "How many times the mesh is split in the render. It is separate so the viewport stays light."
+          },
+          "try": {
+            "vi": "2 đến 3. Đừng để thấp hơn Viewport.",
+            "en": "2 to 3. Do not set it below Viewport."
+          }
+        },
+        {
+          "name": "Subdivision Type",
+          "prop": "subdivision_type",
+          "def": "Catmull-Clark",
+          "text": {
+            "vi": "Catmull-Clark vừa chia vừa làm mềm. Simple chỉ chia, giữ nguyên dáng.",
+            "en": "Catmull-Clark splits and softens. Simple only splits and keeps the shape."
+          },
+          "try": {
+            "vi": "Simple khi cần nhiều mặt cho Displace.",
+            "en": "Simple when you need more faces for Displace."
+          },
+          "fig": "subsurf-type",
+          "caps": [
+            {
+              "vi": "Catmull-Clark",
+              "en": "Catmull-Clark"
+            },
+            {
+              "vi": "Simple",
+              "en": "Simple"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giữ góc cạnh",
+        "en": "Keeping edges sharp"
+      },
+      "items": [
+        {
+          "name": "Use Creases",
+          "prop": "use_creases",
+          "def": {
+            "vi": "Bật",
+            "en": "On"
+          },
+          "text": {
+            "vi": "Đọc độ sắc bạn đặt cho từng cạnh. Chọn cạnh trong Edit Mode rồi bấm Shift+E để đặt.",
+            "en": "Reads the sharpness you set on each edge. Select edges in Edit Mode and press Shift+E to set it."
+          },
+          "try": {
+            "vi": "Crease 1 cho cạnh sắc hẳn, 0.5 cho cạnh bo mềm.",
+            "en": "Crease 1 for a fully sharp edge, 0.5 for a soft one."
+          },
+          "fig": "subsurf-crease",
+          "caps": [
+            {
+              "vi": "Viền trên: 0",
+              "en": "Top rim: 0"
+            },
+            {
+              "vi": "0.5",
+              "en": "0.5"
+            },
+            {
+              "vi": "1",
+              "en": "1"
+            }
+          ]
+        },
+        {
+          "name": "Loop Cut",
+          "prop": "",
+          "def": "",
+          "text": {
+            "vi": "Đây là thao tác trên lưới, không phải thông số. Thêm vòng cạnh (Ctrl+R) sát góc thì góc đó giữ dáng. Càng sát càng sắc.",
+            "en": "This is something you do to the mesh, not a setting. Add an edge loop (Ctrl+R) close to a corner and that corner holds. The closer, the sharper."
+          },
+          "try": {
+            "vi": "Hai vòng cạnh ôm hai bên mỗi góc.",
+            "en": "One loop on each side of every corner."
+          },
+          "fig": "subsurf-loops",
+          "caps": [
+            {
+              "vi": "Khối lập phương gốc",
+              "en": "Plain cube"
+            },
+            {
+              "vi": "Một vòng cạnh mỗi chiều",
+              "en": "One loop per direction"
+            },
+            {
+              "vi": "Hai vòng cạnh mỗi chiều",
+              "en": "Two loops per direction"
+            }
+          ]
+        },
+        {
+          "name": "Boundary Smooth",
+          "prop": "boundary_smooth",
+          "def": "All",
+          "text": {
+            "vi": "Cách xử lý mép hở của lưới, ví dụ mép tấm vải.",
+            "en": "How open borders are treated, such as the edge of a sheet of cloth."
+          },
+          "try": {
+            "vi": "Keep Corners khi tấm phẳng phải giữ bốn góc vuông.",
+            "en": "Keep Corners when a flat sheet must keep its corners."
+          },
+          "fig": "subsurf-boundary",
+          "caps": [
+            {
+              "vi": "All",
+              "en": "All"
+            },
+            {
+              "vi": "Keep Corners",
+              "en": "Keep Corners"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hiển thị và độ chính xác",
+        "en": "Display and accuracy"
+      },
+      "items": [
+        {
+          "name": "Optimal Display",
+          "prop": "show_only_control_edges",
+          "def": {
+            "vi": "Bật",
+            "en": "On"
+          },
+          "text": {
+            "vi": "Chỉ hiện các cạnh gốc khi xem khung dây, nên dễ nhìn hơn.",
+            "en": "Shows only the original edges in wireframe, which is easier to read."
+          },
+          "try": {
+            "vi": "Bật. Tắt khi muốn thấy lưới thật.",
+            "en": "On. Turn it off to see the real mesh."
+          }
+        },
+        {
+          "name": "Use Limit Surface",
+          "prop": "use_limit_surface",
+          "def": {
+            "vi": "Bật",
+            "en": "On"
+          },
+          "text": {
+            "vi": "Đặt đỉnh vào đúng vị trí của mặt mịn tuyệt đối, dù bạn chỉ chia ít cấp.",
+            "en": "Places the points where the perfectly smooth surface would be, even at a low level."
+          },
+          "try": {
+            "vi": "Để bật.",
+            "en": "Leave it on."
+          }
+        },
+        {
+          "name": "Quality",
+          "prop": "quality",
+          "def": "3",
+          "text": {
+            "vi": "Độ chính xác của Use Limit Surface. Cao hơn chưa chắc đẹp hơn.",
+            "en": "How accurate Use Limit Surface is. Higher is not always better looking."
+          },
+          "try": {
+            "vi": "Giữ 3. Tăng khi crease lẻ trông sai.",
+            "en": "Keep 3. Raise it if partial creases look wrong."
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "title": {
+        "vi": "Nhân vật, vật mềm",
+        "en": "Characters, soft objects"
+      },
+      "rows": [
+        [
+          "Viewport",
+          {
+            "vi": "1",
+            "en": "1"
+          }
+        ],
+        [
+          "Render",
+          {
+            "vi": "2",
+            "en": "2"
+          }
+        ],
+        [
+          "Shading",
+          {
+            "vi": "Shade Smooth",
+            "en": "Shade Smooth"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vật cứng bo nhẹ",
+        "en": "Hard object with soft edges"
+      },
+      "rows": [
+        [
+          "Crease",
+          {
+            "vi": "1 cho cạnh cần sắc",
+            "en": "1 on edges that stay sharp"
+          }
+        ],
+        [
+          "Bevel",
+          {
+            "vi": "đặt trên Subdivision Surface",
+            "en": "above Subdivision Surface"
+          }
+        ],
+        [
+          "Render",
+          {
+            "vi": "2",
+            "en": "2"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nền cho Displace",
+        "en": "Base for Displace"
+      },
+      "rows": [
+        [
+          "Type",
+          {
+            "vi": "Simple",
+            "en": "Simple"
+          }
+        ],
+        [
+          "Render",
+          {
+            "vi": "4 đến 6",
+            "en": "4 to 6"
+          }
+        ],
+        [
+          "Displace",
+          {
+            "vi": "đặt bên dưới",
+            "en": "below it"
+          }
+        ]
+      ],
+      "note": {
+        "vi": "Tăng từng cấp một và lưu tệp trước, vì số mặt tăng rất nhanh.",
+        "en": "Go up one level at a time and save first, because the face count grows very fast."
+      }
+    }
+  ],
+  "pitfalls": [
+    {
+      "q": {
+        "vi": "Hình bị teo và mất góc",
+        "en": "The shape shrinks and loses its corners"
+      },
+      "a": {
+        "vi": "Đó là cách modifier này hoạt động. Thêm vòng cạnh gần góc, hoặc đặt crease bằng Shift+E.",
+        "en": "That is how this modifier works. Add edge loops near the corners, or set a crease with Shift+E."
+      }
+    },
+    {
+      "q": {
+        "vi": "Có vệt nhăn hoặc mảng không mịn",
+        "en": "There are creases or patches that stay rough"
+      },
+      "a": {
+        "vi": "Thường do mặt quay ngược. Vào Edit Mode, chọn tất cả bằng A rồi bấm Shift+N.",
+        "en": "Usually flipped faces. In Edit Mode, select all with A and press Shift+N."
+      }
+    },
+    {
+      "q": {
+        "vi": "Blender chậm hẳn hoặc đứng",
+        "en": "Blender slows down or freezes"
+      },
+      "a": {
+        "vi": "Giảm Levels Viewport về 1, giữ mức cao cho Render.",
+        "en": "Lower Levels Viewport to 1 and keep the high value for Render."
+      }
+    }
+  ],
+  "related": [
+    "modifiers/generate-multiresolution",
+    "modifiers/generate-bevel",
+    "mesh-tools/loop",
+    "modifiers/deform-displace"
+  ]
+}
