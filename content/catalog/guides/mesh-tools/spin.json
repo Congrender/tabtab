@@ -1,0 +1,177 @@
+{
+ "rna": "mesh.spin",
+ "when": [
+  {
+   "vi": "Đùn quanh một trục: khúc cong của ống, tay vịn, vòng tròn.",
+   "en": "Extrude around an axis: pipe bends, handrails, rings."
+  },
+  {
+   "vi": "Xếp bản sao quanh tâm bằng Use Duplicates: cánh hoa, răng bánh xe.",
+   "en": "Place copies around a center with Use Duplicates: petals, gear teeth."
+  }
+ ],
+ "start": {
+  "vi": "Đặt 3D Cursor ở tâm quay (Shift và chuột phải), chọn mặt, dùng công cụ Spin và kéo cung tròn.",
+  "en": "Put the 3D Cursor at the center (Shift and right mouse button), select a face, take the Spin tool and drag the arc."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Góc và số đoạn",
+    "en": "Angle and segments"
+   },
+   "items": [
+    {
+     "name": "Angle",
+     "prop": "angle",
+     "def": "90°",
+     "text": {
+      "vi": "Quay bao nhiêu độ.",
+      "en": "How far to turn."
+     },
+     "try": {
+      "vi": "90° cho khúc cua, 360° cho vòng kín.",
+      "en": "90° for a bend, 360° for a full ring."
+     },
+     "fig": "spin-angle",
+     "caps": [
+      {
+       "vi": "Mặt gốc",
+       "en": "The face"
+      },
+      {
+       "vi": "90°",
+       "en": "90°"
+      },
+      {
+       "vi": "270°",
+       "en": "270°"
+      }
+     ]
+    },
+    {
+     "name": "Steps",
+     "prop": "steps",
+     "def": "12",
+     "text": {
+      "vi": "Số đoạn chia trong cung.",
+      "en": "How many segments the arc has."
+     },
+     "try": {
+      "vi": "12 cho 90°, 48 cho 360°.",
+      "en": "12 for 90°, 48 for 360°."
+     },
+     "fig": "spin-steps",
+     "caps": [
+      {
+       "vi": "4",
+       "en": "4"
+      },
+      {
+       "vi": "24",
+       "en": "24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Kiểu quay",
+    "en": "Kind of spin"
+   },
+   "items": [
+    {
+     "name": "Use Duplicates",
+     "prop": "dupli",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Đặt bản sao rời thay vì đùn liền.",
+      "en": "Places separate copies instead of one solid piece."
+     },
+     "try": {
+      "vi": "Bật cho cánh hoa, cánh quạt.",
+      "en": "On for petals and blades."
+     }
+    },
+    {
+     "name": "Auto Merge",
+     "prop": "use_auto_merge",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Gộp đầu và cuối khi quay đủ 360°.",
+      "en": "Joins start and end at 360°."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Khúc ống cong",
+    "en": "Pipe bend"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "3D Cursor cách ống một đoạn",
+      "en": "3D Cursor some distance from the pipe"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "chọn mặt đầu ống",
+      "en": "select the end face"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Spin 90°, 12 Steps",
+      "en": "Spin 90°, 12 Steps"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Quay sai tâm",
+    "en": "It turns around the wrong point"
+   },
+   "a": {
+    "vi": "Tâm quay luôn là 3D Cursor. Bấm Shift+S để đặt lại cho đúng.",
+    "en": "The center is always the 3D Cursor. Press Shift+S to place it."
+   }
+  },
+  {
+   "q": {
+    "vi": "Quay sai trục",
+    "en": "It turns around the wrong axis"
+   },
+   "a": {
+    "vi": "Đổi Axis trong Adjust Last Operation.",
+    "en": "Change Axis in Adjust Last Operation."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-screw",
+  "mesh-tools/edge-screw",
+  "mesh-tools/edge-bridge-edge-loops"
+ ]
+}

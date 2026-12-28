@@ -1,10 +1,15 @@
 """Compare content/catalog/guides/ with the real Blender: setting names and default values.
 
-    python scripts/blender/check-guides.py        (python with bpy==5.3.1)
+    python scripts/blender/check-guides.py [type ...]        (python with bpy==5.3.1)
 
-Each guide names the Blender type it describes in "rna", each setting its property (or node input) in "prop".
+Each guide with a deep dive names what it describes in "rna", and each setting its property or input in "prop":
+  BevelModifier              a Blender type
+  mesh.inset                 an operator
+  group:Array                a node group from Blender's own asset library
+  ShaderNodeBsdfPrincipled   a node: "prop" is an input, or a property of the node
 """
 import json
+import math
 import pathlib
 import re
 import sys
@@ -12,51 +17,102 @@ import sys
 import bpy
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "content/catalog/guides"
+ASSETS = pathlib.Path(bpy.utils.system_resource("DATAFILES")) / "assets/nodes"
+TREES = {"ShaderNode": "ShaderNodeTree", "GeometryNode": "GeometryNodeTree", "CompositorNode": "CompositorNodeTree"}
+
+
+def group(name):
+    for file in sorted(ASSETS.glob("*.blend")):
+        with bpy.data.libraries.load(str(file)) as (src, dst):
+            if name in src.node_groups:
+                dst.node_groups = [name]
+        if dst.node_groups:
+            return dst.node_groups[0]
+
+
+def new_node(kind):
+    for tree in TREES.values():
+        try:
+            return bpy.data.node_groups.new("check", tree).nodes.new(kind)
+        except RuntimeError:
+            pass
+
+
+def from_prop(p):
+    if p.type == "ENUM":
+        return p.name, p.enum_items[p.default].name if p.default in p.enum_items else ""
+    if getattr(p, "is_array", False):
+        value = p.default_array[0]
+    else:
+        value = p.default
+    if p.type == "ENUM" or value is None:
+        return p.name, ""
+    return p.name, math.degrees(value) if p.type == "FLOAT" and p.subtype == "ANGLE" else value
+
+
+def from_socket(s):
+    value = getattr(s, "default_value", None)
+    if hasattr(value, "__len__") and not isinstance(value, str):
+        value = value[0]
+    kind = getattr(s, "bl_subtype_label", "") or getattr(s, "subtype", "")
+    if isinstance(value, float) and str(kind).upper().startswith("ANGLE"):
+        value = math.degrees(value)
+    return s.name, value
+
+
+def reader(rna):
+    """prop -> (name, default) for one guide"""
+    if rna.startswith("group:"):
+        g = group(rna[6:])
+        items = {i.name: i for i in g.interface.items_tree if i.item_type == "SOCKET" and i.in_out == "INPUT"}
+        return lambda p: from_socket(items[p])
+    if "." in rna:
+        mod, op = rna.split(".")
+        props = getattr(getattr(bpy.ops, mod), op).get_rna_type().properties
+        return lambda p: from_prop(props[p])
+    cls = getattr(bpy.types, rna)
+    props = cls.bl_rna.properties
+    if issubclass(cls, bpy.types.Node):
+        node = new_node(rna)
+        return lambda p: from_socket(node.inputs[p]) if p in node.inputs else from_prop(props[p])
+    return lambda p: from_prop(props[p])
+
+
+def same(want, value):
+    if isinstance(value, bool):
+        return want == ("On" if value else "Off")
+    if isinstance(value, str) or value is None:
+        return want == (value or "")
+    num = re.match(r"-?[\d.]+", want)
+    # Blender shows wavelengths, lengths and angles rounded
+    return bool(num) and abs(float(num[0]) - value) <= max(1e-4, abs(value) * 1e-3)
+
+
 bad = n = 0
-
-
-def shown(value):
-    return value if isinstance(value, str) else value["en"]
-
-
 for file in sorted(ROOT.glob("*/*.json")):
+    if sys.argv[1:] and file.parent.name not in sys.argv[1:]:
+        continue
     guide = json.loads(file.read_text("utf8"))
-    cls = getattr(bpy.types, guide["rna"])
-    sockets = None
-    if issubclass(cls, bpy.types.ShaderNode):
-        tree = bpy.data.materials.new("check").node_tree
-        if tree is None:
-            sys.exit("this Blender makes materials without nodes")
-        sockets = tree.nodes.new(guide["rna"]).inputs
-    for item in (i for g in guide.get("groups", []) for i in g["items"]):
-        if not item["prop"]:
-            continue
+    items = [i for g in guide.get("groups", []) for i in g["items"] if i["prop"]]
+    if not items:
+        continue
+    try:
+        read = reader(guide["rna"])
+    except Exception as e:
+        print("BAD", file.stem, "cannot read", guide.get("rna"), e)
+        bad += 1
+        continue
+    for item in items:
         n += 1
-        if sockets is not None:
-            s = sockets.get(item["prop"])
-            if s is None:
-                print(file.stem, "no input", item["prop"]); bad += 1; continue
-            name, value = s.name, s.default_value
-            if hasattr(value, "__len__"):
-                value = value[0]
-        else:
-            p = cls.bl_rna.properties.get(item["prop"])
-            if p is None:
-                print(file.stem, "no property", item["prop"]); bad += 1; continue
-            name, value = p.name, p.default
-            if p.type == "ENUM":
-                value = p.enum_items[value].name
-            elif p.type == "FLOAT" and p.subtype == "ANGLE":
-                value = round(value * 180 / 3.14159265, 2)
-        want = shown(item["def"])
-        if isinstance(value, bool):
-            ok = want == ("On" if value else "Off")
-        elif isinstance(value, str):
-            ok = want == value
-        else:
-            num = re.match(r"-?[\d.]+", want)
-            ok = bool(num) and abs(float(num[0]) - value) < 1e-4
-        print(f"{'ok ' if ok else 'BAD'} {file.stem}: {item['name']} = {want} | Blender: {name} = {value}")
-        bad += not ok
+        want = item["def"] if isinstance(item["def"], str) else item["def"]["en"]
+        try:
+            name, value = read(item["prop"])
+        except KeyError:
+            print("BAD", file.stem, "has no", item["prop"])
+            bad += 1
+            continue
+        if not same(want, value):
+            print(f"BAD {file.stem}: {item['name']} = {want!r} | Blender: {name} = {value!r}")
+            bad += 1
 print(f"{n} settings compared, {bad} differ")
 sys.exit(bool(bad))

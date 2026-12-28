@@ -5,7 +5,7 @@ import { ArrowLeft, BookOpen, BookOpenText, ExternalLink, GraduationCap, Play, Q
 import Icon from "@/components/Icon";
 import ItemIcon from "@/components/ItemIcon";
 import LevelBadge from "@/components/LevelBadge";
-import { GuideDeep, GuideIntro, GuidePitfalls, GuideRecipes } from "@/components/GuideView";
+import { GuideDeep, GuideIntro, GuideKeys, GuidePitfalls, GuideRecipes } from "@/components/GuideView";
 import SettingsTable from "@/components/SettingsTable";
 import ManualDrawer from "@/components/ManualDrawer";
 import KeyPhrase from "@/components/KeyPhrase";
@@ -97,6 +97,7 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
 
         {guide && (
           <>
+            <GuideKeys guide={guide} lang={lang} />
             <GuideDeep guide={guide} lang={lang} />
             <GuideRecipes guide={guide} lang={lang} />
             <GuidePitfalls guide={guide} lang={lang} />

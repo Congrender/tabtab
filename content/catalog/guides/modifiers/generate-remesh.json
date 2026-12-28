@@ -1,0 +1,195 @@
+{
+ "rna": "RemeshModifier",
+ "when": [
+  {
+   "vi": "Gộp nhiều khối chồng nhau thành một lưới đều để điêu khắc.",
+   "en": "Fuse overlapping blocks into one even mesh for sculpting."
+  },
+  {
+   "vi": "Sửa lưới hỏng, thủng, hoặc mặt dài ngắn lộn xộn.",
+   "en": "Repair a mesh that is broken or has very uneven faces."
+  },
+  {
+   "vi": "Lưới tạo ra không hợp để làm chuyển động nhân vật, vì vòng cạnh không theo cơ thể.",
+   "en": "The result does not suit character animation, because the edge loops ignore the body."
+  }
+ ],
+ "start": {
+  "vi": "Giữ Mode Voxel, giảm Voxel Size từ từ đến khi chi tiết hiện rõ.",
+  "en": "Keep Mode on Voxel and lower Voxel Size step by step until the detail shows."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Chế độ",
+    "en": "Mode"
+   },
+   "items": [
+    {
+     "name": "Mode",
+     "prop": "mode",
+     "def": "Voxel",
+     "text": {
+      "vi": "Voxel tạo lưới đều và liền khối. Blocks thành khối vuông. Smooth cho mặt mềm. Sharp giữ cạnh sắc.",
+      "en": "Voxel makes one even, solid mesh. Blocks looks like cubes. Smooth is soft. Sharp keeps hard edges."
+     },
+     "try": {
+      "vi": "Voxel cho hầu hết việc. Blocks khi muốn kiểu khối vuông.",
+      "en": "Voxel for most jobs. Blocks for a blocky look."
+     },
+     "fig": "remesh-mode",
+     "caps": [
+      {
+       "vi": "Blocks",
+       "en": "Blocks"
+      },
+      {
+       "vi": "Smooth",
+       "en": "Smooth"
+      },
+      {
+       "vi": "Sharp",
+       "en": "Sharp"
+      }
+     ]
+    },
+    {
+     "name": "Voxel Size",
+     "prop": "voxel_size",
+     "def": "0.1 m",
+     "text": {
+      "vi": "Cỡ ô lưới của chế độ Voxel. Càng nhỏ càng chi tiết và càng nặng.",
+      "en": "The cell size in Voxel mode. Smaller means more detail and a heavier mesh."
+     },
+     "try": {
+      "vi": "Bằng một nửa chi tiết nhỏ nhất muốn giữ.",
+      "en": "Half the size of the smallest detail you want to keep."
+     },
+     "fig": "remesh-voxel",
+     "caps": [
+      {
+       "vi": "0.2 m",
+       "en": "0.2 m"
+      },
+      {
+       "vi": "0.1 m",
+       "en": "0.1 m"
+      },
+      {
+       "vi": "0.03 m",
+       "en": "0.03 m"
+      }
+     ]
+    },
+    {
+     "name": "Octree Depth",
+     "prop": "octree_depth",
+     "def": "4",
+     "text": {
+      "vi": "Độ mịn của ba chế độ còn lại. Tăng 1 là nhỏ đi một nửa.",
+      "en": "Detail for the other three modes. One step up halves the cell size."
+     },
+     "try": {
+      "vi": "4 đến 7.",
+      "en": "4 to 7."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Bề mặt",
+    "en": "Surface"
+   },
+   "items": [
+    {
+     "name": "Adaptivity",
+     "prop": "adaptivity",
+     "def": "0 m",
+     "text": {
+      "vi": "Gộp bớt mặt ở vùng phẳng của chế độ Voxel, đổi lại có tam giác.",
+      "en": "Merges faces in flat areas in Voxel mode, at the cost of triangles."
+     },
+     "try": {
+      "vi": "0 khi sẽ điêu khắc tiếp.",
+      "en": "0 if you will keep sculpting."
+     }
+    },
+    {
+     "name": "Smooth Shading",
+     "prop": "use_smooth_shade",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Hiển thị bề mặt mịn.",
+      "en": "Shades the surface smooth."
+     },
+     "try": {
+      "vi": "Bật để dễ xem dáng.",
+      "en": "On, to judge the shape."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Gộp khối để điêu khắc",
+    "en": "Fuse blocks for sculpting"
+   },
+   "rows": [
+    [
+     "Join",
+     {
+      "vi": "Ctrl+J các khối lại trước",
+      "en": "join the blocks first with Ctrl+J"
+     }
+    ],
+    [
+     "Mode",
+     {
+      "vi": "Voxel",
+      "en": "Voxel"
+     }
+    ],
+    [
+     "Voxel Size",
+     {
+      "vi": "0.03 m",
+      "en": "0.03 m"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Blender đứng khi giảm Voxel Size",
+    "en": "Blender freezes when Voxel Size goes down"
+   },
+   "a": {
+    "vi": "Giảm một nửa thì số mặt tăng khoảng bốn lần. Gõ số thay vì kéo chuột.",
+    "en": "Halving it makes about four times as many faces. Type the number instead of dragging."
+   }
+  },
+  {
+   "q": {
+    "vi": "Lưới biến mất hoặc thủng",
+    "en": "The mesh disappears or has holes"
+   },
+   "a": {
+    "vi": "Chế độ Voxel cần khối kín. Lấp lỗ hoặc thêm Solidify phía trên.",
+    "en": "Voxel mode needs a closed volume. Fill the holes or add Solidify above it."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-decimate",
+  "modifiers/generate-multiresolution",
+  "modifiers/generate-booleans"
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "rna": "WireframeModifier",
+ "when": [
+  {
+   "vi": "Biến lưới thành khung thanh: lồng, giàn, đèn trang trí.",
+   "en": "Turn a mesh into bars: cages, trusses, decorative lamps."
+  },
+  {
+   "vi": "Trình bày topology của mô hình khi render.",
+   "en": "Show the topology of a model in a render."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier, chỉnh Thickness. Số thanh do số cạnh của lưới quyết định.",
+  "en": "Add the modifier and set Thickness. The number of bars comes from the edges of the mesh."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Thanh khung",
+    "en": "The bars"
+   },
+   "items": [
+    {
+     "name": "Thickness",
+     "prop": "thickness",
+     "def": "0.02 m",
+     "text": {
+      "vi": "Bề dày của mỗi thanh.",
+      "en": "How thick each bar is."
+     },
+     "try": {
+      "vi": "1% đến 3% kích thước vật.",
+      "en": "1% to 3% of the object's size."
+     },
+     "fig": "wireframe-thickness",
+     "caps": [
+      {
+       "vi": "0.03 m",
+       "en": "0.03 m"
+      },
+      {
+       "vi": "0.12 m",
+       "en": "0.12 m"
+      }
+     ]
+    },
+    {
+     "name": "Even",
+     "prop": "use_even_offset",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Giữ các thanh dày đều ở góc nhọn.",
+      "en": "Keeps the bars even at sharp corners."
+     },
+     "try": {
+      "vi": "Để bật. Tắt nếu có gai nhọn bất thường.",
+      "en": "Leave it on. Turn it off if spikes appear."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giữ lại mặt gốc",
+    "en": "Keeping the original"
+   },
+   "items": [
+    {
+     "name": "Replace Original",
+     "prop": "use_replace",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Bỏ mặt gốc và chỉ giữ khung. Tắt để thấy cả hai.",
+      "en": "Removes the original faces and keeps only the bars. Turn it off to see both."
+     },
+     "try": {
+      "vi": "Tắt khi muốn viền cạnh nổi trên vật.",
+      "en": "Off for raised edges on a solid object."
+     },
+     "fig": "wireframe-replace",
+     "caps": [
+      {
+       "vi": "Bật",
+       "en": "On"
+      },
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      }
+     ]
+    },
+    {
+     "name": "Material Offset",
+     "prop": "material_offset",
+     "def": "0",
+     "text": {
+      "vi": "Cho khung dùng ô vật liệu khác với mặt gốc.",
+      "en": "Gives the bars another material slot than the faces."
+     },
+     "try": {
+      "vi": "1, kèm vật liệu thứ hai.",
+      "en": "1, with a second material."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Ảnh khoe topology",
+    "en": "Topology render"
+   },
+   "rows": [
+    [
+     "Replace Original",
+     {
+      "vi": "Tắt",
+      "en": "Off"
+     }
+    ],
+    [
+     "Thickness",
+     {
+      "vi": "0.005 m",
+      "en": "0.005 m"
+     }
+    ],
+    [
+     "Material Offset",
+     {
+      "vi": "1",
+      "en": "1"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Khung có gai chĩa ra",
+    "en": "Spikes stick out of the frame"
+   },
+   "a": {
+    "vi": "Lưới có mặt rất nhỏ hoặc góc quá nhọn. Tắt Even hoặc giảm Thickness.",
+    "en": "The mesh has tiny faces or very sharp corners. Turn off Even or lower Thickness."
+   }
+  },
+  {
+   "q": {
+    "vi": "Mép hở không có thanh",
+    "en": "Open borders have no bar"
+   },
+   "a": {
+    "vi": "Bật Boundary.",
+    "en": "Turn on Boundary."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/face-wireframe",
+  "modifiers/generate-decimate",
+  "modifiers/generate-curve-to-tube"
+ ]
+}

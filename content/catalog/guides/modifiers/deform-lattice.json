@@ -1,0 +1,139 @@
+{
+ "rna": "LatticeModifier",
+ "when": [
+  {
+   "vi": "Chỉnh dáng tổng thể của lưới dày bằng vài điểm: phồng đầu, bóp eo, nghiêng thân.",
+   "en": "Change the overall shape of a dense mesh with a few points: bigger head, thinner waist, leaning body."
+  },
+  {
+   "vi": "Một khung có thể điều khiển nhiều object cùng lúc.",
+   "en": "One cage can control several objects."
+  }
+ ],
+ "start": {
+  "vi": "Thêm Lattice (Shift+A), co giãn cho bao trọn vật, thêm modifier rồi chọn Lattice đó, sau đó sửa điểm của Lattice trong Edit Mode.",
+  "en": "Add a Lattice (Shift+A), scale it around the object, add the modifier and pick the Lattice, then edit its points in Edit Mode."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Biến dạng",
+    "en": "Deforming"
+   },
+   "items": [
+    {
+     "name": "Object",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Khung Lattice điều khiển vật này.",
+      "en": "The Lattice cage that controls this object."
+     },
+     "try": {
+      "vi": "Đặt Interpolation của Lattice là BSpline cho dáng mềm.",
+      "en": "Set the Lattice to BSpline for soft shapes."
+     }
+    },
+    {
+     "name": "Strength",
+     "prop": "strength",
+     "def": "1.0",
+     "text": {
+      "vi": "Mức ảnh hưởng của khung.",
+      "en": "How strongly the cage acts."
+     },
+     "try": {
+      "vi": "1, hoặc đặt keyframe để vật phồng dần.",
+      "en": "1, or keyframe it so the shape grows."
+     },
+     "fig": "lattice-strength",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Vertex Group",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ biến dạng một vùng của lưới.",
+      "en": "Limits the change to part of the mesh."
+     },
+     "try": {
+      "vi": "Dùng để giữ nguyên bàn tay khi chỉnh thân.",
+      "en": "Use it to protect the hands while you shape the body."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Đầu hoạt hình to",
+    "en": "Big cartoon head"
+   },
+   "rows": [
+    [
+     "Lattice",
+     {
+      "vi": "2 x 2 x 3",
+      "en": "2 x 2 x 3"
+     }
+    ],
+    [
+     "Interpolation",
+     {
+      "vi": "BSpline",
+      "en": "BSpline"
+     }
+    ],
+    [
+     "Strength",
+     {
+      "vi": "1.0",
+      "en": "1.0"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật méo ngay khi vừa thêm modifier",
+    "en": "The object distorts as soon as you add the modifier"
+   },
+   "a": {
+    "vi": "Bạn đã co giãn Lattice trong Edit Mode. Co giãn trong Object Mode để khớp cỡ.",
+    "en": "The Lattice was scaled in Edit Mode. Scale it in Object Mode to fit."
+   }
+  },
+  {
+   "q": {
+    "vi": "Phần ngoài khung bị kéo kỳ lạ",
+    "en": "Parts outside the cage stretch"
+   },
+   "a": {
+    "vi": "Khung phải bao trọn vật. Phóng to Lattice thêm một chút.",
+    "en": "The cage must surround the whole object. Make the Lattice a little larger."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/deform-mesh-deform",
+  "modifiers/deform-simple-deform",
+  "modifiers/deform-armature"
+ ]
+}

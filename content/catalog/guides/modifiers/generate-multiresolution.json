@@ -1,0 +1,190 @@
+{
+ "rna": "MultiresModifier",
+ "when": [
+  {
+   "vi": "Điêu khắc chi tiết trên lưới đã có topology tốt, giữ được UV và rig.",
+   "en": "Sculpt detail on a mesh with good topology while keeping its UVs and rig."
+  },
+  {
+   "vi": "Sửa dáng lớn ở cấp thấp, thêm nếp nhăn ở cấp cao.",
+   "en": "Fix the big shape at a low level and add wrinkles at a high one."
+  },
+  {
+   "vi": "Nguồn chi tiết để bake Normal Map và Displacement Map.",
+   "en": "A detail source for baking normal and displacement maps."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier, bấm Subdivide hai đến ba lần, rồi sang Sculpt Mode.",
+  "en": "Add the modifier, click Subdivide two or three times, then switch to Sculpt Mode."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Các cấp",
+    "en": "Levels"
+   },
+   "items": [
+    {
+     "name": "Subdivide",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Thêm một cấp chi tiết. Mỗi cấp nhân số mặt lên bốn lần.",
+      "en": "Adds one level of detail. Each level makes four times as many faces."
+     },
+     "try": {
+      "vi": "3 đến 5 cấp là đủ cho hầu hết vật.",
+      "en": "3 to 5 levels suit most objects."
+     },
+     "fig": "multires-level",
+     "caps": [
+      {
+       "vi": "Cấp 2",
+       "en": "Level 2"
+      },
+      {
+       "vi": "Cấp 4",
+       "en": "Level 4"
+      },
+      {
+       "vi": "Cấp 6",
+       "en": "Level 6"
+      }
+     ]
+    },
+    {
+     "name": "Sculpt",
+     "prop": "sculpt_levels",
+     "def": "0",
+     "text": {
+      "vi": "Cấp đang dùng khi điêu khắc. Hạ xuống để sửa khối lớn, chi tiết ở cấp cao vẫn còn.",
+      "en": "The level you sculpt on. Lower it to fix large forms. Detail on higher levels stays."
+     },
+     "try": {
+      "vi": "Bắt đầu từ cấp thấp rồi tăng dần.",
+      "en": "Start low and work up."
+     }
+    },
+    {
+     "name": "Levels Viewport",
+     "prop": "levels",
+     "def": "0",
+     "text": {
+      "vi": "Cấp hiển thị trong Object Mode.",
+      "en": "The level shown in Object Mode."
+     },
+     "try": {
+      "vi": "1 đến 2 để khung nhìn nhẹ.",
+      "en": "1 to 2 to keep the viewport light."
+     }
+    },
+    {
+     "name": "Render",
+     "prop": "render_levels",
+     "def": "0",
+     "text": {
+      "vi": "Cấp dùng khi render.",
+      "en": "The level used in the render."
+     },
+     "try": {
+      "vi": "Cấp cao nhất.",
+      "en": "The highest level."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Quản lý chi tiết",
+    "en": "Managing detail"
+   },
+   "items": [
+    {
+     "name": "Apply Base",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Kéo lưới gốc theo dáng đã điêu khắc, giúp cấp thấp khớp hơn.",
+      "en": "Moves the base mesh toward the sculpted shape so low levels match better."
+     },
+     "try": {
+      "vi": "Bấm sau khi đã đổi dáng nhiều.",
+      "en": "Click it after large changes."
+     }
+    },
+    {
+     "name": "Save External",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Lưu dữ liệu điêu khắc ra tệp riêng để tệp .blend nhẹ hơn.",
+      "en": "Stores the sculpt in a separate file so the .blend stays small."
+     },
+     "try": {
+      "vi": "Dùng khi có nhiều nhân vật.",
+      "en": "Use it with several characters."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Chi tiết da để bake",
+    "en": "Skin detail for baking"
+   },
+   "rows": [
+    [
+     "Sculpt",
+     {
+      "vi": "5",
+      "en": "5"
+     }
+    ],
+    [
+     "Viewport",
+     {
+      "vi": "1",
+      "en": "1"
+     }
+    ],
+    [
+     "Render › Bake",
+     {
+      "vi": "Normal, From Multires",
+      "en": "Normal, From Multires"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Lưới bị vỡ sau khi sửa trong Edit Mode",
+    "en": "The mesh breaks after editing in Edit Mode"
+   },
+   "a": {
+    "vi": "Đừng thêm hoặc xóa đỉnh khi đã có chi tiết. Sửa topology trước khi thêm modifier này.",
+    "en": "Do not add or remove points once there is detail. Fix the topology before adding this modifier."
+   }
+  },
+  {
+   "q": {
+    "vi": "Nét điêu khắc bị thô dù cấp cao",
+    "en": "Strokes look rough even at a high level"
+   },
+   "a": {
+    "vi": "Mặt của lưới gốc quá dài. Chỉnh cho các mặt gần vuông.",
+    "en": "The faces of the base mesh are stretched. Make them closer to square."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-subdivision-surface",
+  "modifiers/generate-remesh",
+  "modifiers/deform-displace"
+ ]
+}

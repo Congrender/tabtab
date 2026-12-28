@@ -1,0 +1,176 @@
+{
+ "rna": "ArmatureModifier",
+ "when": [
+  {
+   "vi": "Cho xương điều khiển lưới nhân vật, tay cửa, vòi, đuôi.",
+   "en": "Let bones move a mesh: characters, hoses, tails."
+  }
+ ],
+ "start": {
+  "vi": "Chọn lưới trước, giữ Shift chọn Armature, bấm Ctrl+P › With Automatic Weights. Modifier này được thêm tự động.",
+  "en": "Select the mesh, Shift-select the Armature, then press Ctrl+P › With Automatic Weights. This modifier is added for you."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Nối với xương",
+    "en": "Connecting to the bones"
+   },
+   "items": [
+    {
+     "name": "Object",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Armature điều khiển lưới này.",
+      "en": "The Armature that moves this mesh."
+     },
+     "try": {
+      "vi": "Ctrl+P tự điền ô này.",
+      "en": "Ctrl+P fills it in."
+     },
+     "fig": "armature-pose",
+     "caps": [
+      {
+       "vi": "0°",
+       "en": "0°"
+      },
+      {
+       "vi": "45°",
+       "en": "45°"
+      },
+      {
+       "vi": "90°",
+       "en": "90°"
+      }
+     ]
+    },
+    {
+     "name": "Vertex Groups",
+     "prop": "use_vertex_groups",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Mỗi xương kéo nhóm đỉnh cùng tên, mạnh yếu theo trọng số.",
+      "en": "Each bone pulls the vertex group with the same name, as strongly as its weights say."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     }
+    },
+    {
+     "name": "Bone Envelopes",
+     "prop": "use_bone_envelopes",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Kéo mọi đỉnh nằm trong vùng quanh xương, không cần trọng số.",
+      "en": "Pulls every point inside a zone around the bone, with no weights."
+     },
+     "try": {
+      "vi": "Tắt khi đã có Vertex Groups.",
+      "en": "Off when you use Vertex Groups."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Khớp xương",
+    "en": "Joints"
+   },
+   "items": [
+    {
+     "name": "Preserve Volume",
+     "prop": "use_deform_preserve_volume",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giữ độ dày khi khớp bị vặn mạnh, tránh thắt lại như vỏ kẹo.",
+      "en": "Keeps the thickness when a joint twists a lot, so it does not pinch like a candy wrapper."
+     },
+     "try": {
+      "vi": "Bật cho cổ tay, vai. Có thể hơi phồng khi gập.",
+      "en": "On for wrists and shoulders. It may bulge when bent."
+     },
+     "fig": "armature-volume",
+     "caps": [
+      {
+       "vi": "Tắt, vặn 160°",
+       "en": "Off, twisted 160°"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Thứ tự modifier cho nhân vật",
+    "en": "Modifier order for a character"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "Mirror",
+      "en": "Mirror"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Armature",
+      "en": "Armature"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Subdivision Surface",
+      "en": "Subdivision Surface"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Một mảng lưới không đi theo xương",
+    "en": "Part of the mesh stays behind"
+   },
+   "a": {
+    "vi": "Mảng đó chưa có trọng số. Vào Weight Paint và tô, hoặc dùng Weights › Normalize All.",
+    "en": "That part has no weight. Paint it in Weight Paint, or use Weights › Normalize All."
+   }
+  },
+  {
+   "q": {
+    "vi": "Automatic Weights báo lỗi Bone Heat",
+    "en": "Automatic Weights reports a bone heat error"
+   },
+   "a": {
+    "vi": "Lưới có đỉnh trùng hoặc mặt lộn. Merge By Distance, bấm Shift+N, áp Scale rồi thử lại.",
+    "en": "The mesh has doubles or flipped faces. Merge By Distance, press Shift+N, apply Scale and try again."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/deform-corrective-smooth",
+  "modifiers/deform-lattice",
+  "constraints/tracking-ik-solver"
+ ]
+}

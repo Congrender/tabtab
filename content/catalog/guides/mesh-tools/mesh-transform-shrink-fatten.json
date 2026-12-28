@@ -1,0 +1,125 @@
+{
+ "rna": "transform.shrink_fatten",
+ "when": [
+  {
+   "vi": "Phồng hoặc co lưới theo hướng của từng mặt: làm quần áo từ cơ thể, làm dày cổ tay áo.",
+   "en": "Swell or shrink a mesh along its normals: clothing from a body, thicker cuffs."
+  }
+ ],
+ "start": {
+  "vi": "Chọn vùng, bấm Alt+S, kéo chuột.",
+  "en": "Select an area, press Alt+S and move the mouse."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Mức độ",
+    "en": "Amount"
+   },
+   "items": [
+    {
+     "name": "Offset",
+     "prop": "value",
+     "def": "0 m",
+     "text": {
+      "vi": "Khoảng dời theo Normal. Số âm là co vào.",
+      "en": "The distance along the normals. Negative shrinks."
+     },
+     "try": {
+      "vi": "0.002 đến 0.01 m cho quần áo.",
+      "en": "0.002 to 0.01 m for clothing."
+     },
+     "fig": "fatten-offset",
+     "caps": [
+      {
+       "vi": "-0.06 m",
+       "en": "-0.06 m"
+      },
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.12 m",
+       "en": "0.12 m"
+      }
+     ]
+    },
+    {
+     "name": "Offset Even",
+     "prop": "use_even_offset",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giữ bề dày đều ở góc gấp. Giữ Alt khi kéo để bật tạm.",
+      "en": "Keeps the thickness even at sharp corners. Hold Alt while dragging to turn it on."
+     },
+     "try": {
+      "vi": "Bật cho vật có góc cạnh.",
+      "en": "On for objects with hard corners."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Áo từ cơ thể",
+    "en": "Shirt from a body"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "chọn mặt thân, Shift+D, P",
+      "en": "select the torso faces, Shift+D, P"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Alt+S 0.005",
+      "en": "Alt+S 0.005"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Solidify",
+      "en": "Solidify"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Lưới rách hoặc đi hai hướng",
+    "en": "The mesh tears or moves both ways"
+   },
+   "a": {
+    "vi": "Normal đang lẫn lộn. Chọn hết, bấm Shift+N rồi thử lại.",
+    "en": "The normals are mixed. Select all, press Shift+N and try again."
+   }
+  },
+  {
+   "q": {
+    "vi": "Phồng nhiều thì tự cắt nhau",
+    "en": "It cuts through itself at large values"
+   },
+   "a": {
+    "vi": "Dời từng ít một và xen kẽ Smooth Vertices.",
+    "en": "Move in small steps and run Smooth Vertices in between."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/face-extrude-faces-normal",
+  "modifiers/generate-solidify",
+  "mesh-tools/mesh-transform-push-pull"
+ ]
+}

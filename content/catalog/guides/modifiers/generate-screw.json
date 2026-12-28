@@ -1,0 +1,236 @@
+{
+ "rna": "ScrewModifier",
+ "when": [
+  {
+   "vi": "Tạo vật tròn xoay từ một nửa mặt cắt: ly, bình, chân đèn.",
+   "en": "Make round objects from half a cross-section: glasses, vases, lamp stands."
+  },
+  {
+   "vi": "Tạo lò xo, ren ốc, cầu thang xoắn.",
+   "en": "Make springs, screw threads and spiral stairs."
+  }
+ ],
+ "start": {
+  "vi": "Vẽ nửa mặt cắt ở hình chiếu trước, đặt Origin đúng trục giữa, rồi thêm modifier.",
+  "en": "Draw half the profile in front view, put the Origin on the center axis, then add the modifier."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Vật tròn xoay",
+    "en": "Round objects"
+   },
+   "items": [
+    {
+     "name": "Axis",
+     "prop": "axis",
+     "def": "Z",
+     "text": {
+      "vi": "Trục để xoay mặt cắt quanh, đi qua Origin.",
+      "en": "The axis the profile turns around, through the Origin."
+     },
+     "try": {
+      "vi": "Z cho đồ vật đứng thẳng.",
+      "en": "Z for upright objects."
+     }
+    },
+    {
+     "name": "Steps Viewport",
+     "prop": "steps",
+     "def": "16",
+     "text": {
+      "vi": "Số đoạn chia quanh vòng khi làm việc. Càng nhiều càng tròn.",
+      "en": "How many segments go around the ring while you work. More is rounder."
+     },
+     "try": {
+      "vi": "32 đến 64.",
+      "en": "32 to 64."
+     },
+     "fig": "screw-steps",
+     "caps": [
+      {
+       "vi": "6",
+       "en": "6"
+      },
+      {
+       "vi": "16",
+       "en": "16"
+      },
+      {
+       "vi": "64",
+       "en": "64"
+      }
+     ]
+    },
+    {
+     "name": "Render",
+     "prop": "render_steps",
+     "def": "16",
+     "text": {
+      "vi": "Số đoạn chia khi render, đặt riêng với khung nhìn.",
+      "en": "Segments in the render, separate from the viewport."
+     },
+     "try": {
+      "vi": "Bằng hoặc cao hơn Steps Viewport.",
+      "en": "The same as Steps Viewport or higher."
+     }
+    },
+    {
+     "name": "Merge",
+     "prop": "use_merge_vertices",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Gộp các đỉnh trùng ở trục giữa và ở chỗ khép vòng.",
+      "en": "Joins points that meet on the axis and where the ring closes."
+     },
+     "try": {
+      "vi": "Bật cho vật tròn xoay khép kín.",
+      "en": "On for closed round objects."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Xoắn ốc",
+    "en": "Spirals"
+   },
+   "items": [
+    {
+     "name": "Screw",
+     "prop": "screw_offset",
+     "def": "0 m",
+     "text": {
+      "vi": "Độ cao tăng thêm sau mỗi vòng.",
+      "en": "How far the profile rises in one turn."
+     },
+     "try": {
+      "vi": "Lớn hơn bề dày sợi để các vòng không dính nhau.",
+      "en": "More than the wire thickness, so turns do not touch."
+     },
+     "fig": "screw-spring",
+     "caps": [
+      {
+       "vi": "Screw 0",
+       "en": "Screw 0"
+      },
+      {
+       "vi": "Screw 0.5 m",
+       "en": "Screw 0.5 m"
+      },
+      {
+       "vi": "Iterations 4",
+       "en": "Iterations 4"
+      }
+     ]
+    },
+    {
+     "name": "Iterations",
+     "prop": "iterations",
+     "def": "1",
+     "text": {
+      "vi": "Số vòng xoắn.",
+      "en": "The number of turns."
+     },
+     "try": {
+      "vi": "5 đến 10 cho lò xo.",
+      "en": "5 to 10 for a spring."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bình gốm",
+    "en": "Clay vase"
+   },
+   "rows": [
+    [
+     "Steps",
+     {
+      "vi": "64",
+      "en": "64"
+     }
+    ],
+    [
+     "Merge",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     "Solidify",
+     {
+      "vi": "đặt bên dưới, 0.01 m",
+      "en": "below it, 0.01 m"
+     }
+    ]
+   ]
+  },
+  {
+   "title": {
+    "vi": "Lò xo",
+    "en": "Spring"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Mặt cắt",
+      "en": "Profile"
+     },
+     {
+      "vi": "vòng tròn lệch khỏi Origin",
+      "en": "a circle away from the Origin"
+     }
+    ],
+    [
+     "Screw",
+     {
+      "vi": "0.2 m",
+      "en": "0.2 m"
+     }
+    ],
+    [
+     "Iterations",
+     {
+      "vi": "8",
+      "en": "8"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bề mặt đen hoặc bóng lạ",
+    "en": "The surface is dark or shades oddly"
+   },
+   "a": {
+    "vi": "Mặt đang quay vào trong. Bật Calculate Order hoặc Flip.",
+    "en": "The faces point inward. Turn on Calculate Order or Flip."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vật thủng ở giữa hoặc tự cắt nhau",
+    "en": "There is a hole in the middle, or the object cuts itself"
+   },
+   "a": {
+    "vi": "Mặt cắt chưa chạm trục hoặc vượt qua trục. Chỉnh đỉnh trong cùng về đúng X bằng 0.",
+    "en": "The profile stops short of the axis or crosses it. Move the innermost points to X 0."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/spin",
+  "mesh-tools/edge-screw",
+  "modifiers/generate-solidify"
+ ]
+}

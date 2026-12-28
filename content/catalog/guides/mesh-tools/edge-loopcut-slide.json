@@ -1,0 +1,160 @@
+{
+ "rna": "mesh.loopcut",
+ "when": [
+  {
+   "vi": "Thêm vòng cạnh ở đúng chỗ cần chi tiết: khuỷu tay, góc cần giữ sắc.",
+   "en": "Add an edge loop where you need detail: an elbow, a corner that must stay sharp."
+  }
+ ],
+ "start": {
+  "vi": "Bấm Ctrl+R, rê chuột lên một cạnh, lăn chuột để đổi số đường, bấm trái, trượt, bấm trái lần nữa.",
+  "en": "Press Ctrl+R, hover over an edge, scroll to change the number, click, slide, click again."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Số đường và vị trí",
+    "en": "Number and position"
+   },
+   "items": [
+    {
+     "name": "Number of Cuts",
+     "prop": "number_cuts",
+     "def": "1",
+     "text": {
+      "vi": "Số vòng cạnh thêm cùng lúc. Lăn chuột hoặc gõ số.",
+      "en": "How many loops to add at once. Scroll or type a number."
+     },
+     "try": {
+      "vi": "1 để giữ góc, nhiều hơn cho vật sẽ uốn cong.",
+      "en": "1 to hold a corner, more for something that will bend."
+     },
+     "fig": "loopcut-count",
+     "caps": [
+      {
+       "vi": "Trước",
+       "en": "Before"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "4",
+       "en": "4"
+      }
+     ]
+    },
+    {
+     "name": "Factor",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Vị trí sau khi trượt. Bấm chuột phải để đặt đúng giữa.",
+      "en": "The position after sliding. Right-click to place it exactly in the middle."
+     },
+     "try": {
+      "vi": "0.8 đến 0.95 để ôm sát góc.",
+      "en": "0.8 to 0.95 to sit close to a corner."
+     }
+    },
+    {
+     "name": "Even",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Bấm E khi trượt để vòng mới song song với một bên.",
+      "en": "Press E while sliding to keep the loop parallel to one side."
+     },
+     "try": {
+      "vi": "Dùng khi hai đầu rộng khác nhau.",
+      "en": "Use it when the two ends differ in width."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Làm phồng",
+    "en": "Rounding"
+   },
+   "items": [
+    {
+     "name": "Smoothness",
+     "prop": "smoothness",
+     "def": "0.0",
+     "text": {
+      "vi": "Cho các đường mới phồng theo độ cong thay vì nằm thẳng.",
+      "en": "Makes the new loops follow a curve instead of a straight line."
+     },
+     "try": {
+      "vi": "1 cho thùng gỗ, chai.",
+      "en": "1 for barrels and bottles."
+     },
+     "fig": "loopcut-smooth",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Giữ góc cho Subdivision Surface",
+    "en": "Holding corners for Subdivision Surface"
+   },
+   "rows": [
+    [
+     "Ctrl+R",
+     {
+      "vi": "một vòng ở mỗi bên góc",
+      "en": "one loop on each side of the corner"
+     }
+    ],
+    [
+     "Factor",
+     {
+      "vi": "0.9",
+      "en": "0.9"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không hiện đường vàng",
+    "en": "No yellow line appears"
+   },
+   "a": {
+    "vi": "Vòng cạnh dừng ở tam giác và n-gon. Đổi các mặt đó thành bốn cạnh.",
+    "en": "Loops stop at triangles and n-gons. Turn those faces into quads."
+   }
+  },
+  {
+   "q": {
+    "vi": "Đường cắt chỉ đi một đoạn",
+    "en": "The cut covers only part of the mesh"
+   },
+   "a": {
+    "vi": "Có đỉnh trùng hoặc mặt hở. Bấm M › By Distance.",
+    "en": "There are doubles or an open face. Press M › By Distance."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/edge-offset-edge-slide",
+  "mesh-tools/edge-edge-slide",
+  "mesh-tools/mesh-knife-topology-tool"
+ ]
+}

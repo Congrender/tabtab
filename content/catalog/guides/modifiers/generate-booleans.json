@@ -1,0 +1,176 @@
+{
+ "rna": "BooleanModifier",
+ "when": [
+  {
+   "vi": "Khoét lỗ, cắt khe, ghép khối: cửa sổ trên tường, lỗ ốc, thân máy.",
+   "en": "Cut holes and slots or join blocks: windows in a wall, screw holes, machine bodies."
+  },
+  {
+   "vi": "Muốn dời vật cắt sau này mà không phải dựng lại.",
+   "en": "You want to move the cutter later without rebuilding."
+  }
+ ],
+ "start": {
+  "vi": "Chọn vật chính, thêm modifier, bấm ống nhỏ giọt ở Object rồi chọn vật cắt, sau đó ẩn vật cắt.",
+  "en": "Select the main object, add the modifier, pick the cutter with the eyedropper in Object, then hide the cutter."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Phép tính",
+    "en": "The operation"
+   },
+   "items": [
+    {
+     "name": "Operation",
+     "prop": "operation",
+     "def": "Difference",
+     "text": {
+      "vi": "Difference trừ vật cắt ra. Union ghép thành một. Intersect chỉ giữ phần chung.",
+      "en": "Difference takes the cutter away. Union joins the two. Intersect keeps only what they share."
+     },
+     "try": {
+      "vi": "Difference cho lỗ và khe.",
+      "en": "Difference for holes and slots."
+     },
+     "fig": "boolean-operation",
+     "caps": [
+      {
+       "vi": "Difference",
+       "en": "Difference"
+      },
+      {
+       "vi": "Union",
+       "en": "Union"
+      },
+      {
+       "vi": "Intersect",
+       "en": "Intersect"
+      }
+     ]
+    },
+    {
+     "name": "Operand Type",
+     "prop": "operand_type",
+     "def": "Object",
+     "text": {
+      "vi": "Dùng một object, hoặc cả một Collection vật cắt cùng lúc.",
+      "en": "Uses one object, or a whole Collection of cutters at once."
+     },
+     "try": {
+      "vi": "Collection khi có nhiều lỗ.",
+      "en": "Collection when there are many holes."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ tin cậy",
+    "en": "Reliability"
+   },
+   "items": [
+    {
+     "name": "Solver",
+     "prop": "solver",
+     "def": "Exact",
+     "text": {
+      "vi": "Exact chậm hơn nhưng xử lý được mặt trùng nhau. Float nhanh. Manifold rất nhanh nhưng cả hai lưới phải kín.",
+      "en": "Exact is slower but copes with faces that overlap. Float is fast. Manifold is very fast but needs both meshes closed."
+     },
+     "try": {
+      "vi": "Exact trước, đổi sang Manifold khi lưới kín và nặng.",
+      "en": "Exact first, Manifold for heavy closed meshes."
+     }
+    },
+    {
+     "name": "Self Intersection",
+     "prop": "use_self",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Xử lý đúng khi chính vật cắt tự cắt vào nó.",
+      "en": "Gives correct results when a mesh cuts through itself."
+     },
+     "try": {
+      "vi": "Bật khi vật cắt gồm nhiều khối chồng nhau.",
+      "en": "On when the cutter is made of overlapping blocks."
+     }
+    },
+    {
+     "name": "Material Mode",
+     "prop": "material_mode",
+     "def": "Index Based",
+     "text": {
+      "vi": "Quyết định mặt cắt mang vật liệu nào. Transfer lấy vật liệu của vật cắt.",
+      "en": "Decides which material the cut faces get. Transfer brings the cutter's material."
+     },
+     "try": {
+      "vi": "Transfer khi lòng lỗ cần màu khác.",
+      "en": "Transfer when the inside of the hole needs another color."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Lỗ có viền bo",
+    "en": "Hole with a rounded rim"
+   },
+   "rows": [
+    [
+     "Boolean",
+     {
+      "vi": "Difference, Exact",
+      "en": "Difference, Exact"
+     }
+    ],
+    [
+     "Bevel",
+     {
+      "vi": "đặt bên dưới, Limit Method Angle",
+      "en": "below it, Limit Method Angle"
+     }
+    ],
+    [
+     "Weighted Normal",
+     {
+      "vi": "dưới cùng",
+      "en": "at the bottom"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Kết quả trống hoặc mất mặt",
+    "en": "The result is empty or has missing faces"
+   },
+   "a": {
+    "vi": "Lưới bị hở hoặc mặt quay ngược. Vào Edit Mode của cả hai vật, chọn hết rồi bấm Shift+N. Kiểm tra lỗ hở bằng Select › All by Trait › Non Manifold.",
+    "en": "The mesh has a hole or flipped faces. In Edit Mode on both objects, select all and press Shift+N. Find holes with Select › All by Trait › Non Manifold."
+   }
+  },
+  {
+   "q": {
+    "vi": "Bề mặt có vệt bóng lạ quanh lỗ",
+    "en": "Odd shading around the hole"
+   },
+   "a": {
+    "vi": "Phép cắt tạo n-gon lớn. Thêm Weighted Normal ở cuối, hoặc thêm Bevel nhỏ cho mép.",
+    "en": "The cut makes large n-gons. Add Weighted Normal at the end, or a small Bevel on the rim."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/face-intersect-boolean",
+  "modifiers/generate-bevel",
+  "modifiers/normals-weighted-normal"
+ ]
+}

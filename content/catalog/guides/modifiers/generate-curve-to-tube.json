@@ -1,0 +1,188 @@
+{
+ "rna": "group:Curve to Tube",
+ "when": [
+  {
+   "vi": "Dây điện, ống nước, dây thừng, viền trang trí chạy theo đường cong.",
+   "en": "Cables, pipes, ropes and trims that follow a curve."
+  },
+  {
+   "vi": "Muốn sửa đường đi bằng vài điểm mà ống tự cập nhật.",
+   "en": "You want to edit a few points and have the tube follow."
+  }
+ ],
+ "start": {
+  "vi": "Thêm một Bezier Curve, thêm modifier này cho nó, rồi chỉnh Scale.",
+  "en": "Add a Bezier Curve, give it this modifier, then set Scale."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Ống",
+    "en": "The tube"
+   },
+   "items": [
+    {
+     "name": "Scale",
+     "prop": "Scale",
+     "def": "0.1",
+     "text": {
+      "vi": "Cỡ của mặt cắt, tức độ to của ống.",
+      "en": "The size of the profile, so how thick the tube is."
+     },
+     "try": {
+      "vi": "0.005 cho dây điện, 0.05 cho ống nước.",
+      "en": "0.005 for cables, 0.05 for pipes."
+     },
+     "fig": "tube-scale",
+     "caps": [
+      {
+       "vi": "0.05",
+       "en": "0.05"
+      },
+      {
+       "vi": "0.15",
+       "en": "0.15"
+      },
+      {
+       "vi": "0.3",
+       "en": "0.3"
+      }
+     ]
+    },
+    {
+     "name": "Resolution",
+     "prop": "Profile Resolution",
+     "def": "8",
+     "text": {
+      "vi": "Số cạnh quanh mặt cắt tròn.",
+      "en": "How many sides the round profile has."
+     },
+     "try": {
+      "vi": "8 cho dây nhỏ, 24 trở lên cho cận cảnh.",
+      "en": "8 for thin cables, 24 or more for close-ups."
+     },
+     "fig": "tube-resolution",
+     "caps": [
+      {
+       "vi": "3",
+       "en": "3"
+      },
+      {
+       "vi": "6",
+       "en": "6"
+      },
+      {
+       "vi": "32",
+       "en": "32"
+      }
+     ]
+    },
+    {
+     "name": "Profile Mode",
+     "prop": "Profile Mode",
+     "def": "Round",
+     "text": {
+      "vi": "Round là ống tròn. Custom dùng đường cong của bạn làm mặt cắt.",
+      "en": "Round makes a round tube. Custom uses your own curve as the profile."
+     },
+     "try": {
+      "vi": "Custom cho phào chỉ, đường ray.",
+      "en": "Custom for moldings and rails."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Đầu ống và độ mịn dọc đường",
+    "en": "Ends and smoothness along the path"
+   },
+   "items": [
+    {
+     "name": "Caps Type",
+     "prop": "Caps Type",
+     "def": "Flat",
+     "text": {
+      "vi": "Bịt đầu ống bằng mặt phẳng, bán cầu, hoặc vật của bạn.",
+      "en": "Closes the ends with a flat face, a half sphere or your own object."
+     },
+     "try": {
+      "vi": "Round cho dây mềm.",
+      "en": "Round for soft cables."
+     }
+    },
+    {
+     "name": "Resample Mode",
+     "prop": "Resample Mode",
+     "def": "Evaluated",
+     "text": {
+      "vi": "Cách chia đoạn dọc đường cong. Count và Length cho các đoạn đều nhau.",
+      "en": "How the path is split. Count and Length give even segments."
+     },
+     "try": {
+      "vi": "Length khi có texture lặp lại.",
+      "en": "Length with a repeating texture."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Dây điện",
+    "en": "Cable"
+   },
+   "rows": [
+    [
+     "Scale",
+     {
+      "vi": "0.005",
+      "en": "0.005"
+     }
+    ],
+    [
+     "Resolution",
+     {
+      "vi": "8",
+      "en": "8"
+     }
+    ],
+    [
+     "Caps Type",
+     {
+      "vi": "Round",
+      "en": "Round"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Ống bị bẹp ở khúc cua gấp",
+    "en": "The tube flattens in tight bends"
+   },
+   "a": {
+    "vi": "Bán kính ống lớn hơn khúc cua. Giảm Scale hoặc nới điểm điều khiển.",
+    "en": "The tube is wider than the bend. Lower Scale or open up the curve."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không thấy modifier này",
+    "en": "You cannot find this modifier"
+   },
+   "a": {
+    "vi": "Object phải là Curve, hoặc phải mở Add Modifier › Generate.",
+    "en": "The object must be a Curve. Look under Add Modifier › Generate."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/deform-curve",
+  "modifiers/generate-array",
+  "modifiers/generate-skin"
+ ]
+}

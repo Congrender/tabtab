@@ -1,0 +1,196 @@
+{
+ "rna": "SolidifyModifier",
+ "when": [
+  {
+   "vi": "Cho mặt mỏng có độ dày: ly, bát, vải, vỏ hộp, lá cây.",
+   "en": "Give a thin surface some thickness: cups, bowls, cloth, shells, leaves."
+  },
+  {
+   "vi": "Kính cần bề dày thật để khúc xạ đúng.",
+   "en": "Glass that needs real thickness to refract properly."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier rồi tăng Thickness đến khi thấy mép dày vừa ý.",
+  "en": "Add the modifier and raise Thickness until the rim looks right."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Độ dày",
+    "en": "Thickness"
+   },
+   "items": [
+    {
+     "name": "Thickness",
+     "prop": "thickness",
+     "def": "0.01 m",
+     "text": {
+      "vi": "Bề dày thêm vào, theo hướng Normal của mặt.",
+      "en": "How much thickness is added, along the face normals."
+     },
+     "try": {
+      "vi": "0.002 m cho ly, 0.1 đến 0.2 m cho tường nhà.",
+      "en": "0.002 m for a glass, 0.1 to 0.2 m for house walls."
+     },
+     "fig": "solidify-thickness",
+     "caps": [
+      {
+       "vi": "Chưa có Solidify",
+       "en": "No Solidify"
+      },
+      {
+       "vi": "0.05 m",
+       "en": "0.05 m"
+      },
+      {
+       "vi": "0.25 m",
+       "en": "0.25 m"
+      }
+     ]
+    },
+    {
+     "name": "Offset",
+     "prop": "offset",
+     "def": "-1.0",
+     "text": {
+      "vi": "Hướng dày thêm. -1 là vào trong, 0 là chia đều hai bên, 1 là ra ngoài.",
+      "en": "Where the thickness goes. -1 is inward, 0 is half on each side, 1 is outward."
+     },
+     "try": {
+      "vi": "-1 để giữ nguyên kích thước ngoài.",
+      "en": "-1 to keep the outer size."
+     }
+    },
+    {
+     "name": "Even Thickness",
+     "prop": "use_even_offset",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Bù lại ở góc gấp để thành luôn dày đều.",
+      "en": "Corrects sharp corners so the wall keeps the same thickness."
+     },
+     "try": {
+      "vi": "Bật cho tường và hộp.",
+      "en": "On for walls and boxes."
+     },
+     "fig": "solidify-even",
+     "caps": [
+      {
+       "vi": "Tắt: thành mỏng đi ở góc",
+       "en": "Off: thinner near corners"
+      },
+      {
+       "vi": "Bật: dày đều",
+       "en": "On: even walls"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Viền",
+    "en": "The rim"
+   },
+   "items": [
+    {
+     "name": "Fill Rim",
+     "prop": "use_rim",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Lấp phần hở giữa mặt trong và mặt ngoài.",
+      "en": "Closes the gap between the inner and outer surfaces."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     }
+    },
+    {
+     "name": "Only Rim",
+     "prop": "use_rim_only",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Chỉ tạo viền, bỏ mặt thứ hai.",
+      "en": "Makes only the rim and skips the second surface."
+     },
+     "try": {
+      "vi": "Bật khi mặt trong không bao giờ được nhìn thấy.",
+      "en": "On when the inside is never seen."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Ly thủy tinh",
+    "en": "Drinking glass"
+   },
+   "rows": [
+    [
+     "Thickness",
+     {
+      "vi": "0.002 m",
+      "en": "0.002 m"
+     }
+    ],
+    [
+     "Offset",
+     {
+      "vi": "-1",
+      "en": "-1"
+     }
+    ],
+    [
+     {
+      "vi": "Vị trí",
+      "en": "Position"
+     },
+     {
+      "vi": "trên Subdivision Surface",
+      "en": "above Subdivision Surface"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Độ dày chỗ dày chỗ mỏng",
+    "en": "The thickness is uneven"
+   },
+   "a": {
+    "vi": "Áp Scale bằng Ctrl+A, rồi bật Even Thickness.",
+    "en": "Apply the Scale with Ctrl+A, then turn on Even Thickness."
+   }
+  },
+  {
+   "q": {
+    "vi": "Mặt trong lòi ra ngoài",
+    "en": "The inside pokes through the outside"
+   },
+   "a": {
+    "vi": "Thickness lớn hơn góc hẹp cho phép. Giảm Thickness hoặc tăng Clamp.",
+    "en": "Thickness is too large for a narrow corner. Lower it or raise Clamp."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/physics-cloth",
+  "mesh-tools/face-solidify-faces",
+  "modifiers/generate-subdivision-surface"
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "rna": "SkinModifier",
+ "when": [
+  {
+   "vi": "Phác nhanh dáng người, cây, con vật từ một bộ khung đường thẳng.",
+   "en": "Sketch figures, trees and animals quickly from a stick frame."
+  },
+  {
+   "vi": "Cần lưới nền để đem đi điêu khắc.",
+   "en": "You need a base mesh to sculpt on."
+  }
+ ],
+ "start": {
+  "vi": "Tạo khung bằng cách đùn đỉnh (E), thêm modifier, rồi vào Edit Mode bấm Ctrl+A để chỉnh độ dày từng đỉnh.",
+  "en": "Build a frame by extruding points (E), add the modifier, then press Ctrl+A in Edit Mode to size each point."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Hình dáng",
+    "en": "Shape"
+   },
+   "items": [
+    {
+     "name": "Ctrl+A",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Đổi bán kính của đỉnh đang chọn trong Edit Mode. Đây là phím tắt, không phải ô trong modifier.",
+      "en": "Changes the radius of the selected points in Edit Mode. It is a shortcut, not a field in the modifier."
+     },
+     "try": {
+      "vi": "Thân to, tay chân nhỏ dần về đầu mút.",
+      "en": "A thick body, with limbs that get thinner toward the ends."
+     },
+     "fig": "skin-radius",
+     "caps": [
+      {
+       "vi": "Khung gốc",
+       "en": "The frame"
+      },
+      {
+       "vi": "Bán kính nhỏ",
+       "en": "Small radius"
+      },
+      {
+       "vi": "Bán kính lớn",
+       "en": "Large radius"
+      }
+     ]
+    },
+    {
+     "name": "Branch Smoothing",
+     "prop": "branch_smoothing",
+     "def": "0.0",
+     "text": {
+      "vi": "Làm mềm chỗ các nhánh gặp nhau.",
+      "en": "Softens the places where branches meet."
+     },
+     "try": {
+      "vi": "0.5 đến 1 cho thân cây, cơ thể.",
+      "en": "0.5 to 1 for trees and bodies."
+     },
+     "fig": "skin-smooth",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    },
+    {
+     "name": "Smooth Shading",
+     "prop": "use_smooth_shade",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Hiển thị bề mặt mịn thay vì thấy từng mặt phẳng.",
+      "en": "Shades the surface smooth instead of flat."
+     },
+     "try": {
+      "vi": "Bật khi có Subdivision Surface ở sau.",
+      "en": "On when Subdivision Surface follows."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cấu trúc",
+    "en": "Structure"
+   },
+   "items": [
+    {
+     "name": "Symmetry X",
+     "prop": "use_x_symmetry",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Giữ lưới ở chỗ rẽ nhánh cân hai bên theo trục X.",
+      "en": "Keeps the mesh at each branch even across the X axis."
+     },
+     "try": {
+      "vi": "Để bật cho nhân vật.",
+      "en": "Leave it on for characters."
+     }
+    },
+    {
+     "name": "Mark Root",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chọn đỉnh làm gốc của khung. Create Armature sẽ mọc xương từ đỉnh này.",
+      "en": "Marks the point where the frame starts. Create Armature grows bones from it."
+     },
+     "try": {
+      "vi": "Chọn đỉnh ở hông.",
+      "en": "Pick the hip point."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Phác nhân vật",
+    "en": "Rough figure"
+   },
+   "rows": [
+    [
+     "Mirror",
+     {
+      "vi": "trên cùng, bật Clipping",
+      "en": "at the top, with Clipping"
+     }
+    ],
+    [
+     "Skin",
+     {
+      "vi": "ở giữa",
+      "en": "in the middle"
+     }
+    ],
+    [
+     "Subdivision Surface",
+     {
+      "vi": "dưới cùng, 2 cấp",
+      "en": "at the bottom, level 2"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Lưới bị rối ở chỗ rẽ nhánh",
+    "en": "The mesh tangles at a branch"
+   },
+   "a": {
+    "vi": "Các đỉnh quá gần nhau so với bán kính. Giãn đỉnh ra hoặc giảm bán kính.",
+    "en": "The points are too close for their radius. Spread them out or make them thinner."
+   }
+  },
+  {
+   "q": {
+    "vi": "Báo thiếu Skin Data",
+    "en": "It says skin data is missing"
+   },
+   "a": {
+    "vi": "Bấm Add Skin Data trong modifier.",
+    "en": "Click Add Skin Data in the modifier."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/mesh-transform-skin-resize",
+  "modifiers/generate-remesh",
+  "modifiers/deform-armature"
+ ]
+}

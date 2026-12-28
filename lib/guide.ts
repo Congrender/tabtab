@@ -24,10 +24,12 @@ export interface GuideItem {
 }
 /** content/catalog/guides/<type>/<id>.json. Without "groups" the entry is explained; with them it is a deep dive. */
 export interface Guide {
-  /** Blender type used by scripts/blender/check-guides.py */
-  rna: string;
+  /** Blender type, operator or node group used by scripts/blender/check-guides.py; needed only with "groups" */
+  rna?: string;
   when: L10n[];
   start?: L10n;
+  /** the few settings to learn first, for entries without a deep dive */
+  keys?: { name: string; text: L10n }[];
   groups?: { title: L10n; items: GuideItem[] }[];
   recipes?: { title: L10n; rows: [string | L10n, L10n][]; note?: L10n }[];
   pitfalls: { q: L10n; a: L10n }[];

@@ -1,0 +1,179 @@
+{
+ "rna": "DecimateModifier",
+ "when": [
+  {
+   "vi": "Giảm số mặt của lưới quá nặng: vật quét 3D, tượng điêu khắc, vật ở xa.",
+   "en": "Cut the face count of a heavy mesh: 3D scans, sculpts, distant objects."
+  },
+  {
+   "vi": "Dọn mặt phẳng bị chia vụn, bằng chế độ Planar.",
+   "en": "Clean up flat areas that are split into many faces, with Planar."
+  }
+ ],
+ "start": {
+  "vi": "Giữ chế độ Collapse, kéo Ratio xuống từ từ và nhìn đường viền của vật.",
+  "en": "Keep the Collapse mode and lower Ratio slowly while you watch the outline."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Giảm bao nhiêu",
+    "en": "How much to remove"
+   },
+   "items": [
+    {
+     "name": "Mode",
+     "prop": "decimate_type",
+     "def": "Collapse",
+     "text": {
+      "vi": "Collapse gộp cạnh ở mọi nơi. Un-Subdivide gỡ lại các lần chia mịn. Planar gộp mặt nằm trên cùng mặt phẳng.",
+      "en": "Collapse merges edges everywhere. Un-Subdivide undoes earlier subdivision. Planar merges faces that lie flat."
+     },
+     "try": {
+      "vi": "Collapse cho vật quét, Planar cho vật cứng.",
+      "en": "Collapse for scans, Planar for hard objects."
+     }
+    },
+    {
+     "name": "Ratio",
+     "prop": "ratio",
+     "def": "1.0",
+     "text": {
+      "vi": "Tỉ lệ mặt giữ lại. 0.1 là còn một phần mười.",
+      "en": "The share of faces that stay. 0.1 keeps one tenth."
+     },
+     "try": {
+      "vi": "0.1 đến 0.5. Dừng khi viền bắt đầu gãy.",
+      "en": "0.1 to 0.5. Stop when the outline starts to break."
+     },
+     "fig": "decimate-ratio",
+     "caps": [
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "0.1",
+       "en": "0.1"
+      },
+      {
+       "vi": "0.02",
+       "en": "0.02"
+      }
+     ]
+    },
+    {
+     "name": "Angle Limit",
+     "prop": "angle_limit",
+     "def": "5°",
+     "text": {
+      "vi": "Chỉ dùng cho Planar: gộp các mặt lệch nhau ít hơn góc này.",
+      "en": "Planar only: merges faces that differ by less than this angle."
+     },
+     "try": {
+      "vi": "1° đến 5°.",
+      "en": "1° to 5°."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giữ hình",
+    "en": "Protecting the shape"
+   },
+   "items": [
+    {
+     "name": "Symmetry",
+     "prop": "use_symmetry",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giảm hai bên đều nhau theo một trục.",
+      "en": "Reduces both sides the same way across an axis."
+     },
+     "try": {
+      "vi": "Bật cho vật đối xứng.",
+      "en": "On for symmetrical objects."
+     }
+    },
+    {
+     "name": "Vertex Group",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ rõ vùng nào giảm nhiều, vùng nào giảm ít.",
+      "en": "Marks where to remove more and where to remove less."
+     },
+     "try": {
+      "vi": "Giữ nhiều mặt ở khuôn mặt, giảm mạnh ở lưng.",
+      "en": "Keep more faces on the face, fewer on the back."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Vật quét 3D",
+    "en": "3D scan"
+   },
+   "rows": [
+    [
+     "Mode",
+     {
+      "vi": "Collapse",
+      "en": "Collapse"
+     }
+    ],
+    [
+     "Ratio",
+     {
+      "vi": "0.1",
+      "en": "0.1"
+     }
+    ],
+    [
+     {
+      "vi": "Sau đó",
+      "en": "Then"
+     },
+     {
+      "vi": "bake Normal Map từ bản gốc",
+      "en": "bake a normal map from the original"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Lưới toàn tam giác và khó sửa",
+    "en": "The mesh is all triangles and hard to edit"
+   },
+   "a": {
+    "vi": "Collapse luôn cho kết quả như vậy. Để modifier này ở bước cuối, đừng Apply sớm.",
+    "en": "Collapse always does that. Keep this modifier for the last step and do not apply it early."
+   }
+  },
+  {
+   "q": {
+    "vi": "UV hoặc màu bị nhòe",
+    "en": "UVs or colors smear"
+   },
+   "a": {
+    "vi": "Tăng Ratio, hoặc dùng Planar với Delimit UVs.",
+    "en": "Raise Ratio, or use Planar with Delimit set to UVs."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-remesh",
+  "mesh-tools/edge-unsubdivide",
+  "mesh-tools/mesh-cleanup"
+ ]
+}

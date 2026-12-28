@@ -1,0 +1,160 @@
+{
+ "rna": "ShrinkwrapModifier",
+ "when": [
+  {
+   "vi": "Dán một lưới sát lên vật khác: miếng vá, logo, đường kẻ trên xe, quần áo.",
+   "en": "Fit one mesh onto another: patches, logos, stripes on a car, clothing."
+  },
+  {
+   "vi": "Retopology: lưới mới luôn bám trên tượng điêu khắc.",
+   "en": "Retopology: the new mesh always stays on the sculpt."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier cho miếng cần dán, chọn vật nền ở Target, rồi đặt Offset nhỏ.",
+  "en": "Add the modifier to the patch, pick the base object in Target, then set a small Offset."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Cách bám",
+    "en": "How it sticks"
+   },
+   "items": [
+    {
+     "name": "Wrap Method",
+     "prop": "wrap_method",
+     "def": "Nearest Surface Point",
+     "text": {
+      "vi": "Mỗi đỉnh tìm điểm gần nhất trên vật nền, hoặc chiếu thẳng theo trục với Project.",
+      "en": "Each point goes to the nearest spot on the target, or straight along an axis with Project."
+     },
+     "try": {
+      "vi": "Nearest Surface Point cho retopology, Project cho logo.",
+      "en": "Nearest Surface Point for retopology, Project for logos."
+     }
+    },
+    {
+     "name": "Offset",
+     "prop": "offset",
+     "def": "0 m",
+     "text": {
+      "vi": "Khoảng hở giữa lưới và vật nền.",
+      "en": "The gap between the mesh and the target."
+     },
+     "try": {
+      "vi": "0.001 đến 0.005 m để hai mặt không nhấp nháy.",
+      "en": "0.001 to 0.005 m so the surfaces do not flicker."
+     },
+     "fig": "shrinkwrap-on",
+     "caps": [
+      {
+       "vi": "Trước",
+       "en": "Before"
+      },
+      {
+       "vi": "Offset 0",
+       "en": "Offset 0"
+      },
+      {
+       "vi": "Offset 0.2 m",
+       "en": "Offset 0.2 m"
+      }
+     ]
+    },
+    {
+     "name": "Snap Mode",
+     "prop": "wrap_mode",
+     "def": "On Surface",
+     "text": {
+      "vi": "Bám đúng mặt, chỉ nằm ngoài, hoặc chỉ nằm trong vật nền.",
+      "en": "Sits on the surface, only outside it, or only inside it."
+     },
+     "try": {
+      "vi": "Outside Surface cho quần áo.",
+      "en": "Outside Surface for clothing."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Giới hạn",
+    "en": "Limits"
+   },
+   "items": [
+    {
+     "name": "Vertex Group",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ cho một phần lưới bám vào.",
+      "en": "Lets only part of the mesh stick."
+     },
+     "try": {
+      "vi": "Cho viền miếng dán bám, giữa phồng lên.",
+      "en": "Make the rim stick while the middle bulges."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Logo trên mặt cong",
+    "en": "Logo on a curved surface"
+   },
+   "rows": [
+    [
+     "Wrap Method",
+     {
+      "vi": "Project",
+      "en": "Project"
+     }
+    ],
+    [
+     "Offset",
+     {
+      "vi": "0.002 m",
+      "en": "0.002 m"
+     }
+    ],
+    [
+     "Solidify",
+     {
+      "vi": "đặt bên dưới",
+      "en": "below it"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Miếng dán lún hoặc nhấp nháy",
+    "en": "The patch sinks in or flickers"
+   },
+   "a": {
+    "vi": "Tăng Offset, và thêm mặt cho miếng dán để ôm cong tốt hơn.",
+    "en": "Raise Offset, and add faces to the patch so it follows the curve."
+   }
+  },
+  {
+   "q": {
+    "vi": "Đỉnh dồn cục lại một chỗ",
+    "en": "Points bunch together"
+   },
+   "a": {
+    "vi": "Miếng dán ở quá xa vật nền. Đưa lại gần hoặc dùng Project.",
+    "en": "The patch is too far from the target. Move it closer or use Project."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/deform-surface-deform",
+  "constraints/relationship-shrinkwrap",
+  "mesh-tools/poly-build"
+ ]
+}

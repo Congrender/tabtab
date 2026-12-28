@@ -347,6 +347,7 @@ const dict = {
   lv_done: { vi: "{n} mục đào sâu", en: "{n} deep dives" },
   gd_when: { vi: "Khi nào dùng", en: "When to use it" },
   gd_start: { vi: "Bắt đầu nhanh:", en: "Quick start:" },
+  gd_keys: { vi: "Nên biết trước", en: "Learn these first" },
   gd_default: { vi: "Mặc định", en: "Default" },
   gd_try: { vi: "Nên thử:", en: "Try:" },
   gd_note: {

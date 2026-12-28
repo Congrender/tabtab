@@ -1,0 +1,200 @@
+{
+ "rna": "mesh.inset",
+ "when": [
+  {
+   "vi": "Tạo viền bên trong một mặt để làm khung cửa sổ, màn hình, nút bấm.",
+   "en": "Make a border inside a face for window frames, screens and buttons."
+  },
+  {
+   "vi": "Thêm vòng cạnh giữ góc trước khi dùng Subdivision Surface.",
+   "en": "Add a supporting edge loop before Subdivision Surface."
+  }
+ ],
+ "start": {
+  "vi": "Chọn mặt, bấm I, kéo chuột vào trong, bấm chuột trái.",
+  "en": "Select a face, press I, move the mouse inward, left-click."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Kích thước",
+    "en": "Size"
+   },
+   "items": [
+    {
+     "name": "Thickness",
+     "prop": "thickness",
+     "def": "0 m",
+     "text": {
+      "vi": "Bề rộng của viền.",
+      "en": "How wide the border is."
+     },
+     "try": {
+      "vi": "Khoảng 5% đến 10% cạnh của mặt.",
+      "en": "About 5% to 10% of the face."
+     },
+     "fig": "inset-thickness",
+     "caps": [
+      {
+       "vi": "0.1 m",
+       "en": "0.1 m"
+      },
+      {
+       "vi": "0.5 m",
+       "en": "0.5 m"
+      }
+     ]
+    },
+    {
+     "name": "Depth",
+     "prop": "depth",
+     "def": "0 m",
+     "text": {
+      "vi": "Đẩy mặt bên trong lên hoặc xuống. Giữ Ctrl khi kéo để chỉnh.",
+      "en": "Moves the inner face up or down. Hold Ctrl while dragging to set it."
+     },
+     "try": {
+      "vi": "Số âm cho màn hình lõm.",
+      "en": "Negative for a sunken screen."
+     },
+     "fig": "inset-depth",
+     "caps": [
+      {
+       "vi": "-0.25 m",
+       "en": "-0.25 m"
+      },
+      {
+       "vi": "0.4 m",
+       "en": "0.4 m"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Nhiều mặt cùng lúc",
+    "en": "Several faces at once"
+   },
+   "items": [
+    {
+     "name": "Individual",
+     "prop": "use_individual",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Tạo viền cho từng mặt riêng. Bấm I lần nữa trong lúc kéo để bật.",
+      "en": "Gives each face its own border. Press I again while dragging to turn it on."
+     },
+     "try": {
+      "vi": "Bật cho dãy cửa sổ.",
+      "en": "On for a row of windows."
+     },
+     "fig": "inset-individual",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    },
+    {
+     "name": "Boundary",
+     "prop": "use_boundary",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Tính cả mép hở của lưới. Bấm B để đổi.",
+      "en": "Also insets along open borders of the mesh. Press B to switch."
+     },
+     "try": {
+      "vi": "Tắt khi lưới là một nửa của Mirror.",
+      "en": "Off when the mesh is one half of a Mirror."
+     }
+    },
+    {
+     "name": "Offset Even",
+     "prop": "use_even_offset",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Giữ viền rộng đều ở mọi góc.",
+      "en": "Keeps the border the same width at every corner."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cửa sổ",
+    "en": "Window"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "I, 0.05 m",
+      "en": "I, 0.05 m"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "E, -0.03 m",
+      "en": "E, -0.03 m"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "vật liệu kính cho mặt trong",
+      "en": "glass material on the inner face"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Viền dày mỏng không đều",
+    "en": "The border is uneven"
+   },
+   "a": {
+    "vi": "Object chưa áp Scale. Ra Object Mode, bấm Ctrl+A › Scale.",
+    "en": "The object's Scale is not applied. In Object Mode press Ctrl+A › Scale."
+   }
+  },
+  {
+   "q": {
+    "vi": "Các đường viền cắt chéo nhau",
+    "en": "The border lines cross each other"
+   },
+   "a": {
+    "vi": "Thickness quá lớn so với mặt. Kéo ít lại.",
+    "en": "Thickness is too large for the face. Move less."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/extrude-region",
+  "mesh-tools/face-poke-faces",
+  "mesh-tools/edge-loopcut-slide"
+ ]
+}

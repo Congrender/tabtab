@@ -1,0 +1,196 @@
+{
+ "rna": "MirrorModifier",
+ "when": [
+  {
+   "vi": "Vật đối xứng như mặt người, xe, bàn ghế: chỉ dựng một nửa, nửa kia tự có.",
+   "en": "Symmetrical things such as faces, cars and furniture: build one half and get the other for free."
+  },
+  {
+   "vi": "Muốn sửa một bên là bên kia đổi theo ngay.",
+   "en": "You want an edit on one side to show on the other at once."
+  }
+ ],
+ "start": {
+  "vi": "Xóa một nửa lưới, thêm modifier, giữ Axis X, rồi bật Clipping trước khi sửa tiếp.",
+  "en": "Delete one half of the mesh, add the modifier, keep Axis on X, then turn on Clipping before you go on."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Lật theo trục nào",
+    "en": "Which way to mirror"
+   },
+   "items": [
+    {
+     "name": "Axis",
+     "prop": "",
+     "def": "X",
+     "text": {
+      "vi": "Trục để lật, tính từ Origin của object. Có thể bật nhiều trục cùng lúc.",
+      "en": "The axis to mirror across, measured from the object's Origin. You can turn on several."
+     },
+     "try": {
+      "vi": "X cho nhân vật nhìn thẳng ra trước.",
+      "en": "X for a character that faces forward."
+     },
+     "fig": "mirror-axis",
+     "caps": [
+      {
+       "vi": "Chưa bật trục",
+       "en": "No axis"
+      },
+      {
+       "vi": "X",
+       "en": "X"
+      },
+      {
+       "vi": "X và Y",
+       "en": "X and Y"
+      }
+     ]
+    },
+    {
+     "name": "Mirror Object",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Lật qua Origin của object khác thay vì của chính nó.",
+      "en": "Mirrors across another object's Origin instead of its own."
+     },
+     "try": {
+      "vi": "Dùng một Empty ở giữa xe để lật cả bốn bánh.",
+      "en": "Use an Empty in the middle of a car to mirror all the wheels."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Đường nối ở giữa",
+    "en": "The seam in the middle"
+   },
+   "items": [
+    {
+     "name": "Clipping",
+     "prop": "use_clip",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Giữ đỉnh không vượt qua mặt phẳng lật khi bạn di chuyển chúng.",
+      "en": "Stops points from crossing the mirror plane while you move them."
+     },
+     "try": {
+      "vi": "Bật ngay khi bắt đầu dựng.",
+      "en": "On as soon as you start modeling."
+     }
+    },
+    {
+     "name": "Merge",
+     "prop": "use_mirror_merge",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Gộp các đỉnh trùng nhau ở giữa để hai nửa thành một khối liền.",
+      "en": "Joins the points that meet in the middle so the halves become one piece."
+     },
+     "try": {
+      "vi": "Để bật.",
+      "en": "Leave it on."
+     },
+     "fig": "mirror-half",
+     "caps": [
+      {
+       "vi": "Một nửa lưới",
+       "en": "Half a mesh"
+      },
+      {
+       "vi": "Có Mirror và Merge",
+       "en": "With Mirror and Merge"
+      }
+     ]
+    },
+    {
+     "name": "Bisect",
+     "prop": "use_bisect_axis",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Cắt bỏ phần lưới thừa ở phía bên kia trước khi lật.",
+      "en": "Cuts away whatever is on the far side before mirroring."
+     },
+     "try": {
+      "vi": "Bật khi object vẫn còn đủ hai nửa.",
+      "en": "On when the object still has both halves."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Nhân vật đối xứng",
+    "en": "Symmetrical character"
+   },
+   "rows": [
+    [
+     "Axis",
+     {
+      "vi": "X",
+      "en": "X"
+     }
+    ],
+    [
+     "Clipping",
+     {
+      "vi": "Bật",
+      "en": "On"
+     }
+    ],
+    [
+     {
+      "vi": "Vị trí",
+      "en": "Position"
+     },
+     {
+      "vi": "trên Subdivision Surface",
+      "en": "above Subdivision Surface"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Có khe hở hoặc nếp gấp ở giữa",
+    "en": "There is a gap or crease in the middle"
+   },
+   "a": {
+    "vi": "Đỉnh ở giữa chưa nằm đúng trên trục. Chọn chúng, bấm S X 0 rồi Enter, sau đó bật Clipping. Nhớ xóa các mặt nằm bên trong đường giữa.",
+    "en": "The middle points are not on the axis. Select them, press S X 0 and Enter, then turn on Clipping. Also delete any faces inside the seam."
+   }
+  },
+  {
+   "q": {
+    "vi": "Nửa kia nằm sai chỗ",
+    "en": "The other half is in the wrong place"
+   },
+   "a": {
+    "vi": "Origin bị lệch. Trong Object Mode, chọn Object › Set Origin, hoặc dùng Mirror Object.",
+    "en": "The Origin is off. In Object Mode use Object › Set Origin, or set a Mirror Object."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/mesh-symmetrize",
+  "modifiers/generate-subdivision-surface",
+  "modifiers/generate-array"
+ ]
+}

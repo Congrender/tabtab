@@ -1,0 +1,217 @@
+{
+ "rna": "group:Scatter on Surface",
+ "when": [
+  {
+   "vi": "Rải cỏ, cây, đá, hạt mưa lên một bề mặt.",
+   "en": "Scatter grass, trees, stones or droplets over a surface."
+  },
+  {
+   "vi": "Cần hàng nghìn bản sao mà máy vẫn chạy nhẹ.",
+   "en": "You need thousands of copies without slowing down."
+  }
+ ],
+ "start": {
+  "vi": "Chọn mặt nền, thêm modifier, chọn vật ở Object, rồi tăng Density từ từ.",
+  "en": "Select the ground, add the modifier, pick the item in Object, then raise Density slowly."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Bao nhiêu và ở đâu",
+    "en": "How many and where"
+   },
+   "items": [
+    {
+     "name": "Density Method",
+     "prop": "Density Method",
+     "def": "Density",
+     "text": {
+      "vi": "Density tính theo mét vuông. Amount là tổng số cố định.",
+      "en": "Density counts per square meter. Amount is a fixed total."
+     },
+     "try": {
+      "vi": "Amount khi cần con số chính xác.",
+      "en": "Amount when you need an exact number."
+     }
+    },
+    {
+     "name": "Density",
+     "prop": "Density",
+     "def": "1.0",
+     "text": {
+      "vi": "Số bản sao trên mỗi mét vuông.",
+      "en": "Copies per square meter."
+     },
+     "try": {
+      "vi": "1 đến 5 cho cây, vài trăm cho cỏ.",
+      "en": "1 to 5 for trees, a few hundred for grass."
+     },
+     "fig": "scatter-density",
+     "caps": [
+      {
+       "vi": "2",
+       "en": "2"
+      },
+      {
+       "vi": "12",
+       "en": "12"
+      }
+     ]
+    },
+    {
+     "name": "Distribution Method",
+     "prop": "Distribution Method",
+     "def": "Random",
+     "text": {
+      "vi": "Random rải tự do. Poisson Disk giữ khoảng cách tối thiểu để vật không chồng nhau.",
+      "en": "Random is free. Poisson Disk keeps a minimum distance so items do not overlap."
+     },
+     "try": {
+      "vi": "Poisson Disk cho cây và đá to.",
+      "en": "Poisson Disk for trees and large stones."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Hướng và sự khác nhau",
+    "en": "Direction and variety"
+   },
+   "items": [
+    {
+     "name": "Align Rotation",
+     "prop": "Align Rotation",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Cho vật nghiêng theo bề mặt. Tắt thì vật luôn đứng thẳng.",
+      "en": "Tilts items with the surface. When off they always stand upright."
+     },
+     "try": {
+      "vi": "Bật cho đá và cỏ, tắt cho cây to.",
+      "en": "On for stones and grass, off for tall trees."
+     },
+     "fig": "scatter-align",
+     "caps": [
+      {
+       "vi": "Bật",
+       "en": "On"
+      },
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      }
+     ]
+    },
+    {
+     "name": "Randomize",
+     "prop": "Randomize",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Đổi cỡ và xoay từng bản sao một cách ngẫu nhiên.",
+      "en": "Changes the size and rotation of each copy at random."
+     },
+     "try": {
+      "vi": "Rotation Z 180°, Scale 0.3.",
+      "en": "Rotation Z 180°, Scale 0.3."
+     },
+     "fig": "scatter-random",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    },
+    {
+     "name": "Viewport Visibility",
+     "prop": "Viewport Visibility",
+     "def": "1.0",
+     "text": {
+      "vi": "Phần bản sao hiện trong khung nhìn. Ảnh render vẫn đủ.",
+      "en": "The share of copies shown in the viewport. The render still has all of them."
+     },
+     "try": {
+      "vi": "0.1 khi rải nhiều.",
+      "en": "0.1 for dense scatters."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bãi cỏ",
+    "en": "Lawn"
+   },
+   "rows": [
+    [
+     "Input Type",
+     {
+      "vi": "Data-Block, Collection",
+      "en": "Data-Block, Collection"
+     }
+    ],
+    [
+     "Density",
+     {
+      "vi": "300",
+      "en": "300"
+     }
+    ],
+    [
+     "Viewport Visibility",
+     {
+      "vi": "0.1",
+      "en": "0.1"
+     }
+    ],
+    [
+     "Randomize",
+     {
+      "vi": "Rotation Z 180°, Scale 0.3",
+      "en": "Rotation Z 180°, Scale 0.3"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bản sao quá to hoặc nằm lệch khỏi mặt",
+    "en": "Copies are too big or float off the surface"
+   },
+   "a": {
+    "vi": "Áp Scale cho vật mẫu bằng Ctrl+A và đặt Origin ở chân vật.",
+    "en": "Apply the Scale of the source item with Ctrl+A and put its Origin at the base."
+   }
+  },
+  {
+   "q": {
+    "vi": "Khung nhìn chậm",
+    "en": "The viewport is slow"
+   },
+   "a": {
+    "vi": "Giảm Viewport Visibility và để Realize Instances tắt.",
+    "en": "Lower Viewport Visibility and keep Realize Instances off."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-array",
+  "modifiers/geometry-nodes",
+  "modifiers/physics-particle-system"
+ ]
+}

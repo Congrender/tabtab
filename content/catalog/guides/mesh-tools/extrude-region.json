@@ -1,0 +1,171 @@
+{
+ "rna": "mesh.extrude_region",
+ "when": [
+  {
+   "vi": "Mọc thêm hình từ vùng đang chọn: tay từ thân, ống khói từ mái, tường từ mặt bằng.",
+   "en": "Grow new shapes from a selection: arms from a body, a chimney from a roof, walls from a floor plan."
+  },
+  {
+   "vi": "Là thao tác dùng nhiều nhất khi dựng hình trong Edit Mode.",
+   "en": "The action you will use most in Edit Mode."
+  }
+ ],
+ "start": {
+  "vi": "Chọn một mặt, bấm E, kéo chuột, bấm chuột trái để dừng.",
+  "en": "Select a face, press E, move the mouse, left-click to finish."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Kéo ra và đẩy vào",
+    "en": "Out and in"
+   },
+   "items": [
+    {
+     "name": "E",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Đùn vùng chọn. Với mặt, hướng kéo bị khóa theo Normal.",
+      "en": "Extrudes the selection. With faces, movement is locked to the normal."
+     },
+     "try": {
+      "vi": "Gõ số để kéo chính xác, ví dụ E 0.5 Enter.",
+      "en": "Type a number for exact distance, such as E 0.5 Enter."
+     },
+     "fig": "extrude-steps",
+     "caps": [
+      {
+       "vi": "Chọn mặt",
+       "en": "Select a face"
+      },
+      {
+       "vi": "Kéo ra",
+       "en": "Pull out"
+      },
+      {
+       "vi": "Đẩy vào",
+       "en": "Push in"
+      }
+     ]
+    },
+    {
+     "name": "E, S",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Đùn xong bấm S để thu nhỏ hoặc phóng to phần vừa đùn.",
+      "en": "After extruding, press S to shrink or grow the new part."
+     },
+     "try": {
+      "vi": "S 0.5 cho chóp cụt.",
+      "en": "S 0.5 for a tapered top."
+     },
+     "fig": "extrude-scale",
+     "caps": [
+      {
+       "vi": "S 0.4",
+       "en": "S 0.4"
+      },
+      {
+       "vi": "S 1.5",
+       "en": "S 1.5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Đổi hướng",
+    "en": "Changing direction"
+   },
+   "items": [
+    {
+     "name": "X, Y, Z",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Bấm trong lúc kéo để khóa theo một trục.",
+      "en": "Press while dragging to lock to an axis."
+     },
+     "try": {
+      "vi": "E Z cho tường thẳng đứng.",
+      "en": "E Z for vertical walls."
+     }
+    },
+    {
+     "name": "Alt+E",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Mở menu các kiểu khác: theo từng Normal, hoặc từng mặt riêng lẻ.",
+      "en": "Opens other kinds: along each normal, or each face alone."
+     },
+     "try": {
+      "vi": "Along Normals cho lớp vỏ quanh mặt cong.",
+      "en": "Along Normals for a shell on a curved surface."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Căn phòng từ mặt bằng",
+    "en": "A room from a floor plan"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "vẽ đường tường bằng cạnh",
+      "en": "draw the walls as edges"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "E Z 2.7",
+      "en": "E Z 2.7"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Solidify 0.15 m",
+      "en": "Solidify 0.15 m"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Có mặt trùng nhau và bóng đen",
+    "en": "There are doubled faces and dark shading"
+   },
+   "a": {
+    "vi": "Bấm chuột phải khi đang đùn chỉ hủy việc kéo, đỉnh mới vẫn còn. Bấm Ctrl+Z, hoặc dọn bằng M › By Distance.",
+    "en": "Right-clicking during an extrude cancels only the move, and the new points remain. Press Ctrl+Z, or clean up with M › By Distance."
+   }
+  },
+  {
+   "q": {
+    "vi": "Các mặt tỏa ra không đúng hướng",
+    "en": "Faces go in the wrong direction"
+   },
+   "a": {
+    "vi": "Dùng Alt+E › Extrude Faces Along Normals.",
+    "en": "Use Alt+E › Extrude Faces Along Normals."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/face-extrude-faces-normal",
+  "mesh-tools/face-extrude-individual-faces",
+  "mesh-tools/face-inset-faces"
+ ]
+}

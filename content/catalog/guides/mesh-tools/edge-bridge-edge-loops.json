@@ -1,0 +1,191 @@
+{
+ "rna": "mesh.bridge_edge_loops",
+ "when": [
+  {
+   "vi": "Nối hai lỗ hở bằng mặt: ống nối, quai cốc, thân áo nối tay áo.",
+   "en": "Join two openings with faces: pipe joints, mug handles, sleeves to a shirt."
+  },
+  {
+   "vi": "Khoét xuyên vật: chọn hai mặt đối diện rồi Bridge.",
+   "en": "Make a hole through an object: select two opposite faces, then Bridge."
+  }
+ ],
+ "start": {
+  "vi": "Chọn cả hai vòng cạnh (Alt và chuột trái, rồi Shift+Alt và chuột trái), bấm Ctrl+E › Bridge Edge Loops.",
+  "en": "Select both loops (Alt-click, then Shift+Alt-click) and press Ctrl+E › Bridge Edge Loops."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Nối",
+    "en": "Joining"
+   },
+   "items": [
+    {
+     "name": "Connect Loops",
+     "prop": "type",
+     "def": "Open Loop",
+     "text": {
+      "vi": "Cách ghép khi có nhiều hơn hai vòng. Loop Pairs nối từng cặp một.",
+      "en": "How to connect more than two loops. Loop Pairs joins them two by two."
+     },
+     "try": {
+      "vi": "Để mặc định khi chỉ có hai vòng.",
+      "en": "Keep the default for two loops."
+     },
+     "fig": "bridge-steps",
+     "caps": [
+      {
+       "vi": "Hai vòng cạnh",
+       "en": "Two loops"
+      },
+      {
+       "vi": "Sau Bridge",
+       "en": "After Bridge"
+      }
+     ]
+    },
+    {
+     "name": "Twist",
+     "prop": "twist_offset",
+     "def": "0",
+     "text": {
+      "vi": "Xoay cách ghép đỉnh giữa hai vòng.",
+      "en": "Turns which point connects to which."
+     },
+     "try": {
+      "vi": "Tăng giảm từng số khi ống bị xoắn.",
+      "en": "Step it up or down if the tube is twisted."
+     },
+     "fig": "bridge-twist",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "3",
+       "en": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Uốn phần nối",
+    "en": "Shaping the connection"
+   },
+   "items": [
+    {
+     "name": "Number of Cuts",
+     "prop": "number_cuts",
+     "def": "0",
+     "text": {
+      "vi": "Số vòng cạnh ở giữa. Cần có thì mới uốn cong được.",
+      "en": "Loops in between. You need some before it can curve."
+     },
+     "try": {
+      "vi": "6 đến 12 cho khúc cong.",
+      "en": "6 to 12 for a curved piece."
+     }
+    },
+    {
+     "name": "Smoothness",
+     "prop": "smoothness",
+     "def": "1.0",
+     "text": {
+      "vi": "Độ cong của đường nối.",
+      "en": "How strongly the connection curves."
+     },
+     "try": {
+      "vi": "1 cho ống nối tự nhiên.",
+      "en": "1 for a natural pipe joint."
+     }
+    },
+    {
+     "name": "Profile Factor",
+     "prop": "profile_shape_factor",
+     "def": "0.0",
+     "text": {
+      "vi": "Cho phần giữa phình ra hoặc thắt lại.",
+      "en": "Makes the middle bulge or narrow."
+     },
+     "try": {
+      "vi": "-0.3 đến 0.3.",
+      "en": "-0.3 to 0.3."
+     },
+     "fig": "bridge-profile",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.6",
+       "en": "0.6"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Quai cốc",
+    "en": "Mug handle"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "Inset hai mặt trên thân cốc rồi xóa",
+      "en": "Inset two faces on the mug and delete them"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Bridge",
+      "en": "Bridge"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Cuts 8, Smoothness 1",
+      "en": "Cuts 8, Smoothness 1"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Mặt nối bị xoắn",
+    "en": "The faces twist"
+   },
+   "a": {
+    "vi": "Chỉnh Twist trong ô Adjust Last Operation ở góc dưới trái.",
+    "en": "Change Twist in the Adjust Last Operation panel at the bottom left."
+   }
+  },
+  {
+   "q": {
+    "vi": "Báo chọn ít nhất hai vòng",
+    "en": "It asks for at least two loops"
+   },
+   "a": {
+    "vi": "Hai vòng phải thuộc cùng một object. Bấm Ctrl+J trước.",
+    "en": "Both loops must belong to one object. Press Ctrl+J first."
+   }
+  }
+ ],
+ "related": [
+  "mesh-tools/face-grid-fill",
+  "mesh-tools/edge-subdivide-edge-ring",
+  "mesh-tools/spin"
+ ]
+}

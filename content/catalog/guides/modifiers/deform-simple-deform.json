@@ -1,0 +1,189 @@
+{
+ "rna": "SimpleDeformModifier",
+ "when": [
+  {
+   "vi": "Xoắn, uốn, vuốt nhọn hoặc kéo giãn cả vật chỉ bằng một số.",
+   "en": "Twist, bend, taper or stretch a whole object with one number."
+  },
+  {
+   "vi": "Làm chuyển động nảy kiểu hoạt hình bằng Stretch.",
+   "en": "Animate a cartoon bounce with Stretch."
+  }
+ ],
+ "start": {
+  "vi": "Thêm modifier, chọn kiểu, chọn Axis rồi chỉnh Angle hoặc Factor.",
+  "en": "Add the modifier, pick a mode, pick the Axis, then set Angle or Factor."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Kiểu và mức độ",
+    "en": "Mode and amount"
+   },
+   "items": [
+    {
+     "name": "Mode",
+     "prop": "deform_method",
+     "def": "Twist",
+     "text": {
+      "vi": "Twist xoắn, Bend uốn, Taper vuốt nhọn, Stretch kéo giãn.",
+      "en": "Twist wrings, Bend curves, Taper narrows, Stretch pulls."
+     },
+     "try": {
+      "vi": "Twist cho cột xoắn, Bend cho tay cầm.",
+      "en": "Twist for spiral columns, Bend for handles."
+     },
+     "fig": "simple-mode",
+     "caps": [
+      {
+       "vi": "Twist",
+       "en": "Twist"
+      },
+      {
+       "vi": "Bend",
+       "en": "Bend"
+      },
+      {
+       "vi": "Taper",
+       "en": "Taper"
+      },
+      {
+       "vi": "Stretch",
+       "en": "Stretch"
+      }
+     ]
+    },
+    {
+     "name": "Angle",
+     "prop": "angle",
+     "def": "45°",
+     "text": {
+      "vi": "Độ xoắn hoặc uốn.",
+      "en": "How far it twists or bends."
+     },
+     "try": {
+      "vi": "360° với Bend để khép thành vòng.",
+      "en": "360° with Bend closes a ring."
+     },
+     "fig": "simple-angle",
+     "caps": [
+      {
+       "vi": "0°",
+       "en": "0°"
+      },
+      {
+       "vi": "90°",
+       "en": "90°"
+      },
+      {
+       "vi": "360°",
+       "en": "360°"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Phạm vi",
+    "en": "Range"
+   },
+   "items": [
+    {
+     "name": "Axis",
+     "prop": "deform_axis",
+     "def": "X",
+     "text": {
+      "vi": "Trục để xoắn hoặc uốn quanh.",
+      "en": "The axis to twist or bend around."
+     },
+     "try": {
+      "vi": "Z cho vật đứng khi Twist.",
+      "en": "Z for an upright object with Twist."
+     }
+    },
+    {
+     "name": "Limits",
+     "prop": "limits",
+     "def": "0.0",
+     "text": {
+      "vi": "Chỉ biến dạng một đoạn của vật, từ 0 đến 1.",
+      "en": "Deforms only part of the object, from 0 to 1."
+     },
+     "try": {
+      "vi": "0.3 đến 0.7 để giữ thẳng hai đầu.",
+      "en": "0.3 to 0.7 keeps both ends straight."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cột xoắn",
+    "en": "Twisted column"
+   },
+   "rows": [
+    [
+     "Mode",
+     {
+      "vi": "Twist",
+      "en": "Twist"
+     }
+    ],
+    [
+     "Axis",
+     {
+      "vi": "Z",
+      "en": "Z"
+     }
+    ],
+    [
+     "Angle",
+     {
+      "vi": "360°",
+      "en": "360°"
+     }
+    ],
+    [
+     {
+      "vi": "Lưới",
+      "en": "Mesh"
+     },
+     {
+      "vi": "30 vòng cạnh trở lên",
+      "en": "30 or more edge loops"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Vật gãy khúc hoặc không cong",
+    "en": "The object breaks into pieces or does not bend"
+   },
+   "a": {
+    "vi": "Cần nhiều vòng cạnh dọc theo trục. Thêm Loop Cut.",
+    "en": "It needs many edge loops along the axis. Add loop cuts."
+   }
+  },
+  {
+   "q": {
+    "vi": "Uốn sai hướng",
+    "en": "It bends the wrong way"
+   },
+   "a": {
+    "vi": "Áp Rotation bằng Ctrl+A, thử trục khác, hoặc đặt một Empty làm Origin.",
+    "en": "Apply Rotation with Ctrl+A, try another axis, or set an Empty as Origin."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/deform-curve",
+  "modifiers/deform-lattice",
+  "mesh-tools/mesh-transform-bend"
+ ]
+}
