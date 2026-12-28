@@ -67,7 +67,7 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
           <div className="mt-3 flex items-center gap-4">
             <ItemIcon id={`${type}/${id}`} size={56} />
             <div className="min-w-0">
-              <h1 className="text-[28px] font-extrabold leading-9 tracking-tight sm:text-[34px] sm:leading-[42px]">{e.name}</h1>
+              <h1 className="[overflow-wrap:anywhere] text-[28px] font-extrabold leading-9 tracking-tight sm:text-[34px] sm:leading-[42px]">{e.name}</h1>
               <LevelBadge level={levelOf(type, id)} lang={lang} />
             </div>
           </div>
@@ -142,8 +142,9 @@ export default async function CatalogEntryPage({ params }: PageProps<"/[lang]/ca
           <Link href={readerHref(lang, e.path)} className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 font-semibold text-on-accent hover:opacity-90">
             <BookOpenText size={16} aria-hidden /> {t(lang, "cat_open_manual")}
           </Link>
-          <a href={href} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-muted hover:text-ink">
-            {e.path.replace(/\.html$/, "")} <ExternalLink size={11} aria-hidden />
+          <a href={href} target="_blank" rel="noopener" className="mt-2 inline-flex max-w-full items-center gap-1 font-mono text-[11px] text-muted hover:text-ink">
+            <span className="min-w-0 [overflow-wrap:anywhere]">{e.path.replace(/\.html$/, "")}</span>
+            <ExternalLink size={11} className="shrink-0" aria-hidden />
           </a>
           <p className="mt-4 text-[12px] leading-[18px] text-muted">{t(lang, "cat_credit")}</p>
         </section>

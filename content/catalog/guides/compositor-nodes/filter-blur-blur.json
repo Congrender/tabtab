@@ -1,0 +1,152 @@
+{
+ "rna": "CompositorNodeBlur",
+ "when": [
+  {
+   "vi": "Làm mờ nền, làm mềm mặt nạ, hoặc tạo quầng sáng thủ công.",
+   "en": "Soften a background or a mask, or build a glow by hand."
+  }
+ ],
+ "start": {
+  "vi": "Để kiểu Gaussian, đặt Size X và Y bằng nhau, bắt đầu từ 10.",
+  "en": "Keep Gaussian, set Size X and Y to the same value, starting at 10."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Mờ bao nhiêu",
+    "en": "How much"
+   },
+   "items": [
+    {
+     "name": "Size",
+     "prop": "Size",
+     "def": "0.0",
+     "text": {
+      "vi": "Bán kính mờ tính bằng pixel, riêng cho ngang và dọc.",
+      "en": "The blur radius in pixels, for width and height."
+     },
+     "try": {
+      "vi": "2 đến 5 cho mặt nạ, 20 trở lên cho nền.",
+      "en": "2 to 5 for masks, 20 or more for backgrounds."
+     },
+     "fig": "compblur-size",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "6",
+       "en": "6"
+      },
+      {
+       "vi": "25",
+       "en": "25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách làm mờ",
+    "en": "How it blurs"
+   },
+   "items": [
+    {
+     "name": "Type",
+     "prop": "Type",
+     "def": "Gaussian",
+     "text": {
+      "vi": "Hình dạng bộ lọc. Gaussian mượt, Flat vuông vức.",
+      "en": "The filter shape. Gaussian is smooth, Flat is boxy."
+     },
+     "try": {
+      "vi": "Fast Gaussian khi Size lớn.",
+      "en": "Fast Gaussian for large sizes."
+     }
+    },
+    {
+     "name": "Extend Bounds",
+     "prop": "Extend Bounds",
+     "def": {
+      "vi": "Tắt",
+      "en": "Off"
+     },
+     "text": {
+      "vi": "Cho vết mờ tràn ra ngoài mép ảnh.",
+      "en": "Lets the blur spill past the image edge."
+     },
+     "try": {
+      "vi": "Bật khi làm mờ chữ hoặc logo có nền trong suốt.",
+      "en": "Turn it on for text or logos with a transparent background."
+     }
+    },
+    {
+     "name": "Separable",
+     "prop": "Separable",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Tính ngang rồi dọc cho nhanh.",
+      "en": "Blurs across, then down, for speed."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Mềm mép mặt nạ",
+    "en": "Soft mask edge"
+   },
+   "rows": [
+    [
+     "Type",
+     {
+      "vi": "Gaussian",
+      "en": "Gaussian"
+     }
+    ],
+    [
+     "Size",
+     {
+      "vi": "4, 4",
+      "en": "4, 4"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Đổi độ phân giải thì độ mờ khác đi",
+    "en": "The blur changes with resolution"
+   },
+   "a": {
+    "vi": "Size tính bằng pixel. Dùng Relative to Pixel để tính theo phần trăm ảnh.",
+    "en": "Size is in pixels. Use Relative to Pixel to base it on the image size."
+   }
+  },
+  {
+   "q": {
+    "vi": "Vật trước và nền cùng bị mờ",
+    "en": "Foreground and background both blur"
+   },
+   "a": {
+    "vi": "Blur không biết xa gần. Dùng Defocus với pass Depth, hoặc nối mặt nạ.",
+    "en": "Blur knows nothing about depth. Use Defocus with the Depth pass, or a mask."
+   }
+  }
+ ],
+ "related": [
+  "compositor-nodes/filter-blur-bokeh-blur",
+  "compositor-nodes/filter-blur-defocus",
+  "compositor-nodes/filter-glare",
+  "compositor-nodes/utilities-relative-to-pixel"
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "rna": "GeometryNodeCaptureAttribute",
+ "when": [
+  {
+   "vi": "Giữ lại một giá trị ở lúc này để dùng sau khi hình đã bị đổi.",
+   "en": "Save a value now so you can use it after the geometry has changed."
+  }
+ ],
+ "start": {
+  "vi": "Đặt node vào giữa dây Geometry, trước bước làm đổi hình, rồi kéo giá trị cần giữ vào ổ trống.",
+  "en": "Insert it on the Geometry link before the change, then drag the value to keep into the empty socket."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Giữ cái gì",
+    "en": "What to keep"
+   },
+   "items": [
+    {
+     "name": "Value",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Giá trị cần giữ. Kéo thêm dây vào ổ trống để giữ nhiều giá trị.",
+      "en": "The value to keep. Drag more links into the empty socket to keep several."
+     },
+     "fig": "capture-when",
+     "caps": [
+      {
+       "vi": "Gốc: cam khi Z trên 0",
+       "en": "Original: orange where Z is above 0"
+      },
+      {
+       "vi": "Xoay, không giữ",
+       "en": "Rotated, not captured"
+      },
+      {
+       "vi": "Xoay, có giữ",
+       "en": "Rotated, captured"
+      }
+     ]
+    },
+    {
+     "name": "Domain",
+     "prop": "domain",
+     "def": "Point",
+     "text": {
+      "vi": "Giữ theo điểm, cạnh, mặt hay instance.",
+      "en": "Keep it per point, edge, face or instance."
+     },
+     "try": {
+      "vi": "Face khi giữ thứ thuộc về mặt, như màu ngẫu nhiên.",
+      "en": "Face for things that belong to a face, such as a random color."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "UV cho ống tự làm",
+    "en": "UVs for a hand-made tube"
+   },
+   "rows": [
+    [
+     {
+      "vi": "Trên curve",
+      "en": "On the curve"
+     },
+     {
+      "vi": "Spline Parameter → Capture",
+      "en": "Spline Parameter → Capture"
+     }
+    ],
+    [
+     {
+      "vi": "Trên profile",
+      "en": "On the profile"
+     },
+     {
+      "vi": "Spline Parameter → Capture",
+      "en": "Spline Parameter → Capture"
+     }
+    ],
+    [
+     {
+      "vi": "Sau Curve to Mesh",
+      "en": "After Curve to Mesh"
+     },
+     {
+      "vi": "Combine XYZ → UVMap",
+      "en": "Combine XYZ → UVMap"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Giá trị vẫn đổi theo hình",
+    "en": "The value still changes with the shape"
+   },
+   "a": {
+    "vi": "Capture nằm sai chỗ. Nó phải ở trước bước biến đổi, trên cùng dây Geometry.",
+    "en": "Capture is in the wrong spot. It must come before the change, on the same Geometry link."
+   }
+  },
+  {
+   "q": {
+    "vi": "Material không đọc được",
+    "en": "The material can't read it"
+   },
+   "a": {
+    "vi": "Giá trị này chỉ dùng trong node tree. Muốn đọc ở material thì dùng Store Named Attribute.",
+    "en": "It lives inside the node tree only. Use Store Named Attribute to read it in a material."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/attribute-store-named-attribute",
+  "geometry-nodes/geometry-read-position",
+  "geometry-nodes/utilities-field-evaluate-on-domain"
+ ]
+}

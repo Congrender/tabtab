@@ -1,0 +1,167 @@
+{
+ "rna": "GeometryNodeExtrudeMesh",
+ "when": [
+  {
+   "vi": "Đùn mặt thành khối, cạnh thành vách, đỉnh thành sợi, tất cả bằng số chứ không bằng tay.",
+   "en": "Turn faces into blocks, edges into walls and vertices into strands, driven by numbers."
+  }
+ ],
+ "start": {
+  "vi": "Để Mode là Faces, chỉnh Offset Scale, rồi dùng ổ Top để làm tiếp với mặt trên.",
+  "en": "Keep Mode on Faces, set Offset Scale, then use the Top output to work on the new faces."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đùn cái gì",
+    "en": "What to extrude"
+   },
+   "items": [
+    {
+     "name": "Mode",
+     "prop": "mode",
+     "def": "Faces",
+     "text": {
+      "vi": "Đùn đỉnh, cạnh hay mặt.",
+      "en": "Extrude vertices, edges or faces."
+     }
+    },
+    {
+     "name": "Selection",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ đùn phần được chọn.",
+      "en": "Extrudes the selected part only."
+     }
+    },
+    {
+     "name": "Individual",
+     "prop": "Individual",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Bật thì mỗi mặt đùn riêng. Tắt thì cả vùng đi cùng nhau.",
+      "en": "On, every face moves alone. Off, the region moves together."
+     },
+     "fig": "gnextrude-individual",
+     "caps": [
+      {
+       "vi": "Tắt",
+       "en": "Off"
+      },
+      {
+       "vi": "Bật",
+       "en": "On"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Đùn bao xa",
+    "en": "How far"
+   },
+   "items": [
+    {
+     "name": "Offset Scale",
+     "prop": "Offset Scale",
+     "def": "1.0",
+     "text": {
+      "vi": "Quãng đường đùn, theo hướng normal.",
+      "en": "The distance, along the normal."
+     },
+     "try": {
+      "vi": "Nối Random Value để cao thấp khác nhau.",
+      "en": "Plug in Random Value for varied heights."
+     },
+     "fig": "gnextrude-scale",
+     "caps": [
+      {
+       "vi": "Chưa đùn",
+       "en": "Not extruded"
+      },
+      {
+       "vi": "0.25",
+       "en": "0.25"
+      },
+      {
+       "vi": "0.7",
+       "en": "0.7"
+      }
+     ]
+    },
+    {
+     "name": "Offset",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Hướng đùn. Để trống thì dùng normal.",
+      "en": "The direction. Left empty it uses the normal."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Thành phố từ một mặt phẳng",
+    "en": "City from a plane"
+   },
+   "rows": [
+    [
+     "Grid",
+     {
+      "vi": "20 × 20",
+      "en": "20 × 20"
+     }
+    ],
+    [
+     "Individual",
+     {
+      "vi": "bật",
+      "en": "on"
+     }
+    ],
+    [
+     "Offset Scale",
+     {
+      "vi": "Random Value 0.2 – 3",
+      "en": "Random Value 0.2 – 3"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Mất mặt đáy",
+    "en": "The bottom is open"
+   },
+   "a": {
+    "vi": "Mặt gốc bị dời đi, không để lại đáy. Nối thêm lưới gốc đã Flip Faces bằng Join Geometry.",
+    "en": "The original faces move away and leave no base. Join the original mesh back in after Flip Faces."
+   }
+  },
+  {
+   "q": {
+    "vi": "Đùn tiếp bị sai chỗ",
+    "en": "The next step hits the wrong faces"
+   },
+   "a": {
+    "vi": "Dùng ổ Top hoặc Side làm Selection cho node sau.",
+    "en": "Use the Top or Side output as the next node's Selection."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/mesh-operations-scale-elements",
+  "geometry-nodes/mesh-operations-flip-faces",
+  "mesh-tools/extrude-region"
+ ]
+}

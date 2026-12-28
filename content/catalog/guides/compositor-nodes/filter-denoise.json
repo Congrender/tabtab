@@ -1,0 +1,165 @@
+{
+ "rna": "CompositorNodeDenoise",
+ "when": [
+  {
+   "vi": "Ảnh Cycles còn hạt nhiễu, và bạn muốn sạch hơn mà không render lại lâu hơn.",
+   "en": "A Cycles render still has noise and you want it clean without a longer render."
+  }
+ ],
+ "start": {
+  "vi": "Bật pass Denoising Data ở View Layer, rồi nối Noisy Image, Denoising Albedo và Denoising Normal vào node.",
+  "en": "Turn on the Denoising Data pass in View Layer, then link Noisy Image, Denoising Albedo and Denoising Normal."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Đầu vào",
+    "en": "Inputs"
+   },
+   "items": [
+    {
+     "name": "Image",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ảnh còn nhiễu, chưa bị khử lần nào.",
+      "en": "The noisy image, not denoised before."
+     },
+     "fig": "compdenoise-on",
+     "caps": [
+      {
+       "vi": "3 mẫu, chưa khử",
+       "en": "3 samples, noisy"
+      },
+      {
+       "vi": "Đã khử",
+       "en": "Denoised"
+      }
+     ]
+    },
+    {
+     "name": "Albedo",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Màu gốc của vật, giúp giữ nét texture.",
+      "en": "The base colors, which keep textures sharp."
+     }
+    },
+    {
+     "name": "Normal",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Hướng bề mặt, giúp giữ nét cạnh.",
+      "en": "Surface directions, which keep edges sharp."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách tính",
+    "en": "How it works"
+   },
+   "items": [
+    {
+     "name": "HDR",
+     "prop": "HDR",
+     "def": {
+      "vi": "Bật",
+      "en": "On"
+     },
+     "text": {
+      "vi": "Giữ được vùng sáng hơn 1.",
+      "en": "Keeps values brighter than 1."
+     },
+     "try": {
+      "vi": "Để bật cho ảnh render.",
+      "en": "Leave it on for renders."
+     }
+    },
+    {
+     "name": "Prefilter",
+     "prop": "Prefilter",
+     "def": "Accurate",
+     "text": {
+      "vi": "Làm sạch Albedo và Normal trước.",
+      "en": "Cleans Albedo and Normal first."
+     },
+     "try": {
+      "vi": "Accurate cho ảnh tĩnh.",
+      "en": "Accurate for stills."
+     }
+    },
+    {
+     "name": "Quality",
+     "prop": "Quality",
+     "def": "Follow Scene",
+     "text": {
+      "vi": "Theo thiết lập của cảnh, hoặc tự chọn.",
+      "en": "Follows the scene setting, or your own choice."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Cứu ảnh nhiễu",
+    "en": "Rescue a noisy render"
+   },
+   "rows": [
+    [
+     "Samples",
+     {
+      "vi": "256 trở lên",
+      "en": "256 or more"
+     }
+    ],
+    [
+     "Albedo + Normal",
+     {
+      "vi": "nối đủ",
+      "en": "both linked"
+     }
+    ],
+    [
+     "Prefilter",
+     {
+      "vi": "Accurate",
+      "en": "Accurate"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Ảnh bị bệt như sơn",
+    "en": "The result looks painted"
+   },
+   "a": {
+    "vi": "Quá ít mẫu. Tăng Samples, vì khử nhiễu không tạo lại được chi tiết đã mất.",
+    "en": "There are too few samples. Raise them, a denoiser can't restore lost detail."
+   }
+  },
+  {
+   "q": {
+    "vi": "Video bị nhấp nháy",
+    "en": "The animation flickers"
+   },
+   "a": {
+    "vi": "Mỗi khung được khử riêng. Tăng mẫu cho cả đoạn.",
+    "en": "Each frame is cleaned on its own. Raise the samples for the whole shot."
+   }
+  }
+ ],
+ "related": [
+  "compositor-nodes/input-scene-render-layers",
+  "compositor-nodes/filter-despeckle",
+  "compositor-nodes/filter-blur-bilateral-blur"
+ ]
+}

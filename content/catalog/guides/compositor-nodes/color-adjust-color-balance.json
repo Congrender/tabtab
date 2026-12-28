@@ -1,0 +1,155 @@
+{
+ "rna": "CompositorNodeColorBalance",
+ "when": [
+  {
+   "vi": "Tạo tông màu cho cảnh: ấm, lạnh, hay vùng tối xanh vùng sáng cam như phim.",
+   "en": "Give a scene its mood: warm, cold, or teal shadows with orange highlights as in films."
+  }
+ ],
+ "start": {
+  "vi": "Giữ Lift/Gamma/Gain, kéo nhẹ vòng Gain về phía cam và vòng Lift về phía xanh.",
+  "en": "Keep Lift/Gamma/Gain, nudge the Gain wheel to orange and the Lift wheel to teal."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Cách chỉnh",
+    "en": "The method"
+   },
+   "items": [
+    {
+     "name": "Type",
+     "prop": "Type",
+     "def": "Lift/Gamma/Gain",
+     "text": {
+      "vi": "Lift/Gamma/Gain dễ dùng nhất. Offset/Power/Slope theo chuẩn CDL. White Point chỉnh cân bằng trắng.",
+      "en": "Lift/Gamma/Gain is the easiest. Offset/Power/Slope follows the CDL standard. White Point fixes white balance."
+     }
+    },
+    {
+     "name": "Factor",
+     "prop": "Factor",
+     "def": "1.0",
+     "text": {
+      "vi": "Pha giữa ảnh gốc và ảnh đã chỉnh.",
+      "en": "Blends the original with the result."
+     },
+     "try": {
+      "vi": "Chỉnh quá tay rồi giảm về 0.5.",
+      "en": "Overdo it, then bring this down to 0.5."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Vùng tối, giữa, sáng",
+    "en": "Shadows, midtones, highlights"
+   },
+   "items": [
+    {
+     "name": "Lift",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ảnh hưởng nhiều nhất tới vùng tối.",
+      "en": "Mostly affects the shadows."
+     },
+     "fig": "balance-lift",
+     "caps": [
+      {
+       "vi": "Gốc",
+       "en": "Original"
+      },
+      {
+       "vi": "Lift xanh, Gain cam",
+       "en": "Teal Lift, orange Gain"
+      }
+     ]
+    },
+    {
+     "name": "Gamma",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ảnh hưởng nhiều nhất tới vùng giữa.",
+      "en": "Mostly affects the midtones."
+     }
+    },
+    {
+     "name": "Gain",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Ảnh hưởng nhiều nhất tới vùng sáng.",
+      "en": "Mostly affects the highlights."
+     },
+     "fig": "balance-gain",
+     "caps": [
+      {
+       "vi": "Gốc",
+       "en": "Original"
+      },
+      {
+       "vi": "Gain ấm",
+       "en": "Warm Gain"
+      },
+      {
+       "vi": "Gain lạnh",
+       "en": "Cool Gain"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Màu phim teal và orange",
+    "en": "Teal and orange look"
+   },
+   "rows": [
+    [
+     "Lift",
+     {
+      "vi": "hơi xanh ngọc",
+      "en": "a little teal"
+     }
+    ],
+    [
+     "Gain",
+     {
+      "vi": "hơi cam",
+      "en": "a little orange"
+     }
+    ],
+    [
+     "Factor",
+     {
+      "vi": "0.5 – 0.7",
+      "en": "0.5 – 0.7"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Màu bị bệt hoặc cháy",
+    "en": "Colors clip or go flat"
+   },
+   "a": {
+    "vi": "Kéo vòng màu quá xa. Mỗi vòng chỉ nên lệch một chút.",
+    "en": "The wheels are pushed too far. Move each one only a little."
+   }
+  }
+ ],
+ "related": [
+  "compositor-nodes/color-adjust-color-correction",
+  "compositor-nodes/creative-split-toning",
+  "compositor-nodes/color-adjust-rgb-curves",
+  "compositor-nodes/color-adjust-exposure"
+ ]
+}

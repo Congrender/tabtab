@@ -1,0 +1,221 @@
+{
+ "rna": "CompositorNodeKeying",
+ "when": [
+  {
+   "vi": "Tách người hoặc vật quay trước phông xanh, rồi ghép lên nền khác.",
+   "en": "Cut out a person or object shot on a green screen and place it on another background."
+  }
+ ],
+ "start": {
+  "vi": "Bấm ô Key Color và chấm vào phông, xem ổ Matte, rồi chỉnh Black Level và White Level.",
+  "en": "Click Key Color and pick the screen, look at the Matte output, then set Black Level and White Level."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Tách nền",
+    "en": "The key"
+   },
+   "items": [
+    {
+     "name": "Key Color",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Màu phông cần bỏ.",
+      "en": "The screen color to remove."
+     },
+     "try": {
+      "vi": "Chấm gần sát chủ thể.",
+      "en": "Pick it close to the subject."
+     },
+     "fig": "keying-steps",
+     "caps": [
+      {
+       "vi": "Ảnh gốc",
+       "en": "Original"
+      },
+      {
+       "vi": "Matte",
+       "en": "Matte"
+      },
+      {
+       "vi": "Ghép lên nền mới",
+       "en": "Over a new background"
+      }
+     ]
+    },
+    {
+     "name": "Black Level",
+     "prop": "Black Level",
+     "def": "0.0",
+     "text": {
+      "vi": "Dưới mức này thành trong suốt hẳn.",
+      "en": "Anything below becomes fully transparent."
+     },
+     "try": {
+      "vi": "Tăng đến khi nền trong Matte đen hẳn.",
+      "en": "Raise it until the background is fully black in Matte."
+     }
+    },
+    {
+     "name": "White Level",
+     "prop": "White Level",
+     "def": "1.0",
+     "text": {
+      "vi": "Trên mức này thành đặc hẳn.",
+      "en": "Anything above becomes fully solid."
+     },
+     "try": {
+      "vi": "Giảm đến khi chủ thể trắng hẳn.",
+      "en": "Lower it until the subject is fully white."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Mép cắt",
+    "en": "The edges"
+   },
+   "items": [
+    {
+     "name": "Blur Size",
+     "prop": "Blur Size",
+     "def": "0",
+     "text": {
+      "vi": "Làm mờ màu trước khi tách, bớt hạt nhiễu của video.",
+      "en": "Blurs the color before keying, to calm video noise."
+     }
+    },
+    {
+     "name": "Dilate Size",
+     "prop": "Dilate Size",
+     "def": "0",
+     "text": {
+      "vi": "Số âm ăn vào trong, số dương nở ra.",
+      "en": "Negative eats into the edge, positive grows it."
+     },
+     "try": {
+      "vi": "-1 đến -2 khi còn viền xanh.",
+      "en": "-1 to -2 if a green rim remains."
+     }
+    },
+    {
+     "name": "Feather Size",
+     "prop": "Feather Size",
+     "def": "0",
+     "text": {
+      "vi": "Làm mềm mép.",
+      "en": "Softens the edge."
+     },
+     "try": {
+      "vi": "1 đến 3.",
+      "en": "1 to 3."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Khử ám màu",
+    "en": "Removing spill"
+   },
+   "items": [
+    {
+     "name": "Strength",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Trong mục Despill: bớt màu phông hắt lên chủ thể.",
+      "en": "In the Despill section: removes screen color reflected onto the subject."
+     },
+     "try": {
+      "vi": "Giữ 1, chỉ giảm khi da bị ám hồng.",
+      "en": "Keep it at 1, lower it only if skin turns pink."
+     },
+     "fig": "keying-despill",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Người trước phông xanh",
+    "en": "Person on a green screen"
+   },
+   "rows": [
+    [
+     "Black Level",
+     {
+      "vi": "0.1",
+      "en": "0.1"
+     }
+    ],
+    [
+     "White Level",
+     {
+      "vi": "0.8",
+      "en": "0.8"
+     }
+    ],
+    [
+     "Feather Size",
+     {
+      "vi": "1",
+      "en": "1"
+     }
+    ],
+    [
+     {
+      "vi": "Tiếp theo",
+      "en": "Then"
+     },
+     {
+      "vi": "Alpha Over",
+      "en": "Alpha Over"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Chủ thể bị thủng lỗ",
+    "en": "There are holes in the subject"
+   },
+   "a": {
+    "vi": "Giảm White Level, hoặc vẽ Mask và nối vào Core Matte.",
+    "en": "Lower White Level, or draw a mask and plug it into Core Matte."
+   }
+  },
+  {
+   "q": {
+    "vi": "Phông không đều màu",
+    "en": "The screen is unevenly lit"
+   },
+   "a": {
+    "vi": "Dùng Keying Screen làm Key Color, và che phần thừa bằng Garbage Matte.",
+    "en": "Use Keying Screen for Key Color, and hide the rest with Garbage Matte."
+   }
+  }
+ ],
+ "related": [
+  "compositor-nodes/keying-keying-screen",
+  "compositor-nodes/keying-color-spill",
+  "compositor-nodes/color-alpha-over",
+  "compositor-nodes/input-movie-clip"
+ ]
+}

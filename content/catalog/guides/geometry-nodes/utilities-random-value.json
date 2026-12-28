@@ -1,0 +1,181 @@
+{
+ "rna": "FunctionNodeRandomValue",
+ "when": [
+  {
+   "vi": "Làm mọi thứ bớt đều: cỡ, góc xoay, màu, hoặc chọn ngẫu nhiên một phần.",
+   "en": "Break up the sameness: size, rotation, color, or a random part of the elements."
+  }
+ ],
+ "start": {
+  "vi": "Chọn Float, đặt Min 0.7 và Max 1.3, rồi nối vào Scale của Instance on Points.",
+  "en": "Choose Float, set Min 0.7 and Max 1.3, then plug it into the Scale of Instance on Points."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Khoảng giá trị",
+    "en": "The range"
+   },
+   "items": [
+    {
+     "name": "Data Type",
+     "prop": "data_type",
+     "def": "Float",
+     "text": {
+      "vi": "Float cho cỡ, Vector cho góc xoay, Integer để chọn vật, Boolean để chọn một phần.",
+      "en": "Float for size, Vector for rotation, Integer to pick items, Boolean to select some."
+     }
+    },
+    {
+     "name": "Min",
+     "prop": "Min",
+     "def": "0.0",
+     "text": {
+      "vi": "Giá trị nhỏ nhất.",
+      "en": "The lowest value."
+     }
+    },
+    {
+     "name": "Max",
+     "prop": "Max",
+     "def": "1.0",
+     "text": {
+      "vi": "Giá trị lớn nhất.",
+      "en": "The highest value."
+     },
+     "try": {
+      "vi": "Khoảng hẹp trông tự nhiên hơn khoảng rộng.",
+      "en": "A narrow range looks more natural than a wide one."
+     },
+     "fig": "random-range",
+     "caps": [
+      {
+       "vi": "1 – 1",
+       "en": "1 – 1"
+      },
+      {
+       "vi": "0.7 – 1.3",
+       "en": "0.7 – 1.3"
+      },
+      {
+       "vi": "0.1 – 1.9",
+       "en": "0.1 – 1.9"
+      }
+     ]
+    },
+    {
+     "name": "Probability",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ có ở Boolean: xác suất ra True.",
+      "en": "Boolean only: the chance of True."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Đổi kiểu ngẫu nhiên",
+    "en": "Changing the pattern"
+   },
+   "items": [
+    {
+     "name": "Seed",
+     "prop": "Seed",
+     "def": "0",
+     "text": {
+      "vi": "Đổi số để có bộ ngẫu nhiên khác.",
+      "en": "A new number gives a new set."
+     },
+     "try": {
+      "vi": "Mỗi node Random Value một Seed riêng.",
+      "en": "A different Seed for each Random Value node."
+     },
+     "fig": "random-seed",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "1",
+       "en": "1"
+      },
+      {
+       "vi": "2",
+       "en": "2"
+      }
+     ]
+    },
+    {
+     "name": "ID",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Số gắn với từng điểm. Để trống thì dùng attribute id, không có thì dùng Index.",
+      "en": "A number tied to each point. Left empty it uses the id attribute, or the index if there is none."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Xoay tự do quanh trục đứng",
+    "en": "Free spin around the vertical"
+   },
+   "rows": [
+    [
+     "Data Type",
+     {
+      "vi": "Vector",
+      "en": "Vector"
+     }
+    ],
+    [
+     "Min",
+     {
+      "vi": "0, 0, 0",
+      "en": "0, 0, 0"
+     }
+    ],
+    [
+     "Max",
+     {
+      "vi": "0, 0, 6.283",
+      "en": "0, 0, 6.283"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Cỡ và góc xoay đổi cùng nhau",
+    "en": "Size and rotation vary together"
+   },
+   "a": {
+    "vi": "Hai node đang dùng chung Seed. Đổi Seed của một node.",
+    "en": "Both nodes share a Seed. Change one of them."
+   }
+  },
+  {
+   "q": {
+    "vi": "Kết quả nhảy khi đổi mật độ",
+    "en": "Results jump when the density changes"
+   },
+   "a": {
+    "vi": "Số thứ tự điểm đã đổi. Dùng điểm từ Distribute Points on Faces vì chúng có sẵn id ổn định.",
+    "en": "The point order changed. Points from Distribute Points on Faces carry a stable id."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/instances-instance-on-points",
+  "geometry-nodes/texture-white-noise",
+  "geometry-nodes/geometry-write-set-id"
+ ]
+}

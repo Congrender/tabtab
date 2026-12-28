@@ -1,0 +1,140 @@
+{
+ "rna": "GeometryNodeInterpolateCurves",
+ "when": [
+  {
+   "vi": "Từ vài sợi mẫu, tạo ra cả thảm tóc, lông hoặc cỏ chảy theo hướng của chúng.",
+   "en": "From a few guide strands, grow a full coat of hair, fur or grass that follows them."
+  }
+ ],
+ "start": {
+  "vi": "Nối vài sợi dẫn vào Guide Curves, và điểm từ Distribute Points on Faces vào Points.",
+  "en": "Plug a few strands into Guide Curves, and points from Distribute Points on Faces into Points."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Nguồn",
+    "en": "Sources"
+   },
+   "items": [
+    {
+     "name": "Guide Curves",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Các sợi mẫu quyết định hướng và dáng.",
+      "en": "The guides that set direction and shape."
+     },
+     "fig": "interpolate-on",
+     "caps": [
+      {
+       "vi": "Sợi dẫn",
+       "en": "Guides"
+      },
+      {
+       "vi": "Đã nội suy",
+       "en": "Interpolated"
+      }
+     ]
+    },
+    {
+     "name": "Points",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Mỗi điểm mọc ra một sợi mới.",
+      "en": "Each point grows one new strand."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Độ đều",
+    "en": "Smoothness"
+   },
+   "items": [
+    {
+     "name": "Max Neighbors",
+     "prop": "Max Neighbors",
+     "def": "4",
+     "text": {
+      "vi": "Mỗi sợi mới học theo tối đa mấy sợi dẫn gần nhất.",
+      "en": "How many nearby guides each new strand blends."
+     },
+     "try": {
+      "vi": "1 cho tóc bết lọn, 4 cho tóc mượt.",
+      "en": "1 for clumped locks, 4 for a smooth coat."
+     }
+    },
+    {
+     "name": "Guide Group ID",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Tách nhóm sợi dẫn để không pha lẫn hai bên đường ngôi.",
+      "en": "Splits guides into groups, so the two sides of a parting don't blend."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bãi cỏ gió thổi",
+    "en": "Windy grass"
+   },
+   "rows": [
+    [
+     "Guide Curves",
+     {
+      "vi": "10 – 20 sợi",
+      "en": "10 – 20 strands"
+     }
+    ],
+    [
+     "Points",
+     {
+      "vi": "Density 500",
+      "en": "Density 500"
+     }
+    ],
+    [
+     "Set Curve Radius",
+     {
+      "vi": "0.005 → 0",
+      "en": "0.005 → 0"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Sợi mới lơ lửng hoặc nằm bẹp",
+    "en": "Strands float or lie flat"
+   },
+   "a": {
+    "vi": "Nối normal bề mặt vào Guide Up và Point Up để sợi xoay đúng theo mặt.",
+    "en": "Plug the surface normal into Guide Up and Point Up so strands turn with the surface."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không ra sợi nào",
+    "en": "No strands appear"
+   },
+   "a": {
+    "vi": "Sợi dẫn cần có từ hai điểm trở lên, và Points phải có dữ liệu.",
+    "en": "Guides need at least two points, and Points must hold data."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/hair-generation-interpolate-hair-curves",
+  "geometry-nodes/point-distribute-points-on-faces",
+  "geometry-nodes/curve-write-set-curve-radius"
+ ]
+}

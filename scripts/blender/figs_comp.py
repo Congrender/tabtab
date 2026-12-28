@@ -143,7 +143,6 @@ FIGS = {
     "keying-steps": [lambda s=s: keying(s) for s in ("plate", "matte", "over")],
     "keying-despill": [lambda v=v: keying("over", v) for v in (0.0, 1.0)],
     "compblur-size": [lambda v=v: one("still", "Blur", Size=(v, v)) for v in (0, 6, 25)],
-    "compblur-axis": [lambda v=v: one("still", "Blur", Size=v) for v in ((30, 0), (0, 30))],
     "balance-gain": [lambda k=k: balance(**k) for k in ({}, {"Gain": (1.25, 1.05, 0.75)}, {"Gain": (0.8, 1.0, 1.3)})],
     "balance-lift": [lambda k=k: balance(**k) for k in ({}, {"Lift": (0.86, 1.0, 1.12), "Gain": (1.25, 1.05, 0.8)})],
     "compdenoise-on": [lambda: one("noisy"), lambda: one("noisy", "Denoise")],

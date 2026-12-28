@@ -1,0 +1,168 @@
+{
+ "rna": "GeometryNodeVolumeToMesh",
+ "when": [
+  {
+   "vi": "Biến khói, đám điểm hoặc nhiều vật chồng nhau thành một khối liền như đất sét.",
+   "en": "Turn fog, points or overlapping objects into one solid, like clay."
+  }
+ ],
+ "start": {
+  "vi": "Nối Mesh to Volume hoặc Points to Volume vào, rồi giảm Voxel Size từ từ.",
+  "en": "Plug in Mesh to Volume or Points to Volume, then lower Voxel Size slowly."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Độ mịn",
+    "en": "Detail"
+   },
+   "items": [
+    {
+     "name": "Resolution Mode",
+     "prop": "Resolution Mode",
+     "def": "Grid",
+     "text": {
+      "vi": "Grid dùng độ mịn của volume. Voxel Amount và Voxel Size cho bạn tự đặt.",
+      "en": "Grid uses the volume's own resolution. Voxel Amount and Voxel Size let you set it."
+     }
+    },
+    {
+     "name": "Voxel Size",
+     "prop": "Voxel Size",
+     "def": "0.3",
+     "text": {
+      "vi": "Cỡ ô tính bằng mét. Nhỏ hơn thì chi tiết hơn và nặng hơn nhiều.",
+      "en": "The cell size in meters. Smaller has more detail and is much heavier."
+     },
+     "try": {
+      "vi": "Khoảng 1/50 đến 1/100 bề rộng của vật.",
+      "en": "About 1/50 to 1/100 of the object's width."
+     },
+     "fig": "volumemesh-size",
+     "caps": [
+      {
+       "vi": "0.25",
+       "en": "0.25"
+      },
+      {
+       "vi": "0.1",
+       "en": "0.1"
+      },
+      {
+       "vi": "0.04",
+       "en": "0.04"
+      }
+     ]
+    },
+    {
+     "name": "Voxel Amount",
+     "prop": "Voxel Amount",
+     "def": "64.0",
+     "text": {
+      "vi": "Số ô ước chừng theo đường chéo của vật.",
+      "en": "Roughly how many cells along the object's diagonal."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Bề mặt",
+    "en": "The surface"
+   },
+   "items": [
+    {
+     "name": "Threshold",
+     "prop": "Threshold",
+     "def": "0.1",
+     "text": {
+      "vi": "Mật độ từ mức nào thì tính là đặc. Tăng lên thì hình co lại.",
+      "en": "The density that counts as solid. A higher value shrinks the shape."
+     }
+    },
+    {
+     "name": "Adaptivity",
+     "prop": "Adaptivity",
+     "def": "0.0",
+     "text": {
+      "vi": "Bớt mặt ở vùng phẳng, đổi lại có tam giác.",
+      "en": "Uses fewer faces on flat areas, at the cost of triangles."
+     },
+     "try": {
+      "vi": "0 khi cần biến dạng tiếp, 0.1 đến 0.3 cho vật đứng yên.",
+      "en": "0 if you deform it later, 0.1 to 0.3 for still objects."
+     },
+     "fig": "volumemesh-adaptivity",
+     "caps": [
+      {
+       "vi": "0",
+       "en": "0"
+      },
+      {
+       "vi": "0.5",
+       "en": "0.5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Giọt nước dính nhau",
+    "en": "Droplets that merge"
+   },
+   "rows": [
+    [
+     "1",
+     {
+      "vi": "Points to Volume",
+      "en": "Points to Volume"
+     }
+    ],
+    [
+     "2",
+     {
+      "vi": "Volume to Mesh, Voxel Size 0.05",
+      "en": "Volume to Mesh, Voxel Size 0.05"
+     }
+    ],
+    [
+     "3",
+     {
+      "vi": "Set Shade Smooth",
+      "en": "Set Shade Smooth"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Bề mặt lộ bậc thang",
+    "en": "The surface shows steps"
+   },
+   "a": {
+    "vi": "Voxel Size quá lớn. Giảm xuống, hoặc thêm Smooth Geometry phía sau.",
+    "en": "Voxel Size is too large. Lower it or add Smooth Geometry after it."
+   }
+  },
+  {
+   "q": {
+    "vi": "Máy treo",
+    "en": "Blender freezes"
+   },
+   "a": {
+    "vi": "Voxel Size giảm một nửa thì số ô tăng 8 lần. Tăng trở lại.",
+    "en": "Halving Voxel Size means 8 times more cells. Raise it again."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/mesh-operations-mesh-to-volume",
+  "geometry-nodes/point-points-to-volume",
+  "modifiers/generate-remesh"
+ ]
+}

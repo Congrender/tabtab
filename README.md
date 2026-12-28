@@ -62,7 +62,7 @@ python3 -I scripts/build-catalog-index.py   # -> public/data/catalog-index.json
 
 **Giải thích và Đào sâu**: mỗi mục trong Danh mục có một trong ba mức: Tóm tắt (một dòng), Giải thích, Đào sâu.
 Hai mức sau nằm ở `content/catalog/guides/<loại>/<id>.json`, song ngữ, kiểu dữ liệu ở `lib/guide.ts`; có `groups` là
-Đào sâu. Thiếu bản dịch, ảnh hoặc mục liên quan thì build dừng và báo tên tệp. Tên thông số giữ tiếng Anh, giá trị mặc
+Đào sâu, có `keys` (thông số nên biết trước) là Giải thích. Mỗi thông số chỉ có một ảnh so sánh. Thiếu bản dịch, ảnh hoặc mục liên quan thì build dừng và báo tên tệp. Tên thông số giữ tiếng Anh, giá trị mặc
 định lấy từ Blender thật; "Nên thử" là kinh nghiệm chung. Ảnh so sánh ở `public/images/deep/` được render bằng Blender.
 Hai lệnh dưới cần Python 3.13 với `pip install bpy==5.3.1 pillow`:
 
@@ -72,7 +72,9 @@ python scripts/blender/figs.py bevel-width        # render lại một hình (b�
 ```
 
 **Icon của Danh mục**: hình tự vẽ trong `scripts/icons/shapes_*.py`, không dùng icon của Blender (GPL). Màu theo theme
-mặc định của Blender 5.3. Sau khi sửa: `python3 scripts/build-icons.py`. Mục chưa có hình riêng thì không hiện icon.
+mặc định của Blender 5.3; màu từng node nằm ở `scripts/icons/node-tones.json`, đọc từ Blender bằng
+`python scripts/blender/node-tones.py`. Node không có hình riêng dùng hình chung theo `RULES` trong `shapes_nodes.py`.
+Sau khi sửa: `python3 scripts/build-icons.py`.
 
 **Phím tắt** (`/shortcuts/`): `content/shortcuts.json`, mỗi phím có `src` là trang manual ghi phím đó (đã đối chiếu
 từng tổ hợp với các thẻ `<kbd>` trong manual 5.3). Trang có bàn phím ảo theo 7 ngữ cảnh và quiz bấm phím thật.

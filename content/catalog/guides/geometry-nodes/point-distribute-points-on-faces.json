@@ -1,0 +1,186 @@
+{
+ "rna": "GeometryNodeDistributePointsOnFaces",
+ "when": [
+  {
+   "vi": "Rải cỏ, đá, cây, giọt nước lên bề mặt. Đây là bước đầu của mọi bài rải vật.",
+   "en": "Scatter grass, rocks, trees or droplets on a surface. This is the first step of any scattering setup."
+  }
+ ],
+ "start": {
+  "vi": "Nối bề mặt vào Mesh, rồi nối Points sang Instance on Points. Chỉnh Density cho đến khi vừa mắt.",
+  "en": "Plug the surface into Mesh, then Points into Instance on Points. Adjust Density until it looks right."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Rải bao nhiêu",
+    "en": "How many"
+   },
+   "items": [
+    {
+     "name": "Density",
+     "prop": "Density",
+     "def": "10.0",
+     "text": {
+      "vi": "Số điểm trên mỗi mét vuông, nên mặt càng lớn càng nhiều điểm.",
+      "en": "Points per square meter, so a larger surface gets more of them."
+     },
+     "try": {
+      "vi": "5 đến 20 khi thử, tăng dần sau.",
+      "en": "5 to 20 while testing, more later."
+     },
+     "fig": "distribute-density",
+     "caps": [
+      {
+       "vi": "3",
+       "en": "3"
+      },
+      {
+       "vi": "10",
+       "en": "10"
+      },
+      {
+       "vi": "40",
+       "en": "40"
+      }
+     ]
+    },
+    {
+     "name": "Density Factor",
+     "prop": "Density Factor",
+     "def": "1.0",
+     "text": {
+      "vi": "Nhân mật độ từ 0 đến 1. Chỉ hiện khi dùng Poisson Disk; với Random thì nối mặt nạ thẳng vào Density.",
+      "en": "Multiplies the density from 0 to 1. Shown with Poisson Disk only; with Random, plug the mask into Density."
+     },
+     "try": {
+      "vi": "Nối vertex group hoặc Noise vào đây.",
+      "en": "Plug in a vertex group or a noise."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Rải kiểu nào",
+    "en": "How they are placed"
+   },
+   "items": [
+    {
+     "name": "Distribution Method",
+     "prop": "distribute_method",
+     "def": "Random",
+     "text": {
+      "vi": "Random rải tự do nên có chỗ dính nhau. Poisson Disk giữ khoảng cách giữa các điểm.",
+      "en": "Random scatters freely, so some points touch. Poisson Disk keeps them apart."
+     },
+     "try": {
+      "vi": "Random cho cỏ, Poisson Disk cho cây và đá.",
+      "en": "Random for grass, Poisson Disk for trees and rocks."
+     },
+     "fig": "distribute-method",
+     "caps": [
+      {
+       "vi": "Random",
+       "en": "Random"
+      },
+      {
+       "vi": "Poisson Disk",
+       "en": "Poisson Disk"
+      }
+     ]
+    },
+    {
+     "name": "Distance Min",
+     "prop": "Distance Min",
+     "def": "0.0",
+     "text": {
+      "vi": "Khoảng cách nhỏ nhất giữa hai điểm, chỉ có ở Poisson Disk.",
+      "en": "The smallest gap between two points, for Poisson Disk only."
+     },
+     "try": {
+      "vi": "Bằng bề rộng của vật cần rải.",
+      "en": "The width of the thing you scatter."
+     }
+    },
+    {
+     "name": "Density Max",
+     "prop": "Density Max",
+     "def": "10.0",
+     "text": {
+      "vi": "Mật độ cao nhất Poisson Disk được phép đạt tới.",
+      "en": "The highest density Poisson Disk may reach."
+     }
+    },
+    {
+     "name": "Seed",
+     "prop": "Seed",
+     "def": "0",
+     "text": {
+      "vi": "Đổi số để có cách rải khác.",
+      "en": "A new number gives a new layout."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Bãi cỏ có lối đi",
+    "en": "Lawn with a path"
+   },
+   "rows": [
+    [
+     "Distribution Method",
+     {
+      "vi": "Random",
+      "en": "Random"
+     }
+    ],
+    [
+     "Density",
+     {
+      "vi": "vertex group vẽ lối đi × 200",
+      "en": "a painted vertex group × 200"
+     }
+    ],
+    [
+     "Instance on Points",
+     {
+      "vi": "một khóm cỏ",
+      "en": "one tuft of grass"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Điểm nhảy lung tung khi vật chuyển động",
+    "en": "Points jump around when the object moves"
+   },
+   "a": {
+    "vi": "Rải trên lưới gốc, trước khi biến dạng. Mỗi khung lưới đổi thì điểm cũng được rải lại.",
+    "en": "Scatter on the rest mesh, before the deformation. If the mesh changes each frame, the points are laid out again."
+   }
+  },
+  {
+   "q": {
+    "vi": "Không thấy điểm nào",
+    "en": "No points appear"
+   },
+   "a": {
+    "vi": "Mặt quá nhỏ so với Density, hoặc đầu vào không có mặt. Phóng to vật rồi Apply Scale, hoặc tăng Density.",
+    "en": "The surface is too small for that Density, or the input has no faces. Scale the object up and apply the scale, or raise Density."
+   }
+  }
+ ],
+ "related": [
+  "geometry-nodes/instances-instance-on-points",
+  "geometry-nodes/utilities-random-value",
+  "geometry-nodes/utilities-rotation-align-rotation-to-vector",
+  "geometry-nodes/generate-scatter-on-surface"
+ ]
+}

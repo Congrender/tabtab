@@ -53,6 +53,7 @@ function check(key: string, g: Guide) {
     Object.values(v).forEach(walk);
   };
   walk(g);
+  if (!g.pitfalls?.length) fail("no pitfalls");
   for (const it of g.groups?.flatMap((x) => x.items) ?? [])
     (it.caps ?? []).forEach((_, i) => {
       if (!it.fig || !fs.existsSync(path.join(process.cwd(), "public", figSrc(it.fig, i)))) fail(`no picture ${i} for ${it.name}`);

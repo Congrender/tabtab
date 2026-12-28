@@ -1,0 +1,144 @@
+{
+ "rna": "GeometryNodeMeshBoolean",
+ "when": [
+  {
+   "vi": "Khoét lỗ, hợp khối, hoặc lấy phần giao, tự cập nhật khi vật cắt di chuyển.",
+   "en": "Cut holes, fuse shapes or keep the overlap, updating live as the cutter moves."
+  }
+ ],
+ "start": {
+  "vi": "Chọn Difference, nối vật chính vào Mesh 1 và vật cắt vào Mesh 2.",
+  "en": "Pick Difference, plug the main object into Mesh 1 and the cutter into Mesh 2."
+ },
+ "groups": [
+  {
+   "title": {
+    "vi": "Phép cắt",
+    "en": "The operation"
+   },
+   "items": [
+    {
+     "name": "Operation",
+     "prop": "operation",
+     "def": "Difference",
+     "text": {
+      "vi": "Difference khoét, Union hợp lại, Intersect giữ phần chung.",
+      "en": "Difference cuts, Union fuses, Intersect keeps the shared part."
+     },
+     "fig": "gnboolean-operation",
+     "caps": [
+      {
+       "vi": "Difference",
+       "en": "Difference"
+      },
+      {
+       "vi": "Union",
+       "en": "Union"
+      },
+      {
+       "vi": "Intersect",
+       "en": "Intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": {
+    "vi": "Cách tính",
+    "en": "How it is solved"
+   },
+   "items": [
+    {
+     "name": "Solver",
+     "prop": "solver",
+     "def": "Float",
+     "text": {
+      "vi": "Float nhanh. Exact chậm hơn nhưng đúng ở chỗ mặt trùng nhau. Manifold nhanh nhất, cần lưới kín.",
+      "en": "Float is fast. Exact is slower but right where faces overlap. Manifold is the fastest and needs closed meshes."
+     },
+     "try": {
+      "vi": "Exact khi kết quả bị lỗi.",
+      "en": "Exact when the result breaks."
+     }
+    },
+    {
+     "name": "Self Intersection",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ có ở Exact. Bật khi vật cắt tự đâm vào chính nó, như nhiều instance chồng nhau.",
+      "en": "Exact only. Turn it on when the cutter crosses itself, as overlapping instances do."
+     }
+    },
+    {
+     "name": "Hole Tolerant",
+     "prop": "",
+     "def": "",
+     "text": {
+      "vi": "Chỉ có ở Exact. Chịu được lưới hở, nhưng chậm hơn.",
+      "en": "Exact only. Copes with open meshes, but slower."
+     }
+    }
+   ]
+  }
+ ],
+ "recipes": [
+  {
+   "title": {
+    "vi": "Khoan nhiều lỗ",
+    "en": "Many holes at once"
+   },
+   "rows": [
+    [
+     "Mesh 2",
+     {
+      "vi": "trụ rải bằng Instance on Points",
+      "en": "cylinders from Instance on Points"
+     }
+    ],
+    [
+     "Solver",
+     {
+      "vi": "Exact",
+      "en": "Exact"
+     }
+    ],
+    [
+     "Self Intersection",
+     {
+      "vi": "bật nếu lỗ chạm nhau",
+      "en": "on if the holes touch"
+     }
+    ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "q": {
+    "vi": "Không cắt gì, hoặc mất cả vật",
+    "en": "Nothing is cut, or the object vanishes"
+   },
+   "a": {
+    "vi": "Lưới bị hở hoặc normal quay ngược. Đóng kín lưới rồi thử Exact.",
+    "en": "The mesh is open or its normals are flipped. Close it, then try Exact."
+   }
+  },
+  {
+   "q": {
+    "vi": "Bóng đổ xấu quanh vết cắt",
+    "en": "Ugly shading near the cut"
+   },
+   "a": {
+    "vi": "Thêm Smooth by Angle sau node này.",
+    "en": "Add Smooth by Angle after it."
+   }
+  }
+ ],
+ "related": [
+  "modifiers/generate-booleans",
+  "geometry-nodes/volume-operations-sdf-grid-boolean",
+  "geometry-nodes/normals-smooth-by-angle"
+ ]
+}
