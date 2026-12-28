@@ -5,6 +5,7 @@ import type { VerifiedEntry } from "@/hub/ui";
 import type { L10n } from "./types";
 import { catalogTypes } from "./catalog-shared";
 import { catalogByPage, getEntries } from "./catalog";
+import { levelOf } from "./guide";
 import { getLessons, readLesson } from "./content";
 import { HUB_MAIN, HUB_PROJECT, HUB_SUPPORT } from "./hub";
 import { lessonsByPage, manualRows, refGroups } from "./manual";
@@ -59,6 +60,7 @@ export function coverage(): CoverageData {
   const goal = new Set([...interactive, ...conf.interactive.planned]);
   const missing = conf.interactive.planned.filter((id) => !interactive.includes(id));
   const entries = catalogTypes.flatMap((x) => getEntries(x.id));
+  const atLevel = (n: number) => catalogTypes.reduce((s, x) => s + getEntries(x.id).filter((e) => levelOf(x.id, e.id) >= n).length, 0);
   const nav = [...HUB_MAIN, ...HUB_PROJECT, ...HUB_SUPPORT];
   const pages = manualRows().length;
   const sum = (k: "settings" | "viSettings") => optionStats.reduce((s, c) => s + c[k], 0);
@@ -72,7 +74,9 @@ export function coverage(): CoverageData {
       total: goal.size,
       note: missing.length ? { vi: `Mục tiêu đợt này là ${goal.size} bài. Còn: ${missing.join(", ")}.`, en: `The goal for now is ${goal.size} lessons. Still to do: ${missing.join(", ")}.` } : undefined,
     },
-    catalog: { id: "catalog", label: { vi: "Mục Danh mục có giải thích", en: "Catalog entries explained" }, done: entries.filter((e) => e.vi).length, total: entries.length },
+    catalog: { id: "catalog", label: { vi: "Mục Danh mục có tóm tắt", en: "Catalog entries summarized" }, done: entries.filter((e) => e.vi).length, total: entries.length },
+    explained: { id: "explained", label: { vi: "Mục Danh mục có giải thích", en: "Catalog entries explained" }, done: atLevel(2), total: conf.catalog.explained },
+    deep: { id: "deep", label: { vi: "Mục Danh mục có Đào sâu", en: "Catalog entries with a deep dive" }, done: atLevel(3), total: conf.catalog.deep },
     tested: {
       id: "tested",
       label: { vi: "Bài đã thử trong Blender", en: "Lessons tried in Blender" },
@@ -88,7 +92,7 @@ export function coverage(): CoverageData {
     stages: [
       { id: "frame", label: { vi: "Khung app", en: "App pages" }, done: nav.filter((n) => n.ready).length, total: nav.length },
       { ...bar.lessons, label: { vi: "Viết bài học", en: "Write the lessons" } },
-      { ...bar.catalog, label: { vi: "Giải thích danh mục", en: "Explain the catalog" } },
+      { ...bar.catalog, label: { vi: "Tóm tắt danh mục", en: "Summarize the catalog" } },
       { ...bar.interactive, label: { vi: "Thêm phần tương tác", en: "Add interactive parts" } },
       { ...bar.tested, label: { vi: "Thử trong Blender", en: "Try in Blender" } },
     ],
@@ -97,6 +101,8 @@ export function coverage(): CoverageData {
       bar.lessons,
       bar.interactive,
       bar.catalog,
+      bar.explained,
+      bar.deep,
       { id: "settings", label: { vi: "Thiết lập có giải thích tiếng Việt", en: "Settings explained in Vietnamese" }, done: sum("viSettings"), total: sum("settings") },
       bar.tested,
     ],

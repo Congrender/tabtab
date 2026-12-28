@@ -1,0 +1,384 @@
+{
+  "rna": "BevelModifier",
+  "when": [
+    {
+      "vi": "Vật cứng như bàn, hộp, máy móc. Cạnh bo nhẹ bắt sáng nên trông thật hơn cạnh sắc tuyệt đối.",
+      "en": "Hard objects such as tables, boxes and machines. A slightly rounded edge catches light and looks more real than a perfectly sharp one."
+    },
+    {
+      "vi": "Muốn đổi độ bo sau này mà không phải sửa lưới.",
+      "en": "You want to change the rounding later without editing the mesh."
+    },
+    {
+      "vi": "Chỉ cần bo một hai cạnh rồi thôi thì dùng công cụ Bevel (Ctrl+B) trong Edit Mode cho nhanh.",
+      "en": "For just one or two edges, once, the Bevel tool (Ctrl+B) in Edit Mode is quicker."
+    }
+  ],
+  "start": {
+    "vi": "Thêm modifier, giữ Limit Method là Angle, kéo Width đến khi thấy vệt sáng ở cạnh, rồi tăng Segments lên 3.",
+    "en": "Add the modifier, keep Limit Method on Angle, drag Width until the edges catch light, then raise Segments to 3."
+  },
+  "groups": [
+    {
+      "title": {
+        "vi": "Độ rộng và độ mịn",
+        "en": "Width and smoothness"
+      },
+      "items": [
+        {
+          "name": "Width",
+          "prop": "width",
+          "def": "0.1 m",
+          "text": {
+            "vi": "Kích thước phần vát. Cách đo tùy theo Width Type.",
+            "en": "How big the bevel is. Width Type decides how it is measured."
+          },
+          "try": {
+            "vi": "0.02 đến 0.05 m cho vật cao khoảng 2 m.",
+            "en": "0.02 to 0.05 m for an object about 2 m tall."
+          },
+          "fig": "bevel-width",
+          "caps": [
+            {
+              "vi": "0",
+              "en": "0"
+            },
+            {
+              "vi": "0.05 m",
+              "en": "0.05 m"
+            },
+            {
+              "vi": "0.3 m",
+              "en": "0.3 m"
+            }
+          ]
+        },
+        {
+          "name": "Segments",
+          "prop": "segments",
+          "def": "1",
+          "text": {
+            "vi": "Số đoạn chia trong phần vát. Càng nhiều càng tròn, và lưới càng nặng.",
+            "en": "How many strips make up the bevel. More strips look rounder and make a heavier mesh."
+          },
+          "try": {
+            "vi": "2 đến 3 cho vật ở xa, 4 trở lên cho cận cảnh.",
+            "en": "2 to 3 for distant objects, 4 or more for close-ups."
+          },
+          "fig": "bevel-segments",
+          "caps": [
+            {
+              "vi": "1",
+              "en": "1"
+            },
+            {
+              "vi": "3",
+              "en": "3"
+            },
+            {
+              "vi": "8",
+              "en": "8"
+            }
+          ]
+        },
+        {
+          "name": "Width Type",
+          "prop": "offset_type",
+          "def": "Offset",
+          "text": {
+            "vi": "Cách hiểu số Width. Offset đo từ cạnh gốc tới cạnh mới. Width đo khoảng cách giữa hai cạnh mới. Percent tính theo phần trăm độ dài cạnh kề.",
+            "en": "What the Width number means. Offset measures from the old edge to the new one. Width measures between the two new edges. Percent uses a percentage of the neighboring edges."
+          },
+          "try": {
+            "vi": "Offset cho hầu hết trường hợp.",
+            "en": "Offset in most cases."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hình dáng",
+        "en": "Profile"
+      },
+      "items": [
+        {
+          "name": "Shape",
+          "prop": "profile",
+          "def": "0.5",
+          "text": {
+            "vi": "Độ cong của phần vát, từ lõm đến lồi. Không có tác dụng khi Segments nhỏ hơn 2.",
+            "en": "The curve of the bevel, from hollow to bulging. It does nothing when Segments is below 2."
+          },
+          "try": {
+            "vi": "0.5 cho cạnh bo tròn. Gần 1 để giữ dáng khi có Subdivision Surface ở sau.",
+            "en": "0.5 for a round edge. Near 1 to hold the shape when a Subdivision Surface follows."
+          },
+          "fig": "bevel-shape",
+          "caps": [
+            {
+              "vi": "0.1, lõm",
+              "en": "0.1, hollow"
+            },
+            {
+              "vi": "0.25, phẳng",
+              "en": "0.25, flat"
+            },
+            {
+              "vi": "0.9, lồi",
+              "en": "0.9, bulging"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chọn cạnh nào được bo",
+        "en": "Which edges are beveled"
+      },
+      "items": [
+        {
+          "name": "Limit Method",
+          "prop": "limit_method",
+          "def": "Angle",
+          "text": {
+            "vi": "None bo mọi cạnh. Angle chỉ bo cạnh gấp đủ gắt. Weight và Vertex Group để bạn tự chọn cạnh.",
+            "en": "None bevels every edge. Angle bevels only edges that fold sharply enough. Weight and Vertex Group let you pick the edges."
+          },
+          "try": {
+            "vi": "Angle, rồi đổi sang Weight khi cần chọn từng cạnh.",
+            "en": "Angle, then Weight when you need to pick single edges."
+          },
+          "fig": "bevel-limit",
+          "caps": [
+            {
+              "vi": "None: bo cả cạnh thân trụ",
+              "en": "None: the side edges too"
+            },
+            {
+              "vi": "Angle: chỉ bo vành trên và dưới",
+              "en": "Angle: only the two rims"
+            }
+          ]
+        },
+        {
+          "name": "Angle",
+          "prop": "angle_limit",
+          "def": "30°",
+          "text": {
+            "vi": "Ngưỡng của Limit Method Angle. Cạnh gấp ít hơn góc này thì giữ nguyên.",
+            "en": "The threshold for the Angle limit. Edges that fold less than this stay as they are."
+          },
+          "try": {
+            "vi": "30° cho vật cứng. Tăng lên nếu mặt cong bị bo nhầm.",
+            "en": "30° for hard objects. Raise it if curved faces get beveled by mistake."
+          }
+        },
+        {
+          "name": "Affect",
+          "prop": "affect",
+          "def": "Edges",
+          "text": {
+            "vi": "Bo cạnh hay chỉ bo đỉnh. Vertices xén các góc và giữ nguyên cạnh.",
+            "en": "Bevel the edges or only the corners. Vertices trims the corners and leaves the edges alone."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tránh lỗi bề mặt",
+        "en": "Keeping the surface clean"
+      },
+      "items": [
+        {
+          "name": "Clamp Overlap",
+          "prop": "use_clamp_overlap",
+          "def": {
+            "vi": "Bật",
+            "en": "On"
+          },
+          "text": {
+            "vi": "Dừng phần vát lại trước khi nó đè lên phần vát bên cạnh.",
+            "en": "Stops the bevel before it runs into the one next to it."
+          },
+          "try": {
+            "vi": "Để bật. Chỉ tắt khi biết chắc các cạnh không chạm nhau.",
+            "en": "Leave it on. Turn it off only when you know the edges cannot meet."
+          },
+          "fig": "bevel-clamp",
+          "caps": [
+            {
+              "vi": "Tắt: mặt chồng lên nhau",
+              "en": "Off: faces overlap"
+            },
+            {
+              "vi": "Bật",
+              "en": "On"
+            }
+          ]
+        },
+        {
+          "name": "Harden Normals",
+          "prop": "harden_normals",
+          "def": {
+            "vi": "Tắt",
+            "en": "Off"
+          },
+          "text": {
+            "vi": "Giữ mặt lớn phẳng khi object dùng Shade Smooth, chỉ phần vát chuyển sáng mềm.",
+            "en": "Keeps the big faces flat when the object uses Shade Smooth, so only the bevel blends softly."
+          },
+          "try": {
+            "vi": "Bật cho vật cứng có Shade Smooth.",
+            "en": "On for hard objects with Shade Smooth."
+          },
+          "fig": "bevel-harden",
+          "caps": [
+            {
+              "vi": "Tắt: mặt phẳng bị loang bóng",
+              "en": "Off: flat faces pick up a gradient"
+            },
+            {
+              "vi": "Bật: mặt phẳng đều màu",
+              "en": "On: flat faces stay even"
+            }
+          ]
+        },
+        {
+          "name": "Miter Outer",
+          "prop": "miter_outer",
+          "def": "Sharp",
+          "text": {
+            "vi": "Cách xử lý góc nơi hai cạnh vát gặp nhau. Arc bo tròn góc đó, Patch thêm vài đỉnh để góc bớt dúm.",
+            "en": "What happens where two beveled edges meet. Arc rounds that corner, Patch adds a few points so it pinches less."
+          },
+          "try": {
+            "vi": "Sharp trước, đổi sang Arc khi góc bị dúm.",
+            "en": "Sharp first, Arc if the corner pinches."
+          }
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "title": {
+        "vi": "Vật cứng thông thường",
+        "en": "Everyday hard object"
+      },
+      "rows": [
+        [
+          "Limit Method",
+          {
+            "vi": "Angle, 30°",
+            "en": "Angle, 30°"
+          }
+        ],
+        [
+          "Segments",
+          {
+            "vi": "3",
+            "en": "3"
+          }
+        ],
+        [
+          "Harden Normals",
+          {
+            "vi": "Bật, kèm Shade Smooth",
+            "en": "On, with Shade Smooth"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chỉ bo vài cạnh đã chọn",
+        "en": "Only the edges you pick"
+      },
+      "rows": [
+        [
+          "Limit Method",
+          {
+            "vi": "Weight",
+            "en": "Weight"
+          }
+        ],
+        [
+          "Edit Mode",
+          {
+            "vi": "chọn cạnh, đặt Bevel Weight ở Sidebar (N)",
+            "en": "select edges, set Bevel Weight in the Sidebar (N)"
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giữ góc cho Subdivision Surface",
+        "en": "Support for Subdivision Surface"
+      },
+      "rows": [
+        [
+          "Segments",
+          {
+            "vi": "2",
+            "en": "2"
+          }
+        ],
+        [
+          "Shape",
+          {
+            "vi": "1.0",
+            "en": "1.0"
+          }
+        ],
+        [
+          "Vị trí",
+          {
+            "vi": "đặt trên Subdivision Surface",
+            "en": "above Subdivision Surface"
+          }
+        ]
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "q": {
+        "vi": "Phần bo chỗ rộng chỗ hẹp",
+        "en": "The bevel is wider in one direction"
+      },
+      "a": {
+        "vi": "Object đã bị kéo dãn trong Object Mode. Chọn object, bấm Ctrl+A rồi chọn Scale.",
+        "en": "The object was stretched in Object Mode. Select it, press Ctrl+A and choose Scale."
+      }
+    },
+    {
+      "q": {
+        "vi": "Kéo Width nhưng phần bo không to thêm",
+        "en": "Width goes up but the bevel stops growing"
+      },
+      "a": {
+        "vi": "Clamp Overlap đang chặn vì có cạnh ngắn ở gần. Xóa bớt cạnh thừa, hoặc gộp các đỉnh trùng bằng Merge › By Distance.",
+        "en": "Clamp Overlap is holding it because a short edge is near. Remove extra edges, or merge doubled points with Merge › By Distance."
+      }
+    },
+    {
+      "q": {
+        "vi": "Có cạnh không được bo",
+        "en": "Some edges are not beveled"
+      },
+      "a": {
+        "vi": "Cạnh đó gấp ít hơn ngưỡng Angle. Giảm Angle, hoặc chuyển Limit Method sang Weight.",
+        "en": "That edge folds less than the Angle threshold. Lower Angle, or switch Limit Method to Weight."
+      }
+    }
+  ],
+  "related": [
+    "mesh-tools/edge-bevel",
+    "modifiers/generate-subdivision-surface",
+    "modifiers/normals-weighted-normal"
+  ]
+}

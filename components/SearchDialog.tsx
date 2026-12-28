@@ -2,6 +2,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, Search } from "lucide-react";
 import Icon from "./Icon";
+import ItemIcon from "./ItemIcon";
 import { useRouter } from "next/navigation";
 import Fuse from "fuse.js";
 import type { Lang, SearchDoc } from "@/lib/types";
@@ -210,7 +211,8 @@ export default function SearchDialog({ lang, kinds, onClose }: { lang: Lang; kin
                   onClick={() => go(d)}
                   className={`flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 ${i === sel ? "bg-accent-soft text-ink" : "text-ink/85"}`}
                 >
-                  <span className="min-w-0">
+                  {d.kind === "catalog" && <ItemIcon id={d.id} size={28} />}
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm">{d.title}</span>
                     {d.sub && <span className="block truncate text-[12px] text-muted">{d.sub}</span>}
                     {/* Pagefind excerpt: text is HTML-escaped by Pagefind, only <mark> is added */}
